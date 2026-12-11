@@ -2,9 +2,9 @@ syntax = "proto3";
 
 package invoicesrpc;
 
-import "lightning.proto";
+import "aether.proto";
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/invoicesrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/invoicesrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -12,9 +12,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/invoicesrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -35,20 +35,20 @@ service Invoices {
     rpc SubscribeSingleInvoice (SubscribeSingleInvoiceRequest)
         returns (stream lnrpc.Invoice);
 
-    /* lncli: `cancelinvoice`
+    /* antcli: `cancelinvoice`
     CancelInvoice cancels a currently open invoice. If the invoice is already
     canceled, this call will succeed. If the invoice is already settled, it will
     fail.
     */
     rpc CancelInvoice (CancelInvoiceMsg) returns (CancelInvoiceResp);
 
-    /* lncli: `addholdinvoice`
+    /* antcli: `addholdinvoice`
     AddHoldInvoice creates a hold invoice. It ties the invoice to the hash
     supplied in the request.
     */
     rpc AddHoldInvoice (AddHoldInvoiceRequest) returns (AddHoldInvoiceResp);
 
-    /* lncli: `settleinvoice`
+    /* antcli: `settleinvoice`
     SettleInvoice settles an accepted invoice. If the invoice is already
     settled, this call will succeed.
     */
@@ -69,27 +69,27 @@ service Invoices {
     rpc HtlcModifier (stream HtlcModifyResponse)
         returns (stream HtlcModifyRequest);
 
-    /* lncli: `createoffer`
+    /* antcli: `createoffer`
     CreateOffer creates a new BOLT 12 offer. The offer is persisted in the
     offer store and the encoded offer string (lno1...) is returned. The node
     must run with --protocol.bolt12-offers.
     */
     rpc CreateOffer (CreateOfferRequest) returns (CreateOfferResponse);
 
-    /* lncli: `decodeoffer`
+    /* antcli: `decodeoffer`
     DecodeOffer takes a bech32-encoded BOLT 12 offer string (lno1...) and
     returns the decoded fields. This is a stateless utility analogous to
     DecodePayReq for BOLT 11. It needs no offer store.
     */
     rpc DecodeOffer (DecodeOfferRequest) returns (DecodeOfferResponse);
 
-    /* lncli: `listoffers`
+    /* antcli: `listoffers`
     ListOffers returns the offers of this node in creation order. The node
     must run with --protocol.bolt12-offers.
     */
     rpc ListOffers (ListOffersRequest) returns (ListOffersResponse);
 
-    /* lncli: `disableoffer`
+    /* antcli: `disableoffer`
     DisableOffer disables an offer of this node. A disabled offer takes no
     new invoice requests and no new payments. It also takes no payments for
     the invoices it already issued. Disabling a disabled offer succeeds. The
@@ -97,7 +97,7 @@ service Invoices {
     */
     rpc DisableOffer (DisableOfferRequest) returns (DisableOfferResponse);
 
-    /* lncli: `enableoffer`
+    /* antcli: `enableoffer`
     EnableOffer enables an offer of this node again. An enabled offer takes
     new invoice requests and new payments. Enabling an enabled offer
     succeeds. The node must run with --protocol.bolt12-offers.

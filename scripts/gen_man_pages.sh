@@ -3,7 +3,7 @@
 # Usage: ./gen_man_pages.sh DESTDIR PREFIX
 
 # Check if antcli is installed.
-function check_lncli_installed() {
+function check_antcli_installed() {
     if [[ ! $(command -v antcli) ]]
     then
         echo "antcli could not be found. Please install antcli before running this script."
@@ -15,7 +15,7 @@ DESTDIR="$1"
 PREFIX="$2"
 FULLPATH="$DESTDIR$PREFIX"
 
-check_lncli_installed
+check_antcli_installed
 
 # Ignore warnings regarding HTMLBlock detection in go-md2man package
 # since using "<...>" is part of our docs.

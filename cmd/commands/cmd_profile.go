@@ -13,15 +13,15 @@ import (
 )
 
 var (
-	// defaultLncliDir is the default directory to store the profile file
+	// defaultAntcliDir is the default directory to store the profile file
 	// in. This defaults to:
-	//   C:\Users\<username>\AppData\Local\Lncli\ on Windows
+	//   C:\Users\<username>\AppData\Local\Antcli\ on Windows
 	//   ~/.antcli/ on Linux
-	//   ~/Library/Application Support/Lncli/ on MacOS
-	defaultLncliDir = btcutil.AppDataDir("antcli", false)
+	//   ~/Library/Application Support/Antcli/ on MacOS
+	defaultAntcliDir = btcutil.AppDataDir("antcli", false)
 
 	// defaultProfileFile is the full, absolute path of the profile file.
-	defaultProfileFile = path.Join(defaultLncliDir, "profiles.json")
+	defaultProfileFile = path.Join(defaultAntcliDir, "profiles.json")
 )
 
 var profileSubCommand = cli.Command{
@@ -46,9 +46,9 @@ var profileSubCommand = cli.Command{
 
 	The profiles are stored in a file called profiles.json in the user's
 	home directory, for example:
-		C:\Users\<username>\AppData\Local\Lncli\profiles.json on Windows
+		C:\Users\<username>\AppData\Local\Antcli\profiles.json on Windows
 		~/.antcli/profiles.json on Linux
-		~/Library/Application Support/Lncli/profiles.json on MacOS
+		~/Library/Application Support/Antcli/profiles.json on MacOS
 	`,
 	Subcommands: []cli.Command{
 		profileListCommand,

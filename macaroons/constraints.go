@@ -15,13 +15,13 @@ import (
 )
 
 const (
-	// CondLndCustom is the first party caveat condition name that is used
+	// CondAntCustom is the first party caveat condition name that is used
 	// for all custom caveats in ant. Every custom caveat entry will be
 	// encoded as the string
 	// "ant-custom <custom-caveat-name> <custom-caveat-condition>"
 	// in the serialized macaroon. We choose a single space as the delimiter
 	// between the because that is also used by the macaroon bakery library.
-	CondLndCustom = "ant-custom"
+	CondAntCustom = "ant-custom"
 
 	// CondIPRange is the caveat condition name that is used for tying an IP
 	// range to a macaroon.
@@ -201,7 +201,7 @@ func CustomConstraint(name, condition string) func(*macaroon.Macaroon) error {
 			outerCondition = name
 		}
 
-		caveat := checkers.Condition(CondLndCustom, outerCondition)
+		caveat := checkers.Condition(CondAntCustom, outerCondition)
 		return mac.AddFirstPartyCaveat([]byte(caveat))
 	}
 }
@@ -224,7 +224,7 @@ func CustomChecker(acceptor CustomCaveatAcceptor) Checker {
 	//
 	// Because a checker function needs to be bound to the condition name we
 	// have to choose a static name for the first part ("ant-custom", see
-	// CondLndCustom. Otherwise we'd need to register a new Checker function
+	// CondAntCustom. Otherwise we'd need to register a new Checker function
 	// for each custom caveat that's registered. To allow for a generic
 	// custom caveat handling, we just add another layer and expand the
 	// initial <condition-value> into
@@ -256,7 +256,7 @@ func CustomChecker(acceptor CustomCaveatAcceptor) Checker {
 	}
 
 	return func() (string, checkers.Func) {
-		return CondLndCustom, checker
+		return CondAntCustom, checker
 	}
 }
 
@@ -268,7 +268,7 @@ func HasCustomCaveat(mac *macaroon.Macaroon, customCaveatName string) bool {
 	}
 
 	caveatPrefix := []byte(fmt.Sprintf(
-		"%s %s", CondLndCustom, customCaveatName,
+		"%s %s", CondAntCustom, customCaveatName,
 	))
 	for _, caveat := range mac.Caveats() {
 		if bytes.HasPrefix(caveat.Id, caveatPrefix) {
@@ -289,7 +289,7 @@ func GetCustomCaveatCondition(mac *macaroon.Macaroon,
 	}
 
 	caveatPrefix := []byte(fmt.Sprintf(
-		"%s %s ", CondLndCustom, customCaveatName,
+		"%s %s ", CondAntCustom, customCaveatName,
 	))
 	for _, caveat := range mac.Caveats() {
 		// The caveat id has a format of

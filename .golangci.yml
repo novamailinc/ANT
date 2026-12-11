@@ -182,7 +182,7 @@ linters:
         - github.com/ulikunitz/xz
         - github.com/gogo/protobuf
         - google.golang.org/protobuf
-        - github.com/lightningnetwork/ant/sqldb
+        - github.com/novamailinc/ant/sqldb
         - github.com/lightningnetwork/lightning-onion
         # The sqldb/v2 module uses a fork of golang-migrate with custom
         # functionality that is not yet available upstream.

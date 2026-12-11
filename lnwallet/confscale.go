@@ -23,7 +23,7 @@ const (
 
 	// scaleChannelMax is the channel size confirmation scaling is
 	// measured over, in satoshis. It is the old non wumbo maximum of
-	// 16777215 sats (0.16777215 BTC), unchanged from the LND template.
+	// 16777215 sats (0.16777215 BTC), unchanged from the ANT template.
 	//
 	// BUG FIX, deep audit Dec 11 2026: the Dec 11 limit raise set the
 	// scaling range to the new 100 BTC cap. That silently weakened
@@ -45,7 +45,7 @@ const (
 func ScaleNumConfs(chanAmt btcutil.Amount, pushAmt lnwire.MilliSatoshi) uint16 {
 	// For channels above the scaling range, always require maximum
 	// confirmations. This covers every AETHER large channel, up to
-	// the 100 BTC cap, and it is the old LND wumbo rule, kept on
+	// the 100 BTC cap, and it is the old ANT wumbo rule, kept on
 	// purpose: a large funding transaction must never confirm on
 	// fewer blocks than a small one.
 	if chanAmt > scaleChannelMax {

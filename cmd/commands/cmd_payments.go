@@ -519,7 +519,7 @@ func SendPaymentRequest(ctx *cli.Context, req *routerrpc.SendPaymentRequest,
 
 	ctxc := getContext()
 
-	lnClient := lnrpc.NewAetherClient(lnConn)
+	lnClient := lnrpc.NewAETHERClient(lnConn)
 
 	var err error
 	outChan := ctx.StringSlice("outgoing_chan_id")
@@ -704,7 +704,7 @@ func trackPayment(ctx *cli.Context) error {
 		return err
 	}
 
-	client := lnrpc.NewAetherClient(conn)
+	client := lnrpc.NewAETHERClient(conn)
 	_, err = PrintLivePayment(ctxc, stream, client, ctx.Bool(jsonFlag.Name))
 	return err
 }
@@ -720,7 +720,7 @@ type PaymentResultStream interface {
 // option uses terminal control codes to rewrite the output. This call
 // terminates when the payment reaches a final state.
 func PrintLivePayment(ctxc context.Context, stream PaymentResultStream,
-	lnClient lnrpc.AetherClient, json bool) (*lnrpc.Payment, error) {
+	lnClient lnrpc.AETHERClient, json bool) (*lnrpc.Payment, error) {
 
 	// Terminal escape codes aren't supported on Windows, fall back to json.
 	if !json && runtime.GOOS == "windows" {
@@ -778,10 +778,10 @@ func PrintLivePayment(ctxc context.Context, stream PaymentResultStream,
 // aliasCache allows cached retrieval of node aliases.
 type aliasCache struct {
 	cache  map[string]string
-	client lnrpc.AetherClient
+	client lnrpc.AETHERClient
 }
 
-func newAliasCache(client lnrpc.AetherClient) *aliasCache {
+func newAliasCache(client lnrpc.AETHERClient) *aliasCache {
 	return &aliasCache{
 		client: client,
 		cache:  make(map[string]string),

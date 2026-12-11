@@ -1194,7 +1194,7 @@ func closeChannel(ctx *cli.Context) error {
 // closing transaction receives a confirmation of 1 block. The logging outputs
 // are sent to stderr to avoid conflicts with the JSON output of the command
 // and potential work flows which depend on a proper JSON output.
-func executeChannelClose(ctxc context.Context, client lnrpc.AetherClient,
+func executeChannelClose(ctxc context.Context, client lnrpc.AETHERClient,
 	req *lnrpc.CloseChannelRequest, txidChan chan<- string, block bool) error {
 
 	stream, err := client.CloseChannel(ctxc, req)
@@ -2684,7 +2684,7 @@ func parseTimeLockDelta(timeLockDeltaStr string) (uint16, error) {
 // omitted fee fields to zero, and only accepts the request if time_lock_delta
 // is set, so the version is only checked in that case.
 func checkPartialPolicyUpdate(ctx context.Context,
-	client lnrpc.AetherClient, req *lnrpc.PolicyUpdateRequest) error {
+	client lnrpc.AETHERClient, req *lnrpc.PolicyUpdateRequest) error {
 
 	partial := req.PartialUpdate
 	if !partial.GetTimeLockDelta() ||

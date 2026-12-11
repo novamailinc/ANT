@@ -78,7 +78,7 @@ var bakeMacaroonCommand = cli.Command{
 	macaroon. This can be achieved by specifying "uri:<methodURI>" pairs,
 	for example:
 
-	antcli bakemacaroon uri:/lnrpc.Lightning/GetInfo uri:/verrpc.Versioner/GetVersion
+	antcli bakemacaroon uri:/lnrpc.AETHER/GetInfo uri:/verrpc.Versioner/GetVersion
 
 	The macaroon created by this command would only be allowed to use the
 	"antcli getinfo" and "antcli version" commands.

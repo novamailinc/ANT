@@ -72,9 +72,9 @@ type TxBroadcaster interface {
 	PublishTransaction(*wire.MsgTx, string) error
 }
 
-// LndAdapterCfg is a struct that holds the configuration for the
-// LndDaemonAdapters instance.
-type LndAdapterCfg struct {
+// AntAdapterCfg is a struct that holds the configuration for the
+// AntDaemonAdapters instance.
+type AntAdapterCfg struct {
 	// MsgSender is capable of sending messages to an arbitrary peer.
 	MsgSender MessageSender
 
@@ -87,28 +87,28 @@ type LndAdapterCfg struct {
 	ChainNotifier chainntnfs.ChainNotifier
 }
 
-// LndDaemonAdapters is a struct that implements the protofsm.DaemonAdapters
+// AntDaemonAdapters is a struct that implements the protofsm.DaemonAdapters
 // interface using common ant abstractions.
-type LndDaemonAdapters struct {
-	cfg LndAdapterCfg
+type AntDaemonAdapters struct {
+	cfg AntAdapterCfg
 }
 
-// NewLndDaemonAdapters creates a new instance of the antDaemonAdapters struct.
-func NewLndDaemonAdapters(cfg LndAdapterCfg) *LndDaemonAdapters {
-	return &LndDaemonAdapters{
+// NewAntDaemonAdapters creates a new instance of the antDaemonAdapters struct.
+func NewAntDaemonAdapters(cfg AntAdapterCfg) *AntDaemonAdapters {
+	return &AntDaemonAdapters{
 		cfg: cfg,
 	}
 }
 
 // SendMessages sends the target set of messages to the target peer.
-func (l *LndDaemonAdapters) SendMessages(pub btcec.PublicKey,
+func (l *AntDaemonAdapters) SendMessages(pub btcec.PublicKey,
 	msgs []lnwire.Message) error {
 
 	return l.cfg.MsgSender.SendMessages(pub, msgs)
 }
 
 // BroadcastTransaction broadcasts a transaction with the target label.
-func (l *LndDaemonAdapters) BroadcastTransaction(tx *wire.MsgTx,
+func (l *AntDaemonAdapters) BroadcastTransaction(tx *wire.MsgTx,
 	label string) error {
 
 	return l.cfg.TxBroadcaster.PublishTransaction(tx, label)
@@ -116,7 +116,7 @@ func (l *LndDaemonAdapters) BroadcastTransaction(tx *wire.MsgTx,
 
 // RegisterConfirmationsNtfn registers an intent to be notified once txid
 // reaches numConfs confirmations.
-func (l *LndDaemonAdapters) RegisterConfirmationsNtfn(txid *chainhash.Hash,
+func (l *AntDaemonAdapters) RegisterConfirmationsNtfn(txid *chainhash.Hash,
 	pkScript []byte, numConfs, heightHint uint32,
 	opts ...chainntnfs.NotifierOption,
 ) (*chainntnfs.ConfirmationEvent, error) {
@@ -128,7 +128,7 @@ func (l *LndDaemonAdapters) RegisterConfirmationsNtfn(txid *chainhash.Hash,
 
 // RegisterSpendNtfn registers an intent to be notified once the target
 // outpoint is successfully spent within a transaction.
-func (l *LndDaemonAdapters) RegisterSpendNtfn(outpoint *wire.OutPoint,
+func (l *AntDaemonAdapters) RegisterSpendNtfn(outpoint *wire.OutPoint,
 	pkScript []byte, heightHint uint32) (*chainntnfs.SpendEvent, error) {
 
 	return l.cfg.ChainNotifier.RegisterSpendNtfn(
@@ -138,4 +138,4 @@ func (l *LndDaemonAdapters) RegisterSpendNtfn(outpoint *wire.OutPoint,
 
 // A compile time check to ensure that antDaemonAdapters fully implements the
 // DaemonAdapters interface.
-var _ protofsm.DaemonAdapters = (*LndDaemonAdapters)(nil)
+var _ protofsm.DaemonAdapters = (*AntDaemonAdapters)(nil)

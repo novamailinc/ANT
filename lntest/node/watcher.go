@@ -33,7 +33,7 @@ const (
 	watchPolicyUpdate
 )
 
-// chanWatchRequest is a request to the lightningNetworkWatcher to be notified
+// chanWatchRequest is a request to the aetherNetworkWatcher to be notified
 // once it's detected within the test AETHER NETWORK, that a channel has
 // either been added or closed.
 type chanWatchRequest struct {
@@ -598,7 +598,7 @@ func (nw *nodeWatcher) handlePolicyUpdateWatchRequest(req *chanWatchRequest) {
 	}
 }
 
-type topologyClient lnrpc.Lightning_SubscribeChannelGraphClient
+type topologyClient lnrpc.AETHER_SubscribeChannelGraphClient
 
 // newTopologyClient creates a topology client.
 func (nw *nodeWatcher) newTopologyClient(

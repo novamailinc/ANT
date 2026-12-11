@@ -24,10 +24,10 @@ const (
 )
 
 var (
-	// lightningAddrSchema is the scope addr schema for all keys that we
+	// aetherAddrSchema is the scope addr schema for all keys that we
 	// derive. We'll treat them all as p2wkh addresses, as atm we must
 	// specify a particular type.
-	lightningAddrSchema = waddrmgr.ScopeAddrSchema{
+	aetherAddrSchema = waddrmgr.ScopeAddrSchema{
 		ExternalAddrType: waddrmgr.WitnessPubKey,
 		InternalAddrType: waddrmgr.WitnessPubKey,
 	}
@@ -86,11 +86,11 @@ func NewBtcWalletKeyRing(w KeyRingWallet, coinType uint32) SecretKeyRing {
 	}
 }
 
-// lightningAccountName returns the canonical wallet account name for a
+// aetherAccountName returns the canonical wallet account name for a
 // purpose-1017 AETHER key-family account number. Account 0
 // (KeyFamilyMultiSig) uses waddrmgr.DefaultAccountName ("default") and all
 // higher families use "act:<account>".
-func lightningAccountName(account uint32) string {
+func aetherAccountName(account uint32) string {
 	if account == uint32(KeyFamilyMultiSig) {
 		return waddrmgr.DefaultAccountName
 	}
@@ -116,11 +116,11 @@ func EnsureAetherAccount(ctx context.Context, w wallet.AccountManager,
 	chainKeyScope waddrmgr.KeyScope, account uint32) error {
 
 	acctNum := wallet.AccountNumber(account)
-	schema := lightningAddrSchema
+	schema := aetherAddrSchema
 	_, err := w.NewAccount(ctx, wallet.NewAccountParams{
 		Scope:         chainKeyScope,
 		AddrSchema:    &schema,
-		Name:          lightningAccountName(account),
+		Name:          aetherAccountName(account),
 		AccountNumber: &acctNum,
 		NoChainSync:   true,
 	})
@@ -144,12 +144,12 @@ func EnsureAetherAccounts(ctx context.Context, w wallet.AccountManager,
 	accounts := make([]wallet.BatchAccount, 0, maxAccount+1)
 	for acct := uint32(0); acct <= maxAccount; acct++ {
 		accounts = append(accounts, wallet.BatchAccount{
-			Name:          lightningAccountName(acct),
+			Name:          aetherAccountName(acct),
 			AccountNumber: wallet.AccountNumber(acct),
 		})
 	}
 
-	schema := lightningAddrSchema
+	schema := aetherAddrSchema
 	_, err := w.NewBatchAccounts(ctx, wallet.NewBatchAccountsParams{
 		Scope:       chainKeyScope,
 		AddrSchema:  &schema,

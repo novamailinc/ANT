@@ -105,7 +105,7 @@ var (
 	// for a remote signer to connect during this state, transitioning to
 	// the next state may take some time.
 	walletUnlockedStartupPermissions = map[string][]bakery.Op{
-		"/lnrpc.Lightning/StopDaemon": {{
+		"/lnrpc.AETHER/StopDaemon": {{
 			Entity: "info",
 			Action: "write",
 		}},

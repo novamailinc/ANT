@@ -150,7 +150,7 @@ func (s *subRPCServerConfigs) PopulateDependencies(cfg *Config,
 		fieldElem := field.Elem()
 		fieldName := selfType.Field(i).Name
 
-		ltndLog.Debugf("Populating dependencies for sub RPC "+
+		antLog.Debugf("Populating dependencies for sub RPC "+
 			"server: %v", fieldName)
 
 		// If this sub-config doesn't actually have any fields, then we

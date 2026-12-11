@@ -174,8 +174,8 @@ jobs:
             mv vendor.tar.gz ant-source/
             cd ant-source
             tar -xvzf vendor.tar.gz
-            go install -v -mod=vendor -ldflags "-X github.com/lightningnetwork/ant/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/ant
-            go install -v -mod=vendor -ldflags "-X github.com/lightningnetwork/ant/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/antcli
+            go install -v -mod=vendor -ldflags "-X github.com/novamailinc/ant/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/ant
+            go install -v -mod=vendor -ldflags "-X github.com/novamailinc/ant/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/antcli
             ```
 
             The `-mod=vendor` flag tells the `go build` command that it doesn't need to fetch the dependencies, and instead, they're all enclosed in the local vendor directory. 

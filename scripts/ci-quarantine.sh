@@ -19,7 +19,7 @@ while read -r scope test_name target issue; do
             ;;
         itest)
             name_pattern='^[A-Za-z0-9_-]+$'
-            pattern="^TestLightningNetworkDaemon$/^tranche[0-9]+$/^[0-9]+-of-[0-9]+$/^.+$/^$test_name\$"
+            pattern="^TestAetherNetworkDaemon$/^tranche[0-9]+$/^[0-9]+-of-[0-9]+$/^.+$/^$test_name\$"
             selector="$scope"
             ;;
         job)

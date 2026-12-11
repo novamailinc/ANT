@@ -2,7 +2,7 @@
 -- Payment Duplicate Records Table
 -- ─────────────────────────────────────────────
 -- Stores duplicate payment records that were created in older versions
--- of lnd. This table is intentionally minimal and is expected to be dropped
+-- of ant. This table is intentionally minimal and is expected to be dropped
 -- in the future especially if no duplicates were migrated.
 -- ─────────────────────────────────────────────
 
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS payment_duplicates (
     -- Ensure we record either a failure reason or settlement data.
     -- During the migration if we encounter a duplicate payment that has no
     -- failure reason or settlement data, we will mark it as failed. Duplicate
-    -- payments were a bug in older versions of LND, so we can be sure if a
+    -- payments were a bug in older versions of ANT, so we can be sure if a
     -- duplicate payment has no failure reason or settlement data, the
     -- corresponding HTLC has been failed.
     CONSTRAINT chk_payment_duplicates_outcome

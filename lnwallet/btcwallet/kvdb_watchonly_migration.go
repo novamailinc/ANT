@@ -46,7 +46,7 @@ func ensureKVDBScopesAndAccounts(ns walletdb.ReadWriteBucket,
 		return err
 	}
 
-	for _, scope := range LndDefaultKeyScopes {
+	for _, scope := range AntDefaultKeyScopes {
 		schema := waddrmgr.ScopeAddrMap[scope]
 		if _, err := ensureKVDBScope(
 			ns, addrMgr, scope, schema,

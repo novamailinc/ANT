@@ -40,7 +40,7 @@ func TestConfigToFlatMap(t *testing.T) {
 	require.Contains(t, deprecated, "bitcoin.active")
 
 	// Pick a couple of random values to check.
-	require.Equal(t, DefaultLndDir, result["antdir"])
+	require.Equal(t, DefaultAntDir, result["antdir"])
 	require.Equal(
 		t, fmt.Sprintf("%v", chainreg.DefaultBitcoinTimeLockDelta),
 		result["bitcoin.timelockdelta"],

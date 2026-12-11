@@ -406,7 +406,7 @@ func TestLivenessMonitorExitCodes(t *testing.T) {
 
 			// A missing dir fails the check regardless of the
 			// host's actual free space.
-			cfg.LndDir = filepath.Join(cfg.LndDir, "missing")
+			cfg.AntDir = filepath.Join(cfg.AntDir, "missing")
 			cfg.HealthChecks.DiskCheck = &lncfg.DiskCheckConfig{
 				RequiredRemaining: 0.5,
 				CheckConfig:       enabled(),
@@ -421,10 +421,10 @@ func TestLivenessMonitorExitCodes(t *testing.T) {
 			cfg.HealthChecks.TLSCheck = enabled()
 			s.tlsManager = NewTLSManager(&TLSManagerCfg{
 				TLSCertPath: filepath.Join(
-					cfg.LndDir, "missing.cert",
+					cfg.AntDir, "missing.cert",
 				),
 				TLSKeyPath: filepath.Join(
-					cfg.LndDir, "missing.key",
+					cfg.AntDir, "missing.key",
 				),
 			})
 		},
@@ -462,7 +462,7 @@ func TestLivenessMonitorExitCodes(t *testing.T) {
 			})
 
 			cfg := &Config{
-				LndDir:       t.TempDir(),
+				AntDir:       t.TempDir(),
 				Bitcoin:      &lncfg.Chain{Node: "bitcoind"},
 				RemoteSigner: &lncfg.RemoteSigner{},
 				HealthChecks: &lncfg.HealthCheckConfig{

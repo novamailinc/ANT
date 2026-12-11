@@ -37,7 +37,7 @@ func (c *channelNotifier) SubscribeChans(ctx context.Context,
 	startingChans map[wire.OutPoint]struct{}) (
 	*chanbackup.ChannelSubscription, error) {
 
-	ltndLog.Infof("Channel backup proxy channel notifier starting")
+	antLog.Infof("Channel backup proxy channel notifier starting")
 
 	// TODO(roasbeef): read existing set of chans and diff
 
@@ -53,7 +53,7 @@ func (c *channelNotifier) SubscribeChans(ctx context.Context,
 		)
 		if err != nil {
 			pub := newOrPendingChan.IdentityPub
-			ltndLog.Errorf("unable to fetch addrs for %x: %v",
+			antLog.Errorf("unable to fetch addrs for %x: %v",
 				pub.SerializeCompressed(), err)
 		}
 
@@ -139,7 +139,7 @@ func (c *channelNotifier) SubscribeChans(ctx context.Context,
 					// need for sweeping that time locked
 					// output before we've actually done so.
 					if closeType == channeldb.LocalForceClose {
-						ltndLog.Debugf("Channel %v "+
+						antLog.Debugf("Channel %v "+
 							"was force closed by "+
 							"us, not removing "+
 							"from channel backup "+

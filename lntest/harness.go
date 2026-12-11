@@ -691,7 +691,7 @@ func (h *HarnessTest) newNodeWithSeed(name string,
 	}
 
 	// Pass the init request via rpc to finish unlocking the node. This
-	// will also initialize the macaroon-authenticated AetherClient.
+	// will also initialize the macaroon-authenticated AETHERClient.
 	adminMac, err := h.manager.initWalletAndNode(node, initReq)
 	require.NoErrorf(h, err, "failed to unlock and init node %s",
 		node.Name())
@@ -706,7 +706,7 @@ func (h *HarnessTest) newNodeWithSeed(name string,
 // RestoreNodeWithSeed fully initializes a HarnessNode using a chosen mnemonic,
 // password, recovery window, and optionally a set of static channel backups.
 // After providing the initialization request to unlock the node, this method
-// will finish initializing the AetherClient such that the HarnessNode can
+// will finish initializing the AETHERClient such that the HarnessNode can
 // be used for regular rpc operations.
 func (h *HarnessTest) RestoreNodeWithSeed(name string, extraArgs []string,
 	password []byte, mnemonic []string, rootKey string,
@@ -756,7 +756,7 @@ func (h *HarnessTest) NewNodeEtcd(name string, etcdCfg *etcd.Config,
 	require.NoError(h, err, "failed to create new node with etcd")
 
 	// Start the node daemon only.
-	err = node.StartLndCmd(h.runCtx)
+	err = node.StartAntCmd(h.runCtx)
 	require.NoError(h, err, "failed to start node %s", node.Name())
 
 	return node
@@ -825,7 +825,7 @@ func (h *HarnessTest) StartWatchOnly(hn *node.HarnessNode, name string,
 	}
 
 	// Pass the init request via rpc to finish unlocking the node. This
-	// will also initialize the macaroon-authenticated AetherClient.
+	// will also initialize the macaroon-authenticated AETHERClient.
 	_, err = h.manager.initWalletAndNode(hn, initReq)
 	require.NoErrorf(h, err, "failed to init node %s", name)
 }

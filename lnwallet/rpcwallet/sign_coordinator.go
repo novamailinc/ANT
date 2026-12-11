@@ -631,7 +631,7 @@ func (s *SignCoordinator) handshake(stream StreamServer) error {
 		RegistrationComplete: &watchonlyrpc.RegistrationComplete{
 			Signature:        proof,
 			RegistrationInfo: RegistrationVersion,
-			LndVersion:       build.Version(),
+			AntVersion:       build.Version(),
 		},
 	}
 
@@ -685,7 +685,7 @@ func (s *SignCoordinator) handshake(stream StreamServer) error {
 	}
 
 	log.Infof("Remote signer connected and ready (ant_version=%s)",
-		regReq.SignerRegistration.GetLndVersion())
+		regReq.SignerRegistration.GetAntVersion())
 
 	return nil
 }

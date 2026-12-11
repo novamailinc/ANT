@@ -296,7 +296,7 @@ func testMaxPendingChannels(ht *lntest.HarnessTest) {
 	// increasing pool of pending channels. Then check that we can't open
 	// the channel if the number of pending channels exceed max value.
 	openStreams := make(
-		[]lnrpc.Lightning_OpenChannelClient, maxPendingChannels,
+		[]lnrpc.AETHER_OpenChannelClient, maxPendingChannels,
 	)
 	for i := 0; i < maxPendingChannels; i++ {
 		stream := ht.OpenChannelAssertStream(

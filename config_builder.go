@@ -1709,7 +1709,7 @@ func waitForWalletPassword(ctx context.Context, cfg *Config,
 	wallet.ManagerConfig, error) {
 
 	// Wait for user to provide the password.
-	ltndLog.Infof("Waiting for wallet encryption password. Use `antcli " +
+	antLog.Infof("Waiting for wallet encryption password. Use `antcli " +
 		"create` to create a wallet, `antcli unlock` to unlock an " +
 		"existing wallet, or `antcli changepassword` to change the " +
 		"password of an existing wallet and unlock it.")
@@ -1739,7 +1739,7 @@ func waitForWalletPassword(ctx context.Context, cfg *Config,
 
 		// For new wallets, the ResetWalletTransactions flag is a no-op.
 		if cfg.ResetWalletTransactions {
-			ltndLog.Warnf("Ignoring reset-wallet-transactions " +
+			antLog.Warnf("Ignoring reset-wallet-transactions " +
 				"flag for new wallet as it has no effect")
 		}
 
@@ -1815,7 +1815,7 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 	}
 
 	if isTombstoned {
-		ltndLog.Infof("Neutrino Bolt DB is tombstoned, assuming " +
+		antLog.Infof("Neutrino Bolt DB is tombstoned, assuming " +
 			"database was successfully migrated to postgres")
 
 		return nil
@@ -1824,7 +1824,7 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 	// If the db is not tombstoned, we remove the files and start fresh with
 	// postgres. This is the case when a user was running ant with the
 	// postgres backend from the beginning without migrating from bolt.
-	ltndLog.Infof("Neutrino Bolt DB found but NOT tombstoned, removing " +
+	antLog.Infof("Neutrino Bolt DB found but NOT tombstoned, removing " +
 		"it and starting fresh with postgres")
 
 	filesToRemove := []string{
@@ -1835,7 +1835,7 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 
 	for _, file := range filesToRemove {
 		if err := os.Remove(file); err != nil {
-			ltndLog.Warnf("Could not remove %s: %v", file, err)
+			antLog.Warnf("Could not remove %s: %v", file, err)
 		}
 	}
 
@@ -2006,7 +2006,7 @@ func initNeutrinoBackend(ctx context.Context, cfg *Config, chainDir string,
 
 	cleanUp := func() {
 		if err := neutrinoCS.Stop(); err != nil {
-			ltndLog.Infof("Unable to stop neutrino light client: "+
+			antLog.Infof("Unable to stop neutrino light client: "+
 				"%v", err)
 		}
 		db.Close()
@@ -2095,7 +2095,7 @@ func broadcastErrorMapper(err error) error {
 	case errors.Is(err, chain.ErrMempoolMinFeeNotMet),
 		errors.Is(err, chain.ErrMinRelayFeeNotMet):
 
-		ltndLog.Warnf("Error while broadcasting transaction: %v", err)
+		antLog.Warnf("Error while broadcasting transaction: %v", err)
 
 		returnErr = &pushtx.BroadcastError{
 			Code:   pushtx.Mempool,

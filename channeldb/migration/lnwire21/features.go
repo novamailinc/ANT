@@ -178,7 +178,7 @@ var Features = map[FeatureBit]string{
 // RawFeatureVector itself just stores a set of bit flags but can be used to
 // construct a FeatureVector which binds meaning to each bit. Feature vectors
 // can be serialized and deserialized to/from a byte representation that is
-// transmitted in Lightning network messages.
+// transmitted in AETHER network messages.
 type RawFeatureVector struct {
 	features map[FeatureBit]bool
 }
@@ -374,7 +374,7 @@ func (fv *RawFeatureVector) decode(r io.Reader, length, width int) error {
 // FeatureVector represents a set of enabled features. The set stores
 // information on enabled flags and metadata about the feature names. A feature
 // vector is serializable to a compact byte representation that is included in
-// Lightning network messages.
+// AETHER network messages.
 type FeatureVector struct {
 	*RawFeatureVector
 	featureNames map[FeatureBit]string

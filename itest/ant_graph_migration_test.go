@@ -120,7 +120,7 @@ func testGraphMigration(ht *lntest.HarnessTest) {
 	alice.SetExtraArgs(nil)
 
 	// Alice should now fail to start due to the tombstone being set.
-	require.NoError(ht, alice.StartLndCmd(ht.Context()))
+	require.NoError(ht, alice.StartAntCmd(ht.Context()))
 	require.ErrorContains(ht, alice.WaitForProcessExit(), "exit status 1")
 
 	// Start Alice again so the test can complete.

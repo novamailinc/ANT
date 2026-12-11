@@ -77,7 +77,7 @@ func lockInputs(w lnwallet.WalletController, outpoints []wire.OutPoint,
 			},
 		}
 
-		lock.LockID = chanfunding.LndInternalLockID
+		lock.LockID = chanfunding.AntInternalLockID
 		if customLockID != nil {
 			lock.LockID = *customLockID
 		}

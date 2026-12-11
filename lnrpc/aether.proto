@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package lnrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -10,41 +10,41 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
  *
  * More information on how exactly the gRPC documentation is generated from
  * this proto file can be found here:
- * https://github.com/lightninglabs/lightning-api
+ * https://github.com/aetherlabs/aether-api
  */
 
 // AETHER is the main RPC server of the daemon.
-service Lightning {
-    /* lncli: `walletbalance`
+service AETHER {
+    /* antcli: `walletbalance`
     WalletBalance returns total unspent outputs(confirmed and unconfirmed), all
     confirmed unspent outputs and all unconfirmed unspent outputs under control
     of the wallet.
     */
     rpc WalletBalance (WalletBalanceRequest) returns (WalletBalanceResponse);
 
-    /* lncli: `channelbalance`
+    /* antcli: `channelbalance`
     ChannelBalance returns a report on the total funds across all open channels,
     categorized in local/remote, pending local/remote and unsettled local/remote
     balances.
     */
     rpc ChannelBalance (ChannelBalanceRequest) returns (ChannelBalanceResponse);
 
-    /* lncli: `listchaintxns`
+    /* antcli: `listchaintxns`
     GetTransactions returns a list describing all the known transactions
     relevant to the wallet.
     */
     rpc GetTransactions (GetTransactionsRequest) returns (TransactionDetails);
 
-    /* lncli: `estimatefee`
+    /* antcli: `estimatefee`
     EstimateFee asks the chain backend to estimate the fee rate and total fees
     for a transaction that pays to multiple specified outputs.
 
@@ -55,7 +55,7 @@ service Lightning {
     */
     rpc EstimateFee (EstimateFeeRequest) returns (EstimateFeeResponse);
 
-    /* lncli: `sendcoins`
+    /* antcli: `sendcoins`
     SendCoins executes a request to send coins to a particular address. Unlike
     SendMany, this RPC call only allows creating a single output at a time. If
     neither target_conf, or sat_per_vbyte are set, then the internal wallet will
@@ -64,7 +64,7 @@ service Lightning {
     */
     rpc SendCoins (SendCoinsRequest) returns (SendCoinsResponse);
 
-    /* lncli: `listunspent`
+    /* antcli: `listunspent`
     Deprecated, use walletrpc.ListUnspent instead.
 
     ListUnspent returns a list of all utxos spendable by the wallet with a
@@ -80,7 +80,7 @@ service Lightning {
     rpc SubscribeTransactions (GetTransactionsRequest)
         returns (stream Transaction);
 
-    /* lncli: `sendmany`
+    /* antcli: `sendmany`
     SendMany handles a request for a transaction that creates multiple specified
     outputs in parallel. If neither target_conf, or sat_per_vbyte are set, then
     the internal wallet will consult its fee model to determine a fee for the
@@ -88,19 +88,19 @@ service Lightning {
     */
     rpc SendMany (SendManyRequest) returns (SendManyResponse);
 
-    /* lncli: `newaddress`
+    /* antcli: `newaddress`
     NewAddress creates a new address under control of the local wallet.
     */
     rpc NewAddress (NewAddressRequest) returns (NewAddressResponse);
 
-    /* lncli: `signmessage`
+    /* antcli: `signmessage`
     SignMessage signs a message with this node's private key. The returned
     signature string is `zbase32` encoded and pubkey recoverable, meaning that
     only the message digest and signature are needed for verification.
     */
     rpc SignMessage (SignMessageRequest) returns (SignMessageResponse);
 
-    /* lncli: `verifymessage`
+    /* antcli: `verifymessage`
     VerifyMessage verifies a signature over a message and recovers the signer's
     public key. The signature is only deemed valid if the recovered public key
     corresponds to a node key in the public AETHER network. The signature
@@ -110,21 +110,21 @@ service Lightning {
     */
     rpc VerifyMessage (VerifyMessageRequest) returns (VerifyMessageResponse);
 
-    /* lncli: `connect`
+    /* antcli: `connect`
     ConnectPeer attempts to establish a connection to a remote peer. This is at
     the networking level, and is used for communication between nodes. This is
     distinct from establishing a channel with a peer.
     */
     rpc ConnectPeer (ConnectPeerRequest) returns (ConnectPeerResponse);
 
-    /* lncli: `disconnect`
+    /* antcli: `disconnect`
     DisconnectPeer attempts to disconnect one peer from another identified by a
     given pubKey. In the case that we currently have a pending or active channel
     with the target peer, then this action will be not be allowed.
     */
     rpc DisconnectPeer (DisconnectPeerRequest) returns (DisconnectPeerResponse);
 
-    /* lncli: `listpeers`
+    /* antcli: `listpeers`
     ListPeers returns a verbose listing of all currently active peers.
     */
     rpc ListPeers (ListPeersRequest) returns (ListPeersResponse);
@@ -136,21 +136,21 @@ service Lightning {
     */
     rpc SubscribePeerEvents (PeerEventSubscription) returns (stream PeerEvent);
 
-    /* lncli: `getinfo`
-    GetInfo returns general information concerning the lightning node including
+    /* antcli: `getinfo`
+    GetInfo returns general information concerning the aether node including
     it's identity pubkey, alias, the chains it is connected to, and information
     concerning the number of open+pending channels.
     */
     rpc GetInfo (GetInfoRequest) returns (GetInfoResponse);
 
-    /* lncli: 'getdebuginfo'
+    /* antcli: 'getdebuginfo'
     GetDebugInfo returns debug information concerning the state of the daemon
     and its subsystems. This includes the full configuration and the latest log
     entries from the log file.
     */
     rpc GetDebugInfo (GetDebugInfoRequest) returns (GetDebugInfoResponse);
 
-    /** lncli: `getrecoveryinfo`
+    /** antcli: `getrecoveryinfo`
     GetRecoveryInfo returns information concerning the recovery mode including
     whether it's in a recovery mode, whether the recovery is finished, and the
     progress made so far.
@@ -159,7 +159,7 @@ service Lightning {
         returns (GetRecoveryInfoResponse);
 
     // TODO(roasbeef): merge with below with bool?
-    /* lncli: `pendingchannels`
+    /* antcli: `pendingchannels`
     PendingChannels returns a list of all the channels that are currently
     considered "pending". A channel is pending if it has finished the funding
     workflow and is waiting for confirmations for the funding txn, or is in the
@@ -168,7 +168,7 @@ service Lightning {
     rpc PendingChannels (PendingChannelsRequest)
         returns (PendingChannelsResponse);
 
-    /* lncli: `listchannels`
+    /* antcli: `listchannels`
     ListChannels returns a description of all the open channels that this node
     is a participant in.
     */
@@ -183,7 +183,7 @@ service Lightning {
     rpc SubscribeChannelEvents (ChannelEventSubscription)
         returns (stream ChannelEventUpdate);
 
-    /* lncli: `closedchannels`
+    /* antcli: `closedchannels`
     ClosedChannels returns a description of all the closed channels that
     this node was a participant in.
     */
@@ -197,7 +197,7 @@ service Lightning {
     */
     rpc OpenChannelSync (OpenChannelRequest) returns (ChannelPoint);
 
-    /* lncli: `openchannel`
+    /* antcli: `openchannel`
     OpenChannel attempts to open a singly funded channel specified in the
     request to a remote peer. Users are able to specify a target number of
     blocks that the funding transaction should be confirmed in, or a manual fee
@@ -209,7 +209,7 @@ service Lightning {
     */
     rpc OpenChannel (OpenChannelRequest) returns (stream OpenStatusUpdate);
 
-    /* lncli: `batchopenchannel`
+    /* antcli: `batchopenchannel`
     BatchOpenChannel attempts to open multiple single-funded channels in a
     single transaction in an atomic way. This means either all channel open
     requests succeed at once or all attempts are aborted if any of them fail.
@@ -234,14 +234,14 @@ service Lightning {
     /*
     ChannelAcceptor dispatches a bi-directional streaming RPC in which
     OpenChannel requests are sent to the client and the client responds with
-    a boolean that tells LND whether or not to accept the channel. This allows
+    a boolean that tells ANT whether or not to accept the channel. This allows
     node operators to specify their own criteria for accepting inbound channels
     through a single persistent connection.
     */
     rpc ChannelAcceptor (stream ChannelAcceptResponse)
         returns (stream ChannelAcceptRequest);
 
-    /* lncli: `closechannel`
+    /* antcli: `closechannel`
     CloseChannel attempts to close an active channel identified by its channel
     outpoint (ChannelPoint). The actions of this method can additionally be
     augmented to attempt a force close after a timeout period in the case of an
@@ -252,24 +252,24 @@ service Lightning {
     */
     rpc CloseChannel (CloseChannelRequest) returns (stream CloseStatusUpdate);
 
-    /* lncli: `abandonchannel`
+    /* antcli: `abandonchannel`
     AbandonChannel removes all channel state from the database except for a
     close summary. This method can be used to get rid of permanently unusable
-    channels due to bugs fixed in newer versions of lnd. This method can also be
+    channels due to bugs fixed in newer versions of ant. This method can also be
     used to remove externally funded channels where the funding transaction was
     never broadcast. Only available for non-externally funded channels in dev
     build.
     */
     rpc AbandonChannel (AbandonChannelRequest) returns (AbandonChannelResponse);
 
-    /* lncli: `addinvoice`
+    /* antcli: `addinvoice`
     AddInvoice attempts to add a new invoice to the invoice database. Any
     duplicated invoices are rejected, therefore all invoices *must* have a
     unique payment preimage.
     */
     rpc AddInvoice (Invoice) returns (AddInvoiceResponse);
 
-    /* lncli: `listinvoices`
+    /* antcli: `listinvoices`
     ListInvoices returns a list of all the invoices currently stored within the
     database. Any active debug invoices are ignored. It has full support for
     paginated responses, allowing users to query for specific invoices through
@@ -280,7 +280,7 @@ service Lightning {
     */
     rpc ListInvoices (ListInvoiceRequest) returns (ListInvoiceResponse);
 
-    /* lncli: `lookupinvoice`
+    /* antcli: `lookupinvoice`
     LookupInvoice attempts to look up an invoice according to its payment hash.
     The passed payment hash *must* be exactly 32 bytes, if not, an error is
     returned.
@@ -300,7 +300,7 @@ service Lightning {
     */
     rpc SubscribeInvoices (InvoiceSubscription) returns (stream Invoice);
 
-    /* lncli: `deletecanceledinvoice`
+    /* antcli: `deletecanceledinvoice`
     DeleteCanceledInvoice removes a canceled invoice from the database. If the
     invoice is not in the canceled state, an error will be returned. Ordinary
     invoices whose preimage was released cannot be deleted, even if no funds
@@ -309,32 +309,32 @@ service Lightning {
     rpc DeleteCanceledInvoice (DelCanceledInvoiceReq)
         returns (DelCanceledInvoiceResp);
 
-    /* lncli: `decodepayreq`
+    /* antcli: `decodepayreq`
     DecodePayReq takes an encoded payment request string and attempts to decode
     it, returning a full description of the conditions encoded within the
     payment request.
     */
     rpc DecodePayReq (PayReqString) returns (PayReq);
 
-    /* lncli: `listpayments`
+    /* antcli: `listpayments`
     ListPayments returns a list of all outgoing payments.
     */
     rpc ListPayments (ListPaymentsRequest) returns (ListPaymentsResponse);
 
-    /* lncli: `deletepayments`
+    /* antcli: `deletepayments`
     DeletePayment deletes an outgoing payment from DB. Note that it will not
     attempt to delete an In-Flight payment, since that would be unsafe.
     */
     rpc DeletePayment (DeletePaymentRequest) returns (DeletePaymentResponse);
 
-    /* lncli: `deletepayments --all`
+    /* antcli: `deletepayments --all`
     DeleteAllPayments deletes all outgoing payments from DB. Note that it will
     not attempt to delete In-Flight payments, since that would be unsafe.
     */
     rpc DeleteAllPayments (DeleteAllPaymentsRequest)
         returns (DeleteAllPaymentsResponse);
 
-    /* lncli: `describegraph`
+    /* antcli: `describegraph`
     DescribeGraph returns a description of the latest graph state from the
     point of view of the node. The graph information is partitioned into two
     components: all the nodes/vertexes, and all the edges that connect the
@@ -344,13 +344,13 @@ service Lightning {
     */
     rpc DescribeGraph (ChannelGraphRequest) returns (ChannelGraph);
 
-    /* lncli: `getnodemetrics`
+    /* antcli: `getnodemetrics`
     GetNodeMetrics returns node metrics calculated from the graph. Currently
     the only supported metric is betweenness centrality of individual nodes.
     */
     rpc GetNodeMetrics (NodeMetricsRequest) returns (NodeMetricsResponse);
 
-    /* lncli: `getchaninfo`
+    /* antcli: `getchaninfo`
     GetChanInfo returns the latest authenticated network announcement for the
     given channel identified by its channel ID: an 8-byte integer which
     uniquely identifies the location of transaction's funding output within the
@@ -358,13 +358,13 @@ service Lightning {
     */
     rpc GetChanInfo (ChanInfoRequest) returns (ChannelEdge);
 
-    /* lncli: `getnodeinfo`
+    /* antcli: `getnodeinfo`
     GetNodeInfo returns the latest advertised, aggregated, and authenticated
     channel information for the specified node identified by its public key.
     */
     rpc GetNodeInfo (NodeInfoRequest) returns (NodeInfo);
 
-    /* lncli: `queryroutes`
+    /* antcli: `queryroutes`
     QueryRoutes attempts to query the daemon's Channel Router for a possible
     route to a target destination capable of carrying a specific amount of
     satoshis. The returned route contains the full details required to craft and
@@ -378,13 +378,13 @@ service Lightning {
     */
     rpc QueryRoutes (QueryRoutesRequest) returns (QueryRoutesResponse);
 
-    /* lncli: `getnetworkinfo`
+    /* antcli: `getnetworkinfo`
     GetNetworkInfo returns some basic stats about the known channel graph from
     the point of view of the node.
     */
     rpc GetNetworkInfo (NetworkInfoRequest) returns (NetworkInfo);
 
-    /* lncli: `stop`
+    /* antcli: `stop`
     StopDaemon will send a shutdown request to the interrupt handler, triggering
     a graceful shutdown of the daemon.
     */
@@ -401,28 +401,28 @@ service Lightning {
     rpc SubscribeChannelGraph (GraphTopologySubscription)
         returns (stream GraphTopologyUpdate);
 
-    /* lncli: `debuglevel`
+    /* antcli: `debuglevel`
     DebugLevel allows a caller to programmatically set the logging verbosity of
-    lnd. The logging can be targeted according to a coarse daemon-wide logging
+    ant. The logging can be targeted according to a coarse daemon-wide logging
     level, or in a granular fashion to specify the logging for a target
     sub-system.
     */
     rpc DebugLevel (DebugLevelRequest) returns (DebugLevelResponse);
 
-    /* lncli: `feereport`
+    /* antcli: `feereport`
     FeeReport allows the caller to obtain a report detailing the current fee
     schedule enforced by the node globally for each channel.
     */
     rpc FeeReport (FeeReportRequest) returns (FeeReportResponse);
 
-    /* lncli: `updatechanpolicy`
+    /* antcli: `updatechanpolicy`
     UpdateChannelPolicy allows the caller to update the fee schedule and
     channel policies for all channels globally, or a particular channel.
     */
     rpc UpdateChannelPolicy (PolicyUpdateRequest)
         returns (PolicyUpdateResponse);
 
-    /* lncli: `fwdinghistory`
+    /* antcli: `fwdinghistory`
     ForwardingHistory allows the caller to query the htlcswitch for a record of
     all HTLCs forwarded within the target time range, and integer offset
     within that time range, for a maximum number of events. If no maximum number
@@ -438,12 +438,12 @@ service Lightning {
     rpc ForwardingHistory (ForwardingHistoryRequest)
         returns (ForwardingHistoryResponse);
 
-    /* lncli: `exportchanbackup`
+    /* antcli: `exportchanbackup`
     ExportChannelBackup attempts to return an encrypted static channel backup
     for the target channel identified by it channel point. The backup is
     encrypted with a key generated from the aezeed seed of the user. The
     returned backup can either be restored using the RestoreChannelBackup
-    method once lnd is running, or via the InitWallet and UnlockWallet methods
+    method once ant is running, or via the InitWallet and UnlockWallet methods
     from the WalletUnlocker service.
     */
     rpc ExportChannelBackup (ExportChannelBackupRequest)
@@ -451,7 +451,7 @@ service Lightning {
 
     /*
     ExportAllChannelBackups returns static channel backups for all existing
-    channels known to lnd. A set of regular singular static channel backups for
+    channels known to ant. A set of regular singular static channel backups for
     each channel are returned. Additionally, a multi-channel backup is returned
     as well, which contains a single encrypted blob containing the backups of
     each channel.
@@ -459,7 +459,7 @@ service Lightning {
     rpc ExportAllChannelBackups (ChanBackupExportRequest)
         returns (ChanBackupSnapshot);
 
-    /* lncli: `verifychanbackup`
+    /* antcli: `verifychanbackup`
     VerifyChanBackup allows a caller to verify the integrity of a channel backup
     snapshot. This method will accept either a packed Single or a packed Multi.
     Specifying both will result in an error.
@@ -467,7 +467,7 @@ service Lightning {
     rpc VerifyChanBackup (ChanBackupSnapshot)
         returns (VerifyChanBackupResponse);
 
-    /* lncli: `restorechanbackup`
+    /* antcli: `restorechanbackup`
     RestoreChannelBackups accepts a set of singular channel backups, or a
     single encrypted multi-chan backup and attempts to recover any funds
     remaining within the channel. If we are able to unpack the backup, then the
@@ -488,27 +488,27 @@ service Lightning {
     rpc SubscribeChannelBackups (ChannelBackupSubscription)
         returns (stream ChanBackupSnapshot);
 
-    /* lncli: `bakemacaroon`
+    /* antcli: `bakemacaroon`
     BakeMacaroon allows the creation of a new macaroon with custom read and
     write permissions. No first-party caveats are added since this can be done
     offline.
     */
     rpc BakeMacaroon (BakeMacaroonRequest) returns (BakeMacaroonResponse);
 
-    /* lncli: `listmacaroonids`
+    /* antcli: `listmacaroonids`
     ListMacaroonIDs returns all root key IDs that are in use.
     */
     rpc ListMacaroonIDs (ListMacaroonIDsRequest)
         returns (ListMacaroonIDsResponse);
 
-    /* lncli: `deletemacaroonid`
+    /* antcli: `deletemacaroonid`
     DeleteMacaroonID deletes the specified macaroon ID and invalidates all
     macaroons derived from that ID.
     */
     rpc DeleteMacaroonID (DeleteMacaroonIDRequest)
         returns (DeleteMacaroonIDResponse);
 
-    /* lncli: `listpermissions`
+    /* antcli: `listpermissions`
     ListPermissions lists all RPC method URIs and their required macaroon
     permissions to access them.
     */
@@ -526,8 +526,8 @@ service Lightning {
 
     /*
     RegisterRPCMiddleware adds a new gRPC middleware to the interceptor chain. A
-    gRPC middleware is software component external to lnd that aims to add
-    additional business logic to lnd by observing/intercepting/validating
+    gRPC middleware is software component external to ant that aims to add
+    additional business logic to ant by observing/intercepting/validating
     incoming gRPC client requests and (if needed) replacing/overwriting outgoing
     messages before they're sent to the client. When registering the middleware
     must identify itself and indicate what custom macaroon caveats it wants to
@@ -541,36 +541,36 @@ service Lightning {
     rpc RegisterRPCMiddleware (stream RPCMiddlewareResponse)
         returns (stream RPCMiddlewareRequest);
 
-    /* lncli: `sendcustom`
+    /* antcli: `sendcustom`
     SendCustomMessage sends a custom peer message.
     */
     rpc SendCustomMessage (SendCustomMessageRequest)
         returns (SendCustomMessageResponse);
 
-    /* lncli: `subscribecustom`
+    /* antcli: `subscribecustom`
     SubscribeCustomMessages subscribes to a stream of incoming custom peer
     messages.
 
-    To include messages with type outside of the custom range (>= 32768) lnd
+    To include messages with type outside of the custom range (>= 32768) ant
     needs to be compiled with  the `dev` build tag, and the message type to
-    override should be specified in lnd's experimental protocol configuration.
+    override should be specified in ant's experimental protocol configuration.
     */
     rpc SubscribeCustomMessages (SubscribeCustomMessagesRequest)
         returns (stream CustomMessage);
 
-    /* lncli: `sendonion`
+    /* antcli: `sendonion`
     SendOnionMessage sends an onion message to a peer.
     */
     rpc SendOnionMessage (SendOnionMessageRequest)
         returns (SendOnionMessageResponse);
 
-    /* lncli: `subscribeonion`
+    /* antcli: `subscribeonion`
     SubscribeOnionMessages subscribes to a stream of incoming onion messages.
     */
     rpc SubscribeOnionMessages (SubscribeOnionMessagesRequest)
         returns (stream OnionMessageUpdate);
 
-    /* lncli: `listaliases`
+    /* antcli: `listaliases`
     ListAliases returns the set of all aliases that have ever existed with
     their confirmed SCID (if it exists) and/or the base SCID (in the case of
     zero conf).
@@ -620,8 +620,8 @@ message SendCustomMessageRequest {
     bytes peer = 1;
 
     // Message type. This value needs to be in the custom range (>= 32768).
-    // To send a type < custom range, lnd needs to be compiled with the `dev`
-    // build tag, and the message type to override should be specified in lnd's
+    // To send a type < custom range, ant needs to be compiled with the `dev`
+    // build tag, and the message type to override should be specified in ant's
     // experimental protocol configuration.
     uint32 type = 2;
 
@@ -674,7 +674,7 @@ message OnionMessageUpdate {
     bytes encrypted_recipient_data = 5;
 
     // Custom onion message tlv records. These are customized fields that are
-    // not defined by LND and cannot be extracted.
+    // not defined by ANT and cannot be extracted.
     map<uint64, bytes> custom_records = 6;
 }
 
@@ -1059,7 +1059,7 @@ message PreviousOutPoint {
     bool is_our_output = 2;
 }
 
-message LightningAddress {
+message AetherAddress {
     // The identity pubkey of the AETHER node.
     string pubkey = 1;
 
@@ -1070,7 +1070,7 @@ message LightningAddress {
 
 enum CoinSelectionStrategy {
     // Use the coin selection strategy defined in the global configuration
-    // (lnd.conf).
+    // (ant.conf).
     STRATEGY_USE_GLOBAL_CONFIG = 0;
 
     // Select the largest available coins first during coin selection.
@@ -1173,7 +1173,7 @@ message SendCoinsRequest {
     int64 sat_per_byte = 5 [deprecated = true];
 
     /*
-    If set, the amount field should be unset. It indicates lnd will send all
+    If set, the amount field should be unset. It indicates ant will send all
     wallet coins or all selected coins to the specified address.
     */
     bool send_all = 6;
@@ -1285,7 +1285,7 @@ message ConnectPeerRequest {
     /*
     AETHER address of the peer to connect to.
     */
-    LightningAddress addr = 1;
+    AetherAddress addr = 1;
 
     /*
     If set, the daemon will attempt to persistently connect to the target
@@ -1358,7 +1358,7 @@ enum CommitmentType {
     keys.
 
     This value is only reported for channels that already exist. It is
-    rejected as an input when opening a channel, since lnd no longer opens
+    rejected as an input when opening a channel, since ant no longer opens
     or accepts channels of this type.
     */
     LEGACY = 1;
@@ -1368,7 +1368,7 @@ enum CommitmentType {
     the remote party does not change each state.
 
     This value is only reported for channels that already exist. It is rejected
-    as an input because lnd no longer opens or accepts channels of this type.
+    as an input because ant no longer opens or accepts channels of this type.
     */
     STATIC_REMOTE_KEY = 2;
 
@@ -1883,7 +1883,7 @@ message Peer {
     /*
     The latest errors received from our peer with timestamps, limited to the 10
     most recent errors. These errors are tracked across peer connections, but
-    are not persisted across lnd restarts. Note that these errors are only
+    are not persisted across ant restarts. Note that these errors are only
     stored for peers that we have channels open with, to prevent peers from
     spamming us with errors at no cost.
     */
@@ -2006,7 +2006,7 @@ enum GraphCacheStatus {
 }
 
 message GetInfoResponse {
-    // The version of the LND software that the node is running.
+    // The version of the ANT software that the node is running.
     string version = 14;
 
     // The SHA1 commit hash that the daemon is compiled with.
@@ -2058,7 +2058,7 @@ message GetInfoResponse {
 
     /*
     A list of active chains the node is connected to. This will only
-    ever contain a single entry since LND will only ever have a single
+    ever contain a single entry since ANT will only ever have a single
     chain backend during its lifetime.
     */
     repeated Chain chains = 16;
@@ -2324,11 +2324,11 @@ message BatchOpenChannel {
     bytes pending_chan_id = 8;
 
     /*
-    The commitment type to request. If UNKNOWN, lnd selects a default from
+    The commitment type to request. If UNKNOWN, ant selects a default from
     both peers' supported features; the selected type is always sent
     explicitly.
 
-    LEGACY and STATIC_REMOTE_KEY are rejected: lnd no longer opens or accepts
+    LEGACY and STATIC_REMOTE_KEY are rejected: ant no longer opens or accepts
     channels of those types. An empty channel type on the wire requests LEGACY,
     so there is no way to ask for either type.
     */
@@ -2502,11 +2502,11 @@ message OpenChannelRequest {
     uint32 max_local_csv = 17;
 
     /*
-    The commitment type to request. If UNKNOWN, lnd selects a default from
+    The commitment type to request. If UNKNOWN, ant selects a default from
     both peers' supported features; the selected type is always sent
     explicitly.
 
-    LEGACY and STATIC_REMOTE_KEY are rejected: lnd no longer opens or accepts
+    LEGACY and STATIC_REMOTE_KEY are rejected: ant no longer opens or accepts
     channels of those types. An empty channel type on the wire requests LEGACY,
     so there is no way to ask for either type.
     */
@@ -2558,7 +2558,7 @@ message OpenChannelRequest {
     uint64 remote_chan_reserve_sat = 25;
 
     /*
-    If set, then lnd will attempt to commit all the coins under control of the
+    If set, then ant will attempt to commit all the coins under control of the
     internal wallet to open the channel, and the LocalFundingAmount field must
     be zero and is ignored.
     */
@@ -2692,7 +2692,7 @@ message FundingShim {
     oneof shim {
         /*
         A channel shim where the channel point was fully constructed outside
-        of lnd's wallet and the transaction might already be published.
+        of ant's wallet and the transaction might already be published.
         */
         ChanPointShim chan_point_shim = 1;
 
@@ -2723,7 +2723,7 @@ message FundingPsbtVerify {
     /*
     Can only be used if the no_publish flag was set to true in the OpenChannel
     call meaning that the caller is solely responsible for publishing the final
-    funding transaction. If skip_finalize is set to true then lnd will not wait
+    funding transaction. If skip_finalize is set to true then ant will not wait
     for a FundingPsbtFinalize state step and instead assumes that a transaction
     with the same TXID as the passed in PSBT will eventually confirm.
     IT IS ABSOLUTELY IMPERATIVE that the TXID of the transaction that is
@@ -2909,7 +2909,7 @@ message PendingChannelsResponse {
         // not imply a channel_announcement has been gossiped. It only becomes
         // public on the network after 6 on‐chain confirmations.
         // See BOLT07 "Routing Gossip":
-        // https://github.com/aether/bolts/blob/master/07-routing-gossip.md
+        // https://github.com/lightning/bolts/blob/master/07-routing-gossip.md
         //
         // ZeroConf channels bypass the pending state entirely: they are marked
         // active immediately upon creation, so they never show up as "pending".
@@ -3223,7 +3223,7 @@ message QueryRoutesRequest {
     The maximum number of satoshis that will be paid as a fee of the payment.
     This value can be represented either as a percentage of the amount being
     sent, or as a fixed amount of the maximum fee the user is willing the pay to
-    send the payment. If not specified, lnd will use a default value of 100%
+    send the payment. If not specified, ant will use a default value of 100%
     fees for small amounts (<=1k sat) or 5% fees for larger amounts.
     */
     FeeLimit fee_limit = 5;
@@ -3258,7 +3258,7 @@ message QueryRoutesRequest {
 
     /*
     An optional maximum total time lock for the route. If the source is empty or
-    ourselves, this should not exceed lnd's `--max-cltv-expiry` setting. If
+    ourselves, this should not exceed ant's `--max-cltv-expiry` setting. If
     zero, then the value of `--max-cltv-expiry` is used as the limit.
     */
     uint32 cltv_limit = 11;
@@ -3553,7 +3553,7 @@ message NodeInfo {
     the graph is directed, a node will also have an incoming edge attached to
     it for each outgoing edge.
     */
-    LightningNode node = 1;
+    AetherNode node = 1;
 
     // The total number of channels for the node.
     uint32 num_channels = 2;
@@ -3571,7 +3571,7 @@ connected to other nodes by one or more channel edges emanating from it. As the
 graph is directed, a node will also have an incoming edge attached to it for
 each outgoing edge.
 */
-message LightningNode {
+message AetherNode {
     uint32 last_update = 1;
     string pub_key = 2;
     string alias = 3;
@@ -3598,7 +3598,7 @@ message RoutingPolicy {
     uint32 last_update = 7;
 
     // Custom channel update tlv records. These are customized fields that are
-    // not defined by LND and cannot be extracted.
+    // not defined by ANT and cannot be extracted.
     map<uint64, bytes> custom_records = 8;
 
     int32 inbound_fee_base_msat = 9;
@@ -3681,8 +3681,8 @@ message ChannelGraphRequest {
 
 // Returns a new instance of the directed channel graph.
 message ChannelGraph {
-    // The list of `LightningNode`s in this channel graph
-    repeated LightningNode nodes = 1;
+    // The list of `AetherNode`s in this channel graph
+    repeated AetherNode nodes = 1;
 
     // The list of `ChannelEdge`s in this channel graph
     repeated ChannelEdge edges = 2;
@@ -4162,9 +4162,9 @@ message Invoice {
     BlindedPathConfig blinded_path_config = 30;
 
     /*
-    Whether lnd committed to releasing the preimage for this ordinary invoice,
+    Whether ant committed to releasing the preimage for this ordinary invoice,
     including when collection later failed. This is derived from the invoice
-    and HTLC states, not from whether lnd knows the preimage. It does not prove
+    and HTLC states, not from whether ant knows the preimage. It does not prove
     the payer received the preimage, and false does not guarantee the secret
     is unknown elsewhere. Clients must not infer preimage privacy from
     CANCELED alone when refunding a counterpart payment or reusing a hash.
@@ -4552,7 +4552,7 @@ message Payment {
     /*
     The creation index of this payment. Each payment can be uniquely identified
     by this index, which may not strictly increment by 1 for payments made in
-    older versions of lnd.
+    older versions of ant.
     */
     uint64 payment_index = 15;
 
@@ -5120,7 +5120,7 @@ message ChanBackupSnapshot {
 
     /*
     A multi-channel backup that covers all open channels currently known to
-    lnd.
+    ant.
     */
     MultiChanBackup multi_chan_backup = 2;
 }
@@ -5173,7 +5173,7 @@ message BakeMacaroonRequest {
     uint64 root_key_id = 2;
 
     /*
-    Informs the RPC on whether to allow external permissions that LND is not
+    Informs the RPC on whether to allow external permissions that ANT is not
     aware of.
     */
     bool allow_external_permissions = 3;
@@ -5392,7 +5392,7 @@ message Op {
 
 message CheckMacPermRequest {
     // The macaroon to check permissions for, serialized in binary format. For
-    // a macaroon to be valid, it must have been issued by lnd, must succeed all
+    // a macaroon to be valid, it must have been issued by ant, must succeed all
     // caveat conditions, and must contain all of the permissions specified in
     // the permissions field.
     bytes macaroon = 1;
@@ -5462,11 +5462,11 @@ message RPCMiddlewareRequest {
     oneof intercept_type {
         /*
         Intercept stream authentication: each new streaming RPC call that is
-        initiated against lnd and contains the middleware's custom macaroon
+        initiated against ant and contains the middleware's custom macaroon
         caveat can be approved or denied based upon the macaroon in the stream
         header. This message will only be sent for streaming RPCs, unary RPCs
         must handle the macaroon authentication in the request interception to
-        avoid an additional message round trip between lnd and the middleware.
+        avoid an additional message round trip between ant and the middleware.
         */
         StreamAuth stream_auth = 4;
 
@@ -5527,7 +5527,7 @@ message MetadataValues {
 message StreamAuth {
     /*
     The full URI (in the format /<rpcpackage>.<ServiceName>/MethodName, for
-    example /lnrpc.Lightning/GetInfo) of the streaming RPC method that was just
+    example /lnrpc.AETHER/GetInfo) of the streaming RPC method that was just
     established.
     */
     string method_full_uri = 1;
@@ -5536,7 +5536,7 @@ message StreamAuth {
 message RPCMessage {
     /*
     The full URI (in the format /<rpcpackage>.<ServiceName>/MethodName, for
-    example /lnrpc.Lightning/GetInfo) of the RPC method the message was sent
+    example /lnrpc.AETHER/GetInfo) of the RPC method the message was sent
     to/from.
     */
     string method_full_uri = 1;
@@ -5549,7 +5549,7 @@ message RPCMessage {
     /*
     The full canonical gRPC name of the message type (in the format
     <rpcpackage>.TypeName, for example lnrpc.GetInfoRequest). In case of an
-    error being returned from lnd, this simply contains the string "error".
+    error being returned from ant, this simply contains the string "error".
     */
     string type_name = 3;
 
@@ -5560,7 +5560,7 @@ message RPCMessage {
     bytes serialized = 4;
 
     /*
-    Indicates that the response from lnd was an error, not a gRPC response. If
+    Indicates that the response from ant was an error, not a gRPC response. If
     this is set to true then the type_name contains the string "error" and
     serialized contains the error string.
     */
@@ -5576,15 +5576,15 @@ message RPCMiddlewareResponse {
     uint64 ref_msg_id = 1;
 
     /*
-    The middleware can only send two types of messages to lnd: The initial
+    The middleware can only send two types of messages to ant: The initial
     registration message that identifies the middleware and after that only
     feedback messages to requests sent to the middleware.
     */
     oneof middleware_message {
         /*
         The registration message identifies the middleware that's being
-        registered in lnd. The registration message must be sent immediately
-        after initiating the RegisterRpcMiddleware stream, otherwise lnd will
+        registered in ant. The registration message must be sent immediately
+        after initiating the RegisterRpcMiddleware stream, otherwise ant will
         time out the attempt and terminate the request. NOTE: The middleware
         will only receive interception messages for requests that contain a
         macaroon with the custom caveat that the middleware declares it is

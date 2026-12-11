@@ -52,8 +52,8 @@ ALICE_MAC=~/.alice/data/chain/bitcoin/regtest/admin.macaroon
 BOB_MAC=~/.bob/data/chain/bitcoin/regtest/admin.macaroon
 ALICE_DIR=~/.alice
 BOB_DIR=~/.bob
-LNCLI_A="antcli --rpcserver=$ALICE_RPC --macaroonpath=$ALICE_MAC --antdir=$ALICE_DIR"
-LNCLI_B="antcli --rpcserver=$BOB_RPC --macaroonpath=$BOB_MAC --antdir=$BOB_DIR"
+ANTCLI_A="antcli --rpcserver=$ALICE_RPC --macaroonpath=$ALICE_MAC --antdir=$ALICE_DIR"
+ANTCLI_B="antcli --rpcserver=$BOB_RPC --macaroonpath=$BOB_MAC --antdir=$BOB_DIR"
 ```
 
 Both nodes must run with at least:
@@ -73,16 +73,16 @@ bitcoin-cli -regtest generatetoaddress 200 $ADDR
 #    (Use your usual two-node regtest setup. The flag matters.)
 
 # 3. Connect Alice to Bob.
-BOB_PUB=$($LNCLI_B getinfo | jq -r '.identity_pubkey')
-$LNCLI_A connect $BOB_PUB@127.0.0.1:9736
+BOB_PUB=$($ANTCLI_B getinfo | jq -r '.identity_pubkey')
+$ANTCLI_A connect $BOB_PUB@127.0.0.1:9736
 
 # 4. Fund Alice's on-chain wallet.
-ALICE_ADDR=$($LNCLI_A newaddress p2tr | jq -r '.address')
+ALICE_ADDR=$($ANTCLI_A newaddress p2tr | jq -r '.address')
 bitcoin-cli -regtest sendtoaddress $ALICE_ADDR 1
 bitcoin-cli -regtest generatetoaddress 6 $ADDR
 
 # Setup verification:
-$LNCLI_A walletbalance | jq '.confirmed_balance'
+$ANTCLI_A walletbalance | jq '.confirmed_balance'
 # Expected: "100000000" (1 BTC in sats)
 ```
 
@@ -95,7 +95,7 @@ reports `SIMPLE_TAPROOT_FINAL` as its commitment type.
 
 **Steps:**
 ```bash
-$LNCLI_A openchannel \
+$ANTCLI_A openchannel \
     --node_key=$BOB_PUB \
     --local_amt=5000000 \
     --channel_type=taproot-final
@@ -111,7 +111,7 @@ bitcoin-cli -regtest generatetoaddress 6 $ADDR
 
 **Pass/Fail signal:**
 ```bash
-$LNCLI_A listchannels | \
+$ANTCLI_A listchannels | \
     jq '.channels[] | select(.remote_pubkey=="'$BOB_PUB'") | .commitment_type'
 ```
 - **PASS** if the output is `"SIMPLE_TAPROOT_FINAL"`.
@@ -130,9 +130,9 @@ negotiated channel type instead of peer feature bits.
 **Steps:**
 ```bash
 # With the S1 channel up, disconnect and reconnect Bob.
-$LNCLI_A disconnect $BOB_PUB
+$ANTCLI_A disconnect $BOB_PUB
 sleep 2
-$LNCLI_A connect $BOB_PUB@127.0.0.1:9736
+$ANTCLI_A connect $BOB_PUB@127.0.0.1:9736
 sleep 3
 ```
 
@@ -143,7 +143,7 @@ sleep 3
 
 **Pass/Fail signal:**
 ```bash
-$LNCLI_A listchannels | \
+$ANTCLI_A listchannels | \
     jq '.channels[] | select(.remote_pubkey=="'$BOB_PUB'") | .active'
 ```
 - **PASS** if the output is `true`.
@@ -160,13 +160,13 @@ $LNCLI_A listchannels | \
 
 **Steps:**
 ```bash
-INV=$($LNCLI_B addinvoice --amt=10000 | jq -r '.payment_request')
-$LNCLI_A payinvoice --force $INV
+INV=$($ANTCLI_B addinvoice --amt=10000 | jq -r '.payment_request')
+$ANTCLI_A payinvoice --force $INV
 ```
 
 **Pass/Fail signal:**
 ```bash
-$LNCLI_A listpayments | jq '.payments[-1].status'
+$ANTCLI_A listpayments | jq '.payments[-1].status'
 ```
 - **PASS** if the output is `"SUCCEEDED"`.
 - **FAIL** otherwise (in particular `"IN_FLIGHT"` for more than ~10s
@@ -212,9 +212,9 @@ coop-close is covered separately in
 
 **Steps:**
 ```bash
-CP=$($LNCLI_A listchannels | \
+CP=$($ANTCLI_A listchannels | \
     jq -r '.channels[] | select(.remote_pubkey=="'$BOB_PUB'") | .channel_point')
-$LNCLI_A closechannel --funding_txid=${CP%:*} --output_index=${CP##*:}
+$ANTCLI_A closechannel --funding_txid=${CP%:*} --output_index=${CP##*:}
 bitcoin-cli -regtest generatetoaddress 6 $ADDR
 ```
 

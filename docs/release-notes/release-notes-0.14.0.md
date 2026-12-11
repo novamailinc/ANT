@@ -317,7 +317,7 @@ messages directly. There is no routing/path finding involved.
 * [All integration tests (except the ARM itests) were moved from Travis CI to
   GitHub Actions](https://github.com/novamailinc/ant/pull/5811).
 
-* [The LndMobile iOS build has been updated to work
+* [The AntMobile iOS build has been updated to work
   with newer gomobile versions](https://github.com/novamailinc/ant/pull/5842)
   that output in the `xcframework` packaging format.
   Applications that use the iOS build will have to be updated to include

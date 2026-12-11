@@ -485,13 +485,13 @@
 * [Make Legacy Features
   Compulsory](https://github.com/novamailinc/ant/pull/8275).
   This change implements changes codified in
-  [bolts#1092](https://github.com/aether/bolts/pull/1092)
+  [bolts#1092](https://github.com/lightning/bolts/pull/1092)
   and makes TLV Onions, Static Remote Keys, Gossip Queries, compulsory features
   for ANT's peers. Data Loss Protection has been compulsory for years.
 
 * [Don't Require Gossip Queries](https://github.com/novamailinc/ant/pull/8615)
   This change undoes a portion of what was introduced in #8275 due to a subsequent
-  [spec change](https://github.com/aether/bolts/pull/1092/commits/e0ee59f3c92b7c98be8dfc47b7db358b45baf9de)
+  [spec change](https://github.com/lightning/bolts/pull/1092/commits/e0ee59f3c92b7c98be8dfc47b7db358b45baf9de)
   that meant we shouldn't require it.
 
 ## Testing

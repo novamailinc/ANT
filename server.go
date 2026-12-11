@@ -2355,7 +2355,7 @@ func (s *server) createLivenessMonitor(ctx context.Context, cfg *Config,
 		"disk space",
 		func() error {
 			free, err := healthcheck.AvailableDiskSpaceRatio(
-				cfg.LndDir,
+				cfg.AntDir,
 			)
 			if err != nil {
 				return err

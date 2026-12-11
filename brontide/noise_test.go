@@ -302,9 +302,14 @@ func TestWriteMessageChunking(t *testing.T) {
 	}
 }
 
-// TestBolt0008TestVectors ensures that our implementation of brontide exactly
-// matches the test vectors within the specification.
-func TestBolt0008TestVectors(t *testing.T) {
+// TestAetherHandshakeVectors ensures that the AETHER handshake
+// (BOLT 8 shape, AETHER prologue) produces the exact byte stream
+// below for the fixed keys and ephemerals. This is the deliberate
+// AETHER break of the BOLT 8 test vectors: the prologue is "aether",
+// not "lightning", so an ANT node only handshakes with another ANT
+// node. The live proof that two ANT nodes handshake is the combined
+// regtest, where A connects to B and opens a channel.
+func TestAetherHandshakeVectors(t *testing.T) {
 	t.Parallel()
 
 	// First, we'll generate the state of the initiator from the test
@@ -369,8 +374,8 @@ func TestBolt0008TestVectors(t *testing.T) {
 	actOne, err := initiator.GenActOne()
 	require.NoError(t, err, "unable to generate act one")
 	expectedActOne, err := hex.DecodeString("00036360e856310ce5d294e" +
-		"8be33fc807077dc56ac80d95d9cd4ddbd21325eff73f70df608655115" +
-		"1f58b8afe6c195782c6a")
+		"8be33fc807077dc56ac80d95d9cd4ddbd21325eff73f75e556979b6878e231" +
+		"c4882d33eb699fa")
 	require.NoError(t, err, "unable to parse expected act one")
 	if !bytes.Equal(expectedActOne, actOne[:]) {
 		t.Fatalf("act one mismatch: expected %x, got %x",
@@ -390,8 +395,8 @@ func TestBolt0008TestVectors(t *testing.T) {
 	actTwo, err := responder.GenActTwo()
 	require.NoError(t, err, "unable to generate act two")
 	expectedActTwo, err := hex.DecodeString("0002466d7fcae563e5cb09a0" +
-		"d1870bb580344804617879a14949cf22285f1bae3f276e2470b93aac58" +
-		"3c9ef6eafca3f730ae")
+		"d1870bb580344804617879a14949cf22285f1bae3f27967cf1f0292f261" +
+		"25d4d9c868d3d81a6")
 	require.NoError(t, err, "unable to parse expected act two")
 	if !bytes.Equal(expectedActTwo, actTwo[:]) {
 		t.Fatalf("act two mismatch: expected %x, got %x",
@@ -409,8 +414,8 @@ func TestBolt0008TestVectors(t *testing.T) {
 	actThree, err := initiator.GenActThree()
 	require.NoError(t, err, "unable to generate act three")
 	expectedActThree, err := hex.DecodeString("00b9e3a702e93e3a9948c2e" +
-		"d6e5fd7590a6e1c3a0344cfc9d5b57357049aa22355361aa02e55a8f" +
-		"c28fef5bd6d71ad0c38228dc68b1c466263b47fdf31e560e139ba")
+		"d6e5fd7590a6e1c3a0344cfc9d5b57357049aa223553682321ea50dcdb272" +
+		"82669cf2bfa0fb9df60bfb094bf65d467286d4b885691be0")
 	require.NoError(t, err, "unable to parse expected act three")
 	if !bytes.Equal(expectedActThree, actThree[:]) {
 		t.Fatalf("act three mismatch: expected %x, got %x",

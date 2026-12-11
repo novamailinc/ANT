@@ -31,7 +31,7 @@ const (
 type HarnessRPC struct {
 	*testing.T
 
-	LN               lnrpc.AetherClient
+	LN               lnrpc.AETHERClient
 	WalletUnlocker   lnrpc.WalletUnlockerClient
 	Invoice          invoicesrpc.InvoicesClient
 	Signer           signrpc.SignerClient
@@ -64,7 +64,7 @@ func NewHarnessRPC(ctxt context.Context, t *testing.T, c *grpc.ClientConn,
 
 	h := &HarnessRPC{
 		T:                t,
-		LN:               lnrpc.NewAetherClient(c),
+		LN:               lnrpc.NewAETHERClient(c),
 		Invoice:          invoicesrpc.NewInvoicesClient(c),
 		Router:           routerrpc.NewRouterClient(c),
 		WalletKit:        walletrpc.NewWalletKitClient(c),

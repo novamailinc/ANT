@@ -536,7 +536,7 @@ func (w *WalletKit) LeaseOutput(ctx context.Context,
 
 	// Don't allow our internal ID to be used externally for locking. Only
 	// unlocking is allowed.
-	if lockID == chanfunding.LndInternalLockID {
+	if lockID == chanfunding.AntInternalLockID {
 		return nil, errors.New("reserved id cannot be used")
 	}
 
@@ -1802,7 +1802,7 @@ func (w *WalletKit) FundPsbt(_ context.Context,
 		case *customLockID == (wtxmgr.LockID{}):
 			return nil, errZeroCustomLockID
 
-		case *customLockID == chanfunding.LndInternalLockID:
+		case *customLockID == chanfunding.AntInternalLockID:
 			return nil, errReservedCustomLockID
 		}
 	}

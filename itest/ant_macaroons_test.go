@@ -45,7 +45,7 @@ func testMacaroonAuthentication(ht *lntest.HarnessTest) {
 			conn, err := testNode.ConnectRPCWithMacaroon(nil)
 			require.NoError(t, err)
 			defer func() { _ = conn.Close() }()
-			client := lnrpc.NewAetherClient(conn)
+			client := lnrpc.NewAETHERClient(conn)
 			_, err = client.GetInfo(ctxt, infoReq)
 			require.Error(t, err)
 			require.Contains(t, err.Error(), "expected 1 macaroon")
@@ -198,10 +198,10 @@ func testMacaroonAuthentication(ht *lntest.HarnessTest) {
 			req := &lnrpc.BakeMacaroonRequest{
 				Permissions: []*lnrpc.MacaroonPermission{{
 					Entity: entity,
-					Action: "/lnrpc.Lightning/GetInfo",
+					Action: "/lnrpc.AETHER/GetInfo",
 				}, {
 					Entity: entity,
-					Action: "/lnrpc.Lightning/List" +
+					Action: "/lnrpc.AETHER/List" +
 						"Permissions",
 				}},
 			}
@@ -333,7 +333,7 @@ func testMacaroonAuthentication(ht *lntest.HarnessTest) {
 			macBytes, err := mac.MarshalBinary()
 			require.NoError(t, err)
 
-			rpcURI := "/lnrpc.Lightning/BakeMacaroon"
+			rpcURI := "/lnrpc.AETHER/BakeMacaroon"
 			checkReq := &lnrpc.CheckMacPermRequest{
 				Macaroon:                        macBytes,
 				FullMethod:                      rpcURI,
@@ -411,13 +411,13 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 	testCases := []struct {
 		name string
 		run  func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient)
+			adminClient lnrpc.AETHERClient)
 	}{{
 		// First test: when the permission list is empty in the request,
 		// an error should be returned.
 		name: "no permission list",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			req := &lnrpc.BakeMacaroonRequest{}
 			_, err := adminClient.BakeMacaroon(ctxt, req)
@@ -432,7 +432,7 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 		// valid, an error should be returned.
 		name: "invalid permission list",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			req := &lnrpc.BakeMacaroonRequest{
 				Permissions: []*lnrpc.MacaroonPermission{{
@@ -451,7 +451,7 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 		// valid, an error should be returned.
 		name: "invalid permission entity",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			req := &lnrpc.BakeMacaroonRequest{
 				Permissions: []*lnrpc.MacaroonPermission{{
@@ -470,7 +470,7 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 		// default root keyID is used.
 		name: "default root key ID",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			req := &lnrpc.BakeMacaroonRequest{
 				Permissions: []*lnrpc.MacaroonPermission{{
@@ -490,7 +490,7 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 		// Fifth test: create a macaroon use a non-default root key ID.
 		name: "custom root key ID",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			rootKeyID := uint64(4200)
 			req := &lnrpc.BakeMacaroonRequest{
@@ -523,7 +523,7 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 		// a macaroon.
 		name: "custom macaroon permissions",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			rootKeyID := uint64(4200)
 			req := &lnrpc.BakeMacaroonRequest{
@@ -568,7 +568,7 @@ func testBakeMacaroon(ht *lntest.HarnessTest) {
 		// that ANT is not familiar with.
 		name: "allow external macaroon permissions",
 		run: func(ctxt context.Context, t *testing.T,
-			adminClient lnrpc.AetherClient) {
+			adminClient lnrpc.AETHERClient) {
 
 			// We'll try permissions from Pool to test that the
 			// allow_external_permissions flag properly allows it.
@@ -754,7 +754,7 @@ func testStatelessInit(ht *lntest.HarnessTest) {
 	conn, err := carol.ConnectRPCWithMacaroon(adminMac)
 	require.NoError(ht, err)
 	defer conn.Close()
-	adminMacClient := lnrpc.NewAetherClient(conn)
+	adminMacClient := lnrpc.NewAETHERClient(conn)
 	ctxt, cancel := context.WithTimeout(ht.Context(), defaultTimeout)
 	defer cancel()
 	res, err := adminMacClient.NewAddress(ctxt, newAddrReq)
@@ -795,7 +795,7 @@ func testStatelessInit(ht *lntest.HarnessTest) {
 	conn2, err := carol.ConnectRPCWithMacaroon(adminMac)
 	require.NoError(ht, err)
 	defer conn2.Close()
-	adminMacClient = lnrpc.NewAetherClient(conn2)
+	adminMacClient = lnrpc.NewAETHERClient(conn2)
 
 	// Changing the password takes a while, so we use the default timeout
 	// of 30 seconds to wait for the connection to be ready.
@@ -823,7 +823,7 @@ func readMacaroonFromHex(macHex string) (*macaroon.Macaroon, error) {
 }
 
 func macaroonClient(t *testing.T, testNode *node.HarnessNode,
-	mac *macaroon.Macaroon) (func(), lnrpc.AetherClient) {
+	mac *macaroon.Macaroon) (func(), lnrpc.AETHERClient) {
 
 	t.Helper()
 
@@ -834,5 +834,5 @@ func macaroonClient(t *testing.T, testNode *node.HarnessNode,
 		err := conn.Close()
 		require.NoError(t, err, "close")
 	}
-	return cleanup, lnrpc.NewAetherClient(conn)
+	return cleanup, lnrpc.NewAETHERClient(conn)
 }

@@ -68,7 +68,7 @@ checking on the RC.
 ```bash
 # Drive some forwards through Alice (need a 3-node setup).
 # Wait a bit, then query forwarding history.
-$LNCLI_A fwdinghistory | jq '.forwarding_events | length' > /tmp/fwd-pre.txt
+$ANTCLI_A fwdinghistory | jq '.forwarding_events | length' > /tmp/fwd-pre.txt
 
 # Capture a timestamp at least 1h in the past.
 CUTOFF_OK=$(date -d '2 hours ago' +%s)         # GNU date
@@ -126,15 +126,15 @@ naming a spent or non-existent UTXO errors cleanly.
 **Steps:**
 ```bash
 # Pick two confirmed UTXOs on Alice.
-$LNCLI_A listunspent --min_confs=1 | jq '.utxos[] | .outpoint'
+$ANTCLI_A listunspent --min_confs=1 | jq '.utxos[] | .outpoint'
 
 # Estimate fee using --utxos.
-$LNCLI_A estimatefee --conf_target=6 \
+$ANTCLI_A estimatefee --conf_target=6 \
     --utxos="$UTXO1" --utxos="$UTXO2" \
     --addr_to_amount='{"<ADDR>": 50000}'
 
 # Try a bogus UTXO.
-$LNCLI_A estimatefee --conf_target=6 \
+$ANTCLI_A estimatefee --conf_target=6 \
     --utxos="0000000000000000000000000000000000000000000000000000000000000000:0" \
     --addr_to_amount='{"<ADDR>": 50000}'
 echo $?

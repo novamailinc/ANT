@@ -722,9 +722,9 @@ func TestSupportsPartialPolicyUpdate(t *testing.T) {
 	}
 }
 
-// getInfoClient is a AetherClient whose GetInfo returns a fixed result.
+// getInfoClient is a AETHERClient whose GetInfo returns a fixed result.
 type getInfoClient struct {
-	lnrpc.AetherClient
+	lnrpc.AETHERClient
 
 	info  *lnrpc.GetInfoResponse
 	err   error

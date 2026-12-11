@@ -163,12 +163,12 @@ func (p *preimageBeacon) LookupPreimage(
 	// Otherwise, we'll perform a final check using the witness cache.
 	preimage, err := p.wCache.LookupSha256Witness(payHash)
 	if errors.Is(err, channeldb.ErrNoWitnesses) {
-		ltndLog.Debugf("No witness for payment %v", payHash)
+		antLog.Debugf("No witness for payment %v", payHash)
 		return lntypes.Preimage{}, false
 	}
 
 	if err != nil {
-		ltndLog.Errorf("Unable to lookup witness: %v", err)
+		antLog.Errorf("Unable to lookup witness: %v", err)
 		return lntypes.Preimage{}, false
 	}
 

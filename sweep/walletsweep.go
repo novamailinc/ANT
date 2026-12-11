@@ -242,7 +242,7 @@ func CraftSweepAllTx(feeRate, maxFeeRate chainfee.SatPerKWeight,
 			// Log the error but continue since we're already
 			// handling an error.
 			err := outputLeaser.ReleaseOutput(
-				chanfunding.LndInternalLockID, utxo.OutPoint,
+				chanfunding.AntInternalLockID, utxo.OutPoint,
 			)
 			if err != nil {
 				log.Warnf("Failed to release UTXO %s (%v))",
@@ -288,7 +288,7 @@ func CraftSweepAllTx(feeRate, maxFeeRate chainfee.SatPerKWeight,
 				utxo.OutPoint)
 
 			_, err = outputLeaser.LeaseOutput(
-				chanfunding.LndInternalLockID, utxo.OutPoint,
+				chanfunding.AntInternalLockID, utxo.OutPoint,
 				chanfunding.DefaultLockDuration,
 			)
 			if err != nil {

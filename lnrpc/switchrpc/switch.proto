@@ -2,9 +2,9 @@ syntax = "proto3";
 
 package switchrpc;
 
-import "lightning.proto";
+import "aether.proto";
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/switchrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/switchrpc";
 
 // Switch is a service that offers advanced interaction with the HTLC fowarding
 // subsystem of the daemon.

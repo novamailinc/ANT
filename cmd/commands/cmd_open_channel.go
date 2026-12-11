@@ -525,7 +525,7 @@ func openChannel(ctx *cli.Context) error {
 //	|  |-------channel open------------->|
 //	|                                    |
 func openChannelPsbt(rpcCtx context.Context, ctx *cli.Context,
-	client lnrpc.AetherClient,
+	client lnrpc.AETHERClient,
 	req *lnrpc.OpenChannelRequest) error {
 
 	var (

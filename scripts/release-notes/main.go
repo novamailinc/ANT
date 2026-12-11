@@ -24,7 +24,7 @@ var (
 	tagPattern      = regexp.MustCompile(`^v(\d+)\.(\d+)\.(\d+)-beta$`)
 	fragmentPattern = regexp.MustCompile(`^(\d+)\.md$`)
 	headingPattern  = regexp.MustCompile(`^#+ `)
-	prLinkPattern   = regexp.MustCompile(`lightningnetwork/lnd/pull/(\d+)`)
+	prLinkPattern   = regexp.MustCompile(`aethernetwork/ant/pull/(\d+)`)
 
 	// errTextBeforeHeading is returned for a fragment that doesn't start
 	// with a heading.

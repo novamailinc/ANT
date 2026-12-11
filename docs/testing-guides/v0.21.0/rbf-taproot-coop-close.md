@@ -63,19 +63,19 @@ Shell variables: same as
 ```bash
 # 1. With both nodes started under the prerequisites, open a
 #    production taproot channel from Alice to Bob.
-$LNCLI_A openchannel \
+$ANTCLI_A openchannel \
     --node_key=$BOB_PUB \
     --local_amt=5000000 \
     --channel_type=taproot-final
 
 bitcoin-cli -regtest generatetoaddress 6 $ADDR
 
-CP=$($LNCLI_A listchannels | \
+CP=$($ANTCLI_A listchannels | \
     jq -r '.channels[] | select(.remote_pubkey=="'$BOB_PUB'") | .channel_point')
 echo "channel_point=$CP"
 
 # Setup verification:
-$LNCLI_A listchannels | \
+$ANTCLI_A listchannels | \
     jq '.channels[] | select(.remote_pubkey=="'$BOB_PUB'") | .commitment_type'
 # Expected: "SIMPLE_TAPROOT_FINAL"
 ```
@@ -91,7 +91,7 @@ partial signatures and a valid closing tx in the mempool.
 **Steps:**
 ```bash
 # Stop generating blocks; we want the close tx to sit in mempool.
-$LNCLI_A closechannel \
+$ANTCLI_A closechannel \
     --funding_txid=${CP%:*} --output_index=${CP##*:} \
     --sat_per_vbyte=2 \
     --max_fee_rate=200 &
@@ -125,7 +125,7 @@ TXID1=$(bitcoin-cli -regtest getrawmempool | jq -r '.[0]')
 FEE1=$(bitcoin-cli -regtest getmempoolentry $TXID1 | jq -r '.fees.base')
 
 # Trigger a second round at a higher fee rate.
-$LNCLI_A closechannel \
+$ANTCLI_A closechannel \
     --funding_txid=${CP%:*} --output_index=${CP##*:} \
     --sat_per_vbyte=10 \
     --max_fee_rate=200 &
@@ -155,7 +155,7 @@ FEE2=$(bitcoin-cli -regtest getmempoolentry $TXID2 | jq -r '.fees.base')
 ```bash
 bitcoin-cli -regtest generatetoaddress 6 $ADDR
 sleep 2
-$LNCLI_A listchannels | \
+$ANTCLI_A listchannels | \
     jq '.channels[] | select(.remote_pubkey=="'$BOB_PUB'")' | jq length
 ```
 

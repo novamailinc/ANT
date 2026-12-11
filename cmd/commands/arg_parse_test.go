@@ -94,11 +94,11 @@ var stripPrefixTests = []struct {
 	expected string
 }{
 	{
-		"lightning:ln123",
+		"aether:ln123",
 		"ln123",
 	},
 	{
-		"lightning: ln123",
+		"aether: ln123",
 		"ln123",
 	},
 	{

@@ -258,7 +258,7 @@ func TestLockInputsRollbackOnFetchFailure(t *testing.T) {
 	}{
 		{
 			name:       "internal lock ID",
-			expectedID: chanfunding.LndInternalLockID,
+			expectedID: chanfunding.AntInternalLockID,
 		},
 		{
 			name:       "custom lock ID",

@@ -184,7 +184,7 @@ func testPaymentMigration(ht *lntest.HarnessTest) {
 	// Verify that Alice can no longer start without --db.use-native-sql
 	// now that the tombstone has been set.
 	alice.SetExtraArgs(nil)
-	require.NoError(ht, alice.StartLndCmd(ht.Context()))
+	require.NoError(ht, alice.StartAntCmd(ht.Context()))
 	require.Error(ht, alice.WaitForProcessExit())
 
 	// Start Alice again so the harness can clean up properly.

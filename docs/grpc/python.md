@@ -23,10 +23,10 @@ file in Python before you can use it to communicate with ant.
     ```
 
 4. Copy the ant aether.proto file (you'll find this at
-  [lnrpc/lightning.proto](https://github.com/novamailinc/ant/blob/master/lnrpc/lightning.proto))
+  [lnrpc/aether.proto](https://github.com/novamailinc/ant/blob/master/lnrpc/aether.proto))
   or just download it
     ```shell
-    ant $  curl -o aether.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/lightning.proto
+    ant $  curl -o aether.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/aether.proto
     ```
 5. Compile the proto file
     ```shell

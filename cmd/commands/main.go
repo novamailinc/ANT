@@ -1,6 +1,6 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
-// Copyright (C) 2015-2024 The Lightning Network Developers
+// Copyright (C) 2015-2024 The AETHER NETWORK Developers
 
 package commands
 
@@ -37,23 +37,23 @@ const (
 	defaultRPCPort          = "11009"
 	defaultRPCHostPort      = "localhost:" + defaultRPCPort
 
-	envVarRPCServer       = "LNCLI_RPCSERVER"
-	envVarLNDDir          = "LNCLI_LNDDIR"
-	envVarSOCKSProxy      = "LNCLI_SOCKSPROXY"
-	envVarTLSCertPath     = "LNCLI_TLSCERTPATH"
-	envVarChain           = "LNCLI_CHAIN"
-	envVarNetwork         = "LNCLI_NETWORK"
-	envVarMacaroonPath    = "LNCLI_MACAROONPATH"
-	envVarMacaroonTimeout = "LNCLI_MACAROONTIMEOUT"
-	envVarMacaroonIP      = "LNCLI_MACAROONIP"
-	envVarProfile         = "LNCLI_PROFILE"
-	envVarMacFromJar      = "LNCLI_MACFROMJAR"
+	envVarRPCServer       = "ANTCLI_RPCSERVER"
+	envVarLNDDir          = "ANTCLI_LNDDIR"
+	envVarSOCKSProxy      = "ANTCLI_SOCKSPROXY"
+	envVarTLSCertPath     = "ANTCLI_TLSCERTPATH"
+	envVarChain           = "ANTCLI_CHAIN"
+	envVarNetwork         = "ANTCLI_NETWORK"
+	envVarMacaroonPath    = "ANTCLI_MACAROONPATH"
+	envVarMacaroonTimeout = "ANTCLI_MACAROONTIMEOUT"
+	envVarMacaroonIP      = "ANTCLI_MACAROONIP"
+	envVarProfile         = "ANTCLI_PROFILE"
+	envVarMacFromJar      = "ANTCLI_MACFROMJAR"
 )
 
 var (
-	DefaultLndDir      = btcutil.AppDataDir("ant", false)
+	DefaultAntDir      = btcutil.AppDataDir("ant", false)
 	defaultTLSCertPath = filepath.Join(
-		DefaultLndDir, defaultTLSCertFilename,
+		DefaultAntDir, defaultTLSCertFilename,
 	)
 
 	// maxMsgRecvSize is the largest message our client will receive. We
@@ -88,14 +88,14 @@ func getStateServiceClient(ctx *cli.Context) (lnrpc.StateClient, func()) {
 	return lnrpc.NewStateClient(conn), cleanUp
 }
 
-func getClient(ctx *cli.Context) (lnrpc.AetherClient, func()) {
+func getClient(ctx *cli.Context) (lnrpc.AETHERClient, func()) {
 	conn := getClientConn(ctx, false)
 
 	cleanUp := func() {
 		conn.Close()
 	}
 
-	return lnrpc.NewAetherClient(conn), cleanUp
+	return lnrpc.NewAETHERClient(conn), cleanUp
 }
 
 func getClientConn(ctx *cli.Context, skipMacaroons bool) *grpc.ClientConn {
@@ -321,7 +321,7 @@ func extractPathArgs(ctx *cli.Context) (string, string, error) {
 	// override their paths so they can be found within the custom ant
 	// directory set. This allows us to set a custom ant directory, along
 	// with custom paths to the TLS cert and macaroon file.
-	if antDir != DefaultLndDir {
+	if antDir != DefaultAntDir {
 		tlsCertPath = filepath.Join(antDir, defaultTLSCertFilename)
 	}
 
@@ -359,7 +359,7 @@ func Main() {
 		},
 		cli.StringFlag{
 			Name:      "antdir",
-			Value:     DefaultLndDir,
+			Value:     DefaultAntDir,
 			Usage:     "The path to ant's base directory.",
 			TakesFile: true,
 			EnvVar:    envVarLNDDir,

@@ -97,7 +97,7 @@ func Start(extraArgs string, rpcReady Callback) {
 	// the mobile APIs, such that the grpc server will use it.
 	cfg := ant.ListenerCfg{
 		RPCListeners: []*ant.ListenerWithSignal{{
-			Listener: lightningLis,
+			Listener: aetherLis,
 			Ready:    rpcListening,
 		}},
 	}

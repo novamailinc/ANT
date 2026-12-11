@@ -468,7 +468,7 @@ func runSignVerifyMessage(ht *lntest.HarnessTest, alice *node.HarnessNode) {
 	require.True(ht, verifyResp.Valid, "failed to verify message")
 
 	// Now let's try signing and verifying a tagged hash.
-	tag := []byte("lightninginvoice_requestsignature")
+	tag := []byte("aetherinvoice_requestsignature")
 
 	signMsgReq = &signrpc.SignMessageReq{
 		Msg:        aliceMsg,

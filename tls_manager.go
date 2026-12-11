@@ -292,7 +292,7 @@ func (t *TLSManager) ensureEncryption(keyRing keychain.SecretKeyRing) error {
 	if !t.cfg.TLSEncryptKey && !bytes.HasPrefix(keyBytes,
 		privateKeyPrefix) {
 
-		ltndLog.Errorf("The TLS private key is encrypted on disk.")
+		antLog.Errorf("The TLS private key is encrypted on disk.")
 
 		return errors.New("the TLS key is encrypted but the " +
 			"--tlsencryptkey flag is not passed. Please either " +
@@ -351,7 +351,7 @@ func (t *TLSManager) maintainCert(
 		return nil, nil
 	}
 
-	ltndLog.Info("TLS certificate is expired or outdated, " +
+	antLog.Info("TLS certificate is expired or outdated, " +
 		"generating a new one")
 
 	err = os.Remove(t.cfg.TLSCertPath)
@@ -403,7 +403,7 @@ func (t *TLSManager) setUpLetsEncrypt(certData *tls.Certificate,
 		return cleanUp
 	}
 
-	ltndLog.Infof("Using Let's Encrypt certificate for domain %v",
+	antLog.Infof("Using Let's Encrypt certificate for domain %v",
 		t.cfg.LetsEncryptDomain)
 
 	manager := autocert.Manager{
@@ -423,22 +423,22 @@ func (t *TLSManager) setUpLetsEncrypt(certData *tls.Certificate,
 	cleanUp = func() {
 		err := srv.Shutdown(context.Background())
 		if err != nil {
-			ltndLog.Errorf("Autocert listener shutdown "+
+			antLog.Errorf("Autocert listener shutdown "+
 				" error: %v", err)
 
 			return
 		}
 		<-shutdownCompleted
-		ltndLog.Infof("Autocert challenge listener stopped")
+		antLog.Infof("Autocert challenge listener stopped")
 	}
 
 	go func() {
-		ltndLog.Infof("Autocert challenge listener started "+
+		antLog.Infof("Autocert challenge listener started "+
 			"at %v", t.cfg.LetsEncryptListen)
 
 		err := srv.ListenAndServe()
 		if err != http.ErrServerClosed {
-			ltndLog.Errorf("autocert http: %v", err)
+			antLog.Errorf("autocert http: %v", err)
 		}
 		close(shutdownCompleted)
 	}()
@@ -448,7 +448,7 @@ func (t *TLSManager) setUpLetsEncrypt(certData *tls.Certificate,
 
 		lecert, err := manager.GetCertificate(h)
 		if err != nil {
-			ltndLog.Errorf("GetCertificate: %v", err)
+			antLog.Errorf("GetCertificate: %v", err)
 			return certData, nil
 		}
 
@@ -535,7 +535,7 @@ func (t *TLSManager) LoadPermanentCertificate(
 	tmpCertPath := t.cfg.TLSCertPath + ".tmp"
 	err := os.Remove(tmpCertPath)
 	if err != nil {
-		ltndLog.Warn("Unable to delete temp cert at %v",
+		antLog.Warn("Unable to delete temp cert at %v",
 			tmpCertPath)
 	}
 

@@ -52,3 +52,6 @@ Verification live after the push: 1 list_commits on main returns head a91d928443
 URL is https://github.com/novamailinc/ANT, commit URL is https://github.com/novamailinc/ANT/commit/a91d928443e1d5b13bc9c5b776bef96f5aa5b3db.
 Push script and logs are kept outside the pushed tree at ~/workspace/ant_push_deep/push_ant_deep.py, push.log, state.json, inventory.json, verify_deep.py, verify.json.
 Note: the version of this file on GitHub at the main commit above is the version before this section was completed. This section is pushed as a followup commit, see section 11.
+
+11 Followup commit for this evidence file, Dec 11 2026
+The evidence file with section 10 was pushed as one small followup commit using base_tree, so only this file changed. New commit bed021c052ae46cae6ee5099b1f2cd4bcd696fc1, message ANT deep audit push evidence, parent a91d928443e1d5b13bc9c5b776bef96f5aa5b3db, created Dec 11 2026 10:57 UTC. Main ref updated to the new commit, HTTP 200. This section 11 was written after the followup push, so it exists only in the local copy of this file. The copy on GitHub ends at section 10. Both commit hashes for the deep audit push are a91d928443e1d5b13bc9c5b776bef96f5aa5b3db for the tree and bed021c052ae46cae6ee5099b1f2cd4bcd696fc1 for this evidence file.

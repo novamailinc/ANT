@@ -52,7 +52,7 @@
   contain more than one payment hash (`p`) field, including duplicate fields
   with unsupported lengths. This is stricter than the current BOLT 11 text,
   which tells a reader to use the first `p` field; the change is motivated by
-  [aether/bolts#1357](https://github.com/aether/bolts/pull/1357), and
+  [lightning/bolts#1357](https://github.com/lightning/bolts/pull/1357), and
   is an interop consideration for any wallet emitting such invoices.
 
 * Breach retributions built from [legacy revocation log entries now skip
@@ -87,7 +87,7 @@
 * ant [no longer opens or
   accepts](https://github.com/novamailinc/ant/pull/11212) new channels
   using the legacy commitment type, which was
-  [removed](https://github.com/aether/bolts/commit/91f4bd2383cc2fc7a0a43b697e209f9eb9f5183c)
+  [removed](https://github.com/lightning/bolts/commit/91f4bd2383cc2fc7a0a43b697e209f9eb9f5183c)
   from the spec in 2024. Its tweaked `to_remote` output is why funds in such a
   channel cannot be recovered unilaterally after data loss: recovery needs the
   peer to supply the relevant commitment point.

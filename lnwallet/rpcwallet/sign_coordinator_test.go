@@ -304,7 +304,7 @@ func setupNewStream(t *testing.T,
 
 		comp := req.GetRegistrationResponse().GetRegistrationComplete()
 		require.NotNil(t, comp)
-		require.Equal(t, build.Version(), comp.GetLndVersion())
+		require.Equal(t, build.Version(), comp.GetAntVersion())
 
 	case <-time.After(time.Second):
 		require.Fail(
@@ -1319,10 +1319,10 @@ func TestRemoteSignerReadinessConfirmation(t *testing.T) {
 	require.ErrorIs(t, <-runErr, ErrStreamCanceled)
 }
 
-// TestRemoteSignerRegistrationExchangesLndVersion verifies the coordinator
+// TestRemoteSignerRegistrationExchangesAntVersion verifies the coordinator
 // accepts a compatible registration carrying a differing peer ant_version and
 // returns its own build version in RegistrationComplete.
-func TestRemoteSignerRegistrationExchangesLndVersion(t *testing.T) {
+func TestRemoteSignerRegistrationExchangesAntVersion(t *testing.T) {
 	t.Parallel()
 
 	// Arrange an incoming stream presenting a differing ant_version under
@@ -1342,7 +1342,7 @@ func TestRemoteSignerRegistrationExchangesLndVersion(t *testing.T) {
 			SignerRegistration: &watchonlyrpc.SignerRegistration{
 				RegistrationChallenge: make([]byte, 32),
 				RegistrationInfo:      RegistrationVersion,
-				LndVersion:            "0.20.0-beta",
+				AntVersion:            "0.20.0-beta",
 			},
 		},
 	})
@@ -1354,7 +1354,7 @@ func TestRemoteSignerRegistrationExchangesLndVersion(t *testing.T) {
 	complete := registration.GetRegistrationResponse().
 		GetRegistrationComplete()
 	require.NotNil(t, complete)
-	require.Equal(t, build.Version(), complete.GetLndVersion())
+	require.Equal(t, build.Version(), complete.GetAntVersion())
 
 	ping, err := getRequest(stream)
 	require.NoError(t, err)

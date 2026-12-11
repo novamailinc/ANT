@@ -65,9 +65,9 @@ const (
 )
 
 var (
-	// LndDefaultKeyScopes is the list of default key scopes that ant adds
+	// AntDefaultKeyScopes is the list of default key scopes that ant adds
 	// to its wallet.
-	LndDefaultKeyScopes = []waddrmgr.KeyScope{
+	AntDefaultKeyScopes = []waddrmgr.KeyScope{
 		waddrmgr.KeyScopeBIP0049Plus,
 		waddrmgr.KeyScopeBIP0084,
 		waddrmgr.KeyScopeBIP0086,
@@ -218,7 +218,7 @@ func (b *BtcWallet) InternalWallet() ManagedWallet {
 // TODO(yy): remove it once kvdb is deprecated.
 func ensureDefaultScopes(ctx context.Context, w base.AccountManager) error {
 	acctZero := base.AccountNumber(waddrmgr.DefaultAccountNum)
-	for _, scope := range LndDefaultKeyScopes {
+	for _, scope := range AntDefaultKeyScopes {
 		_, err := w.GetAccount(
 			ctx, base.NewAccountSelectorByName(
 				scope, lnwallet.DefaultAccountName,
@@ -603,7 +603,7 @@ func (b *BtcWallet) syntheticSQLImportedAccounts(ctx context.Context,
 	if scopeFilter != nil {
 		scopes = []waddrmgr.KeyScope{*scopeFilter}
 	} else {
-		scopes = LndDefaultKeyScopes
+		scopes = AntDefaultKeyScopes
 	}
 
 	importedName := waddrmgr.ImportedAddrAccountName
@@ -655,7 +655,7 @@ func (b *BtcWallet) kvdbImportedAccounts(
 	ctx context.Context) ([]*base.AccountInfo, error) {
 
 	var out []*base.AccountInfo
-	for _, scope := range LndDefaultKeyScopes {
+	for _, scope := range AntDefaultKeyScopes {
 		selector := base.NewAccountSelectorByName(
 			scope, waddrmgr.ImportedAddrAccountName,
 		)
@@ -784,7 +784,7 @@ func (b *BtcWallet) listAccountsByName(ctx context.Context,
 
 	allowedScopes := waddrmgr.DefaultKeyScopes
 	if name == lnwallet.DefaultAccountName {
-		allowedScopes = LndDefaultKeyScopes
+		allowedScopes = AntDefaultKeyScopes
 	}
 
 	res := make([]*base.AccountInfo, 0, len(allowedScopes))
@@ -816,7 +816,7 @@ func (b *BtcWallet) listAllAccounts(
 	var res []*base.AccountInfo
 	for i := range allAccounts {
 		scope := allAccounts[i].KeyScope
-		if slices.Contains(LndDefaultKeyScopes, scope) {
+		if slices.Contains(AntDefaultKeyScopes, scope) {
 			res = append(res, &allAccounts[i])
 		}
 	}
@@ -871,14 +871,14 @@ func (b *BtcWallet) RequiredReserve(
 // lnwallet AddressProperty entries, formatting custom purpose-1017 keys as
 // hex-encoded compressed public keys with zero on-chain balance.
 func toWalletAddressProperties(listed []base.AddressInfo,
-	isLndCustom bool) []lnwallet.AddressProperty {
+	isAntCustom bool) []lnwallet.AddressProperty {
 
 	props := make([]lnwallet.AddressProperty, len(listed))
 	for idx := range listed {
 		info := listed[idx]
 		addressString := info.Addr.String()
 		balance := info.Balance
-		if isLndCustom && info.PubKey != nil {
+		if isAntCustom && info.PubKey != nil {
 			addressString = hex.EncodeToString(
 				info.PubKey.SerializeCompressed(),
 			)
@@ -916,8 +916,8 @@ func (b *BtcWallet) ListAddresses(name string,
 	addresses := make(lnwallet.AccountAddressMap)
 	for _, accntDetails := range accounts {
 		accntScope := accntDetails.KeyScope
-		isLndCustom := accntScope.Purpose == keychain.BIP0043Purpose
-		if isLndCustom && !showCustomAccounts {
+		isAntCustom := accntScope.Purpose == keychain.BIP0043Purpose
+		if isAntCustom && !showCustomAccounts {
 			continue
 		}
 
@@ -954,7 +954,7 @@ func (b *BtcWallet) ListAddresses(name string,
 		}
 
 		addresses[accntDetails] = toWalletAddressProperties(
-			listedAddrs, isLndCustom,
+			listedAddrs, isAntCustom,
 		)
 	}
 

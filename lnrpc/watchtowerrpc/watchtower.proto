@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package watchtowerrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/watchtowerrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/watchtowerrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -10,9 +10,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/watchtowerrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -25,7 +25,7 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/watchtowerrpc";
 // Watchtower is a service that grants access to the watchtower server
 // functionality of the daemon.
 service Watchtower {
-    /* lncli: `tower info`
+    /* antcli: `tower info`
     GetInfo returns general information concerning the companion watchtower
     including its public key and URIs where the server is currently
     listening for clients.

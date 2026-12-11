@@ -100,7 +100,7 @@
 * A new experimental [local reputation
   subsystem](https://github.com/novamailinc/ant/pull/10919) tracks the
   historical forwarding behaviour of peers, following the scoring recommended in
-  BOLT [#1280](https://github.com/aether/bolts/pull/1280). It is enabled by
+  BOLT [#1280](https://github.com/lightning/bolts/pull/1280). It is enabled by
   default but is purely observational and does not affect routing in any way.
   For every HTLC the node forwards it records whether the outgoing channel has
   earned enough fees in the past to be trusted with that HTLC, and logs the

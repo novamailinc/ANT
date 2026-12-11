@@ -681,7 +681,7 @@ func (l *AetherWallet) ResetReservations() {
 	l.reservationIDs = make(map[[32]byte]uint64)
 
 	for outpoint := range l.lockedOutPoints {
-		_ = l.ReleaseOutput(chanfunding.LndInternalLockID, outpoint)
+		_ = l.ReleaseOutput(chanfunding.AntInternalLockID, outpoint)
 	}
 	l.lockedOutPoints = make(map[wire.OutPoint]struct{})
 }
@@ -1531,7 +1531,7 @@ func (l *AetherWallet) handleFundingCancelRequest(req *fundingReserveCancelMsg) 
 	for _, unusedInput := range pendingReservation.ourContribution.Inputs {
 		delete(l.lockedOutPoints, unusedInput.PreviousOutPoint)
 		_ = l.ReleaseOutput(
-			chanfunding.LndInternalLockID,
+			chanfunding.AntInternalLockID,
 			unusedInput.PreviousOutPoint,
 		)
 	}

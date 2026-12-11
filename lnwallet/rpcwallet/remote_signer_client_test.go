@@ -305,7 +305,7 @@ func (ms *mockStream) handleHandshake(t *testing.T) error {
 	require.NotEmpty(t, resp.GetSignerRegistration())
 	require.Equal(
 		t, build.Version(),
-		resp.GetSignerRegistration().GetLndVersion(),
+		resp.GetSignerRegistration().GetAntVersion(),
 	)
 
 	proof, err := RegistrationProof(
@@ -319,7 +319,7 @@ func (ms *mockStream) handleHandshake(t *testing.T) error {
 		RegistrationComplete: &watchonlyrpc.RegistrationComplete{
 			Signature:        proof,
 			RegistrationInfo: RegistrationVersion,
-			LndVersion:       build.Version(),
+			AntVersion:       build.Version(),
 		},
 	}
 
@@ -1288,10 +1288,10 @@ func TestRemoteSignerRegistrationRejectsForeignTLSProof(t *testing.T) {
 	}
 }
 
-// TestRemoteSignerClientAcceptsPeerLndVersion verifies a peer reporting a
+// TestRemoteSignerClientAcceptsPeerAntVersion verifies a peer reporting a
 // different ant_version is still admitted when protocol version and TLS proof
 // match.
-func TestRemoteSignerClientAcceptsPeerLndVersion(t *testing.T) {
+func TestRemoteSignerClientAcceptsPeerAntVersion(t *testing.T) {
 	t.Parallel()
 
 	// Arrange an outbound client waiting to register over an authenticated
@@ -1307,7 +1307,7 @@ func TestRemoteSignerClientAcceptsPeerLndVersion(t *testing.T) {
 	stream := feeder.stream
 	registration := <-stream.sendChan
 	signerReg := registration.GetSignerRegistration()
-	require.Equal(t, build.Version(), signerReg.GetLndVersion())
+	require.Equal(t, build.Version(), signerReg.GetAntVersion())
 
 	proof, err := RegistrationProof(
 		stream.Context(), signerReg.GetRegistrationChallenge(),
@@ -1319,7 +1319,7 @@ func TestRemoteSignerClientAcceptsPeerLndVersion(t *testing.T) {
 		RegistrationComplete: &watchonlyrpc.RegistrationComplete{
 			Signature:        proof,
 			RegistrationInfo: RegistrationVersion,
-			LndVersion:       "0.20.0-beta",
+			AntVersion:       "0.20.0-beta",
 		},
 	}
 	regResp := &watchonlyrpc.RegistrationResponse{

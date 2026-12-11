@@ -76,7 +76,7 @@ native-SQL channel-state migration in a future release.
 #    type). Push a handful of small payments to populate the
 #    revocation log.
 # 3. Record the channel point.
-CP=$($LNCLI_A listchannels | jq -r '.channels[0].channel_point')
+CP=$($ANTCLI_A listchannels | jq -r '.channels[0].channel_point')
 
 # 4. Note the sqlite DB path on Alice.
 DB_A=$ALICE_DIR/data/chain/bitcoin/regtest/channel.db   # or your sqlite filename
@@ -93,7 +93,7 @@ seconds.
 **Steps:**
 ```bash
 # Time the close.
-time $LNCLI_A closechannel \
+time $ANTCLI_A closechannel \
     --funding_txid=${CP%:*} --output_index=${CP##*:} --block
 
 bitcoin-cli -regtest generatetoaddress 6 $ADDR
@@ -116,10 +116,10 @@ must treat the channel as closed.
 
 **Steps:**
 ```bash
-$LNCLI_A listchannels       | jq '.channels         | length'
-$LNCLI_A pendingchannels    | jq '.waiting_close_channels         | length'
-$LNCLI_A pendingchannels    | jq '.pending_force_closing_channels | length'
-$LNCLI_A closedchannels     | jq '.channels         | length'
+$ANTCLI_A listchannels       | jq '.channels         | length'
+$ANTCLI_A pendingchannels    | jq '.waiting_close_channels         | length'
+$ANTCLI_A pendingchannels    | jq '.pending_force_closing_channels | length'
+$ANTCLI_A closedchannels     | jq '.channels         | length'
 ```
 
 **Pass/Fail signal:**
@@ -187,7 +187,7 @@ is exactly as advertised.
 
 **Steps:**
 ```bash
-$LNCLI_A stop
+$ANTCLI_A stop
 cp -r $ALICE_DIR ${ALICE_DIR}.tombstone-test
 # Swap the binary back to a pre-0.21 release.
 ant-pre-021 --antdir=${ALICE_DIR}.tombstone-test ...

@@ -72,7 +72,7 @@ populated `chain_params` row.
 ```bash
 # Start ant on regtest. Wait until antcli getinfo returns OK.
 # Stop cleanly.
-$LNCLI_A stop
+$ANTCLI_A stop
 
 # Inspect the chain_params table.
 sqlite3 $DB "SELECT * FROM chain_params;"

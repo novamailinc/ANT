@@ -95,7 +95,7 @@ func (c *chanDBRestorer) openChannelShell(backup chanbackup.Single) (
 	// If the PubKey field is non-nil, then this shachain root is using the
 	// legacy non-ECDH scheme.
 	if backup.ShaChainRootDesc.PubKey != nil {
-		ltndLog.Debugf("Using legacy revocation producer format for "+
+		antLog.Debugf("Using legacy revocation producer format for "+
 			"channel point %v", backup.FundingOutpoint)
 
 		// Obtain the private key for the shachain root from the
@@ -114,7 +114,7 @@ func (c *chanDBRestorer) openChannelShell(backup chanbackup.Single) (
 			return nil, err
 		}
 	} else {
-		ltndLog.Debugf("Using new ECDH revocation producer format "+
+		antLog.Debugf("Using new ECDH revocation producer format "+
 			"for channel point %v", backup.FundingOutpoint)
 
 		// This is the scheme in which the shachain root is derived via
@@ -182,7 +182,7 @@ func (c *chanDBRestorer) openChannelShell(backup chanbackup.Single) (
 		return nil, fmt.Errorf("unknown Single version: %w", err)
 	}
 
-	ltndLog.Infof("SCB Recovery: created channel shell for ChannelPoint"+
+	antLog.Infof("SCB Recovery: created channel shell for ChannelPoint"+
 		"(%v), chan_type=%v", backup.FundingOutpoint, chanType)
 
 	chanShell := channeldb.ChannelShell{
@@ -284,7 +284,7 @@ func (c *chanDBRestorer) RestoreChansFromSingles(backups ...chanbackup.Single) e
 		}
 	}
 
-	ltndLog.Infof("Inserting %v SCB channel shells into DB",
+	antLog.Infof("Inserting %v SCB channel shells into DB",
 		len(channelShells))
 
 	// Now that we have all the backups mapped into a series of Singles,
@@ -293,7 +293,7 @@ func (c *chanDBRestorer) RestoreChansFromSingles(backups ...chanbackup.Single) e
 		return err
 	}
 
-	ltndLog.Infof("Informing chain watchers of new restored channels")
+	antLog.Infof("Informing chain watchers of new restored channels")
 
 	// Create a slice of channel points.
 	chanPoints := make([]wire.OutPoint, 0, len(channelShells))
@@ -333,7 +333,7 @@ func (s *server) ConnectPeer(nodePub *btcec.PublicKey, addrs []net.Addr) error {
 	// to ensure the new connection is created after this new link/channel
 	// is known.
 	if err := s.DisconnectPeer(nodePub); err != nil {
-		ltndLog.Infof("Peer(%x) is already connected, proceeding "+
+		antLog.Infof("Peer(%x) is already connected, proceeding "+
 			"with chan restore", nodePub.SerializeCompressed())
 	}
 
@@ -351,7 +351,7 @@ func (s *server) ConnectPeer(nodePub *btcec.PublicKey, addrs []net.Addr) error {
 			Address:     addr,
 		}
 
-		ltndLog.Infof("Attempting to connect to %v for SCB restore "+
+		antLog.Infof("Attempting to connect to %v for SCB restore "+
 			"DLP", netAddr)
 
 		// Attempt to connect to the peer using this full address. If
@@ -367,7 +367,7 @@ func (s *server) ConnectPeer(nodePub *btcec.PublicKey, addrs []net.Addr) error {
 		} else if err != nil {
 			// Otherwise, something else happened, so we'll try the
 			// next address.
-			ltndLog.Errorf("unable to connect to %v to "+
+			antLog.Errorf("unable to connect to %v to "+
 				"complete SCB restore: %v", netAddr, err)
 			continue
 		}

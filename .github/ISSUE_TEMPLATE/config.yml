@@ -3,11 +3,11 @@ contact_links:
   - name: Discussions
     url: https://github.com/lightningnetwork/ant/discussions
     about: For general or troubleshooting questions or if you're not sure what issue type to pick.
-  - name: Documentation for ant and lightning-terminal
-    url: https://docs.lightning.engineering/
+  - name: Documentation for ant and aether-terminal
+    url: https://docs.aether.engineering/
     about: Please make sure the documentation cannot answer your question first.
-  - name: Lightning Community Slack
-    url: https://lightning.engineering/slack.html
+  - name: AETHER Community Slack
+    url: https://aether.engineering/slack.html
     about: Please ask and answer questions here.
   - name: Security issue disclosure policy
     url: https://github.com/lightningnetwork/ant#security

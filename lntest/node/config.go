@@ -159,9 +159,9 @@ type BaseNodeConfig struct {
 	// NodeID is a unique ID used to identify the node.
 	NodeID uint32
 
-	// LndBinary is the full path to the ant binary that was specifically
+	// AntBinary is the full path to the ant binary that was specifically
 	// compiled with all required itest flags.
-	LndBinary string
+	AntBinary string
 
 	// SkipCleanup specifies whether the harness will remove the base dir or
 	// not when the test finishes. When using customized BaseDir, the

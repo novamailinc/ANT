@@ -147,7 +147,7 @@ const (
 	MaxAllowedExtraOpaqueBytes = 10000
 )
 
-// ChannelGraph is a persistent, on-disk graph representation of the Lightning
+// ChannelGraph is a persistent, on-disk graph representation of the AETHER
 // Network. This struct can be used to implement path finding algorithms on top
 // of, and also to update a node's view based on information received from the
 // p2p network. Internally, the graph is stored using a modified adjacency list
@@ -173,8 +173,8 @@ func newChannelGraph(db *DB, rejectCacheSize, chanCacheSize int) *ChannelGraph {
 // as the center node within a star-graph. This method may be used to kick off
 // a path finding algorithm in order to explore the reachability of another
 // node based off the source node.
-func (c *ChannelGraph) SourceNode() (*LightningNode, error) {
-	var source *LightningNode
+func (c *ChannelGraph) SourceNode() (*AetherNode, error) {
+	var source *AetherNode
 	err := kvdb.View(c.db, func(tx kvdb.RTx) error {
 		// First grab the nodes bucket which stores the mapping from
 		// pubKey to node information.
@@ -204,7 +204,7 @@ func (c *ChannelGraph) SourceNode() (*LightningNode, error) {
 // of the graph. The source node is treated as the center node within a
 // star-graph. This method may be used to kick off a path finding algorithm in
 // order to explore the reachability of another node based off the source node.
-func (c *ChannelGraph) sourceNode(nodes kvdb.RBucket) (*LightningNode, error) {
+func (c *ChannelGraph) sourceNode(nodes kvdb.RBucket) (*AetherNode, error) {
 	selfPub := nodes.Get(sourceKey)
 	if selfPub == nil {
 		return nil, ErrSourceNodeNotSet
@@ -212,7 +212,7 @@ func (c *ChannelGraph) sourceNode(nodes kvdb.RBucket) (*LightningNode, error) {
 
 	// With the pubKey of the source node retrieved, we're able to
 	// fetch the full node information.
-	node, err := fetchLightningNode(nodes, selfPub)
+	node, err := fetchAetherNode(nodes, selfPub)
 	if err != nil {
 		return nil, err
 	}
@@ -224,7 +224,7 @@ func (c *ChannelGraph) sourceNode(nodes kvdb.RBucket) (*LightningNode, error) {
 // SetSourceNode sets the source node within the graph database. The source
 // node is to be used as the center of a star-graph within path finding
 // algorithms.
-func (c *ChannelGraph) SetSourceNode(node *LightningNode) error {
+func (c *ChannelGraph) SetSourceNode(node *AetherNode) error {
 	nodePubBytes := node.PubKeyBytes[:]
 
 	return kvdb.Update(c.db, func(tx kvdb.RwTx) error {
@@ -241,13 +241,13 @@ func (c *ChannelGraph) SetSourceNode(node *LightningNode) error {
 			return err
 		}
 
-		// Finally, we commit the information of the lightning node
+		// Finally, we commit the information of the aether node
 		// itself.
-		return addLightningNode(tx, node)
+		return addAetherNode(tx, node)
 	}, func() {})
 }
 
-func addLightningNode(tx kvdb.RwTx, node *LightningNode) error {
+func addAetherNode(tx kvdb.RwTx, node *AetherNode) error {
 	nodes, err := tx.CreateTopLevelBucket(nodeBucket)
 	if err != nil {
 		return err
@@ -265,7 +265,7 @@ func addLightningNode(tx kvdb.RwTx, node *LightningNode) error {
 		return err
 	}
 
-	return putLightningNode(nodes, aliases, updateIndex, node)
+	return putAetherNode(nodes, aliases, updateIndex, node)
 }
 
 // updateEdgePolicy attempts to update an edge's policy within the relevant
@@ -323,11 +323,11 @@ func updateEdgePolicy(tx kvdb.RwTx, edge *ChannelEdgePolicy) (bool, error) {
 	return isUpdate1, nil
 }
 
-// LightningNode represents an individual vertex/node within the channel graph.
+// AetherNode represents an individual vertex/node within the channel graph.
 // A node is connected to other nodes by one or more channel edges emanating
 // from it. As the graph is directed, a node will also have an incoming edge
 // attached to it for each outgoing edge.
-type LightningNode struct {
+type AetherNode struct {
 	// PubKeyBytes is the raw bytes of the public key of the target node.
 	PubKeyBytes [33]byte
 	pubKey      *btcec.PublicKey
@@ -379,7 +379,7 @@ type LightningNode struct {
 //
 // NOTE: By having this method to access an attribute, we ensure we only need
 // to fully deserialize the pubkey if absolutely necessary.
-func (l *LightningNode) PubKey() (*btcec.PublicKey, error) {
+func (l *AetherNode) PubKey() (*btcec.PublicKey, error) {
 	if l.pubKey != nil {
 		return l.pubKey, nil
 	}
@@ -534,9 +534,9 @@ type ChannelEdgePolicy struct {
 	// HTLCs for each millionth of a satoshi forwarded.
 	FeeProportionalMillionths lnwire.MilliSatoshi
 
-	// Node is the LightningNode that this directed edge leads to. Using
+	// Node is the AetherNode that this directed edge leads to. Using
 	// this pointer the channel graph can further be traversed.
-	Node *LightningNode
+	Node *AetherNode
 
 	// ExtraOpaqueData is the set of data that was appended to this
 	// message, some of which we may not actually know how to iterate or
@@ -553,8 +553,8 @@ func (c *ChannelEdgePolicy) IsDisabled() bool {
 		lnwire.ChanUpdateDisabled
 }
 
-func putLightningNode(nodeBucket kvdb.RwBucket, aliasBucket kvdb.RwBucket,
-	updateIndex kvdb.RwBucket, node *LightningNode) error {
+func putAetherNode(nodeBucket kvdb.RwBucket, aliasBucket kvdb.RwBucket,
+	updateIndex kvdb.RwBucket, node *AetherNode) error {
 
 	var (
 		scratch [16]byte
@@ -682,38 +682,38 @@ func putLightningNode(nodeBucket kvdb.RwBucket, aliasBucket kvdb.RwBucket,
 	return nodeBucket.Put(nodePub, b.Bytes())
 }
 
-func fetchLightningNode(nodeBucket kvdb.RBucket,
-	nodePub []byte) (LightningNode, error) {
+func fetchAetherNode(nodeBucket kvdb.RBucket,
+	nodePub []byte) (AetherNode, error) {
 
 	nodeBytes := nodeBucket.Get(nodePub)
 	if nodeBytes == nil {
-		return LightningNode{}, ErrGraphNodeNotFound
+		return AetherNode{}, ErrGraphNodeNotFound
 	}
 
 	nodeReader := bytes.NewReader(nodeBytes)
-	return deserializeLightningNode(nodeReader)
+	return deserializeAetherNode(nodeReader)
 }
 
-func deserializeLightningNode(r io.Reader) (LightningNode, error) {
+func deserializeAetherNode(r io.Reader) (AetherNode, error) {
 	var (
-		node    LightningNode
+		node    AetherNode
 		scratch [8]byte
 		err     error
 	)
 
 	if _, err := r.Read(scratch[:]); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	unix := int64(byteOrder.Uint64(scratch[:]))
 	node.LastUpdate = time.Unix(unix, 0)
 
 	if _, err := io.ReadFull(r, node.PubKeyBytes[:]); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	if _, err := r.Read(scratch[:2]); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	hasNodeAnn := byteOrder.Uint16(scratch[:2])
@@ -732,29 +732,29 @@ func deserializeLightningNode(r io.Reader) (LightningNode, error) {
 	// We did get a node announcement for this node, so we'll have the rest
 	// of the data available.
 	if err := binary.Read(r, byteOrder, &node.Color.R); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 	if err := binary.Read(r, byteOrder, &node.Color.G); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 	if err := binary.Read(r, byteOrder, &node.Color.B); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	node.Alias, err = wire.ReadVarString(r, 0)
 	if err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	fv := lnwire.NewFeatureVector(nil, nil)
 	err = fv.Decode(r)
 	if err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 	node.Features = fv
 
 	if _, err := r.Read(scratch[:2]); err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 	numAddresses := int(byteOrder.Uint16(scratch[:2]))
 
@@ -762,7 +762,7 @@ func deserializeLightningNode(r io.Reader) (LightningNode, error) {
 	for i := 0; i < numAddresses; i++ {
 		address, err := deserializeAddr(r)
 		if err != nil {
-			return LightningNode{}, err
+			return AetherNode{}, err
 		}
 		addresses = append(addresses, address)
 	}
@@ -770,7 +770,7 @@ func deserializeLightningNode(r io.Reader) (LightningNode, error) {
 
 	node.AuthSigBytes, err = wire.ReadVarBytes(r, 0, 80, "sig")
 	if err != nil {
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	// We'll try and see if there are any opaque bytes left, if not, then
@@ -782,7 +782,7 @@ func deserializeLightningNode(r io.Reader) (LightningNode, error) {
 	case err == io.ErrUnexpectedEOF:
 	case err == io.EOF:
 	case err != nil:
-		return LightningNode{}, err
+		return AetherNode{}, err
 	}
 
 	return node, nil
@@ -1138,7 +1138,7 @@ func deserializeChanEdgePolicy(r io.Reader,
 		return nil, err
 	}
 
-	node, err := fetchLightningNode(nodes, pub[:])
+	node, err := fetchAetherNode(nodes, pub[:])
 	if err != nil {
 		return nil, fmt.Errorf("unable to fetch node: %x, %w",
 			pub[:], err)

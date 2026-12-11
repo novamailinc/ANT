@@ -446,7 +446,7 @@ func TestFundPsbtRequiresCustomLockID(t *testing.T) {
 		},
 		{
 			name:     "reserved internal",
-			lockID:   chanfunding.LndInternalLockID[:],
+			lockID:   chanfunding.AntInternalLockID[:],
 			expected: errReservedCustomLockID,
 		},
 	}

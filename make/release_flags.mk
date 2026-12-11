@@ -25,7 +25,7 @@ define check_docker_release_cache
 		if [ ! -e "$$shard_dir" ]; then \
 			mkdir "$$shard_dir" || { cache_ok=; break; }; created=1; \
 		fi; \
-		test_dir=$$(mktemp -d "$$shard_dir/.lnd-release-cache.XXXXXX" 2>/dev/null) || { cache_ok=; break; }; \
+		test_dir=$$(mktemp -d "$$shard_dir/.ant-release-cache.XXXXXX" 2>/dev/null) || { cache_ok=; break; }; \
 		rmdir "$$test_dir"; \
 		if [ -n "$$created" ] && ! rmdir "$$shard_dir"; then cache_ok=; break; fi; \
 	done; \
@@ -40,12 +40,12 @@ DOCKER_RELEASE_HELPER = docker run \
   -it \
   --rm \
   --user $(shell id -u):$(shell id -g) \
-  -v $(shell pwd):/tmp/build/lnd \
+  -v $(shell pwd):/tmp/build/ant \
   $(DOCKER_RELEASE_GIT_MOUNT) \
   -v $(DOCKER_RELEASE_GOCACHE):/tmp/build/.cache \
   -v $(DOCKER_RELEASE_GOMODCACHE):/tmp/build/.modcache \
   -e SKIP_VERSION_CHECK \
-  lnd-release-helper
+  ant-release-helper
 
 # Please keep this list in sync with .github/workflows/main.yml!
 BUILD_SYSTEM = darwin-amd64 \

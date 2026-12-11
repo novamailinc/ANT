@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package autopilotrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/autopilotrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/autopilotrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -10,9 +10,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/autopilotrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -26,7 +26,7 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/autopilotrpc";
 // state of the daemon's autopilot agent, and also supply it with information
 // that can be used when deciding where to open channels.
 service Autopilot {
-    /* lncli: `autopilot status`
+    /* antcli: `autopilot status`
     Status returns whether the daemon's autopilot agent is active.
     */
     rpc Status (StatusRequest) returns (StatusResponse);
@@ -37,7 +37,7 @@ service Autopilot {
     */
     rpc ModifyStatus (ModifyStatusRequest) returns (ModifyStatusResponse);
 
-    /* lncli: `autopilot query`
+    /* antcli: `autopilot query`
     QueryScores queries all available autopilot heuristics, in addition to any
     active combination of these heruristics, for the scores they would give to
     the given nodes.

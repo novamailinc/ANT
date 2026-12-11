@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package signrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/signrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/signrpc";
 
 // Signer is a service that gives access to the signing functionality of the
 // daemon's wallet.
@@ -12,7 +12,7 @@ service Signer {
     set of inputs/outputs to a transaction. Each request specifies details
     concerning how the outputs should be signed, which keys they should be
     signed with, and also any optional tweaks. The return value is a fixed
-    64-byte signature (the same format as we use on the wire in Lightning).
+    64-byte signature (the same format as we use on the wire in AETHER).
 
     If we are  unable to sign using the specified keys, then an error will be
     returned.
@@ -253,7 +253,7 @@ message SignDescriptor {
     /*
     A private key that will be used in combination with its corresponding
     private key to derive the private key that is to be used to sign the target
-    input. Within the Lightning protocol, this value is typically the
+    input. Within the AETHER protocol, this value is typically the
     commitment secret from a previously revoked commitment transaction. This
     value is in combination with two hash values, and the original private key
     to derive the private key to be used when signing.
@@ -500,7 +500,7 @@ enum MuSig2Version {
     MUSIG2_VERSION_UNDEFINED = 0;
 
     /*
-    The version of MuSig2 that lnd 0.15.x shipped with, which corresponds to the
+    The version of MuSig2 that ant 0.15.x shipped with, which corresponds to the
     version v0.4.0 of the MuSig2 BIP draft.
     */
     MUSIG2_VERSION_V040 = 1;

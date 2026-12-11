@@ -5028,7 +5028,7 @@ func (p *Brontide) initRbfChanCloser(
 		),
 	}
 
-	daemonAdapters := NewLndDaemonAdapters(LndAdapterCfg{
+	daemonAdapters := NewAntDaemonAdapters(AntAdapterCfg{
 		MsgSender:     newPeerMsgSender(peerPub, p),
 		TxBroadcaster: p.cfg.Wallet,
 		ChainNotifier: p.cfg.ChainNotifier,

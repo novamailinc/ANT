@@ -185,9 +185,9 @@ type PartialChainControl struct {
 	MinHtlcIn lnwire.MilliSatoshi
 }
 
-// ChainControl couples the three primary interfaces lnd utilizes for a
+// ChainControl couples the three primary interfaces ant utilizes for a
 // particular chain together. A single ChainControl instance will exist for all
-// the chains lnd is currently active on.
+// the chains ant is currently active on.
 type ChainControl struct {
 	// PartialChainControl is the part of the chain control that was
 	// initialized purely from the configuration and doesn't contain any
@@ -213,7 +213,7 @@ type ChainControl struct {
 	MsgSigner lnwallet.MessageSigner
 
 	// Wallet is our AetherWallet that also contains the abstract Wc
-	// above. This wallet handles all of the lightning operations.
+	// above. This wallet handles all of the aether operations.
 	Wallet *lnwallet.AetherWallet
 }
 
@@ -448,7 +448,7 @@ func NewPartialChainControl(cfg *Config) (*PartialChainControl, func(), error) {
 		}
 
 		// If the getzmqnotifications api is available (was added in
-		// version 0.17.0) we make sure lnd subscribes to the correct
+		// version 0.17.0) we make sure ant subscribes to the correct
 		// zmq events. We do this to avoid a situation in which we are
 		// not notified of new transactions or blocks.
 		if ver >= 170000 && !bitcoindMode.RPCPolling {
@@ -476,7 +476,7 @@ func NewPartialChainControl(cfg *Config) (*PartialChainControl, func(), error) {
 						zmqPubRawBlockURL.Port() {
 
 						log.Warnf("zmq block port "+
-							"mismatch: lnd is "+
+							"mismatch: ant is "+
 							"using %s but "+
 							"bitcoind reports %s "+
 							"- ensure the port "+
@@ -491,7 +491,7 @@ func NewPartialChainControl(cfg *Config) (*PartialChainControl, func(), error) {
 						zmqPubRawTxURL.Port() {
 
 						log.Warnf("zmq tx port "+
-							"mismatch: lnd is "+
+							"mismatch: ant is "+
 							"using %s but "+
 							"bitcoind reports %s "+
 							"- ensure the port "+
@@ -871,8 +871,8 @@ var (
 	ChainDNSSeeds = map[chainhash.Hash][][2]string{
 		BitcoinMainnetGenesis: {
 			{
-				"nodes.lightning.wiki",
-				"soa.nodes.lightning.wiki",
+				"nodes.aether.directory",
+				"soa.nodes.aether.directory",
 			},
 			{
 				"lseed.bitcoinstats.com",
@@ -881,22 +881,22 @@ var (
 
 		BitcoinTestnetGenesis: {
 			{
-				"test.nodes.lightning.wiki",
-				"soa.nodes.lightning.wiki",
+				"test.nodes.aether.directory",
+				"soa.nodes.aether.directory",
 			},
 		},
 
 		BitcoinTestnet4Genesis: {
 			{
-				"test4.nodes.lightning.wiki",
-				"soa.nodes.lightning.wiki",
+				"test4.nodes.aether.directory",
+				"soa.nodes.aether.directory",
 			},
 		},
 
 		BitcoinSignetGenesis: {
 			{
-				"signet.nodes.lightning.wiki",
-				"soa.nodes.lightning.wiki",
+				"signet.nodes.aether.directory",
+				"soa.nodes.aether.directory",
 			},
 		},
 	}

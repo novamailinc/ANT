@@ -112,7 +112,7 @@ type MessageSigner struct {
 // from contains that field. When encoding, only the non-nil fields will be
 // added to the encoded invoice.
 type Invoice struct {
-	// Net specifies what network this Lightning invoice is meant for.
+	// Net specifies what network this AETHER invoice is meant for.
 	Net *chaincfg.Params
 
 	// MilliSat specifies the amount of this invoice in millisatoshi.
@@ -169,7 +169,7 @@ type Invoice struct {
 	expiry *time.Duration
 
 	// FallbackAddr is an on-chain address that can be used for payment in
-	// case the Lightning payment fails.
+	// case the AETHER payment fails.
 	// Optional.
 	FallbackAddr address.Address
 
@@ -241,7 +241,7 @@ func Expiry(expiry time.Duration) func(*Invoice) {
 
 // FallbackAddr is a functional option that allows callers of NewInvoice to set
 // the Invoice's fallback on-chain address that can be used for payment in case
-// the Lightning payment fails
+// the AETHER payment fails
 func FallbackAddr(fallbackAddr address.Address) func(*Invoice) {
 	return func(i *Invoice) {
 		i.FallbackAddr = fallbackAddr

@@ -5,14 +5,14 @@ Two independent operators, each with its own Bitcoin Core regtest node
 plus its own ANT node, connect directly, open a large channel, complete
 a large payment, verify it independently, and recover after restart.
 
-Large amounts, above the old Lightning small amount limits:
+Large amounts, above the old AETHER small amount limits:
 1 Channel: 20 BTC, 2000000000 sats. Old wumbo cap was 10 BTC, so old
-   Lightning would refuse this channel. New AETHER cap is 100 BTC.
+   AETHER would refuse this channel. New AETHER cap is 100 BTC.
 2 Payment: 5 BTC, 500000000 sats. Old non wumbo channel maximum was
    0.16777215 BTC, so a 5 BTC payment could never travel on a small
-   Lightning channel. New AETHER cap allows it inside a 20 BTC channel.
+   AETHER channel. New AETHER cap allows it inside a 20 BTC channel.
 
-Regtest only. No mainnet funds. No connection to the public Lightning
+Regtest only. No mainnet funds. No connection to the public AETHER
 Network is made in any step. All ports are localhost only.
 
 Usage: python3 run_ant_regtest.py
@@ -260,10 +260,26 @@ def main():
             "channel capacity %s != %d" % (chan["capacity"], CHANNEL_SATS)
 
         # 6b Verify a route exists for the 5 BTC payment before paying.
-        routes = antcli(ant_a_dir, 11009, "queryroutes",
-                        "--dest=" + info_b["identity_pubkey"],
-                        "--amt=%d" % PAYMENT_SATS,
-                        "--final_cltv_delta=40")
+        # The graph bandwidth hint for a just activated channel is
+        # updated asynchronously after the channel announcement is
+        # processed, so the first query can report 0 local balance
+        # even though listchannels already shows the channel active.
+        # Retry until the route appears, up to 120 seconds.
+        routes = None
+        for attempt in range(12):
+            try:
+                routes = antcli(ant_a_dir, 11009, "queryroutes",
+                                "--dest=" + info_b["identity_pubkey"],
+                                "--amt=%d" % PAYMENT_SATS,
+                                "--final_cltv_delta=40")
+                break
+            except RuntimeError as err:
+                if "insufficient local balance" in str(err) and attempt < 11:
+                    note("route not ready yet, retry %d" % attempt)
+                    time.sleep(10)
+                    continue
+                raise
+        assert routes is not None, "queryroutes never succeeded"
         note("queryroutes found %s routes, first route total fees %s msat"
              % (len(routes.get("routes", [])),
                 routes["routes"][0]["total_fees_msat"]

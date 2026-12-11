@@ -70,7 +70,7 @@ This is a one-shot migration over potentially very large tables
 Shell variables:
 ```
 ALICE_DIR=~/.alice
-LNCLI_A="antcli --antdir=$ALICE_DIR"
+ANTCLI_A="antcli --antdir=$ALICE_DIR"
 DB=$ALICE_DIR/data/chain/bitcoin/<network>/ant.db   # or your sqlite path
 ```
 
@@ -78,14 +78,14 @@ DB=$ALICE_DIR/data/chain/bitcoin/<network>/ant.db   # or your sqlite path
 
 ```bash
 # 1. On the v0.20.x build, capture a baseline of payment data.
-$LNCLI_A listpayments --max_payments=0 --reversed | \
+$ANTCLI_A listpayments --max_payments=0 --reversed | \
     jq '{count: (.payments | length), total_sat: ([.payments[].value_sat | tonumber] | add)}' > /tmp/payments-pre.json
 
-$LNCLI_A listpayments --max_payments=5 --reversed | \
+$ANTCLI_A listpayments --max_payments=5 --reversed | \
     jq '[.payments[] | {payment_hash, status, value_sat, creation_date}]' > /tmp/payments-sample-pre.json
 
 # 2. Stop ant cleanly.
-$LNCLI_A stop
+$ANTCLI_A stop
 
 # 3. Backup the database.
 cp $DB $DB.pre-v0.21.bak    # sqlite
@@ -113,7 +113,7 @@ log.
 
 **Pass/Fail signal:**
 ```bash
-$LNCLI_A getinfo | jq -r '.identity_pubkey'
+$ANTCLI_A getinfo | jq -r '.identity_pubkey'
 ```
 - **PASS** if a valid pubkey is returned within 60s of startup (or
   longer, scaled to your payment history; document the time).
@@ -128,7 +128,7 @@ $LNCLI_A getinfo | jq -r '.identity_pubkey'
 
 **Steps:**
 ```bash
-$LNCLI_A listpayments --max_payments=0 --reversed | \
+$ANTCLI_A listpayments --max_payments=0 --reversed | \
     jq '{count: (.payments | length), total_sat: ([.payments[].value_sat | tonumber] | add)}' > /tmp/payments-post.json
 
 diff /tmp/payments-pre.json /tmp/payments-post.json
@@ -149,8 +149,8 @@ diff /tmp/payments-pre.json /tmp/payments-post.json
 ```bash
 # Pick 5 payments from the pre-migration sample.
 for ph in $(jq -r '.[].payment_hash' /tmp/payments-sample-pre.json); do
-    $LNCLI_A trackpayment $ph 2>/dev/null || \
-        $LNCLI_A listpayments --max_payments=1 | \
+    $ANTCLI_A trackpayment $ph 2>/dev/null || \
+        $ANTCLI_A listpayments --max_payments=1 | \
             jq --arg ph "$ph" '.payments[] | select(.payment_hash==$ph)'
 done > /tmp/payments-sample-post.json
 ```
@@ -171,7 +171,7 @@ the new SQL store.
 **Steps:**
 ```bash
 # Older antcli builds may not expose this flag yet; fall back to gRPC.
-$LNCLI_A listpayments --max_payments=10 --include_incomplete=false 2>/dev/null | \
+$ANTCLI_A listpayments --max_payments=10 --include_incomplete=false 2>/dev/null | \
     jq '.payments[0].htlcs[0].route | length' > /tmp/with-hops.txt
 
 # Then call with omit_hops=true (via gRPC, e.g. grpcurl):

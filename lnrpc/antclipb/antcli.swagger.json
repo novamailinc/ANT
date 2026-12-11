@@ -1,7 +1,7 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "lnclipb/lncli.proto",
+    "title": "antclipb/antcli.proto",
     "version": "version not set"
   },
   "consumes": [

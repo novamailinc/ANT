@@ -364,14 +364,14 @@ func (hn *HarnessNode) SetExtraArgs(extraArgs []string) {
 	hn.Cfg.ExtraArgs = extraArgs
 }
 
-// StartLndCmd handles the startup of ant, creating log files, and possibly
+// StartAntCmd handles the startup of ant, creating log files, and possibly
 // kills the process when needed.
-func (hn *HarnessNode) StartLndCmd(ctxb context.Context) error {
+func (hn *HarnessNode) StartAntCmd(ctxb context.Context) error {
 	// Init the run context.
 	hn.runCtx, hn.cancel = context.WithCancel(ctxb)
 
 	args := hn.Cfg.GenArgs()
-	hn.cmd = exec.Command(hn.Cfg.LndBinary, args...)
+	hn.cmd = exec.Command(hn.Cfg.AntBinary, args...)
 
 	// Redirect stderr output to buffer
 	var errb bytes.Buffer
@@ -404,7 +404,7 @@ func (hn *HarnessNode) StartLndCmd(ctxb context.Context) error {
 // NOTE: caller needs to take extra step to create and unlock the wallet.
 func (hn *HarnessNode) StartWithNoAuth(ctxt context.Context) error {
 	// Start ant process and prepare logs.
-	if err := hn.StartLndCmd(ctxt); err != nil {
+	if err := hn.StartAntCmd(ctxt); err != nil {
 		return fmt.Errorf("start ant error: %w", err)
 	}
 
@@ -427,11 +427,11 @@ func (hn *HarnessNode) StartWithNoAuth(ctxt context.Context) error {
 // until the server is fully started.
 func (hn *HarnessNode) Start(ctxt context.Context) error {
 	// Start ant process and prepare logs.
-	if err := hn.StartLndCmd(ctxt); err != nil {
+	if err := hn.StartAntCmd(ctxt); err != nil {
 		return fmt.Errorf("start ant error: %w", err)
 	}
 
-	// Since Stop uses the AetherClient to stop the node, if we fail to
+	// Since Stop uses the AETHERClient to stop the node, if we fail to
 	// get a connected client, we have to kill the process.
 	conn, err := hn.ConnectRPC()
 	if err != nil {

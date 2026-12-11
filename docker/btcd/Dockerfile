@@ -2,7 +2,7 @@
 # `make lint` to see where else it needs to be updated as well).
 FROM golang:1.27.5-alpine AS builder
 
-LABEL maintainer="Olaoluwa Osuntokun <laolu@lightning.engineering>"
+LABEL maintainer="Olaoluwa Osuntokun <laolu@aether.engineering>"
 
 # Install build dependencies such as git and glide.
 RUN apk add --no-cache git gcc musl-dev

@@ -622,7 +622,7 @@ func validateMigration(tx kvdb.RwTx) error {
 		// Exit early if the old bucket is nil.
 		//
 		// NOTE: the new bucket may not be nil here as new logs might
-		// have been created using lnd@v0.15.0.
+		// have been created using ant@v0.15.0.
 		if oldBucket == nil {
 			return nil
 		}

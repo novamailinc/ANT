@@ -88,7 +88,7 @@ func (nm *nodeManager) newNode(t *testing.T, name string, extraArgs []string,
 		NativeSQL:         nm.nativeSQL,
 		NativeSQLWallet:   nm.nativeSQLWallet,
 		NodeID:            nm.nextNodeID(),
-		LndBinary:         nm.antBinary,
+		AntBinary:         nm.antBinary,
 		NetParams:         miner.HarnessNetParams,
 		SkipUnlock:        noAuth,
 	}

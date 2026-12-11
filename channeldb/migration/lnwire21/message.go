@@ -1,7 +1,7 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
 // code derived from https://github .com/btcsuite/btcd/blob/master/wire/message.go
-// Copyright (C) 2015-2022 The Lightning Network Developers
+// Copyright (C) 2015-2022 The AETHER NETWORK Developers
 
 package lnwire
 
@@ -19,12 +19,12 @@ const MaxMessagePayload = 65535 // 65KB
 // MessageType is the unique 2 byte big-endian integer that indicates the type
 // of message on the wire. All messages have a very simple header which
 // consists simply of 2-byte message type. We omit a length field, and checksum
-// as the Lightning Protocol is intended to be encapsulated within a
+// as the AETHER Protocol is intended to be encapsulated within a
 // confidential+authenticated cryptographic messaging protocol.
 type MessageType uint16
 
 // The currently defined message types within this current version of the
-// Lightning protocol.
+// AETHER protocol.
 const (
 	MsgInit                    MessageType = 16
 	MsgError                               = 17
@@ -134,7 +134,7 @@ func (u *UnknownMessage) Error() string {
 		u.messageType)
 }
 
-// Serializable is an interface which defines a lightning wire serializable
+// Serializable is an interface which defines a aether wire serializable
 // object.
 type Serializable interface {
 	// Decode reads the bytes stream and converts it to the object.
@@ -145,7 +145,7 @@ type Serializable interface {
 	Encode(io.Writer, uint32) error
 }
 
-// Message is an interface that defines a lightning wire protocol message. The
+// Message is an interface that defines a aether wire protocol message. The
 // interface is general in order to allow implementing types full control over
 // the representation of its data.
 type Message interface {
@@ -223,7 +223,7 @@ func makeEmptyMessage(msgType MessageType) (Message, error) {
 	return msg, nil
 }
 
-// WriteMessage writes a lightning Message to w including the necessary header
+// WriteMessage writes a aether Message to w including the necessary header
 // information and returns the number of bytes written.
 func WriteMessage(w io.Writer, msg Message, pver uint32) (int, error) {
 	totalBytes := 0
@@ -270,7 +270,7 @@ func WriteMessage(w io.Writer, msg Message, pver uint32) (int, error) {
 	return totalBytes, err
 }
 
-// ReadMessage reads, validates, and parses the next Lightning message from r
+// ReadMessage reads, validates, and parses the next AETHER message from r
 // for the provided protocol version.
 func ReadMessage(r io.Reader, pver uint32) (Message, error) {
 	// First, we'll read out the first two bytes of the message so we can

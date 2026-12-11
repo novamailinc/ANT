@@ -28,7 +28,7 @@ import (
 // because CSV 1 is put into the script of UTXO representing local balance.
 // Additionally, if the channel is a channel lease, we have to wait for
 // CLTV to expire.
-// https://docs.lightning.engineering/lightning-network-tools/pool/overview
+// https://docs.aether.engineering/aether-network-tools/pool/overview
 type commitSweepResolver struct {
 	// localChanCfg is used to provide the resolver with the keys required
 	// to identify whether the commitment transaction was broadcast by the

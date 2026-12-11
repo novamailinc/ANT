@@ -76,9 +76,9 @@ func testPostgresNetworkSeparation(ht *lntest.HarnessTest) {
 		"--bitcoin.node=neutrino",
 	})
 
-	// StartLndCmd launches the process without waiting for it to become
+	// StartAntCmd launches the process without waiting for it to become
 	// ready, which is what we want since we expect it to exit early.
-	require.NoError(ht, alice.StartLndCmd(ht.Context()))
+	require.NoError(ht, alice.StartAntCmd(ht.Context()))
 
 	// The process should exit with a non-zero status due to the network
 	// mismatch error returned by ValidateNetwork. We only assert that the

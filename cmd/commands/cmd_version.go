@@ -25,7 +25,7 @@ func version(ctx *cli.Context) error {
 	defer conn.Close()
 
 	versions := &antclipb.VersionResponse{
-		Lncli: &verrpc.Version{
+		Antcli: &verrpc.Version{
 			Commit:        build.Commit,
 			CommitHash:    build.CommitHash,
 			Version:       build.Version(),
@@ -45,7 +45,7 @@ func version(ctx *cli.Context) error {
 		printRespJSON(versions)
 		return fmt.Errorf("unable fetch version from ant: %w", err)
 	}
-	versions.Lnd = antVersion
+	versions.Ant = antVersion
 
 	printRespJSON(versions)
 

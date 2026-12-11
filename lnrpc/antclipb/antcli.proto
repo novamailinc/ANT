@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package antclipb;
+
+import "verrpc/verrpc.proto";
+
+option go_package = "github.com/novamailinc/ant/lnrpc/antclipb";
+
+message VersionResponse {
+    // The version information for antcli.
+    verrpc.Version antcli = 1;
+
+    // The version information for ant.
+    verrpc.Version ant = 2;
+};

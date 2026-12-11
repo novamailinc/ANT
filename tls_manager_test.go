@@ -251,7 +251,7 @@ func genCertPair(t *testing.T, expired bool) ([]byte, []byte) {
 	serialNumber, err := rand.Int(rand.Reader, serialNumberLimit)
 	require.NoError(t, err, "failed to generate serial number")
 
-	host := "lightning"
+	host := "aether"
 
 	// Create a simple ip address for the fake certificate.
 	ipAddresses := []net.IP{net.ParseIP("127.0.0.1"), net.ParseIP("::1")}

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-REPO=lightningnetwork
+REPO=aethernetwork
 PROJECT=ant
 
 RELEASE_URL=https://github.com/$REPO/$PROJECT/releases
@@ -261,7 +261,7 @@ function check_hash() {
 
 # By default we're picking up ant and antcli from the system $PATH.
 LND_BIN=$(which ant)
-LNCLI_BIN=$(which antcli)
+ANTCLI_BIN=$(which antcli)
 
 if [[ $# -eq 0 ]]; then
   echo "ERROR: missing expected version!"
@@ -287,21 +287,21 @@ check_command gpg
 # the system path.
 if [[ $# -eq 2 ]]; then
   LND_BIN=$(realpath $1)
-  LNCLI_BIN=$(realpath $2)
+  ANTCLI_BIN=$(realpath $2)
 
   # Make sure both files actually exist.
   if [[ ! -f $LND_BIN ]]; then
     echo "ERROR: $LND_BIN not found!"
     exit 1
   fi
-  if [[ ! -f $LNCLI_BIN ]]; then
-    echo "ERROR: $LNCLI_BIN not found!"
+  if [[ ! -f $ANTCLI_BIN ]]; then
+    echo "ERROR: $ANTCLI_BIN not found!"
     exit 1
   fi
 
   # Make sure both binaries can be found and are executable.
   check_command "$LND_BIN"
-  check_command "$LNCLI_BIN"
+  check_command "$ANTCLI_BIN"
 
 elif [[ $# -eq 1 ]]; then
   # We're verifying a single binary or a packaged release archive.
@@ -310,11 +310,11 @@ elif [[ $# -eq 1 ]]; then
 elif [[ $# -eq 0 ]]; then
   # By default we're picking up ant and antcli from the system $PATH.
   LND_BIN=$(which ant)
-  LNCLI_BIN=$(which antcli)
+  ANTCLI_BIN=$(which antcli)
 
   # Make sure both binaries can be found and are executable.
   check_command "$LND_BIN"
-  check_command "$LNCLI_BIN"
+  check_command "$ANTCLI_BIN"
 
 else
   echo "ERROR: invalid number of parameters!"
@@ -340,7 +340,7 @@ if [[ "$PACKAGE_BIN" != "" ]]; then
 
 else
   check_hash "$LND_BIN" "ant"
-  check_hash "$LNCLI_BIN" "antcli"
+  check_hash "$ANTCLI_BIN" "antcli"
 
   echo ""
   echo "SUCCESS! Verified ant and antcli against $MANIFEST signed by $NUM_CHECKS developers."

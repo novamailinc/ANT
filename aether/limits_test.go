@@ -1,7 +1,7 @@
 // Package aether tests for the AETHER large amount limits.
 //
 // AETHER raises the AETHER small amount limits so that ANT supports
-// larger amounts than the public Lightning Network. These tests prove
+// larger amounts than the public AETHER NETWORK. These tests prove
 // the new limits with exact numbers, and prove the old limits are the
 // ones documented in the increased functionality report.
 //

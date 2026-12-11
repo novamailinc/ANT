@@ -286,75 +286,75 @@ func GetAllPermissions() []bakery.Op {
 // the permissions they require.
 func MainRPCServerPermissions() map[string][]bakery.Op {
 	return map[string][]bakery.Op{
-		"/lnrpc.Lightning/SendCoins": {{
+		"/lnrpc.AETHER/SendCoins": {{
 			Entity: "onchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/ListUnspent": {{
+		"/lnrpc.AETHER/ListUnspent": {{
 			Entity: "onchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SendMany": {{
+		"/lnrpc.AETHER/SendMany": {{
 			Entity: "onchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/NewAddress": {{
+		"/lnrpc.AETHER/NewAddress": {{
 			Entity: "address",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/SignMessage": {{
+		"/lnrpc.AETHER/SignMessage": {{
 			Entity: "message",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/VerifyMessage": {{
+		"/lnrpc.AETHER/VerifyMessage": {{
 			Entity: "message",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ConnectPeer": {{
+		"/lnrpc.AETHER/ConnectPeer": {{
 			Entity: "peers",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/DisconnectPeer": {{
+		"/lnrpc.AETHER/DisconnectPeer": {{
 			Entity: "peers",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/OpenChannel": {{
+		"/lnrpc.AETHER/OpenChannel": {{
 			Entity: "onchain",
 			Action: "write",
 		}, {
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/BatchOpenChannel": {{
+		"/lnrpc.AETHER/BatchOpenChannel": {{
 			Entity: "onchain",
 			Action: "write",
 		}, {
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/OpenChannelSync": {{
+		"/lnrpc.AETHER/OpenChannelSync": {{
 			Entity: "onchain",
 			Action: "write",
 		}, {
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/CloseChannel": {{
+		"/lnrpc.AETHER/CloseChannel": {{
 			Entity: "onchain",
 			Action: "write",
 		}, {
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/AbandonChannel": {{
+		"/lnrpc.AETHER/AbandonChannel": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/GetInfo": {{
+		"/lnrpc.AETHER/GetInfo": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetDebugInfo": {{
+		"/lnrpc.AETHER/GetDebugInfo": {{
 			Entity: "info",
 			Action: "read",
 		}, {
@@ -367,186 +367,186 @@ func MainRPCServerPermissions() map[string][]bakery.Op {
 			Entity: "peers",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetRecoveryInfo": {{
+		"/lnrpc.AETHER/GetRecoveryInfo": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ListPeers": {{
+		"/lnrpc.AETHER/ListPeers": {{
 			Entity: "peers",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/WalletBalance": {{
+		"/lnrpc.AETHER/WalletBalance": {{
 			Entity: "onchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/EstimateFee": {{
+		"/lnrpc.AETHER/EstimateFee": {{
 			Entity: "onchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ChannelBalance": {{
+		"/lnrpc.AETHER/ChannelBalance": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/PendingChannels": {{
+		"/lnrpc.AETHER/PendingChannels": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ListChannels": {{
+		"/lnrpc.AETHER/ListChannels": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SubscribeChannelEvents": {{
+		"/lnrpc.AETHER/SubscribeChannelEvents": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ClosedChannels": {{
+		"/lnrpc.AETHER/ClosedChannels": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/AddInvoice": {{
+		"/lnrpc.AETHER/AddInvoice": {{
 			Entity: "invoices",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/LookupInvoice": {{
+		"/lnrpc.AETHER/LookupInvoice": {{
 			Entity: "invoices",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ListInvoices": {{
+		"/lnrpc.AETHER/ListInvoices": {{
 			Entity: "invoices",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SubscribeInvoices": {{
+		"/lnrpc.AETHER/SubscribeInvoices": {{
 			Entity: "invoices",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SubscribeTransactions": {{
+		"/lnrpc.AETHER/SubscribeTransactions": {{
 			Entity: "onchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetTransactions": {{
+		"/lnrpc.AETHER/GetTransactions": {{
 			Entity: "onchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/DescribeGraph": {{
+		"/lnrpc.AETHER/DescribeGraph": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetNodeMetrics": {{
+		"/lnrpc.AETHER/GetNodeMetrics": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetChanInfo": {{
+		"/lnrpc.AETHER/GetChanInfo": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetNodeInfo": {{
+		"/lnrpc.AETHER/GetNodeInfo": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/QueryRoutes": {{
+		"/lnrpc.AETHER/QueryRoutes": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/GetNetworkInfo": {{
+		"/lnrpc.AETHER/GetNetworkInfo": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/StopDaemon": {{
+		"/lnrpc.AETHER/StopDaemon": {{
 			Entity: "info",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/SubscribeChannelGraph": {{
+		"/lnrpc.AETHER/SubscribeChannelGraph": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/DeleteCanceledInvoice": {{
+		"/lnrpc.AETHER/DeleteCanceledInvoice": {{
 			Entity: "invoices",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/ListPayments": {{
+		"/lnrpc.AETHER/ListPayments": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/DeletePayment": {{
+		"/lnrpc.AETHER/DeletePayment": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/DeleteAllPayments": {{
+		"/lnrpc.AETHER/DeleteAllPayments": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/DebugLevel": {{
+		"/lnrpc.AETHER/DebugLevel": {{
 			Entity: "info",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/DecodePayReq": {{
+		"/lnrpc.AETHER/DecodePayReq": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/FeeReport": {{
+		"/lnrpc.AETHER/FeeReport": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/UpdateChannelPolicy": {{
+		"/lnrpc.AETHER/UpdateChannelPolicy": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/ForwardingHistory": {{
+		"/lnrpc.AETHER/ForwardingHistory": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/RestoreChannelBackups": {{
+		"/lnrpc.AETHER/RestoreChannelBackups": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/ExportChannelBackup": {{
+		"/lnrpc.AETHER/ExportChannelBackup": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/VerifyChanBackup": {{
+		"/lnrpc.AETHER/VerifyChanBackup": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ExportAllChannelBackups": {{
+		"/lnrpc.AETHER/ExportAllChannelBackups": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SubscribeChannelBackups": {{
+		"/lnrpc.AETHER/SubscribeChannelBackups": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ChannelAcceptor": {{
+		"/lnrpc.AETHER/ChannelAcceptor": {{
 			Entity: "onchain",
 			Action: "write",
 		}, {
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/BakeMacaroon": {{
+		"/lnrpc.AETHER/BakeMacaroon": {{
 			Entity: "macaroon",
 			Action: "generate",
 		}},
-		"/lnrpc.Lightning/ListMacaroonIDs": {{
+		"/lnrpc.AETHER/ListMacaroonIDs": {{
 			Entity: "macaroon",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/DeleteMacaroonID": {{
+		"/lnrpc.AETHER/DeleteMacaroonID": {{
 			Entity: "macaroon",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/ListPermissions": {{
+		"/lnrpc.AETHER/ListPermissions": {{
 			Entity: "info",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/CheckMacaroonPermissions": {{
+		"/lnrpc.AETHER/CheckMacaroonPermissions": {{
 			Entity: "macaroon",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SubscribePeerEvents": {{
+		"/lnrpc.AETHER/SubscribePeerEvents": {{
 			Entity: "peers",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/FundingStateStep": {{
+		"/lnrpc.AETHER/FundingStateStep": {{
 			Entity: "onchain",
 			Action: "write",
 		}, {
@@ -557,27 +557,27 @@ func MainRPCServerPermissions() map[string][]bakery.Op {
 			Entity: "macaroon",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/SendCustomMessage": {{
+		"/lnrpc.AETHER/SendCustomMessage": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/SubscribeCustomMessages": {{
+		"/lnrpc.AETHER/SubscribeCustomMessages": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/SendOnionMessage": {{
+		"/lnrpc.AETHER/SendOnionMessage": {{
 			Entity: "offchain",
 			Action: "write",
 		}},
-		"/lnrpc.Lightning/SubscribeOnionMessages": {{
+		"/lnrpc.AETHER/SubscribeOnionMessages": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/LookupHtlcResolution": {{
+		"/lnrpc.AETHER/LookupHtlcResolution": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
-		"/lnrpc.Lightning/ListAliases": {{
+		"/lnrpc.AETHER/ListAliases": {{
 			Entity: "offchain",
 			Action: "read",
 		}},
@@ -604,7 +604,7 @@ type rpcServer struct {
 	// Required by the grpc-gateway/v2 library for forward compatibility.
 	// Must be after the atomically used variables to not break struct
 	// alignment.
-	lnrpc.UnimplementedAetherServer
+	lnrpc.UnimplementedAETHERServer
 
 	server *server
 
@@ -659,12 +659,12 @@ type rpcServer struct {
 }
 
 // A compile time check to ensure that rpcServer fully implements the
-// AetherServer gRPC service.
-var _ lnrpc.AetherServer = (*rpcServer)(nil)
+// AETHERServer gRPC service.
+var _ lnrpc.AETHERServer = (*rpcServer)(nil)
 
 // newRPCServer creates and returns a new instance of the rpcServer. Before
 // dependencies are added, this will be an non-functioning RPC server only to
-// be used to register the LightningService with the gRPC server.
+// be used to register the AETHERService with the gRPC server.
 func newRPCServer(cfg *Config, interceptorChain *rpcperms.InterceptorChain,
 	implCfg *ImplementationCfg, interceptor signal.Interceptor) *rpcServer {
 
@@ -955,7 +955,7 @@ func (r *rpcServer) addDeps(ctx context.Context, s *server,
 // root gRPC server.
 func (r *rpcServer) RegisterWithGrpcServer(grpcServer *grpc.Server) error {
 	// Register the main RPC server.
-	lnrpc.RegisterAetherServer(grpcServer, r)
+	lnrpc.RegisterAETHERServer(grpcServer, r)
 
 	// Now the main RPC server has been registered, we'll iterate through
 	// all the sub-RPC servers and register them to ensure that requests
@@ -1013,7 +1013,7 @@ func (r *rpcServer) RegisterWithRestProxy(restCtx context.Context,
 
 	// With our custom REST proxy mux created, register our main RPC and
 	// give all subservers a chance to register as well.
-	err := lnrpc.RegisterAetherHandlerFromEndpoint(
+	err := lnrpc.RegisterAETHERHandlerFromEndpoint(
 		restCtx, restMux, restProxyDest, restDialOpts,
 	)
 	if err != nil {
@@ -2550,7 +2550,7 @@ func toWireOutpoints(outpoints []*lnrpc.OutPoint) ([]wire.OutPoint, error) {
 // OpenChannel attempts to open a singly funded channel specified in the
 // request to a remote peer.
 func (r *rpcServer) OpenChannel(in *lnrpc.OpenChannelRequest,
-	updateStream lnrpc.Lightning_OpenChannelServer) error {
+	updateStream lnrpc.AETHER_OpenChannelServer) error {
 
 	if err := r.canOpenChannel(); err != nil {
 		return err
@@ -2780,7 +2780,7 @@ func (r *rpcServer) BatchOpenChannel(ctx context.Context,
 // point. The actions of this method can additionally be augmented to attempt
 // a force close after a timeout period in the case of an inactive peer.
 func (r *rpcServer) CloseChannel(in *lnrpc.CloseChannelRequest,
-	updateStream lnrpc.Lightning_CloseChannelServer) error {
+	updateStream lnrpc.AETHER_CloseChannelServer) error {
 
 	if !r.server.Started() {
 		return ErrServerNotActive
@@ -3786,7 +3786,7 @@ func (r *rpcServer) ListPeers(ctx context.Context,
 // SubscribePeerEvents returns a uni-directional stream (server -> client)
 // for notifying the client of peer online and offline events.
 func (r *rpcServer) SubscribePeerEvents(req *lnrpc.PeerEventSubscription,
-	eventStream lnrpc.Lightning_SubscribePeerEventsServer) error {
+	eventStream lnrpc.AETHER_SubscribePeerEventsServer) error {
 
 	peerEventSub, err := r.server.peerNotifier.SubscribePeerEvents()
 	if err != nil {
@@ -5647,7 +5647,7 @@ func (r *rpcServer) getInitiators(chanPoint *wire.OutPoint) (
 // SubscribeChannelEvents returns a uni-directional stream (server -> client)
 // for notifying the client of newly active, inactive or closed channels.
 func (r *rpcServer) SubscribeChannelEvents(req *lnrpc.ChannelEventSubscription,
-	updateStream lnrpc.Lightning_SubscribeChannelEventsServer) error {
+	updateStream lnrpc.AETHER_SubscribeChannelEventsServer) error {
 
 	channelEventSub, err := r.server.channelNotifier.SubscribeChannelEvents()
 	if err != nil {
@@ -6169,7 +6169,7 @@ func (r *rpcServer) ListInvoices(ctx context.Context,
 // SubscribeInvoices returns a uni-directional stream (server -> client) for
 // notifying the client of newly added/settled invoices.
 func (r *rpcServer) SubscribeInvoices(req *lnrpc.InvoiceSubscription,
-	updateStream lnrpc.Lightning_SubscribeInvoicesServer) error {
+	updateStream lnrpc.AETHER_SubscribeInvoicesServer) error {
 
 	invoiceClient, err := r.server.invoices.SubscribeNotifications(
 		updateStream.Context(), req.AddIndex, req.SettleIndex,
@@ -6260,7 +6260,7 @@ func (r *rpcServer) SubscribeInvoices(req *lnrpc.InvoiceSubscription,
 // which any newly discovered transactions relevant to the wallet are sent
 // over.
 func (r *rpcServer) SubscribeTransactions(req *lnrpc.GetTransactionsRequest,
-	updateStream lnrpc.Lightning_SubscribeTransactionsServer) error {
+	updateStream lnrpc.AETHER_SubscribeTransactionsServer) error {
 
 	txClient, err := r.server.cc.Wallet.SubscribeTransactions()
 	if err != nil {
@@ -6967,7 +6967,7 @@ func (r *rpcServer) StopDaemon(_ context.Context,
 // advertised, updates in the routing policy for a directional channel edge,
 // and finally when prior channels are closed on-chain.
 func (r *rpcServer) SubscribeChannelGraph(req *lnrpc.GraphTopologySubscription,
-	updateStream lnrpc.Lightning_SubscribeChannelGraphServer) error {
+	updateStream lnrpc.AETHER_SubscribeChannelGraphServer) error {
 
 	// First, we start by subscribing to a new intent to receive
 	// notifications from the channel router.
@@ -8273,7 +8273,7 @@ func (r *rpcServer) RestoreChannelBackups(ctx context.Context,
 // ups, but the updated set of encrypted multi-chan backups with the closed
 // channel(s) removed.
 func (r *rpcServer) SubscribeChannelBackups(req *lnrpc.ChannelBackupSubscription,
-	updateStream lnrpc.Lightning_SubscribeChannelBackupsServer) error {
+	updateStream lnrpc.AETHER_SubscribeChannelBackupsServer) error {
 
 	// First, we'll subscribe to the primary channel notifier so we can
 	// obtain events for new pending/opened/closed channels.
@@ -8362,7 +8362,7 @@ func (r *rpcServer) SubscribeChannelBackups(req *lnrpc.ChannelBackupSubscription
 // a boolean that tells ANT whether or not to accept the channel. This allows
 // node operators to specify their own criteria for accepting inbound channels
 // through a single persistent connection.
-func (r *rpcServer) ChannelAcceptor(stream lnrpc.Lightning_ChannelAcceptorServer) error {
+func (r *rpcServer) ChannelAcceptor(stream lnrpc.AETHER_ChannelAcceptorServer) error {
 	chainedAcceptor := r.chanPredicate
 
 	// Create a new RPCAcceptor which will send requests into the
@@ -8782,7 +8782,7 @@ func (r *rpcServer) FundingStateStep(ctx context.Context,
 // measure, _no_ middleware can intercept requests made with _unencumbered_
 // macaroons!
 func (r *rpcServer) RegisterRPCMiddleware(
-	stream lnrpc.Lightning_RegisterRPCMiddlewareServer) error {
+	stream lnrpc.AETHER_RegisterRPCMiddlewareServer) error {
 
 	// This is a security critical functionality and needs to be enabled
 	// specifically by the user.
@@ -8937,7 +8937,7 @@ func (r *rpcServer) SendCustomMessage(ctx context.Context,
 // messages.
 func (r *rpcServer) SubscribeCustomMessages(
 	_ *lnrpc.SubscribeCustomMessagesRequest,
-	server lnrpc.Lightning_SubscribeCustomMessagesServer) error {
+	server lnrpc.AETHER_SubscribeCustomMessagesServer) error {
 
 	client, err := r.server.SubscribeCustomMessages()
 	if err != nil {
@@ -9003,7 +9003,7 @@ func (r *rpcServer) SendOnionMessage(ctx context.Context,
 // SubscribeOnionMessages subscribes to a stream of incoming onion messages.
 func (r *rpcServer) SubscribeOnionMessages(
 	_ *lnrpc.SubscribeOnionMessagesRequest,
-	server lnrpc.Lightning_SubscribeOnionMessagesServer) error {
+	server lnrpc.AETHER_SubscribeOnionMessagesServer) error {
 
 	client, err := r.server.SubscribeOnionMessages()
 	if err != nil {

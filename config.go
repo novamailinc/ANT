@@ -1,6 +1,6 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
-// Copyright (C) 2015-2022 The Lightning Network Developers
+// Copyright (C) 2015-2022 The AETHER NETWORK Developers
 
 package ant
 
@@ -275,7 +275,7 @@ func clampMaxCommitFeeRateAnchors(feeRate uint64) uint64 {
 		return feeRate
 	}
 
-	ltndLog.Warnf("max-commit-fee-rate-anchors=%d exceeds maximum (%d), "+
+	antLog.Warnf("max-commit-fee-rate-anchors=%d exceeds maximum (%d), "+
 		"clamping to maximum", feeRate, maxFeeRate)
 
 	return maxFeeRate
@@ -334,26 +334,26 @@ func validateChannelPolicyTimeLockDelta(timeLockDelta,
 }
 
 var (
-	// DefaultLndDir is the default directory where ant tries to find its
+	// DefaultAntDir is the default directory where ant tries to find its
 	// configuration file and store its data. This is a directory in the
 	// user's application data, for example:
 	//   C:\Users\<username>\AppData\Local\Lnd on Windows
 	//   ~/.ant on Linux
 	//   ~/Library/Application Support/Lnd on MacOS
-	DefaultLndDir = btcutil.AppDataDir("ant", false)
+	DefaultAntDir = btcutil.AppDataDir("ant", false)
 
 	// DefaultConfigFile is the default full path of ant's configuration
 	// file.
-	DefaultConfigFile = filepath.Join(DefaultLndDir, lncfg.DefaultConfigFilename)
+	DefaultConfigFile = filepath.Join(DefaultAntDir, lncfg.DefaultConfigFilename)
 
-	defaultDataDir = filepath.Join(DefaultLndDir, defaultDataDirname)
-	defaultLogDir  = filepath.Join(DefaultLndDir, defaultLogDirname)
+	defaultDataDir = filepath.Join(DefaultAntDir, defaultDataDirname)
+	defaultLogDir  = filepath.Join(DefaultAntDir, defaultLogDirname)
 
 	defaultTowerDir = filepath.Join(defaultDataDir, defaultTowerSubDirname)
 
-	defaultTLSCertPath    = filepath.Join(DefaultLndDir, defaultTLSCertFilename)
-	defaultTLSKeyPath     = filepath.Join(DefaultLndDir, defaultTLSKeyFilename)
-	defaultLetsEncryptDir = filepath.Join(DefaultLndDir, defaultLetsEncryptDirname)
+	defaultTLSCertPath    = filepath.Join(DefaultAntDir, defaultTLSCertFilename)
+	defaultTLSKeyPath     = filepath.Join(DefaultAntDir, defaultTLSKeyFilename)
+	defaultLetsEncryptDir = filepath.Join(DefaultAntDir, defaultLetsEncryptDirname)
 
 	defaultBtcdDir         = btcutil.AppDataDir(btcdBackendName, false)
 	defaultBtcdRPCCertFile = filepath.Join(defaultBtcdDir, "rpc.cert")
@@ -379,7 +379,7 @@ var (
 type Config struct {
 	ShowVersion bool `short:"V" long:"version" description:"Display version information and exit"`
 
-	LndDir       string `long:"antdir" description:"The base directory that contains ant's data, logs, configuration file, etc. This option overwrites all other directory options."`
+	AntDir       string `long:"antdir" description:"The base directory that contains ant's data, logs, configuration file, etc. This option overwrites all other directory options."`
 	ConfigFile   string `short:"C" long:"configfile" description:"Path to configuration file"`
 	DataDir      string `short:"b" long:"datadir" description:"The directory to store ant's data within"`
 	SyncFreelist bool   `long:"sync-freelist" description:"Whether the databases used within ant should sync their freelist to disk. This is disabled by default resulting in improved memory performance during operation, but with an increase in startup time."`
@@ -746,7 +746,7 @@ func validateOnionMsgConfig(opts *lncfg.ProtocolOptions) error {
 //nolint:ll
 func DefaultConfig() Config {
 	return Config{
-		LndDir:            DefaultLndDir,
+		AntDir:            DefaultAntDir,
 		ConfigFile:        DefaultConfigFile,
 		DataDir:           defaultDataDir,
 		DebugLevel:        defaultLogLevel,
@@ -929,7 +929,7 @@ func DefaultConfig() Config {
 		DB:                        lncfg.DefaultDB(),
 		Cluster:                   lncfg.DefaultCluster(),
 		RPCMiddleware:             lncfg.DefaultRPCMiddleware(),
-		ActiveNetParams:           chainreg.BitcoinTestNetParams,
+		ActiveNetParams:           chainreg.BitcoinRegTestNetParams,
 		ChannelCommitInterval:     defaultChannelCommitInterval,
 		PendingCommitInterval:     defaultPendingCommitInterval,
 		ChannelCommitBatchSize:    defaultChannelCommitBatchSize,
@@ -986,12 +986,12 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 	// use the default config file path. However, if the user has modified
 	// their antdir, then we should assume they intend to use the config
 	// file within it.
-	configFileDir := CleanAndExpandPath(preCfg.LndDir)
+	configFileDir := CleanAndExpandPath(preCfg.AntDir)
 	configFilePath := CleanAndExpandPath(preCfg.ConfigFile)
 	switch {
 	// User specified --antdir but no --configfile. Update the config file
 	// path to the ant config directory, but don't require it to exist.
-	case configFileDir != DefaultLndDir &&
+	case configFileDir != DefaultAntDir &&
 		configFilePath == DefaultConfigFile:
 
 		configFilePath = filepath.Join(
@@ -1041,12 +1041,12 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 		// The logging system might not yet be initialized, so we also
 		// write to stderr to make sure the error appears somewhere.
 		_, _ = fmt.Fprintln(os.Stderr, usageMessage)
-		ltndLog.Warnf("Incorrect usage: %v", usageMessage)
+		antLog.Warnf("Incorrect usage: %v", usageMessage)
 
 		// The log subsystem might not yet be initialized. But we still
 		// try to log the error there since some packaging solutions
 		// might only look at the log and not stdout/stderr.
-		ltndLog.Warnf("Error validating config: %v", err)
+		antLog.Warnf("Error validating config: %v", err)
 
 		return nil, err
 	}
@@ -1054,7 +1054,7 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 		// The log subsystem might not yet be initialized. But we still
 		// try to log the error there since some packaging solutions
 		// might only look at the log and not stdout/stderr.
-		ltndLog.Warnf("Error validating config: %v", err)
+		antLog.Warnf("Error validating config: %v", err)
 
 		return nil, err
 	}
@@ -1063,7 +1063,7 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 	// done. This prevents the warning on help messages and invalid options.
 	// Note this should go directly before the return.
 	if configFileError != nil {
-		ltndLog.Warnf("%v", configFileError)
+		antLog.Warnf("%v", configFileError)
 	}
 
 	// Finally, log warnings for deprecated config options if they are set.
@@ -1092,8 +1092,8 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 
 	// If the provided ant directory is not the default, we'll modify the
 	// path to all of the files and directories that will live within it.
-	antDir := CleanAndExpandPath(cfg.LndDir)
-	if antDir != DefaultLndDir {
+	antDir := CleanAndExpandPath(cfg.AntDir)
+	if antDir != DefaultAntDir {
 		cfg.DataDir = filepath.Join(antDir, defaultDataDirname)
 		cfg.LetsEncryptDir = filepath.Join(
 			antDir, defaultLetsEncryptDirname,
@@ -1497,15 +1497,14 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 			"refused, use --bitcoin.regtest")
 	}
 
-	// The target network must be provided, otherwise, we won't
-	// know how to initialize the daemon.
+	// AETHER default, Dec 11 2026: when no network flag is given,
+	// ANT starts on regtest. Mainnet is still refused above.
+	// Explicit flags still win: they set ActiveNetParams in the
+	// block above and numNets counts them.
 	if numNets == 0 {
-		str := "either --bitcoin.mainnet, or --bitcoin.testnet, " +
-			"--bitcoin.testnet4, --bitcoin.simnet, " +
-			"--bitcoin.regtest or --bitcoin.signet must be " +
-			"specified"
-
-		return nil, mkErr(str)
+		cfg.ActiveNetParams = chainreg.BitcoinRegTestNetParams
+		cfg.Bitcoin.RegTest = true
+		numNets = 1
 	}
 
 	err = cfg.Bitcoin.Validate(minTimeLockDelta, funding.MinBtcRemoteDelay)
@@ -1781,7 +1780,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	}
 
 	if cfg.DisableRest {
-		ltndLog.Infof("REST API is disabled!")
+		antLog.Infof("REST API is disabled!")
 		cfg.RESTListeners = nil
 	} else {
 		err = lncfg.EnforceSafeAuthentication(
@@ -1795,7 +1794,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 
 	// Remove the listening addresses specified if listening is disabled.
 	if cfg.DisableListen {
-		ltndLog.Infof("Listening on the p2p interface is disabled!")
+		antLog.Infof("Listening on the p2p interface is disabled!")
 		cfg.Listeners = nil
 		cfg.ExternalIPs = nil
 	} else {
@@ -1922,7 +1921,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	// startup gives the operator immediate feedback that their configured
 	// value is not being honoured.
 	if cfg.FwdHistoryDeleteBatchSize > channeldb.MaxResponseEvents {
-		ltndLog.Warnf("fwd-history-delete-batch-size=%d exceeds "+
+		antLog.Warnf("fwd-history-delete-batch-size=%d exceeds "+
 			"maximum (%d), clamping to maximum",
 			cfg.FwdHistoryDeleteBatchSize,
 			channeldb.MaxResponseEvents)
@@ -1940,7 +1939,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	// for their configured cap.
 	anchorsCap := chainfee.SatPerVByte(cfg.MaxCommitFeeRateAnchors)
 	if anchorsCap.FeePerKWeight() < chainfee.FeePerKwFloor {
-		ltndLog.Warnf("max-commit-fee-rate-anchors=%d (%v) is below "+
+		antLog.Warnf("max-commit-fee-rate-anchors=%d (%v) is below "+
 			"the minimum commitment fee rate, using %v instead",
 			cfg.MaxCommitFeeRateAnchors, anchorsCap.FeePerKWeight(),
 			chainfee.FeePerKwFloor)
@@ -2084,7 +2083,7 @@ func (c *Config) ImplementationConfig(
 	// private key material in that btcwallet base wallet.
 	if c.RemoteSigner.Enable {
 		rpcImpl := NewRPCSignerWalletImpl(
-			c, ltndLog, interceptor,
+			c, antLog, interceptor,
 			c.RemoteSigner.MigrateWatchOnly,
 		)
 		return &ImplementationCfg{
@@ -2092,19 +2091,19 @@ func (c *Config) ImplementationConfig(
 			RestRegistrar:     rpcImpl,
 			ExternalValidator: rpcImpl,
 			DatabaseBuilder: NewDefaultDatabaseBuilder(
-				c, ltndLog,
+				c, antLog,
 			),
 			WalletConfigBuilder: rpcImpl,
 			ChainControlBuilder: rpcImpl,
 		}
 	}
 
-	defaultImpl := NewDefaultWalletImpl(c, ltndLog, interceptor, false)
+	defaultImpl := NewDefaultWalletImpl(c, antLog, interceptor, false)
 	return &ImplementationCfg{
 		GrpcRegistrar:       defaultImpl,
 		RestRegistrar:       defaultImpl,
 		ExternalValidator:   defaultImpl,
-		DatabaseBuilder:     NewDefaultDatabaseBuilder(c, ltndLog),
+		DatabaseBuilder:     NewDefaultDatabaseBuilder(c, antLog),
 		WalletConfigBuilder: defaultImpl,
 		ChainControlBuilder: defaultImpl,
 	}
@@ -2669,11 +2668,11 @@ func configToFlatMap(cfg Config) (map[string]string,
 func logWarningsForDeprecation(cfg Config) {
 	_, deprecated, err := configToFlatMap(cfg)
 	if err != nil {
-		ltndLog.Errorf("Convert configs to map: %v", err)
+		antLog.Errorf("Convert configs to map: %v", err)
 	}
 
 	for k := range deprecated {
-		ltndLog.Warnf("Config '%s' is deprecated, please remove it", k)
+		antLog.Warnf("Config '%s' is deprecated, please remove it", k)
 	}
 }
 

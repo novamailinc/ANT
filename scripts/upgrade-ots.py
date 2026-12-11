@@ -557,7 +557,7 @@ def parse_args():
         "tags", nargs="*",
         help="the releases to look at (default: all published releases)")
     parser.add_argument(
-        "--repo", default="lightningnetwork/ant",
+        "--repo", default="aethernetwork/ant",
         help="GitHub repository, with ant's release naming "
              "(default: %(default)s)")
     parser.add_argument(

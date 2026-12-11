@@ -191,7 +191,7 @@ None
   the `dev` build tag and `--protocol.custom-nodeann`, `--protocol.custom-init`
   and `--protocol.custom-invoice` flags to set feature bits for various feature
   "sets", as defined in
-  [BOLT 9](https://github.com/aether/bolts/blob/master/09-features.md).
+  [BOLT 9](https://github.com/lightning/bolts/blob/master/09-features.md).
 
 * `OpenChannel` now accepts an [optional `memo`
   argument](https://github.com/novamailinc/ant/pull/7668) for specifying

@@ -67,7 +67,7 @@ Privacy Properties:
    the next hop's information
 
 
-The detailed mechanics are described in [BOLT 04](https://github.com/aether/bolts/blob/master/04-onion-routing.md)
+The detailed mechanics are described in [BOLT 04](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
 
 
 ## Replaying Onion Packets
@@ -144,7 +144,7 @@ When ANT encounters a replay, it will reject the HTLC and it will not signal a
 specific error that a replay occurred which would reveal that the node was
 indeed part of the route in the onion packet. ANT will reject the HTLC and
 respond with the message `invalid_onion_version`. See
-[BOLT 04](https://github.com/aether/bolts/blob/master/04-onion-routing.md)
+[BOLT 04](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
 
 
 ## Other attacks

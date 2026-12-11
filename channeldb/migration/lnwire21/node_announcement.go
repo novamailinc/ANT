@@ -62,7 +62,7 @@ func (n NodeAlias) String() string {
 	return string(bytes.Trim(n[:], "\x00"))
 }
 
-// NodeAnnouncement message is used to announce the presence of a Lightning
+// NodeAnnouncement message is used to announce the presence of a AETHER
 // node and also to signal that the node is accepting incoming connections.
 // Each NodeAnnouncement authenticating the advertised information within the
 // announcement via a signature using the advertised node pubkey.

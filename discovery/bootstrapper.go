@@ -516,7 +516,7 @@ search:
 			// With the SRV target obtained, we'll now perform
 			// another query to obtain the IP address for the
 			// matching bech32 encoded node key. We use the
-			// lndLookup function for this task.
+			// antLookup function for this task.
 			bechNodeHost := nodeSrv.Target
 			addrs, err := d.net.LookupHost(bechNodeHost)
 			if err != nil {

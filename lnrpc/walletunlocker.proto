@@ -2,9 +2,9 @@ syntax = "proto3";
 
 package lnrpc;
 
-import "lightning.proto";
+import "aether.proto";
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -12,9 +12,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -25,10 +25,10 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc";
  */
 
 // WalletUnlocker is a service that is used to set up a wallet password for
-// lnd at first startup, and unlock a previously set up wallet.
+// ant at first startup, and unlock a previously set up wallet.
 service WalletUnlocker {
     /*
-    GenSeed is the first method that should be used to instantiate a new lnd
+    GenSeed is the first method that should be used to instantiate a new ant
     instance. This method allows a caller to generate a new aezeed cipher seed
     given an optional passphrase. If provided, the passphrase will be necessary
     to decrypt the cipherseed to expose the internal wallet seed.
@@ -40,7 +40,7 @@ service WalletUnlocker {
     rpc GenSeed (GenSeedRequest) returns (GenSeedResponse);
 
     /*
-    InitWallet is used when lnd is starting up for the first time to fully
+    InitWallet is used when ant is starting up for the first time to fully
     initialize the daemon and its internal wallet. At the very least a wallet
     password must be provided. This will be used to encrypt sensitive material
     on disk.
@@ -55,13 +55,13 @@ service WalletUnlocker {
     */
     rpc InitWallet (InitWalletRequest) returns (InitWalletResponse);
 
-    /* lncli: `unlock`
-    UnlockWallet is used at startup of lnd to provide a password to unlock
+    /* antcli: `unlock`
+    UnlockWallet is used at startup of ant to provide a password to unlock
     the wallet database.
     */
     rpc UnlockWallet (UnlockWalletRequest) returns (UnlockWalletResponse);
 
-    /* lncli: `changepassword`
+    /* antcli: `changepassword`
     ChangePassword changes the password of the encrypted wallet. This will
     automatically unlock the wallet database if successful.
     */
@@ -137,7 +137,7 @@ message InitWalletRequest {
     settled funds within a set of channels. This should be populated if the
     user was unable to close out all channels and sweep funds before partial or
     total data loss occurred. If specified, then after on-chain recovery of
-    funds, lnd begin to carry out the data loss recovery protocol in order to
+    funds, ant begin to carry out the data loss recovery protocol in order to
     recover the funds in each channel from a remote force closed transaction.
     */
     ChanBackupSnapshot channel_backups = 5;
@@ -155,7 +155,7 @@ message InitWalletRequest {
     aezeed_passphrase. Instead of deriving the master root key from the entropy
     of an aezeed cipher seed, the given extended master root key is used
     directly as the wallet's master key. This allows users to import/use a
-    master key from another wallet. When doing so, lnd still uses its default
+    master key from another wallet. When doing so, ant still uses its default
     SegWit only (BIP49/84) derivation paths and funds from custom/non-default
     derivation paths will not automatically appear in the on-chain wallet. Using
     an 'xprv' instead of an aezeed also has the disadvantage that the wallet's
@@ -169,10 +169,10 @@ message InitWalletRequest {
     /*
     extended_master_key_birthday_timestamp is the optional unix timestamp in
     seconds to use as the wallet's birthday when using an extended master key
-    to restore the wallet. lnd will only start scanning for funds in blocks that
+    to restore the wallet. ant will only start scanning for funds in blocks that
     are after the birthday which can speed up the process significantly. If the
     birthday is not known, this should be left at its default value of 0 in
-    which case lnd will start scanning from the first SegWit block (481824 on
+    which case ant will start scanning from the first SegWit block (481824 on
     mainnet).
     */
     uint64 extended_master_key_birthday_timestamp = 8;
@@ -188,7 +188,7 @@ message InitWalletRequest {
 
     /*
     macaroon_root_key is an optional 32 byte macaroon root key that can be
-    provided when initializing the wallet rather than letting lnd generate one
+    provided when initializing the wallet rather than letting ant generate one
     on its own.
     */
     bytes macaroon_root_key = 10;
@@ -206,10 +206,10 @@ message InitWalletResponse {
 
 message WatchOnly {
     /*
-    The unix timestamp in seconds of when the master key was created. lnd will
+    The unix timestamp in seconds of when the master key was created. ant will
     only start scanning for funds in blocks that are after the birthday which
     can speed up the process significantly. If the birthday is not known, this
-    should be left at its default value of 0 in which case lnd will start
+    should be left at its default value of 0 in which case ant will start
     scanning from the first SegWit block (481824 on mainnet).
     */
     uint64 master_key_birthday_timestamp = 1;
@@ -223,9 +223,9 @@ message WatchOnly {
     bytes master_key_fingerprint = 2;
 
     /*
-    The list of accounts to import. There _must_ be an account for all of lnd's
+    The list of accounts to import. There _must_ be an account for all of ant's
     main key scopes: BIP49/BIP84 (m/49'/0'/0', m/84'/0'/0', note that the
-    coin type is always 0, even for testnet/regtest) and lnd's internal key
+    coin type is always 0, even for testnet/regtest) and ant's internal key
     scope (m/1017'/<coin_type>'/<account>'), where account is the key family as
     defined in `keychain/derivation.go` (currently indices 0 to 9).
      */
@@ -283,7 +283,7 @@ message UnlockWalletRequest {
     settled funds within a set of channels. This should be populated if the
     user was unable to close out all channels and sweep funds before partial or
     total data loss occurred. If specified, then after on-chain recovery of
-    funds, lnd begin to carry out the data loss recovery protocol in order to
+    funds, ant begin to carry out the data loss recovery protocol in order to
     recover the funds in each channel from a remote force closed transaction.
     */
     ChanBackupSnapshot channel_backups = 3;

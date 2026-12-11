@@ -79,7 +79,7 @@ func newGatewayTestServer(t *testing.T, mux *runtime.ServeMux,
 	t.Helper()
 
 	proxy := lnrpc.NewWebSocketProxy(
-		mux, btclog.Disabled, 0, 0, lnrpc.LndClientStreamingURIs,
+		mux, btclog.Disabled, 0, 0, lnrpc.AntClientStreamingURIs,
 	)
 	server := httptest.NewServer(proxy)
 	t.Cleanup(func() {

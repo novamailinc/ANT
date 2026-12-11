@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-REPO="${GITHUB_REPOSITORY:-lightningnetwork/ant}"
+REPO="${GITHUB_REPOSITORY:-aethernetwork/ant}"
 BASE_ISSUE=""
 DUPLICATES=()
 

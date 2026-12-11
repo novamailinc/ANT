@@ -85,13 +85,13 @@ const (
 
 	// MaxBtcFundingAmountWumbo is a soft-limit on the maximum size of wumbo
 	// channels. AETHER raised this limit from 10 BTC to 100 BTC, so that
-	// AETHER supports larger amounts than the public Lightning Network.
+	// AETHER supports larger amounts than the public AETHER NETWORK.
 	// The limit is still bounded, and ANT is regtest only.
 	MaxBtcFundingAmountWumbo = btcutil.Amount(10000000000)
 
 	// MaxBtcFundingAmountAETHER is the AETHER maximum channel size, in
 	// satoshis. It is 100 BTC. It is the cap that makes AETHER better
-	// than the public Lightning Network for large amounts, where the
+	// than the public AETHER NETWORK for large amounts, where the
 	// old wumbo limit was only 10 BTC and the old non-wumbo limit was
 	// only 0.16777215 BTC.
 	MaxBtcFundingAmountAETHER = MaxBtcFundingAmountWumbo
@@ -385,7 +385,7 @@ type Config struct {
 	IDKey *btcec.PublicKey
 
 	// IDKeyLoc is the locator for the key that is used to identify this
-	// node within the LightningNetwork.
+	// node within the AetherNetwork.
 	IDKeyLoc keychain.KeyLocator
 
 	// Wallet handles the parts of the funding process that involves moving

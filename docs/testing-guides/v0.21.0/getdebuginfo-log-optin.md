@@ -48,7 +48,7 @@ field without setting the new flag.
 **Steps:**
 ```bash
 # Via antcli:
-$LNCLI_A getdebuginfo | jq '.log | length'
+$ANTCLI_A getdebuginfo | jq '.log | length'
 
 # Via raw gRPC:
 grpcurl ... -d '{}' lnrpc.AETHER/GetDebugInfo | jq '.log | length'
@@ -66,7 +66,7 @@ grpcurl ... -d '{}' lnrpc.AETHER/GetDebugInfo | jq '.log | length'
 
 **Steps:**
 ```bash
-$LNCLI_A getdebuginfo --include_log | jq '.log | length'
+$ANTCLI_A getdebuginfo --include_log | jq '.log | length'
 grpcurl ... -d '{"include_log": true}' lnrpc.AETHER/GetDebugInfo | jq '.log | length'
 ```
 
@@ -85,10 +85,10 @@ grpcurl ... -d '{"include_log": true}' lnrpc.AETHER/GetDebugInfo | jq '.log | le
 **Steps:**
 ```bash
 # Without the flag.
-$LNCLI_A encryptdebugpackage --pubkey <PK> > /tmp/pkg-nolog.bin
+$ANTCLI_A encryptdebugpackage --pubkey <PK> > /tmp/pkg-nolog.bin
 
 # With the flag.
-$LNCLI_A encryptdebugpackage --pubkey <PK> --include_log > /tmp/pkg-withlog.bin
+$ANTCLI_A encryptdebugpackage --pubkey <PK> --include_log > /tmp/pkg-withlog.bin
 
 # Compare sizes.
 ls -la /tmp/pkg-nolog.bin /tmp/pkg-withlog.bin

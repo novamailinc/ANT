@@ -26,7 +26,7 @@ var (
 type profileEntry struct {
 	Name        string            `json:"name"`
 	RPCServer   string            `json:"rpcserver"`
-	LndDir      string            `json:"antdir"`
+	AntDir      string            `json:"antdir"`
 	Network     string            `json:"network"`
 	NoMacaroons bool              `json:"no-macaroons,omitempty"` // nolint:tagliatelle
 	TLSCert     string            `json:"tlscert"`
@@ -149,7 +149,7 @@ func profileFromContext(ctx *cli.Context, store, skipMacaroons bool) (
 
 	entry := &profileEntry{
 		RPCServer: ctx.GlobalString("rpcserver"),
-		LndDir: lncfg.CleanAndExpandPath(
+		AntDir: lncfg.CleanAndExpandPath(
 			ctx.GlobalString("antdir"),
 		),
 		Network:     ctx.GlobalString("network"),

@@ -83,10 +83,10 @@ var (
 	// SetupLoggers function is called with the final root logger.
 	antPkgLoggers []*replaceableLogger
 
-	// addLndPkgLogger is a helper function that creates a new replaceable
+	// addAntPkgLogger is a helper function that creates a new replaceable
 	// main ant package level logger and adds it to the list of loggers that
 	// are replaced again later, once the final root logger is ready.
-	addLndPkgLogger = func(subsystem string) *replaceableLogger {
+	addAntPkgLogger = func(subsystem string) *replaceableLogger {
 		l := &replaceableLogger{
 			Logger:    build.NewSubLogger(subsystem, nil),
 			subsystem: subsystem,
@@ -101,11 +101,11 @@ var (
 	// run into a nil reference if they are used early. But the SetupLoggers
 	// function should always be called as soon as possible to finish
 	// setting them up properly with a root logger.
-	ltndLog = addLndPkgLogger("LTND")
-	rpcsLog = addLndPkgLogger("RPCS")
-	srvrLog = addLndPkgLogger("SRVR")
-	atplLog = addLndPkgLogger("ATPL")
-	acsmLog = addLndPkgLogger("ACSM")
+	antLog = addAntPkgLogger("ANT")
+	rpcsLog = addAntPkgLogger("RPCS")
+	srvrLog = addAntPkgLogger("SRVR")
+	atplLog = addAntPkgLogger("ATPL")
+	acsmLog = addAntPkgLogger("ACSM")
 )
 
 // genSubLogger creates a logger for a subsystem. We provide an instance of
@@ -158,7 +158,7 @@ func SetupLoggers(root *build.SubLoggerManager, interceptor signal.Interceptor) 
 
 	// Some of the loggers declared in the main ant package are also used
 	// in sub packages.
-	signal.UseLogger(ltndLog)
+	signal.UseLogger(antLog)
 	autopilot.UseLogger(atplLog)
 
 	AddSubLogger(root, "LNWL", interceptor, lnwallet.UseLogger)

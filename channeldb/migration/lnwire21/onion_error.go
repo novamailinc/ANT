@@ -52,7 +52,7 @@ const (
 type FailCode uint16
 
 // The currently defined onion failure types within this current version of the
-// Lightning protocol.
+// AETHER protocol.
 //
 //nolint:ll
 const (

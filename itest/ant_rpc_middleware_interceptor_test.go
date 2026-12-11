@@ -257,11 +257,11 @@ func multipleReadOnlyMiddlewareTest(t *testing.T,
 	// because we'd block the execution of the main task otherwise.
 	req := &lnrpc.ListChannelsRequest{ActiveOnly: true}
 	go reg1.interceptUnary(
-		"/lnrpc.Lightning/ListChannels", req, nil, true, false,
+		"/lnrpc.AETHER/ListChannels", req, nil, true, false,
 		nil,
 	)
 	go reg2.interceptUnary(
-		"/lnrpc.Lightning/ListChannels", req, nil, true, false,
+		"/lnrpc.AETHER/ListChannels", req, nil, true, false,
 		nil,
 	)
 
@@ -314,7 +314,7 @@ func middlewareInterceptionTest(t *testing.T,
 	// block the execution of the main task otherwise.
 	req := &lnrpc.ListChannelsRequest{ActiveOnly: true}
 	go registration.interceptUnary(
-		"/lnrpc.Lightning/ListChannels", req, nil, readOnly, false,
+		"/lnrpc.AETHER/ListChannels", req, nil, readOnly, false,
 		requestMetadata,
 	)
 
@@ -333,7 +333,7 @@ func middlewareInterceptionTest(t *testing.T,
 		InactiveOnly: true,
 	}
 	go registration.interceptUnary(
-		"/lnrpc.Lightning/ListChannels", invalidReq, nil, readOnly,
+		"/lnrpc.AETHER/ListChannels", invalidReq, nil, readOnly,
 		false, nil,
 	)
 
@@ -348,7 +348,7 @@ func middlewareInterceptionTest(t *testing.T,
 	// Let's test the same for a streaming endpoint.
 	req2 := &lnrpc.PeerEventSubscription{}
 	go registration.interceptStream(
-		"/lnrpc.Lightning/SubscribePeerEvents", req2, nil, readOnly,
+		"/lnrpc.AETHER/SubscribePeerEvents", req2, nil, readOnly,
 	)
 
 	// Do the actual call now and wait for the interceptor to do its thing.
@@ -465,7 +465,7 @@ func middlewareResponseManipulationTest(t *testing.T,
 	// block the execution of the main task otherwise.
 	req := &lnrpc.ListChannelsRequest{ActiveOnly: true}
 	go registration.interceptUnary(
-		"/lnrpc.Lightning/ListChannels", req, replacementResponse,
+		"/lnrpc.AETHER/ListChannels", req, replacementResponse,
 		readOnly, false, nil,
 	)
 
@@ -489,7 +489,7 @@ func middlewareResponseManipulationTest(t *testing.T,
 		InactiveOnly: true,
 	}
 	go registration.interceptUnary(
-		"/lnrpc.Lightning/ListChannels", invalidReq, betterError,
+		"/lnrpc.AETHER/ListChannels", invalidReq, betterError,
 		readOnly, false, nil,
 	)
 
@@ -514,7 +514,7 @@ func middlewareResponseManipulationTest(t *testing.T,
 	}
 	req2 := &lnrpc.PeerEventSubscription{}
 	go registration.interceptStream(
-		"/lnrpc.Lightning/SubscribePeerEvents", req2,
+		"/lnrpc.AETHER/SubscribePeerEvents", req2,
 		replacementResponse2, readOnly,
 	)
 
@@ -581,7 +581,7 @@ func middlewareRequestManipulationTest(t *testing.T, node *node.HarnessNode,
 		Value: 123456,
 	}
 	go registration.interceptUnary(
-		"/lnrpc.Lightning/AddInvoice", req, replacementRequest,
+		"/lnrpc.AETHER/AddInvoice", req, replacementRequest,
 		readOnly, true, nil,
 	)
 
@@ -612,7 +612,7 @@ func middlewareRequestManipulationTest(t *testing.T, node *node.HarnessNode,
 		LocalFundingAmount: 5,
 	}
 	go registration.interceptStream(
-		"/lnrpc.Lightning/OpenChannel", invalidReq, nil, readOnly,
+		"/lnrpc.AETHER/OpenChannel", invalidReq, nil, readOnly,
 	)
 
 	// Do the actual call now and wait for the interceptor to do its thing.
@@ -719,7 +719,7 @@ func assertInterceptedErr(t *testing.T, errString string,
 }
 
 // middlewareStream is a type alias to shorten the long definition.
-type middlewareStream lnrpc.Lightning_RegisterRPCMiddlewareClient
+type middlewareStream lnrpc.AETHER_RegisterRPCMiddlewareClient
 
 // middlewareHarness is a test harness that holds one instance of a simulated
 // middleware.

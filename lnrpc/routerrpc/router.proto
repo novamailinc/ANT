@@ -2,9 +2,9 @@ syntax = "proto3";
 
 package routerrpc;
 
-import "lightning.proto";
+import "aether.proto";
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/routerrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/routerrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -12,9 +12,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/routerrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -27,7 +27,7 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/routerrpc";
 // Router is a service that offers advanced interaction with the router
 // subsystem of the daemon.
 service Router {
-    /* lncli: `sendpayment`
+    /* antcli: `sendpayment`
     SendPaymentV2 attempts to route a payment described by the passed
     PaymentRequest to the final destination. The call returns a stream of
     payment updates. When using this RPC, make sure to set a fee limit, as the
@@ -37,7 +37,7 @@ service Router {
     */
     rpc SendPaymentV2 (SendPaymentRequest) returns (stream lnrpc.Payment);
 
-    /* lncli: `trackpayment`
+    /* antcli: `trackpayment`
     TrackPaymentV2 returns an update stream for the payment identified by the
     payment hash.
     */
@@ -53,13 +53,13 @@ service Router {
     */
     rpc TrackPayments (TrackPaymentsRequest) returns (stream lnrpc.Payment);
 
-    /* lncli: `estimateroutefee`
+    /* antcli: `estimateroutefee`
     EstimateRouteFee allows callers to obtain a lower bound w.r.t how much it
     may cost to send an HTLC to the target end destination.
     */
     rpc EstimateRouteFee (RouteFeeRequest) returns (RouteFeeResponse);
 
-    /* lncli: `sendtoroute`
+    /* antcli: `sendtoroute`
     SendToRouteV2 attempts to make a payment via the specified route. This
     method differs from SendPayment in that it allows users to specify a full
     route manually. This can be used for things like rebalancing, and atomic
@@ -67,21 +67,21 @@ service Router {
     */
     rpc SendToRouteV2 (SendToRouteRequest) returns (lnrpc.HTLCAttempt);
 
-    /* lncli: `resetmc`
+    /* antcli: `resetmc`
     ResetMissionControl clears all mission control state and starts with a clean
     slate.
     */
     rpc ResetMissionControl (ResetMissionControlRequest)
         returns (ResetMissionControlResponse);
 
-    /* lncli: `querymc`
+    /* antcli: `querymc`
     QueryMissionControl exposes the internal mission control state to callers.
     It is a development feature.
     */
     rpc QueryMissionControl (QueryMissionControlRequest)
         returns (QueryMissionControlResponse);
 
-    /* lncli: `importmc`
+    /* antcli: `importmc`
     XImportMissionControl is an experimental API that imports the state provided
     to the internal mission control's state, using all results which are more
     recent than our existing values. These values will only be imported
@@ -90,20 +90,20 @@ service Router {
     rpc XImportMissionControl (XImportMissionControlRequest)
         returns (XImportMissionControlResponse);
 
-    /* lncli: `getmccfg`
+    /* antcli: `getmccfg`
     GetMissionControlConfig returns mission control's current config.
     */
     rpc GetMissionControlConfig (GetMissionControlConfigRequest)
         returns (GetMissionControlConfigResponse);
 
-    /* lncli: `setmccfg`
+    /* antcli: `setmccfg`
     SetMissionControlConfig will set mission control's config, if the config
     provided is valid.
     */
     rpc SetMissionControlConfig (SetMissionControlConfigRequest)
         returns (SetMissionControlConfigResponse);
 
-    /* lncli: `queryprob`
+    /* antcli: `queryprob`
     Deprecated. QueryProbability returns the current success probability
     estimate for a given node pair and amount. The call returns a zero success
     probability if no channel is available or if the amount violates min/max
@@ -112,11 +112,11 @@ service Router {
     rpc QueryProbability (QueryProbabilityRequest)
         returns (QueryProbabilityResponse);
 
-    /* lncli: `buildroute`
+    /* antcli: `buildroute`
     BuildRoute builds a fully specified route based on a list of hop public
     keys. It retrieves the relevant channel policies from the graph in order to
     calculate the correct fees and time locks.
-    Note that LND will use its default final_cltv_delta if no value is supplied.
+    Note that ANT will use its default final_cltv_delta if no value is supplied.
     Make sure to add the correct final_cltv_delta depending on the invoice
     restriction. Moreover the caller has to make sure to provide the
     payment_addr if the route is paying an invoice which signaled it.
@@ -133,14 +133,14 @@ service Router {
     /**
     HtlcInterceptor dispatches a bi-directional streaming RPC in which
     Forwarded HTLC requests are sent to the client and the client responds with
-    a boolean that tells LND if this htlc should be intercepted.
+    a boolean that tells ANT if this htlc should be intercepted.
     In case of interception, the htlc can be either settled, cancelled or
     resumed later by using the ResolveHoldForward endpoint.
     */
     rpc HtlcInterceptor (stream ForwardHtlcInterceptResponse)
         returns (stream ForwardHtlcInterceptRequest);
 
-    /* lncli: `updatechanstatus`
+    /* antcli: `updatechanstatus`
     UpdateChanStatus attempts to manually set the state of a channel
     (enabled, disabled, or auto). A manual "disable" request will cause the
     channel to stay disabled until a subsequent manual request of either
@@ -175,7 +175,7 @@ service Router {
     rpc XFindBaseLocalChanAlias (FindBaseAliasRequest)
         returns (FindBaseAliasResponse);
 
-    /* lncli: `deletefwdhistory`
+    /* antcli: `deletefwdhistory`
     DeleteForwardingHistory allows the caller to delete forwarding history
     events with a timestamp at or before a specified time. This is useful
     for implementing data retention policies for privacy purposes. The call
@@ -240,7 +240,7 @@ message SendPaymentRequest {
 
     /*
     An optional maximum total time lock for the route. This should not
-    exceed lnd's `--max-cltv-expiry` setting. If zero, then the value of
+    exceed ant's `--max-cltv-expiry` setting. If zero, then the value of
     `--max-cltv-expiry` is enforced.
     */
     int32 cltv_limit = 9;
@@ -320,7 +320,7 @@ message SendPaymentRequest {
 
     /*
     The largest payment split that should be attempted when making a payment if
-    splitting is necessary. Setting this value will effectively cause lnd to
+    splitting is necessary. Setting this value will effectively cause ant to
     split more aggressively, vs only when it thinks it needs to. Note that this
     value is in milli-satoshis.
     */

@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package lnrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -10,9 +10,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -46,11 +46,11 @@ enum WalletState {
     // isn't ready.
     UNLOCKED = 2;
 
-    // RPC_ACTIVE means that the lnd server is active but not fully ready for
+    // RPC_ACTIVE means that the ant server is active but not fully ready for
     // calls.
     RPC_ACTIVE = 3;
 
-    // SERVER_ACTIVE means that the lnd server is ready to accept calls.
+    // SERVER_ACTIVE means that the ant server is ready to accept calls.
     SERVER_ACTIVE = 4;
 
     // WAITING_TO_START means that node is waiting to become the leader in a

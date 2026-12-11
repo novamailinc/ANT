@@ -34,7 +34,7 @@ const (
 	defaultRunTranche uint = 0
 
 	defaultTimeout = wait.DefaultTimeout
-	itestLndBinary = "../ant-itest"
+	itestAntBinary = "../ant-itest"
 
 	// TODO(yy): remove the following defined constants and put them in the
 	// specific tests where they are used?
@@ -88,7 +88,7 @@ var (
 
 	// antExecutable is the full path to the ant binary.
 	antExecutable = flag.String(
-		"antexec", itestLndBinary, "full path to ant binary",
+		"antexec", itestAntBinary, "full path to ant binary",
 	)
 
 	// minerBackendFlag selects which miner backend to use. If not set, the
@@ -113,7 +113,7 @@ func TestAetherNetworkDaemon(t *testing.T) {
 	feeService := lntest.NewFeeService(t)
 
 	// Get the binary path and setup the harness test.
-	binary := getLndBinary(t)
+	binary := getAntBinary(t)
 	var minerCfg *miner.MinerConfig
 	if minerBackendFlag != nil && *minerBackendFlag != "" {
 		minerCfg = &miner.MinerConfig{
@@ -249,8 +249,8 @@ func getTestCaseSplitTranche() ([]*lntest.TestCase, uint, uint) {
 		trancheOffset
 }
 
-func getLndBinary(t *testing.T) string {
-	binary := itestLndBinary
+func getAntBinary(t *testing.T) string {
+	binary := itestAntBinary
 	antExec := ""
 	if antExecutable != nil && *antExecutable != "" {
 		antExec = *antExecutable

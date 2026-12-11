@@ -218,4 +218,4 @@ for your traffic.
 - Release notes for the feature:
   [#10713](https://github.com/novamailinc/ant/pull/10713).
 - Onion message specification in the BOLTs:
-  [BOLT 4](https://github.com/aether/bolts/blob/master/04-onion-routing.md).
+  [BOLT 4](https://github.com/lightning/bolts/blob/master/04-onion-routing.md).

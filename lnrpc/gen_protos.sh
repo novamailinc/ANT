@@ -6,7 +6,7 @@ set -e
 function generate() {
   echo "Generating root gRPC server protos"
 
-  PROTOS="lightning.proto walletunlocker.proto stateservice.proto **/*.proto"
+  PROTOS="aether.proto walletunlocker.proto stateservice.proto **/*.proto"
 
   # For each of the sub-servers, we then generate their protos, but a restricted
   # set as they don't yet require REST proxies, or swagger docs.
@@ -46,7 +46,7 @@ function generate() {
     --plugin=protoc-gen-custom=$falafel\
     --custom_out=. \
     --custom_opt="$opts" \
-    lightning.proto stateservice.proto walletunlocker.proto
+    aether.proto stateservice.proto walletunlocker.proto
   
   PACKAGES="autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc routerrpc signrpc verrpc walletrpc watchtowerrpc wtclientrpc devrpc"
   for package in $PACKAGES; do

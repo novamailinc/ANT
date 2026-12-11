@@ -116,4 +116,4 @@ body:
       proxies or container configurations. Also, list any other applications
       that interact with ANT."
      placeholder: "e.g., behind VPN, in a Docker container, using a rebalance
-      script and lightning-terminal"
+      script and aether-terminal"

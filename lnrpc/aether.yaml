@@ -1,0 +1,167 @@
+type: google.api.Service
+config_version: 3
+
+# Mapping for the grpc-gateway REST proxy.
+# Please make sure to also update the `metadata.go` file when editing this file
+# and adding a new client-streaming RPC!
+
+http:
+  rules:
+    - selector: lnrpc.AETHER.WalletBalance
+      get: "/v1/balance/blockchain"
+    - selector: lnrpc.AETHER.ChannelBalance
+      get: "/v1/balance/channels"
+    - selector: lnrpc.AETHER.GetTransactions
+      get: "/v1/transactions"
+    - selector: lnrpc.AETHER.EstimateFee
+      get: "/v1/transactions/fee"
+    - selector: lnrpc.AETHER.SendCoins
+      post: "/v1/transactions"
+      body: "*"
+    - selector: lnrpc.AETHER.ListUnspent
+      get: "/v1/utxos"
+    - selector: lnrpc.AETHER.SubscribeTransactions
+      get: "/v1/transactions/subscribe"
+    - selector: lnrpc.AETHER.SendMany
+      post: "/v1/transactions/many"
+      body: "*"
+    - selector: lnrpc.AETHER.NewAddress
+      get: "/v1/newaddress"
+    - selector: lnrpc.AETHER.SignMessage
+      post: "/v1/signmessage"
+      body: "*"
+    - selector: lnrpc.AETHER.VerifyMessage
+      post: "/v1/verifymessage"
+      body: "*"
+    - selector: lnrpc.AETHER.ConnectPeer
+      post: "/v1/peers"
+      body: "*"
+    - selector: lnrpc.AETHER.DisconnectPeer
+      delete: "/v1/peers/{pub_key}"
+    - selector: lnrpc.AETHER.ListPeers
+      get: "/v1/peers"
+    - selector: lnrpc.AETHER.SubscribePeerEvents
+      get: "/v1/peers/subscribe"
+    - selector: lnrpc.AETHER.GetInfo
+      get: "/v1/getinfo"
+    - selector: lnrpc.AETHER.GetDebugInfo
+      get: "/v1/getdebuginfo"
+    - selector: lnrpc.AETHER.GetRecoveryInfo
+      get: "/v1/getrecoveryinfo"
+    - selector: lnrpc.AETHER.PendingChannels
+      get: "/v1/channels/pending"
+    - selector: lnrpc.AETHER.ListChannels
+      get: "/v1/channels"
+    - selector: lnrpc.AETHER.SubscribeChannelEvents
+      get: "/v1/channels/subscribe"
+    - selector: lnrpc.AETHER.ClosedChannels
+      get: "/v1/channels/closed"
+    - selector: lnrpc.AETHER.OpenChannelSync
+      post: "/v1/channels"
+      body: "*"
+    - selector: lnrpc.AETHER.OpenChannel
+      post: "/v1/channels/stream"
+      body: "*"
+    - selector: lnrpc.AETHER.BatchOpenChannel
+      post: "/v1/channels/batch"
+      body: "*"
+    - selector: lnrpc.AETHER.FundingStateStep
+      post: "/v1/funding/step"
+      body: "*"
+    - selector: lnrpc.AETHER.ChannelAcceptor
+      post: "/v1/channels/acceptor"
+      body: "*"
+    - selector: lnrpc.AETHER.CloseChannel
+      delete: "/v1/channels/{channel_point.funding_txid_str}/{channel_point.output_index}"
+    - selector: lnrpc.AETHER.AbandonChannel
+      delete: "/v1/channels/abandon/{channel_point.funding_txid_str}/{channel_point.output_index}"
+    - selector: lnrpc.AETHER.AddInvoice
+      post: "/v1/invoices"
+      body: "*"
+    - selector: lnrpc.AETHER.ListInvoices
+      get: "/v1/invoices"
+    - selector: lnrpc.AETHER.LookupInvoice
+      get: "/v1/invoice/{r_hash_str}"
+    - selector: lnrpc.AETHER.SubscribeInvoices
+      get: "/v1/invoices/subscribe"
+    - selector: lnrpc.AETHER.DeleteCanceledInvoice
+      delete: "/v1/invoices"
+    - selector: lnrpc.AETHER.DecodePayReq
+      get: "/v1/payreq/{pay_req}"
+    - selector: lnrpc.AETHER.DeletePayment
+      delete: "/v1/payment"
+    - selector: lnrpc.AETHER.ListPayments
+      get: "/v1/payments"
+    - selector: lnrpc.AETHER.DeleteAllPayments
+      delete: "/v1/payments"
+    - selector: lnrpc.AETHER.DescribeGraph
+      get: "/v1/graph"
+    - selector: lnrpc.AETHER.GetNodeMetrics
+      get: "/v1/graph/nodemetrics"
+    - selector: lnrpc.AETHER.GetChanInfo
+      get: "/v1/graph/edge/{chan_id}"
+    - selector: lnrpc.AETHER.GetNodeInfo
+      get: "/v1/graph/node/{pub_key}"
+    - selector: lnrpc.AETHER.QueryRoutes
+      get: "/v1/graph/routes/{pub_key}/{amt}"
+      additional_bindings:
+        - post: "/v1/graph/routes/{pub_key}/{amt}"
+          body: "*"
+    - selector: lnrpc.AETHER.GetNetworkInfo
+      get: "/v1/graph/info"
+    - selector: lnrpc.AETHER.StopDaemon
+      post: "/v1/stop"
+      body: "*"
+    - selector: lnrpc.AETHER.SubscribeChannelGraph
+      get: "/v1/graph/subscribe"
+    - selector: lnrpc.AETHER.DebugLevel
+      post: "/v1/debuglevel"
+      body: "*"
+    - selector: lnrpc.AETHER.FeeReport
+      get: "/v1/fees"
+    - selector: lnrpc.AETHER.UpdateChannelPolicy
+      post: "/v1/chanpolicy"
+      body: "*"
+    - selector: lnrpc.AETHER.ForwardingHistory
+      post: "/v1/switch"
+      body: "*"
+    - selector: lnrpc.AETHER.ExportChannelBackup
+      get: "/v1/channels/backup/{chan_point.funding_txid_str}/{chan_point.output_index}"
+    - selector: lnrpc.AETHER.ExportAllChannelBackups
+      get: "/v1/channels/backup"
+    - selector: lnrpc.AETHER.VerifyChanBackup
+      post: "/v1/channels/backup/verify"
+      body: "*"
+    - selector: lnrpc.AETHER.RestoreChannelBackups
+      post: "/v1/channels/backup/restore"
+      body: "*"
+    - selector: lnrpc.AETHER.SubscribeChannelBackups
+      get: "/v1/channels/backup/subscribe"
+    - selector: lnrpc.AETHER.BakeMacaroon
+      post: "/v1/macaroon"
+      body: "*"
+    - selector: lnrpc.AETHER.ListMacaroonIDs
+      get: "/v1/macaroon/ids"
+    - selector: lnrpc.AETHER.DeleteMacaroonID
+      delete: "/v1/macaroon/{root_key_id}"
+    - selector: lnrpc.AETHER.ListPermissions
+      get: "/v1/macaroon/permissions"
+    - selector: lnrpc.AETHER.CheckMacaroonPermissions
+      post: "/v1/macaroon/checkpermissions"
+      body: "*"
+    - selector: lnrpc.AETHER.RegisterRPCMiddleware
+      post: "/v1/middleware"
+    - selector: lnrpc.AETHER.SendCustomMessage
+      post: "/v1/custommessage"
+      body: "*"
+    - selector: lnrpc.AETHER.SubscribeCustomMessages
+      get: "/v1/custommessage/subscribe"
+    - selector: lnrpc.AETHER.SendOnionMessage
+      post: "/v1/onionmessage"
+      body: "*"
+    - selector: lnrpc.AETHER.SubscribeOnionMessages
+      get: "/v1/onionmessage/subscribe"    
+    - selector: lnrpc.AETHER.ListAliases
+      get: "/v1/aliases/list"
+    - selector: lnrpc.AETHER.LookupHtlcResolution
+      get: "/v1/htlc-resolution/{chan_id}/{htlc_index}"

@@ -258,9 +258,9 @@
   value during channel opening or acceptance.
 
 
-* Rename [experimental endorsement signal](https://github.com/aether/blips/blob/a833e7b49f224e1240b5d669e78fa950160f5a06/blip-0004.md)
+* Rename [experimental endorsement signal](https://github.com/lightning/blips/blob/a833e7b49f224e1240b5d669e78fa950160f5a06/blip-0004.md)
   to [accountable](https://github.com/novamailinc/ant/pull/10367) to match
-  the latest [proposal](https://github.com/aether/blips/pull/67).
+  the latest [proposal](https://github.com/lightning/blips/pull/67).
 
 * [Added](https://github.com/novamailinc/ant/pull/8754) support for a new
   remote signer type `outbound`, which makes an outbound connection to the

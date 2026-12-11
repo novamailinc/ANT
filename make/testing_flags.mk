@@ -61,7 +61,7 @@ endif
 
 # Define the integration test.run filter if the icase argument was provided.
 ifneq ($(icase),)
-TEST_FLAGS += -test.run="TestLightningNetworkDaemon/tranche.*/.*-of-.*/.*/$(icase)"
+TEST_FLAGS += -test.run="TestAetherNetworkDaemon/tranche.*/.*-of-.*/.*/$(icase)"
 endif
 
 # Optional CI quarantine filter for the compiled integration test binary.

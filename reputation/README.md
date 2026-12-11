@@ -7,7 +7,7 @@ reputation
 
 The reputation package implements local reputation tracking to help mitigate
 channel jamming, following the scoring recommended in [BOLT
-\#1280](https://github.com/aether/bolts/pull/1280) (local resource
+\#1280](https://github.com/lightning/bolts/pull/1280) (local resource
 conservation). A forwarding node uses it to build an unforgeable history of how
 each channel has behaved as an outgoing peer, so that it can later distinguish
 peers that are likely being used to jam its channels from those that are not.

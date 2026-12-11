@@ -1015,7 +1015,7 @@ func testOutboundRSMacaroonEnforcement(ht *lntest.HarnessTest) {
 				return
 			}
 
-			if method == "/lnrpc.Lightning/GetInfo" {
+			if method == "/lnrpc.AETHER/GetInfo" {
 				select {
 				case controlSeen <- struct{}{}:
 
@@ -1047,7 +1047,7 @@ func testOutboundRSMacaroonEnforcement(ht *lntest.HarnessTest) {
 	observer.cancel()
 	result := <-observed
 	require.Equal(ht, codes.Canceled, status.Code(result.err))
-	require.Contains(ht, result.methods, "/lnrpc.Lightning/GetInfo")
+	require.Contains(ht, result.methods, "/lnrpc.AETHER/GetInfo")
 	streamMethod := watchonlyrpc.FullMethodSignCoordinatorStreams
 	require.NotContains(ht, result.methods, streamMethod)
 

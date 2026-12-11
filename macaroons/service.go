@@ -24,7 +24,7 @@ var (
 	// specific URI that needs to be granted access to. This can be used for
 	// more fine-grained permissions where a macaroon only grants access to
 	// certain methods instead of a whole list of methods that define the
-	// same entity:action pairs. For example: uri:/lnrpc.Lightning/GetInfo
+	// same entity:action pairs. For example: uri:/lnrpc.AETHER/GetInfo
 	// only gives access to the GetInfo call.
 	PermissionEntityCustomURI = "uri"
 

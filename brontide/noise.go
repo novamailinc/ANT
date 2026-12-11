@@ -62,9 +62,9 @@ var (
 	// message because the prior message has not been fully flushed.
 	ErrMessageNotFlushed = errors.New("prior message not flushed")
 
-	// lightningPrologue is the noise prologue that is used to initialize
+	// aetherPrologue is the noise prologue that is used to initialize
 	// the brontide noise handshake.
-	lightningPrologue = []byte("lightning")
+	aetherPrologue = []byte("aether")
 
 	// ephemeralGen is the default ephemeral key generator, used to derive a
 	// unique ephemeral key for each brontide handshake.
@@ -176,7 +176,7 @@ func (c *cipherState) InitializeKey(key [32]byte) {
 	// (32-bytes). Starting with x/crypto v0.51.0, this can also return an
 	// error when Go's strict FIPS 140-only mode is enabled. Brontide
 	// requires ChaCha20-Poly1305, which isn't permitted in that mode, so
-	// lnd cannot operate with strict FIPS enforcement enabled.
+	// ant cannot operate with strict FIPS enforcement enabled.
 	c.cipher, _ = chacha20poly1305.New(c.secretKey[:])
 }
 
@@ -431,14 +431,14 @@ type Machine struct {
 // NewBrontideMachine creates a new instance of the brontide state-machine. If
 // the responder (listener) is creating the object, then the remotePub should
 // be nil. The handshake state within brontide is initialized using the ascii
-// string "lightning" as the prologue. The last parameter is a set of variadic
+// string "aether" as the prologue. The last parameter is a set of variadic
 // arguments for adding additional options to the brontide Machine
 // initialization.
 func NewBrontideMachine(initiator bool, localKey keychain.SingleKeyECDH,
 	remotePub *btcec.PublicKey, options ...func(*Machine)) *Machine {
 
 	handshake := newHandshakeState(
-		initiator, lightningPrologue, localKey, remotePub,
+		initiator, aetherPrologue, localKey, remotePub,
 	)
 
 	m := &Machine{

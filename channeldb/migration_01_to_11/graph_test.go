@@ -30,11 +30,11 @@ var (
 	testFeatures = lnwire.NewFeatureVector(nil, nil)
 )
 
-func createLightningNode(db *DB, priv *btcec.PrivateKey) (*LightningNode, error) {
+func createAetherNode(db *DB, priv *btcec.PrivateKey) (*AetherNode, error) {
 	updateTime := prand.Int63()
 
 	pub := priv.PubKey().SerializeCompressed()
-	n := &LightningNode{
+	n := &AetherNode{
 		HaveNodeAnnouncement: true,
 		AuthSigBytes:         testSig.Serialize(),
 		LastUpdate:           time.Unix(updateTime, 0),
@@ -49,11 +49,11 @@ func createLightningNode(db *DB, priv *btcec.PrivateKey) (*LightningNode, error)
 	return n, nil
 }
 
-func createTestVertex(db *DB) (*LightningNode, error) {
+func createTestVertex(db *DB) (*AetherNode, error) {
 	priv, err := btcec.NewPrivateKey()
 	if err != nil {
 		return nil, err
 	}
 
-	return createLightningNode(db, priv)
+	return createAetherNode(db, priv)
 }

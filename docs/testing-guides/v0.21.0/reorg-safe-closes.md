@@ -63,9 +63,9 @@ The MinCLTVDelta bump (also in #10331) is the breaking part:
 #    - small:  500_000 sat
 #    - medium: 5_000_000 sat
 #    - wumbo:  20_000_000 sat (requires --protocol.wumbo-channels)
-$LNCLI_A openchannel --node_key=$BOB_PUB --local_amt=500000
-$LNCLI_A openchannel --node_key=$BOB_PUB --local_amt=5000000
-$LNCLI_A openchannel --node_key=$BOB_PUB --local_amt=20000000  # wumbo
+$ANTCLI_A openchannel --node_key=$BOB_PUB --local_amt=500000
+$ANTCLI_A openchannel --node_key=$BOB_PUB --local_amt=5000000
+$ANTCLI_A openchannel --node_key=$BOB_PUB --local_amt=20000000  # wumbo
 
 bitcoin-cli -regtest generatetoaddress 6 $ADDR
 ```
@@ -80,10 +80,10 @@ until the scaled-conf threshold is reached.
 **Steps:**
 ```bash
 # Pick the 500k channel.
-CP=$($LNCLI_A listchannels | \
+CP=$($ANTCLI_A listchannels | \
     jq -r '.channels[] | select(.capacity=="500000") | .channel_point')
 
-$LNCLI_A closechannel \
+$ANTCLI_A closechannel \
     --funding_txid=${CP%:*} --output_index=${CP##*:} \
     --sat_per_vbyte=2
 
@@ -91,7 +91,7 @@ $LNCLI_A closechannel \
 bitcoin-cli -regtest generatetoaddress 1 $ADDR
 
 # Inspect waiting-close state.
-$LNCLI_A pendingchannels | jq '.waiting_close_channels[]'
+$ANTCLI_A pendingchannels | jq '.waiting_close_channels[]'
 ```
 
 **Pass/Fail signal:**
@@ -154,7 +154,7 @@ incorrectly considering it closed.
 **Steps:**
 ```bash
 # Coop-close a channel; mine 1 confirmation only.
-$LNCLI_A closechannel --funding_txid=... --output_index=... --sat_per_vbyte=2
+$ANTCLI_A closechannel --funding_txid=... --output_index=... --sat_per_vbyte=2
 bitcoin-cli -regtest generatetoaddress 1 $ADDR
 
 # Reorg the block out.
@@ -184,11 +184,11 @@ rejection path and the error message.
 **Steps:**
 ```bash
 # Default delta: should succeed.
-$LNCLI_A addinvoice --amt=1000 --cltv_expiry_delta=80 | jq -r '.payment_request' > /tmp/inv-ok.txt
+$ANTCLI_A addinvoice --amt=1000 --cltv_expiry_delta=80 | jq -r '.payment_request' > /tmp/inv-ok.txt
 echo $?
 
 # Custom delta in the new-rejected band: should fail.
-$LNCLI_A addinvoice --amt=1000 --cltv_expiry_delta=20
+$ANTCLI_A addinvoice --amt=1000 --cltv_expiry_delta=20
 echo $?
 ```
 

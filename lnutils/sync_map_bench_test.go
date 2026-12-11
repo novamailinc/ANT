@@ -72,7 +72,7 @@ func BenchmarkReadSyncMap(b *testing.B) {
 	})
 }
 
-func BenchmarkReadLndSyncMap(b *testing.B) {
+func BenchmarkReadAntSyncMap(b *testing.B) {
 	// Create a sync.Map.
 	syncMap := &lnutils.SyncMap[int64, struct{}]{}
 
@@ -154,7 +154,7 @@ func BenchmarkWriteSyncMap(b *testing.B) {
 	})
 }
 
-func BenchmarkWriteLndSyncMap(b *testing.B) {
+func BenchmarkWriteAntSyncMap(b *testing.B) {
 	// Create a sync.Map.
 	syncMap := &lnutils.SyncMap[int64, struct{}]{}
 
@@ -236,7 +236,7 @@ func BenchmarkDeleteSyncMap(b *testing.B) {
 	})
 }
 
-func BenchmarkDeleteLndSyncMap(b *testing.B) {
+func BenchmarkDeleteAntSyncMap(b *testing.B) {
 	// Create a sync.Map.
 	syncMap := &lnutils.SyncMap[int64, struct{}]{}
 

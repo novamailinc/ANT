@@ -311,7 +311,7 @@ func testInvoiceMigration(ht *lntest.HarnessTest) {
 	bob.SetExtraArgs(nil)
 
 	// Bob should now fail to start due to the tombstone being set.
-	require.NoError(ht, bob.StartLndCmd(ht.Context()))
+	require.NoError(ht, bob.StartAntCmd(ht.Context()))
 	require.Error(ht, bob.WaitForProcessExit())
 
 	// Start Bob again so the test can complete.

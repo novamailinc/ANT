@@ -17,7 +17,7 @@ const (
 	// RegisterRPCMiddlewareURI is the full RPC method URI for the
 	// middleware registration call. This is declared here rather than where
 	// it's mainly used to avoid circular package dependencies.
-	RegisterRPCMiddlewareURI = "/lnrpc.Lightning/RegisterRPCMiddleware"
+	RegisterRPCMiddlewareURI = "/lnrpc.AETHER/RegisterRPCMiddleware"
 )
 
 var (

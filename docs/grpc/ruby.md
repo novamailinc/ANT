@@ -24,7 +24,7 @@ $  gem install grpc-tools
 Fetch the `aether.proto` file (or copy it from your local source directory):
 
 ```shell
-$  curl -o aether.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/lightning.proto
+$  curl -o aether.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/aether.proto
 ```
 
 Compile the proto file:

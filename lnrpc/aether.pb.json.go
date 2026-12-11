@@ -31,7 +31,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.WalletBalance(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -56,7 +56,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ChannelBalance(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -81,7 +81,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetTransactions(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -106,7 +106,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.EstimateFee(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -131,7 +131,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.SendCoins(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -156,7 +156,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListUnspent(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -181,7 +181,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeTransactions(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -223,7 +223,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.SendMany(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -248,7 +248,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.NewAddress(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -273,7 +273,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.SignMessage(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -298,7 +298,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.VerifyMessage(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -323,7 +323,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ConnectPeer(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -348,7 +348,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DisconnectPeer(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -373,7 +373,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListPeers(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -398,7 +398,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribePeerEvents(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -440,7 +440,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetInfo(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -465,7 +465,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetDebugInfo(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -490,7 +490,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetRecoveryInfo(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -515,7 +515,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.PendingChannels(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -540,7 +540,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListChannels(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -565,7 +565,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeChannelEvents(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -607,7 +607,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ClosedChannels(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -632,7 +632,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.OpenChannelSync(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -657,7 +657,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.OpenChannel(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -699,7 +699,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.BatchOpenChannel(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -724,7 +724,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.FundingStateStep(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -749,7 +749,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.CloseChannel(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -791,7 +791,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.AbandonChannel(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -816,7 +816,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.AddInvoice(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -841,7 +841,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListInvoices(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -866,7 +866,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.LookupInvoice(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -891,7 +891,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeInvoices(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -933,7 +933,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DeleteCanceledInvoice(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -958,7 +958,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DecodePayReq(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -983,7 +983,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListPayments(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1008,7 +1008,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DeletePayment(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1033,7 +1033,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DeleteAllPayments(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1058,7 +1058,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DescribeGraph(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1083,7 +1083,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetNodeMetrics(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1108,7 +1108,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetChanInfo(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1133,7 +1133,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetNodeInfo(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1158,7 +1158,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.QueryRoutes(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1183,7 +1183,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.GetNetworkInfo(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1208,7 +1208,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.StopDaemon(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1233,7 +1233,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeChannelGraph(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1275,7 +1275,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DebugLevel(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1300,7 +1300,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.FeeReport(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1325,7 +1325,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.UpdateChannelPolicy(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1350,7 +1350,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ForwardingHistory(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1375,7 +1375,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ExportChannelBackup(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1400,7 +1400,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ExportAllChannelBackups(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1425,7 +1425,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.VerifyChanBackup(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1450,7 +1450,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.RestoreChannelBackups(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1475,7 +1475,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeChannelBackups(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1517,7 +1517,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.BakeMacaroon(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1542,7 +1542,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListMacaroonIDs(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1567,7 +1567,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.DeleteMacaroonID(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1592,7 +1592,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListPermissions(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1617,7 +1617,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.CheckMacaroonPermissions(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1642,7 +1642,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.SendCustomMessage(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1667,7 +1667,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeCustomMessages(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1709,7 +1709,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.SendOnionMessage(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1734,7 +1734,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		stream, err := client.SubscribeOnionMessages(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1776,7 +1776,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.ListAliases(ctx, req)
 		if err != nil {
 			callback("", err)
@@ -1801,7 +1801,7 @@ func RegisterAetherJSONCallbacks(registry map[string]func(ctx context.Context,
 			return
 		}
 
-		client := NewAetherClient(conn)
+		client := NewAETHERClient(conn)
 		resp, err := client.LookupHtlcResolution(ctx, req)
 		if err != nil {
 			callback("", err)

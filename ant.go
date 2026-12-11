@@ -1,6 +1,6 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
-// Copyright (C) 2015-2022 The Lightning Network Developers
+// Copyright (C) 2015-2022 The AETHER NETWORK Developers
 
 package ant
 
@@ -155,10 +155,10 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 	interceptor signal.Interceptor) error {
 
 	defer func() {
-		ltndLog.Info("Shutdown complete")
+		antLog.Info("Shutdown complete")
 		err := cfg.LogRotator.Close()
 		if err != nil {
-			ltndLog.Errorf("Could not close log rotator: %v", err)
+			antLog.Errorf("Could not close log rotator: %v", err)
 		}
 	}()
 
@@ -172,7 +172,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 	}
 
 	mkErr := func(msg string, err error, attrs ...any) error {
-		ltndLog.ErrorS(ctx, "Shutting down due to error in main "+
+		antLog.ErrorS(ctx, "Shutting down due to error in main "+
 			"method", err, attrs...)
 
 		var (
@@ -189,7 +189,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 	}
 
 	// Show version at startup.
-	ltndLog.InfoS(ctx, "Version Info",
+	antLog.InfoS(ctx, "Version Info",
 		slog.String("version", build.Version()),
 		slog.String("commit", build.Commit),
 		slog.Any("debuglevel", build.Deployment),
@@ -216,7 +216,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		network = "signet"
 	}
 
-	ltndLog.InfoS(ctx, "Network Info",
+	antLog.InfoS(ctx, "Network Info",
 		"active_chain", strings.Title(BitcoinChainName),
 		"network", network)
 
@@ -244,7 +244,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 			"/debug/pprof/", http.StatusSeeOther,
 		))
 
-		ltndLog.InfoS(ctx, "Pprof listening", "addr", cfg.Pprof.Profile)
+		antLog.InfoS(ctx, "Pprof listening", "addr", cfg.Pprof.Profile)
 
 		// Create the pprof server.
 		pprofServer := &http.Server{
@@ -255,10 +255,10 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 
 		// Shut the server down when ant is shutting down.
 		defer func() {
-			ltndLog.InfoS(ctx, "Stopping pprof server...")
+			antLog.InfoS(ctx, "Stopping pprof server...")
 			err := pprofServer.Shutdown(ctx)
 			if err != nil {
-				ltndLog.ErrorS(ctx, "Stop pprof server", err)
+				antLog.ErrorS(ctx, "Stop pprof server", err)
 			}
 		}()
 
@@ -266,7 +266,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		go func() {
 			err := pprofServer.ListenAndServe()
 			if err != nil && !errors.Is(err, http.ErrServerClosed) {
-				ltndLog.ErrorS(ctx, "Could not serve pprof "+
+				antLog.ErrorS(ctx, "Could not serve pprof "+
 					"server", err)
 			}
 		}()
@@ -362,7 +362,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 	defer func() {
 		err := interceptorChain.Stop()
 		if err != nil {
-			ltndLog.Warnf("error stopping RPC interceptor "+
+			antLog.Warnf("error stopping RPC interceptor "+
 				"chain: %v", err)
 		}
 	}()
@@ -401,7 +401,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		return mkErr("error registering gRPC server", err)
 	}
 
-	// Now that both the WalletUnlocker and LightningService have been
+	// Now that both the WalletUnlocker and AETHERService have been
 	// registered with the GRPC server, we can start listening.
 	err = startGrpcListen(cfg, grpcServer, grpcListeners, true)
 	if err != nil {
@@ -433,7 +433,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 			cancelElection()
 		}()
 
-		ltndLog.InfoS(ctx, "Using leader elector",
+		antLog.InfoS(ctx, "Using leader elector",
 			"elector", cfg.Cluster.LeaderElector)
 
 		leaderElector, err = cfg.Cluster.MakeLeaderElector(
@@ -448,7 +448,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 				return
 			}
 
-			ltndLog.InfoS(ctx, "Attempting to resign from "+
+			antLog.InfoS(ctx, "Attempting to resign from "+
 				"leader role", "cluster_id", cfg.Cluster.ID)
 
 			// Ensure that we don't block the shutdown process if
@@ -462,12 +462,12 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 			defer cancel()
 
 			if err := leaderElector.Resign(timeoutCtx); err != nil {
-				ltndLog.Errorf("Leader elector failed to "+
+				antLog.Errorf("Leader elector failed to "+
 					"resign: %v", err)
 			}
 		}()
 
-		ltndLog.InfoS(ctx, "Starting leadership campaign",
+		antLog.InfoS(ctx, "Starting leadership campaign",
 			"cluster_id", cfg.Cluster.ID)
 
 		if err := leaderElector.Campaign(electionCtx); err != nil {
@@ -475,14 +475,14 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		}
 
 		elected = true
-		ltndLog.InfoS(ctx, "Elected as leader",
+		antLog.InfoS(ctx, "Elected as leader",
 			"cluster_id", cfg.Cluster.ID)
 	}
 
 	dbs, cleanUp, err := implCfg.DatabaseBuilder.BuildDatabase(ctx)
 	switch {
 	case errors.Is(err, channeldb.ErrDryRunMigrationOK):
-		ltndLog.InfoS(ctx, "Exiting due to BuildDatabase error",
+		antLog.InfoS(ctx, "Exiting due to BuildDatabase error",
 			slog.Any("err", err))
 		return nil
 	case err != nil:
@@ -544,7 +544,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		if rsInterceptor != nil {
 			defer func() {
 				if err := rsInterceptor.Stop(); err != nil {
-					ltndLog.Warnf("error stopping remote "+
+					antLog.Warnf("error stopping remote "+
 						"signer RPC interceptor "+
 						"chain: %v", err)
 				}
@@ -581,7 +581,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 				"to be ready"))
 		}
 
-		ltndLog.Info("Shutdown signal received while waiting for " +
+		antLog.Info("Shutdown signal received while waiting for " +
 			"wallet to be ready")
 
 		return nil
@@ -633,7 +633,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		}
 		defer func() {
 			if err := torController.Stop(); err != nil {
-				ltndLog.ErrorS(ctx, "Error stopping tor "+
+				antLog.ErrorS(ctx, "Error stopping tor "+
 					"controller", err)
 			}
 		}()
@@ -824,7 +824,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 	defer func() {
 		err := server.Stop()
 		if err != nil {
-			ltndLog.WarnS(ctx, "Stopping the server including all "+
+			antLog.WarnS(ctx, "Stopping the server including all "+
 				"its subsystems failed with", err)
 		}
 	}()
@@ -993,7 +993,7 @@ func rewindStartupWallet(ctx, syncCtx context.Context,
 		startHeight = uint32(preInfo.BirthdayBlock.Height)
 	}
 
-	ltndLog.WarnS(ctx, "Clearing unconfirmed wallet txns and rewinding "+
+	antLog.WarnS(ctx, "Clearing unconfirmed wallet txns and rewinding "+
 		"wallet to birthday block for rescan; remember to disable "+
 		"reset-wallet-transactions on next startup", nil)
 
@@ -1034,7 +1034,7 @@ func syncStartupWallet(ctx context.Context,
 			err)
 	}
 
-	ltndLog.InfoS(ctx, "Waiting for chain backend to finish sync",
+	antLog.InfoS(ctx, "Waiting for chain backend to finish sync",
 		slog.Int64("start_height", int64(bestHeight)))
 
 	// Tie both readiness waits and the optional rewind to daemon shutdown.
@@ -1064,7 +1064,7 @@ func syncStartupWallet(ctx context.Context,
 			err)
 	}
 
-	ltndLog.InfoS(ctx, "Chain backend is fully synced!",
+	antLog.InfoS(ctx, "Chain backend is fully synced!",
 		"end_height", bestHeight)
 
 	return false, nil
@@ -1277,7 +1277,7 @@ func startRestProxy(ctx context.Context, cfg *Config, rpcServer *rpcServer,
 	// Wrap the default grpc-gateway handler with the WebSocket handler.
 	restHandler := lnrpc.NewWebSocketProxy(
 		mux, rpcsLog, cfg.WSPingInterval, cfg.WSPongWait,
-		lnrpc.LndClientStreamingURIs,
+		lnrpc.AntClientStreamingURIs,
 	)
 
 	// Use a WaitGroup so we can be sure the instructions on how to input the
@@ -1289,7 +1289,7 @@ func startRestProxy(ctx context.Context, cfg *Config, rpcServer *rpcServer,
 	for _, restEndpoint := range cfg.RESTListeners {
 		lis, err := restListen(restEndpoint)
 		if err != nil {
-			ltndLog.Errorf("gRPC proxy unable to listen on %s",
+			antLog.Errorf("gRPC proxy unable to listen on %s",
 				restEndpoint)
 			return nil, err
 		}

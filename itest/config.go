@@ -15,7 +15,7 @@ func testDebuglevelShow(ht *lntest.HarnessTest) {
 	// We can't use ht.NewNode, because it adds more arguments to the
 	// command line (e.g. flags configuring bitcoin backend), but we want to
 	// make sure that "ant --debuglevel=show" works without any other flags.
-	antBinary := getLndBinary(ht.T)
+	antBinary := getAntBinary(ht.T)
 	cmd := exec.Command(antBinary, "--debuglevel=show")
 	stdoutStderrBytes, err := cmd.CombinedOutput()
 	require.NoError(ht, err, "failed to run 'ant --debuglevel=show'")

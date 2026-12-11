@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package wtclientrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/wtclientrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/wtclientrpc";
 
 /*
  * Comments in this file will be directly parsed into the API
@@ -10,9 +10,9 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/wtclientrpc";
  * These descriptions should go right above the definition of the object, and
  * can be in either block or // comment format.
  *
- * An RPC method can be matched to an lncli command by placing a line in the
+ * An RPC method can be matched to an antcli command by placing a line in the
  * beginning of the description in exactly the following format:
- * lncli: `methodname`
+ * antcli: `methodname`
  *
  * Failure to specify the exact name of the command will cause documentation
  * generation to fail.
@@ -25,7 +25,7 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc/wtclientrpc";
 // WatchtowerClient is a service that grants access to the watchtower client
 // functionality of the daemon.
 service WatchtowerClient {
-    /* lncli: `wtclient add`
+    /* antcli: `wtclient add`
     AddTower adds a new watchtower reachable at the given address and
     considers it for new sessions. If the watchtower already exists, then
     any new addresses included will be considered when dialing it for
@@ -33,7 +33,7 @@ service WatchtowerClient {
     */
     rpc AddTower (AddTowerRequest) returns (AddTowerResponse);
 
-    /* lncli: `wtclient remove`
+    /* antcli: `wtclient remove`
     RemoveTower removes a watchtower from being considered for future session
     negotiations and from being used for any subsequent backups until it's added
     again. If an address is provided, then this RPC only serves as a way of
@@ -41,7 +41,7 @@ service WatchtowerClient {
     */
     rpc RemoveTower (RemoveTowerRequest) returns (RemoveTowerResponse);
 
-    /* lncli: `wtclient deactivate`
+    /* antcli: `wtclient deactivate`
     DeactivateTower sets the given tower's status to inactive so that it
     is not considered for session negotiation. Its sessions will also not
     be used while the tower is inactive.
@@ -49,29 +49,29 @@ service WatchtowerClient {
     rpc DeactivateTower (DeactivateTowerRequest)
         returns (DeactivateTowerResponse);
 
-    /* lncli: `wtclient session terminate`
+    /* antcli: `wtclient session terminate`
     Terminate terminates the given session and marks it as terminal so that
     it is not used for backups anymore.
     */
     rpc TerminateSession (TerminateSessionRequest)
         returns (TerminateSessionResponse);
 
-    /* lncli: `wtclient towers`
+    /* antcli: `wtclient towers`
     ListTowers returns the list of watchtowers registered with the client.
     */
     rpc ListTowers (ListTowersRequest) returns (ListTowersResponse);
 
-    /* lncli: `wtclient tower`
+    /* antcli: `wtclient tower`
     GetTowerInfo retrieves information for a registered watchtower.
     */
     rpc GetTowerInfo (GetTowerInfoRequest) returns (Tower);
 
-    /* lncli: `wtclient stats`
+    /* antcli: `wtclient stats`
     Stats returns the in-memory statistics of the client since startup.
     */
     rpc Stats (StatsRequest) returns (StatsResponse);
 
-    /* lncli: `wtclient policy`
+    /* antcli: `wtclient policy`
     Policy returns the active watchtower client policy configuration.
     */
     rpc Policy (PolicyRequest) returns (PolicyResponse);

@@ -566,7 +566,7 @@ func (r *OutboundClient) handshake(ctx context.Context,
 			SignerRegistration: &watchonlyrpc.SignerRegistration{
 				RegistrationChallenge: challenge,
 				RegistrationInfo:      RegistrationVersion,
-				LndVersion:            build.Version(),
+				AntVersion:            build.Version(),
 			},
 		},
 	}
@@ -633,7 +633,7 @@ func (r *OutboundClient) handshake(ctx context.Context,
 
 		r.log.InfoS(ctx, "Completed setup connection to watch-only node",
 			slog.String("ant_version",
-				rType.RegistrationComplete.GetLndVersion()))
+				rType.RegistrationComplete.GetAntVersion()))
 
 		return nil
 

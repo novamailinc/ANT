@@ -2,28 +2,28 @@ syntax = "proto3";
 
 package chainrpc;
 
-option go_package = "github.com/lightningnetwork/lnd/lnrpc/chainrpc";
+option go_package = "github.com/novamailinc/ant/lnrpc/chainrpc";
 
 // ChainKit is a service that can be used to get information from the
 // chain backend.
 service ChainKit {
-    /* lncli: `chain getblock`
+    /* antcli: `chain getblock`
     GetBlock returns a block given the corresponding block hash.
     */
     rpc GetBlock (GetBlockRequest) returns (GetBlockResponse);
 
-    /* lncli: `chain getblockheader`
+    /* antcli: `chain getblockheader`
     GetBlockHeader returns a block header with a particular block hash.
     */
     rpc GetBlockHeader (GetBlockHeaderRequest) returns (GetBlockHeaderResponse);
 
-    /* lncli: `chain getbestblock`
+    /* antcli: `chain getbestblock`
     GetBestBlock returns the block hash and current height from the valid
     most-work chain.
     */
     rpc GetBestBlock (GetBestBlockRequest) returns (GetBestBlockResponse);
 
-    /* lncli: `chain getblockhash`
+    /* antcli: `chain getblockhash`
     GetBlockHash returns the hash of the block in the best blockchain
     at the given height.
     */

@@ -11,7 +11,7 @@ import (
 )
 
 // =====================
-// AetherClient related RPCs.
+// AETHERClient related RPCs.
 // =====================
 
 // NewAddress makes a RPC call to NewAddress and asserts.
@@ -234,9 +234,9 @@ func (h *HarnessRPC) ChannelBalance() *lnrpc.ChannelBalanceResponse {
 	return resp
 }
 
-type OpenChanClient lnrpc.Lightning_OpenChannelClient
+type OpenChanClient lnrpc.AETHER_OpenChannelClient
 
-// OpenChannel makes a rpc call to AetherClient and returns the open channel
+// OpenChannel makes a rpc call to AETHERClient and returns the open channel
 // client.
 func (h *HarnessRPC) OpenChannel(req *lnrpc.OpenChannelRequest) OpenChanClient {
 	stream, err := h.LN.OpenChannel(h.runCtx, req)
@@ -245,9 +245,9 @@ func (h *HarnessRPC) OpenChannel(req *lnrpc.OpenChannelRequest) OpenChanClient {
 	return stream
 }
 
-type CloseChanClient lnrpc.Lightning_CloseChannelClient
+type CloseChanClient lnrpc.AETHER_CloseChannelClient
 
-// CloseChannel makes a rpc call to AetherClient and returns the close
+// CloseChannel makes a rpc call to AETHERClient and returns the close
 // channel client.
 func (h *HarnessRPC) CloseChannel(
 	req *lnrpc.CloseChannelRequest) CloseChanClient {
@@ -421,7 +421,7 @@ func (h *HarnessRPC) RestoreChanBackups(
 	return resp
 }
 
-type AcceptorClient lnrpc.Lightning_ChannelAcceptorClient
+type AcceptorClient lnrpc.AETHER_ChannelAcceptorClient
 
 // ChannelAcceptor makes a RPC call to the node's ChannelAcceptor and asserts.
 func (h *HarnessRPC) ChannelAcceptor() (AcceptorClient, context.CancelFunc) {
@@ -574,7 +574,7 @@ func (h *HarnessRPC) UpdateChannelPolicy(
 	return resp
 }
 
-type InvoiceUpdateClient lnrpc.Lightning_SubscribeInvoicesClient
+type InvoiceUpdateClient lnrpc.AETHER_SubscribeInvoicesClient
 
 // SubscribeInvoices creates a subscription client for invoice events and
 // asserts its creation.
@@ -597,7 +597,7 @@ func (h *HarnessRPC) SubscribeInvoices(
 	return client
 }
 
-type BackupSubscriber lnrpc.Lightning_SubscribeChannelBackupsClient
+type BackupSubscriber lnrpc.AETHER_SubscribeChannelBackupsClient
 
 // SubscribeChannelBackups creates a client to listen to channel backup stream.
 func (h *HarnessRPC) SubscribeChannelBackups() BackupSubscriber {
@@ -666,7 +666,7 @@ func (h *HarnessRPC) ForwardingHistory(
 	return resp
 }
 
-type MiddlewareClient lnrpc.Lightning_RegisterRPCMiddlewareClient
+type MiddlewareClient lnrpc.AETHER_RegisterRPCMiddlewareClient
 
 // RegisterRPCMiddleware makes a RPC call to the node's RegisterRPCMiddleware
 // and asserts. It also returns a cancel context which can cancel the context
@@ -682,7 +682,7 @@ func (h *HarnessRPC) RegisterRPCMiddleware() (MiddlewareClient,
 	return stream, cancel
 }
 
-type ChannelEventsClient lnrpc.Lightning_SubscribeChannelEventsClient
+type ChannelEventsClient lnrpc.AETHER_SubscribeChannelEventsClient
 
 // SubscribeChannelEvents creates a subscription client for channel events and
 // asserts its creation.
@@ -699,9 +699,9 @@ func (h *HarnessRPC) SubscribeChannelEvents() ChannelEventsClient {
 	return client
 }
 
-type CustomMessageClient lnrpc.Lightning_SubscribeCustomMessagesClient
+type CustomMessageClient lnrpc.AETHER_SubscribeCustomMessagesClient
 
-type OnionMessageClient lnrpc.Lightning_SubscribeOnionMessagesClient
+type OnionMessageClient lnrpc.AETHER_SubscribeOnionMessagesClient
 
 // SubscribeCustomMessages creates a subscription client for custom messages.
 func (h *HarnessRPC) SubscribeCustomMessages() (CustomMessageClient,
@@ -891,7 +891,7 @@ func (h *HarnessRPC) Quiesce(
 	return res
 }
 
-type PeerEventsClient lnrpc.Lightning_SubscribePeerEventsClient
+type PeerEventsClient lnrpc.AETHER_SubscribePeerEventsClient
 
 // SubscribePeerEvents makes a RPC call to the node's SubscribePeerEvents and
 // returns the stream client.

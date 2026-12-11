@@ -1,12 +1,12 @@
 {
   "swagger": "2.0",
   "info": {
-    "title": "lightning.proto",
+    "title": "aether.proto",
     "version": "version not set"
   },
   "tags": [
     {
-      "name": "Lightning"
+      "name": "AETHER"
     }
   ],
   "consumes": [
@@ -18,8 +18,8 @@
   "paths": {
     "/v1/aliases/list": {
       "get": {
-        "summary": "lncli: `listaliases`\nListAliases returns the set of all aliases that have ever existed with\ntheir confirmed SCID (if it exists) and/or the base SCID (in the case of\nzero conf).",
-        "operationId": "Lightning_ListAliases",
+        "summary": "antcli: `listaliases`\nListAliases returns the set of all aliases that have ever existed with\ntheir confirmed SCID (if it exists) and/or the base SCID (in the case of\nzero conf).",
+        "operationId": "AETHER_ListAliases",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -35,14 +35,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/balance/blockchain": {
       "get": {
-        "summary": "lncli: `walletbalance`\nWalletBalance returns total unspent outputs(confirmed and unconfirmed), all\nconfirmed unspent outputs and all unconfirmed unspent outputs under control\nof the wallet.",
-        "operationId": "Lightning_WalletBalance",
+        "summary": "antcli: `walletbalance`\nWalletBalance returns total unspent outputs(confirmed and unconfirmed), all\nconfirmed unspent outputs and all unconfirmed unspent outputs under control\nof the wallet.",
+        "operationId": "AETHER_WalletBalance",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -75,14 +75,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/balance/channels": {
       "get": {
-        "summary": "lncli: `channelbalance`\nChannelBalance returns a report on the total funds across all open channels,\ncategorized in local/remote, pending local/remote and unsettled local/remote\nbalances.",
-        "operationId": "Lightning_ChannelBalance",
+        "summary": "antcli: `channelbalance`\nChannelBalance returns a report on the total funds across all open channels,\ncategorized in local/remote, pending local/remote and unsettled local/remote\nbalances.",
+        "operationId": "AETHER_ChannelBalance",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -98,14 +98,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels": {
       "get": {
-        "summary": "lncli: `listchannels`\nListChannels returns a description of all the open channels that this node\nis a participant in.",
-        "operationId": "Lightning_ListChannels",
+        "summary": "antcli: `listchannels`\nListChannels returns a description of all the open channels that this node\nis a participant in.",
+        "operationId": "AETHER_ListChannels",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -162,12 +162,12 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "post": {
         "summary": "OpenChannelSync is a synchronous version of the OpenChannel RPC call. This\ncall is meant to be consumed by clients to the REST proxy. As with all\nother sync calls, all byte slices are intended to be populated as hex\nencoded strings.",
-        "operationId": "Lightning_OpenChannelSync",
+        "operationId": "AETHER_OpenChannelSync",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -193,14 +193,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/abandon/{channel_point.funding_txid_str}/{channel_point.output_index}": {
       "delete": {
-        "summary": "lncli: `abandonchannel`\nAbandonChannel removes all channel state from the database except for a\nclose summary. This method can be used to get rid of permanently unusable\nchannels due to bugs fixed in newer versions of lnd. This method can also be\nused to remove externally funded channels where the funding transaction was\nnever broadcast. Only available for non-externally funded channels in dev\nbuild.",
-        "operationId": "Lightning_AbandonChannel",
+        "summary": "antcli: `abandonchannel`\nAbandonChannel removes all channel state from the database except for a\nclose summary. This method can be used to get rid of permanently unusable\nchannels due to bugs fixed in newer versions of ant. This method can also be\nused to remove externally funded channels where the funding transaction was\nnever broadcast. Only available for non-externally funded channels in dev\nbuild.",
+        "operationId": "AETHER_AbandonChannel",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -254,14 +254,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/acceptor": {
       "post": {
-        "summary": "ChannelAcceptor dispatches a bi-directional streaming RPC in which\nOpenChannel requests are sent to the client and the client responds with\na boolean that tells LND whether or not to accept the channel. This allows\nnode operators to specify their own criteria for accepting inbound channels\nthrough a single persistent connection.",
-        "operationId": "Lightning_ChannelAcceptor",
+        "summary": "ChannelAcceptor dispatches a bi-directional streaming RPC in which\nOpenChannel requests are sent to the client and the client responds with\na boolean that tells ANT whether or not to accept the channel. This allows\nnode operators to specify their own criteria for accepting inbound channels\nthrough a single persistent connection.",
+        "operationId": "AETHER_ChannelAcceptor",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -297,14 +297,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/backup": {
       "get": {
-        "summary": "ExportAllChannelBackups returns static channel backups for all existing\nchannels known to lnd. A set of regular singular static channel backups for\neach channel are returned. Additionally, a multi-channel backup is returned\nas well, which contains a single encrypted blob containing the backups of\neach channel.",
-        "operationId": "Lightning_ExportAllChannelBackups",
+        "summary": "ExportAllChannelBackups returns static channel backups for all existing\nchannels known to ant. A set of regular singular static channel backups for\neach channel are returned. Additionally, a multi-channel backup is returned\nas well, which contains a single encrypted blob containing the backups of\neach channel.",
+        "operationId": "AETHER_ExportAllChannelBackups",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -320,14 +320,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/backup/restore": {
       "post": {
-        "summary": "lncli: `restorechanbackup`\nRestoreChannelBackups accepts a set of singular channel backups, or a\nsingle encrypted multi-chan backup and attempts to recover any funds\nremaining within the channel. If we are able to unpack the backup, then the\nnew channel will be shown under listchannels, as well as pending channels.",
-        "operationId": "Lightning_RestoreChannelBackups",
+        "summary": "antcli: `restorechanbackup`\nRestoreChannelBackups accepts a set of singular channel backups, or a\nsingle encrypted multi-chan backup and attempts to recover any funds\nremaining within the channel. If we are able to unpack the backup, then the\nnew channel will be shown under listchannels, as well as pending channels.",
+        "operationId": "AETHER_RestoreChannelBackups",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -353,14 +353,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/backup/subscribe": {
       "get": {
         "summary": "SubscribeChannelBackups allows a client to sub-subscribe to the most up to\ndate information concerning the state of all channel backups. Each time a\nnew channel is added, we return the new set of channels, along with a\nmulti-chan backup containing the backup info for all channels. Each time a\nchannel is closed, we send a new update, which contains new new chan back\nups, but the updated set of encrypted multi-chan backups with the closed\nchannel(s) removed.",
-        "operationId": "Lightning_SubscribeChannelBackups",
+        "operationId": "AETHER_SubscribeChannelBackups",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -385,14 +385,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/backup/verify": {
       "post": {
-        "summary": "lncli: `verifychanbackup`\nVerifyChanBackup allows a caller to verify the integrity of a channel backup\nsnapshot. This method will accept either a packed Single or a packed Multi.\nSpecifying both will result in an error.",
-        "operationId": "Lightning_VerifyChanBackup",
+        "summary": "antcli: `verifychanbackup`\nVerifyChanBackup allows a caller to verify the integrity of a channel backup\nsnapshot. This method will accept either a packed Single or a packed Multi.\nSpecifying both will result in an error.",
+        "operationId": "AETHER_VerifyChanBackup",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -418,14 +418,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/backup/{chan_point.funding_txid_str}/{chan_point.output_index}": {
       "get": {
-        "summary": "lncli: `exportchanbackup`\nExportChannelBackup attempts to return an encrypted static channel backup\nfor the target channel identified by it channel point. The backup is\nencrypted with a key generated from the aezeed seed of the user. The\nreturned backup can either be restored using the RestoreChannelBackup\nmethod once lnd is running, or via the InitWallet and UnlockWallet methods\nfrom the WalletUnlocker service.",
-        "operationId": "Lightning_ExportChannelBackup",
+        "summary": "antcli: `exportchanbackup`\nExportChannelBackup attempts to return an encrypted static channel backup\nfor the target channel identified by it channel point. The backup is\nencrypted with a key generated from the aezeed seed of the user. The\nreturned backup can either be restored using the RestoreChannelBackup\nmethod once ant is running, or via the InitWallet and UnlockWallet methods\nfrom the WalletUnlocker service.",
+        "operationId": "AETHER_ExportChannelBackup",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -466,14 +466,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/batch": {
       "post": {
-        "summary": "lncli: `batchopenchannel`\nBatchOpenChannel attempts to open multiple single-funded channels in a\nsingle transaction in an atomic way. This means either all channel open\nrequests succeed at once or all attempts are aborted if any of them fail.\nThis is the safer variant of using PSBTs to manually fund a batch of\nchannels through the OpenChannel RPC.",
-        "operationId": "Lightning_BatchOpenChannel",
+        "summary": "antcli: `batchopenchannel`\nBatchOpenChannel attempts to open multiple single-funded channels in a\nsingle transaction in an atomic way. This means either all channel open\nrequests succeed at once or all attempts are aborted if any of them fail.\nThis is the safer variant of using PSBTs to manually fund a batch of\nchannels through the OpenChannel RPC.",
+        "operationId": "AETHER_BatchOpenChannel",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -499,14 +499,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/closed": {
       "get": {
-        "summary": "lncli: `closedchannels`\nClosedChannels returns a description of all the closed channels that\nthis node was a participant in.",
-        "operationId": "Lightning_ClosedChannels",
+        "summary": "antcli: `closedchannels`\nClosedChannels returns a description of all the closed channels that\nthis node was a participant in.",
+        "operationId": "AETHER_ClosedChannels",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -560,14 +560,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/pending": {
       "get": {
-        "summary": "lncli: `pendingchannels`\nPendingChannels returns a list of all the channels that are currently\nconsidered \"pending\". A channel is pending if it has finished the funding\nworkflow and is waiting for confirmations for the funding txn, or is in the\nprocess of closure, either initiated cooperatively or non-cooperatively.",
-        "operationId": "Lightning_PendingChannels",
+        "summary": "antcli: `pendingchannels`\nPendingChannels returns a list of all the channels that are currently\nconsidered \"pending\". A channel is pending if it has finished the funding\nworkflow and is waiting for confirmations for the funding txn, or is in the\nprocess of closure, either initiated cooperatively or non-cooperatively.",
+        "operationId": "AETHER_PendingChannels",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -592,14 +592,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/stream": {
       "post": {
-        "summary": "lncli: `openchannel`\nOpenChannel attempts to open a singly funded channel specified in the\nrequest to a remote peer. Users are able to specify a target number of\nblocks that the funding transaction should be confirmed in, or a manual fee\nrate to us for the funding transaction. If neither are specified, then a\nlax block confirmation target is used. Each OpenStatusUpdate will return\nthe pending channel ID of the in-progress channel. Depending on the\narguments specified in the OpenChannelRequest, this pending channel ID can\nthen be used to manually progress the channel funding flow.",
-        "operationId": "Lightning_OpenChannel",
+        "summary": "antcli: `openchannel`\nOpenChannel attempts to open a singly funded channel specified in the\nrequest to a remote peer. Users are able to specify a target number of\nblocks that the funding transaction should be confirmed in, or a manual fee\nrate to us for the funding transaction. If neither are specified, then a\nlax block confirmation target is used. Each OpenStatusUpdate will return\nthe pending channel ID of the in-progress channel. Depending on the\narguments specified in the OpenChannelRequest, this pending channel ID can\nthen be used to manually progress the channel funding flow.",
+        "operationId": "AETHER_OpenChannel",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -634,14 +634,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/subscribe": {
       "get": {
         "summary": "SubscribeChannelEvents creates a uni-directional stream from the server to\nthe client in which any updates relevant to the state of the channels are\nsent over. Events include new active channels, inactive channels, and closed\nchannels.",
-        "operationId": "Lightning_SubscribeChannelEvents",
+        "operationId": "AETHER_SubscribeChannelEvents",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -666,14 +666,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/channels/{channel_point.funding_txid_str}/{channel_point.output_index}": {
       "delete": {
-        "summary": "lncli: `closechannel`\nCloseChannel attempts to close an active channel identified by its channel\noutpoint (ChannelPoint). The actions of this method can additionally be\naugmented to attempt a force close after a timeout period in the case of an\ninactive peer. If a non-force close (cooperative closure) is requested,\nthen the user can specify either a target number of blocks until the\nclosure transaction is confirmed, or a manual fee rate. If neither are\nspecified, then a default lax, block confirmation target is used.",
-        "operationId": "Lightning_CloseChannel",
+        "summary": "antcli: `closechannel`\nCloseChannel attempts to close an active channel identified by its channel\noutpoint (ChannelPoint). The actions of this method can additionally be\naugmented to attempt a force close after a timeout period in the case of an\ninactive peer. If a non-force close (cooperative closure) is requested,\nthen the user can specify either a target number of blocks until the\nclosure transaction is confirmed, or a manual fee rate. If neither are\nspecified, then a default lax, block confirmation target is used.",
+        "operationId": "AETHER_CloseChannel",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -776,14 +776,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/chanpolicy": {
       "post": {
-        "summary": "lncli: `updatechanpolicy`\nUpdateChannelPolicy allows the caller to update the fee schedule and\nchannel policies for all channels globally, or a particular channel.",
-        "operationId": "Lightning_UpdateChannelPolicy",
+        "summary": "antcli: `updatechanpolicy`\nUpdateChannelPolicy allows the caller to update the fee schedule and\nchannel policies for all channels globally, or a particular channel.",
+        "operationId": "AETHER_UpdateChannelPolicy",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -809,14 +809,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/custommessage": {
       "post": {
-        "summary": "lncli: `sendcustom`\nSendCustomMessage sends a custom peer message.",
-        "operationId": "Lightning_SendCustomMessage",
+        "summary": "antcli: `sendcustom`\nSendCustomMessage sends a custom peer message.",
+        "operationId": "AETHER_SendCustomMessage",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -842,15 +842,15 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/custommessage/subscribe": {
       "get": {
-        "summary": "lncli: `subscribecustom`\nSubscribeCustomMessages subscribes to a stream of incoming custom peer\nmessages.",
-        "description": "To include messages with type outside of the custom range (\u003e= 32768) lnd\nneeds to be compiled with  the `dev` build tag, and the message type to\noverride should be specified in lnd's experimental protocol configuration.",
-        "operationId": "Lightning_SubscribeCustomMessages",
+        "summary": "antcli: `subscribecustom`\nSubscribeCustomMessages subscribes to a stream of incoming custom peer\nmessages.",
+        "description": "To include messages with type outside of the custom range (\u003e= 32768) ant\nneeds to be compiled with  the `dev` build tag, and the message type to\noverride should be specified in ant's experimental protocol configuration.",
+        "operationId": "AETHER_SubscribeCustomMessages",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -875,14 +875,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/debuglevel": {
       "post": {
-        "summary": "lncli: `debuglevel`\nDebugLevel allows a caller to programmatically set the logging verbosity of\nlnd. The logging can be targeted according to a coarse daemon-wide logging\nlevel, or in a granular fashion to specify the logging for a target\nsub-system.",
-        "operationId": "Lightning_DebugLevel",
+        "summary": "antcli: `debuglevel`\nDebugLevel allows a caller to programmatically set the logging verbosity of\nant. The logging can be targeted according to a coarse daemon-wide logging\nlevel, or in a granular fashion to specify the logging for a target\nsub-system.",
+        "operationId": "AETHER_DebugLevel",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -908,14 +908,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/fees": {
       "get": {
-        "summary": "lncli: `feereport`\nFeeReport allows the caller to obtain a report detailing the current fee\nschedule enforced by the node globally for each channel.",
-        "operationId": "Lightning_FeeReport",
+        "summary": "antcli: `feereport`\nFeeReport allows the caller to obtain a report detailing the current fee\nschedule enforced by the node globally for each channel.",
+        "operationId": "AETHER_FeeReport",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -931,14 +931,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/funding/step": {
       "post": {
         "summary": "FundingStateStep is an advanced funding related call that allows the caller\nto either execute some preparatory steps for a funding workflow, or\nmanually progress a funding workflow. The primary way a funding flow is\nidentified is via its pending channel ID. As an example, this method can be\nused to specify that we're expecting a funding flow for a particular\npending channel ID, for which we need to use specific parameters.\nAlternatively, this can be used to interactively drive PSBT signing for\nfunding for partially complete funding transactions.",
-        "operationId": "Lightning_FundingStateStep",
+        "operationId": "AETHER_FundingStateStep",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -964,14 +964,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/getdebuginfo": {
       "get": {
-        "summary": "lncli: 'getdebuginfo'\nGetDebugInfo returns debug information concerning the state of the daemon\nand its subsystems. This includes the full configuration and the latest log\nentries from the log file.",
-        "operationId": "Lightning_GetDebugInfo",
+        "summary": "antcli: 'getdebuginfo'\nGetDebugInfo returns debug information concerning the state of the daemon\nand its subsystems. This includes the full configuration and the latest log\nentries from the log file.",
+        "operationId": "AETHER_GetDebugInfo",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -996,14 +996,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/getinfo": {
       "get": {
-        "summary": "lncli: `getinfo`\nGetInfo returns general information concerning the lightning node including\nit's identity pubkey, alias, the chains it is connected to, and information\nconcerning the number of open+pending channels.",
-        "operationId": "Lightning_GetInfo",
+        "summary": "antcli: `getinfo`\nGetInfo returns general information concerning the aether node including\nit's identity pubkey, alias, the chains it is connected to, and information\nconcerning the number of open+pending channels.",
+        "operationId": "AETHER_GetInfo",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1019,14 +1019,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/getrecoveryinfo": {
       "get": {
-        "summary": "* lncli: `getrecoveryinfo`\nGetRecoveryInfo returns information concerning the recovery mode including\nwhether it's in a recovery mode, whether the recovery is finished, and the\nprogress made so far.",
-        "operationId": "Lightning_GetRecoveryInfo",
+        "summary": "* antcli: `getrecoveryinfo`\nGetRecoveryInfo returns information concerning the recovery mode including\nwhether it's in a recovery mode, whether the recovery is finished, and the\nprogress made so far.",
+        "operationId": "AETHER_GetRecoveryInfo",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1042,14 +1042,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph": {
       "get": {
-        "summary": "lncli: `describegraph`\nDescribeGraph returns a description of the latest graph state from the\npoint of view of the node. The graph information is partitioned into two\ncomponents: all the nodes/vertexes, and all the edges that connect the\nvertexes themselves. As this is a directed graph, the edges also contain\nthe node directional specific routing policy which includes: the time lock\ndelta, fee information, etc.",
-        "operationId": "Lightning_DescribeGraph",
+        "summary": "antcli: `describegraph`\nDescribeGraph returns a description of the latest graph state from the\npoint of view of the node. The graph information is partitioned into two\ncomponents: all the nodes/vertexes, and all the edges that connect the\nvertexes themselves. As this is a directed graph, the edges also contain\nthe node directional specific routing policy which includes: the time lock\ndelta, fee information, etc.",
+        "operationId": "AETHER_DescribeGraph",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1081,14 +1081,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph/edge/{chan_id}": {
       "get": {
-        "summary": "lncli: `getchaninfo`\nGetChanInfo returns the latest authenticated network announcement for the\ngiven channel identified by its channel ID: an 8-byte integer which\nuniquely identifies the location of transaction's funding output within the\nblockchain.",
-        "operationId": "Lightning_GetChanInfo",
+        "summary": "antcli: `getchaninfo`\nGetChanInfo returns the latest authenticated network announcement for the\ngiven channel identified by its channel ID: an 8-byte integer which\nuniquely identifies the location of transaction's funding output within the\nblockchain.",
+        "operationId": "AETHER_GetChanInfo",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1128,14 +1128,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph/info": {
       "get": {
-        "summary": "lncli: `getnetworkinfo`\nGetNetworkInfo returns some basic stats about the known channel graph from\nthe point of view of the node.",
-        "operationId": "Lightning_GetNetworkInfo",
+        "summary": "antcli: `getnetworkinfo`\nGetNetworkInfo returns some basic stats about the known channel graph from\nthe point of view of the node.",
+        "operationId": "AETHER_GetNetworkInfo",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1151,14 +1151,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph/node/{pub_key}": {
       "get": {
-        "summary": "lncli: `getnodeinfo`\nGetNodeInfo returns the latest advertised, aggregated, and authenticated\nchannel information for the specified node identified by its public key.",
-        "operationId": "Lightning_GetNodeInfo",
+        "summary": "antcli: `getnodeinfo`\nGetNodeInfo returns the latest advertised, aggregated, and authenticated\nchannel information for the specified node identified by its public key.",
+        "operationId": "AETHER_GetNodeInfo",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1197,14 +1197,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph/nodemetrics": {
       "get": {
-        "summary": "lncli: `getnodemetrics`\nGetNodeMetrics returns node metrics calculated from the graph. Currently\nthe only supported metric is betweenness centrality of individual nodes.",
-        "operationId": "Lightning_GetNodeMetrics",
+        "summary": "antcli: `getnodemetrics`\nGetNodeMetrics returns node metrics calculated from the graph. Currently\nthe only supported metric is betweenness centrality of individual nodes.",
+        "operationId": "AETHER_GetNodeMetrics",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1237,15 +1237,15 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph/routes/{pub_key}/{amt}": {
       "get": {
-        "summary": "lncli: `queryroutes`\nQueryRoutes attempts to query the daemon's Channel Router for a possible\nroute to a target destination capable of carrying a specific amount of\nsatoshis. The returned route contains the full details required to craft and\nsend an HTLC, also including the necessary information that should be\npresent within the Sphinx packet encapsulated within the HTLC.",
+        "summary": "antcli: `queryroutes`\nQueryRoutes attempts to query the daemon's Channel Router for a possible\nroute to a target destination capable of carrying a specific amount of\nsatoshis. The returned route contains the full details required to craft and\nsend an HTLC, also including the necessary information that should be\npresent within the Sphinx packet encapsulated within the HTLC.",
         "description": "When using REST, the `dest_custom_records` map type can be set by appending\n`\u0026dest_custom_records[\u003crecord_number\u003e]=\u003crecord_data_base64_url_encoded\u003e`\nto the URL. Unfortunately this map type doesn't appear in the REST API\ndocumentation because of a bug in the grpc-gateway library.",
-        "operationId": "Lightning_QueryRoutes",
+        "operationId": "AETHER_QueryRoutes",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1344,7 +1344,7 @@
           },
           {
             "name": "cltv_limit",
-            "description": "An optional maximum total time lock for the route. If the source is empty or\nourselves, this should not exceed lnd's `--max-cltv-expiry` setting. If\nzero, then the value of `--max-cltv-expiry` is used as the limit.",
+            "description": "An optional maximum total time lock for the route. If the source is empty or\nourselves, this should not exceed ant's `--max-cltv-expiry` setting. If\nzero, then the value of `--max-cltv-expiry` is used as the limit.",
             "in": "query",
             "required": false,
             "type": "integer",
@@ -1427,13 +1427,13 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "post": {
-        "summary": "lncli: `queryroutes`\nQueryRoutes attempts to query the daemon's Channel Router for a possible\nroute to a target destination capable of carrying a specific amount of\nsatoshis. The returned route contains the full details required to craft and\nsend an HTLC, also including the necessary information that should be\npresent within the Sphinx packet encapsulated within the HTLC.",
+        "summary": "antcli: `queryroutes`\nQueryRoutes attempts to query the daemon's Channel Router for a possible\nroute to a target destination capable of carrying a specific amount of\nsatoshis. The returned route contains the full details required to craft and\nsend an HTLC, also including the necessary information that should be\npresent within the Sphinx packet encapsulated within the HTLC.",
         "description": "When using REST, the `dest_custom_records` map type can be set by appending\n`\u0026dest_custom_records[\u003crecord_number\u003e]=\u003crecord_data_base64_url_encoded\u003e`\nto the URL. Unfortunately this map type doesn't appear in the REST API\ndocumentation because of a bug in the grpc-gateway library.",
-        "operationId": "Lightning_QueryRoutes2",
+        "operationId": "AETHER_QueryRoutes2",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1469,19 +1469,19 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/LightningQueryRoutesBody"
+              "$ref": "#/definitions/AETHERQueryRoutesBody"
             }
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/graph/subscribe": {
       "get": {
         "summary": "SubscribeChannelGraph launches a streaming RPC that allows the caller to\nreceive notifications upon any changes to the channel graph topology from\nthe point of view of the responding node. Events notified include: new\nnodes coming online, nodes updating their authenticated attributes, new\nchannels being advertised, updates in the routing policy for a directional\nchannel edge, and when channels are closed on-chain.",
-        "operationId": "Lightning_SubscribeChannelGraph",
+        "operationId": "AETHER_SubscribeChannelGraph",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -1506,14 +1506,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/htlc-resolution/{chan_id}/{htlc_index}": {
       "get": {
         "summary": "LookupHtlcResolution retrieves a final htlc resolution from the database.\nIf the htlc has no final resolution yet, a NotFound grpc status code is\nreturned.",
-        "operationId": "Lightning_LookupHtlcResolution",
+        "operationId": "AETHER_LookupHtlcResolution",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1545,14 +1545,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/invoice/{r_hash_str}": {
       "get": {
-        "summary": "lncli: `lookupinvoice`\nLookupInvoice attempts to look up an invoice according to its payment hash.\nThe passed payment hash *must* be exactly 32 bytes, if not, an error is\nreturned.",
-        "operationId": "Lightning_LookupInvoice",
+        "summary": "antcli: `lookupinvoice`\nLookupInvoice attempts to look up an invoice according to its payment hash.\nThe passed payment hash *must* be exactly 32 bytes, if not, an error is\nreturned.",
+        "operationId": "AETHER_LookupInvoice",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1585,14 +1585,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/invoices": {
       "get": {
-        "summary": "lncli: `listinvoices`\nListInvoices returns a list of all the invoices currently stored within the\ndatabase. Any active debug invoices are ignored. It has full support for\npaginated responses, allowing users to query for specific invoices through\ntheir add_index. This can be done by using either the first_index_offset or\nlast_index_offset fields included in the response as the index_offset of the\nnext request. By default, the first 100 invoices created will be returned.\nBackwards pagination is also supported through the Reversed flag.",
-        "operationId": "Lightning_ListInvoices",
+        "summary": "antcli: `listinvoices`\nListInvoices returns a list of all the invoices currently stored within the\ndatabase. Any active debug invoices are ignored. It has full support for\npaginated responses, allowing users to query for specific invoices through\ntheir add_index. This can be done by using either the first_index_offset or\nlast_index_offset fields included in the response as the index_offset of the\nnext request. By default, the first 100 invoices created will be returned.\nBackwards pagination is also supported through the Reversed flag.",
+        "operationId": "AETHER_ListInvoices",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1656,12 +1656,12 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "delete": {
-        "summary": "lncli: `deletecanceledinvoice`\nDeleteCanceledInvoice removes a canceled invoice from the database. If the\ninvoice is not in the canceled state, an error will be returned. Ordinary\ninvoices whose preimage was released cannot be deleted, even if no funds\nwere collected, so their release history is retained.",
-        "operationId": "Lightning_DeleteCanceledInvoice",
+        "summary": "antcli: `deletecanceledinvoice`\nDeleteCanceledInvoice removes a canceled invoice from the database. If the\ninvoice is not in the canceled state, an error will be returned. Ordinary\ninvoices whose preimage was released cannot be deleted, even if no funds\nwere collected, so their release history is retained.",
+        "operationId": "AETHER_DeleteCanceledInvoice",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1686,12 +1686,12 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "post": {
-        "summary": "lncli: `addinvoice`\nAddInvoice attempts to add a new invoice to the invoice database. Any\nduplicated invoices are rejected, therefore all invoices *must* have a\nunique payment preimage.",
-        "operationId": "Lightning_AddInvoice",
+        "summary": "antcli: `addinvoice`\nAddInvoice attempts to add a new invoice to the invoice database. Any\nduplicated invoices are rejected, therefore all invoices *must* have a\nunique payment preimage.",
+        "operationId": "AETHER_AddInvoice",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1717,14 +1717,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/invoices/subscribe": {
       "get": {
         "summary": "SubscribeInvoices returns a uni-directional stream (server -\u003e client) for\nnotifying the client of newly added/settled invoices. The caller can\noptionally specify the add_index and/or the settle_index. If the add_index\nis specified, then we'll first start by sending add invoice events for all\ninvoices with an add_index greater than the specified value. If the\nsettle_index is specified, then next, we'll send out all settle events for\ninvoices with a settle_index greater than the specified value. One or both\nof these fields can be set. If no fields are set, then we'll only send out\nthe latest add/settle events.",
-        "operationId": "Lightning_SubscribeInvoices",
+        "operationId": "AETHER_SubscribeInvoices",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -1767,14 +1767,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/macaroon": {
       "post": {
-        "summary": "lncli: `bakemacaroon`\nBakeMacaroon allows the creation of a new macaroon with custom read and\nwrite permissions. No first-party caveats are added since this can be done\noffline.",
-        "operationId": "Lightning_BakeMacaroon",
+        "summary": "antcli: `bakemacaroon`\nBakeMacaroon allows the creation of a new macaroon with custom read and\nwrite permissions. No first-party caveats are added since this can be done\noffline.",
+        "operationId": "AETHER_BakeMacaroon",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1800,14 +1800,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/macaroon/checkpermissions": {
       "post": {
         "summary": "CheckMacaroonPermissions checks whether the provided macaroon contains all\nthe provided permissions. If the macaroon is valid (e.g. all caveats are\nsatisfied), and all permissions provided in the request are met, then\nthis RPC returns true.",
-        "operationId": "Lightning_CheckMacaroonPermissions",
+        "operationId": "AETHER_CheckMacaroonPermissions",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1833,14 +1833,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/macaroon/ids": {
       "get": {
-        "summary": "lncli: `listmacaroonids`\nListMacaroonIDs returns all root key IDs that are in use.",
-        "operationId": "Lightning_ListMacaroonIDs",
+        "summary": "antcli: `listmacaroonids`\nListMacaroonIDs returns all root key IDs that are in use.",
+        "operationId": "AETHER_ListMacaroonIDs",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1856,14 +1856,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/macaroon/permissions": {
       "get": {
-        "summary": "lncli: `listpermissions`\nListPermissions lists all RPC method URIs and their required macaroon\npermissions to access them.",
-        "operationId": "Lightning_ListPermissions",
+        "summary": "antcli: `listpermissions`\nListPermissions lists all RPC method URIs and their required macaroon\npermissions to access them.",
+        "operationId": "AETHER_ListPermissions",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1879,14 +1879,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/macaroon/{root_key_id}": {
       "delete": {
-        "summary": "lncli: `deletemacaroonid`\nDeleteMacaroonID deletes the specified macaroon ID and invalidates all\nmacaroons derived from that ID.",
-        "operationId": "Lightning_DeleteMacaroonID",
+        "summary": "antcli: `deletemacaroonid`\nDeleteMacaroonID deletes the specified macaroon ID and invalidates all\nmacaroons derived from that ID.",
+        "operationId": "AETHER_DeleteMacaroonID",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -1912,14 +1912,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/middleware": {
       "post": {
-        "summary": "RegisterRPCMiddleware adds a new gRPC middleware to the interceptor chain. A\ngRPC middleware is software component external to lnd that aims to add\nadditional business logic to lnd by observing/intercepting/validating\nincoming gRPC client requests and (if needed) replacing/overwriting outgoing\nmessages before they're sent to the client. When registering the middleware\nmust identify itself and indicate what custom macaroon caveats it wants to\nbe responsible for. Only requests that contain a macaroon with that specific\ncustom caveat are then sent to the middleware for inspection. The other\noption is to register for the read-only mode in which all requests/responses\nare forwarded for interception to the middleware but the middleware is not\nallowed to modify any responses. As a security measure, _no_ middleware can\nmodify responses for requests made with _unencumbered_ macaroons!",
-        "operationId": "Lightning_RegisterRPCMiddleware",
+        "summary": "RegisterRPCMiddleware adds a new gRPC middleware to the interceptor chain. A\ngRPC middleware is software component external to ant that aims to add\nadditional business logic to ant by observing/intercepting/validating\nincoming gRPC client requests and (if needed) replacing/overwriting outgoing\nmessages before they're sent to the client. When registering the middleware\nmust identify itself and indicate what custom macaroon caveats it wants to\nbe responsible for. Only requests that contain a macaroon with that specific\ncustom caveat are then sent to the middleware for inspection. The other\noption is to register for the read-only mode in which all requests/responses\nare forwarded for interception to the middleware but the middleware is not\nallowed to modify any responses. As a security measure, _no_ middleware can\nmodify responses for requests made with _unencumbered_ macaroons!",
+        "operationId": "AETHER_RegisterRPCMiddleware",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -1997,14 +1997,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/newaddress": {
       "get": {
-        "summary": "lncli: `newaddress`\nNewAddress creates a new address under control of the local wallet.",
-        "operationId": "Lightning_NewAddress",
+        "summary": "antcli: `newaddress`\nNewAddress creates a new address under control of the local wallet.",
+        "operationId": "AETHER_NewAddress",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2045,14 +2045,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/onionmessage": {
       "post": {
-        "summary": "lncli: `sendonion`\nSendOnionMessage sends an onion message to a peer.",
-        "operationId": "Lightning_SendOnionMessage",
+        "summary": "antcli: `sendonion`\nSendOnionMessage sends an onion message to a peer.",
+        "operationId": "AETHER_SendOnionMessage",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2078,14 +2078,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/onionmessage/subscribe": {
       "get": {
-        "summary": "lncli: `subscribeonion`\nSubscribeOnionMessages subscribes to a stream of incoming onion messages.",
-        "operationId": "Lightning_SubscribeOnionMessages",
+        "summary": "antcli: `subscribeonion`\nSubscribeOnionMessages subscribes to a stream of incoming onion messages.",
+        "operationId": "AETHER_SubscribeOnionMessages",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -2110,14 +2110,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/payment": {
       "delete": {
-        "summary": "lncli: `deletepayments`\nDeletePayment deletes an outgoing payment from DB. Note that it will not\nattempt to delete an In-Flight payment, since that would be unsafe.",
-        "operationId": "Lightning_DeletePayment",
+        "summary": "antcli: `deletepayments`\nDeletePayment deletes an outgoing payment from DB. Note that it will not\nattempt to delete an In-Flight payment, since that would be unsafe.",
+        "operationId": "AETHER_DeletePayment",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2150,14 +2150,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/payments": {
       "get": {
-        "summary": "lncli: `listpayments`\nListPayments returns a list of all outgoing payments.",
-        "operationId": "Lightning_ListPayments",
+        "summary": "antcli: `listpayments`\nListPayments returns a list of all outgoing payments.",
+        "operationId": "AETHER_ListPayments",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2235,12 +2235,12 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "delete": {
-        "summary": "lncli: `deletepayments --all`\nDeleteAllPayments deletes all outgoing payments from DB. Note that it will\nnot attempt to delete In-Flight payments, since that would be unsafe.",
-        "operationId": "Lightning_DeleteAllPayments",
+        "summary": "antcli: `deletepayments --all`\nDeleteAllPayments deletes all outgoing payments from DB. Note that it will\nnot attempt to delete In-Flight payments, since that would be unsafe.",
+        "operationId": "AETHER_DeleteAllPayments",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2279,14 +2279,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/payreq/{pay_req}": {
       "get": {
-        "summary": "lncli: `decodepayreq`\nDecodePayReq takes an encoded payment request string and attempts to decode\nit, returning a full description of the conditions encoded within the\npayment request.",
-        "operationId": "Lightning_DecodePayReq",
+        "summary": "antcli: `decodepayreq`\nDecodePayReq takes an encoded payment request string and attempts to decode\nit, returning a full description of the conditions encoded within the\npayment request.",
+        "operationId": "AETHER_DecodePayReq",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2311,14 +2311,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/peers": {
       "get": {
-        "summary": "lncli: `listpeers`\nListPeers returns a verbose listing of all currently active peers.",
-        "operationId": "Lightning_ListPeers",
+        "summary": "antcli: `listpeers`\nListPeers returns a verbose listing of all currently active peers.",
+        "operationId": "AETHER_ListPeers",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2343,12 +2343,12 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "post": {
-        "summary": "lncli: `connect`\nConnectPeer attempts to establish a connection to a remote peer. This is at\nthe networking level, and is used for communication between nodes. This is\ndistinct from establishing a channel with a peer.",
-        "operationId": "Lightning_ConnectPeer",
+        "summary": "antcli: `connect`\nConnectPeer attempts to establish a connection to a remote peer. This is at\nthe networking level, and is used for communication between nodes. This is\ndistinct from establishing a channel with a peer.",
+        "operationId": "AETHER_ConnectPeer",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2374,14 +2374,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/peers/subscribe": {
       "get": {
         "summary": "SubscribePeerEvents creates a uni-directional stream from the server to\nthe client in which any events relevant to the state of peers are sent\nover. Events include peers going online and offline.",
-        "operationId": "Lightning_SubscribePeerEvents",
+        "operationId": "AETHER_SubscribePeerEvents",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -2406,14 +2406,14 @@
           }
         },
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/peers/{pub_key}": {
       "delete": {
-        "summary": "lncli: `disconnect`\nDisconnectPeer attempts to disconnect one peer from another identified by a\ngiven pubKey. In the case that we currently have a pending or active channel\nwith the target peer, then this action will be not be allowed.",
-        "operationId": "Lightning_DisconnectPeer",
+        "summary": "antcli: `disconnect`\nDisconnectPeer attempts to disconnect one peer from another identified by a\ngiven pubKey. In the case that we currently have a pending or active channel\nwith the target peer, then this action will be not be allowed.",
+        "operationId": "AETHER_DisconnectPeer",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2438,14 +2438,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/signmessage": {
       "post": {
-        "summary": "lncli: `signmessage`\nSignMessage signs a message with this node's private key. The returned\nsignature string is `zbase32` encoded and pubkey recoverable, meaning that\nonly the message digest and signature are needed for verification.",
-        "operationId": "Lightning_SignMessage",
+        "summary": "antcli: `signmessage`\nSignMessage signs a message with this node's private key. The returned\nsignature string is `zbase32` encoded and pubkey recoverable, meaning that\nonly the message digest and signature are needed for verification.",
+        "operationId": "AETHER_SignMessage",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2471,14 +2471,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/stop": {
       "post": {
-        "summary": "lncli: `stop`\nStopDaemon will send a shutdown request to the interrupt handler, triggering\na graceful shutdown of the daemon.",
-        "operationId": "Lightning_StopDaemon",
+        "summary": "antcli: `stop`\nStopDaemon will send a shutdown request to the interrupt handler, triggering\na graceful shutdown of the daemon.",
+        "operationId": "AETHER_StopDaemon",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2504,15 +2504,15 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/switch": {
       "post": {
-        "summary": "lncli: `fwdinghistory`\nForwardingHistory allows the caller to query the htlcswitch for a record of\nall HTLCs forwarded within the target time range, and integer offset\nwithin that time range, for a maximum number of events. If no maximum number\nof events is specified, up to 100 events will be returned. If no time-range\nis specified, then events will be returned in the order that they occured.",
+        "summary": "antcli: `fwdinghistory`\nForwardingHistory allows the caller to query the htlcswitch for a record of\nall HTLCs forwarded within the target time range, and integer offset\nwithin that time range, for a maximum number of events. If no maximum number\nof events is specified, up to 100 events will be returned. If no time-range\nis specified, then events will be returned in the order that they occured.",
         "description": "A list of forwarding events are returned. The size of each forwarding event\nis 40 bytes, and the max message size able to be returned in gRPC is 4 MiB.\nAs a result each message can only contain 50k entries. Each response has\nthe index offset of the last entry. The index offset can be provided to the\nrequest to allow the caller to skip a series of records.",
-        "operationId": "Lightning_ForwardingHistory",
+        "operationId": "AETHER_ForwardingHistory",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2538,14 +2538,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/transactions": {
       "get": {
-        "summary": "lncli: `listchaintxns`\nGetTransactions returns a list describing all the known transactions\nrelevant to the wallet.",
-        "operationId": "Lightning_GetTransactions",
+        "summary": "antcli: `listchaintxns`\nGetTransactions returns a list describing all the known transactions\nrelevant to the wallet.",
+        "operationId": "AETHER_GetTransactions",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2609,12 +2609,12 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       },
       "post": {
-        "summary": "lncli: `sendcoins`\nSendCoins executes a request to send coins to a particular address. Unlike\nSendMany, this RPC call only allows creating a single output at a time. If\nneither target_conf, or sat_per_vbyte are set, then the internal wallet will\nconsult its fee model to determine a fee for the default confirmation\ntarget.",
-        "operationId": "Lightning_SendCoins",
+        "summary": "antcli: `sendcoins`\nSendCoins executes a request to send coins to a particular address. Unlike\nSendMany, this RPC call only allows creating a single output at a time. If\nneither target_conf, or sat_per_vbyte are set, then the internal wallet will\nconsult its fee model to determine a fee for the default confirmation\ntarget.",
+        "operationId": "AETHER_SendCoins",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2640,15 +2640,15 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/transactions/fee": {
       "get": {
-        "summary": "lncli: `estimatefee`\nEstimateFee asks the chain backend to estimate the fee rate and total fees\nfor a transaction that pays to multiple specified outputs.",
+        "summary": "antcli: `estimatefee`\nEstimateFee asks the chain backend to estimate the fee rate and total fees\nfor a transaction that pays to multiple specified outputs.",
         "description": "When using REST, the `AddrToAmount` map type can be set by appending\n`\u0026AddrToAmount[\u003caddress\u003e]=\u003camount_to_send\u003e` to the URL. Unfortunately this\nmap type doesn't appear in the REST API documentation because of a bug in\nthe grpc-gateway library.",
-        "operationId": "Lightning_EstimateFee",
+        "operationId": "AETHER_EstimateFee",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2696,7 +2696,7 @@
           },
           {
             "name": "coin_selection_strategy",
-            "description": "The strategy to use for selecting coins during fees estimation.\n\n - STRATEGY_USE_GLOBAL_CONFIG: Use the coin selection strategy defined in the global configuration\n(lnd.conf).\n - STRATEGY_LARGEST: Select the largest available coins first during coin selection.\n - STRATEGY_RANDOM: Randomly select the available coins during coin selection.",
+            "description": "The strategy to use for selecting coins during fees estimation.\n\n - STRATEGY_USE_GLOBAL_CONFIG: Use the coin selection strategy defined in the global configuration\n(ant.conf).\n - STRATEGY_LARGEST: Select the largest available coins first during coin selection.\n - STRATEGY_RANDOM: Randomly select the available coins during coin selection.",
             "in": "query",
             "required": false,
             "type": "string",
@@ -2709,14 +2709,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/transactions/many": {
       "post": {
-        "summary": "lncli: `sendmany`\nSendMany handles a request for a transaction that creates multiple specified\noutputs in parallel. If neither target_conf, or sat_per_vbyte are set, then\nthe internal wallet will consult its fee model to determine a fee for the\ndefault confirmation target.",
-        "operationId": "Lightning_SendMany",
+        "summary": "antcli: `sendmany`\nSendMany handles a request for a transaction that creates multiple specified\noutputs in parallel. If neither target_conf, or sat_per_vbyte are set, then\nthe internal wallet will consult its fee model to determine a fee for the\ndefault confirmation target.",
+        "operationId": "AETHER_SendMany",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2742,14 +2742,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/transactions/subscribe": {
       "get": {
         "summary": "SubscribeTransactions creates a uni-directional stream from the server to\nthe client in which any newly discovered transactions relevant to the\nwallet are sent over.",
-        "operationId": "Lightning_SubscribeTransactions",
+        "operationId": "AETHER_SubscribeTransactions",
         "responses": {
           "200": {
             "description": "A successful response.(streaming responses)",
@@ -2822,15 +2822,15 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/utxos": {
       "get": {
-        "summary": "lncli: `listunspent`\nDeprecated, use walletrpc.ListUnspent instead.",
+        "summary": "antcli: `listunspent`\nDeprecated, use walletrpc.ListUnspent instead.",
         "description": "ListUnspent returns a list of all utxos spendable by the wallet with a\nnumber of confirmations between the specified minimum and maximum.",
-        "operationId": "Lightning_ListUnspent",
+        "operationId": "AETHER_ListUnspent",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2871,14 +2871,14 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     },
     "/v1/verifymessage": {
       "post": {
-        "summary": "lncli: `verifymessage`\nVerifyMessage verifies a signature over a message and recovers the signer's\npublic key. The signature is only deemed valid if the recovered public key\ncorresponds to a node key in the public Lightning network. The signature\nmust be zbase32 encoded and signed by an active node in the resident node's\nchannel database. In addition to returning the validity of the signature,\nVerifyMessage also returns the recovered pubkey from the signature.",
-        "operationId": "Lightning_VerifyMessage",
+        "summary": "antcli: `verifymessage`\nVerifyMessage verifies a signature over a message and recovers the signer's\npublic key. The signature is only deemed valid if the recovered public key\ncorresponds to a node key in the public AETHER network. The signature\nmust be zbase32 encoded and signed by an active node in the resident node's\nchannel database. In addition to returning the validity of the signature,\nVerifyMessage also returns the recovered pubkey from the signature.",
+        "operationId": "AETHER_VerifyMessage",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -2904,12 +2904,117 @@
           }
         ],
         "tags": [
-          "Lightning"
+          "AETHER"
         ]
       }
     }
   },
   "definitions": {
+    "AETHERQueryRoutesBody": {
+      "type": "object",
+      "properties": {
+        "amt_msat": {
+          "type": "string",
+          "format": "int64",
+          "description": "The amount to send expressed in millisatoshis.\n\nThe fields amt and amt_msat are mutually exclusive."
+        },
+        "final_cltv_delta": {
+          "type": "integer",
+          "format": "int32",
+          "description": "An optional CLTV delta from the current height that should be used for the\ntimelock of the final hop. Note that unlike SendPayment, QueryRoutes does\nnot add any additional block padding on top of final_ctlv_delta. This\npadding of a few blocks needs to be added manually or otherwise failures may\nhappen when a block comes in while the payment is in flight.\n\nNote: must not be set if making a payment to a blinded path (delta is\nset by the aggregate parameters provided by blinded_payment_paths)"
+        },
+        "fee_limit": {
+          "$ref": "#/definitions/lnrpcFeeLimit",
+          "description": "The maximum number of satoshis that will be paid as a fee of the payment.\nThis value can be represented either as a percentage of the amount being\nsent, or as a fixed amount of the maximum fee the user is willing the pay to\nsend the payment. If not specified, ant will use a default value of 100%\nfees for small amounts (\u003c=1k sat) or 5% fees for larger amounts."
+        },
+        "ignored_nodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "byte"
+          },
+          "description": "A list of nodes to ignore during path finding. When using REST, these fields\nmust be encoded as base64."
+        },
+        "ignored_edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/lnrpcEdgeLocator"
+          },
+          "description": "Deprecated. A list of edges to ignore during path finding."
+        },
+        "source_pub_key": {
+          "type": "string",
+          "description": "The source node where the request route should originated from. If empty,\nself is assumed."
+        },
+        "use_mission_control": {
+          "type": "boolean",
+          "description": "If set to true, edge probabilities from mission control will be used to get\nthe optimal route."
+        },
+        "ignored_pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/lnrpcNodePair"
+          },
+          "description": "A list of directed node pairs that will be ignored during path finding."
+        },
+        "cltv_limit": {
+          "type": "integer",
+          "format": "int64",
+          "description": "An optional maximum total time lock for the route. If the source is empty or\nourselves, this should not exceed ant's `--max-cltv-expiry` setting. If\nzero, then the value of `--max-cltv-expiry` is used as the limit."
+        },
+        "dest_custom_records[string]": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "byte"
+          },
+          "description": "An optional field that can be used to pass an arbitrary set of TLV records\nto a peer which understands the new records. This can be used to pass\napplication specific data during the payment attempt. If the destination\ndoes not support the specified records, an error will be returned.\nRecord types are required to be in the custom range \u003e= 65536. When using\nREST, the values must be encoded as base64."
+        },
+        "last_hop_pubkey": {
+          "type": "string",
+          "format": "byte",
+          "description": "The pubkey of the last hop of the route. If empty, any hop may be used."
+        },
+        "route_hints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/lnrpcRouteHint"
+          },
+          "description": "Optional route hints to reach the destination through private channels."
+        },
+        "blinded_payment_paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/lnrpcBlindedPaymentPath"
+          },
+          "description": "An optional blinded path(s) to reach the destination. Note that the\nintroduction node must be provided as the first hop in the route."
+        },
+        "dest_features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/lnrpcFeatureBit"
+          },
+          "description": "Features assumed to be supported by the final node. All transitive feature\ndependencies must also be set properly. For a given feature bit pair, either\noptional or remote may be set, but not both. If this field is nil or empty,\nthe router will try to load destination features from the graph as a\nfallback.\n\nNote: must not be set if making a payment to a blinded route (features\nare provided in blinded_payment_paths)."
+        },
+        "time_pref": {
+          "type": "number",
+          "format": "double",
+          "description": "The time preference for this payment. Set to -1 to optimize for fees\nonly, to 1 to optimize for reliability only or a value inbetween for a mix."
+        },
+        "outgoing_chan_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uint64"
+          },
+          "description": "The channel ids of the channels allowed for the first hop. If empty, any\nchannel may be used."
+        }
+      }
+    },
     "ChannelCloseSummaryClosureType": {
       "type": "string",
       "enum": [
@@ -3003,111 +3108,6 @@
       ],
       "default": "OPEN",
       "description": " - SETTLED: An ordinary invoice collected every released payment HTLC. A later\nduplicate HTLC can still be pending or fail while the parent stays\nSETTLED. Check the relevant finalized successful HTLC amounts before\ncrediting. AMP retains its existing set-level settlement semantics;\nthis state does not add an AMP-finality guarantee.\n - CANCELED: The invoice was canceled, possibly after releasing its preimage if\ncollection failed. For ordinary invoices, check preimage_released;\nCANCELED alone does not mean the secret was never released. The amount\nactually collected is retained; cancellation does not refund successful\nHTLCs.\n - PENDING_SETTLE: An ordinary invoice released its preimage, but at least one HTLC still\nawaits its final outcome. The payer may reclaim a pending HTLC on\nchain, so its value must not yet be credited. Once every outcome is\nknown the invoice becomes SETTLED only if every released payment HTLC\nsucceeded. Otherwise it becomes CANCELED and retains the amount\ncollected from successful HTLCs. AMP invoices do not enter this state."
-    },
-    "LightningQueryRoutesBody": {
-      "type": "object",
-      "properties": {
-        "amt_msat": {
-          "type": "string",
-          "format": "int64",
-          "description": "The amount to send expressed in millisatoshis.\n\nThe fields amt and amt_msat are mutually exclusive."
-        },
-        "final_cltv_delta": {
-          "type": "integer",
-          "format": "int32",
-          "description": "An optional CLTV delta from the current height that should be used for the\ntimelock of the final hop. Note that unlike SendPayment, QueryRoutes does\nnot add any additional block padding on top of final_ctlv_delta. This\npadding of a few blocks needs to be added manually or otherwise failures may\nhappen when a block comes in while the payment is in flight.\n\nNote: must not be set if making a payment to a blinded path (delta is\nset by the aggregate parameters provided by blinded_payment_paths)"
-        },
-        "fee_limit": {
-          "$ref": "#/definitions/lnrpcFeeLimit",
-          "description": "The maximum number of satoshis that will be paid as a fee of the payment.\nThis value can be represented either as a percentage of the amount being\nsent, or as a fixed amount of the maximum fee the user is willing the pay to\nsend the payment. If not specified, lnd will use a default value of 100%\nfees for small amounts (\u003c=1k sat) or 5% fees for larger amounts."
-        },
-        "ignored_nodes": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "format": "byte"
-          },
-          "description": "A list of nodes to ignore during path finding. When using REST, these fields\nmust be encoded as base64."
-        },
-        "ignored_edges": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/lnrpcEdgeLocator"
-          },
-          "description": "Deprecated. A list of edges to ignore during path finding."
-        },
-        "source_pub_key": {
-          "type": "string",
-          "description": "The source node where the request route should originated from. If empty,\nself is assumed."
-        },
-        "use_mission_control": {
-          "type": "boolean",
-          "description": "If set to true, edge probabilities from mission control will be used to get\nthe optimal route."
-        },
-        "ignored_pairs": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/lnrpcNodePair"
-          },
-          "description": "A list of directed node pairs that will be ignored during path finding."
-        },
-        "cltv_limit": {
-          "type": "integer",
-          "format": "int64",
-          "description": "An optional maximum total time lock for the route. If the source is empty or\nourselves, this should not exceed lnd's `--max-cltv-expiry` setting. If\nzero, then the value of `--max-cltv-expiry` is used as the limit."
-        },
-        "dest_custom_records[string]": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string",
-            "format": "byte"
-          },
-          "description": "An optional field that can be used to pass an arbitrary set of TLV records\nto a peer which understands the new records. This can be used to pass\napplication specific data during the payment attempt. If the destination\ndoes not support the specified records, an error will be returned.\nRecord types are required to be in the custom range \u003e= 65536. When using\nREST, the values must be encoded as base64."
-        },
-        "last_hop_pubkey": {
-          "type": "string",
-          "format": "byte",
-          "description": "The pubkey of the last hop of the route. If empty, any hop may be used."
-        },
-        "route_hints": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/lnrpcRouteHint"
-          },
-          "description": "Optional route hints to reach the destination through private channels."
-        },
-        "blinded_payment_paths": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/lnrpcBlindedPaymentPath"
-          },
-          "description": "An optional blinded path(s) to reach the destination. Note that the\nintroduction node must be provided as the first hop in the route."
-        },
-        "dest_features": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/lnrpcFeatureBit"
-          },
-          "description": "Features assumed to be supported by the final node. All transitive feature\ndependencies must also be set properly. For a given feature bit pair, either\noptional or remote may be set, but not both. If this field is nil or empty,\nthe router will try to load destination features from the graph as a\nfallback.\n\nNote: must not be set if making a payment to a blinded route (features\nare provided in blinded_payment_paths)."
-        },
-        "time_pref": {
-          "type": "number",
-          "format": "double",
-          "description": "The time preference for this payment. Set to -1 to optimize for fees\nonly, to 1 to optimize for reliability only or a value inbetween for a mix."
-        },
-        "outgoing_chan_ids": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "format": "uint64"
-          },
-          "description": "The channel ids of the channels allowed for the first hop. If empty, any\nchannel may be used."
-        }
-      }
     },
     "PaymentPaymentStatus": {
       "type": "string",
@@ -3484,6 +3484,59 @@
       "description": "- `p2wkh`: Pay to witness key hash (`WITNESS_PUBKEY_HASH` = 0)\n- `np2wkh`: Pay to nested witness key hash (`NESTED_PUBKEY_HASH` = 1)\n- `p2tr`: Pay to taproot pubkey (`TAPROOT_PUBKEY` = 4)",
       "title": "`AddressType` has to be one of:"
     },
+    "lnrpcAetherAddress": {
+      "type": "object",
+      "properties": {
+        "pubkey": {
+          "type": "string",
+          "description": "The identity pubkey of the AETHER node."
+        },
+        "host": {
+          "type": "string",
+          "description": "The network location of the aether node, e.g. `69.69.69.69:1337` or\n`localhost:10011`."
+        }
+      }
+    },
+    "lnrpcAetherNode": {
+      "type": "object",
+      "properties": {
+        "last_update": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "pub_key": {
+          "type": "string"
+        },
+        "alias": {
+          "type": "string"
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/lnrpcNodeAddress"
+          }
+        },
+        "color": {
+          "type": "string"
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/lnrpcFeature"
+          }
+        },
+        "custom_records": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "format": "byte"
+          },
+          "description": "Custom node announcement tlv records."
+        }
+      },
+      "description": "An individual vertex/node within the channel graph. A node is\nconnected to other nodes by one or more channel edges emanating from it. As the\ngraph is directed, a node will also have an incoming edge attached to it for\neach outgoing edge."
+    },
     "lnrpcAliasMap": {
       "type": "object",
       "properties": {
@@ -3535,7 +3588,7 @@
         },
         "allow_external_permissions": {
           "type": "boolean",
-          "description": "Informs the RPC on whether to allow external permissions that LND is not\naware of."
+          "description": "Informs the RPC on whether to allow external permissions that ANT is not\naware of."
         }
       }
     },
@@ -3591,7 +3644,7 @@
         },
         "commitment_type": {
           "$ref": "#/definitions/lnrpcCommitmentType",
-          "description": "The commitment type to request. If UNKNOWN, lnd selects a default from\nboth peers' supported features; the selected type is always sent\nexplicitly.\n\nLEGACY and STATIC_REMOTE_KEY are rejected: lnd no longer opens or accepts\nchannels of those types. An empty channel type on the wire requests LEGACY,\nso there is no way to ask for either type."
+          "description": "The commitment type to request. If UNKNOWN, ant selects a default from\nboth peers' supported features; the selected type is always sent\nexplicitly.\n\nLEGACY and STATIC_REMOTE_KEY are rejected: ant no longer opens or accepts\nchannels of those types. An empty channel type on the wire requests LEGACY,\nso there is no way to ask for either type."
         },
         "remote_max_value_in_flight_msat": {
           "type": "string",
@@ -3834,7 +3887,7 @@
         },
         "multi_chan_backup": {
           "$ref": "#/definitions/lnrpcMultiChanBackup",
-          "description": "A multi-channel backup that covers all open channels currently known to\nlnd."
+          "description": "A multi-channel backup that covers all open channels currently known to\nant."
         }
       }
     },
@@ -4597,9 +4650,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "$ref": "#/definitions/lnrpcLightningNode"
+            "$ref": "#/definitions/lnrpcAetherNode"
           },
-          "title": "The list of `LightningNode`s in this channel graph"
+          "title": "The list of `AetherNode`s in this channel graph"
         },
         "edges": {
           "type": "array",
@@ -4710,7 +4763,7 @@
         "macaroon": {
           "type": "string",
           "format": "byte",
-          "description": "The macaroon to check permissions for, serialized in binary format. For\na macaroon to be valid, it must have been issued by lnd, must succeed all\ncaveat conditions, and must contain all of the permissions specified in\nthe permissions field."
+          "description": "The macaroon to check permissions for, serialized in binary format. For\na macaroon to be valid, it must have been issued by ant, must succeed all\ncaveat conditions, and must contain all of the permissions specified in\nthe permissions field."
         },
         "permissions": {
           "type": "array",
@@ -4817,7 +4870,7 @@
         "STRATEGY_RANDOM"
       ],
       "default": "STRATEGY_USE_GLOBAL_CONFIG",
-      "description": " - STRATEGY_USE_GLOBAL_CONFIG: Use the coin selection strategy defined in the global configuration\n(lnd.conf).\n - STRATEGY_LARGEST: Select the largest available coins first during coin selection.\n - STRATEGY_RANDOM: Randomly select the available coins during coin selection."
+      "description": " - STRATEGY_USE_GLOBAL_CONFIG: Use the coin selection strategy defined in the global configuration\n(ant.conf).\n - STRATEGY_LARGEST: Select the largest available coins first during coin selection.\n - STRATEGY_RANDOM: Randomly select the available coins during coin selection."
     },
     "lnrpcCommitmentType": {
       "type": "string",
@@ -4833,14 +4886,14 @@
         "SIMPLE_TAPROOT_OVERLAY"
       ],
       "default": "UNKNOWN_COMMITMENT_TYPE",
-      "description": " - UNKNOWN_COMMITMENT_TYPE: Returned when the commitment type isn't known or unavailable.\n - LEGACY: A channel using the legacy commitment format having tweaked to_remote\nkeys.\n\nThis value is only reported for channels that already exist. It is\nrejected as an input when opening a channel, since lnd no longer opens\nor accepts channels of this type.\n - STATIC_REMOTE_KEY: A channel that uses the commitment format where the key in the output of\nthe remote party does not change each state.\n\nThis value is only reported for channels that already exist. It is rejected\nas an input because lnd no longer opens or accepts channels of this type.\n - ANCHORS: A channel that uses a commitment format that has anchor outputs on the\ncommitments, allowing fee bumping after a force close transaction has\nbeen broadcast.\n - SCRIPT_ENFORCED_LEASE: A channel that uses a commitment type that builds upon the anchors\ncommitment format, but in addition requires a CLTV clause to spend outputs\npaying to the channel initiator. This is intended for use on leased channels\nto guarantee that the channel initiator has no incentives to close a leased\nchannel before its maturity date.\n - TAPROOT: The production taproot channel type that uses musig2 for the funding\noutput and the new tapscript features, with final scripts and feature\nbits 80/81. This is the recommended taproot variant; new integrations\nshould select this enum value.\n - SIMPLE_TAPROOT_FINAL: Deprecated alias for TAPROOT, preserved so existing clients that select\nthe production taproot channel type by its historic name continue to\ncompile and serialize against the same wire value.\n - SIMPLE_TAPROOT: A legacy taproot channel type that uses musig2 for the funding output and\nthe new tapscript features, but with development scripts and the staging\nfeature bits. Retained for compatibility with peers that have not upgraded\nto TAPROOT; new integrations should prefer TAPROOT.\n - SIMPLE_TAPROOT_OVERLAY: Identical to the SIMPLE_TAPROOT channel type, but with extra functionality.\nThis channel type also commits to additional meta data in the tapscript\nleaves for the scripts in a channel."
+      "description": " - UNKNOWN_COMMITMENT_TYPE: Returned when the commitment type isn't known or unavailable.\n - LEGACY: A channel using the legacy commitment format having tweaked to_remote\nkeys.\n\nThis value is only reported for channels that already exist. It is\nrejected as an input when opening a channel, since ant no longer opens\nor accepts channels of this type.\n - STATIC_REMOTE_KEY: A channel that uses the commitment format where the key in the output of\nthe remote party does not change each state.\n\nThis value is only reported for channels that already exist. It is rejected\nas an input because ant no longer opens or accepts channels of this type.\n - ANCHORS: A channel that uses a commitment format that has anchor outputs on the\ncommitments, allowing fee bumping after a force close transaction has\nbeen broadcast.\n - SCRIPT_ENFORCED_LEASE: A channel that uses a commitment type that builds upon the anchors\ncommitment format, but in addition requires a CLTV clause to spend outputs\npaying to the channel initiator. This is intended for use on leased channels\nto guarantee that the channel initiator has no incentives to close a leased\nchannel before its maturity date.\n - TAPROOT: The production taproot channel type that uses musig2 for the funding\noutput and the new tapscript features, with final scripts and feature\nbits 80/81. This is the recommended taproot variant; new integrations\nshould select this enum value.\n - SIMPLE_TAPROOT_FINAL: Deprecated alias for TAPROOT, preserved so existing clients that select\nthe production taproot channel type by its historic name continue to\ncompile and serialize against the same wire value.\n - SIMPLE_TAPROOT: A legacy taproot channel type that uses musig2 for the funding output and\nthe new tapscript features, but with development scripts and the staging\nfeature bits. Retained for compatibility with peers that have not upgraded\nto TAPROOT; new integrations should prefer TAPROOT.\n - SIMPLE_TAPROOT_OVERLAY: Identical to the SIMPLE_TAPROOT channel type, but with extra functionality.\nThis channel type also commits to additional meta data in the tapscript\nleaves for the scripts in a channel."
     },
     "lnrpcConnectPeerRequest": {
       "type": "object",
       "properties": {
         "addr": {
-          "$ref": "#/definitions/lnrpcLightningAddress",
-          "description": "Lightning address of the peer to connect to."
+          "$ref": "#/definitions/lnrpcAetherAddress",
+          "description": "AETHER address of the peer to connect to."
         },
         "perm": {
           "type": "boolean",
@@ -5010,7 +5063,7 @@
       "properties": {
         "code": {
           "$ref": "#/definitions/FailureFailureCode",
-          "title": "Failure code as defined in the Lightning spec"
+          "title": "Failure code as defined in the AETHER spec"
         },
         "channel_update": {
           "$ref": "#/definitions/lnrpcChannelUpdate",
@@ -5329,7 +5382,7 @@
         },
         "skip_finalize": {
           "type": "boolean",
-          "description": "Can only be used if the no_publish flag was set to true in the OpenChannel\ncall meaning that the caller is solely responsible for publishing the final\nfunding transaction. If skip_finalize is set to true then lnd will not wait\nfor a FundingPsbtFinalize state step and instead assumes that a transaction\nwith the same TXID as the passed in PSBT will eventually confirm.\nIT IS ABSOLUTELY IMPERATIVE that the TXID of the transaction that is\neventually published does have the _same TXID_ as the verified PSBT. That\nmeans no inputs or outputs can change, only signatures can be added. If the\nTXID changes between this call and the publish step then the channel will\nnever be created and the funds will be in limbo."
+          "description": "Can only be used if the no_publish flag was set to true in the OpenChannel\ncall meaning that the caller is solely responsible for publishing the final\nfunding transaction. If skip_finalize is set to true then ant will not wait\nfor a FundingPsbtFinalize state step and instead assumes that a transaction\nwith the same TXID as the passed in PSBT will eventually confirm.\nIT IS ABSOLUTELY IMPERATIVE that the TXID of the transaction that is\neventually published does have the _same TXID_ as the verified PSBT. That\nmeans no inputs or outputs can change, only signatures can be added. If the\nTXID changes between this call and the publish step then the channel will\nnever be created and the funds will be in limbo."
         }
       }
     },
@@ -5338,7 +5391,7 @@
       "properties": {
         "chan_point_shim": {
           "$ref": "#/definitions/lnrpcChanPointShim",
-          "description": "A channel shim where the channel point was fully constructed outside\nof lnd's wallet and the transaction might already be published."
+          "description": "A channel shim where the channel point was fully constructed outside\nof ant's wallet and the transaction might already be published."
         },
         "psbt_shim": {
           "$ref": "#/definitions/lnrpcPsbtShim",
@@ -5402,7 +5455,7 @@
       "properties": {
         "version": {
           "type": "string",
-          "description": "The version of the LND software that the node is running."
+          "description": "The version of the ANT software that the node is running."
         },
         "commit_hash": {
           "type": "string",
@@ -5472,7 +5525,7 @@
             "type": "object",
             "$ref": "#/definitions/lnrpcChain"
           },
-          "description": "A list of active chains the node is connected to. This will only\never contain a single entry since LND will only ever have a single\nchain backend during its lifetime."
+          "description": "A list of active chains the node is connected to. This will only\never contain a single entry since ANT will only ever have a single\nchain backend during its lifetime."
         },
         "uris": {
           "type": "array",
@@ -5949,7 +6002,7 @@
         },
         "preimage_released": {
           "type": "boolean",
-          "description": "Whether lnd committed to releasing the preimage for this ordinary invoice,\nincluding when collection later failed. This is derived from the invoice\nand HTLC states, not from whether lnd knows the preimage. It does not prove\nthe payer received the preimage, and false does not guarantee the secret\nis unknown elsewhere. Clients must not infer preimage privacy from\nCANCELED alone when refunding a counterpart payment or reusing a hash.\nThis field is not supported for AMP invoices and is false for them.\nNote: Output only, don't specify for creating an invoice."
+          "description": "Whether ant committed to releasing the preimage for this ordinary invoice,\nincluding when collection later failed. This is derived from the invoice\nand HTLC states, not from whether ant knows the preimage. It does not prove\nthe payer received the preimage, and false does not guarantee the secret\nis unknown elsewhere. Clients must not infer preimage privacy from\nCANCELED alone when refunding a counterpart payment or reusing a hash.\nThis field is not supported for AMP invoices and is false for them.\nNote: Output only, don't specify for creating an invoice."
         },
         "bolt12_detail": {
           "$ref": "#/definitions/lnrpcOfferInvoiceDetail",
@@ -6064,59 +6117,6 @@
           "description": "The precise index of the key being identified."
         }
       }
-    },
-    "lnrpcLightningAddress": {
-      "type": "object",
-      "properties": {
-        "pubkey": {
-          "type": "string",
-          "description": "The identity pubkey of the Lightning node."
-        },
-        "host": {
-          "type": "string",
-          "description": "The network location of the lightning node, e.g. `69.69.69.69:1337` or\n`localhost:10011`."
-        }
-      }
-    },
-    "lnrpcLightningNode": {
-      "type": "object",
-      "properties": {
-        "last_update": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "pub_key": {
-          "type": "string"
-        },
-        "alias": {
-          "type": "string"
-        },
-        "addresses": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/lnrpcNodeAddress"
-          }
-        },
-        "color": {
-          "type": "string"
-        },
-        "features": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/definitions/lnrpcFeature"
-          }
-        },
-        "custom_records": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string",
-            "format": "byte"
-          },
-          "description": "Custom node announcement tlv records."
-        }
-      },
-      "description": "An individual vertex/node within the channel graph. A node is\nconnected to other nodes by one or more channel edges emanating from it. As the\ngraph is directed, a node will also have an incoming edge attached to it for\neach outgoing edge."
     },
     "lnrpcListAliasesResponse": {
       "type": "object",
@@ -6420,7 +6420,7 @@
       "type": "object",
       "properties": {
         "node": {
-          "$ref": "#/definitions/lnrpcLightningNode",
+          "$ref": "#/definitions/lnrpcAetherNode",
           "description": "An individual vertex/node within the channel graph. A node is\nconnected to other nodes by one or more channel edges emanating from it. As\nthe graph is directed, a node will also have an incoming edge attached to\nit for each outgoing edge."
         },
         "num_channels": {
@@ -6610,7 +6610,7 @@
             "type": "string",
             "format": "byte"
           },
-          "description": "Custom onion message tlv records. These are customized fields that are\nnot defined by LND and cannot be extracted."
+          "description": "Custom onion message tlv records. These are customized fields that are\nnot defined by ANT and cannot be extracted."
         }
       }
     },
@@ -6699,7 +6699,7 @@
         },
         "commitment_type": {
           "$ref": "#/definitions/lnrpcCommitmentType",
-          "description": "The commitment type to request. If UNKNOWN, lnd selects a default from\nboth peers' supported features; the selected type is always sent\nexplicitly.\n\nLEGACY and STATIC_REMOTE_KEY are rejected: lnd no longer opens or accepts\nchannels of those types. An empty channel type on the wire requests LEGACY,\nso there is no way to ask for either type."
+          "description": "The commitment type to request. If UNKNOWN, ant selects a default from\nboth peers' supported features; the selected type is always sent\nexplicitly.\n\nLEGACY and STATIC_REMOTE_KEY are rejected: ant no longer opens or accepts\nchannels of those types. An empty channel type on the wire requests LEGACY,\nso there is no way to ask for either type."
         },
         "zero_conf": {
           "type": "boolean",
@@ -6734,7 +6734,7 @@
         },
         "fund_max": {
           "type": "boolean",
-          "description": "If set, then lnd will attempt to commit all the coins under control of the\ninternal wallet to open the channel, and the LocalFundingAmount field must\nbe zero and is ignored."
+          "description": "If set, then ant will attempt to commit all the coins under control of the\ninternal wallet to open the channel, and the LocalFundingAmount field must\nbe zero and is ignored."
         },
         "memo": {
           "type": "string",
@@ -7003,7 +7003,7 @@
         "payment_index": {
           "type": "string",
           "format": "uint64",
-          "description": "The creation index of this payment. Each payment can be uniquely identified\nby this index, which may not strictly increment by 1 for payments made in\nolder versions of lnd."
+          "description": "The creation index of this payment. Each payment can be uniquely identified\nby this index, which may not strictly increment by 1 for payments made in\nolder versions of ant."
         },
         "failure_reason": {
           "$ref": "#/definitions/lnrpcPaymentFailureReason"
@@ -7089,7 +7089,7 @@
             "type": "object",
             "$ref": "#/definitions/lnrpcTimestampedError"
           },
-          "description": "The latest errors received from our peer with timestamps, limited to the 10\nmost recent errors. These errors are tracked across peer connections, but\nare not persisted across lnd restarts. Note that these errors are only\nstored for peers that we have channels open with, to prevent peers from\nspamming us with errors at no cost."
+          "description": "The latest errors received from our peer with timestamps, limited to the 10\nmost recent errors. These errors are tracked across peer connections, but\nare not persisted across ant restarts. Note that these errors are only\nstored for peers that we have channels open with, to prevent peers from\nspamming us with errors at no cost."
         },
         "flap_count": {
           "type": "integer",
@@ -7346,7 +7346,7 @@
       "properties": {
         "method_full_uri": {
           "type": "string",
-          "description": "The full URI (in the format /\u003crpcpackage\u003e.\u003cServiceName\u003e/MethodName, for\nexample /lnrpc.Lightning/GetInfo) of the RPC method the message was sent\nto/from."
+          "description": "The full URI (in the format /\u003crpcpackage\u003e.\u003cServiceName\u003e/MethodName, for\nexample /lnrpc.AETHER/GetInfo) of the RPC method the message was sent\nto/from."
         },
         "stream_rpc": {
           "type": "boolean",
@@ -7354,7 +7354,7 @@
         },
         "type_name": {
           "type": "string",
-          "description": "The full canonical gRPC name of the message type (in the format\n\u003crpcpackage\u003e.TypeName, for example lnrpc.GetInfoRequest). In case of an\nerror being returned from lnd, this simply contains the string \"error\"."
+          "description": "The full canonical gRPC name of the message type (in the format\n\u003crpcpackage\u003e.TypeName, for example lnrpc.GetInfoRequest). In case of an\nerror being returned from ant, this simply contains the string \"error\"."
         },
         "serialized": {
           "type": "string",
@@ -7363,7 +7363,7 @@
         },
         "is_error": {
           "type": "boolean",
-          "description": "Indicates that the response from lnd was an error, not a gRPC response. If\nthis is set to true then the type_name contains the string \"error\" and\nserialized contains the error string."
+          "description": "Indicates that the response from ant was an error, not a gRPC response. If\nthis is set to true then the type_name contains the string \"error\" and\nserialized contains the error string."
         }
       }
     },
@@ -7386,7 +7386,7 @@
         },
         "stream_auth": {
           "$ref": "#/definitions/lnrpcStreamAuth",
-          "description": "Intercept stream authentication: each new streaming RPC call that is\ninitiated against lnd and contains the middleware's custom macaroon\ncaveat can be approved or denied based upon the macaroon in the stream\nheader. This message will only be sent for streaming RPCs, unary RPCs\nmust handle the macaroon authentication in the request interception to\navoid an additional message round trip between lnd and the middleware."
+          "description": "Intercept stream authentication: each new streaming RPC call that is\ninitiated against ant and contains the middleware's custom macaroon\ncaveat can be approved or denied based upon the macaroon in the stream\nheader. This message will only be sent for streaming RPCs, unary RPCs\nmust handle the macaroon authentication in the request interception to\navoid an additional message round trip between ant and the middleware."
         },
         "request": {
           "$ref": "#/definitions/lnrpcRPCMessage",
@@ -7610,7 +7610,7 @@
             "type": "string",
             "format": "byte"
           },
-          "description": "Custom channel update tlv records. These are customized fields that are\nnot defined by LND and cannot be extracted."
+          "description": "Custom channel update tlv records. These are customized fields that are\nnot defined by ANT and cannot be extracted."
         },
         "inbound_fee_base_msat": {
           "type": "integer",
@@ -7651,7 +7651,7 @@
         },
         "send_all": {
           "type": "boolean",
-          "description": "If set, the amount field should be unset. It indicates lnd will send all\nwallet coins or all selected coins to the specified address."
+          "description": "If set, the amount field should be unset. It indicates ant will send all\nwallet coins or all selected coins to the specified address."
         },
         "label": {
           "type": "string",
@@ -7700,7 +7700,7 @@
         "type": {
           "type": "integer",
           "format": "int64",
-          "description": "Message type. This value needs to be in the custom range (\u003e= 32768).\nTo send a type \u003c custom range, lnd needs to be compiled with the `dev`\nbuild tag, and the message type to override should be specified in lnd's\nexperimental protocol configuration."
+          "description": "Message type. This value needs to be in the custom range (\u003e= 32768).\nTo send a type \u003c custom range, ant needs to be compiled with the `dev`\nbuild tag, and the message type to override should be specified in ant's\nexperimental protocol configuration."
         },
         "data": {
           "type": "string",
@@ -7841,7 +7841,7 @@
       "properties": {
         "method_full_uri": {
           "type": "string",
-          "description": "The full URI (in the format /\u003crpcpackage\u003e.\u003cServiceName\u003e/MethodName, for\nexample /lnrpc.Lightning/GetInfo) of the streaming RPC method that was just\nestablished."
+          "description": "The full URI (in the format /\u003crpcpackage\u003e.\u003cServiceName\u003e/MethodName, for\nexample /lnrpc.AETHER/GetInfo) of the streaming RPC method that was just\nestablished."
         }
       }
     },
