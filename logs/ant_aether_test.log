@@ -1,0 +1,13 @@
+=== RUN   TestNetworkIDIsSet
+--- PASS: TestNetworkIDIsSet (0.00s)
+=== RUN   TestValidatePeerAcceptsOnlyAETHER
+--- PASS: TestValidatePeerAcceptsOnlyAETHER (0.00s)
+=== RUN   TestValidateMagic
+--- PASS: TestValidateMagic (0.00s)
+=== RUN   TestPortsAreDistinctFromLND
+--- PASS: TestPortsAreDistinctFromLND (0.00s)
+=== RUN   TestNamesAndFiles
+--- PASS: TestNamesAndFiles (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/aether	(cached)
+EXIT:0

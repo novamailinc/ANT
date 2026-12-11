@@ -1,0 +1,34 @@
+type: google.api.Service
+config_version: 3
+
+http:
+  rules:
+    - selector: invoicesrpc.Invoices.SubscribeSingleInvoice
+      get: "/v2/invoices/subscribe/{r_hash}"
+    - selector: invoicesrpc.Invoices.CancelInvoice
+      post: "/v2/invoices/cancel"
+      body: "*"
+    - selector: invoicesrpc.Invoices.AddHoldInvoice
+      post: "/v2/invoices/hodl"
+      body: "*"
+    - selector: invoicesrpc.Invoices.SettleInvoice
+      post: "/v2/invoices/settle"
+      body: "*"
+    - selector: invoicesrpc.Invoices.LookupInvoiceV2
+      get: "/v2/invoices/lookup"
+    - selector: invoicesrpc.Invoices.HtlcModifier
+      post: "/v2/invoices/htlcmodifier"
+      body: "*"
+    - selector: invoicesrpc.Invoices.CreateOffer
+      post: "/v2/invoices/createoffer"
+      body: "*"
+    - selector: invoicesrpc.Invoices.DecodeOffer
+      get: "/v2/invoices/decodeoffer/{offer}"
+    - selector: invoicesrpc.Invoices.ListOffers
+      get: "/v2/invoices/offers"
+    - selector: invoicesrpc.Invoices.DisableOffer
+      post: "/v2/invoices/disableoffer"
+      body: "*"
+    - selector: invoicesrpc.Invoices.EnableOffer
+      post: "/v2/invoices/enableoffer"
+      body: "*"

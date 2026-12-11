@@ -888,8 +888,12 @@ func DefaultConfig() Config {
 		// Only the onion message rate limiter fields are explicitly
 		// initialized here; all other ProtocolOptions fields rely on
 		// Go zero values, which happen to be the historical defaults
-		// for those flags.
+		// for those flags. AETHER is the exception: WumboChans is on
+		// by default, so AETHER creates and accepts large channels
+		// up to the AETHER maximum of 100 BTC without the operator
+		// having to set the wumbo flag.
 		ProtocolOptions: &lncfg.ProtocolOptions{
+			WumboChans:               true,
 			OnionMsgPeerKbps:         onionmessage.DefaultPeerOnionMsgKbps,
 			OnionMsgPeerBurstBytes:   onionmessage.DefaultPeerOnionMsgBurstBytes,
 			OnionMsgGlobalKbps:       onionmessage.DefaultGlobalOnionMsgKbps,
@@ -1261,8 +1265,9 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 
 	// Ensure that --maxchansize is properly handled when set by user.
 	// For non-Wumbo channels this limit remains 16777215 satoshis by default
-	// as specified in BOLT-02. For wumbo channels this limit is 1,000,000,000.
-	// satoshis (10 BTC). Always enforce --maxchansize explicitly set by user.
+	// as specified in BOLT-02. For wumbo channels this limit is 10000000000
+	// satoshis (100 BTC) in AETHER, raised from the old 10 BTC limit.
+	// Always enforce --maxchansize explicitly set by user.
 	// If unset (marked by 0 value), then enforce proper default.
 	if cfg.MaxChanSize == 0 {
 		if cfg.ProtocolOptions.Wumbo() {

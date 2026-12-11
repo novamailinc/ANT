@@ -1,0 +1,24 @@
+=== RUN   TestNetworkIDIsSet
+--- PASS: TestNetworkIDIsSet (0.00s)
+=== RUN   TestValidatePeerAcceptsOnlyAETHER
+--- PASS: TestValidatePeerAcceptsOnlyAETHER (0.00s)
+=== RUN   TestValidateMagic
+--- PASS: TestValidateMagic (0.00s)
+=== RUN   TestPortsAreDistinctFromLND
+--- PASS: TestPortsAreDistinctFromLND (0.00s)
+=== RUN   TestNamesAndFiles
+--- PASS: TestNamesAndFiles (0.00s)
+=== RUN   TestAETHERChannelMaximumIs100BTC
+--- PASS: TestAETHERChannelMaximumIs100BTC (0.00s)
+=== RUN   TestAETHERWumboMaximumIs100BTC
+--- PASS: TestAETHERWumboMaximumIs100BTC (0.00s)
+=== RUN   TestAETHERNonWumboMaximumUnchanged
+--- PASS: TestAETHERNonWumboMaximumUnchanged (0.00s)
+=== RUN   TestAETHERLargeChannelAboveOldWumboCap
+--- PASS: TestAETHERLargeChannelAboveOldWumboCap (0.00s)
+=== RUN   TestAETHERLargePaymentWithinLargeChannel
+--- PASS: TestAETHERLargePaymentWithinLargeChannel (0.00s)
+=== RUN   TestAETHERConfirmationScalingCoversLargeChannels
+--- PASS: TestAETHERConfirmationScalingCoversLargeChannels (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/aether	0.287s

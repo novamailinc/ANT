@@ -1,0 +1,2 @@
+EXIT:1
+ls: cannot access '/tmp/ant_test_build': No such file or directory

@@ -1,0 +1,8 @@
+Bitcoin Core full history fetch
+Command: git fetch --unshallow --progress
+Remote: https://github.com/bitcoin/bitcoin
+EXIT: 0
+Shallow: false
+f313699041 Merge bitcoin/bitcoin#37039: test: restore OP_CSV coverage in feature_csv_activation.py
+Commit count: 51996
+331M	.

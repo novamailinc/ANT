@@ -1,0 +1,30 @@
+test_authorize_expired_refused (__main__.TestCustody.test_authorize_expired_refused) ... ok
+test_authorize_missing_signature_refused (__main__.TestCustody.test_authorize_missing_signature_refused) ... ok
+test_authorize_payment_request_buyer_only (__main__.TestCustody.test_authorize_payment_request_buyer_only) ... ok
+test_authorize_replay_nonce_refused (__main__.TestCustody.test_authorize_replay_nonce_refused) ... ok
+test_authorize_tampered_record_refused (__main__.TestCustody.test_authorize_tampered_record_refused) ... ok
+test_authorize_wrong_role_refused (__main__.TestCustody.test_authorize_wrong_role_refused) ... ok
+test_backup_approval_needs_different_key_from_custodian (__main__.TestCustody.test_backup_approval_needs_different_key_from_custodian) ... ok
+test_broadcast_without_approver_is_not_an_authorization (__main__.TestCustody.test_broadcast_without_approver_is_not_an_authorization) ... ok
+test_cross_role_confusion_refused (__main__.TestCustody.test_cross_role_confusion_refused) ... ok
+test_retire_without_witness_is_not_enough (__main__.TestCustody.test_retire_without_witness_is_not_enough) ... ok
+test_roles_have_distinct_fingerprints (__main__.TestCustody.test_roles_have_distinct_fingerprints) ... ok
+test_sign_and_verify_round_trip (__main__.TestCustody.test_sign_and_verify_round_trip) ... ok
+test_spend_needs_both_buyer_and_close_signer (__main__.TestCustody.test_spend_needs_both_buyer_and_close_signer) ... ok
+test_spend_with_close_signer_only_refused (__main__.TestCustody.test_spend_with_close_signer_only_refused) ... ok
+test_backup_and_restore_round_trip (__main__.TestRecovery.test_backup_and_restore_round_trip) ... ok
+test_checkpoint_chain_second_sequence (__main__.TestRecovery.test_checkpoint_chain_second_sequence) ... ok
+test_corrupted_copy_refused (__main__.TestRecovery.test_corrupted_copy_refused) ... ok
+test_previous_digest_mismatch_refused (__main__.TestRecovery.test_previous_digest_mismatch_refused) ... ok
+test_replayed_checkpoint_refused (__main__.TestRecovery.test_replayed_checkpoint_refused) ... ok
+test_retired_epoch_restore_refused (__main__.TestRecovery.test_retired_epoch_restore_refused) ... ok
+test_sequence_gap_refused (__main__.TestRecovery.test_sequence_gap_refused) ... ok
+test_tampered_state_digest_refused (__main__.TestRecovery.test_tampered_state_digest_refused) ... ok
+test_witness_ack_invalid_refused (__main__.TestRecovery.test_witness_ack_invalid_refused) ... ok
+test_wrong_key_refused (__main__.TestRecovery.test_wrong_key_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 55.186s
+
+OK
+EXIT:0

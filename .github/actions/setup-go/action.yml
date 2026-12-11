@@ -1,0 +1,104 @@
+name: "Setup Golang environment"
+description: "A reusable workflow that's used to set up the Go environment and cache."
+inputs:
+  go-version:
+    description: "The version of Golang to set up"
+    required: true
+  key-prefix:
+    description: "A prefix to use for the cache key, to separate cache entries from other workflows"
+    required: false
+  use-build-cache:
+    description: "Whether to use the build cache"
+    required: false
+    # Boolean values aren't supported in the workflow syntax, so we use a
+    # string. To not confuse the value with true/false, we use 'yes' and 'no'.
+    default: 'yes'
+  save-build-cache:
+    description: "Whether to save a new build cache snapshot after the job completes"
+    required: false
+    # Only nightly writer jobs on master save rotating build cache snapshots so
+    # PR and merge-queue runs do not churn or evict shared repository caches.
+    default: 'no'
+
+runs:
+  using: "composite"
+
+  steps:
+    - name: setup go ${{ inputs.go-version }}
+      uses: actions/setup-go@v5
+      with:
+        go-version: '${{ inputs.go-version }}'
+        cache: 'false'
+
+    # Share a single Go module download cache per OS, Go version, and go.sum
+    # hash across all jobs so every workflow prefix reuses the same module tree
+    # instead of storing duplicate ~467 MB copies in Actions cache storage.
+    - name: go module cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/go/pkg/mod
+        key: ${{ runner.os }}-go-mod-${{ inputs.go-version }}-${{ hashFiles('**/go.sum') }}
+        restore-keys: |
+          ${{ runner.os }}-go-mod-${{ inputs.go-version }}-
+
+    # Define the Go build-cache paths, primary key, and ordered restore
+    # prefixes once so save and restore-only jobs share one source of truth.
+    - name: configure go build cache
+      id: build-cache
+      if: ${{ inputs.use-build-cache == 'yes' }}
+      shell: bash
+      env:
+        KEY_PREFIX: ${{ runner.os }}-go-build-${{ inputs.go-version }}-${{ inputs.key-prefix }}
+        SUM_HASH: ${{ hashFiles('**/go.sum') }}
+        RUN_ID: ${{ github.run_id }}
+      run: |
+        {
+          printf '%s\n' "path<<EOF"
+          printf '%s\n' "~/.cache/go-build"
+          printf '%s\n' "~/Library/Caches/go-build"
+          printf '%s\n' '~\AppData\Local\go-build'
+          printf '%s\n' "EOF"
+          printf '%s\n' "key=${KEY_PREFIX}-${SUM_HASH}-${RUN_ID}"
+          printf '%s\n' "restore-keys<<EOF"
+          printf '%s\n' "${KEY_PREFIX}-${SUM_HASH}-"
+          printf '%s\n' "${KEY_PREFIX}-"
+          printf '%s\n' "EOF"
+        } >> "$GITHUB_OUTPUT"
+
+    # Save a rotating build-cache snapshot only on designated writer jobs (one
+    # nightly job per OS and key-prefix on master), so every PR and merge-queue
+    # job can restore a warm snapshot without thrashing the 10 GB cache limit.
+    - name: go build cache (save)
+      if: ${{ inputs.use-build-cache == 'yes' && inputs.save-build-cache == 'yes' }}
+      uses: actions/cache@v4
+      with:
+        path: ${{ steps.build-cache.outputs.path }}
+        key: ${{ steps.build-cache.outputs.key }}
+        restore-keys: ${{ steps.build-cache.outputs.restore-keys }}
+
+    # Restore the newest build-cache snapshot for this job-family prefix without
+    # uploading a new cache entry on completion.
+    - name: go build cache (restore)
+      if: ${{ inputs.use-build-cache == 'yes' && inputs.save-build-cache != 'yes' }}
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ steps.build-cache.outputs.path }}
+        key: ${{ steps.build-cache.outputs.key }}
+        restore-keys: ${{ steps.build-cache.outputs.restore-keys }}
+
+    - name: set GOPATH
+      shell: bash
+      run: |
+        echo "GOPATH=$(go env GOPATH)" >> $GITHUB_ENV
+
+    # Go puts its temporary build directory ($WORK) under /tmp by default. On
+    # the ubuntu-26.04 runner image /tmp is a RAM backed tmpfs of only a few
+    # GB, which large builds (e.g. linking every unit test binary) exhaust
+    # with "disk quota exceeded". RUNNER_TEMP is on the runner's disk and is
+    # cleaned after every job.
+    - name: set GOTMPDIR
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/go-tmp"
+        echo "GOTMPDIR=$RUNNER_TEMP/go-tmp" >> $GITHUB_ENV

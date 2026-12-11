@@ -43,3 +43,43 @@ Internal Go identifiers, database migration code, generated protobuf files, old 
 1 Full internal identifier refactor, LightningChannel and similar names, is not done.
 2 Full build of the ant binary is done, exit 0, binary 112M, and the binary runs, --version prints ant_test_build version 0.21.99 beta, exit 0. See the test log.
 3 The cipher seed banner still says LND, because it is part of the wallet format.
+
+7 Completion update, Dec 11 2026
+This section records the completion work ordered by Zenas: clone the
+entire Lightning Network, bring Bitcoin Core into ANT, increase the
+functionality for large amounts, and finish the push.
+1 Full clones: LND full history fetched with git fetch unshallow,
+22392 commits, 150M, head 40c563faa7c08156e11b64cbdd635981b78c52ab,
+not shallow. Bitcoin Core full history fetched the same way, 51996
+commits, 331M, head f3136990412781b6d7e95ee34d405712fe6559a8, not
+shallow. Logs are in logs/ant_lnd_unshallow.log and
+logs/ant_bitcoin_core_unshallow.log.
+2 Bitcoin Core brought into ANT: copied to bitcoin_core, 3102 files,
+56M, verified by diff with no differences, plus
+bitcoin_core/README_AETHER.md explaining the Layer 1 foundation.
+ANT total is now 5753 files, including the new reports, the limits
+test, and the combined regtest script in anttest.
+3 Large amount changes: funding/manager.go wumbo maximum raised
+from 10 BTC to 100 BTC, new constant MaxBtcFundingAmountAETHER,
+lnwallet/confscale.go maximum raised from 16777215 sats to
+10000000000 sats, config.go default WumboChans set to true, and
+the stale 10 BTC comment updated. Tests are in
+aether/limits_test.go, 6 tests, all passed, and the confscale
+known values test was updated for the new scale, see the
+increased functionality report.
+4 Rescan counts, measured Dec 11 2026 by occurrence count,
+excluding the bitcoin_core directory, which is Bitcoin Core source
+and legitimately contains Bitcoin references. Lightning Network 22,
+was 19. The increase of 3 is from new AETHER comments in
+funding/manager.go and aether/limits_test.go that name the old
+limit to document the change. Bitcoin Lightning 2, unchanged.
+Lightning capital 3012, was 3005. lightning lower case 1584, was
+1583. LND 231, was 228. lnd word 1158, unchanged. lncli 658,
+unchanged. github.com/lightningnetwork 162. AETHER 360, was 325.
+ANT word 313. github.com/novamailinc/ant 6778.
+5 What remains is the same as section 4 and section 5, plus the
+items in the completion report: full internal identifier refactor
+not done, three operator test not done, cipher seed banner still
+says LND, protobuf service name stays Lightning in generated
+files, and the full tree push to GitHub is a separate step recorded
+in reports/PUSH_EVIDENCE.md.

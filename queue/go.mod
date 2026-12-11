@@ -1,0 +1,18 @@
+module github.com/novamailinc/ant/queue
+
+go 1.27.5
+
+require (
+	github.com/novamailinc/ant/fn/v2 v2.0.10
+	github.com/novamailinc/ant/ticker v1.2.0
+	github.com/stretchr/testify v1.8.1
+	pgregory.net/rapid v1.2.0
+)
+
+require (
+	github.com/davecgh/go-spew v1.1.1 // indirect
+	github.com/pmezard/go-difflib v1.0.0 // indirect
+	golang.org/x/exp v0.0.0-20231226003508-02704c960a9b // indirect
+	golang.org/x/sync v0.7.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
+)

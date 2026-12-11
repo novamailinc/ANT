@@ -1,0 +1,16 @@
+ant --version:
+ant_test_build version 0.21.99-beta commit=
+exit:0
+ant --help head:
+Usage:
+  ant_test_build [OPTIONS]
+
+Application Options:
+  -V, --version                                              Display version
+                                                             information and
+                                                             exit
+      --antdir=                                              The base directory
+                                                             that contains
+                                                             ant's data, logs,
+                                                             configuration
+                                                             file, etc. This

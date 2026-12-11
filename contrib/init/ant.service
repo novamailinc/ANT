@@ -1,0 +1,58 @@
+# A sample systemd service file for ant running with a bitcoind service.
+
+[Unit]
+Description=AETHER NETWORK Daemon
+
+# Make sure ant starts after bitcoind is ready
+Requires=bitcoind.service
+After=bitcoind.service
+
+[Service]
+ExecStart=/usr/local/bin/ant
+ExecStop=/usr/local/bin/antcli stop
+
+# Replace these with the user:group that will run ant
+User=bitcoin
+Group=bitcoin
+
+# Try restarting ant if it stops due to a failure. ant exits with 0 after an
+# OS signal or `antcli stop`, with 1 on a critical error, and with a distinct
+# code when a health check gives up: 10 chain backend, 11 disk space, 12 TLS
+# certificate, 13 tor connection, 14 remote signer, 15 leader status. A health
+# check code always names the real cause, but a failure can surface elsewhere
+# before the check gives up and then ant exits with 1 instead. A restart cannot
+# fix some of these, such as low disk space. Whether ant should stay down in
+# that case is an operator decision, so uncomment and adjust the
+# RestartPreventExitStatus line below to make it.
+Restart=on-failure
+RestartSec=60
+#RestartPreventExitStatus=11
+
+# Type=notify is required for ant to notify systemd when it is ready
+Type=notify
+
+# An extended timeout period is needed to allow for database compaction
+# and other time intensive operations during startup. We also extend the
+# stop timeout to ensure graceful shutdowns of ant.
+TimeoutStartSec=1200
+TimeoutStopSec=3600
+
+# Hardening Measures
+####################
+
+# Mount /usr, /boot/ and /etc read-only for the process.
+ProtectSystem=full
+
+# Disallow the process and all of its children to gain
+# new privileges through execve().
+NoNewPrivileges=true
+
+# Use a new /dev namespace only populated with API pseudo devices
+# such as /dev/null, /dev/zero and /dev/random.
+PrivateDevices=true
+
+# Deny the creation of writable and executable memory mappings.
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

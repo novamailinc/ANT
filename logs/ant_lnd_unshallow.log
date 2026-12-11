@@ -1,0 +1,8 @@
+LND full history fetch
+Command: git fetch --unshallow --progress
+Remote: https://github.com/lightningnetwork/lnd
+EXIT: 0
+Shallow: false
+40c563faa Merge pull request #11756 from litbot-9000/flake/decayedlog-gc-sync
+Commit count: 22392
+150M	.
