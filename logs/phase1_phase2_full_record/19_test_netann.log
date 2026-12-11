@@ -1,0 +1,170 @@
+=== STEP 18: go test netann ===
+Started UTC: 2026-12-11 16:07:25
+Command: go test -count=1 -v ./netann/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/19_test_netann.log
+
+=== RUN   TestValidateChannelAnn1NodeIDOrder
+=== PAUSE TestValidateChannelAnn1NodeIDOrder
+=== RUN   TestCreateChanAnnouncement
+=== PAUSE TestCreateChanAnnouncement
+=== RUN   TestChanAnnounce2Validation
+=== PAUSE TestChanAnnounce2Validation
+=== RUN   TestHostAnnouncerUpdates
+=== PAUSE TestHostAnnouncerUpdates
+=== RUN   TestChanStatusManagerStateMachine
+=== PAUSE TestChanStatusManagerStateMachine
+=== RUN   TestUpdateDisableFlag
+=== PAUSE TestUpdateDisableFlag
+=== RUN   TestChannelUpdateSignaturePreservesExtraData
+--- PASS: TestChannelUpdateSignaturePreservesExtraData (0.06s)
+=== RUN   TestValidateChannelUpdate2MaxHTLC
+=== PAUSE TestValidateChannelUpdate2MaxHTLC
+=== RUN   TestNodeAnnSignatureWithLegacyV2OnionAddr
+=== PAUSE TestNodeAnnSignatureWithLegacyV2OnionAddr
+=== CONT  TestValidateChannelAnn1NodeIDOrder
+=== RUN   TestValidateChannelAnn1NodeIDOrder/equal_node_IDs
+=== RUN   TestValidateChannelAnn1NodeIDOrder/descending_node_IDs
+--- PASS: TestValidateChannelAnn1NodeIDOrder (0.00s)
+    --- PASS: TestValidateChannelAnn1NodeIDOrder/equal_node_IDs (0.00s)
+    --- PASS: TestValidateChannelAnn1NodeIDOrder/descending_node_IDs (0.00s)
+=== CONT  TestNodeAnnSignatureWithLegacyV2OnionAddr
+--- PASS: TestNodeAnnSignatureWithLegacyV2OnionAddr (0.00s)
+=== CONT  TestValidateChannelUpdate2MaxHTLC
+=== RUN   TestValidateChannelUpdate2MaxHTLC/absent_takes_the_half-capacity_default
+=== PAUSE TestValidateChannelUpdate2MaxHTLC/absent_takes_the_half-capacity_default
+=== RUN   TestValidateChannelUpdate2MaxHTLC/absent_with_unknown_capacity
+=== PAUSE TestValidateChannelUpdate2MaxHTLC/absent_with_unknown_capacity
+=== RUN   TestValidateChannelUpdate2MaxHTLC/present_within_capacity
+=== PAUSE TestValidateChannelUpdate2MaxHTLC/present_within_capacity
+=== RUN   TestValidateChannelUpdate2MaxHTLC/present_with_unknown_capacity
+=== PAUSE TestValidateChannelUpdate2MaxHTLC/present_with_unknown_capacity
+=== RUN   TestValidateChannelUpdate2MaxHTLC/present_above_capacity
+=== PAUSE TestValidateChannelUpdate2MaxHTLC/present_above_capacity
+=== RUN   TestValidateChannelUpdate2MaxHTLC/present_zero
+=== PAUSE TestValidateChannelUpdate2MaxHTLC/present_zero
+=== CONT  TestValidateChannelUpdate2MaxHTLC/absent_takes_the_half-capacity_default
+=== CONT  TestUpdateDisableFlag
+=== RUN   TestUpdateDisableFlag/working_signer_enabled_to_disabled
+=== RUN   TestUpdateDisableFlag/working_signer_enabled_to_enabled
+=== RUN   TestUpdateDisableFlag/working_signer_disabled_to_enabled
+=== CONT  TestValidateChannelUpdate2MaxHTLC/present_zero
+=== RUN   TestUpdateDisableFlag/working_signer_disabled_to_disabled
+=== CONT  TestChanStatusManagerStateMachine
+=== RUN   TestChanStatusManagerStateMachine/active_and_enabled_is_stable
+=== PAUSE TestChanStatusManagerStateMachine/active_and_enabled_is_stable
+=== RUN   TestChanStatusManagerStateMachine/inactive_and_disabled_is_stable
+=== PAUSE TestChanStatusManagerStateMachine/inactive_and_disabled_is_stable
+=== RUN   TestChanStatusManagerStateMachine/start_disabled_request_enable
+=== PAUSE TestChanStatusManagerStateMachine/start_disabled_request_enable
+=== RUN   TestChanStatusManagerStateMachine/start_enabled_request_disable
+=== PAUSE TestChanStatusManagerStateMachine/start_enabled_request_disable
+=== RUN   TestChanStatusManagerStateMachine/request_enable_already_enabled
+=== PAUSE TestChanStatusManagerStateMachine/request_enable_already_enabled
+=== RUN   TestChanStatusManagerStateMachine/request_disabled_already_disabled
+=== PAUSE TestChanStatusManagerStateMachine/request_disabled_already_disabled
+=== RUN   TestChanStatusManagerStateMachine/detect_and_disable_inactive
+=== PAUSE TestChanStatusManagerStateMachine/detect_and_disable_inactive
+=== RUN   TestChanStatusManagerStateMachine/quick_flap_stays_active
+=== PAUSE TestChanStatusManagerStateMachine/quick_flap_stays_active
+=== RUN   TestChanStatusManagerStateMachine/no_passive_enable_from_becoming_active
+=== PAUSE TestChanStatusManagerStateMachine/no_passive_enable_from_becoming_active
+=== RUN   TestChanStatusManagerStateMachine/enable_inactive_channel_fails
+=== PAUSE TestChanStatusManagerStateMachine/enable_inactive_channel_fails
+=== CONT  TestChanAnnounce2Validation
+=== CONT  TestHostAnnouncerUpdates
+=== RUN   TestChanStatusManagerStateMachine/enable_unknown_channel_fails
+=== PAUSE TestChanStatusManagerStateMachine/enable_unknown_channel_fails
+=== RUN   TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2TR_channel_announcement
+=== PAUSE TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2TR_channel_announcement
+=== RUN   TestChanAnnounce2Validation/test_3-of-3_MuSig2_P2TR_channel_announcement
+=== RUN   TestUpdateDisableFlag/working_signer_future_monotonicity
+=== RUN   TestChanStatusManagerStateMachine/disable_unknown_channel_fails
+=== PAUSE TestChanStatusManagerStateMachine/disable_unknown_channel_fails
+=== RUN   TestChanStatusManagerStateMachine/add_new_channels
+=== PAUSE TestChanStatusManagerStateMachine/add_new_channels
+=== RUN   TestChanStatusManagerStateMachine/remove_channels_then_disable
+=== PAUSE TestChanStatusManagerStateMachine/remove_channels_then_disable
+=== RUN   TestChanStatusManagerStateMachine/disable_channels_then_remove
+=== PAUSE TestChanStatusManagerStateMachine/disable_channels_then_remove
+=== RUN   TestChanStatusManagerStateMachine/request_manual_enable
+=== PAUSE TestChanStatusManagerStateMachine/request_manual_enable
+=== RUN   TestChanStatusManagerStateMachine/request_manual_disable
+=== PAUSE TestChanStatusManagerStateMachine/request_manual_disable
+=== RUN   TestChanStatusManagerStateMachine/restore_auto
+=== PAUSE TestChanStatusManagerStateMachine/restore_auto
+=== CONT  TestCreateChanAnnouncement
+--- PASS: TestCreateChanAnnouncement (0.00s)
+=== CONT  TestValidateChannelUpdate2MaxHTLC/present_with_unknown_capacity
+=== CONT  TestValidateChannelUpdate2MaxHTLC/present_above_capacity
+=== CONT  TestValidateChannelUpdate2MaxHTLC/present_within_capacity
+=== CONT  TestValidateChannelUpdate2MaxHTLC/absent_with_unknown_capacity
+--- PASS: TestValidateChannelUpdate2MaxHTLC (0.00s)
+    --- PASS: TestValidateChannelUpdate2MaxHTLC/absent_takes_the_half-capacity_default (0.00s)
+    --- PASS: TestValidateChannelUpdate2MaxHTLC/present_zero (0.00s)
+    --- PASS: TestValidateChannelUpdate2MaxHTLC/present_with_unknown_capacity (0.00s)
+    --- PASS: TestValidateChannelUpdate2MaxHTLC/present_above_capacity (0.00s)
+    --- PASS: TestValidateChannelUpdate2MaxHTLC/present_within_capacity (0.00s)
+    --- PASS: TestValidateChannelUpdate2MaxHTLC/absent_with_unknown_capacity (0.00s)
+=== CONT  TestChanStatusManagerStateMachine/active_and_enabled_is_stable
+=== RUN   TestUpdateDisableFlag/failing_signer
+=== RUN   TestUpdateDisableFlag/invalid_sig_from_signer
+--- PASS: TestUpdateDisableFlag (0.01s)
+    --- PASS: TestUpdateDisableFlag/working_signer_enabled_to_disabled (0.00s)
+    --- PASS: TestUpdateDisableFlag/working_signer_enabled_to_enabled (0.00s)
+    --- PASS: TestUpdateDisableFlag/working_signer_disabled_to_enabled (0.00s)
+    --- PASS: TestUpdateDisableFlag/working_signer_disabled_to_disabled (0.00s)
+    --- PASS: TestUpdateDisableFlag/working_signer_future_monotonicity (0.00s)
+    --- PASS: TestUpdateDisableFlag/failing_signer (0.00s)
+    --- PASS: TestUpdateDisableFlag/invalid_sig_from_signer (0.00s)
+=== CONT  TestChanStatusManagerStateMachine/restore_auto
+=== RUN   TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2WSH_channel_announcement
+=== PAUSE TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2WSH_channel_announcement
+=== CONT  TestChanStatusManagerStateMachine/request_manual_disable
+--- PASS: TestHostAnnouncerUpdates (0.41s)
+=== CONT  TestChanStatusManagerStateMachine/request_manual_enable
+=== CONT  TestChanStatusManagerStateMachine/disable_channels_then_remove
+=== CONT  TestChanStatusManagerStateMachine/remove_channels_then_disable
+=== CONT  TestChanStatusManagerStateMachine/add_new_channels
+=== CONT  TestChanStatusManagerStateMachine/disable_unknown_channel_fails
+=== CONT  TestChanStatusManagerStateMachine/enable_unknown_channel_fails
+=== CONT  TestChanStatusManagerStateMachine/enable_inactive_channel_fails
+=== CONT  TestChanStatusManagerStateMachine/no_passive_enable_from_becoming_active
+=== CONT  TestChanStatusManagerStateMachine/quick_flap_stays_active
+=== CONT  TestChanStatusManagerStateMachine/detect_and_disable_inactive
+=== CONT  TestChanStatusManagerStateMachine/request_disabled_already_disabled
+=== CONT  TestChanStatusManagerStateMachine/request_enable_already_enabled
+=== CONT  TestChanStatusManagerStateMachine/start_enabled_request_disable
+=== CONT  TestChanStatusManagerStateMachine/start_disabled_request_enable
+=== CONT  TestChanStatusManagerStateMachine/inactive_and_disabled_is_stable
+=== CONT  TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2TR_channel_announcement
+=== CONT  TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2WSH_channel_announcement
+--- PASS: TestChanAnnounce2Validation (0.01s)
+    --- PASS: TestChanAnnounce2Validation/test_3-of-3_MuSig2_P2TR_channel_announcement (0.01s)
+    --- PASS: TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2TR_channel_announcement (0.02s)
+    --- PASS: TestChanAnnounce2Validation/test_4-of-4_MuSig2_P2WSH_channel_announcement (0.07s)
+--- PASS: TestChanStatusManagerStateMachine (0.00s)
+    --- PASS: TestChanStatusManagerStateMachine/active_and_enabled_is_stable (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/restore_auto (3.01s)
+    --- PASS: TestChanStatusManagerStateMachine/request_manual_disable (3.01s)
+    --- PASS: TestChanStatusManagerStateMachine/request_manual_enable (3.01s)
+    --- PASS: TestChanStatusManagerStateMachine/disable_unknown_channel_fails (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/disable_channels_then_remove (4.50s)
+    --- PASS: TestChanStatusManagerStateMachine/remove_channels_then_disable (3.00s)
+    --- PASS: TestChanStatusManagerStateMachine/enable_unknown_channel_fails (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/enable_inactive_channel_fails (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/no_passive_enable_from_becoming_active (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/add_new_channels (4.50s)
+    --- PASS: TestChanStatusManagerStateMachine/quick_flap_stays_active (1.60s)
+    --- PASS: TestChanStatusManagerStateMachine/detect_and_disable_inactive (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/request_disabled_already_disabled (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/request_enable_already_enabled (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/start_enabled_request_disable (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/inactive_and_disabled_is_stable (1.50s)
+    --- PASS: TestChanStatusManagerStateMachine/start_disabled_request_enable (1.51s)
+PASS
+ok  	github.com/novamailinc/ant/netann	10.626s
+
+Finished UTC: 2026-12-11 16:07:48
+Exit code: 0
+Duration seconds: 23

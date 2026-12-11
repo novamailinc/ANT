@@ -1096,7 +1096,7 @@ func (c *OpenChannel) FindPreviousState(
 
 // CloseChannel closes a previously active AETHER channel. Closing a
 // channel entails persisting a record of the close while either purging the
-// nested per-channel state inline (synchronous backends like bboat and etcd)
+// nested per-channel state inline (synchronous backends like bbolt and etcd)
 // or skipping the cascading delete on tombstone-enabled backends, where the
 // outpoint-index flip to OutpointClosed is the authoritative marker. The
 // compact summary written to closedChannelBucket and the historical record

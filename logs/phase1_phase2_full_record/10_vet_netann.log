@@ -1,0 +1,10 @@
+=== STEP 09: go vet netann ===
+Started UTC: 2026-12-11 16:03:11
+Command: go vet ./netann/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/10_vet_netann.log
+
+
+Finished UTC: 2026-12-11 16:03:16
+Exit code: 0
+Duration seconds: 5

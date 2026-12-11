@@ -110,7 +110,7 @@ func initTowerDBBuckets(tx kvdb.RwTx) error {
 	return nil
 }
 
-// bdb returns the backing bboat.DB instance.
+// bdb returns the backing bbolt.DB instance.
 //
 // NOTE: Part of the versionedDB interface.
 func (t *TowerDB) bdb() kvdb.Backend {

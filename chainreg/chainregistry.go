@@ -859,6 +859,14 @@ var (
 	// ChainDNSSeeds is a map of a chain's hash to the set of DNS seeds
 	// that will be use to bootstrap peers upon first startup.
 	//
+	// AETHER DNS SEED DECISION, recorded 2026-12-11: the domain
+	// aether.directory is registered and parked at Porkbun, with no
+	// evidence the AETHER project owns it and no DNS seed service
+	// behind it, so it was removed from this map. The hosts below use
+	// the .invalid top level domain, which cannot resolve on the
+	// public internet, as documented placeholders. No AETHER DNS seed
+	// is operated. DNS bootstrap was not tested on regtest.
+	//
 	// The first item in the array is the primary host we'll use to attempt
 	// the SRV lookup we require. If we're unable to receive a response
 	// over UDP, then we'll fall back to manual TCP resolution. The second
@@ -871,8 +879,8 @@ var (
 	ChainDNSSeeds = map[chainhash.Hash][][2]string{
 		BitcoinMainnetGenesis: {
 			{
-				"nodes.aether.directory",
-				"soa.nodes.aether.directory",
+				"nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
 			},
 			{
 				"lseed.bitcoinstats.com",
@@ -881,22 +889,22 @@ var (
 
 		BitcoinTestnetGenesis: {
 			{
-				"test.nodes.aether.directory",
-				"soa.nodes.aether.directory",
+				"test.nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
 			},
 		},
 
 		BitcoinTestnet4Genesis: {
 			{
-				"test4.nodes.aether.directory",
-				"soa.nodes.aether.directory",
+				"test4.nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
 			},
 		},
 
 		BitcoinSignetGenesis: {
 			{
-				"signet.nodes.aether.directory",
-				"soa.nodes.aether.directory",
+				"signet.nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
 			},
 		},
 	}

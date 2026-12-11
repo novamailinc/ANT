@@ -35,13 +35,13 @@ var (
 	ErrDecayedLogCorrupted = errors.New("decayed log structure corrupted")
 )
 
-// NewBoatBackendCreator returns a function that creates a new bboat backend for
+// NewBoltBackendCreator returns a function that creates a new bbolt backend for
 // the decayed logs database.
-func NewBoatBackendCreator(dbPath,
-	dbFileName string) func(boatCfg *kvdb.BoatConfig) (kvdb.Backend, error) {
+func NewBoltBackendCreator(dbPath,
+	dbFileName string) func(boatCfg *kvdb.BoltConfig) (kvdb.Backend, error) {
 
-	return func(boatCfg *kvdb.BoatConfig) (kvdb.Backend, error) {
-		cfg := &kvdb.BoatBackendConfig{
+	return func(boatCfg *kvdb.BoltConfig) (kvdb.Backend, error) {
+		cfg := &kvdb.BoltBackendConfig{
 			DBPath:            dbPath,
 			DBFileName:        dbFileName,
 			NoFreelistSync:    boatCfg.NoFreelistSync,
@@ -55,7 +55,7 @@ func NewBoatBackendCreator(dbPath,
 			cfg.DBPath = defaultDbDirectory
 		}
 
-		db, err := kvdb.GetBoatBackend(cfg)
+		db, err := kvdb.GetBoltBackend(cfg)
 		if err != nil {
 			return nil, fmt.Errorf("could not open boatdb: %w", err)
 		}

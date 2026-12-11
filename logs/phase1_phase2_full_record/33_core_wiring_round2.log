@@ -1,0 +1,151 @@
+=== STEP 27: bitcoin core wiring proof live, round 2 ===
+Started UTC: 2026-12-11 16:32:00
+Command: bash -c 
+set -x
+BITCOIN_CLI="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli"
+WORK="$HOME/workspace/ant_regtest_default3"
+echo "--- getblockchaininfo ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+echo "--- getblockcount ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+echo "--- getzmqnotifications ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getzmqnotifications
+echo "--- getnetworkinfo first 20 lines ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnetworkinfo | head -20
+echo "--- getnewaddress and mine 1 block ---"
+ADDR=$("$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnewaddress)
+echo "new address: $ADDR"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 "$ADDR"
+echo "--- getblockcount after mining ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+echo "--- getbalance ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbalance
+echo "--- getbestblockhash ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbestblockhash
+echo "--- stop bitcoind ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass stop
+sleep 3
+echo "--- bitcoind processes after stop ---"
+ps aux | grep bitcoind | grep -v grep || echo "no bitcoind processes running"
+echo "--- ant processes after stop ---"
+ps aux | grep ant_build | grep -v grep || echo "no ant processes running"
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/33_core_wiring_round2.log
+
++ BITCOIN_CLI=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli
++ WORK=/home/hatch/workspace/ant_regtest_default3
++ echo '--- getblockchaininfo ---'
+--- getblockchaininfo ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+{
+  "chain": "regtest",
+  "blocks": 0,
+  "headers": 0,
+  "bestblockhash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+  "bits": "207fffff",
+  "target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+  "difficulty": 4.656542373906925e-10,
+  "time": 1296688602,
+  "mediantime": 1296688602,
+  "verificationprogress": 1.99872434217075e-06,
+  "initialblockdownload": true,
+  "chainwork": "0000000000000000000000000000000000000000000000000000000000000002",
+  "size_on_disk": 293,
+  "pruned": false,
+  "warnings": [
+  ]
+}
++ echo '--- getblockcount ---'
+--- getblockcount ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+0
++ echo '--- getzmqnotifications ---'
+--- getzmqnotifications ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getzmqnotifications
+[
+  {
+    "type": "pubrawblock",
+    "address": "tcp://127.0.0.1:29000",
+    "hwm": 1000
+  },
+  {
+    "type": "pubrawtx",
+    "address": "tcp://127.0.0.1:29001",
+    "hwm": 1000
+  }
+]
++ echo '--- getnetworkinfo first 20 lines ---'
+--- getnetworkinfo first 20 lines ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnetworkinfo
++ head -20
+{
+  "version": 310100,
+  "subversion": "/Satoshi:31.1.0/",
+  "protocolversion": 70016,
+  "localservices": "0000000000000c09",
+  "localservicesnames": [
+    "NETWORK",
+    "WITNESS",
+    "NETWORK_LIMITED",
+    "P2P_V2"
+  ],
+  "localrelay": true,
+  "timeoffset": 0,
+  "networkactive": true,
+  "connections": 0,
+  "connections_in": 0,
+  "connections_out": 0,
+  "networks": [
+    {
+      "name": "ipv4",
++ echo '--- getnewaddress and mine 1 block ---'
+--- getnewaddress and mine 1 block ---
+++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnewaddress
+error code: -18
+error message:
+No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)
++ ADDR=
++ echo 'new address: '
+new address: 
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 ''
+error code: -5
+error message:
+Error: Invalid address
++ echo '--- getblockcount after mining ---'
+--- getblockcount after mining ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+0
++ echo '--- getbalance ---'
+--- getbalance ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbalance
+error code: -18
+error message:
+No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)
++ echo '--- getbestblockhash ---'
+--- getbestblockhash ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbestblockhash
+0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206
++ echo '--- stop bitcoind ---'
+--- stop bitcoind ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass stop
+Bitcoin Core stopping
++ sleep 3
++ echo '--- bitcoind processes after stop ---'
+--- bitcoind processes after stop ---
++ ps aux
++ grep bitcoind
++ grep -v grep
++ echo 'no bitcoind processes running'
+no bitcoind processes running
++ echo '--- ant processes after stop ---'
+--- ant processes after stop ---
++ ps aux
++ grep -v grep
++ grep ant_build
++ echo 'no ant processes running'
+no ant processes running
+
+Finished UTC: 2026-12-11 16:32:04
+Exit code: 0
+Duration seconds: 4

@@ -1198,8 +1198,8 @@ func (d *DefaultDatabaseBuilder) BuildDatabase(
 		"minutes...")
 
 	cfg := d.cfg
-	if cfg.DB.Backend == lncfg.BoatBackend {
-		d.logger.Infof("Opening bboat database, sync_freelist=%v, "+
+	if cfg.DB.Backend == lncfg.BoltBackend {
+		d.logger.Infof("Opening bbolt database, sync_freelist=%v, "+
 			"auto_compact=%v", !cfg.DB.Boat.NoFreelistSync,
 			cfg.DB.Boat.AutoCompact)
 	}
@@ -1274,7 +1274,7 @@ func (d *DefaultDatabaseBuilder) BuildDatabase(
 	// via tombstone markers because nested-bucket deletes inside a write
 	// transaction translate into a long-running ON DELETE CASCADE on the
 	// kvdb-on-SQL schema, holding the database write-lock for many seconds
-	// on long-lived channels. bboat and etcd keep the synchronous one-shot
+	// on long-lived channels. bbolt and etcd keep the synchronous one-shot
 	// close path, where nested-bucket deletion is already cheap.
 	tombstoneClosedChans := cfg.DB.Backend == lncfg.SqliteBackend ||
 		cfg.DB.Backend == lncfg.PostgresBackend
@@ -1794,7 +1794,7 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 	// the neutrino db was successfully migrated to postgres. We open it
 	// in read-only mode to avoid long db open times.
 	boatDB, err := kvdb.Open(
-		kvdb.BoatBackendName, dbName, true,
+		kvdb.BoltBackendName, dbName, true,
 		cfg.DB.Boat.DBTimeout, true,
 	)
 	if err != nil {
@@ -1909,7 +1909,7 @@ func initNeutrinoBackend(ctx context.Context, cfg *Config, chainDir string,
 	default:
 		dbName := filepath.Join(dbPath, lncfg.NeutrinoDBName)
 		db, err = walletdb.Create(
-			kvdb.BoatBackendName, dbName, !cfg.SyncFreelist,
+			kvdb.BoltBackendName, dbName, !cfg.SyncFreelist,
 			cfg.DB.Boat.DBTimeout, false,
 		)
 	}

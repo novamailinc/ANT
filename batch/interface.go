@@ -2,7 +2,7 @@ package batch
 
 import "context"
 
-// Request defines an operation that can be batched into a single bboat
+// Request defines an operation that can be batched into a single bbolt
 // transaction.
 type Request[Q any] struct {
 	// Opts holds various configuration options for a scheduled request.

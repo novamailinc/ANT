@@ -14,12 +14,12 @@ import (
 func TestDiskQueue(t *testing.T) {
 	t.Parallel()
 
-	dbCfg := &kvdb.BoatConfig{
+	dbCfg := &kvdb.BoltConfig{
 		DBTimeout: kvdb.DefaultDBTimeout,
 	}
 
 	// Construct the ClientDB.
-	bdb, err := wtdb.NewBoatBackendCreator(
+	bdb, err := wtdb.NewBoltBackendCreator(
 		true, t.TempDir(), "wtclient.db",
 	)(dbCfg)
 	require.NoError(t, err)

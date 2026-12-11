@@ -16,7 +16,7 @@ digest.
 
 | Engine | Legacy wallet | Candidate wallet |
 | --- | --- | --- |
-| bboat | Legacy KVDB | Maintained KVDB |
+| bbolt | Legacy KVDB | Maintained KVDB |
 | SQLite | Legacy SQLite KVDB adapter | Native SQLite |
 | PostgreSQL | Legacy PostgreSQL KVDB adapter | Native PostgreSQL |
 
@@ -147,7 +147,7 @@ cd itest
     -dbbackend=sqlite -nativesqlwallet
 ```
 
-Use `-dbbackend` (`bboat`, `sqlite`, or `postgres`) and `-nativesqlwallet` to
+Use `-dbbackend` (`bbolt`, `sqlite`, or `postgres`) and `-nativesqlwallet` to
 select the target storage backend.
 
 ## Verification

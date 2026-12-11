@@ -1,0 +1,37 @@
+=== PROBLEM 6 STEP 1: DNS seed domain ownership check ===
+Started UTC: 2026-12-11 17:25:35
+--- domains in code ---
+/home/hatch/workspace/ant/chainreg/chainregistry.go:874:				"nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:875:				"soa.nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:884:				"test.nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:885:				"soa.nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:891:				"test4.nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:892:				"soa.nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:898:				"signet.nodes.aether.directory",
+/home/hatch/workspace/ant/chainreg/chainregistry.go:899:				"soa.nodes.aether.directory",
+/home/hatch/workspace/ant/config.go:83:	defaultTorDNSHost              = "soa.nodes.aether.directory"
+/home/hatch/workspace/ant/sample-ant.conf:747:;   bitcoin.dnsseed=nodes.aether.directory,soa.nodes.aether.directory
+/home/hatch/workspace/ant/sample-ant.conf:750:;   bitcoin.dnsseed=test.nodes.aether.directory,soa.nodes.aether.directory
+/home/hatch/workspace/ant/sample-ant.conf:1007:; nodes.aether.directory.
+/home/hatch/workspace/ant/sample-ant.conf:1009:;   tor.dns=soa.nodes.aether.directory:53
+/home/hatch/workspace/ant/sample-ant.conf:1011:;   tor.dns=nodes.aether.directory
+--- DNS lookup soa.nodes.aether.directory ---
+198.18.11.238   soa.nodes.aether.directory
+getent exit: 0
+Server:		198.19.0.1
+Address:	198.19.0.1#53
+
+Name:	soa.nodes.aether.directory
+Address: 198.18.11.238
+
+[(<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 6, '', ('198.18.11.238', 53)), (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('198.18.11.238', 53)), (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_RAW: 3>, 0, '', ('198.18.11.238', 53))]
+--- DNS lookup aether.directory ---
+198.18.11.239   aether.directory
+getent exit: 0
+--- DNS lookup nodes.aether.directory ---
+198.18.11.240   nodes.aether.directory
+getent exit: 0
+--- DNS lookup test.nodes.aether.directory ---
+198.18.11.241   test.nodes.aether.directory
+getent exit: 0
+Finished UTC: 2026-12-11 17:25:35

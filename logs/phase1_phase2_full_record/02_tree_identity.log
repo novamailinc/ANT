@@ -1,0 +1,52 @@
+=== STEP 01: tree identity ===
+Started UTC: 2026-12-11 16:02:32
+Command: bash -c 
+date -u "+%Y-%m-%d %H:%M:%S UTC"
+echo "GitHub head, live list_commits:"
+python3 "$HOME/workspace/ant/logs/phase1_phase2_full_record/github_head.py"
+echo "Local file count:"; find . -type f | wc -l
+echo "Local size:"; du -sh .
+echo "Go version:"; go version
+echo "Go binary path:"; which go
+echo "Protoc version:"; "$HOME/workspace/ant_tools/protoc-31.1/bin/protoc" --version
+echo "BOAT files:"; ls -l reports/ANT_BOAT_SPECIFICATION.md reports/ANT_BOAT_INVENTORY.md reports/ANT_BOAT_RENAME_REPORT.md reports/ANT_BOAT_TEST_REPORT.md
+echo "ANT identity:"; grep -n "ANT_REGTEST_1" aether/identity.go | head -3
+echo "AETHER service:"; grep -n "service AETHER" lnrpc/aether.proto | head -3
+echo "Default network:"; grep -n "BitcoinRegTestNetParams" config.go | head -3
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/02_tree_identity.log
+
+2026-12-11 16:02:32 UTC
+GitHub head, live list_commits:
+3217118af5a366cbff0e0e2f275dd56340dec872 | ANT BOAT push evidence | 2026-12-11T15:47:12Z
+4fac4ed559256b977b1568a5feca1fa545531855 | ANT BOAT rename: Basis of AETHER Technology, zero BOLT, new BOAT vectors, regtest proof | 2026-12-11T15:45:34Z
+2016ae46d8860d837ade8029a9d2e3c130021ab5 | ANT deep audit 2 push evidence | 2026-12-11T13:40:06Z
+4c52e4a462519e3d9de8f9412514e1825cc308dc | ANT deep audit 2: AETHER protobuf wire, full rename, regtest default, three operator proof | 2026-12-11T13:37:07Z
+Local file count:
+5801
+Local size:
+93M	.
+Go version:
+go version go1.27.5 linux/amd64
+Go binary path:
+/home/hatch/workspace/ant_go/go/bin/go
+Protoc version:
+libprotoc 31.1
+BOAT files:
+-rw-rw---- 1 root nogroup 9606 Dec 11 15:10 reports/ANT_BOAT_INVENTORY.md
+-rw-rw---- 1 root nogroup 5975 Dec 11 15:11 reports/ANT_BOAT_RENAME_REPORT.md
+-rw-rw---- 1 root nogroup 7830 Dec 11 15:10 reports/ANT_BOAT_SPECIFICATION.md
+-rw-rw---- 1 root nogroup 7173 Dec 11 15:51 reports/ANT_BOAT_TEST_REPORT.md
+ANT identity:
+28:const NetworkID = "ANT_REGTEST_1"
+AETHER service:
+26:service AETHER {
+Default network:
+932:		ActiveNetParams:           chainreg.BitcoinRegTestNetParams,
+1425:		cfg.ActiveNetParams = chainreg.BitcoinRegTestNetParams
+1505:		cfg.ActiveNetParams = chainreg.BitcoinRegTestNetParams
+
+Finished UTC: 2026-12-11 16:02:36
+Exit code: 0
+Duration seconds: 4

@@ -1,0 +1,11 @@
+=== PROBLEM 4 STEP 1: go build ./... and go vet ./... ===
+Started UTC: 2026-12-11 17:23:27
+--- go build ./... ---
+go build exit code: 0
+build duration seconds: 98
+--- go vet ./... ---
+internal/musig2v040/musig2_test.go:1064:6: call to (*testing.T).Fatalf from a non-test goroutine
+internal/musig2v040/musig2_test.go:1068:6: call to (*testing.T).Fatalf from a non-test goroutine
+go vet exit code: 1
+vet duration seconds: 467
+Finished UTC: 2026-12-11 17:32:52

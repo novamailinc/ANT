@@ -1,0 +1,2057 @@
+=== ./invoices ===
+Started UTC: 2026-12-11 17:50:05
+=== RUN   TestFinalHtlcSourceLookup
+=== PAUSE TestFinalHtlcSourceLookup
+=== RUN   TestInvoiceExpiryWatcherStartStop
+--- PASS: TestInvoiceExpiryWatcherStartStop (0.00s)
+=== RUN   TestInvoiceExpiryWithNoInvoices
+=== PAUSE TestInvoiceExpiryWithNoInvoices
+=== RUN   TestInvoiceExpiryWithOnlyExpiredInvoices
+=== PAUSE TestInvoiceExpiryWithOnlyExpiredInvoices
+=== RUN   TestInvoiceExpiryWithPendingAndExpiredInvoices
+=== PAUSE TestInvoiceExpiryWithPendingAndExpiredInvoices
+=== RUN   TestInvoiceExpiryWhenAddingMultipleInvoices
+=== PAUSE TestInvoiceExpiryWhenAddingMultipleInvoices
+=== RUN   TestExpiredHodlInv
+=== PAUSE TestExpiredHodlInv
+=== RUN   TestAcceptedHodlNotExpired
+=== PAUSE TestAcceptedHodlNotExpired
+=== RUN   TestHeightAlreadyExpired
+=== PAUSE TestHeightAlreadyExpired
+=== RUN   TestExpiryHeightArrives
+--- PASS: TestExpiryHeightArrives (0.03s)
+=== RUN   TestHtlcModificationInterceptor
+--- PASS: TestHtlcModificationInterceptor (0.05s)
+=== RUN   TestInvoiceProcessingFailResolutionResults
+=== PAUSE TestInvoiceProcessingFailResolutionResults
+=== RUN   TestMigrateLegacyAMPInvoice
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:271
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrateLegacyAMPInvoice
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrateLegacyAMPInvoice (0.00s)
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/accepted_and_canceled
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/settled_and_canceled
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/all_canceled
+--- PASS: TestReconstructLegacyAMPStateMixedHTLCStates (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/accepted_and_canceled (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/settled_and_canceled (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/all_canceled (0.00s)
+=== RUN   TestMigrateSingleInvoiceRapid
+=== RUN   TestMigrateSingleInvoiceRapid/SQLite
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:582: [rapid] OK, passed 100 tests (8m47.422172632s)
+=== RUN   TestMigrateSingleInvoiceRapid/Postgres
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:572
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrateSingleInvoiceRapid/Postgres
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrateSingleInvoiceRapid (527.66s)
+    --- PASS: TestMigrateSingleInvoiceRapid/SQLite (527.65s)
+    --- FAIL: TestMigrateSingleInvoiceRapid/Postgres (0.00s)
+=== RUN   TestInvoicesSettledSinceSingleConnection
+    sql_store_tx_test.go:17: Creating new SQLite DB for testing
+--- PASS: TestInvoicesSettledSinceSingleConnection (4.65s)
+=== RUN   TestUpdateHTLC
+=== PAUSE TestUpdateHTLC
+=== RUN   TestResolveReplayedHtlcSettled
+=== PAUSE TestResolveReplayedHtlcSettled
+=== RUN   TestUpdateInvoiceRejectsAmpWithoutMPP
+=== PAUSE TestUpdateInvoiceRejectsAmpWithoutMPP
+=== RUN   TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+=== PAUSE TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+=== RUN   TestUpdateMppRejectsStaleShard
+=== PAUSE TestUpdateMppRejectsStaleShard
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle
+=== RUN   TestUpdateLegacyValidatesKeysendRecord
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord
+=== RUN   TestUpdateMppRejectsSettledAmpSet
+=== PAUSE TestUpdateMppRejectsSettledAmpSet
+=== RUN   TestBoat12SQLStore
+=== RUN   TestBoat12SQLStore/SQLite
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip
+=== RUN   TestBoat12SQLStore/SQLite/Boat11Invoice
+=== PAUSE TestBoat12SQLStore/SQLite/Boat11Invoice
+=== RUN   TestBoat12SQLStore/SQLite/DeleteCascades
+=== PAUSE TestBoat12SQLStore/SQLite/DeleteCascades
+=== RUN   TestBoat12SQLStore/SQLite/RejectsAMP
+=== PAUSE TestBoat12SQLStore/SQLite/RejectsAMP
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/SQLite/ListPaths
+=== PAUSE TestBoat12SQLStore/SQLite/ListPaths
+=== RUN   TestBoat12SQLStore/SQLite/AddWithHtlcs
+=== PAUSE TestBoat12SQLStore/SQLite/AddWithHtlcs
+=== RUN   TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== PAUSE TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== RUN   TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+=== PAUSE TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== CONT  TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== NAME  TestBoat12SQLStore/SQLite/AddHtlcRollback
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/ListPaths
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/AddWithHtlcs
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/DeleteCascades
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RejectsAMP
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/Boat11Invoice
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== RUN   TestBoat12SQLStore/Postgres
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/boat12_invoice_test.go:106
+        	            				/home/hatch/workspace/ant/invoices/boat12_invoice_test.go:87
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestBoat12SQLStore/Postgres
+        	Messages:   	Could not start resource
+--- FAIL: TestBoat12SQLStore (26.61s)
+    --- PASS: TestBoat12SQLStore/SQLite (0.09s)
+        --- PASS: TestBoat12SQLStore/SQLite/AddHtlcRollback (11.39s)
+        --- PASS: TestBoat12SQLStore/SQLite/AddWithHtlcs (7.52s)
+        --- PASS: TestBoat12SQLStore/SQLite/RejectsAMP (7.72s)
+        --- PASS: TestBoat12SQLStore/SQLite/DeleteCascades (7.88s)
+        --- PASS: TestBoat12SQLStore/SQLite/ListPaths (8.03s)
+        --- PASS: TestBoat12SQLStore/SQLite/Boat11Invoice (7.01s)
+        --- PASS: TestBoat12SQLStore/SQLite/RoundTrip (0.00s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/with_offer (11.32s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note (11.36s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/without_offer (6.81s)
+        --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks (0.00s)
+            --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope (11.22s)
+            --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode (6.95s)
+        --- PASS: TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12 (7.15s)
+    --- FAIL: TestBoat12SQLStore/Postgres (0.00s)
+=== RUN   TestBoat12SettlesWhileOfferActive
+=== PAUSE TestBoat12SettlesWhileOfferActive
+=== RUN   TestBoat12RefusesShardAfterOfferDisabled
+=== PAUSE TestBoat12RefusesShardAfterOfferDisabled
+=== RUN   TestBoat12SettlesInvoiceWithoutOffer
+=== PAUSE TestBoat12SettlesInvoiceWithoutOffer
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID
+=== RUN   TestBoat12SendsOpenAtWrite
+=== PAUSE TestBoat12SendsOpenAtWrite
+=== RUN   TestBoat12FailedFirstShardLeavesNoRow
+=== PAUSE TestBoat12FailedFirstShardLeavesNoRow
+=== RUN   TestBoat12MppTimeoutFreesSet
+=== PAUSE TestBoat12MppTimeoutFreesSet
+=== RUN   TestBoat12CancelSetFreesSet
+=== PAUSE TestBoat12CancelSetFreesSet
+=== RUN   TestBoat12PartSettlesOnchain
+=== PAUSE TestBoat12PartSettlesOnchain
+=== RUN   TestBoat12ReleasedPartLostOnchain
+=== PAUSE TestBoat12ReleasedPartLostOnchain
+=== RUN   TestBoat12InterceptorSeesMemorySet
+=== PAUSE TestBoat12InterceptorSeesMemorySet
+=== RUN   TestBoat12WriteFailKeepsPreimage
+=== PAUSE TestBoat12WriteFailKeepsPreimage
+=== RUN   TestBoat12LostWriteAckUsesRow
+=== PAUSE TestBoat12LostWriteAckUsesRow
+=== RUN   TestBoat12RefusesHtlcWithoutPathID
+=== PAUSE TestBoat12RefusesHtlcWithoutPathID
+=== RUN   TestBoat12RestartDuringAccumulation
+=== PAUSE TestBoat12RestartDuringAccumulation
+=== RUN   TestBoat12ReplayAfterWrite
+=== PAUSE TestBoat12ReplayAfterWrite
+=== RUN   TestBoat12ReplayRefusedAfterRestart
+=== PAUSE TestBoat12ReplayRefusedAfterRestart
+=== RUN   TestBoat12ReplayAfterExpiry
+=== PAUSE TestBoat12ReplayAfterExpiry
+=== RUN   TestBoat12CancelWritesCanceledRow
+=== PAUSE TestBoat12CancelWritesCanceledRow
+=== RUN   TestBoat12CancelUnknownHash
+=== PAUSE TestBoat12CancelUnknownHash
+=== RUN   TestInvoiceRegistry
+=== RUN   TestInvoiceRegistry/SettleInvoice_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoice_KV
+=== RUN   TestInvoiceRegistry/SettleInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoice_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_KV
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_KV
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_SQLite
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_Postgres
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_KV
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_Postgres
+=== RUN   TestInvoiceRegistry/UnknownInvoice_KV
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_KV
+=== RUN   TestInvoiceRegistry/UnknownInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_SQLite
+=== RUN   TestInvoiceRegistry/UnknownInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_Postgres
+=== RUN   TestInvoiceRegistry/KeySend_KV
+=== PAUSE TestInvoiceRegistry/KeySend_KV
+=== RUN   TestInvoiceRegistry/KeySend_SQLite
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite
+=== RUN   TestInvoiceRegistry/KeySend_Postgres
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres
+=== RUN   TestInvoiceRegistry/MppPayment_KV
+=== PAUSE TestInvoiceRegistry/MppPayment_KV
+=== RUN   TestInvoiceRegistry/MppPayment_SQLite
+=== PAUSE TestInvoiceRegistry/MppPayment_SQLite
+=== RUN   TestInvoiceRegistry/MppPayment_Postgres
+=== PAUSE TestInvoiceRegistry/MppPayment_Postgres
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/ordinary_payment_uses_one_lookup
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/lookup_error_is_retryable
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_survives_lookup_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_survives_lookup_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/new_htlc_interceptor_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/canceled_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_AMP_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/ordinary_payment_uses_one_lookup
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/lookup_error_is_retryable
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_survives_lookup_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+panic: test timed out after 10m0s
+	running tests:
+		TestInvoiceRegistry (41s)
+		TestInvoiceRegistry/ProcessingErrors_SQLite (33s)
+		TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_survives_lookup_error (7s)
+
+goroutine 65748 [running]:
+testing.(*M).startAlarm.func1()
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2961 +0x34a
+created by time.goFunc
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x28f424ba6008, {0x17b9e01?, 0x28f424c65a78?}, 0x311dc80)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+testing.runTests.func1(0x28f424ba6008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2744 +0x37
+testing.tRunner(0x28f424ba6008, 0x28f424c65ba0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+testing.runTests({0x17c74a0, 0x1a}, {0x17da9c8, 0x23}, 0x28f424f10288, {0x31e1dc0, 0x35, 0x35}, {0xc2bf2c7916c3eee6, 0x8bbf7df77c, ...})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2742 +0x510
+testing.(*M).Run(0x28f424b3a280)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2602 +0x6af
+github.com/novamailinc/ant/kvdb.RunTests(0x321ebc0?)
+	/home/hatch/workspace/ant/kvdb/test_utils.go:23 +0x13
+github.com/novamailinc/ant/invoices.TestMain(...)
+	/home/hatch/workspace/ant/invoices/setup_test.go:10
+main.main()
+	_testmain.go:154 +0xa6
+
+goroutine 6 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424ba6248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestFinalHtlcSourceLookup(0x28f424ba6248)
+	/home/hatch/workspace/ant/invoices/final_htlc_source_test.go:83 +0x32
+testing.tRunner(0x28f424ba6248, 0x311db08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 10 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424ba7688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestInvoiceExpiryWithNoInvoices(0x28f424ba7688)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:116 +0x18
+testing.tRunner(0x28f424ba7688, 0x311db30)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 11 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424ba78c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestInvoiceExpiryWithOnlyExpiredInvoices(0x28f424ba78c8)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:128 +0x27
+testing.tRunner(0x28f424ba78c8, 0x311db38)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 12 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424ba7b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestInvoiceExpiryWithPendingAndExpiredInvoices(0x28f424ba7b08)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:144 +0x27
+testing.tRunner(0x28f424ba7b08, 0x311db40)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 13 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424ba7d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestInvoiceExpiryWhenAddingMultipleInvoices(0x28f424ba7d48)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:163 +0x27
+testing.tRunner(0x28f424ba7d48, 0x311db28)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 14 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424a2e008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestExpiredHodlInv(0x28f424a2e008)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:185 +0x1f
+testing.tRunner(0x28f424a2e008, 0x311daf8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 15 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424a2e248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestAcceptedHodlNotExpired(0x28f424a2e248)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:203 +0x36
+testing.tRunner(0x28f424a2e248, 0x311daf0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 16 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424a2e488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestHeightAlreadyExpired(0x28f424a2e488)
+	/home/hatch/workspace/ant/invoices/invoice_expiry_watcher_test.go:231 +0x36
+testing.tRunner(0x28f424a2e488, 0x311db10)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 55 [chan receive, 9 minutes]:
+testing.(*T).Parallel(0x28f424a2eb48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestInvoiceProcessingFailResolutionResults(0x28f424a2eb48)
+	/home/hatch/workspace/ant/invoices/resolution_result_test.go:12 +0x1c
+testing.tRunner(0x28f424a2eb48, 0x311db48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64991 [chan receive]:
+testing.(*T).Parallel(0x28f424b5f208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12FailedFirstShardLeavesNoRow(0x28f424b5f208)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:529 +0x2a
+testing.tRunner(0x28f424b5f208, 0x311dbc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62277 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2e6c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateHTLC(0x28f424a2e6c8)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:25 +0x32
+testing.tRunner(0x28f424a2e6c8, 0x311db78)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65180 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMppPaymentWithOverpayment(0x28f4253f2248, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2272 +0x27
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f2248?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f2248, 0x28f4253844e0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65220 [chan receive]:
+testing.(*T).Parallel(0x28f4253fbd48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAmpReconstructionFailCancelsSetOnly(0x28f4253fbd48, 0x28f425461410)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3891 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253fbd48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253fbd48, 0x28f425385410)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64986 [chan receive]:
+testing.(*T).Parallel(0x28f424b5e488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12SettlesWhileOfferActive(0x28f424b5e488)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:333 +0x2a
+testing.tRunner(0x28f424b5e488, 0x311dc48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65130 [chan receive]:
+testing.(*T).Parallel(0x28f424c36fc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12ReplayRefusedAfterRestart(0x28f424c36fc8)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:994 +0x1f
+testing.tRunner(0x28f424c36fc8, 0x311dc20)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65202 [chan receive]:
+testing.(*T).Parallel(0x28f4253f9448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAMPWithoutMPPPayload(0x28f4253f9448, 0x28f425460ea0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3127 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f9448)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f9448, 0x28f425384d50)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62279 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2f208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateInvoiceRejectsAmpWithoutMPP(0x28f424a2f208)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:939 +0x27
+testing.tRunner(0x28f424a2f208, 0x311db88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65137 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoice(0x28f4253a2008, 0x28f424a59940)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1200 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253a2008)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253a2008, 0x28f425229380)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65159 [chan receive]:
+testing.(*T).Parallel(0x28f4253c5208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelInvoice(0x28f4253c5208, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1568 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253c5208?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253c5208, 0x28f425229bf0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65196 [chan receive]:
+testing.(*T).Parallel(0x28f4253f86c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoicePaymentAddrRequired(0x28f4253f86c8, 0x28f425460ce0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2902 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f86c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f86c8, 0x28f425384b10)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65147 [chan receive]:
+testing.(*T).Parallel(0x28f4253a3688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleDuplicateReconcileOnStart(0x28f4253a3688, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4084 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253a3688?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253a3688, 0x28f425229770)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65172 [chan receive]:
+testing.(*T).Parallel(0x28f4253eafc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testKeySend(0x28f4253eafc8, 0x28f425460550)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1891 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253eafc8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253eafc8, 0x28f4253841e0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65184 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2b48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testInvoiceExpiryWithRegistry(0x28f4253f2b48, 0x28f425460960)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2373 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f2b48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f2b48, 0x28f425384660)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65169 [chan receive]:
+testing.(*T).Parallel(0x28f4253ea908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testUnknownInvoice(0x28f4253ea908, 0x28f425460470)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1868 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253ea908)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253ea908, 0x28f4253840c0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65125 [chan receive]:
+testing.(*T).Parallel(0x28f424c36248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12WriteFailKeepsPreimage(0x28f424c36248)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:793 +0x2a
+testing.tRunner(0x28f424c36248, 0x311dc50)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65152 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleRetryFailedWrite(0x28f4253c4248, 0x28f424a59dd0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4182 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253c4248)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253c4248, 0x28f425229950)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65682 [select]:
+database/sql.(*DB).connectionCleaner(0x28f4250b6dd0, 0x28f425108000?)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:1109 +0x9e
+created by database/sql.(*DB).startCleanerLocked in goroutine 65680
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:1096 +0x109
+
+goroutine 65146 [chan receive]:
+testing.(*T).Parallel(0x28f4253a3448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleMixedRecovery(0x28f4253a3448, 0x28f424a59bf0)
+	/home/hatch/workspace/ant/invoices/settle_collection_registry_test.go:18 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253a3448)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253a3448, 0x28f425229710)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65206 [chan receive]:
+testing.(*T).Parallel(0x28f4253f9d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAMPWithoutMPPExistingInvoice(0x28f4253f9d48, 0x28f425460fd0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3162 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f9d48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f9d48, 0x28f425384ed0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65195 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoicePaymentAddrRequired(0x28f4253f8488, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2902 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f8488?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f8488, 0x28f425384ab0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65136 [chan receive]:
+testing.(*T).Parallel(0x28f424c37d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoice(0x28f424c37d48, 0x28f424a598e0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1200 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f424c37d48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f424c37d48, 0x28f425229320)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62283 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2fb08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateLegacyValidatesKeysendRecord(0x28f424a2fb08)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:1159 +0x2a
+testing.tRunner(0x28f424a2fb08, 0x311db98)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65178 [chan receive]:
+testing.(*T).Parallel(0x28f4253ebd48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMppPayment(0x28f4253ebd48, 0x28f425460790)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2155 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253ebd48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253ebd48, 0x28f425384420)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65215 [chan receive]:
+testing.(*T).Parallel(0x28f4253fb208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testFailPartialAMPPayment(0x28f4253fb208, 0x28f4254612a0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3558 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253fb208)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253fb208, 0x28f425385230)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65141 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleOnChainLoss(0x28f4253a2908, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4010 +0x4a
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253a2908?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253a2908, 0x28f425229500)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65134 [chan receive]:
+testing.(*T).Run(0x28f424c378c8, {0x28f424f34690?, 0x0?}, 0x28f424bbf860)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry(0x28f424c378c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:699 +0x53d
+testing.tRunner(0x28f424c378c8, 0x311dc80)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65219 [chan receive]:
+testing.(*T).Parallel(0x28f4253fbb08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAmpReconstructionFailCancelsSetOnly(0x28f4253fbb08, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3891 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253fbb08?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253fbb08, 0x28f4253853b0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65190 [chan receive]:
+testing.(*T).Parallel(0x28f4253f38c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testHeightExpiryWithRegistry(0x28f4253f38c8, 0x28f425460b20)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2643 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f38c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f38c8, 0x28f4253848a0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65181 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMppPaymentWithOverpayment(0x28f4253f2488, 0x28f425460880)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2272 +0x27
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f2488)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f2488, 0x28f425384540)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65191 [chan receive]:
+testing.(*T).Parallel(0x28f4253f3b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testHeightExpiryWithRegistry(0x28f4253f3b08, 0x28f425460b70)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2643 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f3b08)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f3b08, 0x28f425384930)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65193 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMultipleSetHeightExpiry(0x28f4253f8008, 0x28f425460c00)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2805 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f8008)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f8008, 0x28f4253849f0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65143 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2d88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleOnChainLoss(0x28f4253a2d88, 0x28f424a59b00)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4010 +0x4a
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253a2d88)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253a2d88, 0x28f4252295c0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65173 [chan receive]:
+testing.(*T).Parallel(0x28f4253eb208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testKeySend(0x28f4253eb208, 0x28f4254605b0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1891 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253eb208)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253eb208, 0x28f425384240)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65217 [chan receive]:
+testing.(*T).Parallel(0x28f4253fb688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelAMPInvoicePendingHTLCs(0x28f4253fb688, 0x28f425461330)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3764 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253fb688)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253fb688, 0x28f4253852f0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65166 [chan receive]:
+testing.(*T).Parallel(0x28f4253ea248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelHoldInvoice(0x28f4253ea248, 0x28f425460370)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1786 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253ea248)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253ea248, 0x28f425229e90)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65157 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4d88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleRecordedOutcomeWins(0x28f4253c4d88, 0x28f425460060)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4347 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253c4d88)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253c4d88, 0x28f425229b30)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65681 [select]:
+database/sql.(*DB).connectionOpener(0x28f4250b6dd0, {0x3112b80, 0x28f42510a190})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:1266 +0x89
+created by database/sql.OpenDB in goroutine 65680
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:846 +0x135
+
+goroutine 65216 [chan receive]:
+testing.(*T).Parallel(0x28f4253fb448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelAMPInvoicePendingHTLCs(0x28f4253fb448, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3764 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253fb448?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253fb448, 0x28f425385290)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65124 [chan receive]:
+testing.(*T).Parallel(0x28f424b5fd48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12InterceptorSeesMemorySet(0x28f424b5fd48)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:739 +0x2a
+testing.tRunner(0x28f424b5fd48, 0x311dbd0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65144 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2fc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleMixedRecovery(0x28f4253a2fc8, 0x311de60)
+	/home/hatch/workspace/ant/invoices/settle_collection_registry_test.go:18 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253a2fc8?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253a2fc8, 0x28f425229650)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65138 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSubscribeBacklogNoDuplicate(0x28f4253a2248, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:726 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253a2248?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253a2248, 0x28f4252293e0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65182 [chan receive]:
+testing.(*T).Parallel(0x28f4253f26c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMppPaymentWithOverpayment(0x28f4253f26c8, 0x28f4254608d0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2272 +0x27
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f26c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f26c8, 0x28f4253845a0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65213 [chan receive]:
+testing.(*T).Parallel(0x28f4253fad88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testFailPartialAMPPayment(0x28f4253fad88, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3558 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253fad88?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253fad88, 0x28f425385170)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65164 [chan receive]:
+testing.(*T).Parallel(0x28f4253c5d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleHoldInvoice(0x28f4253c5d48, 0x28f4254602d0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1586 +0x4c
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253c5d48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253c5d48, 0x28f425229dd0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65200 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8fc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoicePaymentAddrRequiredOptionalGrace(0x28f4253f8fc8, 0x28f425460e10)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2994 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f8fc8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f8fc8, 0x28f425384c90)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65131 [chan receive]:
+testing.(*T).Parallel(0x28f424c37208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12ReplayAfterExpiry(0x28f424c37208)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:1055 +0x1f
+testing.tRunner(0x28f424c37208, 0x311dc10)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65212 [chan receive]:
+testing.(*T).Parallel(0x28f4253fab48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testFailPartialMPPPaymentExternal(0x28f4253fab48, 0x28f4254611b0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3440 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253fab48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253fab48, 0x28f425385110)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65186 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2fc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testOldInvoiceRemovalOnStart(0x28f4253f2fc8, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2483 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f2fc8?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f2fc8, 0x28f425384720)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65128 [chan receive]:
+testing.(*T).Parallel(0x28f424c36b48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12RestartDuringAccumulation(0x28f424c36b48)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:932 +0x2a
+testing.tRunner(0x28f424c36b48, 0x311dc28)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64992 [chan receive]:
+testing.(*T).Parallel(0x28f424b5f448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12MppTimeoutFreesSet(0x28f424b5f448)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:549 +0x2a
+testing.tRunner(0x28f424b5f448, 0x311dbe0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65145 [chan receive]:
+testing.(*T).Parallel(0x28f4253a3208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleMixedRecovery(0x28f4253a3208, 0x28f424a59ba0)
+	/home/hatch/workspace/ant/invoices/settle_collection_registry_test.go:18 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253a3208)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253a3208, 0x28f4252296b0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65211 [chan receive]:
+testing.(*T).Parallel(0x28f4253fa908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testFailPartialMPPPaymentExternal(0x28f4253fa908, 0x28f425461160)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3440 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253fa908)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253fa908, 0x28f4253850b0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65185 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2d88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testInvoiceExpiryWithRegistry(0x28f4253f2d88, 0x28f4254609b0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2373 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f2d88)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f2d88, 0x28f4253846c0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65218 [chan receive]:
+testing.(*T).Parallel(0x28f4253fb8c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelAMPInvoicePendingHTLCs(0x28f4253fb8c8, 0x28f425461380)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3764 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253fb8c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253fb8c8, 0x28f425385350)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65163 [chan receive]:
+testing.(*T).Parallel(0x28f4253c5b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleHoldInvoice(0x28f4253c5b08, 0x28f425460280)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1586 +0x4c
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253c5b08)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253c5b08, 0x28f425229d70)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65135 [chan receive]:
+testing.(*T).Parallel(0x28f424c37b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoice(0x28f424c37b08, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1200 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f424c37b08?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f424c37b08, 0x28f425228e40)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62282 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2f8c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateLegacyRejectsNilPreimageSettle(0x28f424a2f8c8)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:1116 +0x1f
+testing.tRunner(0x28f424a2f8c8, 0x311db90)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64993 [chan receive]:
+testing.(*T).Parallel(0x28f424b5f688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12CancelSetFreesSet(0x28f424b5f688)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:593 +0x2a
+testing.tRunner(0x28f424b5f688, 0x311dbb0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65207 [chan receive]:
+testing.(*T).Parallel(0x28f4253fa008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSpontaneousAmpPayment(0x28f4253fa008, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3202 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253fa008?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253fa008, 0x28f425384f30)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65197 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoicePaymentAddrRequired(0x28f4253f8908, 0x28f425460d30)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2902 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f8908)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f8908, 0x28f425384b70)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65188 [chan receive]:
+testing.(*T).Parallel(0x28f4253f3448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testOldInvoiceRemovalOnStart(0x28f4253f3448, 0x28f425460a90)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2483 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f3448)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f3448, 0x28f4253847e0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64990 [chan receive]:
+testing.(*T).Parallel(0x28f424b5efc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12SendsOpenAtWrite(0x28f424b5efc8)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:465 +0x2a
+testing.tRunner(0x28f424b5efc8, 0x311dc38)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65205 [chan receive]:
+testing.(*T).Parallel(0x28f4253f9b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAMPWithoutMPPExistingInvoice(0x28f4253f9b08, 0x28f425460f80)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3162 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f9b08)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f9b08, 0x28f425384e70)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65176 [chan receive]:
+testing.(*T).Parallel(0x28f4253eb8c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testHoldKeysend(0x28f4253eb8c8, 0x28f4254606d0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2036 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253eb8c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253eb8c8, 0x28f425384360)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65214 [chan receive]:
+testing.(*T).Parallel(0x28f4253fafc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testFailPartialAMPPayment(0x28f4253fafc8, 0x28f425461250)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3558 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253fafc8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253fafc8, 0x28f4253851d0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62280 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2f448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath(0x28f424a2f448)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:953 +0x27
+testing.tRunner(0x28f424a2f448, 0x311db80)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65221 [chan receive]:
+testing.(*T).Parallel(0x28f42540e008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAmpReconstructionFailCancelsSetOnly(0x28f42540e008, 0x28f425461460)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3891 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f42540e008)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f42540e008, 0x28f425385470)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65148 [chan receive]:
+testing.(*T).Parallel(0x28f4253a38c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleDuplicateReconcileOnStart(0x28f4253a38c8, 0x28f424a59c90)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4084 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253a38c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253a38c8, 0x28f4252297d0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65142 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2b48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleOnChainLoss(0x28f4253a2b48, 0x28f424a59ab0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4010 +0x4a
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253a2b48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253a2b48, 0x28f425229560)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65150 [chan receive]:
+testing.(*T).Parallel(0x28f4253a3d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleRetryFailedWrite(0x28f4253a3d48, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4182 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253a3d48?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253a3d48, 0x28f425229890)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65121 [chan receive]:
+testing.(*T).Run(0x28f425328b48, {0x17dccd8?, 0x28f424a59d10?}, 0x28f424f213e0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+github.com/novamailinc/ant/invoices_test.testInvoiceRegistryProcessingErrors(0x28f425328b48, 0x28f424a59d10)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:159 +0x12c
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f425328b48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f425328b48, 0x28f424bbf860)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65175 [chan receive]:
+testing.(*T).Parallel(0x28f4253eb688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testHoldKeysend(0x28f4253eb688, 0x28f425460680)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2036 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253eb688)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253eb688, 0x28f425384300)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65203 [chan receive]:
+testing.(*T).Parallel(0x28f4253f9688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAMPWithoutMPPPayload(0x28f4253f9688, 0x28f425460ef0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3127 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f9688)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f9688, 0x28f425384db0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62281 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2f688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateMppRejectsStaleShard(0x28f424a2f688)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:975 +0x27
+testing.tRunner(0x28f424a2f688, 0x311dba8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65187 [chan receive]:
+testing.(*T).Parallel(0x28f4253f3208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testOldInvoiceRemovalOnStart(0x28f4253f3208, 0x28f425460a40)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2483 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f3208)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f3208, 0x28f425384780)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65194 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMultipleSetHeightExpiry(0x28f4253f8248, 0x28f425460c50)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2805 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f8248)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f8248, 0x28f425384a50)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65179 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMppPayment(0x28f4253f2008, 0x28f4254607f0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2155 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253f2008)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253f2008, 0x28f425384480)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65199 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8d88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoicePaymentAddrRequiredOptionalGrace(0x28f4253f8d88, 0x28f425460dc0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2994 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253f8d88)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253f8d88, 0x28f425384c30)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65139 [chan receive]:
+testing.(*T).Parallel(0x28f4253a2488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSubscribeBacklogNoDuplicate(0x28f4253a2488, 0x28f424a599d0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:726 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253a2488)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253a2488, 0x28f425229440)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65189 [chan receive]:
+testing.(*T).Parallel(0x28f4253f3688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testHeightExpiryWithRegistry(0x28f4253f3688, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2643 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f3688?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f3688, 0x28f425384840)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64989 [chan receive]:
+testing.(*T).Parallel(0x28f424b5ed88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12RebuildNeedsEnvelopeAndPathID(0x28f424b5ed88)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:417 +0x1f
+testing.tRunner(0x28f424b5ed88, 0x311dbf0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65170 [chan receive]:
+testing.(*T).Parallel(0x28f4253eab48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testUnknownInvoice(0x28f4253eab48, 0x28f4254604c0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1868 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253eab48)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253eab48, 0x28f425384120)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65122 [chan receive]:
+testing.(*T).Parallel(0x28f424b5f8c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12PartSettlesOnchain(0x28f424b5f8c8)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:667 +0x2a
+testing.tRunner(0x28f424b5f8c8, 0x311dbe8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65127 [chan receive]:
+testing.(*T).Parallel(0x28f424c36908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12RefusesHtlcWithoutPathID(0x28f424c36908)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:905 +0x2a
+testing.tRunner(0x28f424c36908, 0x311dbf8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65165 [chan receive]:
+testing.(*T).Parallel(0x28f4253ea008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelHoldInvoice(0x28f4253ea008, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1786 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253ea008?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253ea008, 0x28f425229e30)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65168 [chan receive]:
+testing.(*T).Parallel(0x28f4253ea6c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testUnknownInvoice(0x28f4253ea6c8, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1868 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253ea6c8?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253ea6c8, 0x28f425384060)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65149 [chan receive]:
+testing.(*T).Parallel(0x28f4253a3b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleDuplicateReconcileOnStart(0x28f4253a3b08, 0x28f424a59ce0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4084 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253a3b08)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253a3b08, 0x28f425229830)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65192 [chan receive]:
+testing.(*T).Parallel(0x28f4253f3d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMultipleSetHeightExpiry(0x28f4253f3d48, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2805 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f3d48?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f3d48, 0x28f425384990)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65155 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleInferOnTick(0x28f4253c4908, 0x28f424a59ec0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4244 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253c4908)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253c4908, 0x28f425229a70)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65158 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4fc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleRecordedOutcomeWins(0x28f4253c4fc8, 0x28f4254600f0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4347 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253c4fc8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253c4fc8, 0x28f425229b90)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65171 [chan receive]:
+testing.(*T).Parallel(0x28f4253ead88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testKeySend(0x28f4253ead88, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1891 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253ead88?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253ead88, 0x28f425384180)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65154 [chan receive]:
+testing.(*T).Parallel(0x28f4253c46c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleInferOnTick(0x28f4253c46c8, 0x28f424a59e70)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4244 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253c46c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253c46c8, 0x28f425229a10)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65161 [chan receive]:
+testing.(*T).Parallel(0x28f4253c5688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelInvoice(0x28f4253c5688, 0x28f4254601d0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1568 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253c5688)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253c5688, 0x28f425229cb0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65174 [chan receive]:
+testing.(*T).Parallel(0x28f4253eb448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testHoldKeysend(0x28f4253eb448, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2036 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253eb448?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253eb448, 0x28f4253842a0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65208 [chan receive]:
+testing.(*T).Parallel(0x28f4253fa248)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSpontaneousAmpPayment(0x28f4253fa248, 0x28f425461060)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3202 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253fa248)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253fa248, 0x28f425384f90)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65133 [chan receive]:
+testing.(*T).Parallel(0x28f424c37688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12CancelUnknownHash(0x28f424c37688)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:1191 +0x27
+testing.tRunner(0x28f424c37688, 0x311dbb8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65160 [chan receive]:
+testing.(*T).Parallel(0x28f4253c5448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelInvoice(0x28f4253c5448, 0x28f425460180)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1568 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253c5448)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253c5448, 0x28f425229c50)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62278 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2efc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestResolveReplayedHtlcSettled(0x28f424a2efc8)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:782 +0x2a
+testing.tRunner(0x28f424a2efc8, 0x311db70)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64988 [chan receive]:
+testing.(*T).Parallel(0x28f424b5eb48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12SettlesInvoiceWithoutOffer(0x28f424b5eb48)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:384 +0x2a
+testing.tRunner(0x28f424b5eb48, 0x311dc40)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65132 [chan receive]:
+testing.(*T).Parallel(0x28f424c37448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12CancelWritesCanceledRow(0x28f424c37448)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:1115 +0x1c
+testing.tRunner(0x28f424c37448, 0x311dbc0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65177 [chan receive]:
+testing.(*T).Parallel(0x28f4253ebb08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testMppPayment(0x28f4253ebb08, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2155 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253ebb08?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253ebb08, 0x28f4253843c0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65129 [chan receive]:
+testing.(*T).Parallel(0x28f424c36d88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12ReplayAfterWrite(0x28f424c36d88)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:963 +0x2a
+testing.tRunner(0x28f424c36d88, 0x311dc18)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65680 [syscall]:
+syscall.Syscall6(0x4a, 0x6, 0x0, 0x0, 0x0, 0x0, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/syscall/syscall_linux.go:96 +0x39
+modernc.org/libc.___syscall_cp(0x28f42537e578?, 0x7c7ddc47cae8?, 0x100025055130?, 0x7c7ddc46c028?, 0x4d770?, 0x7c7ddc47cae8?, 0x28f42537e5d8?, 0xc57afe?)
+	/home/hatch/go/pkg/mod/modernc.org/libc@v1.75.7/syscall_musl.go:25 +0xc5
+modernc.org/libc.Xfsync(0x28f425055130, 0xdc412836?)
+	/home/hatch/go/pkg/mod/modernc.org/libc@v1.75.7/ccgo_linux_amd64.go:149717 +0x2d
+modernc.org/sqlite/lib._full_fsync(0x7c7ddc412832?, 0xdc412831?, 0x7c7d?, 0xdc47ca8c?)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001fffc.go:288 +0x13
+modernc.org/sqlite/lib._unixSync(0x28f425055130, 0x7c7ddc47cac8, 0x3)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_0000000000003e80.go:20107 +0x8e
+modernc.org/sqlite/lib._sqlite3OsSync(0x28f425055130?, 0x7c7ddc421420?, 0xdc46d060?)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite.go:34704 +0x25
+modernc.org/sqlite/lib._walFrames(0x28f425055130, 0x7c7ddc47ca28, 0x1000, 0x7c7ddc46b060, 0x2b, 0x1, 0xf)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001fea8.go:17016 +0xc38
+modernc.org/sqlite/lib._sqlite3WalFrames(...)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite.go:38413
+modernc.org/sqlite/lib._pagerWalFrames(0x28f425055130, 0x7c7ddc410828, 0x7c7ddc46b060, 0x2b, 0x1)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001feab.go:10660 +0x112
+modernc.org/sqlite/lib._sqlite3PagerCommitPhaseOne(0x28f425055130, 0x7c7ddc410828, 0x0, 0x0)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001ffff.go:9927 +0x16f
+modernc.org/sqlite/lib._sqlite3BtreeCommitPhaseOne(0x28f425055130, 0x7c7dc5510128, 0x0)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001ffff.go:6728 +0xc8
+modernc.org/sqlite/lib._vdbeCommit(0x28f425055130, 0x7c7ddc420028, 0x7c7dc6fa7a08)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_0000000000003e80.go:20326 +0xdeb
+modernc.org/sqlite/lib._sqlite3VdbeHalt(0x28f425055130, 0x7c7dc6fa7a08)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001deab.go:4169 +0x2b1
+modernc.org/sqlite/lib._sqlite3VdbeExec(0x28f425055130, 0x7c7dc6fa7a08)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_0000000000000480.go:21667 +0xa06
+modernc.org/sqlite/lib._sqlite3Step(0x28f425055130, 0x7c7dc6fa7a08)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_000000000001deab.go:3968 +0x6c
+modernc.org/sqlite/lib.Xsqlite3_step(0x28f425055130, 0x7c7dc6fa7a08)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite.go:11977 +0xab
+modernc.org/sqlite/lib.Xsqlite3_exec(0x28f425055130, 0x7c7ddc420028, 0x7c7ddc48f190, 0x0, 0x0, 0x0)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/lib/sqlite_g_0000000000000480.go:98 +0x287
+modernc.org/sqlite.(*tx).exec(0x28f424e94170, {0x31129f8, 0x321ebc0}, {0x17a683f?, 0x0?})
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/tx.go:74 +0x139
+modernc.org/sqlite.(*tx).Commit(0x28f424e94170)
+	/home/hatch/go/pkg/mod/modernc.org/sqlite@v1.59.0/tx.go:36 +0x36
+database/sql.(*Tx).Commit.func1()
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:2318 +0x29
+database/sql.withLock({0x310b430, 0x28f424b2cf00}, 0x28f42537f640)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:3621 +0x71
+database/sql.(*Tx).Commit(0x28f424f42480)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/database/sql/sql.go:2317 +0xee
+github.com/golang-migrate/migrate/v4/database/sqlite.(*Sqlite).SetVersion(0x28f424c6a5d0, 0x4, 0x1)
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/migrate/v4@v4.18.2-9023d66a-fork-pr-2.0.20251211093704-71c1eef09789/database/sqlite/sqlite.go:255 +0x3a5
+github.com/golang-migrate/migrate/v4.(*Migrate).runMigrations(0x28f424b82200, 0x28f424c48c40)
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/migrate/v4@v4.18.2-9023d66a-fork-pr-2.0.20251211093704-71c1eef09789/migrate.go:785 +0x19c
+github.com/golang-migrate/migrate/v4.(*Migrate).Migrate(0x28f424b82200, 0x4)
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/migrate/v4@v4.18.2-9023d66a-fork-pr-2.0.20251211093704-71c1eef09789/migrate.go:254 +0xeb
+github.com/novamailinc/ant/sqldb.init.func2.1(0x10?)
+	/home/hatch/workspace/ant/sqldb/migrations.go:223 +0x17
+github.com/novamailinc/ant/sqldb.applyMigrations({0x3101930?, 0x28f424c6a600?}, {0x3118258, 0x28f424c6a5d0}, {0x17b3d5c, 0xf}, {0x17a63ad, 0x6}, 0x28f424c3ca80)
+	/home/hatch/workspace/ant/sqldb/migrations.go:309 +0x2e2
+github.com/novamailinc/ant/sqldb.(*SqliteStore).ExecuteMigrations(0x28f424f21610, 0x28f424c3ca80)
+	/home/hatch/workspace/ant/sqldb/sqlite.go:191 +0x107
+github.com/novamailinc/ant/sqldb.ApplyMigrations({0x3112b80, 0x28f42510a140}, 0x28f424f21620, {0x310f7e0, 0x28f424f21610}, {0x28f424bd1508, 0x15, 0x28f424af4180?})
+	/home/hatch/workspace/ant/sqldb/migrations.go:502 +0x6dc
+github.com/novamailinc/ant/sqldb.(*SqliteStore).ApplyAllMigrations(...)
+	/home/hatch/workspace/ant/sqldb/sqlite.go:171
+github.com/novamailinc/ant/sqldb.NewTestSqliteDB({0x311bef0, 0x28f424b9c6c8})
+	/home/hatch/workspace/ant/sqldb/sqlite.go:242 +0x1ea
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func3(0x28f424c61d18?, 0x8b?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:677 +0x25
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5.1(0x170f0fc?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:704 +0x1c
+github.com/novamailinc/ant/invoices_test.newFaultTestContext.func1(0x2f05cc0?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111 +0x27
+github.com/novamailinc/ant/invoices_test.newTestContext(0x28f424b9c6c8, 0x0, 0x28f424c61e70)
+	/home/hatch/workspace/ant/invoices/test_utils_test.go:244 +0x51
+github.com/novamailinc/ant/invoices_test.newFaultTestContext(0x28f424b9c6c8, 0x0, 0x28f424a59d10)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107 +0x65
+github.com/novamailinc/ant/invoices_test.testInvoiceRegistryProcessingErrors.func3(0x28f424b9c6c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:160 +0x2d
+testing.tRunner(0x28f424b9c6c8, 0x28f424f213e0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65121
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 64987 [chan receive]:
+testing.(*T).Parallel(0x28f424b5e908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12RefusesShardAfterOfferDisabled(0x28f424b5e908)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:357 +0x27
+testing.tRunner(0x28f424b5e908, 0x311dc00)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65123 [chan receive]:
+testing.(*T).Parallel(0x28f424b5fb08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12ReleasedPartLostOnchain(0x28f424b5fb08)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:698 +0x2a
+testing.tRunner(0x28f424b5fb08, 0x311dc08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 62284 [chan receive, 1 minutes]:
+testing.(*T).Parallel(0x28f424a2fd48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices.TestUpdateMppRejectsSettledAmpSet(0x28f424a2fd48)
+	/home/hatch/workspace/ant/invoices/update_invoice_test.go:1237 +0x2a
+testing.tRunner(0x28f424a2fd48, 0x311dba0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65162 [chan receive]:
+testing.(*T).Parallel(0x28f4253c58c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleHoldInvoice(0x28f4253c58c8, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1586 +0x4c
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253c58c8?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253c58c8, 0x28f425229d10)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65151 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4008)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleRetryFailedWrite(0x28f4253c4008, 0x28f424a59d70)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4182 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func5(0x28f4253c4008)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:700 +0x78
+testing.tRunner(0x28f4253c4008, 0x28f4252298f0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65156 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4b48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleRecordedOutcomeWins(0x28f4253c4b48, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4347 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253c4b48?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253c4b48, 0x28f425229ad0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65204 [chan receive]:
+testing.(*T).Parallel(0x28f4253f98c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAMPWithoutMPPExistingInvoice(0x28f4253f98c8, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3162 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f98c8?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f98c8, 0x28f425384e10)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65140 [chan receive]:
+testing.(*T).Parallel(0x28f4253a26c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSubscribeBacklogNoDuplicate(0x28f4253a26c8, 0x28f424a59a20)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:726 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253a26c8)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253a26c8, 0x28f4252294a0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65183 [chan receive]:
+testing.(*T).Parallel(0x28f4253f2908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testInvoiceExpiryWithRegistry(0x28f4253f2908, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2373 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f2908?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f2908, 0x28f425384600)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65167 [chan receive]:
+testing.(*T).Parallel(0x28f4253ea488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testCancelHoldInvoice(0x28f4253ea488, 0x28f4254603c0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1786 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253ea488)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253ea488, 0x28f425384000)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65126 [chan receive]:
+testing.(*T).Parallel(0x28f424c36488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.TestBoat12LostWriteAckUsesRow(0x28f424c36488)
+	/home/hatch/workspace/ant/invoices/boat12_registry_test.go:852 +0x2a
+testing.tRunner(0x28f424c36488, 0x311dbd8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65198 [chan receive]:
+testing.(*T).Parallel(0x28f4253f8b48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSettleInvoicePaymentAddrRequiredOptionalGrace(0x28f4253f8b48, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2994 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f8b48?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f8b48, 0x28f425384bd0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65201 [chan receive]:
+testing.(*T).Parallel(0x28f4253f9208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testAMPWithoutMPPPayload(0x28f4253f9208, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3127 +0x45
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253f9208?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253f9208, 0x28f425384cf0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65210 [chan receive]:
+testing.(*T).Parallel(0x28f4253fa6c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testFailPartialMPPPaymentExternal(0x28f4253fa6c8, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3440 +0x32
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253fa6c8?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253fa6c8, 0x28f425385050)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65209 [chan receive]:
+testing.(*T).Parallel(0x28f4253fa488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testSpontaneousAmpPayment(0x28f4253fa488, 0x28f4254610c0)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3202 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func6(0x28f4253fa488)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709 +0x78
+testing.tRunner(0x28f4253fa488, 0x28f425384ff0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 65153 [chan receive]:
+testing.(*T).Parallel(0x28f4253c4488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/invoices_test.testPendingSettleInferOnTick(0x28f4253c4488, 0x311de60)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4244 +0x2f
+github.com/novamailinc/ant/invoices_test.TestInvoiceRegistry.func4(0x28f4253c4488?)
+	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:696 +0x1e
+testing.tRunner(0x28f4253c4488, 0x28f4252299b0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 65134
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+FAIL	github.com/novamailinc/ant/invoices	602.262s
+FAIL
+
+Finished UTC: 2026-12-11 18:01:11
+Exit code: 1
+Duration seconds: 666
+PASS count: 5
+FAIL count: 3
+SKIP count: 0

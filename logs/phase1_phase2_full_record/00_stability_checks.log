@@ -147,3 +147,41 @@ That file: ~/workspace/ant/reports/ANT_BOAT_TEST_REPORT.md at 2026-12-11 15:30:2
 No new files since 15:30:28 UTC. No BOAT zip package in ~/workspace/your_files yet. No new push evidence yet.
 Local tree: 5796 files, unchanged, 93M
 Decision: TREE STILL CHANGING by the strict 10 minute rule, though only borderline. The BOAT agent may be inside a long regtest run or the push step, which writes no files until it finishes. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 17
+Timestamp UTC: 2026-12-11 15:45:36 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 0 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/reports/ANT_BOAT_TEST_REPORT.md at 2026-12-11 15:30:28 UTC, 15 minutes before check
+No BOAT zip package in ~/workspace/your_files yet.
+Local tree: 5796 files, unchanged, 93M
+BOAT agent status, checked once at 15:45 UTC via subagent list: agent c3d38d59 STILL RUNNING, running 5927 seconds, last activity 87 seconds ago. The agent is active right now.
+Note: a seat worker report in the same subagent list records a host reboot at about 15:20 UTC, uptime 2 minutes at 15:20 UTC, wine64 wiped, Xvfb down, terminal down, all 3 daemons down. That matches the runtime restart that interrupted my earlier sleep command. The BOAT agent is still running after that reboot, and its last file write was 15:30:28 UTC, after the reboot, so it is recovering or rerunning work.
+Decision: File mtime rule alone says stable, but the BOAT agent is still running and active, and has not finished or pushed yet. Starting Phase 1 now would risk testing a tree the BOAT agent then changes, and Phase 2 regtest ports would collide with the BOAT agent's own regtest runs. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 18
+Timestamp UTC: 2026-12-11 15:50:53 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 2 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent files: ~/workspace/ant/logs/boat_regtest_threeop.log at 2026-12-11 15:50:34 UTC, 19 seconds before check, the BOAT agent is running the three operator regtest right now, and ~/workspace/ant/reports/PUSH_EVIDENCE.md updated at 15:47:16 UTC
+Local tree: 5797 files, up from 5796, 93M
+Decision: TREE STILL CHANGING. The BOAT agent is in its final phase, three operator regtest plus push evidence, and has not pushed yet. Starting Phase 1 now would risk testing a tree the BOAT agent then changes, and Phase 2 regtest ports would collide with the BOAT agent's own three operator regtest. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 19
+Timestamp UTC: 2026-12-11 15:56:06 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 3 BOAT agent files modified in last 10 minutes, excluding my own log dir
+NEW: BOAT package now exists. ~/workspace/your_files/ANT_BOAT_Rename_Regtest_Push_Package.zip, 89192 bytes, Dec 11 15:51 UTC.
+Latest BOAT agent files: ~/workspace/ant/reports/ANT_BOAT_TEST_REPORT.md updated at 2026-12-11 15:51:16 UTC, grew to 7173 bytes, ~/workspace/ant/logs/boat_regtest_threeop.log at 15:50:34 UTC, ~/workspace/ant/reports/PUSH_EVIDENCE.md at 15:47:16 UTC
+Local tree: 5797 files, unchanged, 93M
+Decision: TREE STILL CHANGING. The BOAT agent has packaged, but is still writing its test report and push evidence, and no new GitHub commit has been confirmed yet. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 20
+Timestamp UTC: 2026-12-11 16:01:16 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 0 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/reports/ANT_BOAT_TEST_REPORT.md at 2026-12-11 15:51:16 UTC, 10 minutes before check
+BOAT package exists: ~/workspace/your_files/ANT_BOAT_Rename_Regtest_Push_Package.zip, 89192 bytes, Dec 11 15:51 UTC
+Local tree: 5797 files, unchanged, 93M
+BOAT agent status, checked once at 16:01 UTC via subagent list: agent c3d38d59 is NO LONGER in the active list and is not in the recent list shown. It has finished. The BOAT work is complete.
+Decision: TREE IS STABLE. BOAT work is finished. START PHASE 1 NOW.

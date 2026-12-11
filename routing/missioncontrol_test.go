@@ -71,7 +71,7 @@ func createMcTestContext(t *testing.T) *mcTestContext {
 	ctx.dbPath = file.Name()
 
 	ctx.db, err = kvdb.Open(
-		kvdb.BoatBackendName, ctx.dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoltBackendName, ctx.dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	if err != nil {

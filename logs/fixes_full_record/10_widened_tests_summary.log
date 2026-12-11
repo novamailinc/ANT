@@ -1,0 +1,14 @@
+./lnwire | exit 0 | dur 32s | PASS 217 | FAIL 0 | SKIP 0 | log lnwire.log
+./macaroons | exit 0 | dur 11s | PASS 18 | FAIL 0 | SKIP 0 | log macaroons.log
+./peer | exit 0 | dur 167s | PASS 93 | FAIL 0 | SKIP 0 | log peer.log
+./discovery | exit 0 | dur 105s | PASS 124 | FAIL 0 | SKIP 0 | log discovery.log
+./htlcswitch | exit 1 | dur 641s | PASS 188 | FAIL 5 | SKIP 0 | log htlcswitch.log
+./kvdb | exit 1 | dur 3s | PASS 0 | FAIL 0 | SKIP 0 | log kvdb.log
+./invoices | exit 1 | dur 666s | PASS 5 | FAIL 3 | SKIP 0 | log invoices.log
+./channeldb/migration13 | exit 0 | dur 21s | PASS 1 | FAIL 0 | SKIP 0 | log migration13.log
+./channeldb/migration23 | exit 0 | dur 9s | PASS 1 | FAIL 0 | SKIP 0 | log migration23.log
+./channeldb/migration_01_to_11 | exit 0 | dur 38s | PASS 8 | FAIL 0 | SKIP 0 | log migration_01_to_11.log
+./graph/db/migration1 | exit 0 | dur 16s | PASS 0 | FAIL 0 | SKIP 0 | log graph_migration1.log
+./payments/db/migration1 | exit 0 | dur 6s | PASS 0 | FAIL 0 | SKIP 0 | log payments_migration1.log
+WIDENED_TESTS_DONE UTC: 2026-12-11 18:02:42
+./htlcswitch -tags=dev | exit 1 | log htlcswitch_dev.log

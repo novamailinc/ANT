@@ -1,0 +1,153 @@
+=== PROBLEM 1 STEP 1: stray datadir inventory ===
+Started UTC: 2026-12-11 17:05:12
+Datadir: /home/hatch/workspace/ant_regtest_default2/core
+--- ps bitcoind before ---
+no bitcoind process running
+--- PID 27534 check ---
+    PID    PPID     ELAPSED CMD
+PID 27534 not running
+--- full recursive listing with sizes and timestamps ---
+/home/hatch/workspace/ant_regtest_default2/core:
+total 392
+drwxrws--- 1 root nogroup    230 Dec 11 16:31 .
+drwxrws--- 1 root nogroup     74 Dec 11 16:30 ..
+-rw------- 1 root nogroup      0 Dec 11 16:30 .lock
+-rw------- 1 root nogroup     83 Dec 11 16:31 anchors.dat
+-rw------- 1 root nogroup    221 Dec 11 16:30 banlist.json
+-rw-rw---- 1 root nogroup    176 Dec 11 16:30 bitcoin.conf
+drwx--S--- 1 root nogroup     82 Dec 11 16:31 blocks
+drwx--S--- 1 root nogroup     72 Dec 11 16:30 chainstate
+-rw------- 1 root nogroup   9564 Dec 11 16:31 debug.log
+-rw------- 1 root nogroup 309269 Dec 11 16:31 fee_estimates.dat
+-rw------- 1 root nogroup     27 Dec 11 16:31 mempool.dat
+-rw------- 1 root nogroup  55345 Dec 11 16:31 peers.dat
+-rw------- 1 root nogroup    193 Dec 11 16:30 settings.json
+
+/home/hatch/workspace/ant_regtest_default2/core/blocks:
+total 16388
+drwx--S--- 1 root nogroup       82 Dec 11 16:31 .
+drwxrws--- 1 root nogroup      230 Dec 11 16:31 ..
+-rw------- 1 root nogroup        0 Dec 11 16:30 .lock
+-rw------- 1 root nogroup 16777216 Dec 11 16:30 blk00000.dat
+drwx--S--- 1 root nogroup       72 Dec 11 16:30 index
+-rw------- 1 root nogroup        0 Dec 11 16:31 rev00000.dat
+-rw------- 1 root nogroup        8 Dec 11 16:30 xor.dat
+
+/home/hatch/workspace/ant_regtest_default2/core/blocks/index:
+total 12
+drwx--S--- 1 root nogroup  72 Dec 11 16:30 .
+drwx--S--- 1 root nogroup  82 Dec 11 16:31 ..
+-rw------- 1 root nogroup 202 Dec 11 16:31 000003.log
+-rw------- 1 root nogroup  16 Dec 11 16:30 CURRENT
+-rw------- 1 root nogroup   0 Dec 11 16:30 LOCK
+-rw------- 1 root nogroup  50 Dec 11 16:30 MANIFEST-000002
+
+/home/hatch/workspace/ant_regtest_default2/core/chainstate:
+total 12
+drwx--S--- 1 root nogroup  72 Dec 11 16:30 .
+drwxrws--- 1 root nogroup 230 Dec 11 16:31 ..
+-rw------- 1 root nogroup 306 Dec 11 16:31 000003.log
+-rw------- 1 root nogroup  16 Dec 11 16:30 CURRENT
+-rw------- 1 root nogroup   0 Dec 11 16:30 LOCK
+-rw------- 1 root nogroup  50 Dec 11 16:30 MANIFEST-000002
+--- du summary ---
+4.0K	/home/hatch/workspace/ant_regtest_default2/core/anchors.dat
+4.0K	/home/hatch/workspace/ant_regtest_default2/core/banlist.json
+4.0K	/home/hatch/workspace/ant_regtest_default2/core/bitcoin.conf
+17M	/home/hatch/workspace/ant_regtest_default2/core/blocks
+12K	/home/hatch/workspace/ant_regtest_default2/core/chainstate
+12K	/home/hatch/workspace/ant_regtest_default2/core/debug.log
+304K	/home/hatch/workspace/ant_regtest_default2/core/fee_estimates.dat
+4.0K	/home/hatch/workspace/ant_regtest_default2/core/mempool.dat
+56K	/home/hatch/workspace/ant_regtest_default2/core/peers.dat
+4.0K	/home/hatch/workspace/ant_regtest_default2/core/settings.json
+--- bitcoin.conf ---
+server=1
+listen=1
+rpcuser=ant
+rpcpassword=antpass
+fallbackfee=0.00001
+[regtest]
+port=18556
+rpcport=18555
+zmqpubrawblock=tcp://127.0.0.1:29000
+zmqpubrawtx=tcp://127.0.0.1:29001
+--- debug.log exists? ---
+-rw------- 1 root nogroup 9564 Dec 11 16:31 /home/hatch/workspace/ant_regtest_default2/core/debug.log
+--- debug.log head 30 ---
+
+
+
+
+
+2026-12-11T16:30:01Z Bitcoin Core version v31.1.0 (release build)
+2026-12-11T16:30:01Z Log output may contain privacy-sensitive information. Be cautious when sharing logs.
+2026-12-11T16:30:01Z Using the 'x86_shani(1way;2way)' SHA256 implementation
+2026-12-11T16:30:01Z Using RdSeed as an additional entropy source
+2026-12-11T16:30:01Z Using RdRand as an additional entropy source
+2026-12-11T16:30:01Z Default data directory /home/hatch/.bitcoin
+2026-12-11T16:30:01Z Using data directory /home/hatch/workspace/ant_regtest_default2/core
+2026-12-11T16:30:01Z Config file: /home/hatch/workspace/ant_regtest_default2/core/bitcoin.conf
+2026-12-11T16:30:01Z Config file arg: fallbackfee="0.00001"
+2026-12-11T16:30:01Z Config file arg: listen="1"
+2026-12-11T16:30:01Z Config file arg: rpcpassword=****
+2026-12-11T16:30:01Z Config file arg: rpcuser=****
+2026-12-11T16:30:01Z Config file arg: server="1"
+2026-12-11T16:30:01Z Config file arg: [regtest] port="18556"
+2026-12-11T16:30:01Z Config file arg: [regtest] rpcport="18555"
+2026-12-11T16:30:01Z Config file arg: [regtest] zmqpubrawblock="tcp://127.0.0.1:29000"
+2026-12-11T16:30:01Z Config file arg: [regtest] zmqpubrawtx="tcp://127.0.0.1:29001"
+2026-12-11T16:30:01Z Command-line arg: daemon=""
+2026-12-11T16:30:01Z Command-line arg: datadir="/home/hatch/workspace/ant_regtest_default2/core"
+2026-12-11T16:30:01Z Using at most 125 automatic connections (4096 file descriptors available)
+2026-12-11T16:30:01Z scheduler thread start
+2026-12-11T16:30:01Z Binding RPC on address ::1 port 8332
+2026-12-11T16:30:01Z Binding RPC on address 127.0.0.1 port 8332
+2026-12-11T16:30:01Z Using rpcuser/rpcpassword authentication.
+2026-12-11T16:30:01Z [warning] The use of rpcuser/rpcpassword is less secure, because credentials are configured in plain text. It is recommended that locally-run instances switch to cookie-based auth, or otherwise to use hashed rpcauth credentials. See share/rpcauth in the source directory for more information.
+--- debug.log mainnet DNS seed lines ---
+100:2026-12-11T16:30:02Z Loading addresses from DNS seed seed.mainnet.achownodes.xyz.
+105:2026-12-11T16:30:02Z Loading addresses from DNS seed seed.bitcoin.sprovoost.nl.
+106:2026-12-11T16:30:02Z Loading addresses from DNS seed dnsseed.emzy.de.
+107:2026-12-11T16:30:02Z Loading addresses from DNS seed seed.btc.petertodd.net.
+108:2026-12-11T16:30:02Z Loading addresses from DNS seed dnsseed.bluematt.me.
+109:2026-12-11T16:30:02Z Loading addresses from DNS seed seed.bitcoin.sipa.be.
+110:2026-12-11T16:30:02Z Loading addresses from DNS seed seed.bitcoin.wiz.biz.
+111:2026-12-11T16:30:02Z Loading addresses from DNS seed seed.bitcoin.jonasschnelli.ch.
+112:2026-12-11T16:30:02Z 8 addresses found from DNS seeds
+--- debug.log peer connection lines ---
+--- debug.log tail 20 ---
+2026-12-11T16:31:09Z http_pool_1 thread exit
+2026-12-11T16:31:09Z tor: Thread interrupt
+2026-12-11T16:31:09Z torcontrol thread exit
+2026-12-11T16:31:09Z http_pool_14 thread exit
+2026-12-11T16:31:09Z Shutdown in progress...
+2026-12-11T16:31:09Z addcon thread exit
+2026-12-11T16:31:09Z mapport thread exit
+2026-12-11T16:31:09Z http_pool_3 thread exit
+2026-12-11T16:31:09Z http_pool_4 thread exit
+2026-12-11T16:31:09Z opencon thread exit
+2026-12-11T16:31:09Z http_pool_11 thread exit
+2026-12-11T16:31:09Z msghand thread exit
+2026-12-11T16:31:09Z net thread exit
+2026-12-11T16:31:09Z DumpAnchors: Flush 2 outbound block-relay-only peer addresses to anchors.dat started
+2026-12-11T16:31:09Z DumpAnchors: Flush 2 outbound block-relay-only peer addresses to anchors.dat completed (0.02s)
+2026-12-11T16:31:09Z scheduler thread exit
+2026-12-11T16:31:09Z Writing 0 mempool transactions to file...
+2026-12-11T16:31:09Z Writing 0 unbroadcast transactions to file.
+2026-12-11T16:31:09Z Dumped mempool: 0.000s to copy, 0.012s to dump, 27 bytes dumped to file
+2026-12-11T16:31:09Z Shutdown done
+--- log 31 last lines confirming PID 27534 was the stray process ---
+root       27534  0.3  0.5 2065364 48876 ?       Ssl  16:30   0:00 /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_default2/core -daemon
++ echo '--- ant processes after stop ---'
+--- ant processes after stop ---
++ ps aux
++ grep -v grep
++ grep ant_build
++ echo 'no ant processes running'
+no ant processes running
+
+Finished UTC: 2026-12-11 16:30:34
+Exit code: 0
+Duration seconds: 3
+Finished UTC: 2026-12-11 17:05:12

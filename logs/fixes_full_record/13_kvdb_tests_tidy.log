@@ -1,0 +1,40 @@
+=== PROBLEM 4 STEP 5: kvdb go mod tidy then tests ===
+Started UTC: 2026-12-11 18:05:24
+go: downloading cloud.google.com/go/compute v1.23.3
+go: downloading github.com/Azure/go-ansiterm v0.0.0-20230124172434-306776ec8161
+go: downloading github.com/felixge/httpsnoop v1.0.4
+go: downloading github.com/golang/glog v1.2.5
+go: downloading cloud.google.com/go v0.110.10
+go mod tidy exit code: 0
+        --- PASS: TestBoat/prefetch/prefetch_2_7 (0.64s)
+        --- PASS: TestBoat/prefetch/prefetch_2_8 (0.26s)
+        --- PASS: TestBoat/prefetch/prefetch_2_9 (0.25s)
+        --- PASS: TestBoat/prefetch/prefetch_2_10 (0.26s)
+        --- PASS: TestBoat/prefetch/prefetch_3_0 (0.51s)
+        --- PASS: TestBoat/prefetch/prefetch_3_1 (0.43s)
+        --- PASS: TestBoat/prefetch/prefetch_3_2 (0.45s)
+        --- PASS: TestBoat/prefetch/prefetch_3_3 (0.54s)
+        --- PASS: TestBoat/prefetch/prefetch_3_4 (0.27s)
+        --- PASS: TestBoat/prefetch/prefetch_3_5 (0.16s)
+        --- PASS: TestBoat/prefetch/prefetch_3_6 (0.16s)
+        --- PASS: TestBoat/prefetch/prefetch_3_7 (0.16s)
+        --- PASS: TestBoat/prefetch/prefetch_3_8 (0.13s)
+        --- PASS: TestBoat/prefetch/prefetch_3_9 (0.38s)
+        --- PASS: TestBoat/prefetch/prefetch_3_10 (0.20s)
+PASS
+ok  	github.com/novamailinc/ant/kvdb	18.162s
+?   	github.com/novamailinc/ant/kvdb/etcd	[no test files]
+?   	github.com/novamailinc/ant/kvdb/postgres	[no test files]
+=== RUN   TestDbConnSetBudget
+=== RUN   TestDbConnSetBudget/pgx
+=== RUN   TestDbConnSetBudget/no_shared_server
+=== RUN   TestDbConnSetBudget/mixed
+--- PASS: TestDbConnSetBudget (0.00s)
+    --- PASS: TestDbConnSetBudget/pgx (0.00s)
+    --- PASS: TestDbConnSetBudget/no_shared_server (0.00s)
+    --- PASS: TestDbConnSetBudget/mixed (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/kvdb/sqlbase	0.011s
+?   	github.com/novamailinc/ant/kvdb/sqlite	[no test files]
+kvdb test exit code: 0
+Finished UTC: 2026-12-11 18:06:45

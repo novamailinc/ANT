@@ -1,0 +1,115 @@
+=== STEP 21: go build ant and antcli ===
+Started UTC: 2026-12-11 16:09:18
+Command: bash -c 
+go build -o "$HOME/workspace/ant_build/ant_phase1" ./cmd/ant
+echo "build ant exit code: $?"
+go build -o "$HOME/workspace/ant_build/antcli_phase1" ./cmd/antcli
+echo "build antcli exit code: $?"
+ls -l "$HOME/workspace/ant_build/ant_phase1" "$HOME/workspace/ant_build/antcli_phase1"
+sha256sum "$HOME/workspace/ant_build/ant_phase1" "$HOME/workspace/ant_build/antcli_phase1"
+echo "--- ant --version ---"
+"$HOME/workspace/ant_build/ant_phase1" --version
+echo "ant --version exit code: $?"
+echo "--- ant --help, first 40 lines ---"
+"$HOME/workspace/ant_build/ant_phase1" --help 2>&1 | head -40
+echo "--- antcli --help, first 40 lines ---"
+"$HOME/workspace/ant_build/antcli_phase1" --help 2>&1 | head -40
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/22_build.log
+
+build ant exit code: 0
+build antcli exit code: 0
+-rwxrwx--- 1 root nogroup 117533291 Dec 11 16:10 /home/hatch/workspace/ant_build/ant_phase1
+-rwxrwx--- 1 root nogroup  98952974 Dec 11 16:10 /home/hatch/workspace/ant_build/antcli_phase1
+722db0098738714a5edd4bcd2e76b7951b90b7736395da1232640852db9d0f07  /home/hatch/workspace/ant_build/ant_phase1
+d7aa7df5a0b627c93ff7b72a951fdb63a39be6c96d279304f96365e70adcfe74  /home/hatch/workspace/ant_build/antcli_phase1
+--- ant --version ---
+ant_phase1 version 0.21.99-beta commit=
+ant --version exit code: 0
+--- ant --help, first 40 lines ---
+Usage:
+  ant_phase1 [OPTIONS]
+
+Application Options:
+  -V, --version                                              Display version
+                                                             information and
+                                                             exit
+      --antdir=                                              The base directory
+                                                             that contains
+                                                             ant's data, logs,
+                                                             configuration
+                                                             file, etc. This
+                                                             option overwrites
+                                                             all other
+                                                             directory options.
+                                                             (default:
+                                                             /root/.ant)
+  -C, --configfile=                                          Path to
+                                                             configuration file
+                                                             (default:
+                                                             /root/.ant/ant.con-
+
+                                                             f)
+  -b, --datadir=                                             The directory to
+                                                             store ant's data
+                                                             within (default:
+                                                             /root/.ant/data)
+      --sync-freelist                                        Whether the
+                                                             databases used
+                                                             within ant should
+                                                             sync their
+                                                             freelist to disk.
+                                                             This is disabled
+                                                             by default
+                                                             resulting in
+                                                             improved memory
+                                                             performance during
+                                                             operation, but
+                                                             with an increase
+                                                             in startup time.
+--- antcli --help, first 40 lines ---
+NAME:
+   antcli - control plane for your AETHER NETWORK Daemon
+
+USAGE:
+   antcli_phase1 [global options] command [command options] [arguments...]
+
+VERSION:
+   0.21.99-beta commit=
+
+COMMANDS:
+   getinfo          Returns basic information related to the active daemon.
+   getrecoveryinfo  Display information about an ongoing recovery attempt.
+   debuglevel       Set the debug level.
+   stop             Stop and shutdown the daemon.
+   version          Display antcli and ant version info.
+   help, h          Shows a list of commands or help for one command
+
+   Channels:
+     openchannel        Open a channel to a node or an existing peer.
+     batchopenchannel   Open multiple channels to existing peers in a single transaction.
+     closechannel       Close an existing channel.
+     closeallchannels   Close all existing channels.
+     abandonchannel     Abandons an existing channel.
+     channelbalance     Returns the sum of the total available channel balance across all open channels.
+     pendingchannels    Display information pertaining to pending channels.
+     listchannels       List all open channels.
+     closedchannels     List all closed channels.
+     getnetworkinfo     Get statistical information about the current state of the network.
+     feereport          Display the current fee policies of all active channels.
+     updatechanpolicy   Update the channel policy for all channels, or a single channel.
+     exportchanbackup   Obtain a static channel back up for a selected channels, or all known channels.
+     verifychanbackup   Verify an existing channel backup.
+     restorechanbackup  Restore an existing single or multi-channel static channel backup.
+     listaliases        List all aliases.
+     updatechanstatus   Set the status of an existing channel on the network.
+
+   Debug:
+     getdebuginfo         Returns debug information related to the active daemon.
+     encryptdebugpackage  Collects a package of debug information and encrypts it.
+     decryptdebugpackage  Decrypts a package of debug information.
+
+Finished UTC: 2026-12-11 16:10:47
+Exit code: 0
+Duration seconds: 89

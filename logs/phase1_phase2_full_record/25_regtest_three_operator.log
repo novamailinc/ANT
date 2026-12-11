@@ -1,0 +1,860 @@
+=== STEP 24: three operator regtest ===
+Started UTC: 2026-12-11 16:14:22
+Command: python3 anttest/run_ant_three_operator.py
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/25_regtest_three_operator.log
+
+[16:14:23] STARTED pid 20746: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a
+[16:14:23] STARTED pid 20747: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_b
+[16:14:23] STARTED pid 20748: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_c
+[16:14:23] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:14:23] ERR: error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
+[16:14:25] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:14:25] OUT: 0
+[16:14:25] bitcoind a RPC up
+[16:14:25] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_b -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:14:25] OUT: 0
+[16:14:25] bitcoind b RPC up
+[16:14:25] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_c -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:14:25] OUT: 0
+[16:14:25] bitcoind c RPC up
+[16:14:25] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass createwallet miner
+[16:14:28] OUT: {
+  "name": "miner"
+}
+[16:14:28] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress miner
+[16:14:29] OUT: bcrt1qrzysqqvn43qcgrufa2jf20k8m3d0avrt4ygf8s
+[16:14:29] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 101 bcrt1qrzysqqvn43qcgrufa2jf20k8m3d0avrt4ygf8s
+[16:15:13] OUT: [
+  "1703f37a7bbd1e17d0f72a22befda2681b6139609bef21c544e9f3fe5eb5889b",
+  "2309f6cda101e15a9d147d6fe91fc7ed330d6d1fa0ac11aada9ca6ed88acf52b",
+  "619767c80f654e758f0cce5752567bd507f765ce0b68a81da32174c7f4b902e0",
+  "6cc74ab70946978f7a48fd624ac428478bd6d7680d5558e2b2b32a2d1ef7b8ab",
+  "0b784de8045ff2362401230d634b937bf25b076872b16e38d8c4407a0a1ed8e6",
+  "67d2e3c83ab9b55eb62952cb91d97f5b473413907dda11f04167a5f63805b1af",
+  "10f50617c348cbd796add68f62854ba1dbf25c948a33e7e1950cc92d3b48d541",
+  "1deeb4acda3bafb7c61d8a58b7426c4a243580300eb3dd48949bda15af92db41",
+  "619d466fad2cc330272fa3f203eaa9ba30a1c15a2da3bd5d81fc04972a0944eb",
+  "67db25fedeb0c9172611f5d573262163ca494eed1d8f1e72f9f9be81a1ffbcb1",
+  "742ded6fb96f1fc24aca3d8315b6e6783dd36be6f25f2620e7845f57933d64dc",
+  "6487e54fb7693f07438367c6a06162161f43a28feba1fe585011265360aabd67",
+  "4872fb56fe73e688dd1f7cd0e69adefdfe5336cb71e8d132d44427f6b9a7793d",
+  "6e22807cf0751ac76af39bf4efe04a4c8031386411034356412b98b85cda6071",
+  "77d20528ff01900342223f28c1d94d8957d3800991ba3f15537033017338d48c",
+  "444defaf049693d53c0a5bec500916537bd6029d74edbb7a2cd5507adfd379fb",
+  "5a06ba8634098c8ff7964ec9dc77fdb05650304fc1e8086cbb339139bfdb58ea",
+  "00aad62e170c892ff2cf00ddf8df61f9dcc96d49a58b4c9feca4997a55d1b5d4",
+  "256251be3166e07ff72a25106c0b7ff0010fd865bcb31c689ae10ec0d59fa0f8",
+  "5ab3834dc6b160c2fc1d2a254fe4f6c2cd26c7e979387dd80f17ef6eeaef7351",
+  "04f4ad725d649b6c2d8531e0d9f9ad67620f3a21921fa67e8c7862a922a96dc2",
+  "5d487d177fc21f9760103446fe93b487d28832f09b4d2f9933c6e3347bf2901a",
+  "2128db3df339fb16fca595666387613e0a7073e8d6e402a4b9234ac269b34863",
+  "06f3ce4e05f520890114b1af96379c90422b04d7429ecc2fbe5f3d0f4c3eb77e",
+  "53b86fca11ba8fbc78581868f70281196d83a13dda3f0b8d2a5c6dfe41d7bf86",
+  "0991e66f2ada6123ff75a3a853c29e05bafa633f2d79b8f83ba94486b74ee426",
+  "255b277769aba9e3ccb0a5f4ea866201e4db7a281aa3ebd1fa895e8c867369ba",
+  "307b50f1e9b46102c88526a0cd37bda849551aa00b679149a237f6d64258f8be",
+  "4c6ff9a909b977cb516d5657ea22c5d2e8b
+[16:15:13] mined 101 blocks, last 06ab2c009e0f398979485e9796cf058d31124235b8dba52ae4fa2f44877d1b8f
+[16:15:13] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getbalance *
+[16:15:13] OUT: 50.00000000
+[16:15:13] bitcoind A wallet balance 50.0 BTC
+[16:15:13] STARTED pid 21030: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest3/ant_a --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --debuglevel=debug --noseedbackup
+[16:15:13] STARTED pid 21031: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest3/ant_b --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:19443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29333 --rpclisten=127.0.0.1:11010 --listen=127.0.0.1:19736 --restlisten=127.0.0.1:18081 --debuglevel=debug --noseedbackup
+[16:15:13] STARTED pid 21032: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest3/ant_c --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:20443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:30332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:30333 --rpclisten=127.0.0.1:11011 --listen=127.0.0.1:19737 --restlisten=127.0.0.1:18082 --debuglevel=debug --noseedbackup
+[16:15:13] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:14] ERR: [antcli] could not load global options: could not load TLS cert file: open /home/hatch/workspace/ant_regtest3/ant_a/tls.cert: no such file or directory
+[16:15:16] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:16] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:18] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:18] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:20] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:21] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:23] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:23] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:25] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:25] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:27] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:28] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:30] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:30] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:32] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:32] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:34] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:35] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:37] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:37] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:39] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:39] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:41] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:42] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:44] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:44] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest3/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:15:46] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:47] ERR: [antcli] rpc error: code = Unknown desc = the RPC server is in the process of starting up, but not yet ready to accept calls
+[16:15:49] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:49] ERR: [antcli] rpc error: code = Unknown desc = the RPC server is in the process of starting up, but not yet ready to accept calls
+[16:15:51] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:15:51] OUT: {
+    "version": "0.21.99-beta commit=",
+    "commit_hash": "",
+    "identity_pubkey": "0277049d4eb17d11d9cda0bda5a7620dab7b82ec4c40e481b46e9d016baa2f8aeb",
+    "alias": "0277049d4eb17d11d9cd",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 101,
+    "block_hash": "06ab2c009e0f398979485e9796cf058d31124235b8dba52ae4fa2f44877d1b8f",
+    "best_header_timestamp": "1797005711",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-blinding",
+            "is_required": false,
+            "is_known": true
+        
+[16:15:51] ANT A synced, block height 101, identity 0277049d4eb17d11d9cda0bda5a7620dab7b82ec4c40e481b46e9d016baa2f8aeb
+[16:15:51] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_b --network=regtest --rpcserver=127.0.0.1:11010 getinfo
+[16:15:51] OUT: {
+    "version": "0.21.99-beta commit=",
+    "commit_hash": "",
+    "identity_pubkey": "0254d1ed586090719ccef6cbbe0dcfb50bdf327db6213735b2fcb16166ccedd9a8",
+    "alias": "0254d1ed586090719cce",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 101,
+    "block_hash": "06ab2c009e0f398979485e9796cf058d31124235b8dba52ae4fa2f44877d1b8f",
+    "best_header_timestamp": "1797005711",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-blinding",
+            "is_required": false,
+            "is_known": true
+        
+[16:15:51] ANT B synced, block height 101, identity 0254d1ed586090719ccef6cbbe0dcfb50bdf327db6213735b2fcb16166ccedd9a8
+[16:15:51] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 getinfo
+[16:15:52] OUT: {
+    "version": "0.21.99-beta commit=",
+    "commit_hash": "",
+    "identity_pubkey": "0350fcb6d1e6dc6afdf94c78708a67dc98a4f61d8eb9b5e2b5c8ef5c0bcf4acc98",
+    "alias": "0350fcb6d1e6dc6afdf9",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 101,
+    "block_hash": "06ab2c009e0f398979485e9796cf058d31124235b8dba52ae4fa2f44877d1b8f",
+    "best_header_timestamp": "1797005711",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-blinding",
+            "is_required": false,
+            "is_known": true
+        
+[16:15:52] ANT C synced, block height 101, identity 0350fcb6d1e6dc6afdf94c78708a67dc98a4f61d8eb9b5e2b5c8ef5c0bcf4acc98
+[16:15:52] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 newaddress p2wkh
+[16:15:52] OUT: {
+    "address": "bcrt1qumgd5mjetqph7wzypqrkrnn2h47t8p7jh8tl8d"
+}
+[16:15:52] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass sendtoaddress bcrt1qumgd5mjetqph7wzypqrkrnn2h47t8p7jh8tl8d 30
+[16:15:52] OUT: fc3d07dc1c33aeb5874b7b50736871fb5d3d9f664d7d78d8180dd3496dc3c224
+[16:15:52] funded ANT A 30 BTC, txid fc3d07dc1c33aeb5874b7b50736871fb5d3d9f664d7d78d8180dd3496dc3c224
+[16:15:52] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_b --network=regtest --rpcserver=127.0.0.1:11010 newaddress p2wkh
+[16:15:53] OUT: {
+    "address": "bcrt1qf5vy5tqdj2le4vmn4wwr776gledylas2mg6a94"
+}
+[16:15:53] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass sendtoaddress bcrt1qf5vy5tqdj2le4vmn4wwr776gledylas2mg6a94 15
+[16:15:53] OUT: 9dbd2ca168486ad11c88da0bd9a13ca2fa90dce8f9a98df0b36f750165d1ca40
+[16:15:53] funded ANT B 15 BTC, txid 9dbd2ca168486ad11c88da0bd9a13ca2fa90dce8f9a98df0b36f750165d1ca40
+[16:15:53] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 6 bcrt1qrzysqqvn43qcgrufa2jf20k8m3d0avrt4ygf8s
+[16:15:56] OUT: [
+  "5e83eea6ca465ffae56c816df8f2c86d3c9553d86e25631b28d52f5d06af7388",
+  "142ccb99cf8d5120ddb71c3e430cfe7e5126913f8828687173f4ee0a396957e6",
+  "2af99c8067d69df650b97c2c47c9083c5abb78abcf21a4282645f712b36a6a07",
+  "421d47f771cdef30f0a0a1c3283f22ffcbd5fa6450f5b1fc6f1b48dc7326e99e",
+  "198d2f7dcd1e2701c06cb1b8c73c437aeb21f8c87b2b1e51e9bcc105be144c15",
+  "1b152ba36ee9a66d0bbcadd25f2c301f34de86563443f9db54f7270bd430ceda"
+]
+[16:15:56] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 walletbalance
+[16:15:57] OUT: {
+    "total_balance": "3000000000",
+    "confirmed_balance": "3000000000",
+    "unconfirmed_balance": "0",
+    "locked_balance": "0",
+    "reserved_balance_anchor_chan": "0",
+    "account_balance": {
+        "default": {
+            "confirmed_balance": "3000000000",
+            "unconfirmed_balance": "0"
+        }
+    }
+}
+[16:15:57] ANT A wallet balance {'total_balance': '3000000000', 'confirmed_balance': '3000000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '3000000000', 'unconfirmed_balance': '0'}}}
+[16:15:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_b --network=regtest --rpcserver=127.0.0.1:11010 walletbalance
+[16:15:57] OUT: {
+    "total_balance": "1500000000",
+    "confirmed_balance": "1500000000",
+    "unconfirmed_balance": "0",
+    "locked_balance": "0",
+    "reserved_balance_anchor_chan": "0",
+    "account_balance": {
+        "default": {
+            "confirmed_balance": "1500000000",
+            "unconfirmed_balance": "0"
+        }
+    }
+}
+[16:15:57] ANT B wallet balance {'total_balance': '1500000000', 'confirmed_balance': '1500000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '1500000000', 'unconfirmed_balance': '0'}}}
+[16:15:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 connect 0254d1ed586090719ccef6cbbe0dcfb50bdf327db6213735b2fcb16166ccedd9a8@127.0.0.1:19736
+[16:15:57] OUT: {
+    "status": "connection to 0254d1ed586090719ccef6cbbe0dcfb50bdf327db6213735b2fcb16166ccedd9a8@127.0.0.1:19736 initiated"
+}
+[16:15:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_b --network=regtest --rpcserver=127.0.0.1:11010 connect 0350fcb6d1e6dc6afdf94c78708a67dc98a4f61d8eb9b5e2b5c8ef5c0bcf4acc98@127.0.0.1:19737
+[16:15:58] OUT: {
+    "status": "connection to 0350fcb6d1e6dc6afdf94c78708a67dc98a4f61d8eb9b5e2b5c8ef5c0bcf4acc98@127.0.0.1:19737 initiated"
+}
+[16:15:58] ANT A connected to B, B connected to C
+[16:15:58] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 openchannel --node_key=0254d1ed586090719ccef6cbbe0dcfb50bdf327db6213735b2fcb16166ccedd9a8 --local_amt=2000000000 --sat_per_vbyte=2
+[16:15:59] OUT: {
+    "funding_txid": "c39ce6f6b4b30e45b6dfac192d3da659e37a3542fceb6ee88423fb2d90ee6fbe"
+}
+[16:15:59] channel A-B funding txid c39ce6f6b4b30e45b6dfac192d3da659e37a3542fceb6ee88423fb2d90ee6fbe
+[16:15:59] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_b --network=regtest --rpcserver=127.0.0.1:11010 openchannel --node_key=0350fcb6d1e6dc6afdf94c78708a67dc98a4f61d8eb9b5e2b5c8ef5c0bcf4acc98 --local_amt=1000000000 --sat_per_vbyte=2
+[16:16:01] OUT: {
+    "funding_txid": "8dc158bd01bb59c7d5dc11e238b0e6b8113777c69a0f6d95bf2f1bdf9dba3a07"
+}
+[16:16:01] channel B-C funding txid 8dc158bd01bb59c7d5dc11e238b0e6b8113777c69a0f6d95bf2f1bdf9dba3a07
+[16:16:11] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest3/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 6 bcrt1qrzysqqvn43qcgrufa2jf20k8m3d0avrt4ygf8s
+[16:16:14] OUT: [
+  "5482d2e3c9e09a81628ca4d1c67c44f70eb8b9b9a4951f96704d5fbfb8127805",
+  "5bc145e6556c1de3a2aced6826eecfb2067a91cebd42f1cf993932d4f7a0cb22",
+  "7cf00e64f22dd0f93ef7f595e8a100ea4bbf73e9f611219256e1ef2cb47ea075",
+  "2bd40ffaf8a65e0717598cbf4d120959e0be9f56f5e866b34ed1182064623b5b",
+  "49257e42cd3df47f1dc72b824d62c3dd1e72402179e5b1e623a280a289590ac6",
+  "55a3a5bb15692bded24f132439c8a331dd4420df1f6ef9c2582377f63ad621fe"
+]
+[16:16:14] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[16:16:14] OUT: {
+    "channels": []
+}
+[16:16:16] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[16:16:17] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "0254d1ed586090719ccef6cbbe0dcfb50bdf327db6213735b2fcb16166ccedd9a8",
+            "channel_point": "c39ce6f6b4b30e45b6dfac192d3da659e37a3542fceb6ee88423fb2d90ee6fbe:1",
+            "chan_id": "be6fee902dfb2384e86eebfc42357ae359a63d2d19acdfb6450eb3b4f6e69cc2",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "1999996530",
+            "remote_balance": "0",
+            "commit_fee": "3140",
+            "commit_weight": "772",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "0",
+            "total_satoshis_received": "0",
+            "num_updates": "0",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": true,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "1",
+            "uptime": "1",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zero_conf": false,
+  
+[16:16:17] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_b --network=regtest --rpcserver=127.0.0.1:11010 listchannels
+[16:16:17] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "0277049d4eb17d11d9cda0bda5a7620dab7b82ec4c40e481b46e9d016baa2f8aeb",
+            "channel_point": "c39ce6f6b4b30e45b6dfac192d3da659e37a3542fceb6ee88423fb2d90ee6fbe:1",
+            "chan_id": "be6fee902dfb2384e86eebfc42357ae359a63d2d19acdfb6450eb3b4f6e69cc2",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "0",
+            "remote_balance": "1999996530",
+            "commit_fee": "3140",
+            "commit_weight": "772",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "0",
+            "total_satoshis_received": "0",
+            "num_updates": "0",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": false,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "4",
+            "uptime": "4",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zero_conf": false,
+ 
+[16:16:17] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:17] OUT: {
+    "channels": []
+}
+[16:16:19] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:19] OUT: {
+    "channels": []
+}
+[16:16:21] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:21] OUT: {
+    "channels": []
+}
+[16:16:23] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:24] OUT: {
+    "channels": []
+}
+[16:16:26] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:26] OUT: {
+    "channels": []
+}
+[16:16:28] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:28] OUT: {
+    "channels": []
+}
+[16:16:30] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:30] OUT: {
+    "channels": []
+}
+[16:16:32] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:32] OUT: {
+    "channels": []
+}
+[16:16:34] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:35] OUT: {
+    "channels": []
+}
+[16:16:37] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:37] OUT: {
+    "channels": []
+}
+[16:16:39] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:39] OUT: {
+    "channels": []
+}
+[16:16:41] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:41] OUT: {
+    "channels": []
+}
+[16:16:43] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:44] OUT: {
+    "channels": []
+}
+[16:16:46] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:46] OUT: {
+    "channels": []
+}
+[16:16:48] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:48] OUT: {
+    "channels": []
+}
+[16:16:50] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:50] OUT: {
+    "channels": []
+}
+[16:16:52] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:52] OUT: {
+    "channels": []
+}
+[16:16:54] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:55] OUT: {
+    "channels": []
+}
+[16:16:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:57] OUT: {
+    "channels": []
+}
+[16:16:59] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:16:59] OUT: {
+    "channels": []
+}
+[16:17:01] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:01] OUT: {
+    "channels": []
+}
+[16:17:03] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:04] OUT: {
+    "channels": []
+}
+[16:17:06] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:06] OUT: {
+    "channels": []
+}
+[16:17:08] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:08] OUT: {
+    "channels": []
+}
+[16:17:10] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:10] OUT: {
+    "channels": []
+}
+[16:17:12] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:13] OUT: {
+    "channels": []
+}
+[16:17:15] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:15] OUT: {
+    "channels": []
+}
+[16:17:17] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:17] OUT: {
+    "channels": []
+}
+[16:17:19] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:19] OUT: {
+    "channels": []
+}
+[16:17:21] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:21] OUT: {
+    "channels": []
+}
+[16:17:23] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:23] OUT: {
+    "channels": []
+}
+[16:17:25] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:26] OUT: {
+    "channels": []
+}
+[16:17:28] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:28] OUT: {
+    "channels": []
+}
+[16:17:30] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:30] OUT: {
+    "channels": []
+}
+[16:17:32] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:32] OUT: {
+    "channels": []
+}
+[16:17:34] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:34] OUT: {
+    "channels": []
+}
+[16:17:36] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:37] OUT: {
+    "channels": []
+}
+[16:17:39] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:39] OUT: {
+    "channels": []
+}
+[16:17:41] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:41] OUT: {
+    "channels": []
+}
+[16:17:43] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:44] OUT: {
+    "channels": []
+}
+[16:17:46] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:46] OUT: {
+    "channels": []
+}
+[16:17:48] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:48] OUT: {
+    "channels": []
+}
+[16:17:50] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:50] OUT: {
+    "channels": []
+}
+[16:17:52] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:52] OUT: {
+    "channels": []
+}
+[16:17:54] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:54] OUT: {
+    "channels": []
+}
+[16:17:56] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:56] OUT: {
+    "channels": []
+}
+[16:17:58] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:17:59] OUT: {
+    "channels": []
+}
+[16:18:01] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:01] OUT: {
+    "channels": []
+}
+[16:18:03] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:03] OUT: {
+    "channels": []
+}
+[16:18:05] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:05] OUT: {
+    "channels": []
+}
+[16:18:07] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:07] OUT: {
+    "channels": []
+}
+[16:18:09] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:09] OUT: {
+    "channels": []
+}
+[16:18:11] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:11] OUT: {
+    "channels": []
+}
+[16:18:13] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:13] OUT: {
+    "channels": []
+}
+[16:18:15] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:15] OUT: {
+    "channels": []
+}
+[16:18:17] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:17] OUT: {
+    "channels": []
+}
+[16:18:19] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:20] OUT: {
+    "channels": []
+}
+[16:18:22] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:22] OUT: {
+    "channels": []
+}
+[16:18:24] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:24] OUT: {
+    "channels": []
+}
+[16:18:26] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:26] OUT: {
+    "channels": []
+}
+[16:18:28] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:28] OUT: {
+    "channels": []
+}
+[16:18:30] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:30] OUT: {
+    "channels": []
+}
+[16:18:32] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:33] OUT: {
+    "channels": []
+}
+[16:18:35] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:35] OUT: {
+    "channels": []
+}
+[16:18:37] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:38] OUT: {
+    "channels": []
+}
+[16:18:40] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:40] OUT: {
+    "channels": []
+}
+[16:18:42] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:42] OUT: {
+    "channels": []
+}
+[16:18:44] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:45] OUT: {
+    "channels": []
+}
+[16:18:47] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:47] OUT: {
+    "channels": []
+}
+[16:18:49] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:50] OUT: {
+    "channels": []
+}
+[16:18:52] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:52] OUT: {
+    "channels": []
+}
+[16:18:54] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:54] OUT: {
+    "channels": []
+}
+[16:18:56] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:56] OUT: {
+    "channels": []
+}
+[16:18:58] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:18:59] OUT: {
+    "channels": []
+}
+[16:19:01] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:01] OUT: {
+    "channels": []
+}
+[16:19:03] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:03] OUT: {
+    "channels": []
+}
+[16:19:05] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:05] OUT: {
+    "channels": []
+}
+[16:19:07] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:08] OUT: {
+    "channels": []
+}
+[16:19:10] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:10] OUT: {
+    "channels": []
+}
+[16:19:12] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:12] OUT: {
+    "channels": []
+}
+[16:19:14] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:14] OUT: {
+    "channels": []
+}
+[16:19:16] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest3/ant_c --network=regtest --rpcserver=127.0.0.1:11011 listchannels
+[16:19:17] OUT: {
+    "channels": []
+}
+Traceback (most recent call last):
+  File "/home/hatch/workspace/ant/anttest/run_ant_three_operator.py", line 405, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/ant/anttest/run_ant_three_operator.py", line 296, in main
+    chans_c = wait_for(lambda: active_channels("c", 11011),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/ant/anttest/run_ant_three_operator.py", line 94, in wait_for
+    raise RuntimeError("timeout waiting for %s: %s" % (desc, last_err))
+RuntimeError: timeout waiting for ANT C active channel: None
+
+Finished UTC: 2026-12-11 16:19:20
+Exit code: 1
+Duration seconds: 298

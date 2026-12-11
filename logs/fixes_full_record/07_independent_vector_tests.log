@@ -1,0 +1,24 @@
+=== PROBLEM 3 STEP 2: Go tests assert the independent values ===
+Started UTC: 2026-12-11 17:21:52
+=== RUN   TestIndependentSignatureDigest
+=== PAUSE TestIndependentSignatureDigest
+=== CONT  TestIndependentSignatureDigest
+--- PASS: TestIndependentSignatureDigest (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/boat12	0.011s
+boat12 independent exit code: 0
+=== CONT  TestIndependentPathIDKey
+=== CONT  TestPathIDVectors
+--- PASS: TestIndependentPathIDKey (0.00s)
+--- PASS: TestPathIDVectors (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/boat12handler	0.119s
+boat12handler independent exit code: 0
+    --- PASS: TestBOAT11Vectors/The_same,_on_testnet,_with_a_fallback_address_mk2QpYatsKicvFVuTAQLBryyccRXMUaGHP (0.00s)
+    --- PASS: TestBOAT11Vectors/Two_distinct_p_fields_in_an_otherwise_valid_invoice (0.00s)
+    --- PASS: TestBOAT11Vectors/Please_send_$3_for_a_cup_of_coffee_to_the_same_peer,_within_one_minute (0.00s)
+    --- PASS: TestBOAT11Vectors/Now_send_$24_for_an_entire_list_of_things_(hashed) (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/zpay32	0.054s
+zpay32 independent exit code: 0
+Finished UTC: 2026-12-11 17:23:24

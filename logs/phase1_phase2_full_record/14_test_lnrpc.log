@@ -1,0 +1,96 @@
+=== STEP 13: go test lnrpc ===
+Started UTC: 2026-12-11 16:04:05
+Command: go test -count=1 -v ./lnrpc/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/14_test_lnrpc.log
+
+=== RUN   TestRPCTransactionDetailsOrdering
+=== PAUSE TestRPCTransactionDetailsOrdering
+=== RUN   TestForwardHeaders
+=== PAUSE TestForwardHeaders
+=== RUN   TestWebSocketProxyReadLimit
+=== PAUSE TestWebSocketProxyReadLimit
+=== RUN   TestWebSocketProxyBodylessStreamSuccess
+=== PAUSE TestWebSocketProxyBodylessStreamSuccess
+=== RUN   TestWebSocketProxyMethodOverridePostSuccess
+=== PAUSE TestWebSocketProxyMethodOverridePostSuccess
+=== RUN   TestWebSocketProxyBodylessClientFrameIgnoredSuccess
+=== PAUSE TestWebSocketProxyBodylessClientFrameIgnoredSuccess
+=== RUN   TestRequestForwardingReaderWriteToBufferSuccess
+=== PAUSE TestRequestForwardingReaderWriteToBufferSuccess
+=== RUN   TestRequestForwardingReaderDiscardUnblocksWriteSuccess
+=== PAUSE TestRequestForwardingReaderDiscardUnblocksWriteSuccess
+=== RUN   TestWebSocketProxyListLeasesBodylessPostSuccess
+=== PAUSE TestWebSocketProxyListLeasesBodylessPostSuccess
+=== RUN   TestWebSocketProxyDeactivateTowerBodylessPostSuccess
+=== PAUSE TestWebSocketProxyDeactivateTowerBodylessPostSuccess
+=== RUN   TestWebSocketProxyReleaseOutputBodyBearingPostSuccess
+=== PAUSE TestWebSocketProxyReleaseOutputBodyBearingPostSuccess
+=== CONT  TestRPCTransactionDetailsOrdering
+--- PASS: TestRPCTransactionDetailsOrdering (0.00s)
+=== CONT  TestWebSocketProxyReleaseOutputBodyBearingPostSuccess
+=== CONT  TestWebSocketProxyBodylessClientFrameIgnoredSuccess
+=== CONT  TestWebSocketProxyListLeasesBodylessPostSuccess
+=== CONT  TestWebSocketProxyDeactivateTowerBodylessPostSuccess
+--- PASS: TestWebSocketProxyBodylessClientFrameIgnoredSuccess (0.01s)
+=== CONT  TestWebSocketProxyMethodOverridePostSuccess
+--- PASS: TestWebSocketProxyReleaseOutputBodyBearingPostSuccess (0.07s)
+--- PASS: TestWebSocketProxyListLeasesBodylessPostSuccess (0.06s)
+--- PASS: TestWebSocketProxyDeactivateTowerBodylessPostSuccess (0.06s)
+=== CONT  TestWebSocketProxyBodylessStreamSuccess
+=== RUN   TestWebSocketProxyBodylessStreamSuccess/default_GET_subscription
+=== PAUSE TestWebSocketProxyBodylessStreamSuccess/default_GET_subscription
+=== RUN   TestWebSocketProxyBodylessStreamSuccess/method_override_DELETE_stream
+=== PAUSE TestWebSocketProxyBodylessStreamSuccess/method_override_DELETE_stream
+=== CONT  TestWebSocketProxyReadLimit
+=== CONT  TestRequestForwardingReaderDiscardUnblocksWriteSuccess
+--- PASS: TestRequestForwardingReaderDiscardUnblocksWriteSuccess (0.00s)
+=== CONT  TestRequestForwardingReaderWriteToBufferSuccess
+--- PASS: TestRequestForwardingReaderWriteToBufferSuccess (0.00s)
+=== CONT  TestWebSocketProxyBodylessStreamSuccess/default_GET_subscription
+=== CONT  TestForwardHeaders
+=== RUN   TestForwardHeaders/no_headers
+=== PAUSE TestForwardHeaders/no_headers
+=== RUN   TestForwardHeaders/allowed_header_is_forwarded
+=== PAUSE TestForwardHeaders/allowed_header_is_forwarded
+=== RUN   TestForwardHeaders/disallowed_header_is_dropped
+=== PAUSE TestForwardHeaders/disallowed_header_is_dropped
+=== RUN   TestForwardHeaders/macaroon_in_protocol_field_is_forwarded
+=== PAUSE TestForwardHeaders/macaroon_in_protocol_field_is_forwarded
+=== RUN   TestForwardHeaders/protocol_field_without_delimiter_is_ignored
+=== PAUSE TestForwardHeaders/protocol_field_without_delimiter_is_ignored
+=== RUN   TestForwardHeaders/unknown_protocol_field_is_ignored
+=== PAUSE TestForwardHeaders/unknown_protocol_field_is_ignored
+=== RUN   TestForwardHeaders/bare_allowed_protocol_followed_by_valued_protocol
+=== PAUSE TestForwardHeaders/bare_allowed_protocol_followed_by_valued_protocol
+=== RUN   TestForwardHeaders/allowed_protocol_in_list_is_forwarded
+=== PAUSE TestForwardHeaders/allowed_protocol_in_list_is_forwarded
+=== CONT  TestWebSocketProxyBodylessStreamSuccess/method_override_DELETE_stream
+=== CONT  TestForwardHeaders/no_headers
+=== CONT  TestForwardHeaders/bare_allowed_protocol_followed_by_valued_protocol
+=== CONT  TestForwardHeaders/unknown_protocol_field_is_ignored
+=== CONT  TestForwardHeaders/protocol_field_without_delimiter_is_ignored
+=== CONT  TestForwardHeaders/macaroon_in_protocol_field_is_forwarded
+=== CONT  TestForwardHeaders/disallowed_header_is_dropped
+=== CONT  TestForwardHeaders/allowed_header_is_forwarded
+--- PASS: TestWebSocketProxyBodylessStreamSuccess (0.00s)
+    --- PASS: TestWebSocketProxyBodylessStreamSuccess/method_override_DELETE_stream (0.03s)
+    --- PASS: TestWebSocketProxyBodylessStreamSuccess/default_GET_subscription (0.03s)
+=== CONT  TestForwardHeaders/allowed_protocol_in_list_is_forwarded
+--- PASS: TestForwardHeaders (0.00s)
+    --- PASS: TestForwardHeaders/no_headers (0.00s)
+    --- PASS: TestForwardHeaders/bare_allowed_protocol_followed_by_valued_protocol (0.00s)
+    --- PASS: TestForwardHeaders/unknown_protocol_field_is_ignored (0.00s)
+    --- PASS: TestForwardHeaders/protocol_field_without_delimiter_is_ignored (0.00s)
+    --- PASS: TestForwardHeaders/macaroon_in_protocol_field_is_forwarded (0.00s)
+    --- PASS: TestForwardHeaders/disallowed_header_is_dropped (0.00s)
+    --- PASS: TestForwardHeaders/allowed_header_is_forwarded (0.00s)
+    --- PASS: TestForwardHeaders/allowed_protocol_in_list_is_forwarded (0.00s)
+--- PASS: TestWebSocketProxyMethodOverridePostSuccess (0.03s)
+--- PASS: TestWebSocketProxyReadLimit (0.14s)
+PASS
+ok  	github.com/novamailinc/ant/lnrpc	0.464s
+
+Finished UTC: 2026-12-11 16:04:29
+Exit code: 0
+Duration seconds: 24

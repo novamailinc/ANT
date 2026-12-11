@@ -1,0 +1,66 @@
+=== PROBLEM 3 STEP 1: independent vector script run ===
+Started UTC: 2026-12-11 17:18:53
+== 1. BOAT 12 signature tag ==
+tag string: aetherinvoice_requestsignature
+merkle input bytes: 59ea5872bfeb629b925f62e1cee44e68f5b8bb8c7f0d0373edc51ea1bc15f43b
+PASS: BOAT12 signature digest, tag aetherinvoice_requestsignature
+  got:  cf2f5d76ec89b3c14df61ce58a36d738bd2b20515f7e8405257555f8879d3cc3
+  want: cf2f5d76ec89b3c14df61ce58a36d738bd2b20515f7e8405257555f8879d3cc3
+old Lightning tag digest (must differ): 01d50c9ca205c766bb7d862ea1959c9ee98338380bcde9b76643ea33de6e0576
+== 2. BOAT 12 path id tag ==
+node secret point found at counter 1
+node secret point compressed: 02479de14f26eb6991df6a6477b0ca0ff82c4b6feafb7d067f7d4b728cb7dc41d1
+test private key seed bytes: 0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20
+ECDH shared secret, sha256 of compressed shared point: f20605bc2fa5621c46cc4263ba41ec9573a2265af76b5b271c894e5bc83c2773
+path id key, tagged hash of tag boat12/path-id: d18919ce2a2bde660426583b03bbe5cf48939875afd79afda5d75154bead8999
+binding bytes: 0100000000000000000000000000000000000000000000000000000000000000
+PASS: BOAT12 path id, offer
+  got:  01760ee73dbdfc13a71291b68c1129adeee7a1ff38da1be1b858067497a7aff2
+  want: 01760ee73dbdfc13a71291b68c1129adeee7a1ff38da1be1b858067497a7aff2
+PASS: BOAT12 path id, reply
+  got:  45410ecfeedc8ce77e1d99efcea299e3b016179ecc106372e5fbec75204fd7e7
+  want: 45410ecfeedc8ce77e1d99efcea299e3b016179ecc106372e5fbec75204fd7e7
+payment id tag recomputed: 1833a7f4cdddbcf6ceb7addf4dfcce23
+payment id tag in vector:  1833a7f4cdddbcf6ceb7addf4dfcce23
+PASS: BOAT12 payment path id tag
+  got:  1833a7f4cdddbcf6ceb7addf4dfcce23
+  want: 1833a7f4cdddbcf6ceb7addf4dfcce23
+PASS: BOAT12 payment preimage
+  got:  d3bdf3042bd692252cbffb73e466103820c4fb255f3bad8da955798cf57bf4bb
+  want: d3bdf3042bd692252cbffb73e466103820c4fb255f3bad8da955798cf57bf4bb
+== 3. zpay32 bech32 vectors ==
+invoice-test.json entries: 31
+valid entries: 16
+invoice: lnbc1pvjluezsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3z
+  hrp: lnbc
+PASS: bech32 checksum valid for Please make a donation of any amount usi
+  got:  True
+  want: True
+PASS: invoice hrp starts with ln for Please make a donation of any amount usi
+  got:  ln
+  want: ln
+invoice: lnbc2500u1pvjluezsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3
+  hrp: lnbc2500u
+PASS: bech32 checksum valid for Please send $3 for a cup of coffee to th
+  got:  True
+  want: True
+PASS: invoice hrp starts with ln for Please send $3 for a cup of coffee to th
+  got:  ln
+  want: ln
+invoice: lnbc2500u1pvjluezsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3
+  hrp: lnbc2500u
+PASS: bech32 checksum valid for Please send 0.0025 BTC for a cup of nons
+  got:  True
+  want: True
+PASS: invoice hrp starts with ln for Please send 0.0025 BTC for a cup of nons
+  got:  ln
+  want: ln
+== 4. invoice URI prefix ==
+PASS: aether URI prefix literal present in arg_parse.go
+  got:  True
+  want: True
+NOTE: the bech32 invoice HRP stays ln plus the network HRP, for example lnbc. The aether: string is the URI scheme prefix stripped by StripPrefix, not the bech32 HRP. The zpay32 vectors are the original BOLT 11 vectors decoded by the test, not values recomputed under a BOAT tag. That spec claim is corrected in the BOAT specification.
+
+INDEPENDENT VECTOR CHECK PASSED: all values agree.
+independent script exit code: 0
+Finished UTC: 2026-12-11 17:18:53

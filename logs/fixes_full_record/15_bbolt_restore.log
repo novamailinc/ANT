@@ -1,0 +1,106 @@
+=== PROBLEM 5: bbolt restore ===
+Started UTC: 2026-12-11 18:28:58
+--- before counts ---
+bboat occurrences in Go files: 78
+bbolt occurrences in Go files: 10
+BoatBackend occurrences: 92
+--- step 1: bboat to bbolt in Go files ---
+fixed ./batch/batch_test.go
+fixed ./batch/interface.go
+fixed ./batch/kvdb.go
+fixed ./channeldb/migration13/migration.go
+fixed ./channeldb/migration23/migration.go
+fixed ./channeldb/migration_01_to_11/db.go
+fixed ./channeldb/migration_01_to_11/options.go
+fixed ./channeldb/channel.go
+fixed ./channeldb/close_channel_test.go
+fixed ./channeldb/options.go
+fixed ./chanstate/open_channel.go
+fixed ./cmd/commands/cmd_payments.go
+fixed ./graph/db/migration1/sql_migration_test.go
+fixed ./graph/db/benchmark_test.go
+fixed ./graph/db/graph_test.go
+fixed ./htlcswitch/decayedlog.go
+fixed ./htlcswitch/payment_result_test.go
+fixed ./itest/ant_routing_test.go
+fixed ./itest/ant_test.go
+fixed ./kvdb/sqlbase/bucket_id_cache.go
+fixed ./kvdb/backend.go
+fixed ./kvdb/backend_js.go
+fixed ./kvdb/config.go
+fixed ./lncfg/db.go
+fixed ./lncfg/db_internal_test.go
+fixed ./lnrpc/walletrpc/testdata/listaddresses_legacy_wallet_test.go
+fixed ./lntest/harness.go
+fixed ./lntest/harness_setup.go
+fixed ./payments/db/migration1/migration_external_test.go
+fixed ./payments/db/migration1/migration_validation.go
+fixed ./walletunlocker/service_internal_test.go
+fixed ./walletunlocker/service_test.go
+fixed ./watchtower/wtdb/client_db.go
+fixed ./watchtower/wtdb/tower_db.go
+fixed ./watchtower/wtdb/version.go
+fixed ./config_builder.go
+--- step 2: BoatBackend to BoltBackend, BoatBatcher to BoltBatcher, BoatConfig to BoltConfig ---
+fixed ./aliasmgr/aliasmgr_test.go
+fixed ./batch/batch_test.go
+fixed ./batch/kvdb.go
+fixed ./chainntnfs/neutrinonotify/neutrino_test.go
+fixed ./channeldb/migration_01_to_11/db.go
+fixed ./channeldb/migtest/migtest.go
+fixed ./channeldb/db.go
+fixed ./chanstate/kv_forwarding_package_test.go
+fixed ./contractcourt/briefcase_test.go
+fixed ./contractcourt/channel_arbitrator_test.go
+fixed ./graph/db/migration1/sql_migration_test.go
+fixed ./graph/db/kv_store.go
+fixed ./graph/db/benchmark_test.go
+fixed ./htlcswitch/decayedlog_test.go
+fixed ./htlcswitch/resolution_store_test.go
+fixed ./htlcswitch/decayedlog.go
+fixed ./kvdb/boat_fixture.go
+fixed ./kvdb/backend.go
+fixed ./kvdb/backend_js.go
+fixed ./kvdb/config.go
+fixed ./lncfg/db_test.go
+fixed ./lncfg/db.go
+fixed ./lnrpc/walletrpc/testdata/listaddresses_legacy_wallet_test.go
+fixed ./lntest/unittest/backend.go
+fixed ./lnwallet/test/test_interface.go
+fixed ./macaroons/service_test.go
+fixed ./macaroons/store_test.go
+fixed ./payments/db/migration1/migration_external_test.go
+fixed ./routing/chainview/interface_test.go
+fixed ./routing/integrated_routing_context_test.go
+fixed ./routing/missioncontrol_store_test.go
+fixed ./routing/missioncontrol_test.go
+fixed ./walletunlocker/service_internal_test.go
+fixed ./walletunlocker/service_test.go
+fixed ./watchtower/wtclient/client_test.go
+fixed ./watchtower/wtclient/queue_test.go
+fixed ./watchtower/wtdb/client_db_test.go
+fixed ./watchtower/wtdb/queue_test.go
+fixed ./watchtower/wtdb/tower_db_test.go
+fixed ./watchtower/wtdb/client_db.go
+fixed ./config_builder.go
+--- step 3: wallet config helpers derived from the bbolt wallet DB ---
+fixed ./lncfg/db.go
+fixed ./lnwallet/test/test_interface.go
+fixed ./walletunlocker/service_test.go
+--- step 4: kvdb file renames ---
+renamed kvdb/boat_compact.go to kvdb/bbolt_compact.go
+renamed kvdb/boat_fixture.go to kvdb/bbolt_fixture.go
+renamed kvdb/boat_test.go to kvdb/bbolt_test.go
+--- step 5: TestBoat to TestBolt in kvdb tests ---
+9:func TestBolt(t *testing.T) {
+--- step 6: docs bench flag value ---
+--- after counts ---
+bboat occurrences in Go files: 0
+bbolt occurrences in Go files: 88
+BoatBackend occurrences: 0
+BoltBackend occurrences: 92
+--- log message check ---
+1202:		d.logger.Infof("Opening bbolt database, sync_freelist=%v, "+
+--- remaining bboat anywhere in Go files ---
+none
+Finished UTC: 2026-12-11 18:29:11

@@ -1,0 +1,617 @@
+=== STEP 19: go test channeldb ===
+Started UTC: 2026-12-11 16:07:48
+Command: go test -count=1 -v ./channeldb/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/20_test_channeldb.log
+
+=== RUN   TestMultiAddrSource
+=== PAUSE TestMultiAddrSource
+=== RUN   TestOpenChannelPutGetDelete
+=== PAUSE TestOpenChannelPutGetDelete
+=== RUN   TestOptionalShutdown
+=== RUN   TestOptionalShutdown/no_shutdown_scripts
+=== RUN   TestOptionalShutdown/local_shutdown_script
+=== RUN   TestOptionalShutdown/remote_shutdown_script
+=== RUN   TestOptionalShutdown/both_scripts_set
+--- PASS: TestOptionalShutdown (0.46s)
+    --- PASS: TestOptionalShutdown/no_shutdown_scripts (0.17s)
+    --- PASS: TestOptionalShutdown/local_shutdown_script (0.10s)
+    --- PASS: TestOptionalShutdown/remote_shutdown_script (0.10s)
+    --- PASS: TestOptionalShutdown/both_scripts_set (0.09s)
+=== RUN   TestChannelStateTransition
+=== PAUSE TestChannelStateTransition
+=== RUN   TestOpeningChannelTxConfirmation
+=== PAUSE TestOpeningChannelTxConfirmation
+=== RUN   TestFetchPendingChannels
+=== PAUSE TestFetchPendingChannels
+=== RUN   TestRemoteNextRevocationOptional
+=== PAUSE TestRemoteNextRevocationOptional
+=== RUN   TestFetchClosedChannels
+=== PAUSE TestFetchClosedChannels
+=== RUN   TestFetchWaitingCloseChannels
+=== PAUSE TestFetchWaitingCloseChannels
+=== RUN   TestShutdownInfo
+=== PAUSE TestShutdownInfo
+=== RUN   TestRefresh
+=== PAUSE TestRefresh
+=== RUN   TestCloseInitiator
+=== RUN   TestCloseInitiator/local_coop_close
+=== PAUSE TestCloseInitiator/local_coop_close
+=== RUN   TestCloseInitiator/remote_coop_close
+=== PAUSE TestCloseInitiator/remote_coop_close
+=== RUN   TestCloseInitiator/local_force_close
+=== PAUSE TestCloseInitiator/local_force_close
+=== CONT  TestCloseInitiator/local_coop_close
+=== CONT  TestCloseInitiator/local_force_close
+=== CONT  TestCloseInitiator/remote_coop_close
+--- PASS: TestCloseInitiator (0.00s)
+    --- PASS: TestCloseInitiator/remote_coop_close (0.22s)
+    --- PASS: TestCloseInitiator/local_force_close (0.22s)
+    --- PASS: TestCloseInitiator/local_coop_close (0.23s)
+=== RUN   TestCloseChannelStatus
+--- PASS: TestCloseChannelStatus (0.21s)
+=== RUN   TestHasChanStatus
+=== RUN   TestHasChanStatus/default
+=== RUN   TestHasChanStatus/single_flag
+=== RUN   TestHasChanStatus/multiple_flags
+--- PASS: TestHasChanStatus (0.00s)
+    --- PASS: TestHasChanStatus/default (0.00s)
+    --- PASS: TestHasChanStatus/single_flag (0.00s)
+    --- PASS: TestHasChanStatus/multiple_flags (0.00s)
+=== RUN   TestKeyLocatorEncoding
+--- PASS: TestKeyLocatorEncoding (0.00s)
+=== RUN   TestFinalHtlcs
+=== PAUSE TestFinalHtlcs
+=== RUN   TestOnchainFinalHtlcsWithoutOptIn
+=== PAUSE TestOnchainFinalHtlcsWithoutOptIn
+=== RUN   TestHTLCsExtraData
+=== PAUSE TestHTLCsExtraData
+=== RUN   TestOnionBlobIncorrectLength
+=== PAUSE TestOnionBlobIncorrectLength
+=== RUN   TestCloseChannelRemovesOpeningState
+=== PAUSE TestCloseChannelRemovesOpeningState
+=== RUN   TestCloseChannelTombstoneWritePath
+=== PAUSE TestCloseChannelTombstoneWritePath
+=== RUN   TestCloseChannelTombstoneRedundantClose
+=== PAUSE TestCloseChannelTombstoneRedundantClose
+=== RUN   TestCloseChannelTombstoneRemovesFromOpenScans
+=== PAUSE TestCloseChannelTombstoneRemovesFromOpenScans
+=== RUN   TestClosedChannelHiddenFromFetchChannel
+=== PAUSE TestClosedChannelHiddenFromFetchChannel
+=== RUN   TestClosedChannelHiddenFromDirectMethods
+=== PAUSE TestClosedChannelHiddenFromDirectMethods
+=== RUN   TestCloseChannelSync
+=== PAUSE TestCloseChannelSync
+=== RUN   TestOpenWithCreate
+=== PAUSE TestOpenWithCreate
+=== RUN   TestWipe
+=== PAUSE TestWipe
+=== RUN   TestFetchClosedChannelForID
+=== PAUSE TestFetchClosedChannelForID
+=== RUN   TestMultiSourceAddrsForNode
+=== PAUSE TestMultiSourceAddrsForNode
+=== RUN   TestFetchChannel
+=== PAUSE TestFetchChannel
+=== RUN   TestRestoreChannelShells
+=== PAUSE TestRestoreChannelShells
+=== RUN   TestAbandonChannel
+=== PAUSE TestAbandonChannel
+=== RUN   TestFetchChannels
+=== RUN   TestFetchChannels/get_all_channels
+=== PAUSE TestFetchChannels/get_all_channels
+=== RUN   TestFetchChannels/pending_channels
+=== PAUSE TestFetchChannels/pending_channels
+=== RUN   TestFetchChannels/open_channels
+=== PAUSE TestFetchChannels/open_channels
+=== RUN   TestFetchChannels/waiting_close_channels
+=== PAUSE TestFetchChannels/waiting_close_channels
+=== RUN   TestFetchChannels/not_waiting_close_channels
+=== PAUSE TestFetchChannels/not_waiting_close_channels
+=== RUN   TestFetchChannels/pending_waiting
+=== PAUSE TestFetchChannels/pending_waiting
+=== RUN   TestFetchChannels/pending,_not_waiting
+=== PAUSE TestFetchChannels/pending,_not_waiting
+=== RUN   TestFetchChannels/open_waiting
+=== PAUSE TestFetchChannels/open_waiting
+=== RUN   TestFetchChannels/open,_not_waiting
+=== PAUSE TestFetchChannels/open,_not_waiting
+=== CONT  TestFetchChannels/get_all_channels
+=== CONT  TestFetchChannels/pending_waiting
+=== CONT  TestFetchChannels/not_waiting_close_channels
+=== CONT  TestFetchChannels/open_channels
+=== CONT  TestFetchChannels/waiting_close_channels
+=== CONT  TestFetchChannels/pending_channels
+=== CONT  TestFetchChannels/open_waiting
+=== CONT  TestFetchChannels/open,_not_waiting
+=== CONT  TestFetchChannels/pending,_not_waiting
+--- PASS: TestFetchChannels (0.00s)
+    --- PASS: TestFetchChannels/pending_waiting (0.52s)
+    --- PASS: TestFetchChannels/get_all_channels (0.52s)
+    --- PASS: TestFetchChannels/open_channels (0.53s)
+    --- PASS: TestFetchChannels/not_waiting_close_channels (0.54s)
+    --- PASS: TestFetchChannels/waiting_close_channels (0.48s)
+    --- PASS: TestFetchChannels/open,_not_waiting (0.48s)
+    --- PASS: TestFetchChannels/pending_channels (0.49s)
+    --- PASS: TestFetchChannels/open_waiting (0.53s)
+    --- PASS: TestFetchChannels/pending,_not_waiting (0.40s)
+=== RUN   TestFetchHistoricalChannel
+--- PASS: TestFetchHistoricalChannel (0.22s)
+=== RUN   TestFetchPermTempPeer
+=== PAUSE TestFetchPermTempPeer
+=== RUN   TestForwardingLogBasicStorageAndQuery
+=== PAUSE TestForwardingLogBasicStorageAndQuery
+=== RUN   TestForwardingLogQueryOptions
+=== PAUSE TestForwardingLogQueryOptions
+=== RUN   TestForwardingLogQueryLimit
+=== PAUSE TestForwardingLogQueryLimit
+=== RUN   TestForwardingLogMakeUniqueTimestamps
+=== PAUSE TestForwardingLogMakeUniqueTimestamps
+=== RUN   TestForwardingLogStoreEvent
+=== PAUSE TestForwardingLogStoreEvent
+=== RUN   TestForwardingLogDecodeForwardingEvent
+=== PAUSE TestForwardingLogDecodeForwardingEvent
+=== RUN   TestForwardingLogQueryChanIDs
+=== PAUSE TestForwardingLogQueryChanIDs
+=== RUN   TestForwardingLogDeletion
+=== PAUSE TestForwardingLogDeletion
+=== RUN   TestForwardingLogPartialDeletion
+=== PAUSE TestForwardingLogPartialDeletion
+=== RUN   TestForwardingLogBatchDeletion
+=== PAUSE TestForwardingLogBatchDeletion
+=== RUN   TestForwardingLogDeleteEmpty
+=== PAUSE TestForwardingLogDeleteEmpty
+=== RUN   TestForwardingLogDeleteTimeBoundary
+=== PAUSE TestForwardingLogDeleteTimeBoundary
+=== RUN   TestForwardingLogDeleteMaxBatchSize
+=== PAUSE TestForwardingLogDeleteMaxBatchSize
+=== RUN   TestForwardingLogDeleteIdempotent
+=== PAUSE TestForwardingLogDeleteIdempotent
+=== RUN   TestForwardingLogDeleteInvariants
+    forwarding_log_test.go:1004: [rapid] OK, passed 100 tests (27.280871201s)
+--- PASS: TestForwardingLogDeleteInvariants (27.34s)
+=== RUN   TestFwdResponseStoreRoundTrip
+=== PAUSE TestFwdResponseStoreRoundTrip
+=== RUN   TestFwdResponseStoreSkipsAcked
+=== PAUSE TestFwdResponseStoreSkipsAcked
+=== RUN   TestFwdResponseStoreSkipsUnknownUpdate
+=== PAUSE TestFwdResponseStoreSkipsUnknownUpdate
+=== RUN   TestSerializeFwdResponseRejectsUnknown
+=== PAUSE TestSerializeFwdResponseRejectsUnknown
+=== RUN   TestFetchFwdResponsesRejectsUnknownMessage
+=== PAUSE TestFetchFwdResponsesRejectsUnknownMessage
+=== RUN   TestFetchFwdResponsesRejectsInvalidKey
+=== PAUSE TestFetchFwdResponsesRejectsInvalidKey
+=== RUN   TestCloseChannelPersistsResponses
+=== PAUSE TestCloseChannelPersistsResponses
+=== RUN   TestHeightHintCacheConfirms
+=== PAUSE TestHeightHintCacheConfirms
+=== RUN   TestHeightHintCacheConfirmsPerScript
+=== PAUSE TestHeightHintCacheConfirmsPerScript
+=== RUN   TestHeightHintCacheSpends
+=== PAUSE TestHeightHintCacheSpends
+=== RUN   TestQueryDisable
+--- PASS: TestQueryDisable (0.30s)
+=== RUN   TestHeightHintEncoding
+=== PAUSE TestHeightHintEncoding
+=== RUN   TestHeightHintLegacyPrefixRestart
+--- PASS: TestHeightHintLegacyPrefixRestart (0.41s)
+=== RUN   TestHeightHintLegacyPrefixWriteFailure
+--- PASS: TestHeightHintLegacyPrefixWriteFailure (0.31s)
+=== RUN   TestHeightHintPrefixRetainsCachedHints
+=== RUN   TestHeightHintPrefixRetainsCachedHints/disabled_lookup
+=== RUN   TestHeightHintPrefixRetainsCachedHints/legacy_hint_at_prefix_start
+--- PASS: TestHeightHintPrefixRetainsCachedHints (0.61s)
+    --- PASS: TestHeightHintPrefixRetainsCachedHints/disabled_lookup (0.31s)
+    --- PASS: TestHeightHintPrefixRetainsCachedHints/legacy_hint_at_prefix_start (0.31s)
+=== RUN   TestEncodeDecodeAmpInvoiceState
+=== PAUSE TestEncodeDecodeAmpInvoiceState
+=== RUN   TestInvoiceBucketTombstone
+=== PAUSE TestInvoiceBucketTombstone
+=== RUN   TestDeserializeWrappedLogUpdates
+--- PASS: TestDeserializeWrappedLogUpdates (0.29s)
+=== RUN   TestDeserializeLogUpdatesRejectsTrailingData
+--- PASS: TestDeserializeLogUpdatesRejectsTrailingData (0.00s)
+=== RUN   TestVersionFetchPut
+=== PAUSE TestVersionFetchPut
+=== RUN   TestOrderOfMigrations
+=== PAUSE TestOrderOfMigrations
+=== RUN   TestGlobalVersionList
+=== PAUSE TestGlobalVersionList
+=== RUN   TestMigrationWithPanic
+=== PAUSE TestMigrationWithPanic
+=== RUN   TestMigrationWithFatal
+=== PAUSE TestMigrationWithFatal
+=== RUN   TestMigrationWithoutErrors
+=== PAUSE TestMigrationWithoutErrors
+=== RUN   TestMigrationReversion
+=== PAUSE TestMigrationReversion
+=== RUN   TestMigrationDryRun
+=== PAUSE TestMigrationDryRun
+=== RUN   TestOptionalMeta
+=== PAUSE TestOptionalMeta
+=== RUN   TestApplyOptionalVersions
+--- PASS: TestApplyOptionalVersions (0.18s)
+=== RUN   TestFetchMeta
+=== PAUSE TestFetchMeta
+=== RUN   TestFetchMetaMissingDBVersion
+=== PAUSE TestFetchMetaMissingDBVersion
+=== RUN   TestInitChannelDBCreatesMissingTopLevelBuckets
+=== PAUSE TestInitChannelDBCreatesMissingTopLevelBuckets
+=== RUN   TestMissingDBVersionRunsWaitingProofMigration
+=== PAUSE TestMissingDBVersionRunsWaitingProofMigration
+=== RUN   TestMissingDBVersionRecoveryRequiresBaseline
+=== PAUSE TestMissingDBVersionRecoveryRequiresBaseline
+=== RUN   TestMarkerAndTombstone
+=== PAUSE TestMarkerAndTombstone
+=== RUN   TestLinkNodeEncodeDecode
+=== PAUSE TestLinkNodeEncodeDecode
+=== RUN   TestDeleteLinkNode
+=== PAUSE TestDeleteLinkNode
+=== RUN   TestRepairLinkNodes
+=== PAUSE TestRepairLinkNodes
+=== RUN   TestFindMissingLinkNodes
+=== PAUSE TestFindMissingLinkNodes
+=== RUN   TestCreateLinkNodes
+=== PAUSE TestCreateLinkNodes
+=== RUN   TestFlapCount
+--- PASS: TestFlapCount (0.11s)
+=== RUN   TestPersistReport
+=== RUN   TestPersistReport/Non-nil_spend_txid
+=== RUN   TestPersistReport/Nil_spend_txid
+--- PASS: TestPersistReport (0.30s)
+    --- PASS: TestPersistReport/Non-nil_spend_txid (0.12s)
+    --- PASS: TestPersistReport/Nil_spend_txid (0.19s)
+=== RUN   TestFetchChannelReadBucket
+--- PASS: TestFetchChannelReadBucket (0.10s)
+=== RUN   TestFetchChannelWriteBucket
+=== RUN   TestFetchChannelWriteBucket/no_existing_buckets
+=== RUN   TestFetchChannelWriteBucket/reports_bucket_exists
+=== RUN   TestFetchChannelWriteBucket/chainhash_bucket_exists
+=== RUN   TestFetchChannelWriteBucket/channel_bucket_exists
+--- PASS: TestFetchChannelWriteBucket (0.80s)
+    --- PASS: TestFetchChannelWriteBucket/no_existing_buckets (0.17s)
+    --- PASS: TestFetchChannelWriteBucket/reports_bucket_exists (0.20s)
+    --- PASS: TestFetchChannelWriteBucket/chainhash_bucket_exists (0.22s)
+    --- PASS: TestFetchChannelWriteBucket/channel_bucket_exists (0.21s)
+=== RUN   TestWriteTLVStream
+=== PAUSE TestWriteTLVStream
+=== RUN   TestReadTLVStream
+=== PAUSE TestReadTLVStream
+=== RUN   TestReadTLVStreamErr
+=== PAUSE TestReadTLVStreamErr
+=== RUN   TestSerializeHTLCEntriesEmptyRHash
+=== PAUSE TestSerializeHTLCEntriesEmptyRHash
+=== RUN   TestSerializeHTLCEntriesWithRHash
+=== PAUSE TestSerializeHTLCEntriesWithRHash
+=== RUN   TestSerializeHTLCEntries
+=== PAUSE TestSerializeHTLCEntries
+=== RUN   TestSerializeAndDeserializeRevLog
+=== PAUSE TestSerializeAndDeserializeRevLog
+=== RUN   TestDeserializeHTLCEntriesEmptyRHash
+=== PAUSE TestDeserializeHTLCEntriesEmptyRHash
+=== RUN   TestDeserializeHTLCEntries
+=== PAUSE TestDeserializeHTLCEntries
+=== RUN   TestFetchLogBucket
+=== PAUSE TestFetchLogBucket
+=== RUN   TestDeleteLogBucket
+=== PAUSE TestDeleteLogBucket
+=== RUN   TestPutRevocationLog
+=== PAUSE TestPutRevocationLog
+=== RUN   TestFetchRevocationLogCompatible
+=== PAUSE TestFetchRevocationLogCompatible
+=== RUN   TestDeserializeHTLCEntriesLegacy
+=== PAUSE TestDeserializeHTLCEntriesLegacy
+=== RUN   TestWaitingProofStore
+=== PAUSE TestWaitingProofStore
+=== RUN   TestWaitingProofEncodePrefix
+=== PAUSE TestWaitingProofEncodePrefix
+=== RUN   TestWaitingProofDecodeUnknownType
+=== PAUSE TestWaitingProofDecodeUnknownType
+=== RUN   TestWaitingProofV2RoundTrip
+=== PAUSE TestWaitingProofV2RoundTrip
+=== RUN   TestWaitingProofV2Store
+=== PAUSE TestWaitingProofV2Store
+=== RUN   TestWaitingProofCrossVersionKeyIsolation
+=== PAUSE TestWaitingProofCrossVersionKeyIsolation
+=== RUN   TestWitnessCacheSha256Retrieval
+=== PAUSE TestWitnessCacheSha256Retrieval
+=== RUN   TestWitnessCacheSha256Deletion
+=== PAUSE TestWitnessCacheSha256Deletion
+=== RUN   TestWitnessCacheUnknownWitness
+=== PAUSE TestWitnessCacheUnknownWitness
+=== RUN   TestAddSha256Witnesses
+--- PASS: TestAddSha256Witnesses (0.41s)
+=== CONT  TestMultiAddrSource
+=== RUN   TestMultiAddrSource/both_sources_have_results
+=== PAUSE TestMultiAddrSource/both_sources_have_results
+=== RUN   TestMultiAddrSource/only_once_source_has_results
+=== PAUSE TestMultiAddrSource/only_once_source_has_results
+=== RUN   TestMultiAddrSource/unknown_address
+=== PAUSE TestMultiAddrSource/unknown_address
+=== CONT  TestMultiAddrSource/both_sources_have_results
+=== CONT  TestWitnessCacheUnknownWitness
+=== CONT  TestWitnessCacheSha256Deletion
+=== CONT  TestWitnessCacheSha256Retrieval
+=== CONT  TestFetchFwdResponsesRejectsUnknownMessage
+=== CONT  TestSerializeFwdResponseRejectsUnknown
+--- PASS: TestSerializeFwdResponseRejectsUnknown (0.00s)
+=== CONT  TestFwdResponseStoreSkipsUnknownUpdate
+--- PASS: TestWitnessCacheUnknownWitness (0.16s)
+--- PASS: TestFetchFwdResponsesRejectsUnknownMessage (0.20s)
+=== CONT  TestFwdResponseStoreSkipsAcked
+--- PASS: TestWitnessCacheSha256Retrieval (0.29s)
+=== CONT  TestFwdResponseStoreRoundTrip
+--- PASS: TestFwdResponseStoreSkipsUnknownUpdate (0.35s)
+=== CONT  TestForwardingLogDeleteIdempotent
+--- PASS: TestWitnessCacheSha256Deletion (0.55s)
+=== CONT  TestForwardingLogDeleteMaxBatchSize
+=== CONT  TestForwardingLogDeleteTimeBoundary
+--- PASS: TestFwdResponseStoreSkipsAcked (0.41s)
+--- PASS: TestFwdResponseStoreRoundTrip (0.40s)
+=== CONT  TestForwardingLogDeleteEmpty
+--- PASS: TestForwardingLogDeleteIdempotent (0.35s)
+=== CONT  TestForwardingLogBatchDeletion
+--- PASS: TestForwardingLogDeleteEmpty (0.18s)
+=== CONT  TestForwardingLogPartialDeletion
+--- PASS: TestForwardingLogDeleteMaxBatchSize (0.32s)
+=== CONT  TestForwardingLogDeletion
+--- PASS: TestForwardingLogDeleteTimeBoundary (0.28s)
+=== CONT  TestForwardingLogQueryChanIDs
+--- PASS: TestForwardingLogDeletion (0.21s)
+=== CONT  TestForwardingLogDecodeForwardingEvent
+=== RUN   TestForwardingLogQueryChanIDs/only_incomingChanIDs_filter
+=== RUN   TestForwardingLogQueryChanIDs/only_outgoingChanIDs_filter
+=== RUN   TestForwardingLogQueryChanIDs/incoming_and_outgoingChanIDs_filter
+--- PASS: TestForwardingLogQueryChanIDs (0.26s)
+    --- PASS: TestForwardingLogQueryChanIDs/only_incomingChanIDs_filter (0.00s)
+    --- PASS: TestForwardingLogQueryChanIDs/only_outgoingChanIDs_filter (0.00s)
+    --- PASS: TestForwardingLogQueryChanIDs/incoming_and_outgoingChanIDs_filter (0.00s)
+=== CONT  TestForwardingLogStoreEvent
+--- PASS: TestForwardingLogPartialDeletion (0.29s)
+=== CONT  TestForwardingLogMakeUniqueTimestamps
+--- PASS: TestForwardingLogMakeUniqueTimestamps (0.00s)
+=== CONT  TestForwardingLogQueryLimit
+=== CONT  TestForwardingLogQueryOptions
+--- PASS: TestForwardingLogDecodeForwardingEvent (0.22s)
+--- PASS: TestForwardingLogBatchDeletion (0.52s)
+=== CONT  TestForwardingLogBasicStorageAndQuery
+--- PASS: TestForwardingLogQueryLimit (0.24s)
+=== CONT  TestFetchPermTempPeer
+--- PASS: TestForwardingLogStoreEvent (0.30s)
+=== CONT  TestAbandonChannel
+--- PASS: TestForwardingLogQueryOptions (0.20s)
+=== CONT  TestRestoreChannelShells
+--- PASS: TestForwardingLogBasicStorageAndQuery (0.23s)
+=== CONT  TestFetchChannel
+--- PASS: TestRestoreChannelShells (0.23s)
+=== CONT  TestMultiSourceAddrsForNode
+--- PASS: TestAbandonChannel (0.33s)
+=== CONT  TestFetchClosedChannelForID
+--- PASS: TestMultiSourceAddrsForNode (0.26s)
+=== CONT  TestWipe
+--- PASS: TestFetchChannel (0.40s)
+=== CONT  TestOpenWithCreate
+--- PASS: TestFetchPermTempPeer (0.66s)
+=== CONT  TestCloseChannelSync
+--- PASS: TestOpenWithCreate (0.30s)
+=== CONT  TestClosedChannelHiddenFromDirectMethods
+--- PASS: TestWipe (0.38s)
+=== CONT  TestClosedChannelHiddenFromFetchChannel
+--- PASS: TestCloseChannelSync (0.60s)
+=== CONT  TestCloseChannelTombstoneRemovesFromOpenScans
+--- PASS: TestClosedChannelHiddenFromDirectMethods (0.42s)
+=== CONT  TestDeleteLinkNode
+=== CONT  TestWaitingProofCrossVersionKeyIsolation
+--- PASS: TestClosedChannelHiddenFromFetchChannel (0.50s)
+--- PASS: TestDeleteLinkNode (0.21s)
+=== CONT  TestWaitingProofV2Store
+=== CONT  TestWaitingProofV2RoundTrip
+=== RUN   TestWaitingProofV2RoundTrip/with_combined_nonce
+=== PAUSE TestWaitingProofV2RoundTrip/with_combined_nonce
+=== RUN   TestWaitingProofV2RoundTrip/without_combined_nonce
+=== PAUSE TestWaitingProofV2RoundTrip/without_combined_nonce
+=== CONT  TestWaitingProofDecodeUnknownType
+--- PASS: TestWaitingProofDecodeUnknownType (0.00s)
+=== CONT  TestWaitingProofEncodePrefix
+--- PASS: TestWaitingProofEncodePrefix (0.00s)
+=== CONT  TestWaitingProofStore
+--- PASS: TestWaitingProofCrossVersionKeyIsolation (0.23s)
+--- PASS: TestCloseChannelTombstoneRemovesFromOpenScans (0.56s)
+--- PASS: TestWaitingProofV2Store (0.25s)
+=== CONT  TestDeserializeHTLCEntriesLegacy
+=== CONT  TestFetchRevocationLogCompatible
+--- PASS: TestWaitingProofStore (0.31s)
+=== CONT  TestPutRevocationLog
+=== RUN   TestFetchRevocationLogCompatible/fetch_new_log
+=== RUN   TestPutRevocationLog/successful_put_with_amount_data
+=== RUN   TestFetchRevocationLogCompatible/fetch_legacy_log
+=== RUN   TestPutRevocationLog/successful_put_with_no_amount_data
+=== RUN   TestFetchRevocationLogCompatible/fetch_new_log_only
+=== RUN   TestPutRevocationLog/our_index_too_big
+=== RUN   TestFetchRevocationLogCompatible/no_buckets_created
+=== RUN   TestPutRevocationLog/their_index_too_big
+=== RUN   TestPutRevocationLog/htlc_index_too_big
+=== RUN   TestFetchRevocationLogCompatible/no_log_found
+--- PASS: TestFetchRevocationLogCompatible (1.17s)
+    --- PASS: TestFetchRevocationLogCompatible/fetch_new_log (0.00s)
+    --- PASS: TestFetchRevocationLogCompatible/fetch_legacy_log (0.00s)
+    --- PASS: TestFetchRevocationLogCompatible/fetch_new_log_only (0.00s)
+    --- PASS: TestFetchRevocationLogCompatible/no_buckets_created (0.00s)
+    --- PASS: TestFetchRevocationLogCompatible/no_log_found (0.00s)
+=== CONT  TestDeleteLogBucket
+=== RUN   TestPutRevocationLog/dust_htlc_not_saved_with_amount_data
+--- PASS: TestDeleteLogBucket (0.20s)
+=== CONT  TestFetchLogBucket
+=== RUN   TestPutRevocationLog/dust_htlc_not_saved_with_no_amount_data
+--- PASS: TestPutRevocationLog (1.39s)
+    --- PASS: TestPutRevocationLog/successful_put_with_amount_data (0.10s)
+    --- PASS: TestPutRevocationLog/successful_put_with_no_amount_data (0.07s)
+    --- PASS: TestPutRevocationLog/our_index_too_big (0.00s)
+    --- PASS: TestPutRevocationLog/their_index_too_big (0.00s)
+    --- PASS: TestPutRevocationLog/htlc_index_too_big (0.00s)
+    --- PASS: TestPutRevocationLog/dust_htlc_not_saved_with_amount_data (0.09s)
+    --- PASS: TestPutRevocationLog/dust_htlc_not_saved_with_no_amount_data (0.06s)
+=== CONT  TestDeserializeHTLCEntries
+--- PASS: TestDeserializeHTLCEntries (0.00s)
+=== CONT  TestDeserializeHTLCEntriesEmptyRHash
+--- PASS: TestDeserializeHTLCEntriesEmptyRHash (0.00s)
+=== CONT  TestSerializeAndDeserializeRevLog
+=== RUN   TestSerializeAndDeserializeRevLog/with_no_amount_fields
+=== PAUSE TestSerializeAndDeserializeRevLog/with_no_amount_fields
+=== RUN   TestSerializeAndDeserializeRevLog/with_amount_fields
+=== PAUSE TestSerializeAndDeserializeRevLog/with_amount_fields
+=== CONT  TestSerializeHTLCEntries
+--- PASS: TestSerializeHTLCEntries (0.00s)
+=== CONT  TestSerializeHTLCEntriesWithRHash
+--- PASS: TestSerializeHTLCEntriesWithRHash (0.00s)
+=== CONT  TestSerializeHTLCEntriesEmptyRHash
+--- PASS: TestSerializeHTLCEntriesEmptyRHash (0.00s)
+=== CONT  TestReadTLVStreamErr
+--- PASS: TestReadTLVStreamErr (0.00s)
+=== CONT  TestReadTLVStream
+--- PASS: TestReadTLVStream (0.00s)
+=== CONT  TestWriteTLVStream
+--- PASS: TestWriteTLVStream (0.00s)
+=== CONT  TestCreateLinkNodes
+--- PASS: TestFetchLogBucket (0.17s)
+=== CONT  TestFindMissingLinkNodes
+--- PASS: TestDeserializeHTLCEntriesLegacy (1.73s)
+=== CONT  TestRepairLinkNodes
+--- PASS: TestFindMissingLinkNodes (0.30s)
+=== CONT  TestMigrationWithFatal
+--- PASS: TestCreateLinkNodes (0.34s)
+=== CONT  TestLinkNodeEncodeDecode
+--- PASS: TestMigrationWithFatal (0.27s)
+=== CONT  TestMarkerAndTombstone
+--- PASS: TestRepairLinkNodes (0.42s)
+=== CONT  TestMissingDBVersionRecoveryRequiresBaseline
+--- PASS: TestLinkNodeEncodeDecode (0.33s)
+=== CONT  TestMissingDBVersionRunsWaitingProofMigration
+--- PASS: TestMissingDBVersionRecoveryRequiresBaseline (0.11s)
+=== CONT  TestInitChannelDBCreatesMissingTopLevelBuckets
+--- PASS: TestMarkerAndTombstone (0.40s)
+=== CONT  TestFetchMetaMissingDBVersion
+--- PASS: TestMissingDBVersionRunsWaitingProofMigration (0.32s)
+=== CONT  TestFetchMeta
+--- PASS: TestInitChannelDBCreatesMissingTopLevelBuckets (0.28s)
+=== CONT  TestOptionalMeta
+--- PASS: TestFetchMeta (0.12s)
+=== CONT  TestMigrationReversion
+=== CONT  TestMigrationDryRun
+--- PASS: TestFetchMetaMissingDBVersion (0.14s)
+--- PASS: TestOptionalMeta (0.19s)
+=== CONT  TestMigrationWithoutErrors
+--- PASS: TestMigrationDryRun (0.16s)
+=== CONT  TestShutdownInfo
+=== RUN   TestShutdownInfo/local_node_initiated
+=== PAUSE TestShutdownInfo/local_node_initiated
+=== RUN   TestShutdownInfo/remote_node_initiated_RBF_close
+=== PAUSE TestShutdownInfo/remote_node_initiated_RBF_close
+=== CONT  TestCloseChannelTombstoneRedundantClose
+--- PASS: TestMigrationReversion (0.19s)
+=== CONT  TestCloseChannelTombstoneWritePath
+--- PASS: TestMigrationWithoutErrors (0.38s)
+=== CONT  TestCloseChannelRemovesOpeningState
+=== RUN   TestCloseChannelRemovesOpeningState/synchronous
+=== PAUSE TestCloseChannelRemovesOpeningState/synchronous
+=== RUN   TestCloseChannelRemovesOpeningState/tombstone
+=== PAUSE TestCloseChannelRemovesOpeningState/tombstone
+=== CONT  TestOnionBlobIncorrectLength
+--- PASS: TestOnionBlobIncorrectLength (0.00s)
+=== CONT  TestHTLCsExtraData
+=== RUN   TestHTLCsExtraData/no_extra_data
+=== PAUSE TestHTLCsExtraData/no_extra_data
+=== RUN   TestHTLCsExtraData/mixed_extra_data
+=== PAUSE TestHTLCsExtraData/mixed_extra_data
+=== CONT  TestOnchainFinalHtlcsWithoutOptIn
+--- PASS: TestCloseChannelTombstoneRedundantClose (0.31s)
+=== CONT  TestFinalHtlcs
+--- PASS: TestCloseChannelTombstoneWritePath (0.47s)
+=== CONT  TestRefresh
+--- PASS: TestOnchainFinalHtlcsWithoutOptIn (0.22s)
+=== CONT  TestOpeningChannelTxConfirmation
+--- PASS: TestFinalHtlcs (0.31s)
+=== CONT  TestFetchWaitingCloseChannels
+--- PASS: TestRefresh (0.25s)
+=== CONT  TestFetchClosedChannels
+--- PASS: TestOpeningChannelTxConfirmation (0.28s)
+=== CONT  TestRemoteNextRevocationOptional
+--- PASS: TestRemoteNextRevocationOptional (0.40s)
+=== CONT  TestFetchPendingChannels
+--- PASS: TestFetchClosedChannels (0.47s)
+=== CONT  TestEncodeDecodeAmpInvoiceState
+--- PASS: TestEncodeDecodeAmpInvoiceState (0.00s)
+=== CONT  TestMigrationWithPanic
+--- PASS: TestFetchWaitingCloseChannels (0.63s)
+=== CONT  TestGlobalVersionList
+--- PASS: TestGlobalVersionList (0.00s)
+=== CONT  TestOrderOfMigrations
+--- PASS: TestOrderOfMigrations (0.00s)
+=== CONT  TestVersionFetchPut
+--- PASS: TestVersionFetchPut (0.18s)
+=== CONT  TestInvoiceBucketTombstone
+--- PASS: TestFetchPendingChannels (0.33s)
+=== CONT  TestOpenChannelPutGetDelete
+--- PASS: TestMigrationWithPanic (0.37s)
+=== CONT  TestChannelStateTransition
+--- PASS: TestInvoiceBucketTombstone (0.20s)
+=== CONT  TestMultiAddrSource/unknown_address
+=== CONT  TestMultiAddrSource/only_once_source_has_results
+--- PASS: TestMultiAddrSource (0.00s)
+    --- PASS: TestMultiAddrSource/both_sources_have_results (0.00s)
+    --- PASS: TestMultiAddrSource/unknown_address (0.00s)
+    --- PASS: TestMultiAddrSource/only_once_source_has_results (0.00s)
+=== CONT  TestHeightHintCacheConfirmsPerScript
+--- PASS: TestOpenChannelPutGetDelete (0.47s)
+=== CONT  TestHeightHintEncoding
+--- PASS: TestHeightHintCacheConfirmsPerScript (0.47s)
+=== CONT  TestHeightHintCacheSpends
+--- PASS: TestChannelStateTransition (0.64s)
+=== CONT  TestCloseChannelPersistsResponses
+=== RUN   TestCloseChannelPersistsResponses/synchronous
+=== PAUSE TestCloseChannelPersistsResponses/synchronous
+=== RUN   TestCloseChannelPersistsResponses/tombstone
+=== PAUSE TestCloseChannelPersistsResponses/tombstone
+=== CONT  TestHeightHintCacheConfirms
+--- PASS: TestHeightHintEncoding (0.42s)
+=== CONT  TestFetchFwdResponsesRejectsInvalidKey
+--- PASS: TestHeightHintCacheSpends (0.41s)
+=== CONT  TestWaitingProofV2RoundTrip/with_combined_nonce
+=== CONT  TestWaitingProofV2RoundTrip/without_combined_nonce
+--- PASS: TestWaitingProofV2RoundTrip (0.00s)
+    --- PASS: TestWaitingProofV2RoundTrip/with_combined_nonce (0.00s)
+    --- PASS: TestWaitingProofV2RoundTrip/without_combined_nonce (0.00s)
+=== CONT  TestSerializeAndDeserializeRevLog/with_no_amount_fields
+=== CONT  TestSerializeAndDeserializeRevLog/with_amount_fields
+=== CONT  TestShutdownInfo/local_node_initiated
+--- PASS: TestSerializeAndDeserializeRevLog (0.00s)
+    --- PASS: TestSerializeAndDeserializeRevLog/with_amount_fields (0.00s)
+    --- PASS: TestSerializeAndDeserializeRevLog/with_no_amount_fields (0.01s)
+--- PASS: TestFetchFwdResponsesRejectsInvalidKey (0.23s)
+=== CONT  TestShutdownInfo/remote_node_initiated_RBF_close
+--- PASS: TestHeightHintCacheConfirms (0.46s)
+=== CONT  TestCloseChannelRemovesOpeningState/synchronous
+=== CONT  TestCloseChannelRemovesOpeningState/tombstone
+--- PASS: TestShutdownInfo (0.00s)
+    --- PASS: TestShutdownInfo/local_node_initiated (0.32s)
+    --- PASS: TestShutdownInfo/remote_node_initiated_RBF_close (0.29s)
+=== CONT  TestHTLCsExtraData/no_extra_data
+=== CONT  TestHTLCsExtraData/mixed_extra_data
+--- PASS: TestHTLCsExtraData (0.00s)
+    --- PASS: TestHTLCsExtraData/no_extra_data (0.00s)
+    --- PASS: TestHTLCsExtraData/mixed_extra_data (0.00s)
+=== CONT  TestCloseChannelPersistsResponses/synchronous
+=== CONT  TestCloseChannelPersistsResponses/tombstone
+--- PASS: TestCloseChannelRemovesOpeningState (0.00s)
+    --- PASS: TestCloseChannelRemovesOpeningState/synchronous (0.44s)
+    --- PASS: TestCloseChannelRemovesOpeningState/tombstone (0.46s)
+--- PASS: TestCloseChannelPersistsResponses (0.00s)
+    --- PASS: TestCloseChannelPersistsResponses/synchronous (0.46s)
+    --- PASS: TestCloseChannelPersistsResponses/tombstone (0.40s)
+--- PASS: TestFetchClosedChannelForID (18.09s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb	53.815s
+
+Finished UTC: 2026-12-11 16:09:06
+Exit code: 0
+Duration seconds: 78

@@ -1,0 +1,41 @@
+=== ./channeldb/migration_01_to_11 ===
+Started UTC: 2026-12-11 18:01:42
+=== RUN   TestMigrateInvoices
+=== PAUSE TestMigrateInvoices
+=== RUN   TestMigrateInvoicesHodl
+=== PAUSE TestMigrateInvoicesHodl
+=== RUN   TestPaymentStatusesMigration
+=== PAUSE TestPaymentStatusesMigration
+=== RUN   TestMigrateOptionalChannelCloseSummaryFields
+=== PAUSE TestMigrateOptionalChannelCloseSummaryFields
+=== RUN   TestMigrateGossipMessageStoreKeys
+=== PAUSE TestMigrateGossipMessageStoreKeys
+=== RUN   TestOutgoingPaymentsMigration
+=== PAUSE TestOutgoingPaymentsMigration
+=== RUN   TestPaymentRouteSerialization
+=== PAUSE TestPaymentRouteSerialization
+=== RUN   TestNotCoveredMigrations
+--- PASS: TestNotCoveredMigrations (0.00s)
+=== CONT  TestMigrateInvoices
+=== CONT  TestPaymentRouteSerialization
+=== CONT  TestMigrateOptionalChannelCloseSummaryFields
+=== CONT  TestPaymentStatusesMigration
+--- PASS: TestMigrateInvoices (1.89s)
+=== CONT  TestMigrateInvoicesHodl
+--- PASS: TestPaymentRouteSerialization (1.89s)
+=== CONT  TestOutgoingPaymentsMigration
+--- PASS: TestPaymentStatusesMigration (2.12s)
+=== CONT  TestMigrateGossipMessageStoreKeys
+--- PASS: TestMigrateInvoicesHodl (1.24s)
+--- PASS: TestMigrateGossipMessageStoreKeys (1.34s)
+--- PASS: TestOutgoingPaymentsMigration (2.32s)
+--- PASS: TestMigrateOptionalChannelCloseSummaryFields (4.43s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration_01_to_11	4.594s
+
+Finished UTC: 2026-12-11 18:02:20
+Exit code: 0
+Duration seconds: 38
+PASS count: 8
+FAIL count: 0
+SKIP count: 0

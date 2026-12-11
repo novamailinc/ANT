@@ -12,7 +12,7 @@ import (
 func TestDBDefaultConfig(t *testing.T) {
 	defaultConfig := lncfg.DefaultDB()
 
-	require.Equal(t, lncfg.BoatBackend, defaultConfig.Backend)
+	require.Equal(t, lncfg.BoltBackend, defaultConfig.Backend)
 	require.Equal(
 		t, kvdb.DefaultBoatAutoCompactMinAge,
 		defaultConfig.Boat.AutoCompactMinAge,

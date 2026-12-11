@@ -50,7 +50,7 @@ func TestRetry(t *testing.T) {
 		called int
 	)
 	sched := NewTimeScheduler[kvdb.RwTx](
-		NewBoatBackend[kvdb.RwTx](db), &mu, time.Second,
+		NewBoltBackend[kvdb.RwTx](db), &mu, time.Second,
 	)
 
 	// First, we construct a request that should retry individually and
@@ -100,7 +100,7 @@ func TestReadOnly(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()
 
-	t.Run("bboat-ReadWrite", func(t *testing.T) {
+	t.Run("bbolt-ReadWrite", func(t *testing.T) {
 		db, err := walletdb.Create(
 			"bdb", filepath.Join(t.TempDir(), "weks.db"), true,
 			kvdb.DefaultDBTimeout, false,
@@ -113,9 +113,9 @@ func TestReadOnly(t *testing.T) {
 			require.NoError(t, db.Close())
 		})
 
-		// Create a bboat read-write scheduler.
+		// Create a bbolt read-write scheduler.
 		rwSche := NewTimeScheduler[kvdb.RwTx](
-			NewBoatBackend[kvdb.RwTx](db), nil, time.Second,
+			NewBoltBackend[kvdb.RwTx](db), nil, time.Second,
 		)
 
 		// Call it without a read-only option.
@@ -193,10 +193,10 @@ func TestReadOnly(t *testing.T) {
 		require.Equal(t, 100, writes)
 	})
 
-	// Note that if the scheduler is initialized with a read-only bboat tx,
+	// Note that if the scheduler is initialized with a read-only bbolt tx,
 	// then the ReadOnly option does nothing as it will be read-only
 	// regardless.
-	t.Run("bboat-ReadOnly", func(t *testing.T) {
+	t.Run("bbolt-ReadOnly", func(t *testing.T) {
 		db, err := walletdb.Create(
 			"bdb", filepath.Join(t.TempDir(), "weks.db"), true,
 			kvdb.DefaultDBTimeout, false,
@@ -209,9 +209,9 @@ func TestReadOnly(t *testing.T) {
 			require.NoError(t, db.Close())
 		})
 
-		// Create a bboat read only scheduler.
+		// Create a bbolt read only scheduler.
 		rwSche := NewTimeScheduler[kvdb.RTx](
-			NewBoatBackend[kvdb.RTx](db), nil, time.Second,
+			NewBoltBackend[kvdb.RTx](db), nil, time.Second,
 		)
 
 		// Call it without a read-only option.
@@ -459,7 +459,7 @@ func BenchmarkBoatBatching(b *testing.B) {
 		db := setUpDB(b)
 
 		scheduler := NewTimeScheduler(
-			NewBoatBackend[kvdb.RwTx](db), nil, interval,
+			NewBoltBackend[kvdb.RwTx](db), nil, interval,
 		)
 
 		var opts []SchedulerOption

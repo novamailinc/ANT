@@ -764,7 +764,7 @@ var interfaceImpls = []struct {
 
 			dbName := filepath.Join(spvDir, "neutrino.db")
 			spvDatabase, err := walletdb.Create(
-				kvdb.BoatBackendName, dbName, true,
+				kvdb.BoltBackendName, dbName, true,
 				kvdb.DefaultDBTimeout, false,
 			)
 			if err != nil {

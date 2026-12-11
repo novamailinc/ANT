@@ -1,0 +1,127 @@
+=== STEP 27: bitcoin core wiring proof live, FIXED ===
+Started UTC: 2026-12-11 16:30:31
+Command: bash -c 
+set -x
+BITCOIN_CLI="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli"
+WORK="$HOME/workspace/ant_regtest_default2"
+echo "--- getblockchaininfo ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+echo "--- getblockcount ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+echo "--- getzmqnotifications ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getzmqnotifications
+echo "--- getnetworkinfo, listen address and version ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnetworkinfo | head -20
+echo "--- getnewaddress and mine 1 block ---"
+ADDR=$("$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnewaddress)
+echo "new address: $ADDR"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 "$ADDR"
+echo "--- getblockcount after mining ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+echo "--- getbalance ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbalance
+echo "--- getbestblockhash ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbestblockhash
+echo "--- stop bitcoind ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass stop
+sleep 3
+echo "--- bitcoind processes after stop ---"
+ps aux | grep bitcoind | grep -v grep || echo "no bitcoind processes running"
+echo "--- ant processes after stop ---"
+ps aux | grep ant_build | grep -v grep || echo "no ant processes running"
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/31_core_wiring_fixed.log
+
++ BITCOIN_CLI=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli
++ WORK=/home/hatch/workspace/ant_regtest_default2
++ echo '--- getblockchaininfo ---'
+--- getblockchaininfo ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getblockcount ---'
+--- getblockcount ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getzmqnotifications ---'
+--- getzmqnotifications ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getzmqnotifications
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getnetworkinfo, listen address and version ---'
+--- getnetworkinfo, listen address and version ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnetworkinfo
++ head -20
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getnewaddress and mine 1 block ---'
+--- getnewaddress and mine 1 block ---
+++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnewaddress
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ ADDR=
++ echo 'new address: '
+new address: 
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 ''
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getblockcount after mining ---'
+--- getblockcount after mining ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getbalance ---'
+--- getbalance ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbalance
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- getbestblockhash ---'
+--- getbestblockhash ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbestblockhash
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ echo '--- stop bitcoind ---'
+--- stop bitcoind ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default2/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass stop
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18555
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ sleep 3
++ echo '--- bitcoind processes after stop ---'
+--- bitcoind processes after stop ---
++ grep bitcoind
++ ps aux
++ grep -v grep
+root       27534  0.3  0.5 2065364 48876 ?       Ssl  16:30   0:00 /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_default2/core -daemon
++ echo '--- ant processes after stop ---'
+--- ant processes after stop ---
++ ps aux
++ grep -v grep
++ grep ant_build
++ echo 'no ant processes running'
+no ant processes running
+
+Finished UTC: 2026-12-11 16:30:34
+Exit code: 0
+Duration seconds: 3

@@ -336,7 +336,7 @@ func NewNeutrinoBackend(t *testing.T, netParams *chaincfg.Params,
 
 	dbName := filepath.Join(spvDir, "neutrino.db")
 	spvDatabase, err := walletdb.Create(
-		kvdb.BoatBackendName, dbName, true, kvdb.DefaultDBTimeout,
+		kvdb.BoltBackendName, dbName, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	if err != nil {

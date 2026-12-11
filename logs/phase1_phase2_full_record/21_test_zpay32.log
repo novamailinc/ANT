@@ -1,0 +1,488 @@
+=== STEP 20: go test zpay32 ===
+Started UTC: 2026-12-11 16:09:06
+Command: go test -count=1 -v ./zpay32/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/21_test_zpay32.log
+
+=== RUN   TestBOAT11Vectors
+=== PAUSE TestBOAT11Vectors
+=== RUN   TestDecodeAmount
+=== PAUSE TestDecodeAmount
+=== RUN   TestEncodeAmount
+=== PAUSE TestEncodeAmount
+=== RUN   TestParseTimestamp
+=== PAUSE TestParseTimestamp
+=== RUN   TestParseFieldDataLength
+=== PAUSE TestParseFieldDataLength
+=== RUN   TestParse32Bytes
+=== PAUSE TestParse32Bytes
+=== RUN   TestParseDescription
+=== PAUSE TestParseDescription
+=== RUN   TestParseDestination
+=== PAUSE TestParseDestination
+=== RUN   TestParseExpiry
+=== PAUSE TestParseExpiry
+=== RUN   TestParseMinFinalCLTVExpiry
+=== PAUSE TestParseMinFinalCLTVExpiry
+=== RUN   TestParseMaxUint64Expiry
+=== PAUSE TestParseMaxUint64Expiry
+=== RUN   TestParseFallbackAddr
+=== PAUSE TestParseFallbackAddr
+=== RUN   TestParseRouteHint
+=== PAUSE TestParseRouteHint
+=== RUN   TestParseTaggedFields
+=== PAUSE TestParseTaggedFields
+=== RUN   TestDecodeEncode
+=== PAUSE TestDecodeEncode
+=== RUN   TestDecodeDuplicatePaymentHashes
+=== PAUSE TestDecodeDuplicatePaymentHashes
+=== RUN   TestDecodeHighSWithDestination
+=== PAUSE TestDecodeHighSWithDestination
+=== RUN   TestNewInvoice
+=== PAUSE TestNewInvoice
+=== RUN   TestInvoiceDescriptionBoatText
+=== PAUSE TestInvoiceDescriptionBoatText
+=== RUN   TestMaxInvoiceLength
+=== PAUSE TestMaxInvoiceLength
+=== RUN   TestInvoiceChecksumMalleability
+--- PASS: TestInvoiceChecksumMalleability (0.00s)
+=== CONT  TestBOAT11Vectors
+=== CONT  TestParseMaxUint64Expiry
+--- PASS: TestParseMaxUint64Expiry (0.00s)
+=== CONT  TestMaxInvoiceLength
+--- PASS: TestMaxInvoiceLength (0.00s)
+=== CONT  TestInvoiceDescriptionBoatText
+=== RUN   TestInvoiceDescriptionBoatText/Cc_control
+=== PAUSE TestInvoiceDescriptionBoatText/Cc_control
+=== RUN   TestInvoiceDescriptionBoatText/Cf_format
+=== PAUSE TestInvoiceDescriptionBoatText/Cf_format
+=== RUN   TestInvoiceDescriptionBoatText/Co_private_use
+=== PAUSE TestInvoiceDescriptionBoatText/Co_private_use
+=== RUN   TestInvoiceDescriptionBoatText/Zl_line_separator
+=== PAUSE TestInvoiceDescriptionBoatText/Zl_line_separator
+=== RUN   TestInvoiceDescriptionBoatText/Zp_paragraph_separator
+=== PAUSE TestInvoiceDescriptionBoatText/Zp_paragraph_separator
+=== RUN   TestInvoiceDescriptionBoatText/NUL
+=== PAUSE TestInvoiceDescriptionBoatText/NUL
+=== RUN   TestInvoiceDescriptionBoatText/malformed_UTF-8
+=== PAUSE TestInvoiceDescriptionBoatText/malformed_UTF-8
+=== RUN   TestInvoiceDescriptionBoatText/Japanese
+=== PAUSE TestInvoiceDescriptionBoatText/Japanese
+=== RUN   TestInvoiceDescriptionBoatText/emoji
+=== PAUSE TestInvoiceDescriptionBoatText/emoji
+=== RUN   TestInvoiceDescriptionBoatText/combining_mark
+=== PAUSE TestInvoiceDescriptionBoatText/combining_mark
+=== RUN   TestInvoiceDescriptionBoatText/Cn_unassigned
+=== PAUSE TestInvoiceDescriptionBoatText/Cn_unassigned
+=== CONT  TestInvoiceDescriptionBoatText/Cc_control
+=== CONT  TestNewInvoice
+=== RUN   TestNewInvoice/0
+=== PAUSE TestNewInvoice/0
+=== RUN   TestNewInvoice/1
+=== PAUSE TestNewInvoice/1
+=== RUN   TestNewInvoice/2
+=== PAUSE TestNewInvoice/2
+=== RUN   TestNewInvoice/3
+=== PAUSE TestNewInvoice/3
+=== RUN   TestNewInvoice/4
+=== PAUSE TestNewInvoice/4
+=== RUN   TestNewInvoice/5
+=== PAUSE TestNewInvoice/5
+=== RUN   TestNewInvoice/6
+=== PAUSE TestNewInvoice/6
+=== CONT  TestNewInvoice/0
+=== CONT  TestDecodeHighSWithDestination
+=== CONT  TestParse32Bytes
+--- PASS: TestParse32Bytes (0.00s)
+=== CONT  TestParseMinFinalCLTVExpiry
+--- PASS: TestParseMinFinalCLTVExpiry (0.00s)
+=== CONT  TestParseExpiry
+--- PASS: TestParseExpiry (0.00s)
+=== CONT  TestParseDestination
+--- PASS: TestParseDestination (0.00s)
+=== CONT  TestParseDescription
+--- PASS: TestParseDescription (0.00s)
+=== CONT  TestInvoiceDescriptionBoatText/NUL
+=== CONT  TestDecodeDuplicatePaymentHashes
+=== RUN   TestDecodeDuplicatePaymentHashes/distinct_payment_hashes
+=== PAUSE TestDecodeDuplicatePaymentHashes/distinct_payment_hashes
+=== RUN   TestDecodeDuplicatePaymentHashes/identical_payment_hashes
+=== PAUSE TestDecodeDuplicatePaymentHashes/identical_payment_hashes
+=== CONT  TestDecodeDuplicatePaymentHashes/distinct_payment_hashes
+=== CONT  TestDecodeEncode
+=== RUN   TestDecodeEncode/0
+=== PAUSE TestDecodeEncode/0
+=== RUN   TestDecodeEncode/1
+=== PAUSE TestDecodeEncode/1
+=== RUN   TestDecodeEncode/2
+=== PAUSE TestDecodeEncode/2
+=== RUN   TestDecodeEncode/3
+=== PAUSE TestDecodeEncode/3
+=== RUN   TestDecodeEncode/4
+=== PAUSE TestDecodeEncode/4
+=== RUN   TestDecodeEncode/5
+=== PAUSE TestDecodeEncode/5
+=== RUN   TestDecodeEncode/6
+=== PAUSE TestDecodeEncode/6
+=== RUN   TestDecodeEncode/7
+=== PAUSE TestDecodeEncode/7
+=== RUN   TestDecodeEncode/8
+=== PAUSE TestDecodeEncode/8
+=== RUN   TestDecodeEncode/9
+=== PAUSE TestDecodeEncode/9
+=== RUN   TestDecodeEncode/10
+=== PAUSE TestDecodeEncode/10
+=== RUN   TestDecodeEncode/11
+=== PAUSE TestDecodeEncode/11
+=== RUN   TestDecodeEncode/12
+=== PAUSE TestDecodeEncode/12
+=== RUN   TestDecodeEncode/13
+=== PAUSE TestDecodeEncode/13
+=== RUN   TestDecodeEncode/14
+=== PAUSE TestDecodeEncode/14
+=== RUN   TestDecodeEncode/15
+=== PAUSE TestDecodeEncode/15
+=== RUN   TestDecodeEncode/16
+=== PAUSE TestDecodeEncode/16
+=== RUN   TestDecodeEncode/17
+=== PAUSE TestDecodeEncode/17
+=== RUN   TestDecodeEncode/18
+=== PAUSE TestDecodeEncode/18
+=== RUN   TestDecodeEncode/19
+=== PAUSE TestDecodeEncode/19
+=== RUN   TestDecodeEncode/20
+=== PAUSE TestDecodeEncode/20
+=== RUN   TestDecodeEncode/21
+=== PAUSE TestDecodeEncode/21
+=== RUN   TestDecodeEncode/22
+=== PAUSE TestDecodeEncode/22
+=== RUN   TestDecodeEncode/23
+=== PAUSE TestDecodeEncode/23
+=== RUN   TestDecodeEncode/24
+=== PAUSE TestDecodeEncode/24
+=== RUN   TestDecodeEncode/25
+=== PAUSE TestDecodeEncode/25
+=== RUN   TestDecodeEncode/26
+=== PAUSE TestDecodeEncode/26
+=== RUN   TestDecodeEncode/27
+=== PAUSE TestDecodeEncode/27
+=== RUN   TestDecodeEncode/28
+=== PAUSE TestDecodeEncode/28
+=== RUN   TestDecodeEncode/29
+=== PAUSE TestDecodeEncode/29
+=== RUN   TestDecodeEncode/30
+=== PAUSE TestDecodeEncode/30
+=== RUN   TestDecodeEncode/31
+=== PAUSE TestDecodeEncode/31
+=== RUN   TestDecodeEncode/32
+=== PAUSE TestDecodeEncode/32
+=== RUN   TestDecodeEncode/33
+=== PAUSE TestDecodeEncode/33
+=== RUN   TestDecodeEncode/34
+=== PAUSE TestDecodeEncode/34
+=== RUN   TestDecodeEncode/35
+=== PAUSE TestDecodeEncode/35
+=== RUN   TestDecodeEncode/36
+=== PAUSE TestDecodeEncode/36
+=== RUN   TestDecodeEncode/37
+=== PAUSE TestDecodeEncode/37
+=== RUN   TestDecodeEncode/38
+=== PAUSE TestDecodeEncode/38
+=== RUN   TestDecodeEncode/39
+=== PAUSE TestDecodeEncode/39
+=== CONT  TestDecodeEncode/0
+=== CONT  TestParseTaggedFields
+=== RUN   TestParseTaggedFields/nil_data
+=== RUN   TestParseTaggedFields/empty_data
+=== RUN   TestParseTaggedFields/valid_unknown_field
+=== RUN   TestParseTaggedFields/unknown_field_valid_data
+=== RUN   TestParseTaggedFields/malformed_then_valid_payment_hash
+=== RUN   TestParseTaggedFields/identical_payment_hashes
+=== RUN   TestParseTaggedFields/distinct_payment_hashes
+=== RUN   TestParseTaggedFields/distinct_payment_addresses
+=== RUN   TestParseTaggedFields/only_type_specified
+=== RUN   TestParseTaggedFields/not_enough_bytes_for_len
+=== RUN   TestParseTaggedFields/no_bytes_after_len
+=== RUN   TestParseTaggedFields/not_enough_bytes_after_len
+=== RUN   TestParseTaggedFields/not_enough_bytes_after_len_with_unknown_type
+--- PASS: TestParseTaggedFields (0.00s)
+    --- PASS: TestParseTaggedFields/nil_data (0.00s)
+    --- PASS: TestParseTaggedFields/empty_data (0.00s)
+    --- PASS: TestParseTaggedFields/valid_unknown_field (0.00s)
+    --- PASS: TestParseTaggedFields/unknown_field_valid_data (0.00s)
+    --- PASS: TestParseTaggedFields/malformed_then_valid_payment_hash (0.00s)
+    --- PASS: TestParseTaggedFields/identical_payment_hashes (0.00s)
+    --- PASS: TestParseTaggedFields/distinct_payment_hashes (0.00s)
+    --- PASS: TestParseTaggedFields/distinct_payment_addresses (0.00s)
+    --- PASS: TestParseTaggedFields/only_type_specified (0.00s)
+    --- PASS: TestParseTaggedFields/not_enough_bytes_for_len (0.00s)
+    --- PASS: TestParseTaggedFields/no_bytes_after_len (0.00s)
+    --- PASS: TestParseTaggedFields/not_enough_bytes_after_len (0.00s)
+    --- PASS: TestParseTaggedFields/not_enough_bytes_after_len_with_unknown_type (0.00s)
+=== CONT  TestParseRouteHint
+=== CONT  TestParseFieldDataLength
+--- PASS: TestParseFieldDataLength (0.00s)
+=== CONT  TestParseTimestamp
+--- PASS: TestParseTimestamp (0.00s)
+=== CONT  TestEncodeAmount
+--- PASS: TestEncodeAmount (0.00s)
+=== CONT  TestDecodeAmount
+--- PASS: TestDecodeAmount (0.00s)
+=== CONT  TestNewInvoice/6
+=== CONT  TestInvoiceDescriptionBoatText/Zp_paragraph_separator
+=== CONT  TestInvoiceDescriptionBoatText/Zl_line_separator
+=== CONT  TestInvoiceDescriptionBoatText/Co_private_use
+=== CONT  TestInvoiceDescriptionBoatText/Cf_format
+=== CONT  TestDecodeEncode/24
+=== CONT  TestParseFallbackAddr
+--- PASS: TestParseFallbackAddr (0.00s)
+=== CONT  TestInvoiceDescriptionBoatText/Cn_unassigned
+=== CONT  TestInvoiceDescriptionBoatText/combining_mark
+=== CONT  TestInvoiceDescriptionBoatText/emoji
+=== CONT  TestInvoiceDescriptionBoatText/Japanese
+=== CONT  TestInvoiceDescriptionBoatText/malformed_UTF-8
+=== CONT  TestDecodeEncode/33
+--- PASS: TestInvoiceDescriptionBoatText (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Cc_control (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/NUL (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Zp_paragraph_separator (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Zl_line_separator (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Co_private_use (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Cf_format (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Cn_unassigned (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/combining_mark (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/emoji (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/Japanese (0.00s)
+    --- PASS: TestInvoiceDescriptionBoatText/malformed_UTF-8 (0.00s)
+=== RUN   TestBOAT11Vectors/Please_make_a_donation_of_any_amount_using_payment_hash_0001020304050607080900010203040506070809000102030405060708090102_to_me_@03e7156ae33b0a208d0744199163177e909e80176e55d97a2f221ede0f934dd9ad
+=== PAUSE TestBOAT11Vectors/Please_make_a_donation_of_any_amount_using_payment_hash_0001020304050607080900010203040506070809000102030405060708090102_to_me_@03e7156ae33b0a208d0744199163177e909e80176e55d97a2f221ede0f934dd9ad
+=== RUN   TestBOAT11Vectors/Please_send_$3_for_a_cup_of_coffee_to_the_same_peer,_within_one_minute
+=== PAUSE TestBOAT11Vectors/Please_send_$3_for_a_cup_of_coffee_to_the_same_peer,_within_one_minute
+=== RUN   TestBOAT11Vectors/Please_send_0.0025_BTC_for_a_cup_of_nonsense_(ナンセンス_1杯)_to_the_same_peer,_within_one_minute
+=== PAUSE TestBOAT11Vectors/Please_send_0.0025_BTC_for_a_cup_of_nonsense_(ナンセンス_1杯)_to_the_same_peer,_within_one_minute
+=== CONT  TestDecodeEncode/32
+=== RUN   TestBOAT11Vectors/Now_send_$24_for_an_entire_list_of_things_(hashed)
+=== PAUSE TestBOAT11Vectors/Now_send_$24_for_an_entire_list_of_things_(hashed)
+=== RUN   TestBOAT11Vectors/The_same,_on_testnet,_with_a_fallback_address_mk2QpYatsKicvFVuTAQLBryyccRXMUaGHP
+=== PAUSE TestBOAT11Vectors/The_same,_on_testnet,_with_a_fallback_address_mk2QpYatsKicvFVuTAQLBryyccRXMUaGHP
+=== RUN   TestBOAT11Vectors/On_mainnet,_with_fallback_address_1RustyRX2oai4EYYDpQGWvEL62BBGqN9T_with_extra_routing_info_to_go_via_nodes_029e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255_then_039e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255
+=== PAUSE TestBOAT11Vectors/On_mainnet,_with_fallback_address_1RustyRX2oai4EYYDpQGWvEL62BBGqN9T_with_extra_routing_info_to_go_via_nodes_029e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255_then_039e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255
+=== RUN   TestBOAT11Vectors/On_mainnet,_with_fallback_(P2SH)_address_3EktnHQD7RiAE6uzMj2ZifT9YgRrkSgzQX
+=== PAUSE TestBOAT11Vectors/On_mainnet,_with_fallback_(P2SH)_address_3EktnHQD7RiAE6uzMj2ZifT9YgRrkSgzQX
+=== RUN   TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WPKH)_address_bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4
+=== PAUSE TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WPKH)_address_bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4
+=== RUN   TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WSH)_address_bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3
+=== PAUSE TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WSH)_address_bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3
+=== RUN   TestBOAT11Vectors/On_mainnet,_with_fallback_(P2TR)_address_bc1pptdvg0d2nj99568qn6ssdy4cygnwuxgw2ukmnwgwz7jpqjz2kszse2s3lm
+=== PAUSE TestBOAT11Vectors/On_mainnet,_with_fallback_(P2TR)_address_bc1pptdvg0d2nj99568qn6ssdy4cygnwuxgw2ukmnwgwz7jpqjz2kszse2s3lm
+=== RUN   TestBOAT11Vectors/Please_send_0.00967878534_BTC_for_a_list_of_items_within_one_week,_amount_in_pico-BTC
+=== PAUSE TestBOAT11Vectors/Please_send_0.00967878534_BTC_for_a_list_of_items_within_one_week,_amount_in_pico-BTC
+=== RUN   TestBOAT11Vectors/Please_send_$30_for_coffee_beans_to_the_same_peer,_which_supports_features_8,_14_and_99,_using_secret_0x1111111111111111111111111111111111111111111111111111111111111111
+=== PAUSE TestBOAT11Vectors/Please_send_$30_for_coffee_beans_to_the_same_peer,_which_supports_features_8,_14_and_99,_using_secret_0x1111111111111111111111111111111111111111111111111111111111111111
+=== RUN   TestBOAT11Vectors/Same,_but_all_upper_case
+=== PAUSE TestBOAT11Vectors/Same,_but_all_upper_case
+=== RUN   TestBOAT11Vectors/Same,_but_including_fields_which_must_be_ignored
+=== PAUSE TestBOAT11Vectors/Same,_but_including_fields_which_must_be_ignored
+=== RUN   TestBOAT11Vectors/Please_send_0.01_BTC_with_payment_metadata_0x01fafaf0
+=== PAUSE TestBOAT11Vectors/Please_send_0.01_BTC_with_payment_metadata_0x01fafaf0
+=== RUN   TestBOAT11Vectors/Public-key_recovery_with_high-S_signature
+=== PAUSE TestBOAT11Vectors/Public-key_recovery_with_high-S_signature
+=== RUN   TestBOAT11Vectors/Same,_but_adding_invalid_unknown_feature_100
+=== PAUSE TestBOAT11Vectors/Same,_but_adding_invalid_unknown_feature_100
+=== RUN   TestBOAT11Vectors/Same,_but_with_an_`n`_field_of_invalid_length
+=== PAUSE TestBOAT11Vectors/Same,_but_with_an_`n`_field_of_invalid_length
+=== RUN   TestBOAT11Vectors/Missing_required_`p`_field
+=== PAUSE TestBOAT11Vectors/Missing_required_`p`_field
+=== RUN   TestBOAT11Vectors/Two_distinct_p_fields_in_an_otherwise_valid_invoice
+=== PAUSE TestBOAT11Vectors/Two_distinct_p_fields_in_an_otherwise_valid_invoice
+=== RUN   TestBOAT11Vectors/The_same_p_field_twice_in_an_otherwise_valid_invoice
+=== PAUSE TestBOAT11Vectors/The_same_p_field_twice_in_an_otherwise_valid_invoice
+=== RUN   TestBOAT11Vectors/Two_distinct_s_fields_in_an_otherwise_valid_invoice
+=== PAUSE TestBOAT11Vectors/Two_distinct_s_fields_in_an_otherwise_valid_invoice
+=== RUN   TestBOAT11Vectors/Bech32_checksum_is_invalid
+=== PAUSE TestBOAT11Vectors/Bech32_checksum_is_invalid
+=== RUN   TestBOAT11Vectors/Malformed_bech32_string_(no_1)
+=== PAUSE TestBOAT11Vectors/Malformed_bech32_string_(no_1)
+=== RUN   TestBOAT11Vectors/Malformed_bech32_string_(mixed_case)
+=== PAUSE TestBOAT11Vectors/Malformed_bech32_string_(mixed_case)
+=== RUN   TestBOAT11Vectors/Signature_is_not_recoverable
+=== PAUSE TestBOAT11Vectors/Signature_is_not_recoverable
+=== RUN   TestBOAT11Vectors/String_is_too_short
+=== PAUSE TestBOAT11Vectors/String_is_too_short
+=== RUN   TestBOAT11Vectors/Invalid_multiplier
+=== PAUSE TestBOAT11Vectors/Invalid_multiplier
+=== RUN   TestBOAT11Vectors/Invalid_sub-millisatoshi_precision
+=== PAUSE TestBOAT11Vectors/Invalid_sub-millisatoshi_precision
+=== RUN   TestBOAT11Vectors/Missing_required_`s`_field
+=== PAUSE TestBOAT11Vectors/Missing_required_`s`_field
+=== RUN   TestBOAT11Vectors/Non_canonical_signature_(high-S)_with_'n'_field_defined
+=== PAUSE TestBOAT11Vectors/Non_canonical_signature_(high-S)_with_'n'_field_defined
+--- PASS: TestParseRouteHint (0.07s)
+=== CONT  TestDecodeEncode/31
+=== CONT  TestDecodeEncode/29
+=== CONT  TestDecodeEncode/30
+=== CONT  TestDecodeEncode/28
+=== CONT  TestDecodeEncode/27
+=== CONT  TestDecodeEncode/26
+=== CONT  TestDecodeEncode/25
+=== CONT  TestDecodeEncode/37
+--- PASS: TestDecodeHighSWithDestination (0.08s)
+=== CONT  TestDecodeDuplicatePaymentHashes/identical_payment_hashes
+--- PASS: TestDecodeDuplicatePaymentHashes (0.00s)
+    --- PASS: TestDecodeDuplicatePaymentHashes/distinct_payment_hashes (0.00s)
+    --- PASS: TestDecodeDuplicatePaymentHashes/identical_payment_hashes (0.00s)
+=== CONT  TestDecodeEncode/39
+=== CONT  TestDecodeEncode/38
+=== CONT  TestDecodeEncode/12
+=== CONT  TestDecodeEncode/23
+=== CONT  TestDecodeEncode/22
+=== CONT  TestDecodeEncode/21
+=== CONT  TestDecodeEncode/20
+=== CONT  TestDecodeEncode/19
+=== CONT  TestDecodeEncode/18
+=== CONT  TestDecodeEncode/17
+=== CONT  TestDecodeEncode/16
+=== CONT  TestDecodeEncode/15
+=== CONT  TestDecodeEncode/14
+=== CONT  TestDecodeEncode/13
+=== CONT  TestDecodeEncode/35
+=== CONT  TestDecodeEncode/36
+=== CONT  TestDecodeEncode/34
+=== CONT  TestDecodeEncode/6
+=== CONT  TestDecodeEncode/11
+=== CONT  TestDecodeEncode/10
+=== CONT  TestDecodeEncode/9
+=== CONT  TestDecodeEncode/8
+=== CONT  TestDecodeEncode/7
+=== CONT  TestNewInvoice/3
+=== CONT  TestNewInvoice/5
+=== CONT  TestNewInvoice/4
+=== CONT  TestDecodeEncode/3
+=== CONT  TestDecodeEncode/5
+=== CONT  TestDecodeEncode/4
+=== CONT  TestNewInvoice/2
+=== CONT  TestDecodeEncode/2
+=== CONT  TestDecodeEncode/1
+=== CONT  TestNewInvoice/1
+=== CONT  TestBOAT11Vectors/Please_make_a_donation_of_any_amount_using_payment_hash_0001020304050607080900010203040506070809000102030405060708090102_to_me_@03e7156ae33b0a208d0744199163177e909e80176e55d97a2f221ede0f934dd9ad
+=== CONT  TestBOAT11Vectors/Same,_but_adding_invalid_unknown_feature_100
+=== CONT  TestBOAT11Vectors/Non_canonical_signature_(high-S)_with_'n'_field_defined
+=== CONT  TestBOAT11Vectors/Missing_required_`s`_field
+=== CONT  TestBOAT11Vectors/Invalid_sub-millisatoshi_precision
+--- PASS: TestNewInvoice (0.00s)
+    --- PASS: TestNewInvoice/0 (0.00s)
+    --- PASS: TestNewInvoice/6 (0.00s)
+    --- PASS: TestNewInvoice/3 (0.00s)
+    --- PASS: TestNewInvoice/5 (0.00s)
+    --- PASS: TestNewInvoice/2 (0.00s)
+    --- PASS: TestNewInvoice/1 (0.00s)
+    --- PASS: TestNewInvoice/4 (0.07s)
+=== CONT  TestBOAT11Vectors/Invalid_multiplier
+=== CONT  TestBOAT11Vectors/String_is_too_short
+=== CONT  TestBOAT11Vectors/Signature_is_not_recoverable
+=== CONT  TestBOAT11Vectors/Malformed_bech32_string_(mixed_case)
+=== CONT  TestBOAT11Vectors/Malformed_bech32_string_(no_1)
+=== CONT  TestBOAT11Vectors/Bech32_checksum_is_invalid
+=== CONT  TestBOAT11Vectors/Two_distinct_s_fields_in_an_otherwise_valid_invoice
+=== CONT  TestBOAT11Vectors/The_same_p_field_twice_in_an_otherwise_valid_invoice
+=== CONT  TestBOAT11Vectors/Two_distinct_p_fields_in_an_otherwise_valid_invoice
+=== CONT  TestBOAT11Vectors/Missing_required_`p`_field
+=== CONT  TestBOAT11Vectors/Same,_but_with_an_`n`_field_of_invalid_length
+=== CONT  TestBOAT11Vectors/Public-key_recovery_with_high-S_signature
+=== CONT  TestBOAT11Vectors/Please_send_0.01_BTC_with_payment_metadata_0x01fafaf0
+--- PASS: TestDecodeEncode (0.00s)
+    --- PASS: TestDecodeEncode/0 (0.00s)
+    --- PASS: TestDecodeEncode/24 (0.00s)
+    --- PASS: TestDecodeEncode/33 (0.00s)
+    --- PASS: TestDecodeEncode/31 (0.00s)
+    --- PASS: TestDecodeEncode/30 (0.00s)
+    --- PASS: TestDecodeEncode/28 (0.00s)
+    --- PASS: TestDecodeEncode/27 (0.00s)
+    --- PASS: TestDecodeEncode/26 (0.00s)
+    --- PASS: TestDecodeEncode/32 (0.01s)
+    --- PASS: TestDecodeEncode/39 (0.00s)
+    --- PASS: TestDecodeEncode/38 (0.00s)
+    --- PASS: TestDecodeEncode/12 (0.00s)
+    --- PASS: TestDecodeEncode/37 (0.00s)
+    --- PASS: TestDecodeEncode/22 (0.00s)
+    --- PASS: TestDecodeEncode/21 (0.00s)
+    --- PASS: TestDecodeEncode/20 (0.00s)
+    --- PASS: TestDecodeEncode/29 (0.01s)
+    --- PASS: TestDecodeEncode/18 (0.00s)
+    --- PASS: TestDecodeEncode/17 (0.00s)
+    --- PASS: TestDecodeEncode/16 (0.00s)
+    --- PASS: TestDecodeEncode/15 (0.00s)
+    --- PASS: TestDecodeEncode/25 (0.02s)
+    --- PASS: TestDecodeEncode/13 (0.00s)
+    --- PASS: TestDecodeEncode/35 (0.00s)
+    --- PASS: TestDecodeEncode/36 (0.00s)
+    --- PASS: TestDecodeEncode/23 (0.01s)
+    --- PASS: TestDecodeEncode/6 (0.00s)
+    --- PASS: TestDecodeEncode/11 (0.00s)
+    --- PASS: TestDecodeEncode/10 (0.00s)
+    --- PASS: TestDecodeEncode/9 (0.00s)
+    --- PASS: TestDecodeEncode/8 (0.00s)
+    --- PASS: TestDecodeEncode/7 (0.00s)
+    --- PASS: TestDecodeEncode/19 (0.01s)
+    --- PASS: TestDecodeEncode/3 (0.00s)
+    --- PASS: TestDecodeEncode/5 (0.00s)
+    --- PASS: TestDecodeEncode/4 (0.00s)
+    --- PASS: TestDecodeEncode/2 (0.00s)
+    --- PASS: TestDecodeEncode/1 (0.00s)
+    --- PASS: TestDecodeEncode/14 (0.01s)
+    --- PASS: TestDecodeEncode/34 (0.08s)
+=== CONT  TestBOAT11Vectors/Same,_but_including_fields_which_must_be_ignored
+=== CONT  TestBOAT11Vectors/Same,_but_all_upper_case
+=== CONT  TestBOAT11Vectors/Please_send_$30_for_coffee_beans_to_the_same_peer,_which_supports_features_8,_14_and_99,_using_secret_0x1111111111111111111111111111111111111111111111111111111111111111
+=== CONT  TestBOAT11Vectors/Please_send_0.00967878534_BTC_for_a_list_of_items_within_one_week,_amount_in_pico-BTC
+=== CONT  TestBOAT11Vectors/On_mainnet,_with_fallback_(P2TR)_address_bc1pptdvg0d2nj99568qn6ssdy4cygnwuxgw2ukmnwgwz7jpqjz2kszse2s3lm
+=== CONT  TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WSH)_address_bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3
+=== CONT  TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WPKH)_address_bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4
+=== CONT  TestBOAT11Vectors/On_mainnet,_with_fallback_(P2SH)_address_3EktnHQD7RiAE6uzMj2ZifT9YgRrkSgzQX
+=== CONT  TestBOAT11Vectors/On_mainnet,_with_fallback_address_1RustyRX2oai4EYYDpQGWvEL62BBGqN9T_with_extra_routing_info_to_go_via_nodes_029e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255_then_039e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255
+=== CONT  TestBOAT11Vectors/The_same,_on_testnet,_with_a_fallback_address_mk2QpYatsKicvFVuTAQLBryyccRXMUaGHP
+=== CONT  TestBOAT11Vectors/Now_send_$24_for_an_entire_list_of_things_(hashed)
+=== CONT  TestBOAT11Vectors/Please_send_0.0025_BTC_for_a_cup_of_nonsense_(ナンセンス_1杯)_to_the_same_peer,_within_one_minute
+=== CONT  TestBOAT11Vectors/Please_send_$3_for_a_cup_of_coffee_to_the_same_peer,_within_one_minute
+--- PASS: TestBOAT11Vectors (0.08s)
+    --- PASS: TestBOAT11Vectors/Please_make_a_donation_of_any_amount_using_payment_hash_0001020304050607080900010203040506070809000102030405060708090102_to_me_@03e7156ae33b0a208d0744199163177e909e80176e55d97a2f221ede0f934dd9ad (0.00s)
+    --- PASS: TestBOAT11Vectors/Same,_but_adding_invalid_unknown_feature_100 (0.00s)
+    --- PASS: TestBOAT11Vectors/Missing_required_`s`_field (0.00s)
+    --- PASS: TestBOAT11Vectors/Invalid_multiplier (0.00s)
+    --- PASS: TestBOAT11Vectors/String_is_too_short (0.00s)
+    --- PASS: TestBOAT11Vectors/Signature_is_not_recoverable (0.00s)
+    --- PASS: TestBOAT11Vectors/Malformed_bech32_string_(mixed_case) (0.00s)
+    --- PASS: TestBOAT11Vectors/Malformed_bech32_string_(no_1) (0.00s)
+    --- PASS: TestBOAT11Vectors/Bech32_checksum_is_invalid (0.00s)
+    --- PASS: TestBOAT11Vectors/Two_distinct_s_fields_in_an_otherwise_valid_invoice (0.00s)
+    --- PASS: TestBOAT11Vectors/The_same_p_field_twice_in_an_otherwise_valid_invoice (0.00s)
+    --- PASS: TestBOAT11Vectors/Two_distinct_p_fields_in_an_otherwise_valid_invoice (0.00s)
+    --- PASS: TestBOAT11Vectors/Missing_required_`p`_field (0.00s)
+    --- PASS: TestBOAT11Vectors/Same,_but_with_an_`n`_field_of_invalid_length (0.00s)
+    --- PASS: TestBOAT11Vectors/Public-key_recovery_with_high-S_signature (0.00s)
+    --- PASS: TestBOAT11Vectors/Same,_but_including_fields_which_must_be_ignored (0.00s)
+    --- PASS: TestBOAT11Vectors/Same,_but_all_upper_case (0.00s)
+    --- PASS: TestBOAT11Vectors/Please_send_$30_for_coffee_beans_to_the_same_peer,_which_supports_features_8,_14_and_99,_using_secret_0x1111111111111111111111111111111111111111111111111111111111111111 (0.00s)
+    --- PASS: TestBOAT11Vectors/Invalid_sub-millisatoshi_precision (0.07s)
+    --- PASS: TestBOAT11Vectors/On_mainnet,_with_fallback_(P2TR)_address_bc1pptdvg0d2nj99568qn6ssdy4cygnwuxgw2ukmnwgwz7jpqjz2kszse2s3lm (0.00s)
+    --- PASS: TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WSH)_address_bc1qrp33g0q5c5txsp9arysrx4k6zdkfs4nce4xj0gdcccefvpysxf3qccfmv3 (0.00s)
+    --- PASS: TestBOAT11Vectors/On_mainnet,_with_fallback_(P2WPKH)_address_bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4 (0.00s)
+    --- PASS: TestBOAT11Vectors/On_mainnet,_with_fallback_(P2SH)_address_3EktnHQD7RiAE6uzMj2ZifT9YgRrkSgzQX (0.00s)
+    --- PASS: TestBOAT11Vectors/On_mainnet,_with_fallback_address_1RustyRX2oai4EYYDpQGWvEL62BBGqN9T_with_extra_routing_info_to_go_via_nodes_029e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255_then_039e03a901b85534ff1e92c43c74431f7ce72046060fcf7a95c37e148f78c77255 (0.00s)
+    --- PASS: TestBOAT11Vectors/Please_send_0.01_BTC_with_payment_metadata_0x01fafaf0 (0.01s)
+    --- PASS: TestBOAT11Vectors/Please_send_0.00967878534_BTC_for_a_list_of_items_within_one_week,_amount_in_pico-BTC (0.01s)
+    --- PASS: TestBOAT11Vectors/Please_send_0.0025_BTC_for_a_cup_of_nonsense_(ナンセンス_1杯)_to_the_same_peer,_within_one_minute (0.00s)
+    --- PASS: TestBOAT11Vectors/Non_canonical_signature_(high-S)_with_'n'_field_defined (0.08s)
+    --- PASS: TestBOAT11Vectors/Now_send_$24_for_an_entire_list_of_things_(hashed) (0.00s)
+    --- PASS: TestBOAT11Vectors/The_same,_on_testnet,_with_a_fallback_address_mk2QpYatsKicvFVuTAQLBryyccRXMUaGHP (0.01s)
+    --- PASS: TestBOAT11Vectors/Please_send_$3_for_a_cup_of_coffee_to_the_same_peer,_within_one_minute (0.00s)
+=== RUN   FuzzDecode
+--- PASS: FuzzDecode (0.00s)
+=== RUN   FuzzEncode
+--- PASS: FuzzEncode (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/zpay32	0.331s
+
+Finished UTC: 2026-12-11 16:09:18
+Exit code: 0
+Duration seconds: 12

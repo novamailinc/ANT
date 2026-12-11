@@ -36,7 +36,7 @@ func newTestStore(t *testing.T) (string, *macaroons.RootKeyStorage) {
 // storage for that DB.
 func openTestStore(t *testing.T, tempDir string) *macaroons.RootKeyStorage {
 	db, err := kvdb.Create(
-		kvdb.BoatBackendName, path.Join(tempDir, "weks.db"), true,
+		kvdb.BoltBackendName, path.Join(tempDir, "weks.db"), true,
 		kvdb.DefaultDBTimeout, false,
 	)
 	require.NoError(t, err)

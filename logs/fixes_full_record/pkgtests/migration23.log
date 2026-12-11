@@ -1,0 +1,16 @@
+=== ./channeldb/migration23 ===
+Started UTC: 2026-12-11 18:01:33
+=== RUN   TestMigrateHtlcAttempts
+    migration_test.go:159: migration error: key must be a bucket: 'payments-root-bucket'
+    migration_test.go:159: migration error: key must be a bucket: 'payment-htlcs-bucket'
+    migration_test.go:159: migration error: non bucket element '[0 0 0 0 0 0 0 2]' in 'payment-htlcs-bucket' bucket
+--- PASS: TestMigrateHtlcAttempts (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration23	0.008s
+
+Finished UTC: 2026-12-11 18:01:42
+Exit code: 0
+Duration seconds: 9
+PASS count: 1
+FAIL count: 0
+SKIP count: 0

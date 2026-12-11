@@ -1,0 +1,47 @@
+Phase 1 master log. Started UTC: 2026-12-11 16:02:32
+Tree: ~/workspace/ant
+GitHub repo: https://github.com/novamailinc/ANT branch main
+
+STEP 01: tree identity | Started 2026-12-11 16:02:36 | Exit code: 0 | Duration seconds: 4 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/02_tree_identity.log
+STEP 02: go vet aether | Started 2026-12-11 16:02:51 | Exit code: 0 | Duration seconds: 15 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/03_vet_aether.log
+STEP 03: go vet lnrpc | Started 2026-12-11 16:02:54 | Exit code: 0 | Duration seconds: 3 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/04_vet_lnrpc.log
+STEP 04: go vet lnwallet | Started 2026-12-11 16:02:58 | Exit code: 0 | Duration seconds: 4 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/05_vet_lnwallet.log
+STEP 05: go vet funding | Started 2026-12-11 16:03:02 | Exit code: 0 | Duration seconds: 4 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/06_vet_funding.log
+STEP 06: go vet bolt12, expected missing after BOAT rename | Started 2026-12-11 16:03:02 | Exit code: 1 | Duration seconds: 0 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/07_vet_bolt12_missing.log
+STEP 07: go vet boat12, successor of bolt12 | Started 2026-12-11 16:03:08 | Exit code: 0 | Duration seconds: 6 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/08_vet_boat12.log
+STEP 08: go vet brontide | Started 2026-12-11 16:03:11 | Exit code: 0 | Duration seconds: 3 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/09_vet_brontide.log
+STEP 09: go vet netann | Started 2026-12-11 16:03:16 | Exit code: 0 | Duration seconds: 5 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/10_vet_netann.log
+STEP 10: go vet channeldb | Started 2026-12-11 16:03:22 | Exit code: 0 | Duration seconds: 6 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/11_vet_channeldb.log
+STEP 11: go vet zpay32 | Started 2026-12-11 16:03:27 | Exit code: 0 | Duration seconds: 5 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/12_vet_zpay32.log
+STEP 12: go test aether | Started 2026-12-11 16:04:05 | Exit code: 0 | Duration seconds: 38 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/13_test_aether.log
+STEP 13: go test lnrpc | Started 2026-12-11 16:04:29 | Exit code: 0 | Duration seconds: 24 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/14_test_lnrpc.log
+STEP 14: go test lnwallet | Started 2026-12-11 16:06:10 | Exit code: 0 | Duration seconds: 101 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/15_test_lnwallet.log
+STEP 15: go test funding | Started 2026-12-11 16:07:00 | Exit code: 0 | Duration seconds: 50 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/16_test_funding.log
+STEP 16: go test boat12 | Started 2026-12-11 16:07:16 | Exit code: 0 | Duration seconds: 16 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/17_test_boat12.log
+STEP 17: go test brontide | Started 2026-12-11 16:07:25 | Exit code: 0 | Duration seconds: 9 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/18_test_brontide.log
+STEP 18: go test netann | Started 2026-12-11 16:07:48 | Exit code: 0 | Duration seconds: 23 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/19_test_netann.log
+STEP 19: go test channeldb | Started 2026-12-11 16:09:06 | Exit code: 0 | Duration seconds: 78 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/20_test_channeldb.log
+STEP 20: go test zpay32 | Started 2026-12-11 16:09:18 | Exit code: 0 | Duration seconds: 12 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/21_test_zpay32.log
+STEP 21: go build ant and antcli | Started 2026-12-11 16:10:47 | Exit code: 0 | Duration seconds: 89 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/22_build.log
+STEP 22: scan counts clean scope and full scope | Started 2026-12-11 16:11:21 | Exit code: 0 | Duration seconds: 34 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/23_scan_counts.log
+Phase 1 runner finished UTC: 2026-12-11 16:11:21
+
+Phase 2 started UTC: 2026-12-11 16:12:22
+STEP 23: combined regtest two operators | Started 2026-12-11 16:14:22 | Exit code: 0 | Duration seconds: 120 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/24_regtest_combined.log
+STEP 24: three operator regtest | Started 2026-12-11 16:19:20 | Exit code: 1 | Duration seconds: 298 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/25_regtest_three_operator.log
+STEP 25: overcap 101 BTC refused | Started 2026-12-11 16:21:05 | Exit code: 0 | Duration seconds: 105 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/26_regtest_overcap.log
+STEP 26: fresh node default regtest and mainnet refused | Started 2026-12-11 16:21:06 | Exit code: 0 | Duration seconds: 1 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/27_default_network.log
+STEP 27: bitcoin core wiring proof live | Started 2026-12-11 16:21:15 | Exit code: 0 | Duration seconds: 9 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/28_core_wiring.log
+Phase 2 runner finished UTC: 2026-12-11 16:21:15
+STEP 24 RERUN: three operator regtest | Exit code: 0 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/29_regtest_three_operator_rerun.log
+
+Phase 2 fixes started UTC: 2026-12-11 16:30:01
+STEP 26: fresh node default regtest and mainnet refused, FIXED | Started 2026-12-11 16:30:31 | Exit code: 0 | Duration seconds: 30 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/30_default_network_fixed.log
+STEP 27: bitcoin core wiring proof live, FIXED | Started 2026-12-11 16:30:34 | Exit code: 0 | Duration seconds: 3 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/31_core_wiring_fixed.log
+Phase 2 fixes finished UTC: 2026-12-11 16:30:34
+
+Phase 2 fixes round 2 started UTC: 2026-12-11 16:31:25
+STEP 26: fresh node default regtest, round 2, live regtest bitcoind | Started 2026-12-11 16:31:25 | Exit code: 0 | Duration seconds: 35 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/32_default_network_round2.log
+STEP 27: bitcoin core wiring proof live, round 2 | Started 2026-12-11 16:32:00 | Exit code: 0 | Duration seconds: 4 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/33_core_wiring_round2.log
+Phase 2 fixes round 2 finished UTC: 2026-12-11 16:32:04
+STEP 27 ROUND 3: core wiring mining fix | Exit code: 0 | Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/34_core_wiring_round3.log

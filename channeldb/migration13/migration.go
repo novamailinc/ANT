@@ -85,7 +85,7 @@ func MigrateMPP(tx kvdb.RwTx) error {
 			return fmt.Errorf("creation info not found")
 		}
 
-		// Make a copy because bboat doesn't allow this value to be
+		// Make a copy because bbolt doesn't allow this value to be
 		// changed in-place.
 		newCreationInfo := make([]byte, len(creationInfo))
 		copy(newCreationInfo, creationInfo)

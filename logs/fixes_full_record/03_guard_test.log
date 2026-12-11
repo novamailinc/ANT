@@ -1,0 +1,69 @@
+=== PROBLEM 1 STEP 3: regtest guard test against a non regtest chain ===
+Started UTC: 2026-12-11 17:05:52
+--- guard script ---
+#!/bin/bash
+# Regtest guard for ANT.
+# Fails at once when getblockchaininfo does not report regtest.
+# Usage: regtest_guard.sh <bitcoin-cli path> <datadir> [rpcuser] [rpcpassword]
+# This script calls bitcoin-cli with no chain flag, so the chain it reports
+# is the chain the running bitcoind actually serves. A bitcoind started
+# without regtest reports chain main and this guard exits 1.
+set -u
+CLI="${1:?usage: regtest_guard.sh <bitcoin-cli> <datadir> [rpcuser] [rpcpassword]}"
+DATADIR="${2:?usage: regtest_guard.sh <bitcoin-cli> <datadir> [rpcuser] [rpcpassword]}"
+RPCUSER="${3:-ant}"
+RPCPASS="${4:-antpass}"
+INFO=$("$CLI" -datadir="$DATADIR" -rpcuser="$RPCUSER" -rpcpassword="$RPCPASS" getblockchaininfo 2>&1)
+CODE=$?
+if [ "$CODE" -ne 0 ]; then
+  echo "REGTEST GUARD FAIL: getblockchaininfo failed, exit $CODE: $INFO"
+  exit 1
+fi
+CHAIN=$(printf '%s' "$INFO" | python3 -c "import json,sys; print(json.load(sys.stdin).get('chain',''))")
+echo "REGTEST GUARD: chain reported is $CHAIN"
+if [ "$CHAIN" != "regtest" ]; then
+  echo "REGTEST GUARD FAIL: chain is $CHAIN, not regtest. Refusing to continue."
+  exit 1
+fi
+echo "REGTEST GUARD PASS: chain is regtest."
+exit 0
+--- TEST A: bitcoind started with NO chain flag and NO regtest in conf, temp datadir /tmp/guard_mainnet_test ---
+Bitcoin Core starting
+--- getblockchaininfo with no chain flag ---
+{
+  "chain": "main",
+  "blocks": 0,
+  "headers": 0,
+  "bestblockhash": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+  "bits": "1d00ffff",
+  "target": "00000000ffff0000000000000000000000000000000000000000000000000000",
+  "difficulty": 1,
+  "time": 1231006505,
+  "mediantime": 1231006505,
+  "verificationprogress": 6.893780290862559e-10,
+  "initialblockdownload": true,
+  "chainwork": "0000000000000000000000000000000000000000000000000000000100010001",
+  "size_on_disk": 293,
+  "pruned": false,
+  "warnings": [
+  ]
+}
+--- run the guard, expect exit 1 ---
+REGTEST GUARD: chain reported is main
+REGTEST GUARD FAIL: chain is main, not regtest. Refusing to continue.
+guard exit code: 1 (1 expected, guard must refuse a main chain)
+--- stop the mainnet bitcoind ---
+Bitcoin Core stopping
+no bitcoind process running
+--- delete temp mainnet datadir ---
+rm exit code: 0
+VERIFIED GONE: /tmp/guard_mainnet_test
+--- TEST B: guard passes on a real regtest bitcoind ---
+Bitcoin Core starting
+REGTEST GUARD: chain reported is regtest
+REGTEST GUARD PASS: chain is regtest.
+guard exit code: 0 (0 expected)
+Bitcoin Core stopping
+no bitcoind process running
+VERIFIED GONE: /tmp/guard_regtest_test
+Finished UTC: 2026-12-11 17:06:13

@@ -40,7 +40,7 @@ func TestInsertAndDelete(t *testing.T) {
 	// store.
 	dbPath := filepath.Join(t.TempDir(), "testdb")
 	db, err := kvdb.Create(
-		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	require.NoError(t, err)

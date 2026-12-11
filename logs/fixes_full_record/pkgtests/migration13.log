@@ -1,0 +1,13 @@
+=== ./channeldb/migration13 ===
+Started UTC: 2026-12-11 18:01:11
+=== RUN   TestMigrateMpp
+--- PASS: TestMigrateMpp (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration13	0.073s
+
+Finished UTC: 2026-12-11 18:01:32
+Exit code: 0
+Duration seconds: 21
+PASS count: 1
+FAIL count: 0
+SKIP count: 0

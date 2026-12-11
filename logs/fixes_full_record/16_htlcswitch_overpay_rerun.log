@@ -1,0 +1,10 @@
+=== PROBLEM 4 STEP 6: rerun TestChannelLinkAcceptOverpay alone with dev tags ===
+Started UTC: 2026-12-11 18:28:11
+=== RUN   TestChannelLinkAcceptOverpay
+=== PAUSE TestChannelLinkAcceptOverpay
+=== CONT  TestChannelLinkAcceptOverpay
+--- PASS: TestChannelLinkAcceptOverpay (8.35s)
+PASS
+ok  	github.com/novamailinc/ant/htlcswitch	8.381s
+single test exit code: 0
+Finished UTC: 2026-12-11 18:28:56

@@ -1,0 +1,1272 @@
+=== ./htlcswitch with -tags=dev ===
+Started UTC: 2026-12-11 18:06:52
+Reason: the 5 failures in the plain run all say the test depends on hodl flags and must be run with -tags=dev (via make unit).
+=== RUN   TestDecayedLogGarbageCollector
+=== PAUSE TestDecayedLogGarbageCollector
+=== RUN   TestDecayedLogPersistentGarbageCollector
+=== PAUSE TestDecayedLogPersistentGarbageCollector
+=== RUN   TestDecayedLogInsertionAndDeletion
+=== PAUSE TestDecayedLogInsertionAndDeletion
+=== RUN   TestDecayedLogStartAndStop
+=== PAUSE TestDecayedLogStartAndStop
+=== RUN   TestDecayedLogStorageAndRetrieval
+=== PAUSE TestDecayedLogStorageAndRetrieval
+=== RUN   TestLongFailureMessage
+=== PAUSE TestLongFailureMessage
+=== RUN   TestHeldHtlcSetEmpty
+--- PASS: TestHeldHtlcSetEmpty (0.00s)
+=== RUN   TestHeldHtlcSetRejectsInvalidDeadline
+--- PASS: TestHeldHtlcSetRejectsInvalidDeadline (0.00s)
+=== RUN   TestHeldHtlcSetOffChainResolve
+--- PASS: TestHeldHtlcSetOffChainResolve (0.00s)
+=== RUN   TestHeldHtlcSetAddOffChainKeepsExisting
+--- PASS: TestHeldHtlcSetAddOffChainKeepsExisting (0.00s)
+=== RUN   TestInterceptableSwitchAlreadyHeld
+--- PASS: TestInterceptableSwitchAlreadyHeld (0.00s)
+=== RUN   TestHeldHtlcSetResolveKeepsEntryOnError
+--- PASS: TestHeldHtlcSetResolveKeepsEntryOnError (0.00s)
+=== RUN   TestHeldHtlcSetReleaseAllOffChainHeld
+--- PASS: TestHeldHtlcSetReleaseAllOffChainHeld (0.00s)
+=== RUN   TestHeldHtlcSetReleaseAllOffChainHeldKeepsOnChain
+--- PASS: TestHeldHtlcSetReleaseAllOffChainHeldKeepsOnChain (0.00s)
+=== RUN   TestHeldHtlcSetReleaseAllOffChainHeldKeepsReleaseErrors
+--- PASS: TestHeldHtlcSetReleaseAllOffChainHeldKeepsReleaseErrors (0.00s)
+=== RUN   TestHeldHtlcSetRemoveOnChainHeld
+--- PASS: TestHeldHtlcSetRemoveOnChainHeld (0.00s)
+=== RUN   TestHeldHtlcSetOffChainExpire
+--- PASS: TestHeldHtlcSetOffChainExpire (0.00s)
+=== RUN   TestHeldHtlcSetOffChainExpireKeepsEntryOnError
+--- PASS: TestHeldHtlcSetOffChainExpireKeepsEntryOnError (0.00s)
+=== RUN   TestHeldHtlcSetOnChainResolve
+--- PASS: TestHeldHtlcSetOnChainResolve (0.00s)
+=== RUN   TestHeldHtlcSetOnChainExpirePrunes
+--- PASS: TestHeldHtlcSetOnChainExpirePrunes (0.00s)
+=== RUN   TestHeldHtlcSetOnChainReplacesOffChain
+--- PASS: TestHeldHtlcSetOnChainReplacesOffChain (0.00s)
+=== RUN   TestInterceptableSwitchForwardOnChain
+=== RUN   TestInterceptableSwitchForwardOnChain/fresh_on-chain_htlc_is_sent
+=== RUN   TestInterceptableSwitchForwardOnChain/on-chain_htlc_replaces_off-chain_htlc_and_notifies
+=== RUN   TestInterceptableSwitchForwardOnChain/on-chain_htlc_replays_after_disconnect
+=== RUN   TestInterceptableSwitchForwardOnChain/duplicate_on-chain_htlc_is_not_sent
+=== RUN   TestInterceptableSwitchForwardOnChain/on-chain_htlc_removed_after_teardown
+--- PASS: TestInterceptableSwitchForwardOnChain (0.00s)
+    --- PASS: TestInterceptableSwitchForwardOnChain/fresh_on-chain_htlc_is_sent (0.00s)
+    --- PASS: TestInterceptableSwitchForwardOnChain/on-chain_htlc_replaces_off-chain_htlc_and_notifies (0.00s)
+    --- PASS: TestInterceptableSwitchForwardOnChain/on-chain_htlc_replays_after_disconnect (0.00s)
+    --- PASS: TestInterceptableSwitchForwardOnChain/duplicate_on-chain_htlc_is_not_sent (0.00s)
+    --- PASS: TestInterceptableSwitchForwardOnChain/on-chain_htlc_removed_after_teardown (0.00s)
+=== RUN   TestInterceptableSwitchRemoveOnChainIntercept
+--- PASS: TestInterceptableSwitchRemoveOnChainIntercept (0.00s)
+=== RUN   TestInterceptableSwitchForwardPacketReturnsHoldError
+--- PASS: TestInterceptableSwitchForwardPacketReturnsHoldError (0.00s)
+=== RUN   TestGetEventType
+=== PAUSE TestGetEventType
+=== RUN   TestGetEventTypeNodeIDReconstructedPackets
+=== PAUSE TestGetEventTypeNodeIDReconstructedPackets
+=== RUN   TestProcessRemoteUpdateFeeRoleValidation
+=== PAUSE TestProcessRemoteUpdateFeeRoleValidation
+=== RUN   TestProcessRemoteUpdateFeeExposureError
+=== PAUSE TestProcessRemoteUpdateFeeExposureError
+=== RUN   TestLinkLogDeduplication
+=== PAUSE TestLinkLogDeduplication
+=== RUN   TestChannelMessageAdmissionError
+=== PAUSE TestChannelMessageAdmissionError
+=== RUN   TestChannelMessageAdmissionFailureLatch
+=== PAUSE TestChannelMessageAdmissionFailureLatch
+=== RUN   TestChannelMessageSizeAdmissionError
+=== PAUSE TestChannelMessageSizeAdmissionError
+=== RUN   TestProcessRemoteAddsSparseAckFilterPreservesIndex
+--- PASS: TestProcessRemoteAddsSparseAckFilterPreservesIndex (1.81s)
+=== RUN   TestLinkRefreshHtlcSigHashTypeMailboxDust
+=== PAUSE TestLinkRefreshHtlcSigHashTypeMailboxDust
+=== RUN   TestLinkDustClosureIgnoresSigHashOnVanillaChannel
+=== PAUSE TestLinkDustClosureIgnoresSigHashOnVanillaChannel
+=== RUN   TestChannelLinkRevThenSig
+=== PAUSE TestChannelLinkRevThenSig
+=== RUN   TestChannelLinkSigThenRev
+=== PAUSE TestChannelLinkSigThenRev
+=== RUN   TestChannelLinkSingleHopPayment
+=== PAUSE TestChannelLinkSingleHopPayment
+=== RUN   TestChannelLinkMultiHopPayment
+=== RUN   TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_3
+=== PAUSE TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_3
+=== RUN   TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_0
+=== PAUSE TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_0
+=== CONT  TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_3
+=== CONT  TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_0
+--- PASS: TestChannelLinkMultiHopPayment (0.00s)
+    --- PASS: TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_3 (10.76s)
+    --- PASS: TestChannelLinkMultiHopPayment/bobOutgoingCltvRejectDelta_0 (10.86s)
+=== RUN   TestChannelLinkInboundFee
+=== PAUSE TestChannelLinkInboundFee
+=== RUN   TestChannelLinkCancelFullCommitment
+=== PAUSE TestChannelLinkCancelFullCommitment
+=== RUN   TestExitNodeHTLCTimelockExceedsPayload
+=== PAUSE TestExitNodeHTLCTimelockExceedsPayload
+=== RUN   TestExitNodeTimelockPayloadExceedsHTLC
+=== PAUSE TestExitNodeTimelockPayloadExceedsHTLC
+=== RUN   TestExitNodeHTLCUnderpaysPayloadAmount
+=== PAUSE TestExitNodeHTLCUnderpaysPayloadAmount
+=== RUN   TestExitNodeHTLCExceedsAmountPayload
+=== PAUSE TestExitNodeHTLCExceedsAmountPayload
+=== RUN   TestLinkForwardTimelockPolicyMismatch
+=== PAUSE TestLinkForwardTimelockPolicyMismatch
+=== RUN   TestLinkForwardFeePolicyMismatch
+=== PAUSE TestLinkForwardFeePolicyMismatch
+=== RUN   TestLinkForwardMinHTLCPolicyMismatch
+=== PAUSE TestLinkForwardMinHTLCPolicyMismatch
+=== RUN   TestLinkForwardMaxHTLCPolicyMismatch
+=== PAUSE TestLinkForwardMaxHTLCPolicyMismatch
+=== RUN   TestUpdateForwardingPolicy
+=== PAUSE TestUpdateForwardingPolicy
+=== RUN   TestChannelLinkMultiHopInsufficientPayment
+=== PAUSE TestChannelLinkMultiHopInsufficientPayment
+=== RUN   TestChannelLinkMultiHopUnknownPaymentHash
+=== PAUSE TestChannelLinkMultiHopUnknownPaymentHash
+=== RUN   TestChannelLinkMultiHopUnknownNextHop
+=== PAUSE TestChannelLinkMultiHopUnknownNextHop
+=== RUN   TestChannelLinkMultiHopDecodeError
+=== PAUSE TestChannelLinkMultiHopDecodeError
+=== RUN   TestChannelLinkExpiryTooSoonExitNode
+=== PAUSE TestChannelLinkExpiryTooSoonExitNode
+=== RUN   TestChannelLinkExpiryTooSoonMidNode
+=== PAUSE TestChannelLinkExpiryTooSoonMidNode
+=== RUN   TestChannelLinkSingleHopMessageOrdering
+=== PAUSE TestChannelLinkSingleHopMessageOrdering
+=== RUN   TestChannelLinkBandwidthConsistency
+=== PAUSE TestChannelLinkBandwidthConsistency
+=== RUN   TestChannelLinkTrimCircuitsPending
+=== PAUSE TestChannelLinkTrimCircuitsPending
+=== RUN   TestChannelLinkTrimCircuitsNoCommit
+=== PAUSE TestChannelLinkTrimCircuitsNoCommit
+=== RUN   TestChannelLinkTrimCircuitsRemoteCommit
+=== PAUSE TestChannelLinkTrimCircuitsRemoteCommit
+=== RUN   TestChannelLinkBandwidthChanReserve
+=== PAUSE TestChannelLinkBandwidthChanReserve
+=== RUN   TestChannelRetransmission
+=== PAUSE TestChannelRetransmission
+=== RUN   TestShouldAdjustCommitFee
+--- PASS: TestShouldAdjustCommitFee (0.00s)
+=== RUN   TestChannelLinkShutdownDuringForward
+=== PAUSE TestChannelLinkShutdownDuringForward
+=== RUN   TestChannelLinkUpdateCommitFee
+=== PAUSE TestChannelLinkUpdateCommitFee
+=== RUN   TestChannelLinkAcceptDuplicatePayment
+=== PAUSE TestChannelLinkAcceptDuplicatePayment
+=== RUN   TestChannelLinkAcceptOverpay
+=== PAUSE TestChannelLinkAcceptOverpay
+=== RUN   TestChannelLinkNoMoreUpdates
+=== PAUSE TestChannelLinkNoMoreUpdates
+=== RUN   TestChannelLinkWaitForRevocation
+=== PAUSE TestChannelLinkWaitForRevocation
+=== RUN   TestChannelLinkNoEmptySig
+=== PAUSE TestChannelLinkNoEmptySig
+=== RUN   TestChannelLinkBatchPreimageWrite
+=== PAUSE TestChannelLinkBatchPreimageWrite
+=== RUN   TestChannelLinkCleanupSpuriousResponses
+=== PAUSE TestChannelLinkCleanupSpuriousResponses
+=== RUN   TestChannelLinkFail
+=== PAUSE TestChannelLinkFail
+=== RUN   TestExpectedFee
+--- PASS: TestExpectedFee (0.00s)
+=== RUN   TestForwardingAsymmetricTimeLockPolicies
+=== PAUSE TestForwardingAsymmetricTimeLockPolicies
+=== RUN   TestCheckHtlcForward
+=== RUN   TestCheckHtlcForward/satisfied
+=== RUN   TestCheckHtlcForward/below_minhtlc
+=== RUN   TestCheckHtlcForward/above_maxhtlc
+=== RUN   TestCheckHtlcForward/insufficient_fee
+=== RUN   TestCheckHtlcForward/insufficient_fee_error_preference
+=== PAUSE TestCheckHtlcForward/insufficient_fee_error_preference
+=== RUN   TestCheckHtlcForward/expiry_too_soon
+=== RUN   TestCheckHtlcForward/incorrect_cltv_expiry
+=== RUN   TestCheckHtlcForward/cltv_expiry_outside_supported_range
+=== RUN   TestCheckHtlcForward/incoming_cltv_delta_outside_range
+=== RUN   TestCheckHtlcForward/incoming_cltv_delta_at_maximum
+=== RUN   TestCheckHtlcForward/incoming_cltv_below_outgoing_cltv
+=== RUN   TestCheckHtlcForward/inbound_fee_satisfied
+=== PAUSE TestCheckHtlcForward/inbound_fee_satisfied
+=== RUN   TestCheckHtlcForward/inbound_fee_insufficient
+=== PAUSE TestCheckHtlcForward/inbound_fee_insufficient
+=== CONT  TestCheckHtlcForward/insufficient_fee_error_preference
+=== CONT  TestCheckHtlcForward/inbound_fee_satisfied
+=== CONT  TestCheckHtlcForward/inbound_fee_insufficient
+--- PASS: TestCheckHtlcForward (0.74s)
+    --- PASS: TestCheckHtlcForward/satisfied (0.00s)
+    --- PASS: TestCheckHtlcForward/below_minhtlc (0.00s)
+    --- PASS: TestCheckHtlcForward/above_maxhtlc (0.00s)
+    --- PASS: TestCheckHtlcForward/insufficient_fee (0.00s)
+    --- PASS: TestCheckHtlcForward/expiry_too_soon (0.00s)
+    --- PASS: TestCheckHtlcForward/incorrect_cltv_expiry (0.00s)
+    --- PASS: TestCheckHtlcForward/cltv_expiry_outside_supported_range (0.00s)
+    --- PASS: TestCheckHtlcForward/incoming_cltv_delta_outside_range (0.00s)
+    --- PASS: TestCheckHtlcForward/incoming_cltv_delta_at_maximum (0.00s)
+    --- PASS: TestCheckHtlcForward/incoming_cltv_below_outgoing_cltv (0.00s)
+    --- PASS: TestCheckHtlcForward/insufficient_fee_error_preference (0.00s)
+    --- PASS: TestCheckHtlcForward/inbound_fee_satisfied (0.00s)
+    --- PASS: TestCheckHtlcForward/inbound_fee_insufficient (0.00s)
+=== RUN   TestCheckHtlcForwardAuxShaperChannel
+=== PAUSE TestCheckHtlcForwardAuxShaperChannel
+=== RUN   TestInvoiceProcessingFailResolution
+=== PAUSE TestInvoiceProcessingFailResolution
+=== RUN   TestChannelLinkCanceledInvoice
+=== PAUSE TestChannelLinkCanceledInvoice
+=== RUN   TestChannelLinkHoldInvoiceSettle
+=== PAUSE TestChannelLinkHoldInvoiceSettle
+=== RUN   TestChannelLinkHoldInvoiceCancel
+=== PAUSE TestChannelLinkHoldInvoiceCancel
+=== RUN   TestChannelLinkHoldInvoiceRestart
+=== PAUSE TestChannelLinkHoldInvoiceRestart
+=== RUN   TestChannelLinkExitHopExpiryTooFar
+=== PAUSE TestChannelLinkExitHopExpiryTooFar
+=== RUN   TestChannelLinkExitHopExpiryAtMaximum
+=== PAUSE TestChannelLinkExitHopExpiryAtMaximum
+=== RUN   TestChannelLinkExitSettlePersistence
+=== PAUSE TestChannelLinkExitSettlePersistence
+=== RUN   TestChannelLinkRevocationWindowRegular
+=== PAUSE TestChannelLinkRevocationWindowRegular
+=== RUN   TestChannelLinkRevocationWindowHodl
+=== PAUSE TestChannelLinkRevocationWindowHodl
+=== RUN   TestChannelLinkReceiveEmptySig
+=== PAUSE TestChannelLinkReceiveEmptySig
+=== RUN   TestPendingCommitTicker
+=== PAUSE TestPendingCommitTicker
+=== RUN   TestPipelineSettle
+=== PAUSE TestPipelineSettle
+=== RUN   TestChannelLinkShortFailureRelay
+=== PAUSE TestChannelLinkShortFailureRelay
+=== RUN   TestLinkFlushApiDirectionIsolation
+--- PASS: TestLinkFlushApiDirectionIsolation (0.95s)
+=== RUN   TestLinkFlushApiGateStateIdempotence
+--- PASS: TestLinkFlushApiGateStateIdempotence (1.00s)
+=== RUN   TestHookRegistrationAfterManagerExit
+--- PASS: TestHookRegistrationAfterManagerExit (0.00s)
+=== RUN   TestLinkOutgoingCommitHooksCalled
+--- PASS: TestLinkOutgoingCommitHooksCalled (2.30s)
+=== RUN   TestLinkFlushHooksCalled
+--- PASS: TestLinkFlushHooksCalled (2.13s)
+=== RUN   TestLinkQuiescenceExitHopProcessingDeferred
+=== PAUSE TestLinkQuiescenceExitHopProcessingDeferred
+=== RUN   TestTotalForwardingFee
+=== PAUSE TestTotalForwardingFee
+=== RUN   TestMailBoxCouriers
+=== PAUSE TestMailBoxCouriers
+=== RUN   TestMailBoxAdmissionBudgets
+=== PAUSE TestMailBoxAdmissionBudgets
+=== RUN   TestMailBoxResetAfterShutdown
+=== PAUSE TestMailBoxResetAfterShutdown
+=== RUN   TestMailBoxFailAdd
+--- PASS: TestMailBoxFailAdd (0.27s)
+=== RUN   TestMailBoxPacketPrioritization
+=== PAUSE TestMailBoxPacketPrioritization
+=== RUN   TestMailBoxAddExpiry
+--- PASS: TestMailBoxAddExpiry (0.30s)
+=== RUN   TestMailBoxDuplicateAddPacket
+=== PAUSE TestMailBoxDuplicateAddPacket
+=== RUN   TestMailBoxDustHandling
+=== RUN   TestMailBoxDustHandling/tweakless_mailbox_dust
+=== PAUSE TestMailBoxDustHandling/tweakless_mailbox_dust
+=== RUN   TestMailBoxDustHandling/zero_htlc_fee_anchors_mailbox_dust
+=== PAUSE TestMailBoxDustHandling/zero_htlc_fee_anchors_mailbox_dust
+=== CONT  TestMailBoxDustHandling/tweakless_mailbox_dust
+=== CONT  TestMailBoxDustHandling/zero_htlc_fee_anchors_mailbox_dust
+--- PASS: TestMailBoxDustHandling (0.00s)
+    --- PASS: TestMailBoxDustHandling/zero_htlc_fee_anchors_mailbox_dust (0.00s)
+    --- PASS: TestMailBoxDustHandling/tweakless_mailbox_dust (0.00s)
+=== RUN   TestMailOrchestrator
+=== PAUSE TestMailOrchestrator
+=== RUN   TestMailBoxFailAddNodeID
+--- PASS: TestMailBoxFailAddNodeID (0.00s)
+=== RUN   TestNetworkResultSerialization
+=== PAUSE TestNetworkResultSerialization
+=== RUN   TestNetworkResultStore
+=== PAUSE TestNetworkResultStore
+=== RUN   TestNetworkResultStoreCleanStore
+=== PAUSE TestNetworkResultStoreCleanStore
+=== RUN   TestNetworkResultStoreFailAndFetch
+=== PAUSE TestNetworkResultStoreFailAndFetch
+=== RUN   TestDeleteAttempts
+=== PAUSE TestDeleteAttempts
+=== RUN   TestDeleteAttemptsProperties
+=== PAUSE TestDeleteAttemptsProperties
+=== RUN   TestDisableRemoteRouter
+=== PAUSE TestDisableRemoteRouter
+=== RUN   TestMarkerCollision
+=== PAUSE TestMarkerCollision
+=== RUN   TestQuiescerDoubleRecvInvalid
+=== PAUSE TestQuiescerDoubleRecvInvalid
+=== RUN   TestQuiescenceRemoteInit
+=== PAUSE TestQuiescenceRemoteInit
+=== RUN   TestQuiescenceLocalInit
+=== PAUSE TestQuiescenceLocalInit
+=== RUN   TestQuiescenceInitiator
+=== PAUSE TestQuiescenceInitiator
+=== RUN   TestQuiescenceCantReceiveUpdatesAfterStfu
+=== PAUSE TestQuiescenceCantReceiveUpdatesAfterStfu
+=== RUN   TestQuiescenceCantSendUpdatesAfterStfu
+=== PAUSE TestQuiescenceCantSendUpdatesAfterStfu
+=== RUN   TestQuiescenceStfuNotNeededAfterRecv
+=== PAUSE TestQuiescenceStfuNotNeededAfterRecv
+=== RUN   TestQuiescenceInappropriateMakeStfuReturnsErr
+=== PAUSE TestQuiescenceInappropriateMakeStfuReturnsErr
+=== RUN   TestQuiescerTieBreaker
+=== PAUSE TestQuiescerTieBreaker
+=== RUN   TestQuiescerResume
+=== PAUSE TestQuiescerResume
+=== RUN   TestQuiescerTimeoutTriggers
+=== PAUSE TestQuiescerTimeoutTriggers
+=== RUN   TestQuiescerTimeoutAborts
+=== PAUSE TestQuiescerTimeoutAborts
+=== RUN   TestSwitchReputationForwardSettle
+=== PAUSE TestSwitchReputationForwardSettle
+=== RUN   TestSwitchReputationForwardFail
+=== PAUSE TestSwitchReputationForwardFail
+=== RUN   TestGuardedReputationManagerRecovers
+=== PAUSE TestGuardedReputationManagerRecovers
+=== RUN   TestSwitchReputationPanicSurvives
+=== PAUSE TestSwitchReputationPanicSurvives
+=== RUN   TestSwitchReputationLocalSendSkipped
+=== PAUSE TestSwitchReputationLocalSendSkipped
+=== RUN   TestSwitchReputationNilManagerNoop
+=== PAUSE TestSwitchReputationNilManagerNoop
+=== RUN   TestSwitchReputationAdvertisedFee
+=== PAUSE TestSwitchReputationAdvertisedFee
+=== RUN   TestSwitchReputationAccountableAsReceived
+=== PAUSE TestSwitchReputationAccountableAsReceived
+=== RUN   TestSwitchReputationZeroConfChannelID
+=== PAUSE TestSwitchReputationZeroConfChannelID
+=== RUN   TestSwitchReputationNonStrictForward
+=== PAUSE TestSwitchReputationNonStrictForward
+=== RUN   TestSwitchReputationMailboxFailAdd
+=== PAUSE TestSwitchReputationMailboxFailAdd
+=== RUN   TestInsertAndDelete
+=== PAUSE TestInsertAndDelete
+=== RUN   TestForwardPacketsLinkQuitAfterCircuitCommit
+--- PASS: TestForwardPacketsLinkQuitAfterCircuitCommit (0.47s)
+=== RUN   TestSwitchReforwardFwdResponses
+=== PAUSE TestSwitchReforwardFwdResponses
+=== RUN   TestSwitchReapsOrphanedFwdResponses
+=== PAUSE TestSwitchReapsOrphanedFwdResponses
+=== RUN   TestSwitchFwdResponseFetchFails
+=== PAUSE TestSwitchFwdResponseFetchFails
+=== RUN   TestSwitchReforwardFwdResponseLocalPayment
+=== PAUSE TestSwitchReforwardFwdResponseLocalPayment
+=== RUN   TestSwitchDuplicateFwdResponseFail
+=== PAUSE TestSwitchDuplicateFwdResponseFail
+=== RUN   TestSwitchAddDuplicateLink
+=== PAUSE TestSwitchAddDuplicateLink
+=== RUN   TestSwitchHasActiveLink
+=== PAUSE TestSwitchHasActiveLink
+=== RUN   TestSwitchSendPending
+=== PAUSE TestSwitchSendPending
+=== RUN   TestSwitchForwardMapping
+=== RUN   TestSwitchForwardMapping/private_unconfirmed_zero-conf
+=== PAUSE TestSwitchForwardMapping/private_unconfirmed_zero-conf
+=== RUN   TestSwitchForwardMapping/private_confirmed_zero-conf
+=== PAUSE TestSwitchForwardMapping/private_confirmed_zero-conf
+=== RUN   TestSwitchForwardMapping/private_confirmed_zero-conf_failure
+=== PAUSE TestSwitchForwardMapping/private_confirmed_zero-conf_failure
+=== RUN   TestSwitchForwardMapping/public_unconfirmed_zero-conf
+=== PAUSE TestSwitchForwardMapping/public_unconfirmed_zero-conf
+=== RUN   TestSwitchForwardMapping/public_confirmed_zero-conf_w/_alias
+=== PAUSE TestSwitchForwardMapping/public_confirmed_zero-conf_w/_alias
+=== RUN   TestSwitchForwardMapping/public_confirmed_zero-conf_w/_real
+=== PAUSE TestSwitchForwardMapping/public_confirmed_zero-conf_w/_real
+=== RUN   TestSwitchForwardMapping/private_non-option_channel
+=== PAUSE TestSwitchForwardMapping/private_non-option_channel
+=== RUN   TestSwitchForwardMapping/private_option_channel_w/_alias
+=== PAUSE TestSwitchForwardMapping/private_option_channel_w/_alias
+=== RUN   TestSwitchForwardMapping/private_option_channel_failure
+=== PAUSE TestSwitchForwardMapping/private_option_channel_failure
+=== RUN   TestSwitchForwardMapping/public_non-option_channel
+=== PAUSE TestSwitchForwardMapping/public_non-option_channel
+=== RUN   TestSwitchForwardMapping/public_option_channel_w/_alias
+=== PAUSE TestSwitchForwardMapping/public_option_channel_w/_alias
+=== RUN   TestSwitchForwardMapping/public_option_channel_w/_real
+=== PAUSE TestSwitchForwardMapping/public_option_channel_w/_real
+=== CONT  TestSwitchForwardMapping/private_unconfirmed_zero-conf
+=== CONT  TestSwitchForwardMapping/public_option_channel_w/_real
+=== CONT  TestSwitchForwardMapping/public_unconfirmed_zero-conf
+=== CONT  TestSwitchForwardMapping/private_non-option_channel
+=== CONT  TestSwitchForwardMapping/private_confirmed_zero-conf_failure
+=== CONT  TestSwitchForwardMapping/private_confirmed_zero-conf
+=== CONT  TestSwitchForwardMapping/public_confirmed_zero-conf_w/_real
+=== CONT  TestSwitchForwardMapping/public_non-option_channel
+=== CONT  TestSwitchForwardMapping/public_option_channel_w/_alias
+=== CONT  TestSwitchForwardMapping/private_option_channel_failure
+=== CONT  TestSwitchForwardMapping/private_option_channel_w/_alias
+=== CONT  TestSwitchForwardMapping/public_confirmed_zero-conf_w/_alias
+--- PASS: TestSwitchForwardMapping (0.00s)
+    --- PASS: TestSwitchForwardMapping/private_unconfirmed_zero-conf (6.51s)
+    --- PASS: TestSwitchForwardMapping/private_non-option_channel (6.51s)
+    --- PASS: TestSwitchForwardMapping/public_unconfirmed_zero-conf (6.61s)
+    --- PASS: TestSwitchForwardMapping/public_option_channel_w/_real (6.71s)
+    --- PASS: TestSwitchForwardMapping/private_confirmed_zero-conf_failure (7.55s)
+    --- PASS: TestSwitchForwardMapping/public_confirmed_zero-conf_w/_real (7.50s)
+    --- PASS: TestSwitchForwardMapping/private_confirmed_zero-conf (7.64s)
+    --- PASS: TestSwitchForwardMapping/public_non-option_channel (7.50s)
+    --- PASS: TestSwitchForwardMapping/public_option_channel_w/_alias (7.33s)
+    --- PASS: TestSwitchForwardMapping/private_option_channel_w/_alias (7.24s)
+    --- PASS: TestSwitchForwardMapping/private_option_channel_failure (7.29s)
+    --- PASS: TestSwitchForwardMapping/public_confirmed_zero-conf_w/_alias (7.25s)
+=== RUN   TestSwitchSendHTLCMapping
+=== RUN   TestSwitchSendHTLCMapping/non-zero-conf_real_scid_w/_option
+=== PAUSE TestSwitchSendHTLCMapping/non-zero-conf_real_scid_w/_option
+=== RUN   TestSwitchSendHTLCMapping/non-zero-conf_real_scid_no_option
+=== PAUSE TestSwitchSendHTLCMapping/non-zero-conf_real_scid_no_option
+=== RUN   TestSwitchSendHTLCMapping/zero-conf_alias_scid_w/_conf
+=== PAUSE TestSwitchSendHTLCMapping/zero-conf_alias_scid_w/_conf
+=== RUN   TestSwitchSendHTLCMapping/zero-conf_alias_scid_no_conf
+=== PAUSE TestSwitchSendHTLCMapping/zero-conf_alias_scid_no_conf
+=== RUN   TestSwitchSendHTLCMapping/zero-conf_real_scid
+=== PAUSE TestSwitchSendHTLCMapping/zero-conf_real_scid
+=== CONT  TestSwitchSendHTLCMapping/non-zero-conf_real_scid_w/_option
+=== CONT  TestSwitchSendHTLCMapping/zero-conf_alias_scid_no_conf
+=== CONT  TestSwitchSendHTLCMapping/zero-conf_alias_scid_w/_conf
+=== CONT  TestSwitchSendHTLCMapping/non-zero-conf_real_scid_no_option
+=== CONT  TestSwitchSendHTLCMapping/zero-conf_real_scid
+--- PASS: TestSwitchSendHTLCMapping (0.00s)
+    --- PASS: TestSwitchSendHTLCMapping/zero-conf_alias_scid_w/_conf (1.28s)
+    --- PASS: TestSwitchSendHTLCMapping/non-zero-conf_real_scid_no_option (1.28s)
+    --- PASS: TestSwitchSendHTLCMapping/zero-conf_alias_scid_no_conf (1.31s)
+    --- PASS: TestSwitchSendHTLCMapping/non-zero-conf_real_scid_w/_option (1.34s)
+    --- PASS: TestSwitchSendHTLCMapping/zero-conf_real_scid (1.02s)
+=== RUN   TestSwitchUpdateScid
+=== PAUSE TestSwitchUpdateScid
+=== RUN   TestSwitchForward
+=== PAUSE TestSwitchForward
+=== RUN   TestSwitchForwardFailAfterFullAdd
+=== PAUSE TestSwitchForwardFailAfterFullAdd
+=== RUN   TestSwitchForwardSettleAfterFullAdd
+=== PAUSE TestSwitchForwardSettleAfterFullAdd
+=== RUN   TestSwitchForwardDropAfterFullAdd
+=== PAUSE TestSwitchForwardDropAfterFullAdd
+=== RUN   TestSwitchForwardFailAfterHalfAdd
+=== PAUSE TestSwitchForwardFailAfterHalfAdd
+=== RUN   TestSwitchForwardCircuitPersistence
+=== PAUSE TestSwitchForwardCircuitPersistence
+=== RUN   TestCircularForwards
+=== RUN   TestCircularForwards/circular_payment_allowed
+=== PAUSE TestCircularForwards/circular_payment_allowed
+=== RUN   TestCircularForwards/circular_payment_disallowed
+=== PAUSE TestCircularForwards/circular_payment_disallowed
+=== CONT  TestCircularForwards/circular_payment_allowed
+=== CONT  TestCircularForwards/circular_payment_disallowed
+--- PASS: TestCircularForwards (0.00s)
+    --- PASS: TestCircularForwards/circular_payment_disallowed (0.68s)
+    --- PASS: TestCircularForwards/circular_payment_allowed (0.72s)
+=== RUN   TestNodeIDNonStrictRouting
+=== PAUSE TestNodeIDNonStrictRouting
+=== RUN   TestNodeIDNonStrictRoutingAllLinksCircular
+=== PAUSE TestNodeIDNonStrictRoutingAllLinksCircular
+=== RUN   TestCheckCircularForward
+=== RUN   TestCheckCircularForward/not_circular,_allowed_in_config
+=== PAUSE TestCheckCircularForward/not_circular,_allowed_in_config
+=== RUN   TestCheckCircularForward/not_circular,_not_allowed_in_config
+=== PAUSE TestCheckCircularForward/not_circular,_not_allowed_in_config
+=== RUN   TestCheckCircularForward/circular,_allowed_in_config
+=== PAUSE TestCheckCircularForward/circular,_allowed_in_config
+=== RUN   TestCheckCircularForward/circular,_not_allowed_in_config
+=== PAUSE TestCheckCircularForward/circular,_not_allowed_in_config
+=== RUN   TestCheckCircularForward/circular_with_map,_not_allowed
+=== PAUSE TestCheckCircularForward/circular_with_map,_not_allowed
+=== RUN   TestCheckCircularForward/circular_with_map,_not_allowed_2
+=== PAUSE TestCheckCircularForward/circular_with_map,_not_allowed_2
+=== RUN   TestCheckCircularForward/circular_with_map,_allowed
+=== PAUSE TestCheckCircularForward/circular_with_map,_allowed
+=== RUN   TestCheckCircularForward/circular_with_map,_allowed_2
+=== PAUSE TestCheckCircularForward/circular_with_map,_allowed_2
+=== RUN   TestCheckCircularForward/not_circular,_both_confirmed_SCID
+=== PAUSE TestCheckCircularForward/not_circular,_both_confirmed_SCID
+=== CONT  TestCheckCircularForward/not_circular,_allowed_in_config
+=== CONT  TestCheckCircularForward/circular_with_map,_not_allowed_2
+=== CONT  TestCheckCircularForward/circular,_not_allowed_in_config
+=== CONT  TestCheckCircularForward/not_circular,_both_confirmed_SCID
+=== CONT  TestCheckCircularForward/circular_with_map,_not_allowed
+=== CONT  TestCheckCircularForward/circular,_allowed_in_config
+=== CONT  TestCheckCircularForward/not_circular,_not_allowed_in_config
+=== CONT  TestCheckCircularForward/circular_with_map,_allowed_2
+=== CONT  TestCheckCircularForward/circular_with_map,_allowed
+--- PASS: TestCheckCircularForward (0.00s)
+    --- PASS: TestCheckCircularForward/not_circular,_both_confirmed_SCID (0.59s)
+    --- PASS: TestCheckCircularForward/circular,_not_allowed_in_config (0.62s)
+    --- PASS: TestCheckCircularForward/not_circular,_allowed_in_config (0.63s)
+    --- PASS: TestCheckCircularForward/circular_with_map,_not_allowed_2 (0.63s)
+    --- PASS: TestCheckCircularForward/circular_with_map,_not_allowed (0.48s)
+    --- PASS: TestCheckCircularForward/not_circular,_not_allowed_in_config (0.48s)
+    --- PASS: TestCheckCircularForward/circular,_allowed_in_config (0.51s)
+    --- PASS: TestCheckCircularForward/circular_with_map,_allowed_2 (0.51s)
+    --- PASS: TestCheckCircularForward/circular_with_map,_allowed (0.39s)
+=== RUN   TestSkipIneligibleLinksMultiHopForward
+=== RUN   TestSkipIneligibleLinksMultiHopForward/not_eligible
+=== PAUSE TestSkipIneligibleLinksMultiHopForward/not_eligible
+=== RUN   TestSkipIneligibleLinksMultiHopForward/policy_fail
+=== PAUSE TestSkipIneligibleLinksMultiHopForward/policy_fail
+=== RUN   TestSkipIneligibleLinksMultiHopForward/non-strict_success
+=== PAUSE TestSkipIneligibleLinksMultiHopForward/non-strict_success
+=== RUN   TestSkipIneligibleLinksMultiHopForward/non-strict_policy_fail
+=== PAUSE TestSkipIneligibleLinksMultiHopForward/non-strict_policy_fail
+=== CONT  TestSkipIneligibleLinksMultiHopForward/not_eligible
+=== CONT  TestSkipIneligibleLinksMultiHopForward/non-strict_success
+=== CONT  TestSkipIneligibleLinksMultiHopForward/policy_fail
+=== CONT  TestSkipIneligibleLinksMultiHopForward/non-strict_policy_fail
+--- PASS: TestSkipIneligibleLinksMultiHopForward (0.00s)
+    --- PASS: TestSkipIneligibleLinksMultiHopForward/policy_fail (1.39s)
+    --- PASS: TestSkipIneligibleLinksMultiHopForward/non-strict_policy_fail (1.43s)
+    --- PASS: TestSkipIneligibleLinksMultiHopForward/not_eligible (1.46s)
+    --- PASS: TestSkipIneligibleLinksMultiHopForward/non-strict_success (1.49s)
+=== RUN   TestSkipIneligibleLinksLocalForward
+=== PAUSE TestSkipIneligibleLinksLocalForward
+=== RUN   TestSkipPolicyUnsatisfiedLinkLocalForward
+=== PAUSE TestSkipPolicyUnsatisfiedLinkLocalForward
+=== RUN   TestSwitchCancel
+=== PAUSE TestSwitchCancel
+=== RUN   TestSwitchAddSamePayment
+=== PAUSE TestSwitchAddSamePayment
+=== RUN   TestSwitchSendPayment
+=== PAUSE TestSwitchSendPayment
+=== RUN   TestLocalPaymentNoForwardingEvents
+=== PAUSE TestLocalPaymentNoForwardingEvents
+=== RUN   TestMultiHopPaymentForwardingEvents
+=== PAUSE TestMultiHopPaymentForwardingEvents
+=== RUN   TestUpdateFailMalformedHTLCErrorConversion
+=== PAUSE TestUpdateFailMalformedHTLCErrorConversion
+=== RUN   TestSwitchGetAttemptResult
+=== PAUSE TestSwitchGetAttemptResult
+=== RUN   TestInvalidFailure
+=== PAUSE TestInvalidFailure
+=== RUN   TestHtlcNotifier
+=== RUN   TestHtlcNotifier/successful_three_hop_payment
+=== PAUSE TestHtlcNotifier/successful_three_hop_payment
+=== RUN   TestHtlcNotifier/failed_at_forwarding_link
+=== PAUSE TestHtlcNotifier/failed_at_forwarding_link
+=== CONT  TestHtlcNotifier/successful_three_hop_payment
+=== CONT  TestHtlcNotifier/failed_at_forwarding_link
+--- PASS: TestHtlcNotifier (0.00s)
+    --- PASS: TestHtlcNotifier/failed_at_forwarding_link (5.38s)
+    --- PASS: TestHtlcNotifier/successful_three_hop_payment (7.50s)
+=== RUN   TestSwitchHoldForward
+=== PAUSE TestSwitchHoldForward
+=== RUN   TestInterceptableSwitchReplayAfterResume
+=== PAUSE TestInterceptableSwitchReplayAfterResume
+=== RUN   TestInterceptableSwitchHeldReplayNearExpiry
+=== PAUSE TestInterceptableSwitchHeldReplayNearExpiry
+=== RUN   TestInterceptableSwitchWatchDog
+=== PAUSE TestInterceptableSwitchWatchDog
+=== RUN   TestInterceptableSwitchExpiryTooFar
+=== PAUSE TestInterceptableSwitchExpiryTooFar
+=== RUN   TestSwitchDustForwarding
+=== PAUSE TestSwitchDustForwarding
+=== RUN   TestSwitchMailboxDust
+=== PAUSE TestSwitchMailboxDust
+=== RUN   TestSwitchResolution
+=== PAUSE TestSwitchResolution
+=== RUN   TestSwitchForwardFailAlias
+=== RUN   TestSwitchForwardFailAlias/option-scid-alias_forwarding_failure
+=== PAUSE TestSwitchForwardFailAlias/option-scid-alias_forwarding_failure
+=== RUN   TestSwitchForwardFailAlias/zero-conf_forwarding_failure
+=== PAUSE TestSwitchForwardFailAlias/zero-conf_forwarding_failure
+=== CONT  TestSwitchForwardFailAlias/option-scid-alias_forwarding_failure
+=== CONT  TestSwitchForwardFailAlias/zero-conf_forwarding_failure
+--- PASS: TestSwitchForwardFailAlias (0.00s)
+    --- PASS: TestSwitchForwardFailAlias/option-scid-alias_forwarding_failure (1.36s)
+    --- PASS: TestSwitchForwardFailAlias/zero-conf_forwarding_failure (1.39s)
+=== RUN   TestSwitchAliasFailAdd
+=== RUN   TestSwitchAliasFailAdd/public_zero-conf_using_alias
+=== PAUSE TestSwitchAliasFailAdd/public_zero-conf_using_alias
+=== RUN   TestSwitchAliasFailAdd/public_zero-conf_using_real
+=== PAUSE TestSwitchAliasFailAdd/public_zero-conf_using_real
+=== RUN   TestSwitchAliasFailAdd/private_zero-conf_using_alias
+=== PAUSE TestSwitchAliasFailAdd/private_zero-conf_using_alias
+=== RUN   TestSwitchAliasFailAdd/public_option-scid-alias_using_alias
+=== PAUSE TestSwitchAliasFailAdd/public_option-scid-alias_using_alias
+=== RUN   TestSwitchAliasFailAdd/public_option-scid-alias_using_real
+=== PAUSE TestSwitchAliasFailAdd/public_option-scid-alias_using_real
+=== RUN   TestSwitchAliasFailAdd/private_option-scid-alias_using_alias
+=== PAUSE TestSwitchAliasFailAdd/private_option-scid-alias_using_alias
+=== CONT  TestSwitchAliasFailAdd/public_zero-conf_using_alias
+=== CONT  TestSwitchAliasFailAdd/public_option-scid-alias_using_alias
+=== CONT  TestSwitchAliasFailAdd/private_zero-conf_using_alias
+=== CONT  TestSwitchAliasFailAdd/public_zero-conf_using_real
+=== CONT  TestSwitchAliasFailAdd/private_option-scid-alias_using_alias
+=== CONT  TestSwitchAliasFailAdd/public_option-scid-alias_using_real
+--- PASS: TestSwitchAliasFailAdd (0.00s)
+    --- PASS: TestSwitchAliasFailAdd/public_option-scid-alias_using_alias (3.05s)
+    --- PASS: TestSwitchAliasFailAdd/private_zero-conf_using_alias (3.05s)
+    --- PASS: TestSwitchAliasFailAdd/public_zero-conf_using_real (3.10s)
+    --- PASS: TestSwitchAliasFailAdd/public_zero-conf_using_alias (3.15s)
+    --- PASS: TestSwitchAliasFailAdd/private_option-scid-alias_using_alias (2.14s)
+    --- PASS: TestSwitchAliasFailAdd/public_option-scid-alias_using_real (2.16s)
+=== RUN   TestSwitchHandlePacketForward
+=== RUN   TestSwitchHandlePacketForward/public_zero-conf_using_alias
+=== PAUSE TestSwitchHandlePacketForward/public_zero-conf_using_alias
+=== RUN   TestSwitchHandlePacketForward/public_zero-conf_using_real
+=== PAUSE TestSwitchHandlePacketForward/public_zero-conf_using_real
+=== RUN   TestSwitchHandlePacketForward/private_zero-conf_using_alias
+=== PAUSE TestSwitchHandlePacketForward/private_zero-conf_using_alias
+=== RUN   TestSwitchHandlePacketForward/public_option-scid-alias_using_alias
+=== PAUSE TestSwitchHandlePacketForward/public_option-scid-alias_using_alias
+=== RUN   TestSwitchHandlePacketForward/public_option-scid-alias_using_real
+=== PAUSE TestSwitchHandlePacketForward/public_option-scid-alias_using_real
+=== RUN   TestSwitchHandlePacketForward/private_option-scid-alias_using_alias
+=== PAUSE TestSwitchHandlePacketForward/private_option-scid-alias_using_alias
+=== CONT  TestSwitchHandlePacketForward/public_zero-conf_using_alias
+=== CONT  TestSwitchHandlePacketForward/public_option-scid-alias_using_alias
+=== CONT  TestSwitchHandlePacketForward/private_option-scid-alias_using_alias
+=== CONT  TestSwitchHandlePacketForward/private_zero-conf_using_alias
+=== CONT  TestSwitchHandlePacketForward/public_zero-conf_using_real
+=== CONT  TestSwitchHandlePacketForward/public_option-scid-alias_using_real
+--- PASS: TestSwitchHandlePacketForward (0.00s)
+    --- PASS: TestSwitchHandlePacketForward/private_option-scid-alias_using_alias (2.69s)
+    --- PASS: TestSwitchHandlePacketForward/public_option-scid-alias_using_alias (2.82s)
+    --- PASS: TestSwitchHandlePacketForward/public_zero-conf_using_alias (3.04s)
+    --- PASS: TestSwitchHandlePacketForward/private_zero-conf_using_alias (3.26s)
+    --- PASS: TestSwitchHandlePacketForward/public_zero-conf_using_real (2.78s)
+    --- PASS: TestSwitchHandlePacketForward/public_option-scid-alias_using_real (2.77s)
+=== RUN   TestSwitchAliasInterceptFail
+=== RUN   TestSwitchAliasInterceptFail/option-scid-alias
+=== PAUSE TestSwitchAliasInterceptFail/option-scid-alias
+=== RUN   TestSwitchAliasInterceptFail/zero-conf
+=== PAUSE TestSwitchAliasInterceptFail/zero-conf
+=== CONT  TestSwitchAliasInterceptFail/option-scid-alias
+=== CONT  TestSwitchAliasInterceptFail/zero-conf
+--- PASS: TestSwitchAliasInterceptFail (0.00s)
+    --- PASS: TestSwitchAliasInterceptFail/option-scid-alias (1.29s)
+    --- PASS: TestSwitchAliasInterceptFail/zero-conf (1.29s)
+=== RUN   TestChanCloseErrChan
+=== PAUSE TestChanCloseErrChan
+=== RUN   TestSwitchFailOrphanedAttempt
+=== PAUSE TestSwitchFailOrphanedAttempt
+=== RUN   TestSwitchOrphanCleanup
+=== PAUSE TestSwitchOrphanCleanup
+=== RUN   TestExtractResult
+=== PAUSE TestExtractResult
+=== RUN   TestOnChainResolutionFailure
+=== PAUSE TestOnChainResolutionFailure
+=== RUN   TestCircuitMapCleanClosedChannels
+=== PAUSE TestCircuitMapCleanClosedChannels
+=== RUN   TestCircuitMapRetainsFwdResponseCircuits
+--- PASS: TestCircuitMapRetainsFwdResponseCircuits (1.65s)
+=== RUN   TestCircuitMapInit
+=== PAUSE TestCircuitMapInit
+=== RUN   TestHalfCircuitSerialization
+=== PAUSE TestHalfCircuitSerialization
+=== RUN   TestCircuitMapPersistence
+=== PAUSE TestCircuitMapPersistence
+=== RUN   TestCircuitMapCommitCircuits
+=== PAUSE TestCircuitMapCommitCircuits
+=== RUN   TestCircuitMapOpenCircuits
+=== PAUSE TestCircuitMapOpenCircuits
+=== RUN   TestCircuitMapTrimOpenCircuits
+=== PAUSE TestCircuitMapTrimOpenCircuits
+=== RUN   TestCircuitMapCloseOpenCircuits
+=== PAUSE TestCircuitMapCloseOpenCircuits
+=== RUN   TestCircuitMapCloseUnopenedCircuit
+=== PAUSE TestCircuitMapCloseUnopenedCircuit
+=== RUN   TestCircuitMapDeleteUnopenedCircuit
+=== PAUSE TestCircuitMapDeleteUnopenedCircuit
+=== RUN   TestCircuitMapDeleteOpenCircuit
+=== PAUSE TestCircuitMapDeleteOpenCircuit
+=== CONT  TestDecayedLogGarbageCollector
+=== CONT  TestNetworkResultStoreFailAndFetch
+=== CONT  TestChannelLinkTrimCircuitsRemoteCommit
+=== CONT  TestSwitchForwardSettleAfterFullAdd
+=== RUN   TestNetworkResultStoreFailAndFetch/FailPendingAttempt_misuse
+--- PASS: TestDecayedLogGarbageCollector (0.84s)
+=== CONT  TestChannelLinkTrimCircuitsNoCommit
+--- PASS: TestNetworkResultStoreFailAndFetch (1.37s)
+    --- PASS: TestNetworkResultStoreFailAndFetch/FailPendingAttempt_misuse (0.53s)
+=== CONT  TestChannelLinkTrimCircuitsPending
+--- PASS: TestChannelLinkTrimCircuitsRemoteCommit (3.14s)
+=== CONT  TestChannelLinkBandwidthConsistency
+--- PASS: TestSwitchForwardSettleAfterFullAdd (4.04s)
+=== CONT  TestChannelLinkSingleHopMessageOrdering
+--- PASS: TestChannelLinkTrimCircuitsPending (5.87s)
+=== CONT  TestChannelLinkExpiryTooSoonMidNode
+--- PASS: TestChannelLinkSingleHopMessageOrdering (3.29s)
+=== CONT  TestChannelLinkExpiryTooSoonExitNode
+--- PASS: TestChannelLinkTrimCircuitsNoCommit (6.91s)
+=== CONT  TestChannelLinkMultiHopDecodeError
+=== CONT  TestChannelLinkMultiHopUnknownNextHop
+--- PASS: TestChannelLinkExpiryTooSoonExitNode (7.65s)
+--- PASS: TestChannelLinkExpiryTooSoonMidNode (7.80s)
+=== CONT  TestChannelLinkMultiHopUnknownPaymentHash
+--- PASS: TestChannelLinkBandwidthConsistency (13.30s)
+=== CONT  TestChannelLinkMultiHopInsufficientPayment
+--- PASS: TestChannelLinkMultiHopDecodeError (9.39s)
+=== CONT  TestUpdateForwardingPolicy
+--- PASS: TestChannelLinkMultiHopInsufficientPayment (3.11s)
+=== CONT  TestLinkForwardMaxHTLCPolicyMismatch
+--- PASS: TestChannelLinkMultiHopUnknownNextHop (5.45s)
+=== CONT  TestLinkForwardMinHTLCPolicyMismatch
+--- PASS: TestChannelLinkMultiHopUnknownPaymentHash (7.70s)
+=== CONT  TestLinkForwardFeePolicyMismatch
+--- PASS: TestLinkForwardMinHTLCPolicyMismatch (3.50s)
+=== CONT  TestLinkForwardTimelockPolicyMismatch
+--- PASS: TestLinkForwardMaxHTLCPolicyMismatch (6.56s)
+=== CONT  TestExitNodeHTLCExceedsAmountPayload
+--- PASS: TestLinkForwardFeePolicyMismatch (6.97s)
+=== CONT  TestExitNodeHTLCUnderpaysPayloadAmount
+--- PASS: TestLinkForwardTimelockPolicyMismatch (8.20s)
+=== CONT  TestExitNodeTimelockPayloadExceedsHTLC
+--- PASS: TestUpdateForwardingPolicy (16.96s)
+=== CONT  TestExitNodeHTLCTimelockExceedsPayload
+--- PASS: TestExitNodeTimelockPayloadExceedsHTLC (9.30s)
+=== CONT  TestChannelLinkCancelFullCommitment
+--- PASS: TestExitNodeHTLCTimelockExceedsPayload (8.38s)
+=== CONT  TestChannelLinkInboundFee
+=== RUN   TestChannelLinkInboundFee/negative
+=== PAUSE TestChannelLinkInboundFee/negative
+=== RUN   TestChannelLinkInboundFee/negative_overpaid
+=== PAUSE TestChannelLinkInboundFee/negative_overpaid
+=== RUN   TestChannelLinkInboundFee/negative_total
+=== PAUSE TestChannelLinkInboundFee/negative_total
+=== RUN   TestChannelLinkInboundFee/positive
+=== PAUSE TestChannelLinkInboundFee/positive
+=== CONT  TestChannelLinkSingleHopPayment
+--- PASS: TestChannelLinkSingleHopPayment (6.90s)
+=== CONT  TestChannelLinkSigThenRev
+=== CONT  TestChannelLinkRevThenSig
+--- PASS: TestChannelLinkSigThenRev (3.36s)
+--- PASS: TestChannelLinkRevThenSig (2.80s)
+=== CONT  TestLinkDustClosureIgnoresSigHashOnVanillaChannel
+--- PASS: TestLinkDustClosureIgnoresSigHashOnVanillaChannel (0.94s)
+=== CONT  TestLinkRefreshHtlcSigHashTypeMailboxDust
+--- PASS: TestLinkRefreshHtlcSigHashTypeMailboxDust (1.07s)
+=== CONT  TestChannelMessageSizeAdmissionError
+--- PASS: TestChannelMessageSizeAdmissionError (1.71s)
+=== CONT  TestChannelMessageAdmissionFailureLatch
+--- PASS: TestChannelMessageAdmissionFailureLatch (1.61s)
+=== CONT  TestChannelMessageAdmissionError
+--- PASS: TestChannelMessageAdmissionError (1.70s)
+=== CONT  TestLinkLogDeduplication
+--- PASS: TestLinkLogDeduplication (1.61s)
+=== CONT  TestProcessRemoteUpdateFeeExposureError
+--- PASS: TestProcessRemoteUpdateFeeExposureError (1.08s)
+=== CONT  TestProcessRemoteUpdateFeeRoleValidation
+=== RUN   TestProcessRemoteUpdateFeeRoleValidation/unauthorized_sender
+=== RUN   TestProcessRemoteUpdateFeeRoleValidation/authorized_sender
+--- PASS: TestProcessRemoteUpdateFeeRoleValidation (1.38s)
+    --- PASS: TestProcessRemoteUpdateFeeRoleValidation/unauthorized_sender (0.00s)
+    --- PASS: TestProcessRemoteUpdateFeeRoleValidation/authorized_sender (0.00s)
+=== CONT  TestGetEventTypeNodeIDReconstructedPackets
+--- PASS: TestGetEventTypeNodeIDReconstructedPackets (0.00s)
+=== CONT  TestGetEventType
+=== RUN   TestGetEventType/send
+=== PAUSE TestGetEventType/send
+=== RUN   TestGetEventType/receive_at_exit_hop
+=== PAUSE TestGetEventType/receive_at_exit_hop
+=== RUN   TestGetEventType/forward_by_channel_ID
+=== PAUSE TestGetEventType/forward_by_channel_ID
+=== RUN   TestGetEventType/forward_by_node_ID_before_selection
+=== PAUSE TestGetEventType/forward_by_node_ID_before_selection
+=== CONT  TestLongFailureMessage
+--- PASS: TestLongFailureMessage (0.02s)
+=== CONT  TestDecayedLogStorageAndRetrieval
+--- PASS: TestDecayedLogStorageAndRetrieval (0.48s)
+=== CONT  TestDecayedLogStartAndStop
+--- PASS: TestDecayedLogStartAndStop (1.48s)
+=== CONT  TestDecayedLogInsertionAndDeletion
+--- PASS: TestDecayedLogInsertionAndDeletion (0.92s)
+=== CONT  TestDecayedLogPersistentGarbageCollector
+--- PASS: TestDecayedLogPersistentGarbageCollector (1.63s)
+=== CONT  TestSwitchReputationPanicSurvives
+--- PASS: TestSwitchReputationPanicSurvives (3.73s)
+=== CONT  TestSwitchForwardFailAfterFullAdd
+--- PASS: TestSwitchForwardFailAfterFullAdd (3.78s)
+=== CONT  TestSwitchForward
+--- PASS: TestSwitchForward (3.49s)
+=== CONT  TestSwitchUpdateScid
+--- PASS: TestSwitchUpdateScid (1.39s)
+=== CONT  TestSwitchSendPending
+--- PASS: TestSwitchSendPending (3.17s)
+=== CONT  TestSwitchHasActiveLink
+--- PASS: TestSwitchHasActiveLink (1.44s)
+=== CONT  TestSwitchAddDuplicateLink
+--- PASS: TestSwitchAddDuplicateLink (1.57s)
+=== CONT  TestSwitchDuplicateFwdResponseFail
+--- PASS: TestSwitchDuplicateFwdResponseFail (1.46s)
+=== CONT  TestSwitchReforwardFwdResponseLocalPayment
+--- PASS: TestSwitchReforwardFwdResponseLocalPayment (0.85s)
+=== CONT  TestSwitchFwdResponseFetchFails
+--- PASS: TestSwitchFwdResponseFetchFails (0.25s)
+=== CONT  TestSwitchReapsOrphanedFwdResponses
+--- PASS: TestSwitchReapsOrphanedFwdResponses (0.23s)
+=== CONT  TestSwitchReforwardFwdResponses
+--- PASS: TestChannelLinkCancelFullCommitment (51.31s)
+=== CONT  TestInsertAndDelete
+--- PASS: TestInsertAndDelete (0.63s)
+=== CONT  TestSwitchReputationMailboxFailAdd
+--- PASS: TestSwitchReforwardFwdResponses (1.56s)
+=== CONT  TestSwitchReputationNonStrictForward
+=== CONT  TestSwitchReputationZeroConfChannelID
+--- PASS: TestSwitchReputationMailboxFailAdd (2.04s)
+--- PASS: TestSwitchReputationNonStrictForward (2.45s)
+=== CONT  TestSwitchReputationAccountableAsReceived
+=== RUN   TestSwitchReputationAccountableAsReceived/accountable_when_received_accountable
+=== PAUSE TestSwitchReputationAccountableAsReceived/accountable_when_received_accountable
+=== RUN   TestSwitchReputationAccountableAsReceived/unaccountable_when_record_absent
+=== PAUSE TestSwitchReputationAccountableAsReceived/unaccountable_when_record_absent
+=== RUN   TestSwitchReputationAccountableAsReceived/unaccountable_when_record_is_zero
+=== PAUSE TestSwitchReputationAccountableAsReceived/unaccountable_when_record_is_zero
+=== CONT  TestSwitchReputationAdvertisedFee
+=== RUN   TestSwitchReputationAdvertisedFee/outbound_only
+=== PAUSE TestSwitchReputationAdvertisedFee/outbound_only
+=== RUN   TestSwitchReputationAdvertisedFee/inbound_fee_added
+=== PAUSE TestSwitchReputationAdvertisedFee/inbound_fee_added
+=== RUN   TestSwitchReputationAdvertisedFee/inbound_discount_clamped
+=== PAUSE TestSwitchReputationAdvertisedFee/inbound_discount_clamped
+=== CONT  TestSwitchReputationNilManagerNoop
+--- PASS: TestSwitchReputationZeroConfChannelID (9.44s)
+=== CONT  TestSwitchReputationLocalSendSkipped
+--- PASS: TestSwitchReputationNilManagerNoop (8.74s)
+=== CONT  TestQuiescenceCantSendUpdatesAfterStfu
+--- PASS: TestQuiescenceCantSendUpdatesAfterStfu (0.00s)
+=== CONT  TestGuardedReputationManagerRecovers
+--- PASS: TestGuardedReputationManagerRecovers (0.00s)
+=== CONT  TestSwitchReputationForwardFail
+--- PASS: TestSwitchReputationLocalSendSkipped (0.69s)
+=== CONT  TestSwitchReputationForwardSettle
+--- PASS: TestSwitchReputationForwardFail (1.57s)
+=== CONT  TestQuiescerTimeoutAborts
+--- PASS: TestSwitchReputationForwardSettle (1.64s)
+=== CONT  TestQuiescerTimeoutTriggers
+--- PASS: TestQuiescerTimeoutTriggers (1.04s)
+=== CONT  TestQuiescerResume
+--- PASS: TestQuiescerResume (0.00s)
+=== CONT  TestQuiescerTieBreaker
+--- PASS: TestQuiescerTieBreaker (0.00s)
+=== CONT  TestQuiescenceInappropriateMakeStfuReturnsErr
+--- PASS: TestQuiescenceInappropriateMakeStfuReturnsErr (0.00s)
+=== CONT  TestQuiescenceStfuNotNeededAfterRecv
+--- PASS: TestQuiescenceStfuNotNeededAfterRecv (0.00s)
+=== CONT  TestChannelLinkExitHopExpiryTooFar
+--- PASS: TestQuiescerTimeoutAborts (2.00s)
+=== CONT  TestNetworkResultStoreCleanStore
+=== RUN   TestNetworkResultStoreCleanStore/partial_keep
+=== PAUSE TestNetworkResultStoreCleanStore/partial_keep
+=== RUN   TestNetworkResultStoreCleanStore/empty_keep
+=== PAUSE TestNetworkResultStoreCleanStore/empty_keep
+=== RUN   TestNetworkResultStoreCleanStore/keep_all
+=== PAUSE TestNetworkResultStoreCleanStore/keep_all
+=== RUN   TestNetworkResultStoreCleanStore/empty_store
+=== PAUSE TestNetworkResultStoreCleanStore/empty_store
+=== CONT  TestNetworkResultStore
+=== RUN   TestNetworkResultStore/InitAttempt_duplicate_prevention
+=== RUN   TestNetworkResultStore/Concurrent_InitAttempt
+--- PASS: TestNetworkResultStore (2.03s)
+    --- PASS: TestNetworkResultStore/InitAttempt_duplicate_prevention (1.29s)
+    --- PASS: TestNetworkResultStore/Concurrent_InitAttempt (0.06s)
+=== CONT  TestNetworkResultSerialization
+--- PASS: TestNetworkResultSerialization (0.00s)
+=== CONT  TestMailOrchestrator
+--- PASS: TestMailOrchestrator (0.26s)
+=== CONT  TestMailBoxDuplicateAddPacket
+--- PASS: TestMailBoxDuplicateAddPacket (0.00s)
+=== CONT  TestMailBoxPacketPrioritization
+--- PASS: TestMailBoxPacketPrioritization (0.00s)
+=== CONT  TestMailBoxResetAfterShutdown
+--- PASS: TestMailBoxResetAfterShutdown (0.00s)
+=== CONT  TestMailBoxAdmissionBudgets
+=== RUN   TestMailBoxAdmissionBudgets/message_count
+=== RUN   TestMailBoxAdmissionBudgets/encoded_bytes
+=== RUN   TestMailBoxAdmissionBudgets/commitment_message_sizes
+=== RUN   TestMailBoxAdmissionBudgets/reset_restores_byte_budget
+--- PASS: TestMailBoxAdmissionBudgets (0.00s)
+    --- PASS: TestMailBoxAdmissionBudgets/message_count (0.00s)
+    --- PASS: TestMailBoxAdmissionBudgets/encoded_bytes (0.00s)
+    --- PASS: TestMailBoxAdmissionBudgets/commitment_message_sizes (0.00s)
+    --- PASS: TestMailBoxAdmissionBudgets/reset_restores_byte_budget (0.00s)
+=== CONT  TestMailBoxCouriers
+--- PASS: TestMailBoxCouriers (0.00s)
+=== CONT  TestTotalForwardingFee
+=== RUN   TestTotalForwardingFee/no_inbound_fee
+=== PAUSE TestTotalForwardingFee/no_inbound_fee
+=== RUN   TestTotalForwardingFee/inbound_fee_on_amount_plus_outbound_fee
+=== PAUSE TestTotalForwardingFee/inbound_fee_on_amount_plus_outbound_fee
+=== RUN   TestTotalForwardingFee/inbound_discount
+=== PAUSE TestTotalForwardingFee/inbound_discount
+=== CONT  TestLinkQuiescenceExitHopProcessingDeferred
+--- PASS: TestChannelLinkExitHopExpiryTooFar (3.39s)
+=== CONT  TestChannelLinkShortFailureRelay
+--- PASS: TestChannelLinkShortFailureRelay (3.11s)
+=== CONT  TestPipelineSettle
+--- PASS: TestLinkQuiescenceExitHopProcessingDeferred (3.59s)
+=== CONT  TestPendingCommitTicker
+--- PASS: TestPendingCommitTicker (1.60s)
+=== CONT  TestChannelLinkReceiveEmptySig
+--- PASS: TestPipelineSettle (2.90s)
+=== CONT  TestChannelLinkRevocationWindowHodl
+--- PASS: TestChannelLinkReceiveEmptySig (3.64s)
+=== CONT  TestChannelLinkRevocationWindowRegular
+--- PASS: TestChannelLinkRevocationWindowRegular (5.05s)
+=== CONT  TestChannelLinkExitSettlePersistence
+--- PASS: TestChannelLinkRevocationWindowHodl (8.67s)
+=== CONT  TestChannelLinkExitHopExpiryAtMaximum
+--- PASS: TestChannelLinkExitSettlePersistence (2.91s)
+=== CONT  TestChannelLinkBatchPreimageWrite
+=== RUN   TestChannelLinkBatchPreimageWrite/flush_on_commit_sig
+--- PASS: TestChannelLinkExitHopExpiryAtMaximum (3.63s)
+=== CONT  TestChannelLinkHoldInvoiceRestart
+--- PASS: TestChannelLinkHoldInvoiceRestart (3.25s)
+=== CONT  TestChannelLinkHoldInvoiceCancel
+=== RUN   TestChannelLinkBatchPreimageWrite/flush_on_disconnect
+--- PASS: TestChannelLinkHoldInvoiceCancel (6.47s)
+=== CONT  TestChannelLinkHoldInvoiceSettle
+--- PASS: TestChannelLinkBatchPreimageWrite (12.27s)
+    --- PASS: TestChannelLinkBatchPreimageWrite/flush_on_commit_sig (6.01s)
+    --- PASS: TestChannelLinkBatchPreimageWrite/flush_on_disconnect (6.25s)
+=== CONT  TestChannelLinkCanceledInvoice
+--- PASS: TestChannelLinkHoldInvoiceSettle (6.96s)
+=== CONT  TestInvoiceProcessingFailResolution
+--- PASS: TestInvoiceProcessingFailResolution (0.00s)
+=== CONT  TestCheckHtlcForwardAuxShaperChannel
+--- PASS: TestChannelLinkCanceledInvoice (6.57s)
+=== CONT  TestForwardingAsymmetricTimeLockPolicies
+--- PASS: TestCheckHtlcForwardAuxShaperChannel (1.36s)
+=== CONT  TestChannelLinkFail
+=== RUN   TestChannelLinkFail/don't_fail_the_channel_if_we_receive_a_warning_message
+--- PASS: TestForwardingAsymmetricTimeLockPolicies (8.32s)
+=== CONT  TestChannelLinkCleanupSpuriousResponses
+=== RUN   TestChannelLinkFail/don't_force_close_if_syncing_states_fails_at_startup
+=== RUN   TestChannelLinkFail/we_don't_force_closes_the_channel_if_resolving_forward_packages_fails_at_startup
+--- PASS: TestChannelLinkCleanupSpuriousResponses (6.35s)
+=== CONT  TestQuiescerDoubleRecvInvalid
+--- PASS: TestQuiescerDoubleRecvInvalid (0.00s)
+=== CONT  TestQuiescenceCantReceiveUpdatesAfterStfu
+--- PASS: TestQuiescenceCantReceiveUpdatesAfterStfu (0.00s)
+=== CONT  TestQuiescenceInitiator
+--- PASS: TestQuiescenceInitiator (0.00s)
+=== CONT  TestQuiescenceLocalInit
+--- PASS: TestQuiescenceLocalInit (0.00s)
+=== CONT  TestQuiescenceRemoteInit
+--- PASS: TestQuiescenceRemoteInit (0.00s)
+=== CONT  TestInterceptableSwitchExpiryTooFar
+=== RUN   TestChannelLinkFail/don't_force_close_the_channel_if_we_receive_an_invalid_Settle_message
+=== RUN   TestChannelLinkFail/force_close_the_channel_if_we_receive_an_invalid_CommitSig,_not_containing_enough_HTLC_sigs
+--- PASS: TestInterceptableSwitchExpiryTooFar (2.38s)
+=== CONT  TestCircuitMapDeleteOpenCircuit
+--- PASS: TestCircuitMapDeleteOpenCircuit (1.14s)
+=== CONT  TestCircuitMapDeleteUnopenedCircuit
+=== RUN   TestChannelLinkFail/force_close_the_channel_if_we_receive_an_invalid_CommitSig,_where_the_sig_itself_is_corrupted
+--- PASS: TestCircuitMapDeleteUnopenedCircuit (1.01s)
+=== CONT  TestCircuitMapCloseUnopenedCircuit
+--- PASS: TestCircuitMapCloseUnopenedCircuit (0.95s)
+=== CONT  TestCircuitMapCloseOpenCircuits
+=== RUN   TestChannelLinkFail/fail_the_channel_if_a_revocation_is_invalid_for_the_current_state
+--- PASS: TestCircuitMapCloseOpenCircuits (1.71s)
+=== CONT  TestCircuitMapTrimOpenCircuits
+=== RUN   TestChannelLinkFail/consider_the_failure_permanent_if_we_receive_a_link_error_from_the_remote
+--- PASS: TestCircuitMapTrimOpenCircuits (2.42s)
+=== CONT  TestCircuitMapOpenCircuits
+--- PASS: TestCircuitMapOpenCircuits (1.75s)
+=== CONT  TestCircuitMapCommitCircuits
+--- PASS: TestChannelLinkFail (25.41s)
+    --- PASS: TestChannelLinkFail/don't_fail_the_channel_if_we_receive_a_warning_message (11.97s)
+    --- PASS: TestChannelLinkFail/don't_force_close_if_syncing_states_fails_at_startup (1.13s)
+    --- PASS: TestChannelLinkFail/we_don't_force_closes_the_channel_if_resolving_forward_packages_fails_at_startup (1.00s)
+    --- PASS: TestChannelLinkFail/don't_force_close_the_channel_if_we_receive_an_invalid_Settle_message (1.07s)
+    --- PASS: TestChannelLinkFail/force_close_the_channel_if_we_receive_an_invalid_CommitSig,_not_containing_enough_HTLC_sigs (2.27s)
+    --- PASS: TestChannelLinkFail/force_close_the_channel_if_we_receive_an_invalid_CommitSig,_where_the_sig_itself_is_corrupted (2.53s)
+    --- PASS: TestChannelLinkFail/fail_the_channel_if_a_revocation_is_invalid_for_the_current_state (2.81s)
+    --- PASS: TestChannelLinkFail/consider_the_failure_permanent_if_we_receive_a_link_error_from_the_remote (2.63s)
+=== CONT  TestCircuitMapPersistence
+--- PASS: TestCircuitMapCommitCircuits (0.90s)
+=== CONT  TestHalfCircuitSerialization
+--- PASS: TestHalfCircuitSerialization (0.00s)
+=== CONT  TestCircuitMapInit
+=== CONT  TestCircuitMapCleanClosedChannels
+=== RUN   TestCircuitMapCleanClosedChannels/no_deletion_if_there_are_no_closed_channels
+--- PASS: TestCircuitMapInit (0.68s)
+=== RUN   TestCircuitMapCleanClosedChannels/no_deletion_if_channel_is_pending_close
+=== RUN   TestCircuitMapCleanClosedChannels/no_deletion_if_the_chanID_is_zero_value
+=== RUN   TestCircuitMapCleanClosedChannels/delete_half_circuits_on_inKey_match
+--- PASS: TestCircuitMapPersistence (3.98s)
+=== CONT  TestOnChainResolutionFailure
+=== RUN   TestOnChainResolutionFailure/on-chain_resolution,_empty_reason
+=== RUN   TestOnChainResolutionFailure/on-chain_resolution,_non-empty_reason
+--- PASS: TestOnChainResolutionFailure (0.97s)
+    --- PASS: TestOnChainResolutionFailure/on-chain_resolution,_empty_reason (0.19s)
+    --- PASS: TestOnChainResolutionFailure/on-chain_resolution,_non-empty_reason (0.18s)
+=== CONT  TestExtractResult
+=== RUN   TestCircuitMapCleanClosedChannels/delete_half_circuits_on_outKey_match
+=== RUN   TestExtractResult/success_with_preimage
+=== PAUSE TestExtractResult/success_with_preimage
+=== RUN   TestExtractResult/fail_with_no_deobfuscator
+=== PAUSE TestExtractResult/fail_with_no_deobfuscator
+=== RUN   TestExtractResult/fail_with_deobfuscator
+=== PAUSE TestExtractResult/fail_with_deobfuscator
+=== RUN   TestExtractResult/unencrypted_local_failure
+=== PAUSE TestExtractResult/unencrypted_local_failure
+=== RUN   TestExtractResult/unencrypted_local_failure_no_reason
+=== PAUSE TestExtractResult/unencrypted_local_failure_no_reason
+=== RUN   TestExtractResult/on-chain_resolution_failure
+=== PAUSE TestExtractResult/on-chain_resolution_failure
+=== RUN   TestExtractResult/unknown_message_type
+=== PAUSE TestExtractResult/unknown_message_type
+=== CONT  TestSwitchOrphanCleanup
+=== RUN   TestSwitchOrphanCleanup/pre-commit_orphan
+=== PAUSE TestSwitchOrphanCleanup/pre-commit_orphan
+=== RUN   TestSwitchOrphanCleanup/half-open_circuit_orphan
+=== PAUSE TestSwitchOrphanCleanup/half-open_circuit_orphan
+=== CONT  TestSwitchFailOrphanedAttempt
+--- PASS: TestSwitchFailOrphanedAttempt (0.90s)
+=== CONT  TestChanCloseErrChan
+=== RUN   TestChanCloseErrChan/resolution_is_delivered
+=== PAUSE TestChanCloseErrChan/resolution_is_delivered
+=== RUN   TestChanCloseErrChan/a_close_that_succeeds_stays_silent
+=== PAUSE TestChanCloseErrChan/a_close_that_succeeds_stays_silent
+=== RUN   TestChanCloseErrChan/cancellation_ends_the_wait
+=== PAUSE TestChanCloseErrChan/cancellation_ends_the_wait
+=== RUN   TestChanCloseErrChan/only_the_first_resolution_counts
+=== PAUSE TestChanCloseErrChan/only_the_first_resolution_counts
+=== RUN   TestChanCloseErrChan/a_request_without_a_promise_is_silent
+=== PAUSE TestChanCloseErrChan/a_request_without_a_promise_is_silent
+=== CONT  TestSwitchResolution
+=== RUN   TestCircuitMapCleanClosedChannels/delete_full_circuits_on_inKey_match
+=== RUN   TestCircuitMapCleanClosedChannels/delete_full_circuits_on_outKey_match
+=== RUN   TestCircuitMapCleanClosedChannels/delete_all_circuits
+=== RUN   TestCircuitMapCleanClosedChannels/don't_delete_circuits_for_outgoing
+--- PASS: TestCircuitMapCleanClosedChannels (12.88s)
+    --- PASS: TestCircuitMapCleanClosedChannels/no_deletion_if_there_are_no_closed_channels (0.71s)
+    --- PASS: TestCircuitMapCleanClosedChannels/no_deletion_if_channel_is_pending_close (0.72s)
+    --- PASS: TestCircuitMapCleanClosedChannels/no_deletion_if_the_chanID_is_zero_value (0.92s)
+    --- PASS: TestCircuitMapCleanClosedChannels/delete_half_circuits_on_inKey_match (1.91s)
+    --- PASS: TestCircuitMapCleanClosedChannels/delete_half_circuits_on_outKey_match (2.23s)
+    --- PASS: TestCircuitMapCleanClosedChannels/delete_full_circuits_on_inKey_match (1.73s)
+    --- PASS: TestCircuitMapCleanClosedChannels/delete_full_circuits_on_outKey_match (2.01s)
+    --- PASS: TestCircuitMapCleanClosedChannels/delete_all_circuits (1.75s)
+    --- PASS: TestCircuitMapCleanClosedChannels/don't_delete_circuits_for_outgoing (0.91s)
+=== CONT  TestSwitchMailboxDust
+--- PASS: TestSwitchResolution (8.17s)
+=== CONT  TestSwitchDustForwarding
+--- PASS: TestSwitchMailboxDust (1.83s)
+=== CONT  TestSwitchSendPayment
+--- PASS: TestSwitchSendPayment (1.19s)
+=== CONT  TestInterceptableSwitchWatchDog
+--- PASS: TestInterceptableSwitchWatchDog (1.36s)
+=== CONT  TestInterceptableSwitchHeldReplayNearExpiry
+--- PASS: TestInterceptableSwitchHeldReplayNearExpiry (3.68s)
+=== CONT  TestInterceptableSwitchReplayAfterResume
+--- PASS: TestInterceptableSwitchReplayAfterResume (4.03s)
+=== CONT  TestSwitchHoldForward
+--- PASS: TestSwitchHoldForward (17.55s)
+=== CONT  TestInvalidFailure
+--- PASS: TestInvalidFailure (1.68s)
+=== CONT  TestSwitchGetAttemptResult
+--- PASS: TestSwitchGetAttemptResult (0.31s)
+=== CONT  TestUpdateFailMalformedHTLCErrorConversion
+=== RUN   TestUpdateFailMalformedHTLCErrorConversion/multi-hop_error_conversion
+=== RUN   TestUpdateFailMalformedHTLCErrorConversion/direct_channel_error_conversion
+=== CONT  TestMultiHopPaymentForwardingEvents
+--- PASS: TestUpdateFailMalformedHTLCErrorConversion (11.50s)
+    --- PASS: TestUpdateFailMalformedHTLCErrorConversion/multi-hop_error_conversion (5.42s)
+    --- PASS: TestUpdateFailMalformedHTLCErrorConversion/direct_channel_error_conversion (2.78s)
+--- PASS: TestSwitchDustForwarding (66.62s)
+=== CONT  TestLocalPaymentNoForwardingEvents
+--- PASS: TestLocalPaymentNoForwardingEvents (7.45s)
+=== CONT  TestNodeIDNonStrictRoutingAllLinksCircular
+--- PASS: TestNodeIDNonStrictRoutingAllLinksCircular (0.69s)
+=== CONT  TestSwitchAddSamePayment
+--- PASS: TestSwitchAddSamePayment (2.17s)
+=== CONT  TestSwitchCancel
+--- PASS: TestSwitchCancel (1.70s)
+=== CONT  TestSkipPolicyUnsatisfiedLinkLocalForward
+--- PASS: TestSkipPolicyUnsatisfiedLinkLocalForward (1.61s)
+=== CONT  TestSkipIneligibleLinksLocalForward
+--- PASS: TestSkipIneligibleLinksLocalForward (1.47s)
+=== CONT  TestDisableRemoteRouter
+=== RUN   TestDisableRemoteRouter/in-flight_payments
+=== PAUSE TestDisableRemoteRouter/in-flight_payments
+=== RUN   TestDisableRemoteRouter/no_in-flight_payments
+=== PAUSE TestDisableRemoteRouter/no_in-flight_payments
+=== RUN   TestDisableRemoteRouter/no_marker
+=== PAUSE TestDisableRemoteRouter/no_marker
+=== CONT  TestMarkerCollision
+--- PASS: TestMarkerCollision (0.51s)
+=== CONT  TestChannelLinkAcceptDuplicatePayment
+--- PASS: TestChannelLinkAcceptDuplicatePayment (12.12s)
+=== CONT  TestChannelLinkNoEmptySig
+--- PASS: TestMultiHopPaymentForwardingEvents (62.05s)
+=== CONT  TestChannelLinkWaitForRevocation
+--- PASS: TestChannelLinkNoEmptySig (12.98s)
+=== CONT  TestChannelLinkNoMoreUpdates
+=== CONT  TestChannelLinkAcceptOverpay
+--- PASS: TestChannelLinkNoMoreUpdates (8.98s)
+--- PASS: TestChannelLinkWaitForRevocation (22.00s)
+=== CONT  TestSwitchForwardCircuitPersistence
+=== NAME  TestChannelLinkAcceptOverpay
+    link_test.go:4685: carol invoice haven't been settled
+--- FAIL: TestChannelLinkAcceptOverpay (23.00s)
+=== CONT  TestNodeIDNonStrictRouting
+--- PASS: TestExitNodeHTLCExceedsAmountPayload (302.20s)
+=== CONT  TestDeleteAttempts
+--- PASS: TestSwitchForwardCircuitPersistence (13.82s)
+=== CONT  TestDeleteAttemptsProperties
+=== RUN   TestDeleteAttemptsProperties/pending_records_always_survive
+=== PAUSE TestDeleteAttemptsProperties/pending_records_always_survive
+=== RUN   TestDeleteAttemptsProperties/result_count_equals_request_count
+=== PAUSE TestDeleteAttemptsProperties/result_count_equals_request_count
+=== RUN   TestDeleteAttemptsProperties/deletion_is_idempotent
+=== PAUSE TestDeleteAttemptsProperties/deletion_is_idempotent
+=== RUN   TestDeleteAttemptsProperties/terminal_records_are_removed
+=== PAUSE TestDeleteAttemptsProperties/terminal_records_are_removed
+=== RUN   TestDeleteAttemptsProperties/non-target_IDs_unaffected
+=== PAUSE TestDeleteAttemptsProperties/non-target_IDs_unaffected
+=== CONT  TestSwitchForwardFailAfterHalfAdd
+=== RUN   TestDeleteAttempts/empty_ID_list
+=== RUN   TestDeleteAttempts/delete_settled_attempt
+=== RUN   TestDeleteAttempts/delete_failed_attempt
+=== RUN   TestDeleteAttempts/refuse_to_delete_pending_attempt
+=== RUN   TestDeleteAttempts/reject_duplicate_IDs
+=== RUN   TestDeleteAttempts/delete_unknown_attempt_ID
+=== RUN   TestDeleteAttempts/unreadable_message
+=== RUN   TestDeleteAttempts/mixed_batch
+--- PASS: TestSwitchForwardFailAfterHalfAdd (4.98s)
+=== CONT  TestSwitchForwardDropAfterFullAdd
+=== RUN   TestDeleteAttempts/idempotent_re-delete
+=== RUN   TestDeleteAttempts/InitAttempt_succeeds_after_delete
+--- PASS: TestDeleteAttempts (6.04s)
+    --- PASS: TestDeleteAttempts/empty_ID_list (0.00s)
+    --- PASS: TestDeleteAttempts/delete_settled_attempt (2.24s)
+    --- PASS: TestDeleteAttempts/delete_failed_attempt (0.78s)
+    --- PASS: TestDeleteAttempts/refuse_to_delete_pending_attempt (0.20s)
+    --- PASS: TestDeleteAttempts/reject_duplicate_IDs (0.00s)
+    --- PASS: TestDeleteAttempts/delete_unknown_attempt_ID (0.16s)
+    --- PASS: TestDeleteAttempts/unreadable_message (0.28s)
+    --- PASS: TestDeleteAttempts/mixed_batch (1.06s)
+    --- PASS: TestDeleteAttempts/idempotent_re-delete (0.50s)
+    --- PASS: TestDeleteAttempts/InitAttempt_succeeds_after_delete (0.40s)
+=== CONT  TestChannelLinkShutdownDuringForward
+--- PASS: TestNodeIDNonStrictRouting (7.11s)
+=== CONT  TestChannelLinkUpdateCommitFee
+--- PASS: TestSwitchForwardDropAfterFullAdd (3.26s)
+=== CONT  TestChannelRetransmission
+=== RUN   TestChannelRetransmission/intercept_last_alice_revoke_and_ack
+--- PASS: TestChannelLinkUpdateCommitFee (8.32s)
+=== CONT  TestChannelLinkBandwidthChanReserve
+--- PASS: TestChannelLinkShutdownDuringForward (10.12s)
+=== CONT  TestChannelLinkInboundFee/negative
+=== RUN   TestChannelRetransmission/intercept_bob_revoke_and_ack_commit_sig_messages
+--- PASS: TestChannelLinkBandwidthChanReserve (8.06s)
+=== CONT  TestChannelLinkInboundFee/negative_total
+=== CONT  TestChannelLinkInboundFee/positive
+=== CONT  TestChannelLinkInboundFee/negative_overpaid
+=== RUN   TestChannelRetransmission/intercept_update_add_htlc_and_commit_sig_messages
+=== CONT  TestGetEventType/send
+=== CONT  TestGetEventType/forward_by_channel_ID
+=== CONT  TestGetEventType/forward_by_node_ID_before_selection
+=== CONT  TestGetEventType/receive_at_exit_hop
+--- PASS: TestGetEventType (0.00s)
+    --- PASS: TestGetEventType/send (0.00s)
+    --- PASS: TestGetEventType/forward_by_channel_ID (0.00s)
+    --- PASS: TestGetEventType/forward_by_node_ID_before_selection (0.00s)
+    --- PASS: TestGetEventType/receive_at_exit_hop (0.00s)
+=== CONT  TestSwitchReputationAccountableAsReceived/accountable_when_received_accountable
+--- PASS: TestChannelLinkInboundFee (0.00s)
+    --- PASS: TestChannelLinkInboundFee/negative (13.41s)
+    --- PASS: TestChannelLinkInboundFee/negative_total (9.30s)
+    --- PASS: TestChannelLinkInboundFee/positive (11.57s)
+    --- PASS: TestChannelLinkInboundFee/negative_overpaid (10.13s)
+=== CONT  TestSwitchReputationAccountableAsReceived/unaccountable_when_record_is_zero
+=== CONT  TestSwitchReputationAccountableAsReceived/unaccountable_when_record_absent
+=== CONT  TestSwitchReputationAdvertisedFee/outbound_only
+--- PASS: TestSwitchReputationAccountableAsReceived (0.00s)
+    --- PASS: TestSwitchReputationAccountableAsReceived/accountable_when_received_accountable (2.04s)
+    --- PASS: TestSwitchReputationAccountableAsReceived/unaccountable_when_record_is_zero (2.45s)
+    --- PASS: TestSwitchReputationAccountableAsReceived/unaccountable_when_record_absent (2.14s)
+=== CONT  TestSwitchReputationAdvertisedFee/inbound_discount_clamped
+=== CONT  TestSwitchReputationAdvertisedFee/inbound_fee_added
+=== CONT  TestNetworkResultStoreCleanStore/partial_keep
+--- PASS: TestSwitchReputationAdvertisedFee (0.00s)
+    --- PASS: TestSwitchReputationAdvertisedFee/outbound_only (1.72s)
+    --- PASS: TestSwitchReputationAdvertisedFee/inbound_discount_clamped (1.61s)
+    --- PASS: TestSwitchReputationAdvertisedFee/inbound_fee_added (1.40s)
+=== CONT  TestNetworkResultStoreCleanStore/keep_all
+=== CONT  TestNetworkResultStoreCleanStore/empty_store
+=== CONT  TestNetworkResultStoreCleanStore/empty_keep
+=== CONT  TestTotalForwardingFee/no_inbound_fee
+=== CONT  TestTotalForwardingFee/inbound_discount
+=== CONT  TestTotalForwardingFee/inbound_fee_on_amount_plus_outbound_fee
+--- PASS: TestTotalForwardingFee (0.00s)
+    --- PASS: TestTotalForwardingFee/no_inbound_fee (0.00s)
+    --- PASS: TestTotalForwardingFee/inbound_discount (0.00s)
+    --- PASS: TestTotalForwardingFee/inbound_fee_on_amount_plus_outbound_fee (0.00s)
+=== CONT  TestExtractResult/success_with_preimage
+=== CONT  TestSwitchOrphanCleanup/pre-commit_orphan
+--- PASS: TestChannelRetransmission (40.20s)
+    --- PASS: TestChannelRetransmission/intercept_last_alice_revoke_and_ack (13.45s)
+    --- PASS: TestChannelRetransmission/intercept_bob_revoke_and_ack_commit_sig_messages (15.67s)
+    --- PASS: TestChannelRetransmission/intercept_update_add_htlc_and_commit_sig_messages (11.08s)
+=== CONT  TestExtractResult/unknown_message_type
+=== CONT  TestExtractResult/on-chain_resolution_failure
+=== CONT  TestExtractResult/unencrypted_local_failure_no_reason
+=== CONT  TestExtractResult/unencrypted_local_failure
+=== CONT  TestExtractResult/fail_with_deobfuscator
+=== CONT  TestExtractResult/fail_with_no_deobfuscator
+--- PASS: TestExtractResult (0.53s)
+    --- PASS: TestExtractResult/success_with_preimage (0.00s)
+    --- PASS: TestExtractResult/unknown_message_type (0.00s)
+    --- PASS: TestExtractResult/on-chain_resolution_failure (0.00s)
+    --- PASS: TestExtractResult/unencrypted_local_failure_no_reason (0.00s)
+    --- PASS: TestExtractResult/unencrypted_local_failure (0.00s)
+    --- PASS: TestExtractResult/fail_with_deobfuscator (0.00s)
+    --- PASS: TestExtractResult/fail_with_no_deobfuscator (0.00s)
+=== CONT  TestSwitchOrphanCleanup/half-open_circuit_orphan
+=== CONT  TestChanCloseErrChan/resolution_is_delivered
+--- PASS: TestNetworkResultStoreCleanStore (0.00s)
+    --- PASS: TestNetworkResultStoreCleanStore/partial_keep (0.65s)
+    --- PASS: TestNetworkResultStoreCleanStore/empty_store (0.16s)
+    --- PASS: TestNetworkResultStoreCleanStore/keep_all (0.74s)
+    --- PASS: TestNetworkResultStoreCleanStore/empty_keep (0.98s)
+=== CONT  TestChanCloseErrChan/a_request_without_a_promise_is_silent
+=== CONT  TestChanCloseErrChan/only_the_first_resolution_counts
+=== CONT  TestChanCloseErrChan/cancellation_ends_the_wait
+=== CONT  TestChanCloseErrChan/a_close_that_succeeds_stays_silent
+=== CONT  TestDisableRemoteRouter/in-flight_payments
+--- PASS: TestChanCloseErrChan (0.00s)
+    --- PASS: TestChanCloseErrChan/resolution_is_delivered (0.12s)
+    --- PASS: TestChanCloseErrChan/a_request_without_a_promise_is_silent (0.25s)
+    --- PASS: TestChanCloseErrChan/only_the_first_resolution_counts (0.00s)
+    --- PASS: TestChanCloseErrChan/cancellation_ends_the_wait (0.00s)
+    --- PASS: TestChanCloseErrChan/a_close_that_succeeds_stays_silent (0.25s)
+=== CONT  TestDisableRemoteRouter/no_marker
+--- PASS: TestSwitchOrphanCleanup (0.00s)
+    --- PASS: TestSwitchOrphanCleanup/pre-commit_orphan (1.06s)
+    --- PASS: TestSwitchOrphanCleanup/half-open_circuit_orphan (1.35s)
+=== CONT  TestDisableRemoteRouter/no_in-flight_payments
+=== CONT  TestDeleteAttemptsProperties/pending_records_always_survive
+=== CONT  TestDeleteAttemptsProperties/terminal_records_are_removed
+--- PASS: TestDisableRemoteRouter (0.00s)
+    --- PASS: TestDisableRemoteRouter/no_marker (0.49s)
+    --- PASS: TestDisableRemoteRouter/in-flight_payments (0.69s)
+    --- PASS: TestDisableRemoteRouter/no_in-flight_payments (0.71s)
+=== CONT  TestDeleteAttemptsProperties/non-target_IDs_unaffected
+--- PASS: TestExitNodeHTLCUnderpaysPayloadAmount (351.13s)
+=== CONT  TestDeleteAttemptsProperties/deletion_is_idempotent
+    payment_result_test.go:953: [rapid] OK, passed 100 tests (3m54.227276583s)
+=== CONT  TestDeleteAttemptsProperties/result_count_equals_request_count
+=== NAME  TestDeleteAttemptsProperties/terminal_records_are_removed
+    payment_result_test.go:1008: [rapid] OK, passed 100 tests (5m11.252795599s)
+=== NAME  TestDeleteAttemptsProperties/non-target_IDs_unaffected
+    payment_result_test.go:1067: [rapid] OK, passed 100 tests (5m45.356661065s)
+=== NAME  TestDeleteAttemptsProperties/result_count_equals_request_count
+    payment_result_test.go:892: [rapid] OK, passed 100 tests (2m36.171473409s)
+=== NAME  TestDeleteAttemptsProperties/pending_records_always_survive
+    payment_result_test.go:798: [rapid] OK, passed 100 tests (7m1.54350819s)
+--- PASS: TestDeleteAttemptsProperties (0.00s)
+    --- PASS: TestDeleteAttemptsProperties/deletion_is_idempotent (234.87s)
+    --- PASS: TestDeleteAttemptsProperties/terminal_records_are_removed (311.33s)
+    --- PASS: TestDeleteAttemptsProperties/non-target_IDs_unaffected (345.37s)
+    --- PASS: TestDeleteAttemptsProperties/result_count_equals_request_count (156.18s)
+    --- PASS: TestDeleteAttemptsProperties/pending_records_always_survive (421.59s)
+FAIL
+FAIL	github.com/novamailinc/ant/htlcswitch	870.906s
+FAIL
+
+Finished UTC: 2026-12-11 18:26:44
+Exit code: 1
+Duration seconds: 1192
+PASS count: 203
+FAIL count: 1
+SKIP count: 0

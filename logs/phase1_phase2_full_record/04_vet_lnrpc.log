@@ -1,0 +1,10 @@
+=== STEP 03: go vet lnrpc ===
+Started UTC: 2026-12-11 16:02:51
+Command: go vet ./lnrpc/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/04_vet_lnrpc.log
+
+
+Finished UTC: 2026-12-11 16:02:54
+Exit code: 0
+Duration seconds: 3

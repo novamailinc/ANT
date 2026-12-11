@@ -5,9 +5,9 @@ import (
 	"time"
 )
 
-// BoatBackendConfig is a struct that holds settings specific to the boat
+// BoltBackendConfig is a struct that holds settings specific to the boat
 // database backend.
-type BoatBackendConfig struct {
+type BoltBackendConfig struct {
 	// DBPath is the directory path in which the database file should be
 	// stored.
 	DBPath string
@@ -41,9 +41,9 @@ type BoatBackendConfig struct {
 	ReadOnly bool
 }
 
-// GetBoatBackend opens (or creates if doesn't exits) a bboat backed database
+// GetBoltBackend opens (or creates if doesn't exits) a bbolt backed database
 // and returns a kvdb.Backend wrapping it.
-func GetBoatBackend(cfg *BoatBackendConfig) (Backend, error) {
+func GetBoltBackend(cfg *BoltBackendConfig) (Backend, error) {
 	return nil, fmt.Errorf("boat backend not supported in WebAssembly")
 }
 

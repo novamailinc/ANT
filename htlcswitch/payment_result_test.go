@@ -292,7 +292,7 @@ func TestNetworkResultStore(t *testing.T) {
 // to exactly the requested attempt IDs. It opens the store via
 // kvdb.GetTestBackend so that, under the postgres/sqlite build tags, the SQL
 // drop-and-recreate path is exercised (TestNetworkResultStore above goes
-// through channeldb.OpenForTesting, which always opens bboat).
+// through channeldb.OpenForTesting, which always opens bbolt).
 func TestNetworkResultStoreCleanStore(t *testing.T) {
 	if kvdb.PostgresBackend {
 		stop, err := kvdb.StartEmbeddedPostgres()

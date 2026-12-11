@@ -378,9 +378,9 @@ func normalizePaymentForCompare(payment *MPPayment) {
 		htlc.cachedSessionKey = nil
 
 		// For legacy payments, the HTLC Hash field may be nil in the
-		// bboat backend. During migration, the SQL code uses the
+		// bbolt backend. During migration, the SQL code uses the
 		// parent payment hash as fallback. To ensure the comparison
-		// between bboat and SQL data succeeds, we apply the same
+		// between bbolt and SQL data succeeds, we apply the same
 		// fallback here.
 		//
 		// See also: patchLegacyPaymentHash in payment_lifecycle.go.

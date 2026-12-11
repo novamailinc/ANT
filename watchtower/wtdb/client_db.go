@@ -206,23 +206,23 @@ var (
 		"other sessions")
 )
 
-// NewBoatBackendCreator returns a function that creates a new bboat backend for
+// NewBoltBackendCreator returns a function that creates a new bbolt backend for
 // the watchtower database.
-func NewBoatBackendCreator(active bool, dbPath,
-	dbFileName string) func(boatCfg *kvdb.BoatConfig) (kvdb.Backend,
+func NewBoltBackendCreator(active bool, dbPath,
+	dbFileName string) func(boatCfg *kvdb.BoltConfig) (kvdb.Backend,
 	error) {
 
 	// If the watchtower client isn't active, we return a function that
 	// always returns a nil DB to make sure we don't create empty database
 	// files.
 	if !active {
-		return func(_ *kvdb.BoatConfig) (kvdb.Backend, error) {
+		return func(_ *kvdb.BoltConfig) (kvdb.Backend, error) {
 			return nil, nil
 		}
 	}
 
-	return func(boatCfg *kvdb.BoatConfig) (kvdb.Backend, error) {
-		cfg := &kvdb.BoatBackendConfig{
+	return func(boatCfg *kvdb.BoltConfig) (kvdb.Backend, error) {
+		cfg := &kvdb.BoltBackendConfig{
 			DBPath:            dbPath,
 			DBFileName:        dbFileName,
 			NoFreelistSync:    boatCfg.NoFreelistSync,
@@ -231,7 +231,7 @@ func NewBoatBackendCreator(active bool, dbPath,
 			DBTimeout:         boatCfg.DBTimeout,
 		}
 
-		db, err := kvdb.GetBoatBackend(cfg)
+		db, err := kvdb.GetBoltBackend(cfg)
 		if err != nil {
 			return nil, fmt.Errorf("could not open boatdb: %w", err)
 		}
@@ -317,7 +317,7 @@ func initClientDBBuckets(tx kvdb.RwTx) error {
 	return nil
 }
 
-// bdb returns the backing bboat.DB instance.
+// bdb returns the backing bbolt.DB instance.
 //
 // NOTE: Part of the versionedDB interface.
 func (c *ClientDB) bdb() kvdb.Backend {

@@ -80,7 +80,7 @@ const (
 	defaultLetsEncryptListen             = ":80"
 
 	defaultTorSOCKSPort            = 9050
-	defaultTorDNSHost              = "soa.nodes.aether.directory"
+	defaultTorDNSHost              = "soa.nodes.aether.invalid"
 	defaultTorDNSPort              = 53
 	defaultTorControlPort          = 9051
 	defaultTorV3PrivateKeyFilename = "v3_onion_private_key"

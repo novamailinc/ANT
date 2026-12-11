@@ -55,7 +55,7 @@ var (
 )
 
 // testManagerConfig resolves a local wallet.ManagerConfig for testDir through
-// lncfg.ResolveBoatWalletConfig so walletunlocker tests exercise the production
+// lncfg.ResolveBoltWalletConfig so walletunlocker tests exercise the production
 // storage-selection rule.
 //
 // TODO(yy): remove it once kvdb is deprecated.
@@ -67,7 +67,7 @@ func testManagerConfig(t *testing.T, testDir string) (wallet.ManagerConfig,
 	dbDir := btcwallet.NetworkDir(testDir, testNetParams)
 	require.NoError(t, os.MkdirAll(dbDir, 0700))
 
-	mgrCfg, probe := lncfg.ResolveBoatWalletConfig(dbDir, &kvdb.BoatConfig{
+	mgrCfg, probe := lncfg.ResolveBoltWalletConfig(dbDir, &kvdb.BoltConfig{
 		NoFreelistSync: true,
 		DBTimeout:      time.Minute,
 	})
@@ -122,7 +122,7 @@ func createTestWalletWithPw(t *testing.T, pubPw, privPw []byte, dir string,
 	netDir := btcwallet.NetworkDir(dir, netParams)
 	require.NoError(t, os.MkdirAll(netDir, 0700))
 
-	mgrCfg, _ := lncfg.ResolveBoatWalletConfig(netDir, &kvdb.BoatConfig{
+	mgrCfg, _ := lncfg.ResolveBoltWalletConfig(netDir, &kvdb.BoltConfig{
 		NoFreelistSync: true,
 		DBTimeout:      kvdb.DefaultDBTimeout,
 	})
@@ -169,7 +169,7 @@ func createSeedAndMnemonic(t *testing.T,
 	return cipherSeed, mnemonic
 }
 
-// openOrCreateTestMacStore opens or creates a bboat DB and then initializes a
+// openOrCreateTestMacStore opens or creates a bbolt DB and then initializes a
 // root key storage for that DB and then unlocks it, creating a root key in the
 // process.
 func openOrCreateTestMacStore(tempDir string, pw *[]byte,
@@ -181,7 +181,7 @@ func openOrCreateTestMacStore(tempDir string, pw *[]byte,
 		return nil, err
 	}
 	db, err := kvdb.Create(
-		kvdb.BoatBackendName, path.Join(netDir, "macaroons.db"),
+		kvdb.BoltBackendName, path.Join(netDir, "macaroons.db"),
 		true, kvdb.DefaultDBTimeout, false,
 	)
 	if err != nil {

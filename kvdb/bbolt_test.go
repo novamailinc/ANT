@@ -6,7 +6,7 @@ import (
 	"github.com/btcsuite/btcwallet/walletdb"
 )
 
-func TestBoat(t *testing.T) {
+func TestBolt(t *testing.T) {
 	tests := []struct {
 		name string
 		test func(*testing.T, walletdb.DB)

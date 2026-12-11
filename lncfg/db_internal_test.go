@@ -26,7 +26,7 @@ func TestSQLiteWalletProbeIgnoresEmptyStoreSuccess(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, sqlDB.Close())
 
-	// Probe both SQLite KVDB and local bboat resolution paths without
+	// Probe both SQLite KVDB and local bbolt resolution paths without
 	// enabling the native SQL wallet flag.
 	_, err = resolveSqliteWalletConfig(
 		t.Context(), &sqlite.Config{}, tmpDir, false,
@@ -39,7 +39,7 @@ func TestSQLiteWalletProbeIgnoresEmptyStoreSuccess(t *testing.T) {
 
 // TestSQLiteWalletProbeRejectsPopulatedStoreError verifies that a populated
 // wallet.sqlite blocks starting without --db.use-native-sql-wallet across both
-// SQLite and bboat database resolution paths.
+// SQLite and bbolt database resolution paths.
 func TestSQLiteWalletProbeRejectsPopulatedStoreError(t *testing.T) {
 	t.Parallel()
 
@@ -60,14 +60,14 @@ func TestSQLiteWalletProbeRejectsPopulatedStoreError(t *testing.T) {
 	)
 	require.ErrorContains(t, err, "enable --db.use-native-sql-wallet")
 
-	// Attempt local bboat wallet resolution alongside populated SQLite.
+	// Attempt local bbolt wallet resolution alongside populated SQLite.
 	_, _, err = resolveLocalWalletConfig(t.Context(), tmpDir, nil)
 	require.ErrorContains(t, err, "--db.backend=sqlite")
 }
 
 // TestNativeSQLWalletRejectsLegacyBoatError verifies that enabling
 // --db.use-native-sql-wallet on a SQL database backend rejects an existing
-// legacy bboat wallet with migration guidance.
+// legacy bbolt wallet with migration guidance.
 func TestNativeSQLWalletRejectsLegacyBoatError(t *testing.T) {
 	t.Parallel()
 

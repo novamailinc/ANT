@@ -162,7 +162,7 @@ func putDBVersion(tx kvdb.RwTx, version uint32) error {
 // databases, permitting all versioning operations to be performed generically
 // on either.
 type versionedDB interface {
-	// bdb returns the underlying bboat database.
+	// bdb returns the underlying bbolt database.
 	bdb() kvdb.Backend
 
 	// Version returns the current version stored in the database.

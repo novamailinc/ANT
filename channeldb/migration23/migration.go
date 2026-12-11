@@ -61,7 +61,7 @@ func MigrateHtlcAttempts(tx kvdb.RwTx) error {
 	}
 
 	// Collect all payment hashes so we can migrate payments one-by-one to
-	// avoid any bugs bboat might have when invalidating cursors.
+	// avoid any bugs bbolt might have when invalidating cursors.
 	// For 100 million payments, this would need about 3 GiB memory so we
 	// should hopefully be fine for very large nodes too.
 	var paymentHashes []string
@@ -105,7 +105,7 @@ func MigrateHtlcAttempts(tx kvdb.RwTx) error {
 // key/values.
 func migrateHtlcsBucket(htlcs kvdb.RwBucket) error {
 	// Collect attempt ids so that we can migrate attempts one-by-one
-	// to avoid any bugs bboat might have when invalidating cursors.
+	// to avoid any bugs bbolt might have when invalidating cursors.
 	var aids []string
 
 	// First we collect all htlc attempt ids.

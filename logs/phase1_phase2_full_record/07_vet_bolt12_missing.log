@@ -1,0 +1,11 @@
+=== STEP 06: go vet bolt12, expected missing after BOAT rename ===
+Started UTC: 2026-12-11 16:03:02
+Command: go vet ./bolt12/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/07_vet_bolt12_missing.log
+
+stat /home/hatch/workspace/ant/bolt12: directory not found
+
+Finished UTC: 2026-12-11 16:03:02
+Exit code: 1
+Duration seconds: 0

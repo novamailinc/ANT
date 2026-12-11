@@ -376,7 +376,7 @@ type DB struct {
 func OpenForTesting(t testing.TB, dbPath string,
 	modifiers ...OptionModifier) *DB {
 
-	backend, err := kvdb.GetBoatBackend(&kvdb.BoatBackendConfig{
+	backend, err := kvdb.GetBoltBackend(&kvdb.BoltBackendConfig{
 		DBPath:            dbPath,
 		DBFileName:        dbName,
 		NoFreelistSync:    true,

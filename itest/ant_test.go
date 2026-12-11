@@ -77,8 +77,8 @@ var (
 	)
 
 	// dbBackendFlag specifies the backend to use.
-	dbBackendFlag = flag.String("dbbackend", "bboat", "Database backend "+
-		"(bboat, etcd, postgres)")
+	dbBackendFlag = flag.String("dbbackend", "bbolt", "Database backend "+
+		"(bbolt, etcd, postgres)")
 
 	nativeSQLFlag = flag.Bool("nativesql", false, "Database backend to "+
 		"use native SQL when applicable (only for sqlite and postgres")

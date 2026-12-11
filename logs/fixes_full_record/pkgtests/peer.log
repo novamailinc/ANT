@@ -1,0 +1,589 @@
+=== ./peer ===
+Started UTC: 2026-12-11 17:34:48
+=== RUN   TestPeerChannelClosureShutdownResponseLinkRemoved
+=== PAUSE TestPeerChannelClosureShutdownResponseLinkRemoved
+=== RUN   TestPeerChannelClosureRejectsDirtyChannelWithoutLink
+--- PASS: TestPeerChannelClosureRejectsDirtyChannelWithoutLink (2.53s)
+=== RUN   TestPeerChannelClosureAcceptFeeResponder
+=== PAUSE TestPeerChannelClosureAcceptFeeResponder
+=== RUN   TestPeerChannelClosureFlushDrivesNegotiation
+=== PAUSE TestPeerChannelClosureFlushDrivesNegotiation
+=== RUN   TestCloseHookRegistrationDoesNotBlockLinkFailure
+=== RUN   TestCloseHookRegistrationDoesNotBlockLinkFailure/commit_hook
+=== RUN   TestCloseHookRegistrationDoesNotBlockLinkFailure/flush_hook
+--- PASS: TestCloseHookRegistrationDoesNotBlockLinkFailure (3.29s)
+    --- PASS: TestCloseHookRegistrationDoesNotBlockLinkFailure/commit_hook (1.94s)
+    --- PASS: TestCloseHookRegistrationDoesNotBlockLinkFailure/flush_hook (1.35s)
+=== RUN   TestLinkFailureRetiresRestoredLegacyCloser
+--- PASS: TestLinkFailureRetiresRestoredLegacyCloser (1.99s)
+=== RUN   TestLinkFailureNotifiesLocalCloseRequest
+=== PAUSE TestLinkFailureNotifiesLocalCloseRequest
+=== RUN   TestRetireChanCloserReleasesRbfResources
+=== PAUSE TestRetireChanCloserReleasesRbfResources
+=== RUN   TestDisconnectAnswersCloseCallers
+=== PAUSE TestDisconnectAnswersCloseCallers
+=== RUN   TestDisconnectReleasesRbfCloserResources
+=== PAUSE TestDisconnectReleasesRbfCloserResources
+=== RUN   TestPeerChannelClosureAcceptFeeInitiator
+=== PAUSE TestPeerChannelClosureAcceptFeeInitiator
+=== RUN   TestPeerChannelClosureFeeNegotiationsResponder
+=== PAUSE TestPeerChannelClosureFeeNegotiationsResponder
+=== RUN   TestPeerChannelClosureFeeNegotiationsInitiator
+=== PAUSE TestPeerChannelClosureFeeNegotiationsInitiator
+=== RUN   TestChooseDeliveryScript
+=== RUN   TestChooseDeliveryScript/Both_set_and_equal
+=== RUN   TestChooseDeliveryScript/Both_set_and_not_equal
+=== RUN   TestChooseDeliveryScript/Only_upfront_script
+=== RUN   TestChooseDeliveryScript/Only_user_script
+=== RUN   TestChooseDeliveryScript/no_script_generate_new_one
+--- PASS: TestChooseDeliveryScript (0.00s)
+    --- PASS: TestChooseDeliveryScript/Both_set_and_equal (0.00s)
+    --- PASS: TestChooseDeliveryScript/Both_set_and_not_equal (0.00s)
+    --- PASS: TestChooseDeliveryScript/Only_upfront_script (0.00s)
+    --- PASS: TestChooseDeliveryScript/Only_user_script (0.00s)
+    --- PASS: TestChooseDeliveryScript/no_script_generate_new_one (0.00s)
+=== RUN   TestCustomShutdownScript
+=== RUN   TestCustomShutdownScript/User_set_script
+=== RUN   TestCustomShutdownScript/No_user_set_script
+=== RUN   TestCustomShutdownScript/Shutdown_set,_no_user_script
+=== RUN   TestCustomShutdownScript/Shutdown_set,_user_script_matches
+=== RUN   TestCustomShutdownScript/Shutdown_set,_user_script_different
+--- PASS: TestCustomShutdownScript (6.34s)
+    --- PASS: TestCustomShutdownScript/User_set_script (0.97s)
+    --- PASS: TestCustomShutdownScript/No_user_set_script (1.16s)
+    --- PASS: TestCustomShutdownScript/Shutdown_set,_no_user_script (1.30s)
+    --- PASS: TestCustomShutdownScript/Shutdown_set,_user_script_matches (1.50s)
+    --- PASS: TestCustomShutdownScript/Shutdown_set,_user_script_different (1.41s)
+=== RUN   TestStaticRemoteDowngrade
+=== PAUSE TestStaticRemoteDowngrade
+=== RUN   TestPeerCustomMessage
+=== PAUSE TestPeerCustomMessage
+=== RUN   TestPeerIgnoresPingWithoutPongReply
+=== PAUSE TestPeerIgnoresPingWithoutPongReply
+=== RUN   TestPeerPingLimitsProductionBoundaries
+=== PAUSE TestPeerPingLimitsProductionBoundaries
+=== RUN   TestPeerPingLimitsAllowHonestCadence
+=== PAUSE TestPeerPingLimitsAllowHonestCadence
+=== RUN   TestPeerValidPingsReceivePongs
+=== PAUSE TestPeerValidPingsReceivePongs
+=== RUN   TestPeerPongReplyUsesPriorityQueue
+=== PAUSE TestPeerPongReplyUsesPriorityQueue
+=== RUN   TestPeerPingFloodDisconnects
+=== PAUSE TestPeerPingFloodDisconnects
+=== RUN   TestPeerMaxPongBurstDisconnects
+=== PAUSE TestPeerMaxPongBurstDisconnects
+=== RUN   TestMsgQueueRejectsOverflowWithoutRetention
+--- PASS: TestMsgQueueRejectsOverflowWithoutRetention (0.00s)
+=== RUN   TestMsgQueueOrdersAndReleasesCapacity
+--- PASS: TestMsgQueueOrdersAndReleasesCapacity (0.00s)
+=== RUN   TestPeerSendMessageQueueBounds
+=== PAUSE TestPeerSendMessageQueueBounds
+=== RUN   TestPeerSendMessageMixedWriteAndOverflow
+--- PASS: TestPeerSendMessageMixedWriteAndOverflow (0.59s)
+=== RUN   TestPeerConcurrentSenders
+--- PASS: TestPeerConcurrentSenders (0.46s)
+=== RUN   TestPeerSendMessageBatchReturnsQueueOverflow
+=== PAUSE TestPeerSendMessageBatchReturnsQueueOverflow
+=== RUN   TestPeerMessageQueueCost
+=== PAUSE TestPeerMessageQueueCost
+=== RUN   TestPeerQueueHandlerDrainsBacklog
+=== PAUSE TestPeerQueueHandlerDrainsBacklog
+=== RUN   TestPeerQueueHandlerServicesQueueDuringTeardown
+=== PAUSE TestPeerQueueHandlerServicesQueueDuringTeardown
+=== RUN   TestPeerPriorityMessageSharesQueueBudget
+=== PAUSE TestPeerPriorityMessageSharesQueueBudget
+=== RUN   TestMessageSummaryPingIncludesNumPongBytes
+=== PAUSE TestMessageSummaryPingIncludesNumPongBytes
+=== RUN   TestUpdateNextRevocation
+=== PAUSE TestUpdateNextRevocation
+=== RUN   TestAlwaysSendChannelUpdate
+--- PASS: TestAlwaysSendChannelUpdate (1.14s)
+=== RUN   TestLogForceCloseResultWithoutTx
+=== PAUSE TestLogForceCloseResultWithoutTx
+=== RUN   TestHandleNewPendingChannel
+=== PAUSE TestHandleNewPendingChannel
+=== RUN   TestHandleRemovePendingChannel
+=== PAUSE TestHandleRemovePendingChannel
+=== RUN   TestStartupWriteMessageRace
+=== PAUSE TestStartupWriteMessageRace
+=== RUN   TestRemovePendingChannel
+=== PAUSE TestRemovePendingChannel
+=== RUN   TestCreateHtlcValidator
+=== PAUSE TestCreateHtlcValidator
+=== RUN   TestHasActiveChannels
+=== PAUSE TestHasActiveChannels
+=== RUN   TestRbfCoopCloseAllowed
+=== PAUSE TestRbfCoopCloseAllowed
+=== RUN   TestRestartLegacyOverlayClose
+=== PAUSE TestRestartLegacyOverlayClose
+=== RUN   TestReconnectSkipsUnsupportedOverlayClose
+=== PAUSE TestReconnectSkipsUnsupportedOverlayClose
+=== RUN   TestObserveRbfCloseOrdering
+=== PAUSE TestObserveRbfCloseOrdering
+=== RUN   TestCloseReqRegistryOverlappingCallers
+=== PAUSE TestCloseReqRegistryOverlappingCallers
+=== RUN   TestCloseBreachAnswersCloseCaller
+=== PAUSE TestCloseBreachAnswersCloseCaller
+=== RUN   TestCloseBreachAnswersWaitingCaller
+=== PAUSE TestCloseBreachAnswersWaitingCaller
+=== RUN   TestRbfCloseSuccessThenRetireAnswersOnce
+=== PAUSE TestRbfCloseSuccessThenRetireAnswersOnce
+=== RUN   TestRbfCloseErrThenSuccess
+=== PAUSE TestRbfCloseErrThenSuccess
+=== RUN   TestLegacyCloseAbortBeatsConfirmingClose
+=== PAUSE TestLegacyCloseAbortBeatsConfirmingClose
+=== RUN   TestRbfCloseSuccessSurvivesShutdown
+=== PAUSE TestRbfCloseSuccessSurvivesShutdown
+=== RUN   TestRbfCloseSuccessHeadOfLineBlocking
+=== PAUSE TestRbfCloseSuccessHeadOfLineBlocking
+=== RUN   TestRbfCloseCancelReleasesOnlyItsCaller
+=== PAUSE TestRbfCloseCancelReleasesOnlyItsCaller
+=== RUN   TestPendingChannelReestablishOnReconnect
+=== PAUSE TestPendingChannelReestablishOnReconnect
+=== RUN   TestRbfBumpDuringRestoredShutdown
+=== PAUSE TestRbfBumpDuringRestoredShutdown
+=== RUN   TestRbfBumpWaitKeepsChannelManagerFree
+=== PAUSE TestRbfBumpWaitKeepsChannelManagerFree
+=== RUN   TestRbfBumpWaitEndsOnCallerCancel
+=== PAUSE TestRbfBumpWaitEndsOnCallerCancel
+=== RUN   TestRbfBumpWithoutClosePending
+=== PAUSE TestRbfBumpWithoutClosePending
+=== RUN   TestRbfCloseFinWipesChannelAndLink
+=== PAUSE TestRbfCloseFinWipesChannelAndLink
+=== RUN   TestRbfCloseErrDoesNotLeakOnRetry
+=== PAUSE TestRbfCloseErrDoesNotLeakOnRetry
+=== RUN   TestRbfReportErrorAnswersCallersAndRetiresCloser
+=== PAUSE TestRbfReportErrorAnswersCallersAndRetiresCloser
+=== RUN   TestRbfIsSameLiveCloserRejectsReplacedOrStopped
+=== PAUSE TestRbfIsSameLiveCloserRejectsReplacedOrStopped
+=== RUN   TestBrontideRecordOnionDrop
+=== PAUSE TestBrontideRecordOnionDrop
+=== RUN   TestBrontideOnionStatsSnapshot
+=== PAUSE TestBrontideOnionStatsSnapshot
+=== RUN   TestBrontideOnionBytesSent
+=== PAUSE TestBrontideOnionBytesSent
+=== RUN   TestBrontideOnionBytesRecv
+=== PAUSE TestBrontideOnionBytesRecv
+=== RUN   TestMusigChanCloserCompletedRoundCleanup
+=== PAUSE TestMusigChanCloserCompletedRoundCleanup
+=== RUN   TestRemoteCloseStartTaprootIntegration
+=== PAUSE TestRemoteCloseStartTaprootIntegration
+=== RUN   TestLogFirstOnionDropGlobalOneShot
+=== PAUSE TestLogFirstOnionDropGlobalOneShot
+=== RUN   TestLogFirstOnionDropPeerOneShot
+=== PAUSE TestLogFirstOnionDropPeerOneShot
+=== RUN   TestLogFirstOnionDropFreebieOneShot
+=== PAUSE TestLogFirstOnionDropFreebieOneShot
+=== RUN   TestLogFirstOnionDropUnknownReason
+=== PAUSE TestLogFirstOnionDropUnknownReason
+=== RUN   TestAllowOnionMessageNilLimiter
+=== PAUSE TestAllowOnionMessageNilLimiter
+=== RUN   TestAllowOnionMessageNoChannel
+=== PAUSE TestAllowOnionMessageNoChannel
+=== RUN   TestAllowOnionMessageRelayAll
+=== PAUSE TestAllowOnionMessageRelayAll
+=== RUN   TestAllowOnionMessagePeerRejectsFirst
+=== PAUSE TestAllowOnionMessagePeerRejectsFirst
+=== RUN   TestAllowOnionMessageGlobalRejects
+=== PAUSE TestAllowOnionMessageGlobalRejects
+=== RUN   TestAllowOnionMessageHappyPath
+=== PAUSE TestAllowOnionMessageHappyPath
+=== RUN   TestAllowOnionMessagePeerIsolation
+=== PAUSE TestAllowOnionMessagePeerIsolation
+=== RUN   TestAllowOnionMessageConcurrent
+=== PAUSE TestAllowOnionMessageConcurrent
+=== RUN   TestAllowOnionMessageFreebieAccepts
+=== PAUSE TestAllowOnionMessageFreebieAccepts
+=== RUN   TestAllowOnionMessageFreebieRejects
+=== PAUSE TestAllowOnionMessageFreebieRejects
+=== RUN   TestAllowOnionMessageFreebieGlobalRejects
+=== PAUSE TestAllowOnionMessageFreebieGlobalRejects
+=== RUN   TestAllowOnionMessageFreebieChannelPeer
+=== PAUSE TestAllowOnionMessageFreebieChannelPeer
+=== RUN   TestAllowOnionMessageFreebieDisabled
+=== PAUSE TestAllowOnionMessageFreebieDisabled
+=== RUN   TestAllowOnionMessageFreebieNilLimiter
+=== PAUSE TestAllowOnionMessageFreebieNilLimiter
+=== RUN   TestAllowOnionMessageRelayAllOverFreebie
+=== PAUSE TestAllowOnionMessageRelayAllOverFreebie
+=== RUN   TestPingManager
+=== PAUSE TestPingManager
+=== RUN   TestRbfCloseActorSingleton
+=== PAUSE TestRbfCloseActorSingleton
+=== CONT  TestPeerChannelClosureShutdownResponseLinkRemoved
+=== CONT  TestRbfCloseErrThenSuccess
+=== CONT  TestLogFirstOnionDropPeerOneShot
+--- PASS: TestLogFirstOnionDropPeerOneShot (0.00s)
+=== CONT  TestRbfCloseActorSingleton
+--- PASS: TestRbfCloseActorSingleton (0.00s)
+=== CONT  TestPingManager
+=== RUN   TestPingManager/happy_Path
+=== CONT  TestAllowOnionMessageRelayAllOverFreebie
+--- PASS: TestAllowOnionMessageRelayAllOverFreebie (0.00s)
+=== CONT  TestAllowOnionMessageFreebieNilLimiter
+--- PASS: TestAllowOnionMessageFreebieNilLimiter (0.00s)
+=== CONT  TestAllowOnionMessageFreebieDisabled
+--- PASS: TestAllowOnionMessageFreebieDisabled (0.00s)
+=== CONT  TestAllowOnionMessageFreebieChannelPeer
+--- PASS: TestAllowOnionMessageFreebieChannelPeer (0.00s)
+=== CONT  TestAllowOnionMessageFreebieGlobalRejects
+--- PASS: TestAllowOnionMessageFreebieGlobalRejects (0.00s)
+=== CONT  TestAllowOnionMessageFreebieRejects
+--- PASS: TestAllowOnionMessageFreebieRejects (0.00s)
+=== CONT  TestAllowOnionMessageFreebieAccepts
+--- PASS: TestAllowOnionMessageFreebieAccepts (0.00s)
+=== CONT  TestAllowOnionMessageConcurrent
+--- PASS: TestAllowOnionMessageConcurrent (0.00s)
+=== CONT  TestAllowOnionMessagePeerIsolation
+--- PASS: TestAllowOnionMessagePeerIsolation (0.00s)
+=== CONT  TestAllowOnionMessageHappyPath
+--- PASS: TestAllowOnionMessageHappyPath (0.00s)
+=== CONT  TestAllowOnionMessageGlobalRejects
+--- PASS: TestAllowOnionMessageGlobalRejects (0.00s)
+=== CONT  TestAllowOnionMessagePeerRejectsFirst
+--- PASS: TestAllowOnionMessagePeerRejectsFirst (0.00s)
+=== CONT  TestAllowOnionMessageRelayAll
+--- PASS: TestAllowOnionMessageRelayAll (0.00s)
+=== CONT  TestAllowOnionMessageNoChannel
+--- PASS: TestAllowOnionMessageNoChannel (0.00s)
+=== CONT  TestAllowOnionMessageNilLimiter
+--- PASS: TestAllowOnionMessageNilLimiter (0.00s)
+=== CONT  TestLogFirstOnionDropUnknownReason
+--- PASS: TestLogFirstOnionDropUnknownReason (0.00s)
+=== CONT  TestLogFirstOnionDropFreebieOneShot
+--- PASS: TestLogFirstOnionDropFreebieOneShot (0.00s)
+=== CONT  TestPeerMessageQueueCost
+=== RUN   TestPeerMessageQueueCost/fixed_message
+=== RUN   TestPeerMessageQueueCost/shared_Pong_payload
+=== RUN   TestPeerMessageQueueCost/failure_reason
+=== RUN   TestPeerMessageQueueCost/add_onion_and_extra_data
+=== RUN   TestPeerMessageQueueCost/error_data
+=== RUN   TestPeerMessageQueueCost/warning_data
+=== RUN   TestPeerMessageQueueCost/onion_message_blob
+=== RUN   TestPeerMessageQueueCost/channel_announcement_retained_data
+=== RUN   TestPeerMessageQueueCost/node_announcement_retained_data
+=== RUN   TestPeerMessageQueueCost/sparse_high_feature
+=== RUN   TestPeerMessageQueueCost/dense_feature_entries
+=== RUN   TestPeerMessageQueueCost/channel_update_opaque_data
+=== RUN   TestPeerMessageQueueCost/channel_range_query_retained_data
+=== RUN   TestPeerMessageQueueCost/short_channel_ID_query_retained_data
+=== RUN   TestPeerMessageQueueCost/channel_range_reply_retained_data
+--- PASS: TestPeerMessageQueueCost (0.03s)
+    --- PASS: TestPeerMessageQueueCost/fixed_message (0.00s)
+    --- PASS: TestPeerMessageQueueCost/shared_Pong_payload (0.00s)
+    --- PASS: TestPeerMessageQueueCost/failure_reason (0.00s)
+    --- PASS: TestPeerMessageQueueCost/add_onion_and_extra_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/error_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/warning_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/onion_message_blob (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_announcement_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/node_announcement_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/sparse_high_feature (0.00s)
+    --- PASS: TestPeerMessageQueueCost/dense_feature_entries (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_update_opaque_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_range_query_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/short_channel_ID_query_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_range_reply_retained_data (0.00s)
+=== CONT  TestCreateHtlcValidator
+=== RUN   TestCreateHtlcValidator/non-custom_channel_skips_check
+=== RUN   TestCreateHtlcValidator/sufficient_bandwidth
+=== RUN   TestCreateHtlcValidator/insufficient_bandwidth
+=== RUN   TestCreateHtlcValidator/ShouldHandleTraffic_error
+=== RUN   TestCreateHtlcValidator/PaymentBandwidth_error
+--- PASS: TestCreateHtlcValidator (0.00s)
+    --- PASS: TestCreateHtlcValidator/non-custom_channel_skips_check (0.00s)
+    --- PASS: TestCreateHtlcValidator/sufficient_bandwidth (0.00s)
+    --- PASS: TestCreateHtlcValidator/insufficient_bandwidth (0.00s)
+    --- PASS: TestCreateHtlcValidator/ShouldHandleTraffic_error (0.00s)
+    --- PASS: TestCreateHtlcValidator/PaymentBandwidth_error (0.00s)
+=== CONT  TestRbfCloseSuccessThenRetireAnswersOnce
+--- PASS: TestPeerChannelClosureShutdownResponseLinkRemoved (1.39s)
+=== CONT  TestCloseBreachAnswersWaitingCaller
+--- PASS: TestRbfCloseErrThenSuccess (1.44s)
+=== CONT  TestCloseBreachAnswersCloseCaller
+--- PASS: TestRbfCloseSuccessThenRetireAnswersOnce (1.53s)
+=== CONT  TestCloseReqRegistryOverlappingCallers
+=== RUN   TestPingManager/bad_Pong
+--- PASS: TestCloseBreachAnswersCloseCaller (1.13s)
+=== CONT  TestObserveRbfCloseOrdering
+=== RUN   TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice
+=== PAUSE TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice
+=== CONT  TestReconnectSkipsUnsupportedOverlayClose
+--- PASS: TestCloseBreachAnswersWaitingCaller (1.27s)
+=== CONT  TestRestartLegacyOverlayClose
+--- PASS: TestCloseReqRegistryOverlappingCallers (1.69s)
+=== CONT  TestRbfCoopCloseAllowed
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf
+=== RUN   TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf
+=== PAUSE TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf
+=== RUN   TestRbfCoopCloseAllowed/only_local_signals,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/only_local_signals,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf
+=== PAUSE TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf
+=== RUN   TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf
+=== PAUSE TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf
+=== CONT  TestHasActiveChannels
+--- PASS: TestHasActiveChannels (0.00s)
+=== CONT  TestPeerCustomMessage
+--- PASS: TestPeerCustomMessage (0.49s)
+=== CONT  TestPeerSendMessageBatchReturnsQueueOverflow
+--- PASS: TestRestartLegacyOverlayClose (1.53s)
+=== CONT  TestPeerSendMessageQueueBounds
+=== RUN   TestPeerSendMessageQueueBounds/message_count
+=== RUN   TestPingManager/timeout
+--- PASS: TestPeerSendMessageBatchReturnsQueueOverflow (0.86s)
+=== CONT  TestPeerMaxPongBurstDisconnects
+=== RUN   TestPeerSendMessageQueueBounds/message_bytes
+--- PASS: TestPeerMaxPongBurstDisconnects (0.84s)
+=== CONT  TestPeerPingFloodDisconnects
+--- PASS: TestPeerSendMessageQueueBounds (1.71s)
+    --- PASS: TestPeerSendMessageQueueBounds/message_count (0.82s)
+    --- PASS: TestPeerSendMessageQueueBounds/message_bytes (0.89s)
+=== CONT  TestPeerPongReplyUsesPriorityQueue
+--- PASS: TestReconnectSkipsUnsupportedOverlayClose (3.53s)
+=== CONT  TestPeerValidPingsReceivePongs
+--- PASS: TestPeerPingFloodDisconnects (0.76s)
+=== CONT  TestPeerPingLimitsAllowHonestCadence
+=== RUN   TestPeerPingLimitsAllowHonestCadence/ant_cadence
+=== RUN   TestPeerPingLimitsAllowHonestCadence/aggressive_cadence
+=== RUN   TestPeerPingLimitsAllowHonestCadence/five_second_cadence
+=== RUN   TestPeerPingLimitsAllowHonestCadence/pathological_cadence
+--- PASS: TestPeerPingLimitsAllowHonestCadence (0.01s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/ant_cadence (0.00s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/aggressive_cadence (0.00s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/five_second_cadence (0.00s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/pathological_cadence (0.00s)
+=== CONT  TestPeerPingLimitsProductionBoundaries
+--- PASS: TestPeerPingLimitsProductionBoundaries (0.00s)
+=== CONT  TestPeerIgnoresPingWithoutPongReply
+--- PASS: TestPeerPongReplyUsesPriorityQueue (0.81s)
+=== CONT  TestRbfCloseErrDoesNotLeakOnRetry
+--- PASS: TestPeerValidPingsReceivePongs (0.63s)
+=== CONT  TestLogFirstOnionDropGlobalOneShot
+--- PASS: TestLogFirstOnionDropGlobalOneShot (0.00s)
+=== CONT  TestRemoteCloseStartTaprootIntegration
+--- PASS: TestPingManager (8.50s)
+    --- PASS: TestPingManager/happy_Path (2.50s)
+    --- PASS: TestPingManager/bad_Pong (2.00s)
+    --- PASS: TestPingManager/timeout (4.00s)
+=== CONT  TestMusigChanCloserCompletedRoundCleanup
+--- PASS: TestPeerIgnoresPingWithoutPongReply (8.93s)
+=== CONT  TestBrontideOnionBytesRecv
+=== RUN   TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats
+=== PAUSE TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats
+=== RUN   TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected
+=== PAUSE TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected
+=== CONT  TestBrontideOnionBytesSent
+=== RUN   TestBrontideOnionBytesSent/success_retry_and_non-onion
+=== PAUSE TestBrontideOnionBytesSent/success_retry_and_non-onion
+=== RUN   TestBrontideOnionBytesSent/write_failure_does_not_increment
+=== PAUSE TestBrontideOnionBytesSent/write_failure_does_not_increment
+=== CONT  TestBrontideOnionStatsSnapshot
+--- PASS: TestBrontideOnionStatsSnapshot (0.00s)
+=== CONT  TestBrontideRecordOnionDrop
+=== RUN   TestBrontideRecordOnionDrop/no-channel
+=== PAUSE TestBrontideRecordOnionDrop/no-channel
+=== RUN   TestBrontideRecordOnionDrop/per-peer
+=== PAUSE TestBrontideRecordOnionDrop/per-peer
+=== RUN   TestBrontideRecordOnionDrop/freebie
+=== PAUSE TestBrontideRecordOnionDrop/freebie
+=== RUN   TestBrontideRecordOnionDrop/global
+=== PAUSE TestBrontideRecordOnionDrop/global
+=== RUN   TestBrontideRecordOnionDrop/unknown
+=== PAUSE TestBrontideRecordOnionDrop/unknown
+=== CONT  TestRbfIsSameLiveCloserRejectsReplacedOrStopped
+--- PASS: TestRbfCloseErrDoesNotLeakOnRetry (10.18s)
+=== CONT  TestRbfReportErrorAnswersCallersAndRetiresCloser
+=== RUN   TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers
+=== PAUSE TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers
+=== RUN   TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer
+=== PAUSE TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer
+=== CONT  TestRbfBumpDuringRestoredShutdown
+--- PASS: TestRemoteCloseStartTaprootIntegration (10.16s)
+=== CONT  TestRbfCloseFinWipesChannelAndLink
+=== RUN   TestRbfCloseFinWipesChannelAndLink/local_initiated
+=== PAUSE TestRbfCloseFinWipesChannelAndLink/local_initiated
+=== RUN   TestRbfCloseFinWipesChannelAndLink/remote_initiated
+=== PAUSE TestRbfCloseFinWipesChannelAndLink/remote_initiated
+=== RUN   TestRbfCloseFinWipesChannelAndLink/restored_no_link
+=== PAUSE TestRbfCloseFinWipesChannelAndLink/restored_no_link
+=== CONT  TestRbfBumpWithoutClosePending
+=== RUN   TestRbfBumpWithoutClosePending/CloseErr
+=== PAUSE TestRbfBumpWithoutClosePending/CloseErr
+=== RUN   TestRbfBumpWithoutClosePending/LocalCloseStart
+=== PAUSE TestRbfBumpWithoutClosePending/LocalCloseStart
+=== CONT  TestRbfBumpWaitEndsOnCallerCancel
+--- PASS: TestMusigChanCloserCompletedRoundCleanup (8.71s)
+=== CONT  TestRbfBumpWaitKeepsChannelManagerFree
+--- PASS: TestRbfIsSameLiveCloserRejectsReplacedOrStopped (2.16s)
+=== CONT  TestLogForceCloseResultWithoutTx
+--- PASS: TestLogForceCloseResultWithoutTx (0.00s)
+=== CONT  TestRemovePendingChannel
+--- PASS: TestRbfBumpDuringRestoredShutdown (1.74s)
+=== CONT  TestStartupWriteMessageRace
+--- PASS: TestRbfBumpWaitKeepsChannelManagerFree (1.59s)
+=== CONT  TestHandleRemovePendingChannel
+=== RUN   TestHandleRemovePendingChannel/noop_on_active_channel
+=== PAUSE TestHandleRemovePendingChannel/noop_on_active_channel
+=== RUN   TestHandleRemovePendingChannel/pending_channel_should_be_removed
+=== PAUSE TestHandleRemovePendingChannel/pending_channel_should_be_removed
+=== RUN   TestHandleRemovePendingChannel/noop_on_non-exist_channel
+=== PAUSE TestHandleRemovePendingChannel/noop_on_non-exist_channel
+=== CONT  TestHandleNewPendingChannel
+=== RUN   TestHandleNewPendingChannel/noop_on_active_channel
+=== PAUSE TestHandleNewPendingChannel/noop_on_active_channel
+=== RUN   TestHandleNewPendingChannel/noop_on_pending_channel
+=== PAUSE TestHandleNewPendingChannel/noop_on_pending_channel
+=== RUN   TestHandleNewPendingChannel/new_channel_should_be_added
+=== PAUSE TestHandleNewPendingChannel/new_channel_should_be_added
+=== CONT  TestRbfCloseSuccessHeadOfLineBlocking
+--- PASS: TestRbfBumpWaitEndsOnCallerCancel (2.13s)
+=== CONT  TestPendingChannelReestablishOnReconnect
+--- PASS: TestRemovePendingChannel (2.11s)
+=== CONT  TestRbfCloseCancelReleasesOnlyItsCaller
+--- PASS: TestRbfCloseSuccessHeadOfLineBlocking (1.90s)
+=== CONT  TestPeerPriorityMessageSharesQueueBudget
+--- PASS: TestStartupWriteMessageRace (2.17s)
+=== CONT  TestUpdateNextRevocation
+--- PASS: TestPendingChannelReestablishOnReconnect (2.50s)
+=== CONT  TestMessageSummaryPingIncludesNumPongBytes
+--- PASS: TestMessageSummaryPingIncludesNumPongBytes (0.00s)
+=== CONT  TestDisconnectReleasesRbfCloserResources
+--- PASS: TestPeerPriorityMessageSharesQueueBudget (0.97s)
+=== CONT  TestStaticRemoteDowngrade
+=== RUN   TestStaticRemoteDowngrade/no_legacy_channel,_static_optional
+--- PASS: TestRbfCloseCancelReleasesOnlyItsCaller (2.36s)
+=== CONT  TestPeerChannelClosureFeeNegotiationsInitiator
+=== RUN   TestStaticRemoteDowngrade/legacy_channel,_static_optional
+--- PASS: TestUpdateNextRevocation (2.66s)
+=== CONT  TestPeerChannelClosureFeeNegotiationsResponder
+=== RUN   TestStaticRemoteDowngrade/no_legacy_channel,_static_required
+=== CONT  TestPeerChannelClosureAcceptFeeInitiator
+--- PASS: TestDisconnectReleasesRbfCloserResources (2.47s)
+--- PASS: TestPeerChannelClosureFeeNegotiationsInitiator (2.55s)
+=== CONT  TestPeerQueueHandlerServicesQueueDuringTeardown
+=== RUN   TestStaticRemoteDowngrade/legacy_channel,_static_required
+--- PASS: TestPeerQueueHandlerServicesQueueDuringTeardown (0.88s)
+=== CONT  TestRbfCloseSuccessSurvivesShutdown
+--- PASS: TestStaticRemoteDowngrade (3.62s)
+    --- PASS: TestStaticRemoteDowngrade/no_legacy_channel,_static_optional (0.98s)
+    --- PASS: TestStaticRemoteDowngrade/legacy_channel,_static_optional (0.94s)
+    --- PASS: TestStaticRemoteDowngrade/no_legacy_channel,_static_required (0.79s)
+    --- PASS: TestStaticRemoteDowngrade/legacy_channel,_static_required (0.90s)
+=== CONT  TestPeerQueueHandlerDrainsBacklog
+--- PASS: TestPeerChannelClosureFeeNegotiationsResponder (2.24s)
+=== CONT  TestLinkFailureNotifiesLocalCloseRequest
+--- PASS: TestPeerQueueHandlerDrainsBacklog (0.81s)
+=== CONT  TestDisconnectAnswersCloseCallers
+--- PASS: TestPeerChannelClosureAcceptFeeInitiator (2.19s)
+=== CONT  TestRetireChanCloserReleasesRbfResources
+--- PASS: TestRbfCloseSuccessSurvivesShutdown (1.84s)
+=== CONT  TestPeerChannelClosureFlushDrivesNegotiation
+--- PASS: TestLinkFailureNotifiesLocalCloseRequest (2.09s)
+=== CONT  TestLegacyCloseAbortBeatsConfirmingClose
+--- PASS: TestDisconnectAnswersCloseCallers (1.78s)
+=== CONT  TestPeerChannelClosureAcceptFeeResponder
+--- PASS: TestRetireChanCloserReleasesRbfResources (2.15s)
+=== CONT  TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice
+--- PASS: TestPeerChannelClosureFlushDrivesNegotiation (2.64s)
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_plain_channel
+=== CONT  TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf
+=== CONT  TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf
+=== CONT  TestRbfCoopCloseAllowed/only_local_signals,_plain_channel
+=== CONT  TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel
+=== CONT  TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel
+=== CONT  TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel
+--- PASS: TestRbfCoopCloseAllowed (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_plain_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/only_local_signals,_plain_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel (0.00s)
+=== CONT  TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats
+--- PASS: TestPeerChannelClosureAcceptFeeResponder (2.24s)
+=== CONT  TestBrontideOnionBytesSent/success_retry_and_non-onion
+=== CONT  TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected
+--- PASS: TestLegacyCloseAbortBeatsConfirmingClose (2.76s)
+=== CONT  TestBrontideRecordOnionDrop/no-channel
+=== CONT  TestBrontideOnionBytesSent/write_failure_does_not_increment
+--- PASS: TestObserveRbfCloseOrdering (0.00s)
+    --- PASS: TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice (2.41s)
+=== CONT  TestBrontideRecordOnionDrop/unknown
+=== CONT  TestBrontideRecordOnionDrop/global
+=== CONT  TestBrontideRecordOnionDrop/freebie
+=== CONT  TestBrontideRecordOnionDrop/per-peer
+--- PASS: TestBrontideRecordOnionDrop (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/no-channel (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/unknown (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/global (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/freebie (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/per-peer (0.00s)
+=== CONT  TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers
+=== CONT  TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer
+=== CONT  TestRbfCloseFinWipesChannelAndLink/local_initiated
+--- PASS: TestBrontideOnionBytesRecv (0.00s)
+    --- PASS: TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats (0.75s)
+    --- PASS: TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected (0.98s)
+--- PASS: TestBrontideOnionBytesSent (0.00s)
+    --- PASS: TestBrontideOnionBytesSent/success_retry_and_non-onion (0.74s)
+    --- PASS: TestBrontideOnionBytesSent/write_failure_does_not_increment (0.95s)
+=== CONT  TestRbfCloseFinWipesChannelAndLink/restored_no_link
+=== CONT  TestRbfCloseFinWipesChannelAndLink/remote_initiated
+--- PASS: TestRbfReportErrorAnswersCallersAndRetiresCloser (0.00s)
+    --- PASS: TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer (2.05s)
+    --- PASS: TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers (2.21s)
+=== CONT  TestRbfBumpWithoutClosePending/CloseErr
+=== CONT  TestRbfBumpWithoutClosePending/LocalCloseStart
+=== CONT  TestHandleRemovePendingChannel/noop_on_active_channel
+=== CONT  TestHandleRemovePendingChannel/noop_on_non-exist_channel
+=== CONT  TestHandleRemovePendingChannel/pending_channel_should_be_removed
+=== CONT  TestHandleNewPendingChannel/noop_on_active_channel
+--- PASS: TestHandleRemovePendingChannel (0.00s)
+    --- PASS: TestHandleRemovePendingChannel/noop_on_active_channel (0.00s)
+    --- PASS: TestHandleRemovePendingChannel/noop_on_non-exist_channel (0.00s)
+    --- PASS: TestHandleRemovePendingChannel/pending_channel_should_be_removed (0.00s)
+=== CONT  TestHandleNewPendingChannel/new_channel_should_be_added
+=== CONT  TestHandleNewPendingChannel/noop_on_pending_channel
+--- PASS: TestHandleNewPendingChannel (0.00s)
+    --- PASS: TestHandleNewPendingChannel/noop_on_active_channel (0.00s)
+    --- PASS: TestHandleNewPendingChannel/new_channel_should_be_added (0.00s)
+    --- PASS: TestHandleNewPendingChannel/noop_on_pending_channel (0.00s)
+--- PASS: TestRbfCloseFinWipesChannelAndLink (0.00s)
+    --- PASS: TestRbfCloseFinWipesChannelAndLink/local_initiated (2.03s)
+    --- PASS: TestRbfCloseFinWipesChannelAndLink/restored_no_link (2.00s)
+    --- PASS: TestRbfCloseFinWipesChannelAndLink/remote_initiated (1.99s)
+--- PASS: TestRbfBumpWithoutClosePending (0.00s)
+    --- PASS: TestRbfBumpWithoutClosePending/CloseErr (1.63s)
+    --- PASS: TestRbfBumpWithoutClosePending/LocalCloseStart (2.05s)
+PASS
+ok  	github.com/novamailinc/ant/peer	52.052s
+
+Finished UTC: 2026-12-11 17:37:35
+Exit code: 0
+Duration seconds: 167
+PASS count: 93
+FAIL count: 0
+SKIP count: 0

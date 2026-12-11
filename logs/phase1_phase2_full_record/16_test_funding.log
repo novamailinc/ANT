@@ -1,0 +1,470 @@
+=== STEP 15: go test funding ===
+Started UTC: 2026-12-11 16:06:10
+Command: go test -count=1 -v ./funding/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/16_test_funding.log
+
+=== RUN   TestBatchFund
+=== PAUSE TestBatchFund
+=== RUN   TestCommitmentTypeNegotiation
+=== PAUSE TestCommitmentTypeNegotiation
+=== RUN   TestFundingManagerTxReorg
+=== PAUSE TestFundingManagerTxReorg
+=== RUN   TestFundingManagerNormalWorkflow
+=== PAUSE TestFundingManagerNormalWorkflow
+=== RUN   TestFundingManagerRejectCSV
+=== RUN   TestFundingManagerRejectCSV/csv_too_high
+=== PAUSE TestFundingManagerRejectCSV/csv_too_high
+=== RUN   TestFundingManagerRejectCSV/csv_within_limit
+=== PAUSE TestFundingManagerRejectCSV/csv_within_limit
+=== CONT  TestFundingManagerRejectCSV/csv_too_high
+=== CONT  TestFundingManagerRejectCSV/csv_within_limit
+--- PASS: TestFundingManagerRejectCSV (0.00s)
+    --- PASS: TestFundingManagerRejectCSV/csv_too_high (0.28s)
+    --- PASS: TestFundingManagerRejectCSV/csv_within_limit (0.26s)
+=== RUN   TestFundingManagerFundeeReservationCleanup
+=== PAUSE TestFundingManagerFundeeReservationCleanup
+=== RUN   TestFundingManagerRestartBehavior
+=== PAUSE TestFundingManagerRestartBehavior
+=== RUN   TestFundingManagerOfflinePeer
+=== PAUSE TestFundingManagerOfflinePeer
+=== RUN   TestFundingManagerPeerTimeoutAfterInitFunding
+=== PAUSE TestFundingManagerPeerTimeoutAfterInitFunding
+=== RUN   TestFundingManagerPeerTimeoutAfterFundingOpen
+=== PAUSE TestFundingManagerPeerTimeoutAfterFundingOpen
+=== RUN   TestFundingManagerPeerTimeoutAfterFundingAccept
+=== PAUSE TestFundingManagerPeerTimeoutAfterFundingAccept
+=== RUN   TestFundingManagerFundingTimeout
+=== PAUSE TestFundingManagerFundingTimeout
+=== RUN   TestFundingManagerDiscardsInvalidConfirmation
+=== PAUSE TestFundingManagerDiscardsInvalidConfirmation
+=== RUN   TestFundingManagerRetainsResponderScriptValidationError
+=== PAUSE TestFundingManagerRetainsResponderScriptValidationError
+=== RUN   TestFundingManagerRetainsInvalidInitiatorConfirmation
+=== PAUSE TestFundingManagerRetainsInvalidInitiatorConfirmation
+=== RUN   TestFundingManagerFundingNotTimeoutInitiator
+=== PAUSE TestFundingManagerFundingNotTimeoutInitiator
+=== RUN   TestFundingManagerReceiveChannelReadyTwice
+=== PAUSE TestFundingManagerReceiveChannelReadyTwice
+=== RUN   TestFundingManagerRestartAfterChanAnn
+=== PAUSE TestFundingManagerRestartAfterChanAnn
+=== RUN   TestFundingManagerRestartAfterReceivingChannelReady
+=== PAUSE TestFundingManagerRestartAfterReceivingChannelReady
+=== RUN   TestFundingManagerPrivateChannel
+=== PAUSE TestFundingManagerPrivateChannel
+=== RUN   TestFundingManagerPrivateRestart
+=== PAUSE TestFundingManagerPrivateRestart
+=== RUN   TestFundingManagerAuxChanStatePsbt
+=== PAUSE TestFundingManagerAuxChanStatePsbt
+=== RUN   TestFundingManagerCustomChannelParameters
+=== PAUSE TestFundingManagerCustomChannelParameters
+=== RUN   TestFundingManagerInvalidChanReserve
+=== PAUSE TestFundingManagerInvalidChanReserve
+=== RUN   TestFundingManagerMaxPendingChannels
+=== PAUSE TestFundingManagerMaxPendingChannels
+=== RUN   TestFundingManagerRejectPush
+=== PAUSE TestFundingManagerRejectPush
+=== RUN   TestFundingManagerPushAmountExceedsCapacity
+=== PAUSE TestFundingManagerPushAmountExceedsCapacity
+=== RUN   TestFundingManagerPushAmountAtCapacity
+=== PAUSE TestFundingManagerPushAmountAtCapacity
+=== RUN   TestExtractAnnounceParamsHtlcBounds
+=== PAUSE TestExtractAnnounceParamsHtlcBounds
+=== RUN   TestFundingManagerCommitFeeRateTooLarge
+=== PAUSE TestFundingManagerCommitFeeRateTooLarge
+=== RUN   TestFundingManagerBalancesBelowReserve
+=== PAUSE TestFundingManagerBalancesBelowReserve
+=== RUN   TestFundingManagerRejectPublicTaprootInitiator
+=== PAUSE TestFundingManagerRejectPublicTaprootInitiator
+=== RUN   TestFundingManagerRejectPublicTaprootResponder
+=== PAUSE TestFundingManagerRejectPublicTaprootResponder
+=== RUN   TestFundingManagerMaxConfs
+=== PAUSE TestFundingManagerMaxConfs
+=== RUN   TestFundingManagerFundAll
+=== PAUSE TestFundingManagerFundAll
+=== RUN   TestFundingManagerFundMax
+=== PAUSE TestFundingManagerFundMax
+=== RUN   TestGetUpfrontShutdownScript
+=== PAUSE TestGetUpfrontShutdownScript
+=== RUN   TestMaxChannelSizeConfig
+=== PAUSE TestMaxChannelSizeConfig
+=== RUN   TestWumboChannelConfig
+=== PAUSE TestWumboChannelConfig
+=== RUN   TestFundingManagerUpfrontShutdown
+=== PAUSE TestFundingManagerUpfrontShutdown
+=== RUN   TestCommitmentTypeFundmaxSanityCheck
+=== PAUSE TestCommitmentTypeFundmaxSanityCheck
+=== RUN   TestFundingManagerNoEchoChanType
+=== PAUSE TestFundingManagerNoEchoChanType
+=== RUN   TestFundingManagerRejectMissingChanType
+=== PAUSE TestFundingManagerRejectMissingChanType
+=== RUN   TestFundingManagerRejectDeprecatedChanType
+=== PAUSE TestFundingManagerRejectDeprecatedChanType
+=== RUN   TestFundingManagerAcceptChanType
+=== PAUSE TestFundingManagerAcceptChanType
+=== RUN   TestFundingManagerCommitFeeRateFloor
+=== PAUSE TestFundingManagerCommitFeeRateFloor
+=== RUN   TestFundingManagerProposedCommitFeeRate
+=== PAUSE TestFundingManagerProposedCommitFeeRate
+=== RUN   TestFundingManagerZeroConf
+=== PAUSE TestFundingManagerZeroConf
+=== RUN   TestFundingManagerCoinbase
+=== PAUSE TestFundingManagerCoinbase
+=== RUN   TestMapGossipError
+=== PAUSE TestMapGossipError
+=== RUN   TestChannelReadyUnknownChannelID
+=== PAUSE TestChannelReadyUnknownChannelID
+=== RUN   TestFundingManagerGlobalPendingLimit
+=== PAUSE TestFundingManagerGlobalPendingLimit
+=== CONT  TestBatchFund
+=== RUN   TestBatchFund/happy_path
+=== PAUSE TestBatchFund/happy_path
+=== RUN   TestBatchFund/initial_negotiation_failure
+=== PAUSE TestBatchFund/initial_negotiation_failure
+=== RUN   TestBatchFund/final_negotiation_failure
+=== PAUSE TestBatchFund/final_negotiation_failure
+=== RUN   TestBatchFund/ambiguous_publish_failure
+=== PAUSE TestBatchFund/ambiguous_publish_failure
+=== CONT  TestBatchFund/happy_path
+=== CONT  TestFundingManagerGlobalPendingLimit
+=== RUN   TestFundingManagerGlobalPendingLimit/limit_reached
+=== PAUSE TestFundingManagerGlobalPendingLimit/limit_reached
+=== RUN   TestFundingManagerGlobalPendingLimit/reservation_in_flight
+=== PAUSE TestFundingManagerGlobalPendingLimit/reservation_in_flight
+=== CONT  TestFundingManagerGlobalPendingLimit/limit_reached
+=== CONT  TestFundingManagerMaxPendingChannels
+=== CONT  TestWumboChannelConfig
+=== CONT  TestFundingManagerCommitFeeRateFloor
+=== RUN   TestFundingManagerCommitFeeRateFloor/zero
+=== PAUSE TestFundingManagerCommitFeeRateFloor/zero
+=== RUN   TestFundingManagerCommitFeeRateFloor/one
+=== PAUSE TestFundingManagerCommitFeeRateFloor/one
+=== RUN   TestFundingManagerCommitFeeRateFloor/one_sat_per_vbyte
+=== PAUSE TestFundingManagerCommitFeeRateFloor/one_sat_per_vbyte
+=== RUN   TestFundingManagerCommitFeeRateFloor/just_below_the_floor
+=== PAUSE TestFundingManagerCommitFeeRateFloor/just_below_the_floor
+=== RUN   TestFundingManagerCommitFeeRateFloor/at_the_floor
+=== PAUSE TestFundingManagerCommitFeeRateFloor/at_the_floor
+=== RUN   TestFundingManagerCommitFeeRateFloor/above_the_floor
+=== PAUSE TestFundingManagerCommitFeeRateFloor/above_the_floor
+=== CONT  TestChannelReadyUnknownChannelID
+=== CONT  TestMapGossipError
+=== RUN   TestMapGossipError/nil_error
+=== PAUSE TestMapGossipError/nil_error
+=== RUN   TestMapGossipError/context_canceled_maps_to_shutdown
+=== PAUSE TestMapGossipError/context_canceled_maps_to_shutdown
+=== RUN   TestMapGossipError/gossiper_shutting_down_maps_to_shutdown
+=== PAUSE TestMapGossipError/gossiper_shutting_down_maps_to_shutdown
+=== RUN   TestMapGossipError/graph_outdated_treated_as_non-fatal
+=== PAUSE TestMapGossipError/graph_outdated_treated_as_non-fatal
+=== RUN   TestMapGossipError/graph_ignored_treated_as_non-fatal
+=== PAUSE TestMapGossipError/graph_ignored_treated_as_non-fatal
+=== RUN   TestMapGossipError/other_errors_passed_through
+=== PAUSE TestMapGossipError/other_errors_passed_through
+=== CONT  TestFundingManagerCoinbase
+=== CONT  TestFundingManagerZeroConf
+=== RUN   TestFundingManagerZeroConf/normal
+--- PASS: TestWumboChannelConfig (0.69s)
+--- PASS: TestChannelReadyUnknownChannelID (0.93s)
+=== CONT  TestFundingManagerProposedCommitFeeRate
+=== RUN   TestFundingManagerProposedCommitFeeRate/anchors_capped
+=== PAUSE TestFundingManagerProposedCommitFeeRate/anchors_capped
+=== RUN   TestFundingManagerProposedCommitFeeRate/anchors_cap_below_floor
+=== PAUSE TestFundingManagerProposedCommitFeeRate/anchors_cap_below_floor
+=== RUN   TestFundingManagerProposedCommitFeeRate/anchors_estimate_below_floor
+=== PAUSE TestFundingManagerProposedCommitFeeRate/anchors_estimate_below_floor
+=== CONT  TestFundingManagerPeerTimeoutAfterFundingAccept
+--- PASS: TestFundingManagerPeerTimeoutAfterFundingAccept (0.32s)
+=== CONT  TestFundingManagerInvalidChanReserve
+=== RUN   TestFundingManagerInvalidChanReserve/Use_default_chan_reserve
+=== PAUSE TestFundingManagerInvalidChanReserve/Use_default_chan_reserve
+=== RUN   TestFundingManagerInvalidChanReserve/Above_dust_but_below_1%_of_the_capacity
+=== PAUSE TestFundingManagerInvalidChanReserve/Above_dust_but_below_1%_of_the_capacity
+=== RUN   TestFundingManagerInvalidChanReserve/Channel_reserve_below_dust
+=== PAUSE TestFundingManagerInvalidChanReserve/Channel_reserve_below_dust
+=== RUN   TestFundingManagerInvalidChanReserve/Channel_reserve_more_than_20%_of_the_channel_capacity
+=== PAUSE TestFundingManagerInvalidChanReserve/Channel_reserve_more_than_20%_of_the_channel_capacity
+=== CONT  TestFundingManagerCustomChannelParameters
+--- PASS: TestFundingManagerMaxPendingChannels (3.43s)
+=== CONT  TestFundingManagerAuxChanStatePsbt
+--- PASS: TestFundingManagerAuxChanStatePsbt (0.21s)
+=== CONT  TestFundingManagerPrivateRestart
+--- PASS: TestFundingManagerCustomChannelParameters (3.29s)
+=== CONT  TestFundingManagerPrivateChannel
+=== RUN   TestFundingManagerZeroConf/taproot
+--- PASS: TestFundingManagerPrivateRestart (4.23s)
+=== CONT  TestFundingManagerRestartAfterReceivingChannelReady
+--- PASS: TestFundingManagerPrivateChannel (4.10s)
+=== CONT  TestFundingManagerRestartAfterChanAnn
+--- PASS: TestFundingManagerZeroConf (8.36s)
+    --- PASS: TestFundingManagerZeroConf/normal (4.75s)
+    --- PASS: TestFundingManagerZeroConf/taproot (3.61s)
+=== CONT  TestFundingManagerReceiveChannelReadyTwice
+--- PASS: TestFundingManagerRestartAfterReceivingChannelReady (3.17s)
+=== CONT  TestFundingManagerFundingNotTimeoutInitiator
+--- PASS: TestFundingManagerCoinbase (11.78s)
+=== CONT  TestFundingManagerRetainsInvalidInitiatorConfirmation
+--- PASS: TestFundingManagerRestartAfterChanAnn (3.81s)
+=== CONT  TestFundingManagerRetainsResponderScriptValidationError
+--- PASS: TestFundingManagerReceiveChannelReadyTwice (4.01s)
+=== CONT  TestFundingManagerDiscardsInvalidConfirmation
+=== RUN   TestFundingManagerDiscardsInvalidConfirmation/invalid_outpoint
+=== PAUSE TestFundingManagerDiscardsInvalidConfirmation/invalid_outpoint
+=== RUN   TestFundingManagerDiscardsInvalidConfirmation/wrong_pk_script
+=== PAUSE TestFundingManagerDiscardsInvalidConfirmation/wrong_pk_script
+=== RUN   TestFundingManagerDiscardsInvalidConfirmation/invalid_size
+=== PAUSE TestFundingManagerDiscardsInvalidConfirmation/invalid_size
+=== CONT  TestFundingManagerFundingTimeout
+--- PASS: TestFundingManagerFundingNotTimeoutInitiator (3.00s)
+=== CONT  TestFundingManagerRejectMissingChanType
+--- PASS: TestFundingManagerFundingTimeout (1.17s)
+=== CONT  TestFundingManagerAcceptChanType
+--- PASS: TestFundingManagerRejectMissingChanType (0.20s)
+=== CONT  TestFundingManagerRejectDeprecatedChanType
+=== RUN   TestFundingManagerRejectDeprecatedChanType/legacy
+--- PASS: TestFundingManagerRetainsInvalidInitiatorConfirmation (2.22s)
+=== CONT  TestFundingManagerRejectPublicTaprootInitiator
+--- PASS: TestFundingManagerAcceptChanType (0.20s)
+=== CONT  TestMaxChannelSizeConfig
+=== RUN   TestFundingManagerRejectDeprecatedChanType/static_remote_key
+--- PASS: TestFundingManagerRetainsResponderScriptValidationError (2.10s)
+=== CONT  TestGetUpfrontShutdownScript
+=== RUN   TestGetUpfrontShutdownScript/peer_disabled,_no_shutdown
+=== RUN   TestGetUpfrontShutdownScript/peer_disabled,_upfront_provided
+=== RUN   TestGetUpfrontShutdownScript/peer_enabled,_upfront_provided
+=== RUN   TestGetUpfrontShutdownScript/peer_enabled,_local_disabled
+=== RUN   TestGetUpfrontShutdownScript/local_enabled,_no_upfront_script
+=== RUN   TestGetUpfrontShutdownScript/local_enabled,_upfront_script
+--- PASS: TestGetUpfrontShutdownScript (0.00s)
+    --- PASS: TestGetUpfrontShutdownScript/peer_disabled,_no_shutdown (0.00s)
+    --- PASS: TestGetUpfrontShutdownScript/peer_disabled,_upfront_provided (0.00s)
+    --- PASS: TestGetUpfrontShutdownScript/peer_enabled,_upfront_provided (0.00s)
+    --- PASS: TestGetUpfrontShutdownScript/peer_enabled,_local_disabled (0.00s)
+    --- PASS: TestGetUpfrontShutdownScript/local_enabled,_no_upfront_script (0.00s)
+    --- PASS: TestGetUpfrontShutdownScript/local_enabled,_upfront_script (0.00s)
+=== CONT  TestFundingManagerFundMax
+=== RUN   TestFundingManagerFundMax/#00
+=== PAUSE TestFundingManagerFundMax/#00
+=== RUN   TestFundingManagerFundMax/#01
+=== PAUSE TestFundingManagerFundMax/#01
+=== RUN   TestFundingManagerFundMax/#02
+=== PAUSE TestFundingManagerFundMax/#02
+=== RUN   TestFundingManagerFundMax/#03
+=== PAUSE TestFundingManagerFundMax/#03
+=== RUN   TestFundingManagerFundMax/#04
+=== PAUSE TestFundingManagerFundMax/#04
+=== RUN   TestFundingManagerFundMax/#05
+=== PAUSE TestFundingManagerFundMax/#05
+=== CONT  TestFundingManagerFundAll
+--- PASS: TestFundingManagerRejectPublicTaprootInitiator (0.22s)
+=== CONT  TestFundingManagerMaxConfs
+--- PASS: TestFundingManagerRejectDeprecatedChanType (0.49s)
+    --- PASS: TestFundingManagerRejectDeprecatedChanType/legacy (0.21s)
+    --- PASS: TestFundingManagerRejectDeprecatedChanType/static_remote_key (0.27s)
+=== CONT  TestFundingManagerRejectPublicTaprootResponder
+--- PASS: TestFundingManagerMaxConfs (0.29s)
+=== CONT  TestFundingManagerTxReorg
+--- PASS: TestFundingManagerRejectPublicTaprootResponder (0.26s)
+=== CONT  TestFundingManagerPeerTimeoutAfterFundingOpen
+--- PASS: TestMaxChannelSizeConfig (0.80s)
+=== CONT  TestFundingManagerPeerTimeoutAfterInitFunding
+--- PASS: TestFundingManagerPeerTimeoutAfterFundingOpen (0.25s)
+=== CONT  TestFundingManagerOfflinePeer
+--- PASS: TestFundingManagerPeerTimeoutAfterInitFunding (0.31s)
+=== CONT  TestFundingManagerRestartBehavior
+--- PASS: TestFundingManagerFundAll (1.09s)
+=== CONT  TestFundingManagerFundeeReservationCleanup
+--- PASS: TestFundingManagerFundeeReservationCleanup (0.31s)
+=== CONT  TestFundingManagerNormalWorkflow
+=== RUN   TestFundingManagerNormalWorkflow/normal
+--- PASS: TestFundingManagerTxReorg (1.86s)
+=== CONT  TestExtractAnnounceParamsHtlcBounds
+=== RUN   TestExtractAnnounceParamsHtlcBounds/remote_maximum_below_local_minimum
+=== PAUSE TestExtractAnnounceParamsHtlcBounds/remote_maximum_below_local_minimum
+=== RUN   TestExtractAnnounceParamsHtlcBounds/capacity_below_local_minimum
+=== PAUSE TestExtractAnnounceParamsHtlcBounds/capacity_below_local_minimum
+=== RUN   TestExtractAnnounceParamsHtlcBounds/ordinary_limits_unchanged
+=== PAUSE TestExtractAnnounceParamsHtlcBounds/ordinary_limits_unchanged
+=== CONT  TestFundingManagerBalancesBelowReserve
+--- PASS: TestFundingManagerBalancesBelowReserve (0.21s)
+=== CONT  TestFundingManagerCommitFeeRateTooLarge
+=== RUN   TestFundingManagerCommitFeeRateTooLarge/ten_times_our_estimate
+=== PAUSE TestFundingManagerCommitFeeRateTooLarge/ten_times_our_estimate
+=== RUN   TestFundingManagerCommitFeeRateTooLarge/low_estimate_falls_back_to_the_floor
+=== PAUSE TestFundingManagerCommitFeeRateTooLarge/low_estimate_falls_back_to_the_floor
+=== RUN   TestFundingManagerCommitFeeRateTooLarge/estimator_error_falls_back_to_the_floor
+=== PAUSE TestFundingManagerCommitFeeRateTooLarge/estimator_error_falls_back_to_the_floor
+=== CONT  TestBatchFund/final_negotiation_failure
+=== CONT  TestCommitmentTypeNegotiation
+=== RUN   TestCommitmentTypeNegotiation/explicit_type_without_remote_negotiation_bit
+=== RUN   TestCommitmentTypeNegotiation/explicit_missing_remote_commitment_feature
+=== RUN   TestCommitmentTypeNegotiation/explicit_zero-conf_script_enforced
+=== RUN   TestCommitmentTypeNegotiation/explicit_zero-conf_anchors
+=== RUN   TestCommitmentTypeNegotiation/explicit_scid-alias_script_enforced
+=== RUN   TestCommitmentTypeNegotiation/explicit_scid-alias_anchors
+=== RUN   TestCommitmentTypeNegotiation/explicit_anchors
+=== RUN   TestCommitmentTypeNegotiation/explicit_tweakless_rejected
+=== RUN   TestCommitmentTypeNegotiation/explicit_tweakless_allowed_by_dev_config
+=== RUN   TestCommitmentTypeNegotiation/explicit_tweakless_allowed_but_unsupported
+=== RUN   TestCommitmentTypeNegotiation/explicit_legacy_rejected
+=== RUN   TestCommitmentTypeNegotiation/default_anchors
+=== RUN   TestCommitmentTypeNegotiation/default_tweakless_rejected
+=== RUN   TestCommitmentTypeNegotiation/default_legacy_rejected
+=== RUN   TestCommitmentTypeNegotiation/explicit_simple_taproot_final_only
+=== RUN   TestCommitmentTypeNegotiation/explicit_simple_taproot_final_with_scid_alias
+=== RUN   TestCommitmentTypeNegotiation/explicit_simple_taproot_final_with_zero_conf
+=== RUN   TestCommitmentTypeNegotiation/explicit_simple_taproot_final_with_scid_alias_and_zero_conf
+=== RUN   TestCommitmentTypeNegotiation/explicit_simple_taproot_final_missing_remote_support
+=== RUN   TestCommitmentTypeNegotiation/default_anchors_preferred_over_taproot
+=== RUN   TestCommitmentTypeNegotiation/default_ignores_staging_taproot_without_anchors
+=== RUN   TestCommitmentTypeNegotiation/default_ignores_final_taproot_without_anchors
+--- PASS: TestCommitmentTypeNegotiation (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_type_without_remote_negotiation_bit (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_missing_remote_commitment_feature (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_zero-conf_script_enforced (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_zero-conf_anchors (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_scid-alias_script_enforced (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_scid-alias_anchors (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_anchors (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_tweakless_rejected (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_tweakless_allowed_by_dev_config (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_tweakless_allowed_but_unsupported (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_legacy_rejected (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/default_anchors (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/default_tweakless_rejected (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/default_legacy_rejected (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_simple_taproot_final_only (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_simple_taproot_final_with_scid_alias (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_simple_taproot_final_with_zero_conf (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_simple_taproot_final_with_scid_alias_and_zero_conf (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/explicit_simple_taproot_final_missing_remote_support (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/default_anchors_preferred_over_taproot (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/default_ignores_staging_taproot_without_anchors (0.00s)
+    --- PASS: TestCommitmentTypeNegotiation/default_ignores_final_taproot_without_anchors (0.00s)
+=== CONT  TestBatchFund/ambiguous_publish_failure
+=== CONT  TestFundingManagerPushAmountExceedsCapacity
+--- PASS: TestFundingManagerPushAmountExceedsCapacity (0.28s)
+=== CONT  TestFundingManagerPushAmountAtCapacity
+--- PASS: TestFundingManagerPushAmountAtCapacity (0.15s)
+=== CONT  TestCommitmentTypeFundmaxSanityCheck
+--- PASS: TestCommitmentTypeFundmaxSanityCheck (0.00s)
+=== CONT  TestFundingManagerNoEchoChanType
+--- PASS: TestFundingManagerNoEchoChanType (0.19s)
+=== CONT  TestFundingManagerUpfrontShutdown
+=== RUN   TestFundingManagerUpfrontShutdown/p2pk_script
+=== RUN   TestFundingManagerUpfrontShutdown/op_return_script
+=== RUN   TestFundingManagerUpfrontShutdown/standard_(non-p2sh)_2-of-3_multisig
+=== RUN   TestFundingManagerUpfrontShutdown/nonstandard_script
+=== RUN   TestFundingManagerUpfrontShutdown/p2sh_script
+=== RUN   TestFundingManagerUpfrontShutdown/p2pkh_script
+=== RUN   TestFundingManagerUpfrontShutdown/p2wpkh_script
+=== RUN   TestFundingManagerUpfrontShutdown/p2wsh_script
+--- PASS: TestFundingManagerUpfrontShutdown (1.81s)
+    --- PASS: TestFundingManagerUpfrontShutdown/p2pk_script (0.38s)
+    --- PASS: TestFundingManagerUpfrontShutdown/op_return_script (0.22s)
+    --- PASS: TestFundingManagerUpfrontShutdown/standard_(non-p2sh)_2-of-3_multisig (0.17s)
+    --- PASS: TestFundingManagerUpfrontShutdown/nonstandard_script (0.21s)
+    --- PASS: TestFundingManagerUpfrontShutdown/p2sh_script (0.19s)
+    --- PASS: TestFundingManagerUpfrontShutdown/p2pkh_script (0.22s)
+    --- PASS: TestFundingManagerUpfrontShutdown/p2wpkh_script (0.19s)
+    --- PASS: TestFundingManagerUpfrontShutdown/p2wsh_script (0.23s)
+=== CONT  TestFundingManagerRejectPush
+--- PASS: TestFundingManagerOfflinePeer (4.30s)
+=== CONT  TestFundingManagerGlobalPendingLimit/reservation_in_flight
+=== CONT  TestBatchFund/initial_negotiation_failure
+--- PASS: TestFundingManagerRejectPush (0.19s)
+--- PASS: TestBatchFund (0.00s)
+    --- PASS: TestBatchFund/happy_path (0.01s)
+    --- PASS: TestBatchFund/final_negotiation_failure (0.00s)
+    --- PASS: TestBatchFund/ambiguous_publish_failure (0.00s)
+    --- PASS: TestBatchFund/initial_negotiation_failure (0.00s)
+=== CONT  TestFundingManagerCommitFeeRateFloor/zero
+=== RUN   TestFundingManagerNormalWorkflow/taproot
+--- PASS: TestFundingManagerGlobalPendingLimit (0.00s)
+    --- PASS: TestFundingManagerGlobalPendingLimit/limit_reached (0.37s)
+    --- PASS: TestFundingManagerGlobalPendingLimit/reservation_in_flight (0.22s)
+=== CONT  TestFundingManagerCommitFeeRateFloor/above_the_floor
+=== CONT  TestFundingManagerCommitFeeRateFloor/at_the_floor
+=== CONT  TestFundingManagerCommitFeeRateFloor/just_below_the_floor
+=== CONT  TestFundingManagerCommitFeeRateFloor/one_sat_per_vbyte
+--- PASS: TestFundingManagerRestartBehavior (4.62s)
+=== CONT  TestFundingManagerCommitFeeRateFloor/one
+=== CONT  TestMapGossipError/nil_error
+=== CONT  TestMapGossipError/other_errors_passed_through
+=== CONT  TestMapGossipError/gossiper_shutting_down_maps_to_shutdown
+=== CONT  TestMapGossipError/graph_ignored_treated_as_non-fatal
+=== CONT  TestMapGossipError/context_canceled_maps_to_shutdown
+=== CONT  TestMapGossipError/graph_outdated_treated_as_non-fatal
+--- PASS: TestMapGossipError (0.00s)
+    --- PASS: TestMapGossipError/nil_error (0.00s)
+    --- PASS: TestMapGossipError/other_errors_passed_through (0.00s)
+    --- PASS: TestMapGossipError/gossiper_shutting_down_maps_to_shutdown (0.00s)
+    --- PASS: TestMapGossipError/graph_ignored_treated_as_non-fatal (0.00s)
+    --- PASS: TestMapGossipError/context_canceled_maps_to_shutdown (0.00s)
+    --- PASS: TestMapGossipError/graph_outdated_treated_as_non-fatal (0.00s)
+=== CONT  TestFundingManagerProposedCommitFeeRate/anchors_capped
+=== CONT  TestFundingManagerProposedCommitFeeRate/anchors_estimate_below_floor
+--- PASS: TestFundingManagerCommitFeeRateFloor (0.00s)
+    --- PASS: TestFundingManagerCommitFeeRateFloor/zero (0.20s)
+    --- PASS: TestFundingManagerCommitFeeRateFloor/at_the_floor (0.26s)
+    --- PASS: TestFundingManagerCommitFeeRateFloor/above_the_floor (0.28s)
+    --- PASS: TestFundingManagerCommitFeeRateFloor/one_sat_per_vbyte (0.20s)
+    --- PASS: TestFundingManagerCommitFeeRateFloor/just_below_the_floor (0.25s)
+    --- PASS: TestFundingManagerCommitFeeRateFloor/one (0.23s)
+=== CONT  TestFundingManagerProposedCommitFeeRate/anchors_cap_below_floor
+=== CONT  TestFundingManagerInvalidChanReserve/Use_default_chan_reserve
+=== CONT  TestFundingManagerInvalidChanReserve/Channel_reserve_below_dust
+=== CONT  TestFundingManagerInvalidChanReserve/Channel_reserve_more_than_20%_of_the_channel_capacity
+--- PASS: TestFundingManagerProposedCommitFeeRate (0.00s)
+    --- PASS: TestFundingManagerProposedCommitFeeRate/anchors_capped (0.41s)
+    --- PASS: TestFundingManagerProposedCommitFeeRate/anchors_estimate_below_floor (0.41s)
+    --- PASS: TestFundingManagerProposedCommitFeeRate/anchors_cap_below_floor (0.37s)
+=== CONT  TestFundingManagerInvalidChanReserve/Above_dust_but_below_1%_of_the_capacity
+=== CONT  TestFundingManagerDiscardsInvalidConfirmation/invalid_outpoint
+=== CONT  TestFundingManagerDiscardsInvalidConfirmation/invalid_size
+=== CONT  TestFundingManagerDiscardsInvalidConfirmation/wrong_pk_script
+--- PASS: TestFundingManagerInvalidChanReserve (0.00s)
+    --- PASS: TestFundingManagerInvalidChanReserve/Use_default_chan_reserve (0.19s)
+    --- PASS: TestFundingManagerInvalidChanReserve/Channel_reserve_below_dust (0.25s)
+    --- PASS: TestFundingManagerInvalidChanReserve/Channel_reserve_more_than_20%_of_the_channel_capacity (0.22s)
+    --- PASS: TestFundingManagerInvalidChanReserve/Above_dust_but_below_1%_of_the_capacity (0.20s)
+=== CONT  TestFundingManagerFundMax/#00
+=== CONT  TestFundingManagerFundMax/#03
+--- PASS: TestFundingManagerDiscardsInvalidConfirmation (0.00s)
+    --- PASS: TestFundingManagerDiscardsInvalidConfirmation/invalid_outpoint (1.32s)
+    --- PASS: TestFundingManagerDiscardsInvalidConfirmation/invalid_size (1.29s)
+    --- PASS: TestFundingManagerDiscardsInvalidConfirmation/wrong_pk_script (1.30s)
+=== CONT  TestFundingManagerFundMax/#05
+=== CONT  TestFundingManagerFundMax/#04
+=== CONT  TestFundingManagerFundMax/#02
+=== CONT  TestFundingManagerFundMax/#01
+=== CONT  TestExtractAnnounceParamsHtlcBounds/remote_maximum_below_local_minimum
+=== CONT  TestExtractAnnounceParamsHtlcBounds/ordinary_limits_unchanged
+=== CONT  TestExtractAnnounceParamsHtlcBounds/capacity_below_local_minimum
+--- PASS: TestExtractAnnounceParamsHtlcBounds (0.00s)
+    --- PASS: TestExtractAnnounceParamsHtlcBounds/remote_maximum_below_local_minimum (0.00s)
+    --- PASS: TestExtractAnnounceParamsHtlcBounds/ordinary_limits_unchanged (0.00s)
+    --- PASS: TestExtractAnnounceParamsHtlcBounds/capacity_below_local_minimum (0.00s)
+=== CONT  TestFundingManagerCommitFeeRateTooLarge/ten_times_our_estimate
+=== CONT  TestFundingManagerCommitFeeRateTooLarge/estimator_error_falls_back_to_the_floor
+--- PASS: TestFundingManagerNormalWorkflow (7.51s)
+    --- PASS: TestFundingManagerNormalWorkflow/normal (3.79s)
+    --- PASS: TestFundingManagerNormalWorkflow/taproot (3.72s)
+=== CONT  TestFundingManagerCommitFeeRateTooLarge/low_estimate_falls_back_to_the_floor
+--- PASS: TestFundingManagerFundMax (0.00s)
+    --- PASS: TestFundingManagerFundMax/#05 (0.50s)
+    --- PASS: TestFundingManagerFundMax/#03 (0.57s)
+    --- PASS: TestFundingManagerFundMax/#00 (0.67s)
+    --- PASS: TestFundingManagerFundMax/#02 (0.52s)
+    --- PASS: TestFundingManagerFundMax/#04 (0.60s)
+    --- PASS: TestFundingManagerFundMax/#01 (0.55s)
+--- PASS: TestFundingManagerCommitFeeRateTooLarge (0.00s)
+    --- PASS: TestFundingManagerCommitFeeRateTooLarge/ten_times_our_estimate (0.26s)
+    --- PASS: TestFundingManagerCommitFeeRateTooLarge/estimator_error_falls_back_to_the_floor (0.22s)
+    --- PASS: TestFundingManagerCommitFeeRateTooLarge/low_estimate_falls_back_to_the_floor (0.22s)
+PASS
+ok  	github.com/novamailinc/ant/funding	24.150s
+
+Finished UTC: 2026-12-11 16:07:00
+Exit code: 0
+Duration seconds: 50

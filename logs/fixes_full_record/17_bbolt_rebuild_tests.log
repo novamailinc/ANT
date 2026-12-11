@@ -1,0 +1,14 @@
+=== PROBLEM 5 STEP 2: rebuild and rerun affected tests after bbolt restore ===
+Started UTC: 2026-12-11 18:29:14
+--- go build ./... ---
+go build exit code: 0
+--- go vet ./kvdb/... via main module replace ---
+main module (github.com/novamailinc/ant) does not contain package github.com/novamailinc/ant/kvdb
+vet kvdb exit code: 0
+--- go test affected packages ---
+--- FAIL: TestChannelLinkBandwidthConsistency (0.00s)
+    link_test.go:2474: TestChannelLinkBandwidthConsistency depends on hodl flags and must be run with '-tags=dev' (e.g. via 'make unit')
+FAIL
+FAIL	github.com/novamailinc/ant/htlcswitch	0.031s
+FAIL
+Finished UTC: 2026-12-11 18:43:38

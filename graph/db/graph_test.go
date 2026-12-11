@@ -4716,10 +4716,10 @@ func TestChannelEdgePruningUpdateIndexDeletion(t *testing.T) {
 
 	graph := MakeTestGraph(t)
 
-	// The update index only applies to the bboat graph.
+	// The update index only applies to the bbolt graph.
 	boatStore, ok := graph.db.(*KVStore)
 	if !ok {
-		t.Skipf("skipping test that is aimed at a bboat graph DB")
+		t.Skipf("skipping test that is aimed at a bbolt graph DB")
 	}
 
 	sourceNode := createTestVertex(t, lnwire.GossipVersion1)
@@ -5299,10 +5299,10 @@ func TestEdgePolicyMissingMaxHTLC(t *testing.T) {
 
 	graph := MakeTestGraph(t)
 
-	// This test currently directly edits the bytes stored in the bboat DB.
+	// This test currently directly edits the bytes stored in the bbolt DB.
 	boatStore, ok := graph.db.(*KVStore)
 	if !ok {
-		t.Skipf("skipping test that is aimed at a bboat graph DB")
+		t.Skipf("skipping test that is aimed at a bbolt graph DB")
 	}
 
 	// We'd like to test the update of edges inserted into the database, so

@@ -76,3 +76,6 @@ Verification live after the push: 1 list_commits on main returns head 4fac4ed559
 URL is https://github.com/novamailinc/ANT, commit URL is https://github.com/novamailinc/ANT/commit/4fac4ed559256b977b1568a5feca1fa545531855.
 Push script and logs are kept outside the pushed tree at ~/workspace/ant_push_boat/push_ant_boat.py, push.log, state.json, inventory.json, verify_boat.py, verify.json, and verify_boat.log.
 Note: the version of this file on GitHub at the main commit above is the version before this section was added. This section is pushed as a followup commit, see section 15.
+
+15 Followup commit for this evidence file, Dec 11 2026
+The evidence file with section 14 was pushed as one small followup commit using base_tree, so only this file changed. New commit 3217118af5a366cbff0e0e2f275dd56340dec872, message ANT BOAT push evidence, parent 4fac4ed559256b977b1568a5feca1fa545531855, created Dec 11 2026 15:47 UTC. Main ref updated to the new commit, HTTP 200. This section 15 was written after the followup push, so it exists only in the local copy of this file and in the package zip. The copy on GitHub ends at section 14. Both commit hashes for the BOAT push are 4fac4ed559256b977b1568a5feca1fa545531855 for the tree and 3217118af5a366cbff0e0e2f275dd56340dec872 for this evidence file. The new head on main is 3217118af5a366cbff0e0e2f275dd56340dec872.

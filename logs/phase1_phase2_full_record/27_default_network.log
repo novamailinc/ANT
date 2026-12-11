@@ -1,0 +1,86 @@
+=== STEP 26: fresh node default regtest and mainnet refused ===
+Started UTC: 2026-12-11 16:21:05
+Command: bash -c 
+set -x
+WORK="$HOME/workspace/ant_regtest_default"
+rm -rf "$WORK"
+mkdir -p "$WORK"
+echo "--- binary used ---"
+ls -l "$HOME/workspace/ant_build/ant_phase1"
+"$HOME/workspace/ant_build/ant_phase1" --version
+echo "--- run 1: no network flag, timeout 25 seconds ---"
+timeout 25 "$HOME/workspace/ant_build/ant_phase1" --antdir="$WORK/ant" > "$WORK/run1_stdout.log" 2>&1
+echo "run 1 exit code: $? (124 means timeout killed it while still running, which is expected for a started node)"
+echo "--- run 1 stdout ---"
+cat "$WORK/run1_stdout.log"
+echo "--- run 1 data dirs created ---"
+find "$WORK" -type d | head -20
+echo "--- run 1 log files ---"
+find "$WORK" -name "*.log" | head -10
+echo "--- run 1 grep network regtest in logs ---"
+grep -r -i "network=regtest\|active_chain=Bitcoin" "$WORK" 2>/dev/null | head -10
+grep -r -i "regtest" "$WORK/ant/logs" 2>/dev/null | head -10
+echo "--- run 2: --bitcoin.mainnet, must be refused ---"
+timeout 25 "$HOME/workspace/ant_build/ant_phase1" --antdir="$WORK/ant2" --bitcoin.mainnet > "$WORK/run2_stdout.log" 2>&1
+echo "run 2 exit code: $? (non zero expected, mainnet refused)"
+echo "--- run 2 stdout ---"
+cat "$WORK/run2_stdout.log"
+echo "--- run 2 grep mainnet refused ---"
+grep -r -i "mainnet is refused\|mainnet" "$WORK/run2_stdout.log" 2>/dev/null | head -10
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/27_default_network.log
+
++ WORK=/home/hatch/workspace/ant_regtest_default
++ rm -rf /home/hatch/workspace/ant_regtest_default
++ mkdir -p /home/hatch/workspace/ant_regtest_default
++ echo '--- binary used ---'
+--- binary used ---
++ ls -l /home/hatch/workspace/ant_build/ant_phase1
+-rwxrwx--- 1 root nogroup 117533291 Dec 11 16:10 /home/hatch/workspace/ant_build/ant_phase1
++ /home/hatch/workspace/ant_build/ant_phase1 --version
+ant_phase1 version 0.21.99-beta commit=
++ echo '--- run 1: no network flag, timeout 25 seconds ---'
+--- run 1: no network flag, timeout 25 seconds ---
++ timeout 25 /home/hatch/workspace/ant_build/ant_phase1 --antdir=/home/hatch/workspace/ant_regtest_default/ant
++ echo 'run 1 exit code: 1 (124 means timeout killed it while still running, which is expected for a started node)'
+run 1 exit code: 1 (124 means timeout killed it while still running, which is expected for a started node)
++ echo '--- run 1 stdout ---'
+--- run 1 stdout ---
++ cat /home/hatch/workspace/ant_regtest_default/run1_stdout.log
+Attempting automatic RPC configuration to btcd
+failed to load config: ValidateConfig: unable to load RPC credentials for btcd: unable to extract RPC credentials: open /root/.btcd/btcd.conf: no such file or directory, cannot start w/o RPC connection
++ echo '--- run 1 data dirs created ---'
+--- run 1 data dirs created ---
++ find /home/hatch/workspace/ant_regtest_default -type d
++ head -20
+/home/hatch/workspace/ant_regtest_default
++ echo '--- run 1 log files ---'
+--- run 1 log files ---
++ find /home/hatch/workspace/ant_regtest_default -name '*.log'
++ head -10
+/home/hatch/workspace/ant_regtest_default/run1_stdout.log
++ echo '--- run 1 grep network regtest in logs ---'
+--- run 1 grep network regtest in logs ---
++ grep -r -i 'network=regtest\|active_chain=Bitcoin' /home/hatch/workspace/ant_regtest_default
++ head -10
++ head -10
++ grep -r -i regtest /home/hatch/workspace/ant_regtest_default/ant/logs
++ echo '--- run 2: --bitcoin.mainnet, must be refused ---'
+--- run 2: --bitcoin.mainnet, must be refused ---
++ timeout 25 /home/hatch/workspace/ant_build/ant_phase1 --antdir=/home/hatch/workspace/ant_regtest_default/ant2 --bitcoin.mainnet
++ echo 'run 2 exit code: 1 (non zero expected, mainnet refused)'
+run 2 exit code: 1 (non zero expected, mainnet refused)
++ echo '--- run 2 stdout ---'
+--- run 2 stdout ---
++ cat /home/hatch/workspace/ant_regtest_default/run2_stdout.log
+failed to load config: ValidateConfig: ANT is regtest only: mainnet is refused, use --bitcoin.regtest
++ echo '--- run 2 grep mainnet refused ---'
+--- run 2 grep mainnet refused ---
++ grep -r -i 'mainnet is refused\|mainnet' /home/hatch/workspace/ant_regtest_default/run2_stdout.log
++ head -10
+failed to load config: ValidateConfig: ANT is regtest only: mainnet is refused, use --bitcoin.regtest
+
+Finished UTC: 2026-12-11 16:21:06
+Exit code: 0
+Duration seconds: 1

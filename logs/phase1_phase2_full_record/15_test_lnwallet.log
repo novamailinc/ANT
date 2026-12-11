@@ -1,0 +1,1445 @@
+=== STEP 14: go test lnwallet ===
+Started UTC: 2026-12-11 16:04:29
+Command: go test -count=1 -v ./lnwallet/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/15_test_lnwallet.log
+
+=== RUN   TestResolveHtlcSigHashTypeCustomOnly
+=== PAUSE TestResolveHtlcSigHashTypeCustomOnly
+=== RUN   TestResolveHtlcSigHashTypeRejectsUnknownOverride
+=== PAUSE TestResolveHtlcSigHashTypeRejectsUnknownOverride
+=== RUN   TestRevokeRejectsTooManyUnsignedAckedUpdates
+--- PASS: TestRevokeRejectsTooManyUnsignedAckedUpdates (1.39s)
+=== RUN   TestRevokeAllowsMaxUnsignedAckedUpdates
+--- PASS: TestRevokeAllowsMaxUnsignedAckedUpdates (1.07s)
+=== RUN   TestRevokeAndAckTaprootLocalNonces
+=== PAUSE TestRevokeAndAckTaprootLocalNonces
+=== RUN   TestSimpleAddSettleWorkflow
+=== PAUSE TestSimpleAddSettleWorkflow
+=== RUN   TestChannelZeroAddLocalHeight
+=== PAUSE TestChannelZeroAddLocalHeight
+=== RUN   TestCheckCommitTxSize
+=== PAUSE TestCheckCommitTxSize
+=== RUN   TestCommitHTLCSigTieBreak
+=== RUN   TestCommitHTLCSigTieBreak/no_restart
+=== RUN   TestCommitHTLCSigTieBreak/restart
+--- PASS: TestCommitHTLCSigTieBreak (2.14s)
+    --- PASS: TestCommitHTLCSigTieBreak/no_restart (1.12s)
+    --- PASS: TestCommitHTLCSigTieBreak/restart (1.01s)
+=== RUN   TestCommitHTLCSigCustomRecordSize
+--- PASS: TestCommitHTLCSigCustomRecordSize (0.49s)
+=== RUN   TestCooperativeChannelClosure
+=== RUN   TestCooperativeChannelClosure/tweakless
+=== PAUSE TestCooperativeChannelClosure/tweakless
+=== RUN   TestCooperativeChannelClosure/anchors
+=== PAUSE TestCooperativeChannelClosure/anchors
+=== RUN   TestCooperativeChannelClosure/anchors_local_pay
+=== PAUSE TestCooperativeChannelClosure/anchors_local_pay
+=== RUN   TestCooperativeChannelClosure/anchors_remote_pay
+=== PAUSE TestCooperativeChannelClosure/anchors_remote_pay
+=== CONT  TestCooperativeChannelClosure/tweakless
+=== CONT  TestCooperativeChannelClosure/anchors_local_pay
+=== CONT  TestCooperativeChannelClosure/anchors_remote_pay
+=== CONT  TestCooperativeChannelClosure/anchors
+--- PASS: TestCooperativeChannelClosure (0.00s)
+    --- PASS: TestCooperativeChannelClosure/anchors (0.70s)
+    --- PASS: TestCooperativeChannelClosure/tweakless (0.71s)
+    --- PASS: TestCooperativeChannelClosure/anchors_remote_pay (0.72s)
+    --- PASS: TestCooperativeChannelClosure/anchors_local_pay (0.78s)
+=== RUN   TestForceClose
+=== RUN   TestForceClose/tweakless
+=== PAUSE TestForceClose/tweakless
+=== RUN   TestForceClose/anchors
+=== PAUSE TestForceClose/anchors
+=== RUN   TestForceClose/taproot
+=== PAUSE TestForceClose/taproot
+=== RUN   TestForceClose/taproot_with_tapscript_root
+=== PAUSE TestForceClose/taproot_with_tapscript_root
+=== CONT  TestForceClose/tweakless
+=== CONT  TestForceClose/taproot
+=== CONT  TestForceClose/taproot_with_tapscript_root
+=== CONT  TestForceClose/anchors
+--- PASS: TestForceClose (0.00s)
+    --- PASS: TestForceClose/anchors (2.11s)
+    --- PASS: TestForceClose/taproot (2.12s)
+    --- PASS: TestForceClose/tweakless (2.12s)
+    --- PASS: TestForceClose/taproot_with_tapscript_root (2.22s)
+=== RUN   TestForceCloseDustOutput
+=== PAUSE TestForceCloseDustOutput
+=== RUN   TestDustHTLCFees
+=== PAUSE TestDustHTLCFees
+=== RUN   TestHTLCDustLimit
+=== PAUSE TestHTLCDustLimit
+=== RUN   TestHTLCSigNumber
+=== PAUSE TestHTLCSigNumber
+=== RUN   TestChannelBalanceDustLimit
+=== PAUSE TestChannelBalanceDustLimit
+=== RUN   TestStateUpdatePersistence
+=== PAUSE TestStateUpdatePersistence
+=== RUN   TestCancelHTLC
+=== PAUSE TestCancelHTLC
+=== RUN   TestCooperativeCloseDustAdherence
+=== PAUSE TestCooperativeCloseDustAdherence
+=== RUN   TestCooperativeCloseOpReturn
+=== PAUSE TestCooperativeCloseOpReturn
+=== RUN   TestUpdateFeeAdjustments
+=== PAUSE TestUpdateFeeAdjustments
+=== RUN   TestUpdateFeeFail
+=== PAUSE TestUpdateFeeFail
+=== RUN   TestUpdateFeeConcurrentSig
+=== PAUSE TestUpdateFeeConcurrentSig
+=== RUN   TestUpdateFeeSenderCommits
+=== PAUSE TestUpdateFeeSenderCommits
+=== RUN   TestUpdateFeeReceiverCommits
+=== PAUSE TestUpdateFeeReceiverCommits
+=== RUN   TestUpdateFeeReceiverSendsUpdate
+=== PAUSE TestUpdateFeeReceiverSendsUpdate
+=== RUN   TestUpdateFeeMultipleUpdates
+=== PAUSE TestUpdateFeeMultipleUpdates
+=== RUN   TestAddHTLCNegativeBalance
+=== PAUSE TestAddHTLCNegativeBalance
+=== RUN   TestChanSyncFullySynced
+=== PAUSE TestChanSyncFullySynced
+=== RUN   TestChanSyncTaprootLocalNonces
+=== PAUSE TestChanSyncTaprootLocalNonces
+=== RUN   TestChanSyncOweCommitment
+=== PAUSE TestChanSyncOweCommitment
+=== RUN   TestChanSyncOweCommitmentAuxSigner
+=== PAUSE TestChanSyncOweCommitmentAuxSigner
+=== RUN   TestAuxSignerShutdown
+=== PAUSE TestAuxSignerShutdown
+=== RUN   TestQuitDuringSignNextCommitment
+=== PAUSE TestQuitDuringSignNextCommitment
+=== RUN   TestChanSyncOweCommitmentPendingRemote
+=== PAUSE TestChanSyncOweCommitmentPendingRemote
+=== RUN   TestChanSyncOweRevocation
+=== PAUSE TestChanSyncOweRevocation
+=== RUN   TestChanSyncOweRevocationAndCommit
+=== PAUSE TestChanSyncOweRevocationAndCommit
+=== RUN   TestChanSyncOweRevocationAndCommitForceTransition
+=== PAUSE TestChanSyncOweRevocationAndCommitForceTransition
+=== RUN   TestChanSyncFailure
+=== PAUSE TestChanSyncFailure
+=== RUN   TestFeeUpdateRejectInsaneFee
+=== PAUSE TestFeeUpdateRejectInsaneFee
+=== RUN   TestChannelRetransmissionFeeUpdate
+=== PAUSE TestChannelRetransmissionFeeUpdate
+=== RUN   TestFeeUpdateOldDiskFormat
+=== PAUSE TestFeeUpdateOldDiskFormat
+=== RUN   TestChanSyncUnableToSync
+=== PAUSE TestChanSyncUnableToSync
+=== RUN   TestChanSyncInvalidLastSecret
+=== PAUSE TestChanSyncInvalidLastSecret
+=== RUN   TestChanAvailableBandwidth
+=== PAUSE TestChanAvailableBandwidth
+=== RUN   TestChanAvailableBalanceNearHtlcFee
+=== PAUSE TestChanAvailableBalanceNearHtlcFee
+=== RUN   TestChanCommitWeightDustHtlcs
+=== PAUSE TestChanCommitWeightDustHtlcs
+=== RUN   TestSignCommitmentFailNotLockedIn
+=== PAUSE TestSignCommitmentFailNotLockedIn
+=== RUN   TestReceiveRevocationInvalidState
+=== PAUSE TestReceiveRevocationInvalidState
+=== RUN   TestReceiveRevocationWrongSecret
+=== PAUSE TestReceiveRevocationWrongSecret
+=== RUN   TestLockedInHtlcForwardingSkipAfterRestart
+=== PAUSE TestLockedInHtlcForwardingSkipAfterRestart
+=== RUN   TestInvalidCommitSigError
+=== PAUSE TestInvalidCommitSigError
+=== RUN   TestInvalidPartialCommitSigError
+=== PAUSE TestInvalidPartialCommitSigError
+=== RUN   TestChannelUnilateralCloseHtlcResolution
+=== PAUSE TestChannelUnilateralCloseHtlcResolution
+=== RUN   TestChannelUnilateralClosePendingCommit
+=== PAUSE TestChannelUnilateralClosePendingCommit
+=== RUN   TestDesyncHTLCs
+=== PAUSE TestDesyncHTLCs
+=== RUN   TestMaxAcceptedHTLCs
+=== PAUSE TestMaxAcceptedHTLCs
+=== RUN   TestMaxAsynchronousHtlcs
+=== PAUSE TestMaxAsynchronousHtlcs
+=== RUN   TestMaxPendingAmount
+=== PAUSE TestMaxPendingAmount
+=== RUN   TestChanReserve
+=== PAUSE TestChanReserve
+=== RUN   TestChanReserveRemoteInitiator
+=== PAUSE TestChanReserveRemoteInitiator
+=== RUN   TestChanReserveLocalInitiatorDustHtlc
+=== PAUSE TestChanReserveLocalInitiatorDustHtlc
+=== RUN   TestMinHTLC
+=== PAUSE TestMinHTLC
+=== RUN   TestInvalidHTLCAmt
+=== PAUSE TestInvalidHTLCAmt
+=== RUN   TestNewBreachRetributionSkipsDustHtlcs
+=== PAUSE TestNewBreachRetributionSkipsDustHtlcs
+=== RUN   TestChannelRestoreUpdateLogs
+=== PAUSE TestChannelRestoreUpdateLogs
+=== RUN   TestChannelRestoreUpdateLogsFailedHTLC
+=== PAUSE TestChannelRestoreUpdateLogsFailedHTLC
+=== RUN   TestDuplicateFailRejection
+=== PAUSE TestDuplicateFailRejection
+=== RUN   TestDuplicateSettleRejection
+=== PAUSE TestDuplicateSettleRejection
+=== RUN   TestChannelRestoreCommitHeight
+=== PAUSE TestChannelRestoreCommitHeight
+=== RUN   TestForceCloseFailLocalDataLoss
+=== PAUSE TestForceCloseFailLocalDataLoss
+=== RUN   TestForceCloseRestoredChannel
+=== PAUSE TestForceCloseRestoredChannel
+=== RUN   TestForceCloseBorkedState
+=== PAUSE TestForceCloseBorkedState
+=== RUN   TestChannelMaxFeeRate
+=== PAUSE TestChannelMaxFeeRate
+=== RUN   TestIdealCommitFeeRate
+=== PAUSE TestIdealCommitFeeRate
+=== RUN   TestChannelFeeRateFloor
+=== PAUSE TestChannelFeeRateFloor
+=== RUN   TestFeeUpdateRejectBelowFloor
+=== PAUSE TestFeeUpdateRejectBelowFloor
+=== RUN   TestReceiveUpdateFeeRejectBelowFloor
+=== PAUSE TestReceiveUpdateFeeRejectBelowFloor
+=== RUN   TestFetchParent
+=== RUN   TestFetchParent/not_found_in_remote_log
+=== RUN   TestFetchParent/not_found_in_local_log
+=== RUN   TestFetchParent/remote_log_+_chain,_remote_add_height_0
+=== RUN   TestFetchParent/remote_log,_local_chain,_local_add_height_0
+=== RUN   TestFetchParent/local_log_+_chain,_local_add_height_0
+=== RUN   TestFetchParent/local_log_+_remote_chain,_remote_add_height_0
+=== RUN   TestFetchParent/remote_log_found
+=== RUN   TestFetchParent/local_log_found
+--- PASS: TestFetchParent (0.00s)
+    --- PASS: TestFetchParent/not_found_in_remote_log (0.00s)
+    --- PASS: TestFetchParent/not_found_in_local_log (0.00s)
+    --- PASS: TestFetchParent/remote_log_+_chain,_remote_add_height_0 (0.00s)
+    --- PASS: TestFetchParent/remote_log,_local_chain,_local_add_height_0 (0.00s)
+    --- PASS: TestFetchParent/local_log_+_chain,_local_add_height_0 (0.00s)
+    --- PASS: TestFetchParent/local_log_+_remote_chain,_remote_add_height_0 (0.00s)
+    --- PASS: TestFetchParent/remote_log_found (0.00s)
+    --- PASS: TestFetchParent/local_log_found (0.00s)
+=== RUN   TestEvaluateView
+=== RUN   TestEvaluateView/our_fee_update_is_applied
+=== RUN   TestEvaluateView/their_fee_update_is_applied
+=== RUN   TestEvaluateView/htlcs_adds_without_settles
+=== RUN   TestEvaluateView/our_htlc_settled,_state_mutated
+=== RUN   TestEvaluateView/our_htlc_settled,_state_not_mutated
+=== RUN   TestEvaluateView/their_htlc_settled,_state_mutated
+=== RUN   TestEvaluateView/their_htlc_settled,_state_not_mutated
+--- PASS: TestEvaluateView (0.00s)
+    --- PASS: TestEvaluateView/our_fee_update_is_applied (0.00s)
+    --- PASS: TestEvaluateView/their_fee_update_is_applied (0.00s)
+    --- PASS: TestEvaluateView/htlcs_adds_without_settles (0.00s)
+    --- PASS: TestEvaluateView/our_htlc_settled,_state_mutated (0.00s)
+    --- PASS: TestEvaluateView/our_htlc_settled,_state_not_mutated (0.00s)
+    --- PASS: TestEvaluateView/their_htlc_settled,_state_mutated (0.00s)
+    --- PASS: TestEvaluateView/their_htlc_settled,_state_not_mutated (0.00s)
+=== RUN   TestChannelUnsignedAckedFailure
+=== PAUSE TestChannelUnsignedAckedFailure
+=== RUN   TestChannelLocalUnsignedUpdatesFailure
+=== PAUSE TestChannelLocalUnsignedUpdatesFailure
+=== RUN   TestChannelSignedAckRegression
+=== PAUSE TestChannelSignedAckRegression
+=== RUN   TestMayAddOutgoingHtlc
+=== PAUSE TestMayAddOutgoingHtlc
+=== RUN   TestIsChannelClean
+=== PAUSE TestIsChannelClean
+=== RUN   TestChannelGetDustSum
+=== RUN   TestChannelGetDustSum/dust_sum_tweakless
+=== PAUSE TestChannelGetDustSum/dust_sum_tweakless
+=== RUN   TestChannelGetDustSum/dust_sum_anchors_zero_htlc_fee
+=== PAUSE TestChannelGetDustSum/dust_sum_anchors_zero_htlc_fee
+=== CONT  TestChannelGetDustSum/dust_sum_tweakless
+=== CONT  TestChannelGetDustSum/dust_sum_anchors_zero_htlc_fee
+--- PASS: TestChannelGetDustSum (0.00s)
+    --- PASS: TestChannelGetDustSum/dust_sum_tweakless (2.77s)
+    --- PASS: TestChannelGetDustSum/dust_sum_anchors_zero_htlc_fee (2.85s)
+=== RUN   TestCreateHtlcRetribution
+=== PAUSE TestCreateHtlcRetribution
+=== RUN   TestCreateBreachRetribution
+=== PAUSE TestCreateBreachRetribution
+=== RUN   TestCreateBreachRetributionLegacy
+=== PAUSE TestCreateBreachRetributionLegacy
+=== RUN   TestCreateBreachRetributionLegacyDustHtlcs
+=== PAUSE TestCreateBreachRetributionLegacyDustHtlcs
+=== RUN   TestNewBreachRetribution
+=== RUN   TestNewBreachRetribution/non-anchor
+=== PAUSE TestNewBreachRetribution/non-anchor
+=== RUN   TestNewBreachRetribution/anchor
+=== PAUSE TestNewBreachRetribution/anchor
+=== CONT  TestNewBreachRetribution/non-anchor
+=== CONT  TestNewBreachRetribution/anchor
+    channel_test.go:10928: (*wire.MsgTx)(0x2803d11363c0)({
+         Version: (int32) 2,
+         TxIn: ([]*wire.TxIn) (len=1 cap=15) {
+          (*wire.TxIn)(0x2803d111c780)({
+           PreviousOutPoint: (wire.OutPoint) 534798318318496ab9efa388256f2f4fb4816390d173924dabf71e2d5f3894b7:1805769629,
+           SignatureScript: ([]uint8) <nil>,
+           Witness: (wire.TxWitness) <nil>,
+           Sequence: (uint32) 2149363665
+          })
+         },
+         TxOut: ([]*wire.TxOut) (len=4 cap=15) {
+          (*wire.TxOut)(0x2803d10ed3e0)({
+           Value: (int64) 500000000,
+           PkScript: ([]uint8) (len=34 cap=48) {
+            00000000  00 20 76 43 c9 51 2f 78  3f 9d 68 09 96 c3 03 28  |. vC.Q/x?.h....(|
+            00000010  af 39 89 e6 f9 35 2b 77  e8 65 65 36 b4 fd 38 02  |.9...5+w.ee6..8.|
+            00000020  8a bf                                             |..|
+           }
+          }),
+          (*wire.TxOut)(0x2803d10ed400)({
+           Value: (int64) 500000000,
+           PkScript: ([]uint8) (len=34 cap=48) {
+            00000000  00 20 01 d2 3a d9 c8 d5  0d ea d0 50 a1 89 79 3e  |. ..:......P..y>|
+            00000010  d4 45 cd a9 5f a7 fd 85  99 67 ef ac 1f 94 69 ad  |.E.._....g....i.|
+            00000020  4b 89                                             |K.|
+           }
+          }),
+          (*wire.TxOut)(0x2803d10ed620)({
+           Value: (int64) 330,
+           PkScript: ([]uint8) (len=34 cap=48) {
+            00000000  00 20 e4 a2 46 1a 91 76  38 bd 39 57 1a 3c c2 48  |. ..F..v8.9W.<.H|
+            00000010  ef bb df d7 e0 4c 36 7b  03 c3 80 fd d7 a2 c2 d2  |.....L6{........|
+            00000020  15 0c                                             |..|
+           }
+          }),
+          (*wire.TxOut)(0x2803d10ed640)({
+           Value: (int64) 330,
+           PkScript: ([]uint8) (len=34 cap=48) {
+            00000000  00 20 53 1b 73 b2 08 09  eb 94 b7 46 8c 01 e8 d6  |. S.s......F....|
+            00000010  35 99 bd d0 cc aa 6c 3b  38 f8 1c 63 d7 0b 0c 50  |5.....l;8..c...P|
+            00000020  0c 08                                             |..|
+           }
+          })
+         },
+         LockTime: (uint32) 547246868
+        })
+        
+=== NAME  TestNewBreachRetribution/non-anchor
+    channel_test.go:10928: (*wire.MsgTx)(0x2803d11a2680)({
+         Version: (int32) 2,
+         TxIn: ([]*wire.TxIn) (len=1 cap=15) {
+          (*wire.TxIn)(0x2803d1182c60)({
+           PreviousOutPoint: (wire.OutPoint) 534798318318496ab9efa388256f2f4fb4816390d173924dabf71e2d5f3894b7:263011468,
+           SignatureScript: ([]uint8) <nil>,
+           Witness: (wire.TxWitness) <nil>,
+           Sequence: (uint32) 2149363665
+          })
+         },
+         TxOut: ([]*wire.TxOut) (len=2 cap=15) {
+          (*wire.TxOut)(0x2803d11ae540)({
+           Value: (int64) 500000000,
+           PkScript: ([]uint8) (len=34 cap=48) {
+            00000000  00 20 76 43 c9 51 2f 78  3f 9d 68 09 96 c3 03 28  |. vC.Q/x?.h....(|
+            00000010  af 39 89 e6 f9 35 2b 77  e8 65 65 36 b4 fd 38 02  |.9...5+w.ee6..8.|
+            00000020  8a bf                                             |..|
+           }
+          }),
+          (*wire.TxOut)(0x2803d11ae560)({
+           Value: (int64) 500000000,
+           PkScript: ([]uint8) (len=22 cap=24) {
+            00000000  00 14 e3 75 7d 42 dd ea  0b b6 70 87 40 02 4c 7f  |...u}B....p.@.L.|
+            00000010  b7 5a ee a0 a9 e9                                 |.Z....|
+           }
+          })
+         },
+         LockTime: (uint32) 547246868
+        })
+        
+--- PASS: TestNewBreachRetribution (0.00s)
+    --- PASS: TestNewBreachRetribution/anchor (1.02s)
+    --- PASS: TestNewBreachRetribution/non-anchor (1.10s)
+=== RUN   TestExtractPayDescs
+=== PAUSE TestExtractPayDescs
+=== RUN   TestApplyCommitmentFee
+=== RUN   TestApplyCommitmentFee/apply_feebuffer_local_initiator
+=== RUN   TestApplyCommitmentFee/apply_feebuffer_remote_initiator
+=== RUN   TestApplyCommitmentFee/apply_AdditionalHtlc_buffer
+=== RUN   TestApplyCommitmentFee/apply_NoBuffer
+=== RUN   TestApplyCommitmentFee/apply_FeeBuffer_balance_negative
+--- PASS: TestApplyCommitmentFee (0.41s)
+    --- PASS: TestApplyCommitmentFee/apply_feebuffer_local_initiator (0.00s)
+    --- PASS: TestApplyCommitmentFee/apply_feebuffer_remote_initiator (0.00s)
+    --- PASS: TestApplyCommitmentFee/apply_AdditionalHtlc_buffer (0.00s)
+    --- PASS: TestApplyCommitmentFee/apply_NoBuffer (0.00s)
+    --- PASS: TestApplyCommitmentFee/apply_FeeBuffer_balance_negative (0.00s)
+=== RUN   TestAsynchronousSendingContraint
+=== PAUSE TestAsynchronousSendingContraint
+=== RUN   TestAsynchronousSendingWithFeeBuffer
+=== PAUSE TestAsynchronousSendingWithFeeBuffer
+=== RUN   TestEnforceFeeBuffer
+=== PAUSE TestEnforceFeeBuffer
+=== RUN   TestBlindingPointPersistence
+--- PASS: TestBlindingPointPersistence (0.49s)
+=== RUN   TestCreateCooperativeCloseTx
+=== PAUSE TestCreateCooperativeCloseTx
+=== RUN   TestNoopAddSettle
+=== PAUSE TestNoopAddSettle
+=== RUN   TestNoopAddBelowReserve
+=== PAUSE TestNoopAddBelowReserve
+=== RUN   TestEvaluateNoOpHtlc
+    channel_test.go:12374: Running test case: local above reserve
+    channel_test.go:12374: Running test case: remote above reserve
+    channel_test.go:12374: Running test case: local below reserve
+    channel_test.go:12374: Running test case: remote below reserve
+    channel_test.go:12374: Running test case: local above reserve with delta
+    channel_test.go:12374: Running test case: remote above reserve with delta
+    channel_test.go:12374: Running test case: local below reserve with delta
+    channel_test.go:12374: Running test case: remote below reserve with delta
+    channel_test.go:12374: Running test case: local above reserve with negative delta
+    channel_test.go:12374: Running test case: remote above reserve with negative delta
+    channel_test.go:12374: Running test case: local below reserve with negative delta
+    channel_test.go:12374: Running test case: remote below reserve with negative delta
+--- PASS: TestEvaluateNoOpHtlc (0.41s)
+=== RUN   TestAuxSigCount
+=== PAUSE TestAuxSigCount
+=== RUN   TestAuxSigBlobOmittedFailsCommitment
+=== PAUSE TestAuxSigBlobOmittedFailsCommitment
+=== RUN   TestAuxSigNotRequiredOnPlainChannel
+=== PAUSE TestAuxSigNotRequiredOnPlainChannel
+=== RUN   TestAuxSigIgnoredOnPlainChannel
+=== PAUSE TestAuxSigIgnoredOnPlainChannel
+=== RUN   TestAuxSigNotRequiredWithoutAuxSigner
+=== PAUSE TestAuxSigNotRequiredWithoutAuxSigner
+=== RUN   TestAuxSigRejectionFailsCommitment
+=== PAUSE TestAuxSigRejectionFailsCommitment
+=== RUN   TestHtlcFeesSigHashDefault
+=== PAUSE TestHtlcFeesSigHashDefault
+=== RUN   TestHtlcIsDustSigHashDefault
+=== PAUSE TestHtlcIsDustSigHashDefault
+=== RUN   TestSecondLevelOutputFundsSweep
+=== PAUSE TestSecondLevelOutputFundsSweep
+=== RUN   TestHtlcSigHashTypeFutureVsExisting
+=== PAUSE TestHtlcSigHashTypeFutureVsExisting
+=== RUN   TestRestoredCommitmentUsesRecordedSigHash
+=== PAUSE TestRestoredCommitmentUsesRecordedSigHash
+=== RUN   TestHtlcResolutionsUseCommitmentSigHash
+=== PAUSE TestHtlcResolutionsUseCommitmentSigHash
+=== RUN   TestLegacyBreachRetributionUsesRevokedSigHash
+=== PAUSE TestLegacyBreachRetributionUsesRevokedSigHash
+=== RUN   TestSigHashDefaultResolutionSweepAmount
+=== PAUSE TestSigHashDefaultResolutionSweepAmount
+=== RUN   TestCooperativeCloseOmittedRemoteOutput
+--- PASS: TestCooperativeCloseOmittedRemoteOutput (0.42s)
+=== RUN   TestCoopCloseBalance
+=== PAUSE TestCoopCloseBalance
+=== RUN   TestScaleNumConfsProperties
+=== PAUSE TestScaleNumConfsProperties
+=== RUN   TestScaleNumConfsKnownValues
+=== PAUSE TestScaleNumConfsKnownValues
+=== RUN   TestFundingConfsForAmounts
+=== PAUSE TestFundingConfsForAmounts
+=== RUN   TestCloseConfsForCapacity
+=== PAUSE TestCloseConfsForCapacity
+=== RUN   TestCommitSigStatesHtlcSigHash
+=== PAUSE TestCommitSigStatesHtlcSigHash
+=== RUN   TestSigHashUpgradeWithPendingCommitSig
+=== PAUSE TestSigHashUpgradeWithPendingCommitSig
+=== RUN   TestSigHashDefaultCommitSigRetransmitted
+=== PAUSE TestSigHashDefaultCommitSigRetransmitted
+=== RUN   TestCommitSigHtlcSigHashRejected
+=== PAUSE TestCommitSigHtlcSigHashRejected
+=== RUN   TestCommitSigHtlcSigHashCustomOnly
+=== PAUSE TestCommitSigHtlcSigHashCustomOnly
+=== RUN   TestComputeViewSigHashMode
+=== PAUSE TestComputeViewSigHashMode
+=== RUN   TestMusigSesssion
+=== PAUSE TestMusigSesssion
+=== RUN   TestDefaultRoutingFeeLimitForAmount
+=== PAUSE TestDefaultRoutingFeeLimitForAmount
+=== RUN   TestDustLimitForSize
+=== PAUSE TestDustLimitForSize
+=== RUN   TestWalletRebroadcaster
+=== PAUSE TestWalletRebroadcaster
+=== RUN   TestReservationAuxChanStatePopulatesNegotiatedConfigs
+=== PAUSE TestReservationAuxChanStatePopulatesNegotiatedConfigs
+=== RUN   TestValidateInitialBalances
+=== PAUSE TestValidateInitialBalances
+=== RUN   TestValidateInitialBalancesUnionIsAdditive
+=== PAUSE TestValidateInitialBalancesUnionIsAdditive
+=== RUN   TestVerifyConstraintsCsvDelay
+=== PAUSE TestVerifyConstraintsCsvDelay
+=== RUN   TestVerifyConstraintsHtlcCapacity
+=== PAUSE TestVerifyConstraintsHtlcCapacity
+=== RUN   TestRestoreFeeUpdateBeforeFirstRevocation
+=== PAUSE TestRestoreFeeUpdateBeforeFirstRevocation
+=== RUN   TestTaprootVectors
+    taproot_test_vectors_test.go:1402: Verifying taproot test vectors...
+=== RUN   TestTaprootVectors/params
+=== RUN   TestTaprootVectors/scripts
+=== RUN   TestTaprootVectors/scripts/funding
+=== RUN   TestTaprootVectors/scripts/to_local
+=== RUN   TestTaprootVectors/scripts/to_remote
+=== RUN   TestTaprootVectors/scripts/local_anchor
+=== RUN   TestTaprootVectors/scripts/remote_anchor
+=== RUN   TestTaprootVectors/scripts/offered_htlc_local_commit
+=== RUN   TestTaprootVectors/scripts/offered_htlc_remote_commit
+=== RUN   TestTaprootVectors/scripts/accepted_htlc_local_commit
+=== RUN   TestTaprootVectors/scripts/accepted_htlc_remote_commit
+=== RUN   TestTaprootVectors/scripts/second_level_htlc_success
+=== RUN   TestTaprootVectors/scripts/second_level_htlc_timeout
+=== RUN   TestTaprootVectors/transactions
+=== RUN   TestTaprootVectors/transactions/simple_commitment_tx_with_no_HTLCs
+=== RUN   TestTaprootVectors/transactions/commitment_tx_with_five_HTLCs_untrimmed
+=== RUN   TestTaprootVectors/transactions/commitment_tx_with_some_HTLCs_trimmed
+=== RUN   TestTaprootVectors/signature_verification
+=== RUN   TestTaprootVectors/signature_verification/simple_commitment_tx_with_no_HTLCs
+    taproot_test_vectors_test.go:1837: commitment tx signature verified successfully
+=== RUN   TestTaprootVectors/signature_verification/commitment_tx_with_five_HTLCs_untrimmed
+    taproot_test_vectors_test.go:1837: commitment tx signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 0 signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 1 signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 2 signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 3 signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 4 signature verified successfully
+=== RUN   TestTaprootVectors/signature_verification/commitment_tx_with_some_HTLCs_trimmed
+    taproot_test_vectors_test.go:1837: commitment tx signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 0 signature verified successfully
+    taproot_test_vectors_test.go:1880: HTLC resolution tx 1 signature verified successfully
+=== RUN   TestTaprootVectors/musig2_partial_sig_replay
+=== RUN   TestTaprootVectors/musig2_partial_sig_replay/simple_commitment_tx_with_no_HTLCs
+    taproot_test_vectors_test.go:1598: remote partial sig replayed and matched successfully
+    taproot_test_vectors_test.go:1598: local partial sig replayed and verified successfully
+    taproot_test_vectors_test.go:1598: combined MuSig2 signature matches commitment tx witness
+=== RUN   TestTaprootVectors/musig2_partial_sig_replay/commitment_tx_with_five_HTLCs_untrimmed
+    taproot_test_vectors_test.go:1598: remote partial sig replayed and matched successfully
+    taproot_test_vectors_test.go:1598: local partial sig replayed and verified successfully
+    taproot_test_vectors_test.go:1598: combined MuSig2 signature matches commitment tx witness
+=== RUN   TestTaprootVectors/musig2_partial_sig_replay/commitment_tx_with_some_HTLCs_trimmed
+    taproot_test_vectors_test.go:1598: remote partial sig replayed and matched successfully
+    taproot_test_vectors_test.go:1598: local partial sig replayed and verified successfully
+    taproot_test_vectors_test.go:1598: combined MuSig2 signature matches commitment tx witness
+--- PASS: TestTaprootVectors (2.46s)
+    --- PASS: TestTaprootVectors/params (0.00s)
+    --- PASS: TestTaprootVectors/scripts (0.01s)
+        --- PASS: TestTaprootVectors/scripts/funding (0.00s)
+        --- PASS: TestTaprootVectors/scripts/to_local (0.00s)
+        --- PASS: TestTaprootVectors/scripts/to_remote (0.00s)
+        --- PASS: TestTaprootVectors/scripts/local_anchor (0.00s)
+        --- PASS: TestTaprootVectors/scripts/remote_anchor (0.00s)
+        --- PASS: TestTaprootVectors/scripts/offered_htlc_local_commit (0.00s)
+        --- PASS: TestTaprootVectors/scripts/offered_htlc_remote_commit (0.00s)
+        --- PASS: TestTaprootVectors/scripts/accepted_htlc_local_commit (0.00s)
+        --- PASS: TestTaprootVectors/scripts/accepted_htlc_remote_commit (0.00s)
+        --- PASS: TestTaprootVectors/scripts/second_level_htlc_success (0.00s)
+        --- PASS: TestTaprootVectors/scripts/second_level_htlc_timeout (0.00s)
+    --- PASS: TestTaprootVectors/transactions (2.36s)
+        --- PASS: TestTaprootVectors/transactions/simple_commitment_tx_with_no_HTLCs (0.00s)
+        --- PASS: TestTaprootVectors/transactions/commitment_tx_with_five_HTLCs_untrimmed (0.00s)
+        --- PASS: TestTaprootVectors/transactions/commitment_tx_with_some_HTLCs_trimmed (0.00s)
+    --- PASS: TestTaprootVectors/signature_verification (0.01s)
+        --- PASS: TestTaprootVectors/signature_verification/simple_commitment_tx_with_no_HTLCs (0.00s)
+        --- PASS: TestTaprootVectors/signature_verification/commitment_tx_with_five_HTLCs_untrimmed (0.01s)
+        --- PASS: TestTaprootVectors/signature_verification/commitment_tx_with_some_HTLCs_trimmed (0.00s)
+    --- PASS: TestTaprootVectors/musig2_partial_sig_replay (0.08s)
+        --- PASS: TestTaprootVectors/musig2_partial_sig_replay/simple_commitment_tx_with_no_HTLCs (0.02s)
+        --- PASS: TestTaprootVectors/musig2_partial_sig_replay/commitment_tx_with_five_HTLCs_untrimmed (0.02s)
+        --- PASS: TestTaprootVectors/musig2_partial_sig_replay/commitment_tx_with_some_HTLCs_trimmed (0.03s)
+=== RUN   TestCommitmentAndHTLCTransactions
+=== PAUSE TestCommitmentAndHTLCTransactions
+=== RUN   TestCommitTxStateHint
+=== PAUSE TestCommitTxStateHint
+=== RUN   TestCommitmentSpendValidation
+=== PAUSE TestCommitmentSpendValidation
+=== RUN   TestSecondLevelAnchorScript
+=== PAUSE TestSecondLevelAnchorScript
+=== RUN   TestCreateHtlcTxAnchorOutput
+=== PAUSE TestCreateHtlcTxAnchorOutput
+=== RUN   TestAppendFeeUpdateReplacementSequences
+=== PAUSE TestAppendFeeUpdateReplacementSequences
+=== RUN   TestReceiveUpdateFeeReplacement
+=== PAUSE TestReceiveUpdateFeeReplacement
+=== RUN   TestAppendFeeUpdatePreservesCommitted
+=== PAUSE TestAppendFeeUpdatePreservesCommitted
+=== RUN   TestResolveOutputLeaser
+=== PAUSE TestResolveOutputLeaser
+=== RUN   TestHandleFundingCounterPartySigsMissingReservation
+=== PAUSE TestHandleFundingCounterPartySigsMissingReservation
+=== RUN   TestRegisterFundingIntent
+=== PAUSE TestRegisterFundingIntent
+=== RUN   TestCommitSort
+=== RUN   TestCommitSort/sort_inputs_on_prevoutpoint_txid
+=== RUN   TestCommitSort/sort_inputs_on_prevoutpoint_index
+=== RUN   TestCommitSort/inputs_already_sorted
+=== RUN   TestCommitSort/sort_outputs_on_value
+=== RUN   TestCommitSort/sort_outputs_on_pkscript
+=== RUN   TestCommitSort/sort_outputs_on_cltv
+=== RUN   TestCommitSort/sort_complex_outputs
+=== RUN   TestCommitSort/outputs_already_sorted
+--- PASS: TestCommitSort (0.00s)
+    --- PASS: TestCommitSort/sort_inputs_on_prevoutpoint_txid (0.00s)
+    --- PASS: TestCommitSort/sort_inputs_on_prevoutpoint_index (0.00s)
+    --- PASS: TestCommitSort/inputs_already_sorted (0.00s)
+    --- PASS: TestCommitSort/sort_outputs_on_value (0.00s)
+    --- PASS: TestCommitSort/sort_outputs_on_pkscript (0.00s)
+    --- PASS: TestCommitSort/sort_outputs_on_cltv (0.00s)
+    --- PASS: TestCommitSort/sort_complex_outputs (0.00s)
+    --- PASS: TestCommitSort/outputs_already_sorted (0.00s)
+=== CONT  TestResolveHtlcSigHashTypeCustomOnly
+--- PASS: TestResolveHtlcSigHashTypeCustomOnly (0.00s)
+=== CONT  TestRegisterFundingIntent
+--- PASS: TestRegisterFundingIntent (0.00s)
+=== CONT  TestHandleFundingCounterPartySigsMissingReservation
+=== CONT  TestForceCloseBorkedState
+=== CONT  TestHtlcResolutionsUseCommitmentSigHash
+=== CONT  TestFeeUpdateRejectInsaneFee
+--- PASS: TestHandleFundingCounterPartySigsMissingReservation (0.00s)
+=== CONT  TestChanSyncFailure
+--- PASS: TestFeeUpdateRejectInsaneFee (0.49s)
+=== CONT  TestForceCloseRestoredChannel
+--- PASS: TestHtlcResolutionsUseCommitmentSigHash (0.51s)
+=== CONT  TestForceCloseFailLocalDataLoss
+--- PASS: TestForceCloseBorkedState (0.76s)
+=== CONT  TestChannelRestoreCommitHeight
+--- PASS: TestForceCloseFailLocalDataLoss (0.53s)
+=== CONT  TestDuplicateSettleRejection
+--- PASS: TestForceCloseRestoredChannel (0.56s)
+=== CONT  TestDuplicateFailRejection
+--- PASS: TestChanSyncFailure (2.50s)
+=== CONT  TestChannelRestoreUpdateLogsFailedHTLC
+--- PASS: TestDuplicateFailRejection (1.55s)
+=== CONT  TestChannelRestoreUpdateLogs
+--- PASS: TestDuplicateSettleRejection (1.56s)
+=== CONT  TestNewBreachRetributionSkipsDustHtlcs
+--- PASS: TestChannelRestoreCommitHeight (2.27s)
+=== CONT  TestInvalidHTLCAmt
+--- PASS: TestChannelRestoreUpdateLogs (1.02s)
+=== CONT  TestMinHTLC
+--- PASS: TestInvalidHTLCAmt (0.66s)
+=== CONT  TestChanReserveLocalInitiatorDustHtlc
+--- PASS: TestChannelRestoreUpdateLogsFailedHTLC (1.69s)
+=== CONT  TestChanReserveRemoteInitiator
+--- PASS: TestNewBreachRetributionSkipsDustHtlcs (1.62s)
+=== CONT  TestChanReserve
+=== CONT  TestMaxPendingAmount
+=== CONT  TestMaxAsynchronousHtlcs
+--- PASS: TestChanReserveLocalInitiatorDustHtlc (0.62s)
+--- PASS: TestMinHTLC (0.70s)
+--- PASS: TestChanReserveRemoteInitiator (0.55s)
+=== CONT  TestMaxAcceptedHTLCs
+--- PASS: TestMaxPendingAmount (0.51s)
+=== CONT  TestDesyncHTLCs
+--- PASS: TestMaxAsynchronousHtlcs (2.02s)
+=== CONT  TestChannelUnilateralClosePendingCommit
+--- PASS: TestDesyncHTLCs (1.87s)
+=== CONT  TestChannelUnilateralCloseHtlcResolution
+--- PASS: TestMaxAcceptedHTLCs (2.36s)
+=== CONT  TestInvalidPartialCommitSigError
+--- PASS: TestChannelUnilateralClosePendingCommit (0.87s)
+=== CONT  TestInvalidCommitSigError
+--- PASS: TestInvalidPartialCommitSigError (1.01s)
+=== CONT  TestLockedInHtlcForwardingSkipAfterRestart
+--- PASS: TestInvalidCommitSigError (1.03s)
+=== CONT  TestReceiveRevocationWrongSecret
+=== RUN   TestReceiveRevocationWrongSecret/tweakless
+=== PAUSE TestReceiveRevocationWrongSecret/tweakless
+=== RUN   TestReceiveRevocationWrongSecret/taproot
+=== PAUSE TestReceiveRevocationWrongSecret/taproot
+=== CONT  TestReceiveRevocationInvalidState
+=== RUN   TestReceiveRevocationInvalidState/tweakless
+=== PAUSE TestReceiveRevocationInvalidState/tweakless
+=== RUN   TestReceiveRevocationInvalidState/tweakless_no_next_point
+=== PAUSE TestReceiveRevocationInvalidState/tweakless_no_next_point
+=== RUN   TestReceiveRevocationInvalidState/taproot
+=== PAUSE TestReceiveRevocationInvalidState/taproot
+=== RUN   TestReceiveRevocationInvalidState/taproot_no_next_point
+=== PAUSE TestReceiveRevocationInvalidState/taproot_no_next_point
+=== CONT  TestSignCommitmentFailNotLockedIn
+--- PASS: TestChanReserve (4.37s)
+=== CONT  TestChanCommitWeightDustHtlcs
+--- PASS: TestChannelUnilateralCloseHtlcResolution (2.01s)
+=== CONT  TestChanAvailableBalanceNearHtlcFee
+--- PASS: TestSignCommitmentFailNotLockedIn (0.65s)
+=== CONT  TestChanAvailableBandwidth
+--- PASS: TestLockedInHtlcForwardingSkipAfterRestart (2.09s)
+=== CONT  TestChanSyncInvalidLastSecret
+--- PASS: TestChanCommitWeightDustHtlcs (2.39s)
+=== CONT  TestChanSyncUnableToSync
+=== CONT  TestFeeUpdateOldDiskFormat
+--- PASS: TestChanSyncInvalidLastSecret (1.34s)
+--- PASS: TestChanAvailableBandwidth (3.20s)
+=== CONT  TestChannelRetransmissionFeeUpdate
+=== CONT  TestUpdateFeeConcurrentSig
+--- PASS: TestChanSyncUnableToSync (1.13s)
+=== CONT  TestChanSyncOweRevocationAndCommitForceTransition
+=== RUN   TestChanSyncOweRevocationAndCommitForceTransition/tweakless
+--- PASS: TestUpdateFeeConcurrentSig (1.01s)
+--- PASS: TestChannelRetransmissionFeeUpdate (2.11s)
+=== CONT  TestChanSyncOweRevocationAndCommit
+=== RUN   TestChanSyncOweRevocationAndCommit/tweakless
+--- PASS: TestFeeUpdateOldDiskFormat (3.16s)
+=== CONT  TestChanSyncOweRevocation
+=== RUN   TestChanSyncOweRevocation/tweakless
+--- PASS: TestChanAvailableBalanceNearHtlcFee (6.04s)
+=== CONT  TestChanSyncOweCommitmentPendingRemote
+=== RUN   TestChanSyncOweCommitmentPendingRemote/tweakless
+=== RUN   TestChanSyncOweRevocationAndCommitForceTransition/taproot
+=== RUN   TestChanSyncOweRevocationAndCommit/taproot
+=== RUN   TestChanSyncOweCommitmentPendingRemote/anchors
+=== RUN   TestChanSyncOweRevocation/taproot
+=== RUN   TestChanSyncOweRevocationAndCommitForceTransition/taproot_with_tapscript_root
+=== RUN   TestChanSyncOweRevocationAndCommit/taproot_with_tapscript_root
+=== RUN   TestChanSyncOweCommitmentPendingRemote/taproot
+=== RUN   TestChanSyncOweRevocation/taproot_with_tapscript_root
+--- PASS: TestChanSyncOweRevocationAndCommitForceTransition (6.26s)
+    --- PASS: TestChanSyncOweRevocationAndCommitForceTransition/tweakless (2.16s)
+    --- PASS: TestChanSyncOweRevocationAndCommitForceTransition/taproot (2.10s)
+    --- PASS: TestChanSyncOweRevocationAndCommitForceTransition/taproot_with_tapscript_root (2.00s)
+=== CONT  TestQuitDuringSignNextCommitment
+--- PASS: TestChanSyncOweRevocationAndCommit (5.41s)
+    --- PASS: TestChanSyncOweRevocationAndCommit/tweakless (1.84s)
+    --- PASS: TestChanSyncOweRevocationAndCommit/taproot (1.75s)
+    --- PASS: TestChanSyncOweRevocationAndCommit/taproot_with_tapscript_root (1.82s)
+=== CONT  TestAuxSignerShutdown
+--- PASS: TestQuitDuringSignNextCommitment (0.72s)
+=== CONT  TestChanSyncOweCommitmentAuxSigner
+--- PASS: TestAuxSignerShutdown (0.89s)
+=== CONT  TestChanSyncOweCommitment
+=== RUN   TestChanSyncOweCommitment/tweakless
+=== RUN   TestChanSyncOweCommitmentPendingRemote/taproot_with_tapscript_root
+--- PASS: TestChanSyncOweCommitmentAuxSigner (0.79s)
+=== CONT  TestChanSyncTaprootLocalNonces
+=== RUN   TestChanSyncTaprootLocalNonces/staging_channel_populates_LocalNonce
+--- PASS: TestChanSyncOweRevocation (6.71s)
+    --- PASS: TestChanSyncOweRevocation/tweakless (2.30s)
+    --- PASS: TestChanSyncOweRevocation/taproot (2.10s)
+    --- PASS: TestChanSyncOweRevocation/taproot_with_tapscript_root (2.31s)
+=== CONT  TestChanSyncFullySynced
+=== RUN   TestChanSyncTaprootLocalNonces/final_channel_populates_LocalNonces
+=== RUN   TestChanSyncTaprootLocalNonces/sync_with_final_channel_LocalNonces
+--- PASS: TestChanSyncOweCommitmentPendingRemote (8.16s)
+    --- PASS: TestChanSyncOweCommitmentPendingRemote/tweakless (1.95s)
+    --- PASS: TestChanSyncOweCommitmentPendingRemote/anchors (1.72s)
+    --- PASS: TestChanSyncOweCommitmentPendingRemote/taproot (2.22s)
+    --- PASS: TestChanSyncOweCommitmentPendingRemote/taproot_with_tapscript_root (2.26s)
+=== CONT  TestAddHTLCNegativeBalance
+=== RUN   TestChanSyncOweCommitment/anchors
+=== RUN   TestChanSyncTaprootLocalNonces/sync_with_only_legacy_LocalNonce_field
+--- PASS: TestChanSyncFullySynced (1.63s)
+=== CONT  TestUpdateFeeMultipleUpdates
+--- PASS: TestAddHTLCNegativeBalance (0.61s)
+=== CONT  TestUpdateFeeReceiverSendsUpdate
+=== RUN   TestChanSyncTaprootLocalNonces/error_when_LocalNonces_missing_txid
+--- PASS: TestUpdateFeeMultipleUpdates (1.00s)
+=== CONT  TestUpdateFeeReceiverCommits
+--- PASS: TestUpdateFeeReceiverSendsUpdate (0.64s)
+=== CONT  TestUpdateFeeSenderCommits
+=== RUN   TestChanSyncTaprootLocalNonces/error_when_both_fields_missing
+=== RUN   TestChanSyncOweCommitment/taproot
+--- PASS: TestUpdateFeeSenderCommits (0.94s)
+=== CONT  TestWalletRebroadcaster
+=== RUN   TestWalletRebroadcaster/rebroadcast_bypass
+--- PASS: TestUpdateFeeReceiverCommits (1.15s)
+=== CONT  TestResolveOutputLeaser
+=== RUN   TestResolveOutputLeaser/supported
+=== RUN   TestResolveOutputLeaser/unsupported
+--- PASS: TestResolveOutputLeaser (0.00s)
+    --- PASS: TestResolveOutputLeaser/supported (0.00s)
+    --- PASS: TestResolveOutputLeaser/unsupported (0.00s)
+=== CONT  TestAppendFeeUpdatePreservesCommitted
+--- PASS: TestAppendFeeUpdatePreservesCommitted (0.00s)
+=== CONT  TestReceiveUpdateFeeReplacement
+--- PASS: TestChanSyncTaprootLocalNonces (4.43s)
+    --- PASS: TestChanSyncTaprootLocalNonces/staging_channel_populates_LocalNonce (0.73s)
+    --- PASS: TestChanSyncTaprootLocalNonces/final_channel_populates_LocalNonces (0.76s)
+    --- PASS: TestChanSyncTaprootLocalNonces/sync_with_final_channel_LocalNonces (0.62s)
+    --- PASS: TestChanSyncTaprootLocalNonces/sync_with_only_legacy_LocalNonce_field (0.60s)
+    --- PASS: TestChanSyncTaprootLocalNonces/error_when_LocalNonces_missing_txid (0.61s)
+    --- PASS: TestChanSyncTaprootLocalNonces/error_when_both_fields_missing (1.11s)
+=== CONT  TestAppendFeeUpdateReplacementSequences
+    update_log_test.go:46: [rapid] OK, passed 100 tests (3.466169ms)
+--- PASS: TestAppendFeeUpdateReplacementSequences (0.00s)
+=== CONT  TestCreateHtlcTxAnchorOutput
+=== RUN   TestCreateHtlcTxAnchorOutput/timeout_without_anchor
+=== RUN   TestCreateHtlcTxAnchorOutput/timeout_with_anchor
+=== RUN   TestCreateHtlcTxAnchorOutput/success_without_anchor
+=== RUN   TestCreateHtlcTxAnchorOutput/success_with_anchor
+--- PASS: TestCreateHtlcTxAnchorOutput (0.00s)
+    --- PASS: TestCreateHtlcTxAnchorOutput/timeout_without_anchor (0.00s)
+    --- PASS: TestCreateHtlcTxAnchorOutput/timeout_with_anchor (0.00s)
+    --- PASS: TestCreateHtlcTxAnchorOutput/success_without_anchor (0.00s)
+    --- PASS: TestCreateHtlcTxAnchorOutput/success_with_anchor (0.00s)
+=== CONT  TestSecondLevelAnchorScript
+--- PASS: TestSecondLevelAnchorScript (0.00s)
+=== CONT  TestCommitmentSpendValidation
+=== RUN   TestCommitmentSpendValidation/tweak=true
+=== RUN   TestCommitmentSpendValidation/tweak=false
+--- PASS: TestCommitmentSpendValidation (0.05s)
+    --- PASS: TestCommitmentSpendValidation/tweak=true (0.01s)
+    --- PASS: TestCommitmentSpendValidation/tweak=false (0.04s)
+=== CONT  TestCommitTxStateHint
+    transactions_test.go:549: Passed: states 0 to 1000
+    transactions_test.go:549: Passed: states 'maxStateHint-1000' to 'maxStateHint'
+    transactions_test.go:549: Passed: state 'maxStateHint+1'
+    transactions_test.go:549: Passed: commit transaction with two inputs
+--- PASS: TestCommitTxStateHint (0.00s)
+=== CONT  TestCommitmentAndHTLCTransactions
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-simple_commitment_tx_with_no_HTLCs
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-simple_commitment_tx_with_no_HTLCs
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== PAUSE TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== PAUSE TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_seven_outputs_untrimmed
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_seven_outputs_untrimmed
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit)
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit)
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit)
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit)
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_one_output_untrimmed_(minimum_dust_limit)
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_one_output_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== PAUSE TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== CONT  TestRestoreFeeUpdateBeforeFirstRevocation
+--- PASS: TestReceiveUpdateFeeReplacement (0.50s)
+=== CONT  TestVerifyConstraintsHtlcCapacity
+=== RUN   TestVerifyConstraintsHtlcCapacity/minimum_equal_to_capacity
+=== PAUSE TestVerifyConstraintsHtlcCapacity/minimum_equal_to_capacity
+=== RUN   TestVerifyConstraintsHtlcCapacity/minimum_above_capacity
+=== PAUSE TestVerifyConstraintsHtlcCapacity/minimum_above_capacity
+=== RUN   TestVerifyConstraintsHtlcCapacity/zero_maximum_and_minimum
+=== PAUSE TestVerifyConstraintsHtlcCapacity/zero_maximum_and_minimum
+=== CONT  TestVerifyConstraintsCsvDelay
+=== RUN   TestVerifyConstraintsCsvDelay/zero
+=== PAUSE TestVerifyConstraintsCsvDelay/zero
+=== RUN   TestVerifyConstraintsCsvDelay/one
+=== PAUSE TestVerifyConstraintsCsvDelay/one
+=== RUN   TestVerifyConstraintsCsvDelay/max
+=== PAUSE TestVerifyConstraintsCsvDelay/max
+=== RUN   TestVerifyConstraintsCsvDelay/above_max
+=== PAUSE TestVerifyConstraintsCsvDelay/above_max
+=== CONT  TestValidateInitialBalancesUnionIsAdditive
+--- PASS: TestValidateInitialBalancesUnionIsAdditive (0.00s)
+=== CONT  TestValidateInitialBalances
+=== RUN   TestValidateInitialBalances/only_initiator_above_reserve
+=== PAUSE TestValidateInitialBalances/only_initiator_above_reserve
+=== RUN   TestValidateInitialBalances/only_fundee_above_reserve
+=== PAUSE TestValidateInitialBalances/only_fundee_above_reserve
+=== RUN   TestValidateInitialBalances/both_above_reserve
+=== PAUSE TestValidateInitialBalances/both_above_reserve
+=== RUN   TestValidateInitialBalances/both_below_reserve
+=== PAUSE TestValidateInitialBalances/both_below_reserve
+=== RUN   TestValidateInitialBalances/both_above_accept_reserve
+=== PAUSE TestValidateInitialBalances/both_above_accept_reserve
+=== RUN   TestValidateInitialBalances/spec_rejects_one-sided
+=== PAUSE TestValidateInitialBalances/spec_rejects_one-sided
+=== RUN   TestValidateInitialBalances/one_side_above_initiator_reserve
+=== PAUSE TestValidateInitialBalances/one_side_above_initiator_reserve
+=== RUN   TestValidateInitialBalances/dead_channel_above_reserve
+=== PAUSE TestValidateInitialBalances/dead_channel_above_reserve
+=== RUN   TestValidateInitialBalances/both_exactly_at_reserve
+=== PAUSE TestValidateInitialBalances/both_exactly_at_reserve
+=== RUN   TestValidateInitialBalances/one_satoshi_above_reserve
+=== PAUSE TestValidateInitialBalances/one_satoshi_above_reserve
+=== RUN   TestValidateInitialBalances/zero_reserve_with_balance
+=== PAUSE TestValidateInitialBalances/zero_reserve_with_balance
+=== RUN   TestValidateInitialBalances/zero_reserve_without_balance
+=== PAUSE TestValidateInitialBalances/zero_reserve_without_balance
+=== CONT  TestReservationAuxChanStatePopulatesNegotiatedConfigs
+--- PASS: TestReservationAuxChanStatePopulatesNegotiatedConfigs (0.00s)
+=== CONT  TestHTLCSigNumber
+--- PASS: TestRestoreFeeUpdateBeforeFirstRevocation (0.79s)
+=== CONT  TestUpdateFeeFail
+--- PASS: TestUpdateFeeFail (0.65s)
+=== CONT  TestUpdateFeeAdjustments
+=== RUN   TestChanSyncOweCommitment/taproot_with_tapscript_root
+=== RUN   TestWalletRebroadcaster/rebroadcast_normal
+--- PASS: TestWalletRebroadcaster (2.00s)
+    --- PASS: TestWalletRebroadcaster/rebroadcast_bypass (2.00s)
+    --- PASS: TestWalletRebroadcaster/rebroadcast_normal (0.00s)
+=== CONT  TestCooperativeCloseOpReturn
+=== CONT  TestCooperativeCloseDustAdherence
+--- PASS: TestCooperativeCloseOpReturn (0.60s)
+=== CONT  TestCancelHTLC
+--- PASS: TestCooperativeCloseDustAdherence (0.64s)
+--- PASS: TestUpdateFeeAdjustments (1.66s)
+=== CONT  TestStateUpdatePersistence
+=== RUN   TestChanSyncOweCommitment/tapscript_root_with_noop
+--- PASS: TestHTLCSigNumber (3.51s)
+=== CONT  TestChannelBalanceDustLimit
+--- PASS: TestCancelHTLC (1.60s)
+=== CONT  TestCheckCommitTxSize
+--- PASS: TestChannelBalanceDustLimit (2.00s)
+=== CONT  TestHTLCDustLimit
+--- PASS: TestStateUpdatePersistence (2.99s)
+=== CONT  TestDustHTLCFees
+--- PASS: TestChanSyncOweCommitment (11.21s)
+    --- PASS: TestChanSyncOweCommitment/tweakless (2.43s)
+    --- PASS: TestChanSyncOweCommitment/anchors (2.00s)
+    --- PASS: TestChanSyncOweCommitment/taproot (1.95s)
+    --- PASS: TestChanSyncOweCommitment/taproot_with_tapscript_root (2.15s)
+    --- PASS: TestChanSyncOweCommitment/tapscript_root_with_noop (2.67s)
+=== CONT  TestForceCloseDustOutput
+--- PASS: TestDustHTLCFees (1.20s)
+=== CONT  TestSimpleAddSettleWorkflow
+=== RUN   TestSimpleAddSettleWorkflow/tweakless=true
+--- PASS: TestHTLCDustLimit (1.75s)
+=== CONT  TestChannelZeroAddLocalHeight
+--- PASS: TestForceCloseDustOutput (1.81s)
+=== CONT  TestAsynchronousSendingWithFeeBuffer
+=== RUN   TestSimpleAddSettleWorkflow/tweakless=false
+--- PASS: TestChannelZeroAddLocalHeight (1.33s)
+=== CONT  TestRestoredCommitmentUsesRecordedSigHash
+--- PASS: TestRestoredCommitmentUsesRecordedSigHash (0.53s)
+=== CONT  TestHtlcSigHashTypeFutureVsExisting
+=== CONT  TestSecondLevelOutputFundsSweep
+--- PASS: TestSecondLevelOutputFundsSweep (0.00s)
+=== CONT  TestHtlcIsDustSigHashDefault
+=== RUN   TestHtlcIsDustSigHashDefault/incoming_local
+=== RUN   TestHtlcIsDustSigHashDefault/incoming_remote
+=== RUN   TestHtlcIsDustSigHashDefault/outgoing_local
+=== RUN   TestHtlcIsDustSigHashDefault/outgoing_remote
+--- PASS: TestHtlcIsDustSigHashDefault (0.00s)
+    --- PASS: TestHtlcIsDustSigHashDefault/incoming_local (0.00s)
+    --- PASS: TestHtlcIsDustSigHashDefault/incoming_remote (0.00s)
+    --- PASS: TestHtlcIsDustSigHashDefault/outgoing_local (0.00s)
+    --- PASS: TestHtlcIsDustSigHashDefault/outgoing_remote (0.00s)
+=== CONT  TestHtlcFeesSigHashDefault
+--- PASS: TestHtlcFeesSigHashDefault (0.00s)
+=== CONT  TestAuxSigRejectionFailsCommitment
+--- PASS: TestHtlcSigHashTypeFutureVsExisting (0.71s)
+=== RUN   TestSimpleAddSettleWorkflow/anchors
+--- PASS: TestAsynchronousSendingWithFeeBuffer (2.47s)
+=== CONT  TestAuxSigNotRequiredWithoutAuxSigner
+--- PASS: TestAuxSigRejectionFailsCommitment (0.88s)
+=== CONT  TestAuxSigIgnoredOnPlainChannel
+--- PASS: TestAuxSigNotRequiredWithoutAuxSigner (0.71s)
+=== CONT  TestAuxSigNotRequiredOnPlainChannel
+--- PASS: TestAuxSigIgnoredOnPlainChannel (0.83s)
+=== CONT  TestAuxSigBlobOmittedFailsCommitment
+--- PASS: TestAuxSigNotRequiredOnPlainChannel (0.80s)
+=== CONT  TestAuxSigCount
+=== RUN   TestAuxSigCount/one_signature_per_htlc
+=== PAUSE TestAuxSigCount/one_signature_per_htlc
+=== RUN   TestAuxSigCount/all_signatures_withheld
+=== PAUSE TestAuxSigCount/all_signatures_withheld
+=== RUN   TestAuxSigCount/one_signature_withheld
+=== PAUSE TestAuxSigCount/one_signature_withheld
+=== RUN   TestAuxSigCount/more_signatures_than_htlcs
+=== PAUSE TestAuxSigCount/more_signatures_than_htlcs
+=== RUN   TestAuxSigCount/dust_htlc_gets_no_signature
+=== PAUSE TestAuxSigCount/dust_htlc_gets_no_signature
+=== RUN   TestAuxSigCount/dust_htlc_signed_anyway
+=== PAUSE TestAuxSigCount/dust_htlc_signed_anyway
+=== CONT  TestNoopAddBelowReserve
+=== RUN   TestSimpleAddSettleWorkflow/taproot
+--- PASS: TestAuxSigBlobOmittedFailsCommitment (0.80s)
+=== CONT  TestNoopAddSettle
+=== RUN   TestSimpleAddSettleWorkflow/taproot_with_tapscript_root
+--- PASS: TestNoopAddSettle (1.94s)
+=== CONT  TestCreateCooperativeCloseTx
+=== RUN   TestCreateCooperativeCloseTx/no_dust,_no_extra_outputs
+=== RUN   TestCreateCooperativeCloseTx/local_dust,_no_extra_outputs
+=== RUN   TestCreateCooperativeCloseTx/remote_dust,_no_extra_outputs
+=== RUN   TestCreateCooperativeCloseTx/no_dust,_local_extra_output
+=== RUN   TestCreateCooperativeCloseTx/no_dust,_remote_extra_output
+=== RUN   TestCreateCooperativeCloseTx/no_dust,_local+remote_extra_output
+=== RUN   TestCreateCooperativeCloseTx/no_dust,_local+remote_extra_output,_remote_can't_afford
+=== RUN   TestCreateCooperativeCloseTx/no_dust,_local+remote_extra_output,_local_can't_afford
+--- PASS: TestCreateCooperativeCloseTx (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/no_dust,_no_extra_outputs (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/local_dust,_no_extra_outputs (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/remote_dust,_no_extra_outputs (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/no_dust,_local_extra_output (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/no_dust,_remote_extra_output (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/no_dust,_local+remote_extra_output (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/no_dust,_local+remote_extra_output,_remote_can't_afford (0.00s)
+    --- PASS: TestCreateCooperativeCloseTx/no_dust,_local+remote_extra_output,_local_can't_afford (0.00s)
+=== CONT  TestEnforceFeeBuffer
+=== RUN   TestSimpleAddSettleWorkflow/storeFinalHtlcResolutions=true
+--- PASS: TestEnforceFeeBuffer (2.36s)
+=== CONT  TestMayAddOutgoingHtlc
+--- PASS: TestCheckCommitTxSize (12.60s)
+=== CONT  TestAsynchronousSendingContraint
+--- PASS: TestSimpleAddSettleWorkflow (9.92s)
+    --- PASS: TestSimpleAddSettleWorkflow/tweakless=true (1.54s)
+    --- PASS: TestSimpleAddSettleWorkflow/tweakless=false (1.56s)
+    --- PASS: TestSimpleAddSettleWorkflow/anchors (1.72s)
+    --- PASS: TestSimpleAddSettleWorkflow/taproot (1.90s)
+    --- PASS: TestSimpleAddSettleWorkflow/taproot_with_tapscript_root (1.81s)
+    --- PASS: TestSimpleAddSettleWorkflow/storeFinalHtlcResolutions=true (1.38s)
+=== CONT  TestExtractPayDescs
+--- PASS: TestMayAddOutgoingHtlc (0.48s)
+=== CONT  TestCreateBreachRetributionLegacyDustHtlcs
+--- PASS: TestAsynchronousSendingContraint (0.50s)
+=== CONT  TestCreateBreachRetributionLegacy
+--- PASS: TestExtractPayDescs (0.50s)
+=== CONT  TestCreateBreachRetribution
+--- PASS: TestCreateBreachRetributionLegacyDustHtlcs (0.55s)
+=== CONT  TestCreateHtlcRetribution
+=== RUN   TestCreateBreachRetribution/create_retribution_successfully_with_spend_tx
+=== RUN   TestCreateBreachRetribution/create_retribution_successfully_without_spend_tx
+=== RUN   TestCreateBreachRetribution/fail_due_to_our_index_too_big
+=== RUN   TestCreateBreachRetribution/fail_due_to_their_index_too_big
+=== RUN   TestCreateBreachRetribution/empty_local_output_index_with_spend_tx
+=== RUN   TestCreateBreachRetribution/empty_local_output_index_without_spend_tx
+=== RUN   TestCreateBreachRetribution/empty_remote_output_index_with_spend_tx
+=== RUN   TestCreateBreachRetribution/empty_remote_output_index_without_spend_tx
+--- PASS: TestCreateBreachRetribution (0.68s)
+    --- PASS: TestCreateBreachRetribution/create_retribution_successfully_with_spend_tx (0.00s)
+    --- PASS: TestCreateBreachRetribution/create_retribution_successfully_without_spend_tx (0.00s)
+    --- PASS: TestCreateBreachRetribution/fail_due_to_our_index_too_big (0.00s)
+    --- PASS: TestCreateBreachRetribution/fail_due_to_their_index_too_big (0.00s)
+    --- PASS: TestCreateBreachRetribution/empty_local_output_index_with_spend_tx (0.00s)
+    --- PASS: TestCreateBreachRetribution/empty_local_output_index_without_spend_tx (0.00s)
+    --- PASS: TestCreateBreachRetribution/empty_remote_output_index_with_spend_tx (0.00s)
+    --- PASS: TestCreateBreachRetribution/empty_remote_output_index_without_spend_tx (0.00s)
+=== CONT  TestIsChannelClean
+--- PASS: TestCreateBreachRetributionLegacy (0.79s)
+=== CONT  TestRevokeAndAckTaprootLocalNonces
+=== RUN   TestRevokeAndAckTaprootLocalNonces/legacy_nonce_type_only_populates_LocalNonce
+=== PAUSE TestRevokeAndAckTaprootLocalNonces/legacy_nonce_type_only_populates_LocalNonce
+=== RUN   TestRevokeAndAckTaprootLocalNonces/extracted_nonce_from_legacy_field
+=== PAUSE TestRevokeAndAckTaprootLocalNonces/extracted_nonce_from_legacy_field
+=== RUN   TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonces_field
+=== PAUSE TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonces_field
+=== RUN   TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonce_field_(legacy_peer)
+=== PAUSE TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonce_field_(legacy_peer)
+=== RUN   TestRevokeAndAckTaprootLocalNonces/error_when_LocalNonces_map_is_empty
+=== PAUSE TestRevokeAndAckTaprootLocalNonces/error_when_LocalNonces_map_is_empty
+=== RUN   TestRevokeAndAckTaprootLocalNonces/error_when_both_fields_missing
+=== PAUSE TestRevokeAndAckTaprootLocalNonces/error_when_both_fields_missing
+=== CONT  TestResolveHtlcSigHashTypeRejectsUnknownOverride
+--- PASS: TestResolveHtlcSigHashTypeRejectsUnknownOverride (0.00s)
+=== CONT  TestReceiveUpdateFeeRejectBelowFloor
+--- PASS: TestCreateHtlcRetribution (0.95s)
+=== CONT  TestChannelSignedAckRegression
+--- PASS: TestReceiveUpdateFeeRejectBelowFloor (0.81s)
+=== CONT  TestChannelLocalUnsignedUpdatesFailure
+--- PASS: TestIsChannelClean (2.35s)
+=== CONT  TestChannelUnsignedAckedFailure
+--- PASS: TestChannelLocalUnsignedUpdatesFailure (1.76s)
+=== CONT  TestSigHashUpgradeWithPendingCommitSig
+=== RUN   TestSigHashUpgradeWithPendingCommitSig/htlc_above_both_dust_limits
+=== PAUSE TestSigHashUpgradeWithPendingCommitSig/htlc_above_both_dust_limits
+=== RUN   TestSigHashUpgradeWithPendingCommitSig/htlc_between_the_dust_limits
+=== PAUSE TestSigHashUpgradeWithPendingCommitSig/htlc_between_the_dust_limits
+=== CONT  TestDustLimitForSize
+=== RUN   TestDustLimitForSize/p2pkh_dust_limit
+=== RUN   TestDustLimitForSize/p2sh_dust_limit
+=== RUN   TestDustLimitForSize/p2wpkh_dust_limit
+=== RUN   TestDustLimitForSize/p2wsh_dust_limit
+=== RUN   TestDustLimitForSize/unknown_witness_limit
+=== RUN   TestDustLimitForSize/arbitrary_small_size
+=== RUN   TestDustLimitForSize/arbitrary_large_witness_size
+--- PASS: TestDustLimitForSize (0.00s)
+    --- PASS: TestDustLimitForSize/p2pkh_dust_limit (0.00s)
+    --- PASS: TestDustLimitForSize/p2sh_dust_limit (0.00s)
+    --- PASS: TestDustLimitForSize/p2wpkh_dust_limit (0.00s)
+    --- PASS: TestDustLimitForSize/p2wsh_dust_limit (0.00s)
+    --- PASS: TestDustLimitForSize/unknown_witness_limit (0.00s)
+    --- PASS: TestDustLimitForSize/arbitrary_small_size (0.00s)
+    --- PASS: TestDustLimitForSize/arbitrary_large_witness_size (0.00s)
+=== CONT  TestDefaultRoutingFeeLimitForAmount
+=== RUN   TestDefaultRoutingFeeLimitForAmount/1_sats
+=== RUN   TestDefaultRoutingFeeLimitForAmount/1000000_sats
+=== RUN   TestDefaultRoutingFeeLimitForAmount/1001000_sats
+=== RUN   TestDefaultRoutingFeeLimitForAmount/5000000000_sats
+--- PASS: TestDefaultRoutingFeeLimitForAmount (0.00s)
+    --- PASS: TestDefaultRoutingFeeLimitForAmount/1_sats (0.00s)
+    --- PASS: TestDefaultRoutingFeeLimitForAmount/1000000_sats (0.00s)
+    --- PASS: TestDefaultRoutingFeeLimitForAmount/1001000_sats (0.00s)
+    --- PASS: TestDefaultRoutingFeeLimitForAmount/5000000000_sats (0.00s)
+=== CONT  TestMusigSesssion
+=== RUN   TestMusigSesssion/session_round_trips
+--- PASS: TestChannelSignedAckRegression (2.11s)
+=== CONT  TestComputeViewSigHashMode
+=== RUN   TestMusigSesssion/retained_session
+=== RUN   TestMusigSesssion/invalid_signature_cleanup
+=== RUN   TestMusigSesssion/no_finalize_error
+--- PASS: TestMusigSesssion (0.49s)
+    --- PASS: TestMusigSesssion/session_round_trips (0.42s)
+    --- PASS: TestMusigSesssion/retained_session (0.00s)
+    --- PASS: TestMusigSesssion/invalid_signature_cleanup (0.01s)
+    --- PASS: TestMusigSesssion/no_finalize_error (0.00s)
+=== CONT  TestCommitSigHtlcSigHashCustomOnly
+=== CONT  TestCommitSigHtlcSigHashRejected
+=== RUN   TestCommitSigHtlcSigHashRejected/sighash_default_without_the_feature
+=== PAUSE TestCommitSigHtlcSigHashRejected/sighash_default_without_the_feature
+=== RUN   TestCommitSigHtlcSigHashRejected/back_to_legacy_after_sighash_default
+=== PAUSE TestCommitSigHtlcSigHashRejected/back_to_legacy_after_sighash_default
+=== RUN   TestCommitSigHtlcSigHashRejected/unknown_sighash_type
+=== PAUSE TestCommitSigHtlcSigHashRejected/unknown_sighash_type
+=== RUN   TestCommitSigHtlcSigHashRejected/empty_record
+=== PAUSE TestCommitSigHtlcSigHashRejected/empty_record
+=== RUN   TestCommitSigHtlcSigHashRejected/record_too_long
+=== PAUSE TestCommitSigHtlcSigHashRejected/record_too_long
+=== CONT  TestSigHashDefaultCommitSigRetransmitted
+--- PASS: TestComputeViewSigHashMode (0.72s)
+--- PASS: TestChannelUnsignedAckedFailure (1.95s)
+=== CONT  TestScaleNumConfsKnownValues
+=== RUN   TestScaleNumConfsKnownValues/zero_amounts
+=== RUN   TestScaleNumConfsKnownValues/tiny_channel
+=== RUN   TestScaleNumConfsKnownValues/small_channel_no_push
+=== RUN   TestScaleNumConfsKnownValues/half_max_channel_no_push
+=== RUN   TestScaleNumConfsKnownValues/max_channel_no_push
+=== RUN   TestScaleNumConfsKnownValues/wumbo_channel
+=== RUN   TestScaleNumConfsKnownValues/small_channel_with_push
+=== RUN   TestScaleNumConfsKnownValues/medium_channel_with_significant_push
+--- PASS: TestScaleNumConfsKnownValues (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/zero_amounts (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/tiny_channel (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/small_channel_no_push (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/half_max_channel_no_push (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/max_channel_no_push (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/wumbo_channel (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/small_channel_with_push (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/medium_channel_with_significant_push (0.00s)
+=== CONT  TestCommitSigStatesHtlcSigHash
+--- PASS: TestCommitSigHtlcSigHashCustomOnly (1.44s)
+=== CONT  TestCloseConfsForCapacity
+    confscale_test.go:324: [rapid] OK, passed 100 tests (302.153µs)
+--- PASS: TestCloseConfsForCapacity (0.00s)
+=== CONT  TestFundingConfsForAmounts
+    confscale_test.go:293: [rapid] OK, passed 100 tests (294.161µs)
+--- PASS: TestFundingConfsForAmounts (0.00s)
+=== CONT  TestChannelFeeRateFloor
+--- PASS: TestSigHashDefaultCommitSigRetransmitted (1.40s)
+=== CONT  TestFeeUpdateRejectBelowFloor
+--- PASS: TestFeeUpdateRejectBelowFloor (0.57s)
+=== CONT  TestCoopCloseBalance
+    close_test.go:127: [rapid] OK, passed 100 tests (5.743205ms)
+--- PASS: TestCoopCloseBalance (0.01s)
+=== CONT  TestScaleNumConfsProperties
+=== RUN   TestScaleNumConfsProperties/bounded_result
+    confscale_test.go:20: [rapid] OK, passed 100 tests (1.012569ms)
+=== RUN   TestScaleNumConfsProperties/monotonicity
+    confscale_test.go:51: [rapid] OK, passed 100 tests (951.227µs)
+=== RUN   TestScaleNumConfsProperties/wumbo_max_confs
+    confscale_test.go:91: [rapid] OK, passed 100 tests (1.690155ms)
+=== RUN   TestScaleNumConfsProperties/zero_gets_min
+=== RUN   TestScaleNumConfsProperties/determinism
+    confscale_test.go:128: [rapid] OK, passed 100 tests (470.896µs)
+=== RUN   TestScaleNumConfsProperties/push_amount_effect
+    confscale_test.go:164: [rapid] OK, passed 100 tests (1.441923ms)
+--- PASS: TestScaleNumConfsProperties (0.01s)
+    --- PASS: TestScaleNumConfsProperties/bounded_result (0.00s)
+    --- PASS: TestScaleNumConfsProperties/monotonicity (0.00s)
+    --- PASS: TestScaleNumConfsProperties/wumbo_max_confs (0.00s)
+    --- PASS: TestScaleNumConfsProperties/zero_gets_min (0.00s)
+    --- PASS: TestScaleNumConfsProperties/determinism (0.00s)
+    --- PASS: TestScaleNumConfsProperties/push_amount_effect (0.00s)
+=== CONT  TestIdealCommitFeeRate
+--- PASS: TestChannelFeeRateFloor (0.82s)
+=== CONT  TestSigHashDefaultResolutionSweepAmount
+=== CONT  TestChannelMaxFeeRate
+--- PASS: TestCommitSigStatesHtlcSigHash (1.68s)
+=== RUN   TestIdealCommitFeeRate/non-anchor-channel
+=== RUN   TestIdealCommitFeeRate/anchor-channel
+=== CONT  TestLegacyBreachRetributionUsesRevokedSigHash
+--- PASS: TestIdealCommitFeeRate (1.04s)
+    --- PASS: TestIdealCommitFeeRate/non-anchor-channel (0.00s)
+    --- PASS: TestIdealCommitFeeRate/anchor-channel (0.00s)
+--- PASS: TestSigHashDefaultResolutionSweepAmount (1.06s)
+=== CONT  TestReceiveRevocationWrongSecret/tweakless
+--- PASS: TestLegacyBreachRetributionUsesRevokedSigHash (0.51s)
+=== CONT  TestReceiveRevocationInvalidState/tweakless
+--- PASS: TestChannelMaxFeeRate (1.07s)
+=== CONT  TestReceiveRevocationWrongSecret/taproot
+=== CONT  TestReceiveRevocationInvalidState/taproot
+--- PASS: TestReceiveRevocationWrongSecret (0.00s)
+    --- PASS: TestReceiveRevocationWrongSecret/tweakless (0.78s)
+    --- PASS: TestReceiveRevocationWrongSecret/taproot (0.93s)
+=== CONT  TestReceiveRevocationInvalidState/taproot_no_next_point
+=== CONT  TestReceiveRevocationInvalidState/tweakless_no_next_point
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-simple_commitment_tx_with_no_HTLCs
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-simple_commitment_tx_with_no_HTLCs/simple_commitment_tx_with_no_HTLCs
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs/simple_commitment_tx_with_no_HTLCs
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage/commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+--- PASS: TestReceiveRevocationInvalidState (0.00s)
+    --- PASS: TestReceiveRevocationInvalidState/tweakless (1.14s)
+    --- PASS: TestReceiveRevocationInvalidState/taproot (1.15s)
+    --- PASS: TestReceiveRevocationInvalidState/tweakless_no_next_point (0.78s)
+    --- PASS: TestReceiveRevocationInvalidState/taproot_no_next_point (0.83s)
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_one_output_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_one_output_untrimmed_(minimum_dust_limit)/commitment_tx_with_one_output_untrimmed_(minimum_dust_limit)
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit)
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit)
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit)
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit)
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit)
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_seven_outputs_untrimmed
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_seven_outputs_untrimmed/commitment_tx_with_seven_outputs_untrimmed
+=== CONT  TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== RUN   TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs_and_single_anchor/simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_one_output_untrimmed_(minimum_feerate)/commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage/commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+--- PASS: TestNoopAddBelowReserve (21.44s)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs_and_single_anchor/simple_commitment_tx_with_no_HTLCs_and_single_anchor
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs/simple_commitment_tx_with_no_HTLCs
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage/commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_one_output_untrimmed_(minimum_feerate)/commitment_tx_with_one_output_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_two_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)
+=== CONT  TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== RUN   TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)
+=== CONT  TestVerifyConstraintsHtlcCapacity/minimum_equal_to_capacity
+=== CONT  TestVerifyConstraintsHtlcCapacity/zero_maximum_and_minimum
+=== CONT  TestVerifyConstraintsHtlcCapacity/minimum_above_capacity
+--- PASS: TestVerifyConstraintsHtlcCapacity (0.00s)
+    --- PASS: TestVerifyConstraintsHtlcCapacity/minimum_equal_to_capacity (0.00s)
+    --- PASS: TestVerifyConstraintsHtlcCapacity/zero_maximum_and_minimum (0.00s)
+    --- PASS: TestVerifyConstraintsHtlcCapacity/minimum_above_capacity (0.00s)
+=== CONT  TestVerifyConstraintsCsvDelay/zero
+=== CONT  TestVerifyConstraintsCsvDelay/max
+=== CONT  TestVerifyConstraintsCsvDelay/above_max
+=== CONT  TestVerifyConstraintsCsvDelay/one
+=== CONT  TestValidateInitialBalances/only_initiator_above_reserve
+=== CONT  TestValidateInitialBalances/one_side_above_initiator_reserve
+=== CONT  TestValidateInitialBalances/zero_reserve_without_balance
+=== CONT  TestValidateInitialBalances/zero_reserve_with_balance
+=== CONT  TestValidateInitialBalances/one_satoshi_above_reserve
+=== CONT  TestValidateInitialBalances/both_exactly_at_reserve
+=== CONT  TestValidateInitialBalances/dead_channel_above_reserve
+=== CONT  TestValidateInitialBalances/both_below_reserve
+=== CONT  TestValidateInitialBalances/spec_rejects_one-sided
+=== CONT  TestValidateInitialBalances/both_above_accept_reserve
+=== CONT  TestValidateInitialBalances/both_above_reserve
+=== CONT  TestValidateInitialBalances/only_fundee_above_reserve
+--- PASS: TestValidateInitialBalances (0.00s)
+    --- PASS: TestValidateInitialBalances/only_initiator_above_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/one_side_above_initiator_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/zero_reserve_without_balance (0.00s)
+    --- PASS: TestValidateInitialBalances/zero_reserve_with_balance (0.00s)
+    --- PASS: TestValidateInitialBalances/one_satoshi_above_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/both_exactly_at_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/dead_channel_above_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/both_below_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/spec_rejects_one-sided (0.00s)
+    --- PASS: TestValidateInitialBalances/both_above_accept_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/both_above_reserve (0.00s)
+    --- PASS: TestValidateInitialBalances/only_fundee_above_reserve (0.00s)
+=== CONT  TestAuxSigCount/one_signature_per_htlc
+--- PASS: TestVerifyConstraintsCsvDelay (0.00s)
+    --- PASS: TestVerifyConstraintsCsvDelay/zero (0.00s)
+    --- PASS: TestVerifyConstraintsCsvDelay/max (0.00s)
+    --- PASS: TestVerifyConstraintsCsvDelay/above_max (0.00s)
+    --- PASS: TestVerifyConstraintsCsvDelay/one (0.00s)
+=== CONT  TestAuxSigCount/more_signatures_than_htlcs
+=== CONT  TestAuxSigCount/dust_htlc_signed_anyway
+=== CONT  TestAuxSigCount/dust_htlc_gets_no_signature
+--- PASS: TestCommitmentAndHTLCTransactions (0.02s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-simple_commitment_tx_with_no_HTLCs (1.11s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-simple_commitment_tx_with_no_HTLCs/simple_commitment_tx_with_no_HTLCs (1.11s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs (0.95s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs/simple_commitment_tx_with_no_HTLCs (0.95s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage (1.18s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage/commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage (1.18s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_one_output_untrimmed_(minimum_dust_limit) (1.22s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_one_output_untrimmed_(minimum_dust_limit)/commitment_tx_with_one_output_untrimmed_(minimum_dust_limit) (1.22s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit) (1.26s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_two_outputs_untrimmed_(minimum_dust_limit) (1.25s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit) (1.12s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_three_outputs_untrimmed_(minimum_dust_limit) (1.12s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit) (1.10s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_four_outputs_untrimmed_(minimum_dust_limit) (1.10s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_seven_outputs_untrimmed (1.29s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_seven_outputs_untrimmed/commitment_tx_with_seven_outputs_untrimmed (1.29s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit) (1.42s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit)/commitment_tx_with_six_outputs_untrimmed_(minimum_dust_limit) (1.42s)
+    --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs_and_single_anchor (1.06s)
+        --- PASS: TestCommitmentAndHTLCTransactions/zero_fee_htlc_tx-simple_commitment_tx_with_no_HTLCs_and_single_anchor/simple_commitment_tx_with_no_HTLCs_and_single_anchor (1.06s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate) (1.19s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_three_outputs_untrimmed_(maximum_feerate) (1.19s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_one_output_untrimmed_(minimum_feerate) (1.24s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_one_output_untrimmed_(minimum_feerate)/commitment_tx_with_one_output_untrimmed_(minimum_feerate) (1.24s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage (1.14s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage/commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage (1.14s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate) (0.83s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_two_outputs_untrimmed_(minimum_feerate) (0.83s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate) (0.82s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_four_outputs_untrimmed_(maximum_feerate) (0.82s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate) (0.76s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_three_outputs_untrimmed_(minimum_feerate) (0.76s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate) (0.87s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_four_outputs_untrimmed_(minimum_feerate) (0.87s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate) (0.92s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_two_outputs_untrimmed_(minimum_feerate) (0.92s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate) (1.01s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_six_outputs_untrimmed_(maximum_feerate) (1.01s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate) (1.05s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_six_outputs_untrimmed_(minimum_feerate) (1.05s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate) (1.13s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate) (1.13s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs_and_single_anchor (1.10s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs_and_single_anchor/simple_commitment_tx_with_no_HTLCs_and_single_anchor (1.10s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs (1.22s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-simple_commitment_tx_with_no_HTLCs/simple_commitment_tx_with_no_HTLCs (1.22s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage (1.26s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage/commitment_tx_with_3_htlc_outputs,_2_offered_having_the_same_amount_and_preimage (1.26s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_one_output_untrimmed_(minimum_feerate) (1.20s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_one_output_untrimmed_(minimum_feerate)/commitment_tx_with_one_output_untrimmed_(minimum_feerate) (1.20s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(maximum_feerate) (1.16s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_two_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_two_outputs_untrimmed_(maximum_feerate) (1.16s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate) (1.07s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_five_outputs_untrimmed_(maximum_feerate) (1.07s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate) (1.04s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_five_outputs_untrimmed_(maximum_feerate) (1.04s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate) (1.07s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_three_outputs_untrimmed_(maximum_feerate) (1.07s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate) (1.06s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_three_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_three_outputs_untrimmed_(minimum_feerate) (1.06s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate) (1.21s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_four_outputs_untrimmed_(maximum_feerate) (1.21s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate) (1.19s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_four_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_four_outputs_untrimmed_(minimum_feerate) (1.19s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate) (1.11s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_six_outputs_untrimmed_(maximum_feerate) (1.11s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate) (1.11s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_five_outputs_untrimmed_(minimum_feerate) (1.11s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate) (1.29s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_six_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_six_outputs_untrimmed_(minimum_feerate) (1.29s)
+    --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate) (1.28s)
+        --- PASS: TestCommitmentAndHTLCTransactions/anchors-commitment_tx_with_five_outputs_untrimmed_(minimum_feerate)/commitment_tx_with_five_outputs_untrimmed_(minimum_feerate) (1.28s)
+    --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate) (1.40s)
+        --- PASS: TestCommitmentAndHTLCTransactions/legacy-commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate)/commitment_tx_with_seven_outputs_untrimmed_(maximum_feerate) (1.40s)
+=== CONT  TestAuxSigCount/one_signature_withheld
+=== CONT  TestAuxSigCount/all_signatures_withheld
+=== CONT  TestRevokeAndAckTaprootLocalNonces/legacy_nonce_type_only_populates_LocalNonce
+=== CONT  TestRevokeAndAckTaprootLocalNonces/error_when_both_fields_missing
+=== CONT  TestRevokeAndAckTaprootLocalNonces/error_when_LocalNonces_map_is_empty
+--- PASS: TestAuxSigCount (0.00s)
+    --- PASS: TestAuxSigCount/one_signature_per_htlc (1.00s)
+    --- PASS: TestAuxSigCount/more_signatures_than_htlcs (0.81s)
+    --- PASS: TestAuxSigCount/dust_htlc_signed_anyway (0.76s)
+    --- PASS: TestAuxSigCount/dust_htlc_gets_no_signature (0.72s)
+    --- PASS: TestAuxSigCount/one_signature_withheld (0.74s)
+    --- PASS: TestAuxSigCount/all_signatures_withheld (0.53s)
+=== CONT  TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonce_field_(legacy_peer)
+=== CONT  TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonces_field
+=== CONT  TestRevokeAndAckTaprootLocalNonces/extracted_nonce_from_legacy_field
+=== CONT  TestSigHashUpgradeWithPendingCommitSig/htlc_above_both_dust_limits
+=== CONT  TestSigHashUpgradeWithPendingCommitSig/htlc_between_the_dust_limits
+=== CONT  TestCommitSigHtlcSigHashRejected/sighash_default_without_the_feature
+--- PASS: TestRevokeAndAckTaprootLocalNonces (0.00s)
+    --- PASS: TestRevokeAndAckTaprootLocalNonces/legacy_nonce_type_only_populates_LocalNonce (0.64s)
+    --- PASS: TestRevokeAndAckTaprootLocalNonces/error_when_both_fields_missing (0.62s)
+    --- PASS: TestRevokeAndAckTaprootLocalNonces/error_when_LocalNonces_map_is_empty (0.60s)
+    --- PASS: TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonce_field_(legacy_peer) (0.75s)
+    --- PASS: TestRevokeAndAckTaprootLocalNonces/receive_with_only_LocalNonces_field (0.66s)
+    --- PASS: TestRevokeAndAckTaprootLocalNonces/extracted_nonce_from_legacy_field (0.66s)
+=== CONT  TestCommitSigHtlcSigHashRejected/empty_record
+=== CONT  TestCommitSigHtlcSigHashRejected/record_too_long
+=== CONT  TestCommitSigHtlcSigHashRejected/unknown_sighash_type
+=== CONT  TestCommitSigHtlcSigHashRejected/back_to_legacy_after_sighash_default
+--- PASS: TestSigHashUpgradeWithPendingCommitSig (0.00s)
+    --- PASS: TestSigHashUpgradeWithPendingCommitSig/htlc_above_both_dust_limits (1.95s)
+    --- PASS: TestSigHashUpgradeWithPendingCommitSig/htlc_between_the_dust_limits (1.96s)
+--- PASS: TestCommitSigHtlcSigHashRejected (0.00s)
+    --- PASS: TestCommitSigHtlcSigHashRejected/sighash_default_without_the_feature (0.89s)
+    --- PASS: TestCommitSigHtlcSigHashRejected/empty_record (1.50s)
+    --- PASS: TestCommitSigHtlcSigHashRejected/record_too_long (1.52s)
+    --- PASS: TestCommitSigHtlcSigHashRejected/unknown_sighash_type (1.72s)
+    --- PASS: TestCommitSigHtlcSigHashRejected/back_to_legacy_after_sighash_default (1.60s)
+PASS
+ok  	github.com/novamailinc/ant/lnwallet	86.324s
+
+Finished UTC: 2026-12-11 16:06:10
+Exit code: 0
+Duration seconds: 101

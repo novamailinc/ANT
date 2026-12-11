@@ -1,0 +1,13 @@
+=== ./kvdb ===
+Started UTC: 2026-12-11 17:50:02
+# ./kvdb
+main module (github.com/novamailinc/ant) does not contain package github.com/novamailinc/ant/kvdb
+FAIL	./kvdb [setup failed]
+FAIL
+
+Finished UTC: 2026-12-11 17:50:05
+Exit code: 1
+Duration seconds: 3
+PASS count: 0
+FAIL count: 0
+SKIP count: 0

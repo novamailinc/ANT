@@ -1,0 +1,2128 @@
+=== STEP 16: go test boat12 ===
+Started UTC: 2026-12-11 16:07:00
+Command: go test -count=1 -v ./boat12/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/17_test_boat12.log
+
+=== RUN   TestBech32FormatStringVectors
+=== PAUSE TestBech32FormatStringVectors
+=== RUN   TestBech32RoundTrip
+=== PAUSE TestBech32RoundTrip
+=== RUN   TestBech32DecodeErrors
+=== PAUSE TestBech32DecodeErrors
+=== RUN   TestStripContinuation
+=== PAUSE TestStripContinuation
+=== RUN   TestDecodeContinuationAnywhere
+=== PAUSE TestDecodeContinuationAnywhere
+=== RUN   TestEncodeUnknownHRP
+=== PAUSE TestEncodeUnknownHRP
+=== RUN   TestDecodeUnknownHRP
+=== PAUSE TestDecodeUnknownHRP
+=== RUN   TestDecodeUnprintableCharacter
+=== PAUSE TestDecodeUnprintableCharacter
+=== RUN   TestDecodeAcceptsAboveWriterLimit
+=== PAUSE TestDecodeAcceptsAboveWriterLimit
+=== RUN   TestDecodeWrappedMaxPayload
+=== PAUSE TestDecodeWrappedMaxPayload
+=== RUN   TestHRPLenMatchesBudget
+=== PAUSE TestHRPLenMatchesBudget
+=== RUN   TestEncodePayloadSize
+=== PAUSE TestEncodePayloadSize
+=== RUN   TestDecodeUppercase
+=== PAUSE TestDecodeUppercase
+=== RUN   TestPropertyBech32RoundTrip
+=== PAUSE TestPropertyBech32RoundTrip
+=== RUN   TestDecodeRejectsNonMinimalFeatures
+=== PAUSE TestDecodeRejectsNonMinimalFeatures
+=== RUN   TestEncodeWritesMinimalFeatures
+=== PAUSE TestEncodeWritesMinimalFeatures
+=== RUN   TestDecodeRejectsNonMinimalAmount
+=== PAUSE TestDecodeRejectsNonMinimalAmount
+=== RUN   TestUnknownOddTLVRoundTripByteExact
+=== PAUSE TestUnknownOddTLVRoundTripByteExact
+=== RUN   TestInvoiceErrorRoundTrip
+=== PAUSE TestInvoiceErrorRoundTrip
+=== RUN   TestInvoiceErrorRoundTripWithUnknown
+=== PAUSE TestInvoiceErrorRoundTripWithUnknown
+=== RUN   TestInvoiceErrorEncodeValidates
+=== PAUSE TestInvoiceErrorEncodeValidates
+=== RUN   TestDecodeInvoiceError
+=== PAUSE TestDecodeInvoiceError
+=== RUN   TestValidateInvoiceErrorRead
+=== PAUSE TestValidateInvoiceErrorRead
+=== RUN   TestInvoiceRequestRoundTrip
+=== PAUSE TestInvoiceRequestRoundTrip
+=== RUN   TestNewInvoiceRequestFromOffer
+=== PAUSE TestNewInvoiceRequestFromOffer
+=== RUN   TestNewInvoiceRequestFromOfferMirrorsUnknownFields
+=== PAUSE TestNewInvoiceRequestFromOfferMirrorsUnknownFields
+=== RUN   TestDecodeInvoiceRequestString
+=== PAUSE TestDecodeInvoiceRequestString
+=== RUN   TestEncodeSignedInvalid
+=== PAUSE TestEncodeSignedInvalid
+=== RUN   TestEncodeSignedUnsigned
+=== PAUSE TestEncodeSignedUnsigned
+=== RUN   TestEncodeSignedInvalidSignature
+=== PAUSE TestEncodeSignedInvalidSignature
+=== RUN   TestEncodeInvoiceRequestString
+=== PAUSE TestEncodeInvoiceRequestString
+=== RUN   TestDecodeInvoiceStringUnvalidated
+=== PAUSE TestDecodeInvoiceStringUnvalidated
+=== RUN   TestUsableFallbackAddresses
+=== PAUSE TestUsableFallbackAddresses
+=== RUN   TestUsablePaths
+=== PAUSE TestUsablePaths
+=== RUN   TestInvoiceRoundTripPreservesAllTypes
+=== PAUSE TestInvoiceRoundTripPreservesAllTypes
+=== RUN   TestDecodeInvoiceRejectsTruncated
+=== PAUSE TestDecodeInvoiceRejectsTruncated
+=== RUN   TestNewInvoiceFromRequest
+=== PAUSE TestNewInvoiceFromRequest
+=== RUN   TestNewInvoiceFromRequestMirrorsUnknownFields
+=== PAUSE TestNewInvoiceFromRequestMirrorsUnknownFields
+=== RUN   TestInvoiceEncodeValidationGate
+=== PAUSE TestInvoiceEncodeValidationGate
+=== RUN   TestInvoiceStringRoundTrip
+=== PAUSE TestInvoiceStringRoundTrip
+=== RUN   TestEncodeInvoiceStringInvalid
+=== PAUSE TestEncodeInvoiceStringInvalid
+=== RUN   TestEncodeInvoiceStringUnsigned
+=== PAUSE TestEncodeInvoiceStringUnsigned
+=== RUN   TestEncodeInvoiceStringInvalidSignature
+=== PAUSE TestEncodeInvoiceStringInvalidSignature
+=== RUN   TestDecodeInvoiceStringExpiry
+=== PAUSE TestDecodeInvoiceStringExpiry
+=== RUN   TestDecodeInvoiceStringInvalid
+=== PAUSE TestDecodeInvoiceStringInvalid
+=== RUN   TestMerkleRootVectors
+=== PAUSE TestMerkleRootVectors
+=== RUN   TestLeafHash
+=== PAUSE TestLeafHash
+=== RUN   TestNonceHash
+=== PAUSE TestNonceHash
+=== RUN   TestBranchHash
+=== PAUSE TestBranchHash
+=== RUN   TestMerkleVectorIntermediateHashes
+=== PAUSE TestMerkleVectorIntermediateHashes
+=== RUN   TestPropertyMerkleOrderSensitivity
+=== PAUSE TestPropertyMerkleOrderSensitivity
+=== RUN   TestMerkleRootEmptyInput
+=== PAUSE TestMerkleRootEmptyInput
+=== RUN   TestMerkleRootUnsortedInput
+=== PAUSE TestMerkleRootUnsortedInput
+=== RUN   TestSignableTLVsFilteringBoundaries
+=== PAUSE TestSignableTLVsFilteringBoundaries
+=== RUN   TestOfferHashMatchesOfferEncoding
+=== PAUSE TestOfferHashMatchesOfferEncoding
+=== RUN   TestOfferHashCoversUnknownOfferRangeTLVs
+=== PAUSE TestOfferHashCoversUnknownOfferRangeTLVs
+=== RUN   TestOfferHashSkipsFieldsOutsideTheOfferRange
+=== PAUSE TestOfferHashSkipsFieldsOutsideTheOfferRange
+=== RUN   TestOfferHashMatchesCoreAETHER
+=== PAUSE TestOfferHashMatchesCoreAETHER
+=== RUN   TestOfferHashWithoutPaths
+=== PAUSE TestOfferHashWithoutPaths
+=== RUN   TestInvoiceRequestHash
+=== PAUSE TestInvoiceRequestHash
+=== RUN   TestOfferRoundTrip
+=== PAUSE TestOfferRoundTrip
+=== RUN   TestDecodeOversizedRecord
+=== PAUSE TestDecodeOversizedRecord
+=== RUN   TestDecodeMinimalOfferString
+=== PAUSE TestDecodeMinimalOfferString
+=== RUN   TestDecodeOfferString
+=== PAUSE TestDecodeOfferString
+=== RUN   TestDecodeOfferStringInvalid
+=== PAUSE TestDecodeOfferStringInvalid
+=== RUN   TestOfferStringRoundTrip
+=== PAUSE TestOfferStringRoundTrip
+=== RUN   TestOfferPaymentFlow
+=== PAUSE TestOfferPaymentFlow
+=== RUN   TestOfferlessPaymentFlow
+=== PAUSE TestOfferlessPaymentFlow
+=== RUN   TestSignatureVerifyVector
+=== PAUSE TestSignatureVerifyVector
+=== RUN   TestVerifyInvoiceRequestVector
+=== PAUSE TestVerifyInvoiceRequestVector
+=== RUN   TestSignatureVerifyRejectsTampering
+=== PAUSE TestSignatureVerifyRejectsTampering
+=== RUN   TestNilKeyGuards
+=== PAUSE TestNilKeyGuards
+=== RUN   TestVerifyInvoiceDirect
+=== PAUSE TestVerifyInvoiceDirect
+=== RUN   TestVerifyInvoiceRequestDirect
+=== PAUSE TestVerifyInvoiceRequestDirect
+=== RUN   TestInvoiceSigningRoot
+=== PAUSE TestInvoiceSigningRoot
+=== RUN   TestDecodeChainsRecord
+=== PAUSE TestDecodeChainsRecord
+=== RUN   TestChainsRecordRoundTrip
+=== PAUSE TestChainsRecordRoundTrip
+=== RUN   TestFallbackAddressesRoundTrip
+=== PAUSE TestFallbackAddressesRoundTrip
+=== RUN   TestBlindedPayInfosRoundTrip
+=== PAUSE TestBlindedPayInfosRoundTrip
+=== RUN   TestDecodeBlindedPayInfosRejectsTruncated
+=== PAUSE TestDecodeBlindedPayInfosRejectsTruncated
+=== RUN   TestEncodeFallbackAddrsRejectsOversize
+=== PAUSE TestEncodeFallbackAddrsRejectsOversize
+=== RUN   TestDecodeFallbackAddrsRejectsTruncated
+=== PAUSE TestDecodeFallbackAddrsRejectsTruncated
+=== RUN   TestValidateOfferWrite
+=== PAUSE TestValidateOfferWrite
+=== RUN   TestValidateOfferRead
+=== PAUSE TestValidateOfferRead
+=== RUN   TestValidateInvoiceRequestRead
+=== PAUSE TestValidateInvoiceRequestRead
+=== RUN   TestValidateReadRejectsBadSignature
+=== PAUSE TestValidateReadRejectsBadSignature
+=== RUN   TestValidateInvoiceNodeID
+=== PAUSE TestValidateInvoiceNodeID
+=== RUN   TestValidateInvoiceForPayment
+=== PAUSE TestValidateInvoiceForPayment
+=== RUN   TestValidateInvoiceRequestWrite
+=== PAUSE TestValidateInvoiceRequestWrite
+=== RUN   TestValidateInvoiceRequestWriteAmountConstraints
+=== PAUSE TestValidateInvoiceRequestWriteAmountConstraints
+=== RUN   TestValidateInvoiceRequestWriteChainConstraints
+=== PAUSE TestValidateInvoiceRequestWriteChainConstraints
+=== RUN   TestValidateInvoiceRequestReadSentinels
+=== PAUSE TestValidateInvoiceRequestReadSentinels
+=== RUN   TestValidateInvoiceRequestReadAmountBelowExpected
+=== PAUSE TestValidateInvoiceRequestReadAmountBelowExpected
+=== RUN   TestValidateInvoiceRequestAmountOverflow
+=== PAUSE TestValidateInvoiceRequestAmountOverflow
+=== RUN   TestValidateInvoiceAmountOverflow
+=== PAUSE TestValidateInvoiceAmountOverflow
+=== RUN   TestValidateInvoiceRequestReadChain
+=== PAUSE TestValidateInvoiceRequestReadChain
+=== RUN   TestCheckBip353Name
+=== PAUSE TestCheckBip353Name
+=== RUN   TestValidateInvoiceRead
+=== PAUSE TestValidateInvoiceRead
+=== RUN   TestValidateInvoiceReadSignatureRange
+=== PAUSE TestValidateInvoiceReadSignatureRange
+=== RUN   TestValidateInvoiceExpiry
+=== PAUSE TestValidateInvoiceExpiry
+=== RUN   TestValidateInvoiceAgainstRequest
+=== PAUSE TestValidateInvoiceAgainstRequest
+=== RUN   TestValidateInvoiceAgainstRequestAmountMirror
+=== PAUSE TestValidateInvoiceAgainstRequestAmountMirror
+=== RUN   TestValidateInvoiceAgainstRequestOfferAmount
+=== PAUSE TestValidateInvoiceAgainstRequestOfferAmount
+=== RUN   TestValidateInvoiceWrite
+=== PAUSE TestValidateInvoiceWrite
+=== RUN   TestValidateFeaturesKnownBits
+=== PAUSE TestValidateFeaturesKnownBits
+=== RUN   TestValidateInvoiceWriteRejectsNilPubkeys
+=== PAUSE TestValidateInvoiceWriteRejectsNilPubkeys
+=== RUN   TestValidateInvoiceErrorWrite
+=== PAUSE TestValidateInvoiceErrorWrite
+=== RUN   TestBoatTextFields
+=== PAUSE TestBoatTextFields
+=== RUN   TestValidateOfferReadVectors
+=== PAUSE TestValidateOfferReadVectors
+=== RUN   TestBoatTextUnassigned
+=== PAUSE TestBoatTextUnassigned
+=== CONT  TestBech32FormatStringVectors
+=== CONT  TestOfferHashCoversUnknownOfferRangeTLVs
+=== RUN   TestBech32FormatStringVectors/A_complete_string_is_valid
+=== PAUSE TestBech32FormatStringVectors/A_complete_string_is_valid
+=== RUN   TestBech32FormatStringVectors/Uppercase_is_valid
+=== PAUSE TestBech32FormatStringVectors/Uppercase_is_valid
+=== RUN   TestBech32FormatStringVectors/+_can_join_anywhere
+=== PAUSE TestBech32FormatStringVectors/+_can_join_anywhere
+=== RUN   TestBech32FormatStringVectors/Multiple_+_can_join
+=== PAUSE TestBech32FormatStringVectors/Multiple_+_can_join
+=== RUN   TestBech32FormatStringVectors/+_can_be_followed_by_whitespace
+=== PAUSE TestBech32FormatStringVectors/+_can_be_followed_by_whitespace
+=== RUN   TestBech32FormatStringVectors/+_can_be_followed_by_whitespace,_UPPERCASE
+=== PAUSE TestBech32FormatStringVectors/+_can_be_followed_by_whitespace,_UPPERCASE
+=== RUN   TestBech32FormatStringVectors/Mixed_case_is_invalid
+=== PAUSE TestBech32FormatStringVectors/Mixed_case_is_invalid
+=== RUN   TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters
+=== PAUSE TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters
+=== RUN   TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#01
+=== PAUSE TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#01
+=== RUN   TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#02
+=== PAUSE TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#02
+=== RUN   TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#03
+=== PAUSE TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#03
+=== RUN   TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#04
+=== PAUSE TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#04
+=== CONT  TestBech32FormatStringVectors/A_complete_string_is_valid
+=== CONT  TestOfferHashMatchesOfferEncoding
+=== CONT  TestValidateOfferRead
+=== CONT  TestVerifyInvoiceRequestVector
+=== RUN   TestValidateOfferRead/happy_path_on_bitcoin_mainnet
+=== PAUSE TestValidateOfferRead/happy_path_on_bitcoin_mainnet
+=== RUN   TestValidateOfferRead/present-but-nil_offer_issuer_id
+=== PAUSE TestValidateOfferRead/present-but-nil_offer_issuer_id
+=== RUN   TestValidateOfferRead/out-of-range_TLV_in_decoded_extras
+=== PAUSE TestValidateOfferRead/out-of-range_TLV_in_decoded_extras
+=== RUN   TestValidateOfferRead/unknown_even_TLV_type_in_range_rejected
+=== PAUSE TestValidateOfferRead/unknown_even_TLV_type_in_range_rejected
+=== RUN   TestValidateOfferRead/unknown_even_feature_bit_rejected
+=== PAUSE TestValidateOfferRead/unknown_even_feature_bit_rejected
+=== RUN   TestValidateOfferRead/unknown_odd_feature_bit_ignored
+=== PAUSE TestValidateOfferRead/unknown_odd_feature_bit_ignored
+=== RUN   TestValidateOfferRead/non-bitcoin_chain_rejected_when_offer_chains_absent
+=== PAUSE TestValidateOfferRead/non-bitcoin_chain_rejected_when_offer_chains_absent
+=== RUN   TestValidateOfferRead/explicit_chain_list_missing_active_chain
+=== PAUSE TestValidateOfferRead/explicit_chain_list_missing_active_chain
+=== RUN   TestValidateOfferRead/empty_offer_chains_list
+=== PAUSE TestValidateOfferRead/empty_offer_chains_list
+=== RUN   TestValidateOfferRead/amount_without_description
+=== PAUSE TestValidateOfferRead/amount_without_description
+=== RUN   TestValidateOfferRead/currency_without_amount
+=== PAUSE TestValidateOfferRead/currency_without_amount
+=== RUN   TestValidateOfferRead/zero_amount_with_description
+=== PAUSE TestValidateOfferRead/zero_amount_with_description
+=== RUN   TestValidateOfferRead/missing_issuer_and_paths
+=== PAUSE TestValidateOfferRead/missing_issuer_and_paths
+=== RUN   TestValidateOfferRead/blinded_path_with_zero_hops
+=== PAUSE TestValidateOfferRead/blinded_path_with_zero_hops
+=== RUN   TestValidateOfferRead/expired_offer
+=== PAUSE TestValidateOfferRead/expired_offer
+=== RUN   TestValidateOfferRead/currency_wrong_length
+=== PAUSE TestValidateOfferRead/currency_wrong_length
+=== RUN   TestValidateOfferRead/TLV_type_boundary_0_-_out_of_range
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_0_-_out_of_range
+=== RUN   TestValidateOfferRead/TLV_type_boundary_1_-_valid_and_ignored_(odd)
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_1_-_valid_and_ignored_(odd)
+=== RUN   TestValidateOfferRead/TLV_type_boundary_79_-_valid_and_ignored_(odd)
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_79_-_valid_and_ignored_(odd)
+=== RUN   TestValidateOfferRead/TLV_type_boundary_80_-_out_of_range
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_80_-_out_of_range
+=== RUN   TestValidateOfferRead/TLV_type_boundary_999999999_-_out_of_range
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_999999999_-_out_of_range
+=== RUN   TestValidateOfferRead/TLV_type_boundary_1000000000_-_even_and_rejected
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_1000000000_-_even_and_rejected
+=== RUN   TestValidateOfferRead/TLV_type_boundary_1000000001_-_valid_and_ignored_(odd)
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_1000000001_-_valid_and_ignored_(odd)
+=== RUN   TestValidateOfferRead/TLV_type_boundary_1999999999_-_valid_and_ignored_(odd)
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_1999999999_-_valid_and_ignored_(odd)
+=== RUN   TestValidateOfferRead/TLV_type_boundary_2000000000_-_out_of_range
+=== PAUSE TestValidateOfferRead/TLV_type_boundary_2000000000_-_out_of_range
+=== RUN   TestValidateOfferRead/invalid_UTF-8_in_description
+=== PAUSE TestValidateOfferRead/invalid_UTF-8_in_description
+=== RUN   TestValidateOfferRead/invalid_UTF-8_in_issuer
+=== PAUSE TestValidateOfferRead/invalid_UTF-8_in_issuer
+=== RUN   TestValidateOfferRead/quantity_max_=_0_(unlimited)
+=== PAUSE TestValidateOfferRead/quantity_max_=_0_(unlimited)
+=== RUN   TestValidateOfferRead/quantity_max_>_0_(e.g._5)
+=== PAUSE TestValidateOfferRead/quantity_max_>_0_(e.g._5)
+=== RUN   TestValidateOfferRead/now_==_expiry_boundary_(valid)
+=== PAUSE TestValidateOfferRead/now_==_expiry_boundary_(valid)
+=== RUN   TestValidateOfferRead/unexpired_offer_(future_expiry)
+=== PAUSE TestValidateOfferRead/unexpired_offer_(future_expiry)
+=== RUN   TestValidateOfferRead/symmetric_explicit_bitcoin_chain_list_(inverted-default_invariant)
+=== PAUSE TestValidateOfferRead/symmetric_explicit_bitcoin_chain_list_(inverted-default_invariant)
+=== RUN   TestValidateOfferRead/multi-error_determinism_(sortedTypes_contract_returning_first_sorted_error)
+=== PAUSE TestValidateOfferRead/multi-error_determinism_(sortedTypes_contract_returning_first_sorted_error)
+=== RUN   TestValidateOfferRead/known_even_feature_bit_accepted
+=== PAUSE TestValidateOfferRead/known_even_feature_bit_accepted
+=== CONT  TestBoatTextUnassigned
+--- PASS: TestOfferHashMatchesOfferEncoding (0.01s)
+=== CONT  TestValidateOfferReadVectors
+=== RUN   TestValidateOfferReadVectors/Minimal_boat12_offer
+=== PAUSE TestValidateOfferReadVectors/Minimal_boat12_offer
+=== RUN   TestValidateOfferReadVectors/with_description_(but_no_amount)
+=== PAUSE TestValidateOfferReadVectors/with_description_(but_no_amount)
+=== RUN   TestValidateOfferReadVectors/for_testnet
+=== PAUSE TestValidateOfferReadVectors/for_testnet
+=== RUN   TestValidateOfferReadVectors/for_bitcoin_(redundant)
+=== PAUSE TestValidateOfferReadVectors/for_bitcoin_(redundant)
+=== RUN   TestValidateOfferReadVectors/for_bitcoin_or_liquidv1
+=== PAUSE TestValidateOfferReadVectors/for_bitcoin_or_liquidv1
+=== RUN   TestValidateOfferReadVectors/with_metadata
+=== PAUSE TestValidateOfferReadVectors/with_metadata
+=== RUN   TestValidateOfferReadVectors/with_amount
+=== PAUSE TestValidateOfferReadVectors/with_amount
+=== RUN   TestValidateOfferReadVectors/with_currency
+=== PAUSE TestValidateOfferReadVectors/with_currency
+=== RUN   TestValidateOfferReadVectors/with_expiry
+=== PAUSE TestValidateOfferReadVectors/with_expiry
+=== RUN   TestValidateOfferReadVectors/with_issuer
+=== PAUSE TestValidateOfferReadVectors/with_issuer
+=== RUN   TestValidateOfferReadVectors/with_quantity
+=== PAUSE TestValidateOfferReadVectors/with_quantity
+=== RUN   TestValidateOfferReadVectors/with_unlimited_(or_unknown)_quantity
+=== PAUSE TestValidateOfferReadVectors/with_unlimited_(or_unknown)_quantity
+=== RUN   TestValidateOfferReadVectors/with_single_quantity_(weird_but_valid)
+=== PAUSE TestValidateOfferReadVectors/with_single_quantity_(weird_but_valid)
+=== RUN   TestValidateOfferReadVectors/with_feature
+=== PAUSE TestValidateOfferReadVectors/with_feature
+=== RUN   TestValidateOfferReadVectors/with_blinded_path_via_Bob_(0x424242...),_path_key_020202...
+=== PAUSE TestValidateOfferReadVectors/with_blinded_path_via_Bob_(0x424242...),_path_key_020202...
+=== RUN   TestValidateOfferReadVectors/same,_with_blinded_path_first_node_id_using_sciddir
+=== PAUSE TestValidateOfferReadVectors/same,_with_blinded_path_first_node_id_using_sciddir
+=== RUN   TestValidateOfferReadVectors/with_no_issuer_id_and_blinded_path_via_Bob_(0x424242...),_path_key_020202...
+=== PAUSE TestValidateOfferReadVectors/with_no_issuer_id_and_blinded_path_via_Bob_(0x424242...),_path_key_020202...
+=== RUN   TestValidateOfferReadVectors/..._and_with_second_blinded_path_via_1x2x3_(direction_1),_path_key_020202...
+=== PAUSE TestValidateOfferReadVectors/..._and_with_second_blinded_path_via_1x2x3_(direction_1),_path_key_020202...
+=== RUN   TestValidateOfferReadVectors/unknown_odd_field
+=== PAUSE TestValidateOfferReadVectors/unknown_odd_field
+=== RUN   TestValidateOfferReadVectors/unknown_odd_experimental_field
+=== PAUSE TestValidateOfferReadVectors/unknown_odd_experimental_field
+=== RUN   TestValidateOfferReadVectors/Malformed:_fields_out_of_order
+=== PAUSE TestValidateOfferReadVectors/Malformed:_fields_out_of_order
+=== RUN   TestValidateOfferReadVectors/Malformed:_unknown_even_TLV_type_78
+=== PAUSE TestValidateOfferReadVectors/Malformed:_unknown_even_TLV_type_78
+=== RUN   TestValidateOfferReadVectors/Malformed:_empty
+=== PAUSE TestValidateOfferReadVectors/Malformed:_empty
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_at_type
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_at_type
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_in_length
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_in_length
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_after_length
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_after_length
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_in_description
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_in_description
+=== RUN   TestValidateOfferReadVectors/Malformed:_invalid_offer_chains_length
+=== PAUSE TestValidateOfferReadVectors/Malformed:_invalid_offer_chains_length
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_currency_UTF-8
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_currency_UTF-8
+=== RUN   TestValidateOfferReadVectors/Malformed:_invalid_currency_UTF-8
+=== PAUSE TestValidateOfferReadVectors/Malformed:_invalid_currency_UTF-8
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_description_UTF-8
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_description_UTF-8
+=== RUN   TestValidateOfferReadVectors/Malformed:_invalid_description_UTF-8
+=== PAUSE TestValidateOfferReadVectors/Malformed:_invalid_description_UTF-8
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_offer_paths
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_offer_paths
+=== RUN   TestValidateOfferReadVectors/Malformed:_zero_num_hops_in_blinded_path
+=== PAUSE TestValidateOfferReadVectors/Malformed:_zero_num_hops_in_blinded_path
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_onionmsg_hop_in_blinded_path
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_onionmsg_hop_in_blinded_path
+=== RUN   TestValidateOfferReadVectors/Malformed:_bad_first_node_id_in_blinded_path
+=== PAUSE TestValidateOfferReadVectors/Malformed:_bad_first_node_id_in_blinded_path
+=== RUN   TestValidateOfferReadVectors/Malformed:_bad_path_key_in_blinded_path
+=== PAUSE TestValidateOfferReadVectors/Malformed:_bad_path_key_in_blinded_path
+=== RUN   TestValidateOfferReadVectors/Malformed:_bad_blinded_node_id_in_onionmsg_hop
+=== PAUSE TestValidateOfferReadVectors/Malformed:_bad_blinded_node_id_in_onionmsg_hop
+=== RUN   TestValidateOfferReadVectors/Malformed:_truncated_issuer_UTF-8
+=== PAUSE TestValidateOfferReadVectors/Malformed:_truncated_issuer_UTF-8
+=== RUN   TestValidateOfferReadVectors/Malformed:_invalid_issuer_UTF-8
+=== PAUSE TestValidateOfferReadVectors/Malformed:_invalid_issuer_UTF-8
+=== RUN   TestValidateOfferReadVectors/Malformed:_invalid_offer_issuer_id
+=== PAUSE TestValidateOfferReadVectors/Malformed:_invalid_offer_issuer_id
+=== RUN   TestValidateOfferReadVectors/Contains_type_>=_80
+=== PAUSE TestValidateOfferReadVectors/Contains_type_>=_80
+=== RUN   TestValidateOfferReadVectors/Contains_type_>_1999999999
+=== PAUSE TestValidateOfferReadVectors/Contains_type_>_1999999999
+=== RUN   TestValidateOfferReadVectors/Contains_unknown_even_type_(1000000002)
+=== PAUSE TestValidateOfferReadVectors/Contains_unknown_even_type_(1000000002)
+=== RUN   TestValidateOfferReadVectors/Contains_unknown_feature_122
+=== PAUSE TestValidateOfferReadVectors/Contains_unknown_feature_122
+=== RUN   TestValidateOfferReadVectors/Missing_offer_description,_but_has_offer_amount
+=== PAUSE TestValidateOfferReadVectors/Missing_offer_description,_but_has_offer_amount
+=== RUN   TestValidateOfferReadVectors/Missing_offer_amount_with_offer_currency
+=== PAUSE TestValidateOfferReadVectors/Missing_offer_amount_with_offer_currency
+=== RUN   TestValidateOfferReadVectors/Invalid:_zero_offer_amount
+=== PAUSE TestValidateOfferReadVectors/Invalid:_zero_offer_amount
+=== RUN   TestValidateOfferReadVectors/Invalid:_zero_offer_amount_with_currency
+=== PAUSE TestValidateOfferReadVectors/Invalid:_zero_offer_amount_with_currency
+=== RUN   TestValidateOfferReadVectors/Missing_offer_issuer_id_and_no_offer_path
+=== PAUSE TestValidateOfferReadVectors/Missing_offer_issuer_id_and_no_offer_path
+=== RUN   TestValidateOfferReadVectors/Second_offer_path_is_empty
+=== PAUSE TestValidateOfferReadVectors/Second_offer_path_is_empty
+=== RUN   TestValidateOfferReadVectors/offer_chains_with_zero_entries
+=== PAUSE TestValidateOfferReadVectors/offer_chains_with_zero_entries
+=== RUN   TestValidateOfferReadVectors/Bech32_padding_exceeds_4-bit_limit
+=== PAUSE TestValidateOfferReadVectors/Bech32_padding_exceeds_4-bit_limit
+=== CONT  TestBoatTextFields
+=== RUN   TestBoatTextFields/offer
+=== PAUSE TestBoatTextFields/offer
+=== RUN   TestBoatTextFields/invoice_request
+=== PAUSE TestBoatTextFields/invoice_request
+=== RUN   TestBoatTextFields/invoice
+=== PAUSE TestBoatTextFields/invoice
+=== CONT  TestValidateInvoiceErrorWrite
+=== RUN   TestValidateInvoiceErrorWrite/missing_error
+=== PAUSE TestValidateInvoiceErrorWrite/missing_error
+=== RUN   TestValidateInvoiceErrorWrite/empty_error
+=== PAUSE TestValidateInvoiceErrorWrite/empty_error
+=== RUN   TestValidateInvoiceErrorWrite/non-utf8_error
+=== PAUSE TestValidateInvoiceErrorWrite/non-utf8_error
+=== RUN   TestValidateInvoiceErrorWrite/suggested_without_erroneous_field
+=== PAUSE TestValidateInvoiceErrorWrite/suggested_without_erroneous_field
+=== RUN   TestValidateInvoiceErrorWrite/erroneous_field_without_suggested_value
+=== PAUSE TestValidateInvoiceErrorWrite/erroneous_field_without_suggested_value
+=== RUN   TestValidateInvoiceErrorWrite/valid_with_all_fields
+=== PAUSE TestValidateInvoiceErrorWrite/valid_with_all_fields
+=== CONT  TestValidateInvoiceWriteRejectsNilPubkeys
+=== RUN   TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_payer_id
+=== PAUSE TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_payer_id
+=== RUN   TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_offer_issuer_id
+=== PAUSE TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_offer_issuer_id
+=== RUN   TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_node_id
+=== PAUSE TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_node_id
+=== CONT  TestValidateFeaturesKnownBits
+=== RUN   TestValidateFeaturesKnownBits/endpoint_features_(Role_1)
+=== PAUSE TestValidateFeaturesKnownBits/endpoint_features_(Role_1)
+=== RUN   TestValidateFeaturesKnownBits/routing_path_features_(Role_2)
+=== PAUSE TestValidateFeaturesKnownBits/routing_path_features_(Role_2)
+=== RUN   TestValidateFeaturesKnownBits/writer_side_ignores_features
+=== PAUSE TestValidateFeaturesKnownBits/writer_side_ignores_features
+=== CONT  TestValidateInvoiceWrite
+=== RUN   TestValidateInvoiceWrite/valid_baseline_invoice
+=== PAUSE TestValidateInvoiceWrite/valid_baseline_invoice
+=== RUN   TestValidateInvoiceWrite/missing_created_at
+=== PAUSE TestValidateInvoiceWrite/missing_created_at
+=== RUN   TestValidateInvoiceWrite/missing_amount
+=== PAUSE TestValidateInvoiceWrite/missing_amount
+=== RUN   TestValidateInvoiceWrite/missing_payment_hash
+=== PAUSE TestValidateInvoiceWrite/missing_payment_hash
+=== RUN   TestValidateInvoiceWrite/missing_node_id
+=== PAUSE TestValidateInvoiceWrite/missing_node_id
+=== RUN   TestValidateInvoiceWrite/missing_paths
+=== PAUSE TestValidateInvoiceWrite/missing_paths
+=== RUN   TestValidateInvoiceWrite/missing_blinded_pay
+=== PAUSE TestValidateInvoiceWrite/missing_blinded_pay
+=== RUN   TestValidateInvoiceWrite/present_non-nil_payer_id_and_matching_non-nil_offer_issuer_id
+=== PAUSE TestValidateInvoiceWrite/present_non-nil_payer_id_and_matching_non-nil_offer_issuer_id
+=== RUN   TestValidateInvoiceWrite/mismatched_node_id_and_offer_issuer_id
+=== PAUSE TestValidateInvoiceWrite/mismatched_node_id_and_offer_issuer_id
+=== RUN   TestValidateInvoiceWrite/zero_invoice_amount
+=== PAUSE TestValidateInvoiceWrite/zero_invoice_amount
+=== RUN   TestValidateInvoiceWrite/blinded_pay_info_mismatch
+=== PAUSE TestValidateInvoiceWrite/blinded_pay_info_mismatch
+=== RUN   TestValidateInvoiceWrite/empty_invoice_paths
+=== PAUSE TestValidateInvoiceWrite/empty_invoice_paths
+=== CONT  TestValidateInvoiceAgainstRequestOfferAmount
+=== RUN   TestValidateInvoiceAgainstRequestOfferAmount/at_offer_amount_passes
+=== PAUSE TestValidateInvoiceAgainstRequestOfferAmount/at_offer_amount_passes
+=== RUN   TestValidateInvoiceAgainstRequestOfferAmount/above_offer_amount_passes
+=== PAUSE TestValidateInvoiceAgainstRequestOfferAmount/above_offer_amount_passes
+=== RUN   TestValidateInvoiceAgainstRequestOfferAmount/below_offer_amount_rejected
+=== PAUSE TestValidateInvoiceAgainstRequestOfferAmount/below_offer_amount_rejected
+=== RUN   TestValidateInvoiceAgainstRequestOfferAmount/quantity_scales_the_bound
+=== PAUSE TestValidateInvoiceAgainstRequestOfferAmount/quantity_scales_the_bound
+=== RUN   TestValidateInvoiceAgainstRequestOfferAmount/offer_currency_bound_delegated
+=== PAUSE TestValidateInvoiceAgainstRequestOfferAmount/offer_currency_bound_delegated
+=== CONT  TestValidateInvoiceAgainstRequestAmountMirror
+--- PASS: TestValidateInvoiceAgainstRequestAmountMirror (0.00s)
+=== CONT  TestValidateInvoiceAgainstRequest
+=== RUN   TestValidateInvoiceAgainstRequest/matching_mirrored_fields
+=== PAUSE TestValidateInvoiceAgainstRequest/matching_mirrored_fields
+=== RUN   TestValidateInvoiceAgainstRequest/missing_mirrored_field
+=== PAUSE TestValidateInvoiceAgainstRequest/missing_mirrored_field
+=== RUN   TestValidateInvoiceAgainstRequest/extra_mirrored_field
+=== PAUSE TestValidateInvoiceAgainstRequest/extra_mirrored_field
+=== RUN   TestValidateInvoiceAgainstRequest/mismatched_field_data
+=== PAUSE TestValidateInvoiceAgainstRequest/mismatched_field_data
+=== RUN   TestValidateInvoiceAgainstRequest/equal_length_byte_difference
+=== PAUSE TestValidateInvoiceAgainstRequest/equal_length_byte_difference
+=== CONT  TestValidateInvoiceExpiry
+=== RUN   TestValidateInvoiceExpiry/missing_created_at
+=== PAUSE TestValidateInvoiceExpiry/missing_created_at
+=== RUN   TestValidateInvoiceExpiry/within_default_expiry
+=== PAUSE TestValidateInvoiceExpiry/within_default_expiry
+=== RUN   TestValidateInvoiceExpiry/at_default_expiry_boundary
+=== PAUSE TestValidateInvoiceExpiry/at_default_expiry_boundary
+=== RUN   TestValidateInvoiceExpiry/past_default_expiry
+=== PAUSE TestValidateInvoiceExpiry/past_default_expiry
+=== RUN   TestValidateInvoiceExpiry/within_explicit_expiry
+=== PAUSE TestValidateInvoiceExpiry/within_explicit_expiry
+=== RUN   TestValidateInvoiceExpiry/at_explicit_expiry_boundary
+=== PAUSE TestValidateInvoiceExpiry/at_explicit_expiry_boundary
+=== RUN   TestValidateInvoiceExpiry/past_explicit_expiry
+=== PAUSE TestValidateInvoiceExpiry/past_explicit_expiry
+=== RUN   TestValidateInvoiceExpiry/overflow_is_not_expired
+=== PAUSE TestValidateInvoiceExpiry/overflow_is_not_expired
+=== CONT  TestValidateInvoiceReadSignatureRange
+--- PASS: TestOfferHashCoversUnknownOfferRangeTLVs (0.08s)
+=== CONT  TestValidateInvoiceRead
+=== RUN   TestValidateInvoiceRead/missing_amount
+=== PAUSE TestValidateInvoiceRead/missing_amount
+=== RUN   TestValidateInvoiceRead/zero_amount
+=== PAUSE TestValidateInvoiceRead/zero_amount
+=== RUN   TestValidateInvoiceRead/missing_created_at
+=== PAUSE TestValidateInvoiceRead/missing_created_at
+=== RUN   TestValidateInvoiceRead/missing_payment_hash
+=== PAUSE TestValidateInvoiceRead/missing_payment_hash
+=== RUN   TestValidateInvoiceRead/missing_node_id
+=== PAUSE TestValidateInvoiceRead/missing_node_id
+=== RUN   TestValidateInvoiceRead/missing_paths
+=== PAUSE TestValidateInvoiceRead/missing_paths
+=== RUN   TestValidateInvoiceRead/missing_blinded_pay
+=== PAUSE TestValidateInvoiceRead/missing_blinded_pay
+=== RUN   TestValidateInvoiceRead/paths_count_exceeds_blinded_pay_count
+=== PAUSE TestValidateInvoiceRead/paths_count_exceeds_blinded_pay_count
+=== RUN   TestValidateInvoiceRead/unknown_odd_out-of-range_type_ignored
+=== PAUSE TestValidateInvoiceRead/unknown_odd_out-of-range_type_ignored
+=== RUN   TestValidateInvoiceRead/unknown_even_type
+=== PAUSE TestValidateInvoiceRead/unknown_even_type
+=== RUN   TestValidateInvoiceRead/node_id_does_not_match_offer_issuer_id
+=== PAUSE TestValidateInvoiceRead/node_id_does_not_match_offer_issuer_id
+=== RUN   TestValidateInvoiceRead/present-but-nil_node_id
+=== PAUSE TestValidateInvoiceRead/present-but-nil_node_id
+=== RUN   TestValidateInvoiceRead/unsupported_chain
+=== PAUSE TestValidateInvoiceRead/unsupported_chain
+=== RUN   TestValidateInvoiceRead/unknown_even_feature
+=== PAUSE TestValidateInvoiceRead/unknown_even_feature
+=== RUN   TestValidateInvoiceRead/empty_invoice_paths
+=== PAUSE TestValidateInvoiceRead/empty_invoice_paths
+--- PASS: TestBoatTextUnassigned (0.08s)
+=== CONT  TestValidateInvoiceAmountOverflow
+--- PASS: TestValidateInvoiceAmountOverflow (0.00s)
+=== CONT  TestValidateInvoiceRequestAmountOverflow
+--- PASS: TestValidateInvoiceRequestAmountOverflow (0.00s)
+=== CONT  TestValidateInvoiceRequestReadAmountBelowExpected
+--- PASS: TestValidateInvoiceRequestReadAmountBelowExpected (0.00s)
+=== CONT  TestValidateInvoiceRequestReadSentinels
+=== RUN   TestValidateInvoiceRequestReadSentinels/missing_payer_id
+=== PAUSE TestValidateInvoiceRequestReadSentinels/missing_payer_id
+=== RUN   TestValidateInvoiceRequestReadSentinels/present-but-nil_payer_id
+=== PAUSE TestValidateInvoiceRequestReadSentinels/present-but-nil_payer_id
+=== RUN   TestValidateInvoiceRequestReadSentinels/present-but-nil_offer_issuer_id
+=== PAUSE TestValidateInvoiceRequestReadSentinels/present-but-nil_offer_issuer_id
+=== RUN   TestValidateInvoiceRequestReadSentinels/missing_metadata
+=== PAUSE TestValidateInvoiceRequestReadSentinels/missing_metadata
+=== RUN   TestValidateInvoiceRequestReadSentinels/missing_signature
+=== PAUSE TestValidateInvoiceRequestReadSentinels/missing_signature
+=== RUN   TestValidateInvoiceRequestReadSentinels/missing_amount
+=== PAUSE TestValidateInvoiceRequestReadSentinels/missing_amount
+=== RUN   TestValidateInvoiceRequestReadSentinels/quantity_missing_with_quantity_max
+=== PAUSE TestValidateInvoiceRequestReadSentinels/quantity_missing_with_quantity_max
+=== RUN   TestValidateInvoiceRequestReadSentinels/quantity_present_but_zero_with_quantity_max
+=== PAUSE TestValidateInvoiceRequestReadSentinels/quantity_present_but_zero_with_quantity_max
+=== RUN   TestValidateInvoiceRequestReadSentinels/quantity_exceeds_max
+=== PAUSE TestValidateInvoiceRequestReadSentinels/quantity_exceeds_max
+=== RUN   TestValidateInvoiceRequestReadSentinels/invreq_quantity_without_offer_quantity_max
+=== PAUSE TestValidateInvoiceRequestReadSentinels/invreq_quantity_without_offer_quantity_max
+=== RUN   TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_offer_field_(quantity_max)
+=== PAUSE TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_offer_field_(quantity_max)
+=== RUN   TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_quantity
+=== PAUSE TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_quantity
+=== RUN   TestValidateInvoiceRequestReadSentinels/out-of-range_TLV_in_decoded_extras
+=== PAUSE TestValidateInvoiceRequestReadSentinels/out-of-range_TLV_in_decoded_extras
+=== RUN   TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_type_in_range
+=== PAUSE TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_type_in_range
+=== RUN   TestValidateInvoiceRequestReadSentinels/unknown_even_type_34_rejected
+=== PAUSE TestValidateInvoiceRequestReadSentinels/unknown_even_type_34_rejected
+=== RUN   TestValidateInvoiceRequestReadSentinels/unknown_odd_TLV_in_signature_range_ignored
+=== PAUSE TestValidateInvoiceRequestReadSentinels/unknown_odd_TLV_in_signature_range_ignored
+=== RUN   TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_in_signature_range_rejected
+=== PAUSE TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_in_signature_range_rejected
+=== RUN   TestValidateInvoiceRequestReadSentinels/unknown_even_feature_bit
+=== PAUSE TestValidateInvoiceRequestReadSentinels/unknown_even_feature_bit
+=== RUN   TestValidateInvoiceRequestReadSentinels/known_even_feature_bit_accepted
+=== PAUSE TestValidateInvoiceRequestReadSentinels/known_even_feature_bit_accepted
+=== CONT  TestValidateInvoiceRequestReadChain
+=== RUN   TestValidateInvoiceRequestReadChain/absent_chain_rejected_on_non-mainnet
+=== PAUSE TestValidateInvoiceRequestReadChain/absent_chain_rejected_on_non-mainnet
+=== RUN   TestValidateInvoiceRequestReadChain/present_chain_mismatch_rejected
+=== PAUSE TestValidateInvoiceRequestReadChain/present_chain_mismatch_rejected
+=== CONT  TestValidateInvoiceRequestWriteChainConstraints
+=== RUN   TestValidateInvoiceRequestWriteChainConstraints/spontaneous_any_chain_accepted
+=== RUN   TestValidateInvoiceRequestWriteChainConstraints/response_to_offer
+=== RUN   TestValidateInvoiceRequestWriteChainConstraints/response_to_offer/offer_chains_absent
+=== RUN   TestValidateInvoiceRequestWriteChainConstraints/response_to_offer/offer_chains_present
+--- PASS: TestValidateInvoiceRequestWriteChainConstraints (0.00s)
+    --- PASS: TestValidateInvoiceRequestWriteChainConstraints/spontaneous_any_chain_accepted (0.00s)
+    --- PASS: TestValidateInvoiceRequestWriteChainConstraints/response_to_offer (0.00s)
+        --- PASS: TestValidateInvoiceRequestWriteChainConstraints/response_to_offer/offer_chains_absent (0.00s)
+        --- PASS: TestValidateInvoiceRequestWriteChainConstraints/response_to_offer/offer_chains_present (0.00s)
+=== CONT  TestValidateInvoiceRequestWrite
+=== RUN   TestValidateInvoiceRequestWrite/missing_payer_id
+=== PAUSE TestValidateInvoiceRequestWrite/missing_payer_id
+=== RUN   TestValidateInvoiceRequestWrite/present-but-nil_payer_id
+=== PAUSE TestValidateInvoiceRequestWrite/present-but-nil_payer_id
+=== RUN   TestValidateInvoiceRequestWrite/present-but-nil_offer_issuer_id
+=== PAUSE TestValidateInvoiceRequestWrite/present-but-nil_offer_issuer_id
+=== RUN   TestValidateInvoiceRequestWrite/missing_description
+=== PAUSE TestValidateInvoiceRequestWrite/missing_description
+=== RUN   TestValidateInvoiceRequestWrite/missing_metadata
+=== PAUSE TestValidateInvoiceRequestWrite/missing_metadata
+=== RUN   TestValidateInvoiceRequestWrite/missing_amount
+=== PAUSE TestValidateInvoiceRequestWrite/missing_amount
+=== RUN   TestValidateInvoiceRequestWrite/invalid_UTF-8_in_payer_note
+=== PAUSE TestValidateInvoiceRequestWrite/invalid_UTF-8_in_payer_note
+=== RUN   TestValidateInvoiceRequestWrite/empty_blinded_paths
+=== PAUSE TestValidateInvoiceRequestWrite/empty_blinded_paths
+=== RUN   TestValidateInvoiceRequestWrite/happy_path
+=== PAUSE TestValidateInvoiceRequestWrite/happy_path
+=== RUN   TestValidateInvoiceRequestWrite/spontaneous_request_carrying_quantity
+=== PAUSE TestValidateInvoiceRequestWrite/spontaneous_request_carrying_quantity
+=== RUN   TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max
+=== PAUSE TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max
+=== RUN   TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max_dup
+=== PAUSE TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max_dup
+=== CONT  TestValidateInvoiceForPayment
+=== CONT  TestValidateInvoiceRequestWriteAmountConstraints
+=== RUN   TestValidateInvoiceRequestWriteAmountConstraints/spontaneous_amount_required
+=== RUN   TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer
+=== RUN   TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer/offer_amount_absent
+=== RUN   TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer/offer_amount_present_bitcoin
+=== RUN   TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer/offer_amount_present_non_bitcoin
+--- PASS: TestValidateInvoiceRequestWriteAmountConstraints (0.00s)
+    --- PASS: TestValidateInvoiceRequestWriteAmountConstraints/spontaneous_amount_required (0.00s)
+    --- PASS: TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer (0.00s)
+        --- PASS: TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer/offer_amount_absent (0.00s)
+        --- PASS: TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer/offer_amount_present_bitcoin (0.00s)
+        --- PASS: TestValidateInvoiceRequestWriteAmountConstraints/response_to_offer/offer_amount_present_non_bitcoin (0.00s)
+=== CONT  TestValidateInvoiceNodeID
+=== RUN   TestValidateInvoiceNodeID/matches_the_path's_final_node
+=== PAUSE TestValidateInvoiceNodeID/matches_the_path's_final_node
+=== RUN   TestValidateInvoiceNodeID/another_node_on_the_path_impersonates
+=== PAUSE TestValidateInvoiceNodeID/another_node_on_the_path_impersonates
+=== RUN   TestValidateInvoiceNodeID/invoice_node_id_absent
+=== PAUSE TestValidateInvoiceNodeID/invoice_node_id_absent
+=== RUN   TestValidateInvoiceNodeID/caller_supplies_no_final_node
+=== PAUSE TestValidateInvoiceNodeID/caller_supplies_no_final_node
+=== RUN   TestValidateInvoiceNodeID/offerless_request,_no_key_confirmed
+=== PAUSE TestValidateInvoiceNodeID/offerless_request,_no_key_confirmed
+=== RUN   TestValidateInvoiceNodeID/offerless_request,_confirmed_key_differs
+--- PASS: TestVerifyInvoiceRequestVector (0.08s)
+=== CONT  TestCheckBip353Name
+=== RUN   TestCheckBip353Name/happy_path_with_allowed_alphabet
+=== PAUSE TestCheckBip353Name/happy_path_with_allowed_alphabet
+=== RUN   TestCheckBip353Name/absent_field_is_no-op
+=== PAUSE TestValidateInvoiceNodeID/offerless_request,_confirmed_key_differs
+=== PAUSE TestCheckBip353Name/absent_field_is_no-op
+=== RUN   TestCheckBip353Name/present_but_empty_rejected
+=== PAUSE TestCheckBip353Name/present_but_empty_rejected
+=== RUN   TestCheckBip353Name/empty_name_rejected
+=== PAUSE TestCheckBip353Name/empty_name_rejected
+=== RUN   TestCheckBip353Name/empty_domain_rejected
+=== PAUSE TestCheckBip353Name/empty_domain_rejected
+=== RUN   TestCheckBip353Name/both_empty_name_and_domain_rejected
+=== PAUSE TestCheckBip353Name/both_empty_name_and_domain_rejected
+--- PASS: TestValidateInvoiceReadSignatureRange (0.08s)
+=== CONT  TestValidateInvoiceRequestRead
+--- PASS: TestValidateInvoiceRequestRead (0.00s)
+=== CONT  TestDecodeMinimalOfferString
+--- PASS: TestDecodeMinimalOfferString (0.00s)
+=== CONT  TestSignatureVerifyVector
+=== RUN   TestSignatureVerifyVector/vector_0
+=== PAUSE TestSignatureVerifyVector/vector_0
+=== CONT  TestOfferlessPaymentFlow
+=== RUN   TestCheckBip353Name/name_byte_outside_alphabet
+=== PAUSE TestCheckBip353Name/name_byte_outside_alphabet
+=== RUN   TestCheckBip353Name/domain_byte_outside_alphabet
+=== PAUSE TestCheckBip353Name/domain_byte_outside_alphabet
+=== RUN   TestCheckBip353Name/name_truncated_before_domain_len
+=== PAUSE TestCheckBip353Name/name_truncated_before_domain_len
+=== RUN   TestCheckBip353Name/domain_length_mismatch
+=== PAUSE TestCheckBip353Name/domain_length_mismatch
+=== RUN   TestCheckBip353Name/control_byte_rejected_in_name
+=== PAUSE TestCheckBip353Name/control_byte_rejected_in_name
+=== RUN   TestCheckBip353Name/domain_length_shorter_than_remaining_bytes_rejected
+=== PAUSE TestCheckBip353Name/domain_length_shorter_than_remaining_bytes_rejected
+=== RUN   TestCheckBip353Name/minimal_valid_name_and_domain
+=== PAUSE TestCheckBip353Name/minimal_valid_name_and_domain
+=== CONT  TestValidateReadRejectsBadSignature
+=== RUN   TestValidateReadRejectsBadSignature/invoice_request_wrong_key
+=== PAUSE TestValidateReadRejectsBadSignature/invoice_request_wrong_key
+=== RUN   TestValidateReadRejectsBadSignature/invoice_request_mutated_after_signing
+=== PAUSE TestValidateReadRejectsBadSignature/invoice_request_mutated_after_signing
+=== RUN   TestValidateReadRejectsBadSignature/invoice_wrong_key
+=== PAUSE TestValidateReadRejectsBadSignature/invoice_wrong_key
+=== RUN   TestValidateReadRejectsBadSignature/invoice_mutated_after_signing
+=== PAUSE TestValidateReadRejectsBadSignature/invoice_mutated_after_signing
+=== CONT  TestOfferPaymentFlow
+=== CONT  TestOfferStringRoundTrip
+--- PASS: TestOfferStringRoundTrip (0.00s)
+=== CONT  TestDecodeOfferStringInvalid
+=== RUN   TestDecodeOfferStringInvalid/wrong_HRP
+=== PAUSE TestDecodeOfferStringInvalid/wrong_HRP
+=== RUN   TestDecodeOfferStringInvalid/reader_gate_failure
+=== PAUSE TestDecodeOfferStringInvalid/reader_gate_failure
+=== CONT  TestDecodeOfferString
+--- PASS: TestDecodeOfferString (0.00s)
+=== CONT  TestValidateInvoiceErrorRead
+=== RUN   TestValidateInvoiceErrorRead/known_only
+=== PAUSE TestValidateInvoiceErrorRead/known_only
+=== RUN   TestValidateInvoiceErrorRead/unknown_odd_tolerated
+=== PAUSE TestValidateInvoiceErrorRead/unknown_odd_tolerated
+=== RUN   TestValidateInvoiceErrorRead/unknown_even_rejected
+=== PAUSE TestValidateInvoiceErrorRead/unknown_even_rejected
+=== RUN   TestValidateInvoiceErrorRead/unknown_even_zero-length_rejected
+=== PAUSE TestValidateInvoiceErrorRead/unknown_even_zero-length_rejected
+=== CONT  TestSignableTLVsFilteringBoundaries
+--- PASS: TestSignableTLVsFilteringBoundaries (0.00s)
+=== CONT  TestMerkleRootUnsortedInput
+=== RUN   TestMerkleRootUnsortedInput/unsorted
+=== PAUSE TestMerkleRootUnsortedInput/unsorted
+=== RUN   TestMerkleRootUnsortedInput/duplicate
+=== PAUSE TestMerkleRootUnsortedInput/duplicate
+=== RUN   TestMerkleRootUnsortedInput/sorted_accepted
+=== PAUSE TestMerkleRootUnsortedInput/sorted_accepted
+=== CONT  TestMerkleRootEmptyInput
+=== RUN   TestMerkleRootEmptyInput/nil_slice
+=== PAUSE TestMerkleRootEmptyInput/nil_slice
+=== RUN   TestMerkleRootEmptyInput/empty_slice
+=== PAUSE TestMerkleRootEmptyInput/empty_slice
+=== CONT  TestPropertyMerkleOrderSensitivity
+--- PASS: TestOfferPaymentFlow (0.02s)
+=== CONT  TestMerkleVectorIntermediateHashes
+=== RUN   TestMerkleVectorIntermediateHashes/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether
+=== PAUSE TestMerkleVectorIntermediateHashes/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether
+=== CONT  TestBranchHash
+--- PASS: TestBranchHash (0.00s)
+=== CONT  TestNonceHash
+=== RUN   TestNonceHash/type_1_nonce
+=== PAUSE TestNonceHash/type_1_nonce
+=== RUN   TestNonceHash/type_2_nonce
+=== PAUSE TestNonceHash/type_2_nonce
+=== RUN   TestNonceHash/type_1001_nonce_multi-byte_bigsize
+=== PAUSE TestNonceHash/type_1001_nonce_multi-byte_bigsize
+=== CONT  TestLeafHash
+--- PASS: TestLeafHash (0.00s)
+=== CONT  TestMerkleRootVectors
+=== RUN   TestMerkleRootVectors/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether
+=== PAUSE TestMerkleRootVectors/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether
+=== CONT  TestDecodeInvoiceStringInvalid
+=== RUN   TestDecodeInvoiceStringInvalid/wrong_HRP
+=== PAUSE TestDecodeInvoiceStringInvalid/wrong_HRP
+=== RUN   TestDecodeInvoiceStringInvalid/malformed_bech32
+=== PAUSE TestDecodeInvoiceStringInvalid/malformed_bech32
+=== CONT  TestDecodeInvoiceStringExpiry
+--- PASS: TestOfferlessPaymentFlow (0.02s)
+=== CONT  TestEncodeInvoiceStringInvalidSignature
+--- PASS: TestDecodeInvoiceStringExpiry (0.00s)
+=== CONT  TestEncodeInvoiceStringUnsigned
+--- PASS: TestEncodeInvoiceStringInvalidSignature (0.00s)
+=== CONT  TestEncodeInvoiceStringInvalid
+--- PASS: TestEncodeInvoiceStringInvalid (0.00s)
+=== CONT  TestInvoiceStringRoundTrip
+--- PASS: TestValidateInvoiceForPayment (0.08s)
+=== CONT  TestInvoiceEncodeValidationGate
+--- PASS: TestInvoiceEncodeValidationGate (0.00s)
+=== CONT  TestNewInvoiceFromRequestMirrorsUnknownFields
+=== NAME  TestPropertyMerkleOrderSensitivity
+    merkle_test.go:373: [rapid] OK, passed 100 tests (69.882092ms)
+--- PASS: TestPropertyMerkleOrderSensitivity (0.07s)
+=== CONT  TestNewInvoiceFromRequest
+--- PASS: TestNewInvoiceFromRequest (0.00s)
+=== CONT  TestDecodeInvoiceRejectsTruncated
+--- PASS: TestDecodeInvoiceRejectsTruncated (0.00s)
+=== CONT  TestInvoiceRoundTripPreservesAllTypes
+--- PASS: TestEncodeInvoiceStringUnsigned (0.06s)
+=== CONT  TestUsablePaths
+--- PASS: TestNewInvoiceFromRequestMirrorsUnknownFields (0.00s)
+=== CONT  TestUsableFallbackAddresses
+--- PASS: TestUsableFallbackAddresses (0.00s)
+=== CONT  TestDecodeInvoiceStringUnvalidated
+--- PASS: TestUsablePaths (0.00s)
+=== CONT  TestEncodeInvoiceRequestString
+--- PASS: TestInvoiceStringRoundTrip (0.06s)
+=== CONT  TestEncodeSignedInvalidSignature
+--- PASS: TestDecodeInvoiceStringUnvalidated (0.01s)
+=== CONT  TestEncodeSignedUnsigned
+--- PASS: TestEncodeSignedUnsigned (0.00s)
+=== CONT  TestEncodeSignedInvalid
+--- PASS: TestEncodeSignedInvalid (0.00s)
+=== CONT  TestDecodeInvoiceRequestString
+--- PASS: TestEncodeInvoiceRequestString (0.01s)
+=== CONT  TestNewInvoiceRequestFromOfferMirrorsUnknownFields
+--- PASS: TestNewInvoiceRequestFromOfferMirrorsUnknownFields (0.00s)
+=== CONT  TestNewInvoiceRequestFromOffer
+--- PASS: TestNewInvoiceRequestFromOffer (0.00s)
+--- PASS: TestInvoiceRoundTripPreservesAllTypes (0.01s)
+=== CONT  TestDecodeUnknownHRP
+--- PASS: TestDecodeUnknownHRP (0.00s)
+=== CONT  TestDecodeInvoiceError
+=== RUN   TestDecodeInvoiceError/truncated
+=== PAUSE TestDecodeInvoiceError/truncated
+=== RUN   TestDecodeInvoiceError/unknown_odd_tolerated
+=== PAUSE TestDecodeInvoiceError/unknown_odd_tolerated
+=== CONT  TestInvoiceRequestRoundTrip
+--- PASS: TestInvoiceRequestRoundTrip (0.00s)
+=== CONT  TestInvoiceErrorRoundTripWithUnknown
+--- PASS: TestInvoiceErrorRoundTripWithUnknown (0.00s)
+=== CONT  TestInvoiceErrorRoundTrip
+=== RUN   TestInvoiceErrorRoundTrip/all_fields
+=== PAUSE TestInvoiceErrorRoundTrip/all_fields
+=== RUN   TestInvoiceErrorRoundTrip/minimal_error_only
+=== PAUSE TestInvoiceErrorRoundTrip/minimal_error_only
+=== CONT  TestInvoiceErrorEncodeValidates
+=== RUN   TestInvoiceErrorEncodeValidates/missing_error
+=== PAUSE TestInvoiceErrorEncodeValidates/missing_error
+=== RUN   TestInvoiceErrorEncodeValidates/empty_error
+=== PAUSE TestInvoiceErrorEncodeValidates/empty_error
+=== RUN   TestInvoiceErrorEncodeValidates/non-utf8_error
+=== PAUSE TestInvoiceErrorEncodeValidates/non-utf8_error
+=== CONT  TestUnknownOddTLVRoundTripByteExact
+--- PASS: TestUnknownOddTLVRoundTripByteExact (0.00s)
+=== CONT  TestEncodeWritesMinimalFeatures
+=== CONT  TestDecodeRejectsNonMinimalAmount
+--- PASS: TestDecodeRejectsNonMinimalAmount (0.00s)
+=== CONT  TestDecodeRejectsNonMinimalFeatures
+=== RUN   TestDecodeRejectsNonMinimalFeatures/offer_features
+=== PAUSE TestDecodeRejectsNonMinimalFeatures/offer_features
+=== RUN   TestDecodeRejectsNonMinimalFeatures/invreq_features
+=== PAUSE TestDecodeRejectsNonMinimalFeatures/invreq_features
+=== RUN   TestDecodeRejectsNonMinimalFeatures/invoice_features
+=== PAUSE TestDecodeRejectsNonMinimalFeatures/invoice_features
+=== CONT  TestDecodeOversizedRecord
+--- PASS: TestDecodeOversizedRecord (0.00s)
+=== CONT  TestOfferRoundTrip
+--- PASS: TestOfferRoundTrip (0.00s)
+=== CONT  TestInvoiceRequestHash
+--- PASS: TestInvoiceRequestHash (0.00s)
+=== CONT  TestOfferHashWithoutPaths
+--- PASS: TestEncodeSignedInvalidSignature (0.01s)
+--- PASS: TestOfferHashWithoutPaths (0.00s)
+--- PASS: TestDecodeInvoiceRequestString (0.01s)
+=== CONT  TestOfferHashSkipsFieldsOutsideTheOfferRange
+=== CONT  TestOfferHashMatchesCoreAETHER
+--- PASS: TestOfferHashMatchesCoreAETHER (0.00s)
+=== CONT  TestEncodeUnknownHRP
+--- PASS: TestEncodeUnknownHRP (0.00s)
+=== CONT  TestDecodeContinuationAnywhere
+--- PASS: TestDecodeContinuationAnywhere (0.00s)
+=== CONT  TestStripContinuation
+=== RUN   TestStripContinuation/no_continuation
+=== PAUSE TestStripContinuation/no_continuation
+=== RUN   TestStripContinuation/simple_continuation
+=== PAUSE TestStripContinuation/simple_continuation
+=== RUN   TestStripContinuation/continuation_with_whitespace
+=== PAUSE TestStripContinuation/continuation_with_whitespace
+=== RUN   TestStripContinuation/continuation_with_newline
+=== PAUSE TestStripContinuation/continuation_with_newline
+=== RUN   TestStripContinuation/continuation_with_crlf_and_space
+=== PAUSE TestStripContinuation/continuation_with_crlf_and_space
+=== RUN   TestStripContinuation/continuation_with_vertical_tab
+=== PAUSE TestStripContinuation/continuation_with_vertical_tab
+=== RUN   TestStripContinuation/continuation_with_form_feed
+=== PAUSE TestStripContinuation/continuation_with_form_feed
+=== RUN   TestStripContinuation/continuation_with_every_ascii_whitespace
+=== PAUSE TestStripContinuation/continuation_with_every_ascii_whitespace
+=== RUN   TestStripContinuation/trailing_plus
+=== PAUSE TestStripContinuation/trailing_plus
+=== CONT  TestBech32DecodeErrors
+=== RUN   TestBech32DecodeErrors/empty_string
+--- PASS: TestOfferHashSkipsFieldsOutsideTheOfferRange (0.00s)
+=== RUN   TestStripContinuation/trailing_plus_with_space
+=== PAUSE TestStripContinuation/trailing_plus_with_space
+=== CONT  TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#02
+=== RUN   TestEncodeWritesMinimalFeatures/offer
+=== PAUSE TestBech32DecodeErrors/empty_string
+=== RUN   TestBech32DecodeErrors/no_separator
+=== PAUSE TestBech32DecodeErrors/no_separator
+=== RUN   TestBech32DecodeErrors/separator_only
+=== PAUSE TestBech32DecodeErrors/separator_only
+=== RUN   TestBech32DecodeErrors/no_data_after_separator
+=== PAUSE TestBech32DecodeErrors/no_data_after_separator
+=== RUN   TestBech32DecodeErrors/invalid_character
+=== PAUSE TestBech32DecodeErrors/invalid_character
+=== RUN   TestStripContinuation/leading_plus
+=== PAUSE TestStripContinuation/leading_plus
+=== RUN   TestStripContinuation/leading_plus_with_whitespace
+=== PAUSE TestStripContinuation/leading_plus_with_whitespace
+=== RUN   TestStripContinuation/consecutive_plus
+=== PAUSE TestStripContinuation/consecutive_plus
+=== RUN   TestStripContinuation/plus_joined_to_plus_by_whitespace
+=== PAUSE TestStripContinuation/plus_joined_to_plus_by_whitespace
+=== RUN   TestStripContinuation/plus_inside_the_prefix
+=== PAUSE TestStripContinuation/plus_inside_the_prefix
+=== RUN   TestStripContinuation/plus_before_the_separator
+=== PAUSE TestStripContinuation/plus_before_the_separator
+=== RUN   TestStripContinuation/plus_after_the_separator
+=== PAUSE TestStripContinuation/plus_after_the_separator
+=== RUN   TestStripContinuation/plus_inside_the_prefix_with_whitespace
+=== PAUSE TestStripContinuation/plus_inside_the_prefix_with_whitespace
+=== CONT  TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#04
+=== CONT  TestBech32FormatStringVectors/+_can_be_followed_by_whitespace,_UPPERCASE
+=== CONT  TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#01
+=== CONT  TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters
+=== CONT  TestBech32FormatStringVectors/Mixed_case_is_invalid
+=== CONT  TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#03
+=== CONT  TestBech32FormatStringVectors/Multiple_+_can_join
+=== CONT  TestBech32FormatStringVectors/+_can_be_followed_by_whitespace
+=== CONT  TestHRPLenMatchesBudget
+--- PASS: TestHRPLenMatchesBudget (0.00s)
+=== CONT  TestPropertyBech32RoundTrip
+=== CONT  TestBech32RoundTrip
+=== RUN   TestBech32RoundTrip/lno
+=== PAUSE TestBech32RoundTrip/lno
+=== RUN   TestBech32RoundTrip/lnr
+=== PAUSE TestBech32RoundTrip/lnr
+=== RUN   TestBech32RoundTrip/lni
+=== PAUSE TestBech32RoundTrip/lni
+=== PAUSE TestEncodeWritesMinimalFeatures/offer
+=== RUN   TestEncodeWritesMinimalFeatures/invoice_request_for_an_offer
+=== PAUSE TestEncodeWritesMinimalFeatures/invoice_request_for_an_offer
+=== RUN   TestEncodeWritesMinimalFeatures/invoice_request
+=== PAUSE TestEncodeWritesMinimalFeatures/invoice_request
+=== RUN   TestEncodeWritesMinimalFeatures/invoice
+=== PAUSE TestEncodeWritesMinimalFeatures/invoice
+=== CONT  TestDecodeUppercase
+--- PASS: TestDecodeUppercase (0.00s)
+=== CONT  TestDecodeAcceptsAboveWriterLimit
+=== CONT  TestDecodeWrappedMaxPayload
+=== CONT  TestEncodePayloadSize
+=== RUN   TestEncodePayloadSize/nil_payload
+=== PAUSE TestEncodePayloadSize/nil_payload
+=== RUN   TestEncodePayloadSize/empty_payload
+=== PAUSE TestEncodePayloadSize/empty_payload
+=== RUN   TestEncodePayloadSize/one_byte
+=== PAUSE TestEncodePayloadSize/one_byte
+=== RUN   TestEncodePayloadSize/three_maximal_offer_fields
+=== PAUSE TestEncodePayloadSize/three_maximal_offer_fields
+=== RUN   TestEncodePayloadSize/longest_payload
+=== PAUSE TestEncodePayloadSize/longest_payload
+=== RUN   TestEncodePayloadSize/one_byte_above_the_longest_payload
+=== PAUSE TestEncodePayloadSize/one_byte_above_the_longest_payload
+=== CONT  TestChainsRecordRoundTrip
+=== RUN   TestChainsRecordRoundTrip/single_testnet_chain
+=== PAUSE TestChainsRecordRoundTrip/single_testnet_chain
+=== RUN   TestChainsRecordRoundTrip/single_bitcoin_chain
+=== PAUSE TestChainsRecordRoundTrip/single_bitcoin_chain
+=== RUN   TestChainsRecordRoundTrip/two_chains_liquidv1_then_bitcoin
+=== PAUSE TestChainsRecordRoundTrip/two_chains_liquidv1_then_bitcoin
+=== CONT  TestValidateOfferWrite
+=== RUN   TestValidateOfferWrite/happy_path_with_issuer_id_only
+=== PAUSE TestValidateOfferWrite/happy_path_with_issuer_id_only
+=== RUN   TestValidateOfferWrite/amount_without_description
+=== PAUSE TestValidateOfferWrite/amount_without_description
+=== RUN   TestValidateOfferWrite/currency_without_amount
+=== PAUSE TestValidateOfferWrite/currency_without_amount
+=== RUN   TestValidateOfferWrite/zero_amount_with_description
+=== PAUSE TestValidateOfferWrite/zero_amount_with_description
+=== RUN   TestValidateOfferWrite/no_issuer_or_paths
+=== PAUSE TestValidateOfferWrite/no_issuer_or_paths
+=== RUN   TestValidateOfferWrite/present-but-nil_issuer_id
+=== PAUSE TestValidateOfferWrite/present-but-nil_issuer_id
+=== RUN   TestValidateOfferWrite/empty_offer_chains
+=== PAUSE TestValidateOfferWrite/empty_offer_chains
+=== RUN   TestValidateOfferWrite/currency_wrong_length
+=== PAUSE TestValidateOfferWrite/currency_wrong_length
+=== RUN   TestValidateOfferWrite/currency_unknown_ISO_4217_code
+=== PAUSE TestValidateOfferWrite/currency_unknown_ISO_4217_code
+=== RUN   TestValidateOfferWrite/out-of-range_TLV_in_decoded_extras
+=== PAUSE TestValidateOfferWrite/out-of-range_TLV_in_decoded_extras
+=== RUN   TestValidateOfferWrite/unknown_even_TLV_in_decoded_extras
+=== PAUSE TestValidateOfferWrite/unknown_even_TLV_in_decoded_extras
+=== RUN   TestValidateOfferWrite/empty_blinded_paths_list
+=== PAUSE TestValidateOfferWrite/empty_blinded_paths_list
+=== RUN   TestValidateOfferWrite/blinded_path_with_zero_hops
+=== PAUSE TestValidateOfferWrite/blinded_path_with_zero_hops
+=== RUN   TestValidateOfferWrite/invalid_UTF-8_in_description
+=== PAUSE TestValidateOfferWrite/invalid_UTF-8_in_description
+=== RUN   TestValidateOfferWrite/invalid_UTF-8_in_issuer
+=== PAUSE TestValidateOfferWrite/invalid_UTF-8_in_issuer
+=== CONT  TestDecodeFallbackAddrsRejectsTruncated
+=== RUN   TestDecodeFallbackAddrsRejectsTruncated/missing_version_byte
+=== PAUSE TestDecodeFallbackAddrsRejectsTruncated/missing_version_byte
+=== RUN   TestDecodeFallbackAddrsRejectsTruncated/missing_length_bytes
+=== PAUSE TestDecodeFallbackAddrsRejectsTruncated/missing_length_bytes
+=== RUN   TestDecodeFallbackAddrsRejectsTruncated/truncated_address_payload
+=== PAUSE TestDecodeFallbackAddrsRejectsTruncated/truncated_address_payload
+=== RUN   TestDecodeFallbackAddrsRejectsTruncated/addrlen_exceeds_remaining
+=== PAUSE TestDecodeFallbackAddrsRejectsTruncated/addrlen_exceeds_remaining
+=== RUN   TestDecodeFallbackAddrsRejectsTruncated/exceeds_cap
+=== PAUSE TestDecodeFallbackAddrsRejectsTruncated/exceeds_cap
+=== CONT  TestEncodeFallbackAddrsRejectsOversize
+--- PASS: TestEncodeFallbackAddrsRejectsOversize (0.00s)
+=== CONT  TestDecodeBlindedPayInfosRejectsTruncated
+=== RUN   TestDecodeBlindedPayInfosRejectsTruncated/missing_fee_base
+=== PAUSE TestDecodeBlindedPayInfosRejectsTruncated/missing_fee_base
+=== RUN   TestDecodeBlindedPayInfosRejectsTruncated/features_length_exceeds_remaining
+=== PAUSE TestDecodeBlindedPayInfosRejectsTruncated/features_length_exceeds_remaining
+=== RUN   TestDecodeBlindedPayInfosRejectsTruncated/exceeds_cap
+=== PAUSE TestDecodeBlindedPayInfosRejectsTruncated/exceeds_cap
+=== RUN   TestDecodeBlindedPayInfosRejectsTruncated/non-minimal_features
+=== PAUSE TestDecodeBlindedPayInfosRejectsTruncated/non-minimal_features
+=== RUN   TestDecodeBlindedPayInfosRejectsTruncated/inverted_htlc_range
+=== PAUSE TestDecodeBlindedPayInfosRejectsTruncated/inverted_htlc_range
+=== CONT  TestBlindedPayInfosRoundTrip
+--- PASS: TestBlindedPayInfosRoundTrip (0.00s)
+=== CONT  TestFallbackAddressesRoundTrip
+--- PASS: TestFallbackAddressesRoundTrip (0.00s)
+=== CONT  TestVerifyInvoiceDirect
+=== RUN   TestVerifyInvoiceDirect/valid_round-trip_verifies
+=== PAUSE TestVerifyInvoiceDirect/valid_round-trip_verifies
+=== RUN   TestVerifyInvoiceDirect/missing_invoice_node_id
+=== PAUSE TestVerifyInvoiceDirect/missing_invoice_node_id
+=== RUN   TestVerifyInvoiceDirect/nil_invoice_node_id
+=== PAUSE TestVerifyInvoiceDirect/nil_invoice_node_id
+=== RUN   TestVerifyInvoiceDirect/missing_signature
+=== PAUSE TestVerifyInvoiceDirect/missing_signature
+=== CONT  TestDecodeChainsRecord
+=== RUN   TestDecodeChainsRecord/length_not_multiple_of_32
+=== PAUSE TestDecodeChainsRecord/length_not_multiple_of_32
+=== RUN   TestDecodeChainsRecord/exceeds_cap
+=== PAUSE TestDecodeChainsRecord/exceeds_cap
+=== CONT  TestInvoiceSigningRoot
+--- PASS: TestInvoiceSigningRoot (0.01s)
+=== CONT  TestVerifyInvoiceRequestDirect
+=== RUN   TestVerifyInvoiceRequestDirect/valid_round-trip_verifies
+=== PAUSE TestVerifyInvoiceRequestDirect/valid_round-trip_verifies
+=== RUN   TestVerifyInvoiceRequestDirect/missing_invreq_payer_id
+=== PAUSE TestVerifyInvoiceRequestDirect/missing_invreq_payer_id
+=== RUN   TestVerifyInvoiceRequestDirect/nil_invreq_payer_id
+=== PAUSE TestVerifyInvoiceRequestDirect/nil_invreq_payer_id
+=== RUN   TestVerifyInvoiceRequestDirect/missing_signature
+=== PAUSE TestVerifyInvoiceRequestDirect/missing_signature
+=== CONT  TestSignatureVerifyRejectsTampering
+=== RUN   TestSignatureVerifyRejectsTampering/tampered_root
+=== PAUSE TestSignatureVerifyRejectsTampering/tampered_root
+=== RUN   TestSignatureVerifyRejectsTampering/tampered_signature_byte
+=== PAUSE TestSignatureVerifyRejectsTampering/tampered_signature_byte
+=== RUN   TestSignatureVerifyRejectsTampering/wrong_public_key
+=== PAUSE TestSignatureVerifyRejectsTampering/wrong_public_key
+=== RUN   TestSignatureVerifyRejectsTampering/cross-tag_replay_rejected
+=== PAUSE TestSignatureVerifyRejectsTampering/cross-tag_replay_rejected
+=== RUN   TestSignatureVerifyRejectsTampering/malformed_64-byte_signature
+=== PAUSE TestSignatureVerifyRejectsTampering/malformed_64-byte_signature
+=== CONT  TestNilKeyGuards
+=== RUN   TestNilKeyGuards/sign_message_nil_key
+=== PAUSE TestNilKeyGuards/sign_message_nil_key
+=== RUN   TestNilKeyGuards/sign_invoice_request_nil_key
+=== PAUSE TestNilKeyGuards/sign_invoice_request_nil_key
+=== RUN   TestNilKeyGuards/sign_invoice_nil_key
+=== PAUSE TestNilKeyGuards/sign_invoice_nil_key
+=== RUN   TestNilKeyGuards/verify_signature_nil_key
+=== PAUSE TestNilKeyGuards/verify_signature_nil_key
+=== CONT  TestDecodeUnprintableCharacter
+--- PASS: TestDecodeUnprintableCharacter (0.00s)
+=== CONT  TestBech32FormatStringVectors/+_can_join_anywhere
+=== CONT  TestBech32FormatStringVectors/Uppercase_is_valid
+--- PASS: TestBech32FormatStringVectors (0.00s)
+    --- PASS: TestBech32FormatStringVectors/A_complete_string_is_valid (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#02 (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#04 (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_can_be_followed_by_whitespace,_UPPERCASE (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#01 (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_must_be_surrounded_by_bech32_characters#03 (0.00s)
+    --- PASS: TestBech32FormatStringVectors/Multiple_+_can_join (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_can_be_followed_by_whitespace (0.00s)
+    --- PASS: TestBech32FormatStringVectors/Mixed_case_is_invalid (0.00s)
+    --- PASS: TestBech32FormatStringVectors/+_can_join_anywhere (0.00s)
+    --- PASS: TestBech32FormatStringVectors/Uppercase_is_valid (0.00s)
+=== CONT  TestValidateOfferRead/happy_path_on_bitcoin_mainnet
+=== CONT  TestValidateOfferRead/known_even_feature_bit_accepted
+=== CONT  TestValidateOfferRead/multi-error_determinism_(sortedTypes_contract_returning_first_sorted_error)
+=== CONT  TestValidateOfferRead/symmetric_explicit_bitcoin_chain_list_(inverted-default_invariant)
+=== CONT  TestValidateOfferRead/unexpired_offer_(future_expiry)
+=== CONT  TestValidateOfferRead/now_==_expiry_boundary_(valid)
+=== CONT  TestValidateOfferRead/quantity_max_>_0_(e.g._5)
+=== CONT  TestValidateOfferRead/quantity_max_=_0_(unlimited)
+=== CONT  TestValidateOfferRead/invalid_UTF-8_in_issuer
+=== CONT  TestValidateOfferRead/invalid_UTF-8_in_description
+=== CONT  TestValidateOfferRead/TLV_type_boundary_2000000000_-_out_of_range
+=== CONT  TestValidateOfferRead/TLV_type_boundary_1999999999_-_valid_and_ignored_(odd)
+=== CONT  TestValidateOfferRead/TLV_type_boundary_1000000001_-_valid_and_ignored_(odd)
+=== CONT  TestValidateOfferRead/TLV_type_boundary_1000000000_-_even_and_rejected
+=== CONT  TestValidateOfferRead/TLV_type_boundary_999999999_-_out_of_range
+=== CONT  TestValidateOfferRead/TLV_type_boundary_80_-_out_of_range
+=== CONT  TestValidateOfferRead/TLV_type_boundary_79_-_valid_and_ignored_(odd)
+=== CONT  TestValidateOfferRead/TLV_type_boundary_1_-_valid_and_ignored_(odd)
+=== CONT  TestValidateOfferRead/TLV_type_boundary_0_-_out_of_range
+=== CONT  TestValidateOfferRead/currency_wrong_length
+=== CONT  TestValidateOfferRead/expired_offer
+=== CONT  TestValidateOfferRead/blinded_path_with_zero_hops
+=== CONT  TestValidateOfferRead/missing_issuer_and_paths
+=== NAME  TestPropertyBech32RoundTrip
+    bech32_test.go:465: [rapid] OK, passed 100 tests (89.454029ms)
+--- PASS: TestPropertyBech32RoundTrip (0.09s)
+=== CONT  TestValidateOfferRead/zero_amount_with_description
+=== CONT  TestValidateOfferRead/currency_without_amount
+=== CONT  TestValidateOfferRead/amount_without_description
+=== CONT  TestValidateOfferRead/empty_offer_chains_list
+=== CONT  TestValidateOfferRead/explicit_chain_list_missing_active_chain
+=== CONT  TestValidateOfferRead/non-bitcoin_chain_rejected_when_offer_chains_absent
+=== CONT  TestValidateOfferRead/unknown_odd_feature_bit_ignored
+=== CONT  TestValidateOfferRead/unknown_even_feature_bit_rejected
+=== CONT  TestValidateOfferRead/unknown_even_TLV_type_in_range_rejected
+=== CONT  TestValidateOfferRead/out-of-range_TLV_in_decoded_extras
+=== CONT  TestValidateOfferRead/present-but-nil_offer_issuer_id
+=== CONT  TestValidateOfferReadVectors/Minimal_boat12_offer
+--- PASS: TestValidateOfferRead (0.01s)
+    --- PASS: TestValidateOfferRead/happy_path_on_bitcoin_mainnet (0.00s)
+    --- PASS: TestValidateOfferRead/known_even_feature_bit_accepted (0.00s)
+    --- PASS: TestValidateOfferRead/multi-error_determinism_(sortedTypes_contract_returning_first_sorted_error) (0.00s)
+    --- PASS: TestValidateOfferRead/symmetric_explicit_bitcoin_chain_list_(inverted-default_invariant) (0.00s)
+    --- PASS: TestValidateOfferRead/unexpired_offer_(future_expiry) (0.00s)
+    --- PASS: TestValidateOfferRead/now_==_expiry_boundary_(valid) (0.00s)
+    --- PASS: TestValidateOfferRead/quantity_max_>_0_(e.g._5) (0.00s)
+    --- PASS: TestValidateOfferRead/quantity_max_=_0_(unlimited) (0.00s)
+    --- PASS: TestValidateOfferRead/invalid_UTF-8_in_issuer (0.00s)
+    --- PASS: TestValidateOfferRead/invalid_UTF-8_in_description (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_2000000000_-_out_of_range (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_1999999999_-_valid_and_ignored_(odd) (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_1000000001_-_valid_and_ignored_(odd) (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_1000000000_-_even_and_rejected (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_999999999_-_out_of_range (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_80_-_out_of_range (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_79_-_valid_and_ignored_(odd) (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_1_-_valid_and_ignored_(odd) (0.00s)
+    --- PASS: TestValidateOfferRead/TLV_type_boundary_0_-_out_of_range (0.00s)
+    --- PASS: TestValidateOfferRead/currency_wrong_length (0.00s)
+    --- PASS: TestValidateOfferRead/expired_offer (0.00s)
+    --- PASS: TestValidateOfferRead/blinded_path_with_zero_hops (0.01s)
+    --- PASS: TestValidateOfferRead/missing_issuer_and_paths (0.00s)
+    --- PASS: TestValidateOfferRead/zero_amount_with_description (0.00s)
+    --- PASS: TestValidateOfferRead/currency_without_amount (0.00s)
+    --- PASS: TestValidateOfferRead/empty_offer_chains_list (0.00s)
+    --- PASS: TestValidateOfferRead/amount_without_description (0.00s)
+    --- PASS: TestValidateOfferRead/explicit_chain_list_missing_active_chain (0.00s)
+    --- PASS: TestValidateOfferRead/non-bitcoin_chain_rejected_when_offer_chains_absent (0.00s)
+    --- PASS: TestValidateOfferRead/unknown_odd_feature_bit_ignored (0.00s)
+    --- PASS: TestValidateOfferRead/unknown_even_feature_bit_rejected (0.00s)
+    --- PASS: TestValidateOfferRead/unknown_even_TLV_type_in_range_rejected (0.00s)
+    --- PASS: TestValidateOfferRead/out-of-range_TLV_in_decoded_extras (0.00s)
+    --- PASS: TestValidateOfferRead/present-but-nil_offer_issuer_id (0.00s)
+=== CONT  TestBoatTextFields/offer
+=== CONT  TestValidateOfferReadVectors/Bech32_padding_exceeds_4-bit_limit
+=== CONT  TestValidateOfferReadVectors/offer_chains_with_zero_entries
+=== CONT  TestValidateOfferReadVectors/Second_offer_path_is_empty
+=== CONT  TestValidateOfferReadVectors/Missing_offer_issuer_id_and_no_offer_path
+=== CONT  TestValidateOfferReadVectors/Invalid:_zero_offer_amount_with_currency
+=== CONT  TestValidateOfferReadVectors/Invalid:_zero_offer_amount
+=== CONT  TestValidateOfferReadVectors/Missing_offer_amount_with_offer_currency
+=== CONT  TestValidateOfferReadVectors/Missing_offer_description,_but_has_offer_amount
+=== CONT  TestValidateOfferReadVectors/Contains_unknown_feature_122
+=== CONT  TestValidateOfferReadVectors/Contains_unknown_even_type_(1000000002)
+=== CONT  TestValidateOfferReadVectors/Contains_type_>_1999999999
+=== CONT  TestValidateOfferReadVectors/Contains_type_>=_80
+=== CONT  TestValidateOfferReadVectors/Malformed:_invalid_offer_issuer_id
+=== CONT  TestValidateOfferReadVectors/Malformed:_invalid_issuer_UTF-8
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_issuer_UTF-8
+=== CONT  TestValidateOfferReadVectors/Malformed:_bad_blinded_node_id_in_onionmsg_hop
+=== CONT  TestValidateOfferReadVectors/Malformed:_bad_path_key_in_blinded_path
+=== CONT  TestValidateOfferReadVectors/Malformed:_bad_first_node_id_in_blinded_path
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_onionmsg_hop_in_blinded_path
+=== CONT  TestValidateOfferReadVectors/Malformed:_zero_num_hops_in_blinded_path
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_offer_paths
+=== CONT  TestValidateOfferReadVectors/Malformed:_invalid_description_UTF-8
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_description_UTF-8
+=== CONT  TestValidateOfferReadVectors/Malformed:_invalid_currency_UTF-8
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_currency_UTF-8
+=== CONT  TestValidateOfferReadVectors/Malformed:_invalid_offer_chains_length
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_in_description
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_after_length
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_in_length
+=== CONT  TestValidateOfferReadVectors/Malformed:_truncated_at_type
+=== CONT  TestValidateOfferReadVectors/Malformed:_empty
+=== CONT  TestValidateOfferReadVectors/Malformed:_unknown_even_TLV_type_78
+=== CONT  TestValidateOfferReadVectors/Malformed:_fields_out_of_order
+=== CONT  TestValidateOfferReadVectors/unknown_odd_experimental_field
+=== CONT  TestValidateOfferReadVectors/unknown_odd_field
+=== CONT  TestValidateOfferReadVectors/..._and_with_second_blinded_path_via_1x2x3_(direction_1),_path_key_020202...
+=== CONT  TestValidateOfferReadVectors/with_no_issuer_id_and_blinded_path_via_Bob_(0x424242...),_path_key_020202...
+=== CONT  TestValidateOfferReadVectors/same,_with_blinded_path_first_node_id_using_sciddir
+=== CONT  TestValidateOfferReadVectors/with_blinded_path_via_Bob_(0x424242...),_path_key_020202...
+=== CONT  TestValidateOfferReadVectors/with_feature
+=== CONT  TestValidateOfferReadVectors/with_single_quantity_(weird_but_valid)
+=== CONT  TestValidateOfferReadVectors/with_unlimited_(or_unknown)_quantity
+=== CONT  TestValidateOfferReadVectors/with_quantity
+=== CONT  TestValidateOfferReadVectors/with_issuer
+=== CONT  TestValidateOfferReadVectors/with_expiry
+=== CONT  TestValidateOfferReadVectors/with_currency
+=== CONT  TestValidateOfferReadVectors/with_amount
+=== CONT  TestValidateOfferReadVectors/with_metadata
+=== CONT  TestValidateOfferReadVectors/for_bitcoin_or_liquidv1
+=== CONT  TestValidateOfferReadVectors/for_bitcoin_(redundant)
+=== CONT  TestValidateOfferReadVectors/for_testnet
+=== CONT  TestValidateOfferReadVectors/with_description_(but_no_amount)
+=== CONT  TestBoatTextFields/invoice
+--- PASS: TestValidateOfferReadVectors (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Minimal_boat12_offer (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Bech32_padding_exceeds_4-bit_limit (0.00s)
+    --- PASS: TestValidateOfferReadVectors/offer_chains_with_zero_entries (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Second_offer_path_is_empty (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Missing_offer_issuer_id_and_no_offer_path (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Invalid:_zero_offer_amount_with_currency (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Invalid:_zero_offer_amount (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Missing_offer_amount_with_offer_currency (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Missing_offer_description,_but_has_offer_amount (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Contains_unknown_feature_122 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Contains_unknown_even_type_(1000000002) (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Contains_type_>_1999999999 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Contains_type_>=_80 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_invalid_offer_issuer_id (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_invalid_issuer_UTF-8 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_issuer_UTF-8 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_bad_blinded_node_id_in_onionmsg_hop (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_bad_path_key_in_blinded_path (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_bad_first_node_id_in_blinded_path (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_onionmsg_hop_in_blinded_path (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_zero_num_hops_in_blinded_path (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_offer_paths (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_invalid_description_UTF-8 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_description_UTF-8 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_currency_UTF-8 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_invalid_currency_UTF-8 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_invalid_offer_chains_length (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_in_description (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_after_length (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_in_length (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_truncated_at_type (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_empty (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_unknown_even_TLV_type_78 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/Malformed:_fields_out_of_order (0.00s)
+    --- PASS: TestValidateOfferReadVectors/unknown_odd_field (0.00s)
+    --- PASS: TestValidateOfferReadVectors/..._and_with_second_blinded_path_via_1x2x3_(direction_1),_path_key_020202... (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_no_issuer_id_and_blinded_path_via_Bob_(0x424242...),_path_key_020202... (0.00s)
+    --- PASS: TestValidateOfferReadVectors/same,_with_blinded_path_first_node_id_using_sciddir (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_blinded_path_via_Bob_(0x424242...),_path_key_020202... (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_feature (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_single_quantity_(weird_but_valid) (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_unlimited_(or_unknown)_quantity (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_quantity (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_issuer (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_expiry (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_currency (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_amount (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_metadata (0.00s)
+    --- PASS: TestValidateOfferReadVectors/for_bitcoin_or_liquidv1 (0.00s)
+    --- PASS: TestValidateOfferReadVectors/for_bitcoin_(redundant) (0.00s)
+    --- PASS: TestValidateOfferReadVectors/for_testnet (0.00s)
+    --- PASS: TestValidateOfferReadVectors/with_description_(but_no_amount) (0.00s)
+    --- PASS: TestValidateOfferReadVectors/unknown_odd_experimental_field (0.01s)
+=== CONT  TestBoatTextFields/invoice_request
+=== CONT  TestValidateInvoiceErrorWrite/missing_error
+=== CONT  TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_payer_id
+=== CONT  TestValidateInvoiceErrorWrite/valid_with_all_fields
+=== CONT  TestValidateInvoiceErrorWrite/erroneous_field_without_suggested_value
+=== CONT  TestValidateInvoiceErrorWrite/suggested_without_erroneous_field
+=== CONT  TestValidateInvoiceErrorWrite/non-utf8_error
+=== CONT  TestValidateInvoiceErrorWrite/empty_error
+--- PASS: TestValidateInvoiceErrorWrite (0.00s)
+    --- PASS: TestValidateInvoiceErrorWrite/missing_error (0.00s)
+    --- PASS: TestValidateInvoiceErrorWrite/valid_with_all_fields (0.00s)
+    --- PASS: TestValidateInvoiceErrorWrite/erroneous_field_without_suggested_value (0.00s)
+    --- PASS: TestValidateInvoiceErrorWrite/suggested_without_erroneous_field (0.00s)
+    --- PASS: TestValidateInvoiceErrorWrite/non-utf8_error (0.00s)
+    --- PASS: TestValidateInvoiceErrorWrite/empty_error (0.00s)
+=== CONT  TestValidateFeaturesKnownBits/endpoint_features_(Role_1)
+=== CONT  TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_node_id
+=== CONT  TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_offer_issuer_id
+--- PASS: TestValidateInvoiceWriteRejectsNilPubkeys (0.00s)
+    --- PASS: TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_payer_id (0.00s)
+    --- PASS: TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_node_id (0.00s)
+    --- PASS: TestValidateInvoiceWriteRejectsNilPubkeys/present-but-nil_offer_issuer_id (0.00s)
+=== CONT  TestValidateInvoiceWrite/valid_baseline_invoice
+=== CONT  TestValidateFeaturesKnownBits/writer_side_ignores_features
+=== CONT  TestValidateFeaturesKnownBits/routing_path_features_(Role_2)
+--- PASS: TestValidateFeaturesKnownBits (0.00s)
+    --- PASS: TestValidateFeaturesKnownBits/endpoint_features_(Role_1) (0.00s)
+    --- PASS: TestValidateFeaturesKnownBits/writer_side_ignores_features (0.00s)
+    --- PASS: TestValidateFeaturesKnownBits/routing_path_features_(Role_2) (0.05s)
+=== CONT  TestValidateInvoiceAgainstRequestOfferAmount/at_offer_amount_passes
+=== CONT  TestValidateInvoiceWrite/empty_invoice_paths
+=== CONT  TestValidateInvoiceWrite/blinded_pay_info_mismatch
+=== CONT  TestValidateInvoiceWrite/zero_invoice_amount
+=== CONT  TestValidateInvoiceWrite/mismatched_node_id_and_offer_issuer_id
+=== CONT  TestValidateInvoiceWrite/present_non-nil_payer_id_and_matching_non-nil_offer_issuer_id
+=== CONT  TestValidateInvoiceWrite/missing_blinded_pay
+=== CONT  TestValidateInvoiceWrite/missing_paths
+=== CONT  TestValidateInvoiceWrite/missing_node_id
+=== CONT  TestValidateInvoiceWrite/missing_payment_hash
+=== CONT  TestValidateInvoiceWrite/missing_amount
+=== CONT  TestValidateInvoiceWrite/missing_created_at
+--- PASS: TestValidateInvoiceWrite (0.00s)
+    --- PASS: TestValidateInvoiceWrite/valid_baseline_invoice (0.00s)
+    --- PASS: TestValidateInvoiceWrite/empty_invoice_paths (0.00s)
+    --- PASS: TestValidateInvoiceWrite/blinded_pay_info_mismatch (0.00s)
+    --- PASS: TestValidateInvoiceWrite/zero_invoice_amount (0.00s)
+    --- PASS: TestValidateInvoiceWrite/mismatched_node_id_and_offer_issuer_id (0.00s)
+    --- PASS: TestValidateInvoiceWrite/present_non-nil_payer_id_and_matching_non-nil_offer_issuer_id (0.01s)
+    --- PASS: TestValidateInvoiceWrite/missing_blinded_pay (0.00s)
+    --- PASS: TestValidateInvoiceWrite/missing_paths (0.00s)
+    --- PASS: TestValidateInvoiceWrite/missing_node_id (0.00s)
+    --- PASS: TestValidateInvoiceWrite/missing_payment_hash (0.00s)
+    --- PASS: TestValidateInvoiceWrite/missing_amount (0.00s)
+    --- PASS: TestValidateInvoiceWrite/missing_created_at (0.00s)
+=== CONT  TestValidateInvoiceAgainstRequest/matching_mirrored_fields
+=== CONT  TestValidateInvoiceAgainstRequestOfferAmount/offer_currency_bound_delegated
+=== CONT  TestValidateInvoiceAgainstRequestOfferAmount/quantity_scales_the_bound
+=== CONT  TestValidateInvoiceAgainstRequestOfferAmount/below_offer_amount_rejected
+=== CONT  TestValidateInvoiceAgainstRequestOfferAmount/above_offer_amount_passes
+--- PASS: TestValidateInvoiceAgainstRequestOfferAmount (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequestOfferAmount/at_offer_amount_passes (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequestOfferAmount/offer_currency_bound_delegated (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequestOfferAmount/quantity_scales_the_bound (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequestOfferAmount/below_offer_amount_rejected (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequestOfferAmount/above_offer_amount_passes (0.00s)
+=== CONT  TestValidateInvoiceExpiry/missing_created_at
+=== CONT  TestValidateInvoiceAgainstRequest/equal_length_byte_difference
+=== CONT  TestValidateInvoiceAgainstRequest/mismatched_field_data
+=== CONT  TestValidateInvoiceAgainstRequest/extra_mirrored_field
+=== CONT  TestValidateInvoiceAgainstRequest/missing_mirrored_field
+--- PASS: TestValidateInvoiceAgainstRequest (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequest/matching_mirrored_fields (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequest/equal_length_byte_difference (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequest/mismatched_field_data (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequest/extra_mirrored_field (0.00s)
+    --- PASS: TestValidateInvoiceAgainstRequest/missing_mirrored_field (0.00s)
+=== CONT  TestValidateInvoiceExpiry/overflow_is_not_expired
+=== CONT  TestValidateInvoiceExpiry/past_explicit_expiry
+=== CONT  TestValidateInvoiceExpiry/at_explicit_expiry_boundary
+=== CONT  TestValidateInvoiceExpiry/within_explicit_expiry
+=== CONT  TestValidateInvoiceExpiry/past_default_expiry
+=== CONT  TestValidateInvoiceExpiry/at_default_expiry_boundary
+=== CONT  TestValidateInvoiceExpiry/within_default_expiry
+--- PASS: TestValidateInvoiceExpiry (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/missing_created_at (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/overflow_is_not_expired (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/past_explicit_expiry (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/at_explicit_expiry_boundary (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/within_explicit_expiry (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/past_default_expiry (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/at_default_expiry_boundary (0.00s)
+    --- PASS: TestValidateInvoiceExpiry/within_default_expiry (0.00s)
+=== CONT  TestValidateInvoiceRead/missing_amount
+=== CONT  TestValidateInvoiceRequestReadSentinels/missing_payer_id
+=== CONT  TestValidateInvoiceRequestReadChain/absent_chain_rejected_on_non-mainnet
+=== CONT  TestValidateInvoiceRead/empty_invoice_paths
+=== CONT  TestValidateInvoiceRead/unknown_even_feature
+=== CONT  TestValidateInvoiceRead/unsupported_chain
+=== CONT  TestValidateInvoiceRead/present-but-nil_node_id
+=== CONT  TestValidateInvoiceRead/node_id_does_not_match_offer_issuer_id
+=== CONT  TestValidateInvoiceRead/unknown_even_type
+=== CONT  TestValidateInvoiceRead/unknown_odd_out-of-range_type_ignored
+=== CONT  TestValidateInvoiceRead/paths_count_exceeds_blinded_pay_count
+=== CONT  TestValidateInvoiceRead/missing_blinded_pay
+=== CONT  TestValidateInvoiceRead/missing_paths
+=== CONT  TestValidateInvoiceRead/missing_node_id
+=== CONT  TestValidateInvoiceRead/missing_payment_hash
+=== CONT  TestValidateInvoiceRead/missing_created_at
+=== CONT  TestValidateInvoiceRead/zero_amount
+--- PASS: TestValidateInvoiceRead (0.00s)
+    --- PASS: TestValidateInvoiceRead/missing_amount (0.00s)
+    --- PASS: TestValidateInvoiceRead/empty_invoice_paths (0.00s)
+    --- PASS: TestValidateInvoiceRead/unknown_even_feature (0.00s)
+    --- PASS: TestValidateInvoiceRead/unsupported_chain (0.00s)
+    --- PASS: TestValidateInvoiceRead/present-but-nil_node_id (0.00s)
+    --- PASS: TestValidateInvoiceRead/node_id_does_not_match_offer_issuer_id (0.05s)
+    --- PASS: TestValidateInvoiceRead/unknown_even_type (0.00s)
+    --- PASS: TestValidateInvoiceRead/unknown_odd_out-of-range_type_ignored (0.00s)
+    --- PASS: TestValidateInvoiceRead/paths_count_exceeds_blinded_pay_count (0.00s)
+    --- PASS: TestValidateInvoiceRead/missing_blinded_pay (0.00s)
+    --- PASS: TestValidateInvoiceRead/missing_paths (0.01s)
+    --- PASS: TestValidateInvoiceRead/missing_node_id (0.00s)
+    --- PASS: TestValidateInvoiceRead/missing_payment_hash (0.00s)
+    --- PASS: TestValidateInvoiceRead/missing_created_at (0.00s)
+    --- PASS: TestValidateInvoiceRead/zero_amount (0.00s)
+=== CONT  TestValidateInvoiceRequestReadSentinels/invreq_quantity_without_offer_quantity_max
+=== CONT  TestValidateInvoiceRequestWrite/missing_payer_id
+=== CONT  TestValidateInvoiceRequestReadSentinels/known_even_feature_bit_accepted
+--- PASS: TestBoatTextFields (0.00s)
+    --- PASS: TestBoatTextFields/offer (0.00s)
+    --- PASS: TestBoatTextFields/invoice (0.01s)
+    --- PASS: TestBoatTextFields/invoice_request (0.27s)
+=== CONT  TestValidateInvoiceRequestReadSentinels/unknown_even_feature_bit
+=== CONT  TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_in_signature_range_rejected
+=== CONT  TestValidateInvoiceRequestReadSentinels/unknown_odd_TLV_in_signature_range_ignored
+=== CONT  TestValidateInvoiceRequestReadSentinels/unknown_even_type_34_rejected
+=== CONT  TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_type_in_range
+=== CONT  TestValidateInvoiceRequestReadSentinels/out-of-range_TLV_in_decoded_extras
+=== CONT  TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_offer_field_(quantity_max)
+=== CONT  TestValidateInvoiceRequestReadSentinels/missing_signature
+=== CONT  TestValidateInvoiceRequestReadSentinels/quantity_exceeds_max
+=== CONT  TestValidateInvoiceRequestReadSentinels/quantity_present_but_zero_with_quantity_max
+=== CONT  TestValidateInvoiceRequestReadSentinels/quantity_missing_with_quantity_max
+=== CONT  TestValidateInvoiceRequestReadSentinels/missing_amount
+=== CONT  TestValidateInvoiceRequestWrite/invalid_UTF-8_in_payer_note
+=== CONT  TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max_dup
+=== CONT  TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max
+=== CONT  TestValidateInvoiceRequestWrite/spontaneous_request_carrying_quantity
+=== CONT  TestValidateInvoiceRequestWrite/happy_path
+=== CONT  TestValidateInvoiceRequestWrite/empty_blinded_paths
+=== CONT  TestValidateInvoiceRequestReadSentinels/present-but-nil_payer_id
+=== CONT  TestValidateInvoiceRequestReadSentinels/missing_metadata
+=== CONT  TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_quantity
+=== CONT  TestValidateInvoiceRequestReadSentinels/present-but-nil_offer_issuer_id
+=== CONT  TestValidateInvoiceRequestWrite/missing_amount
+=== CONT  TestValidateInvoiceRequestWrite/missing_description
+=== CONT  TestValidateInvoiceRequestWrite/present-but-nil_offer_issuer_id
+=== CONT  TestValidateInvoiceRequestWrite/present-but-nil_payer_id
+=== CONT  TestValidateInvoiceNodeID/matches_the_path's_final_node
+=== CONT  TestValidateInvoiceRequestReadChain/present_chain_mismatch_rejected
+--- PASS: TestValidateInvoiceRequestReadSentinels (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/missing_payer_id (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/invreq_quantity_without_offer_quantity_max (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/unknown_even_feature_bit (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/known_even_feature_bit_accepted (0.05s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_in_signature_range_rejected (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/unknown_odd_TLV_in_signature_range_ignored (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/unknown_even_TLV_type_in_range (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/unknown_even_type_34_rejected (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/out-of-range_TLV_in_decoded_extras (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_offer_field_(quantity_max) (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/missing_signature (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/quantity_exceeds_max (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/quantity_present_but_zero_with_quantity_max (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/quantity_missing_with_quantity_max (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/missing_amount (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/present-but-nil_payer_id (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/spontaneous_request_carrying_quantity (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/missing_metadata (0.01s)
+    --- PASS: TestValidateInvoiceRequestReadSentinels/present-but-nil_offer_issuer_id (0.00s)
+=== CONT  TestValidateInvoiceRequestWrite/missing_metadata
+--- PASS: TestValidateInvoiceRequestWrite (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/missing_payer_id (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/invalid_UTF-8_in_payer_note (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max_dup (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/spontaneous_request_offer_quantity_max (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/spontaneous_request_carrying_quantity (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/happy_path (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/empty_blinded_paths (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/missing_amount (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/missing_description (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/present-but-nil_offer_issuer_id (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/present-but-nil_payer_id (0.00s)
+    --- PASS: TestValidateInvoiceRequestWrite/missing_metadata (0.00s)
+=== CONT  TestSignatureVerifyVector/vector_0
+--- PASS: TestSignatureVerifyVector (0.00s)
+    --- PASS: TestSignatureVerifyVector/vector_0 (0.00s)
+=== CONT  TestCheckBip353Name/happy_path_with_allowed_alphabet
+=== CONT  TestValidateReadRejectsBadSignature/invoice_request_wrong_key
+--- PASS: TestValidateInvoiceRequestReadChain (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadChain/absent_chain_rejected_on_non-mainnet (0.00s)
+    --- PASS: TestValidateInvoiceRequestReadChain/present_chain_mismatch_rejected (0.00s)
+=== CONT  TestValidateInvoiceNodeID/offerless_request,_confirmed_key_differs
+=== CONT  TestValidateInvoiceNodeID/offerless_request,_no_key_confirmed
+=== CONT  TestValidateInvoiceNodeID/caller_supplies_no_final_node
+=== CONT  TestValidateInvoiceNodeID/invoice_node_id_absent
+=== CONT  TestValidateInvoiceNodeID/another_node_on_the_path_impersonates
+=== CONT  TestCheckBip353Name/both_empty_name_and_domain_rejected
+=== CONT  TestCheckBip353Name/minimal_valid_name_and_domain
+=== CONT  TestCheckBip353Name/domain_length_shorter_than_remaining_bytes_rejected
+=== CONT  TestCheckBip353Name/control_byte_rejected_in_name
+--- PASS: TestValidateInvoiceNodeID (0.00s)
+    --- PASS: TestValidateInvoiceNodeID/matches_the_path's_final_node (0.00s)
+    --- PASS: TestValidateInvoiceNodeID/offerless_request,_confirmed_key_differs (0.00s)
+    --- PASS: TestValidateInvoiceNodeID/offerless_request,_no_key_confirmed (0.00s)
+    --- PASS: TestValidateInvoiceNodeID/caller_supplies_no_final_node (0.00s)
+    --- PASS: TestValidateInvoiceNodeID/another_node_on_the_path_impersonates (0.00s)
+    --- PASS: TestValidateInvoiceNodeID/invoice_node_id_absent (0.01s)
+=== CONT  TestCheckBip353Name/name_truncated_before_domain_len
+=== CONT  TestCheckBip353Name/domain_byte_outside_alphabet
+=== CONT  TestCheckBip353Name/name_byte_outside_alphabet
+=== CONT  TestCheckBip353Name/absent_field_is_no-op
+=== CONT  TestCheckBip353Name/empty_domain_rejected
+=== CONT  TestCheckBip353Name/empty_name_rejected
+=== CONT  TestCheckBip353Name/present_but_empty_rejected
+=== CONT  TestValidateReadRejectsBadSignature/invoice_mutated_after_signing
+=== CONT  TestCheckBip353Name/domain_length_mismatch
+=== CONT  TestDecodeOfferStringInvalid/wrong_HRP
+--- PASS: TestCheckBip353Name (0.00s)
+    --- PASS: TestCheckBip353Name/happy_path_with_allowed_alphabet (0.00s)
+    --- PASS: TestCheckBip353Name/both_empty_name_and_domain_rejected (0.00s)
+    --- PASS: TestCheckBip353Name/minimal_valid_name_and_domain (0.00s)
+    --- PASS: TestCheckBip353Name/domain_length_shorter_than_remaining_bytes_rejected (0.00s)
+    --- PASS: TestCheckBip353Name/control_byte_rejected_in_name (0.00s)
+    --- PASS: TestCheckBip353Name/name_truncated_before_domain_len (0.00s)
+    --- PASS: TestCheckBip353Name/domain_byte_outside_alphabet (0.00s)
+    --- PASS: TestCheckBip353Name/name_byte_outside_alphabet (0.00s)
+    --- PASS: TestCheckBip353Name/absent_field_is_no-op (0.00s)
+    --- PASS: TestCheckBip353Name/domain_length_mismatch (0.00s)
+    --- PASS: TestCheckBip353Name/empty_domain_rejected (0.00s)
+    --- PASS: TestCheckBip353Name/empty_name_rejected (0.00s)
+    --- PASS: TestCheckBip353Name/present_but_empty_rejected (0.00s)
+=== CONT  TestValidateInvoiceErrorRead/known_only
+=== CONT  TestDecodeOfferStringInvalid/reader_gate_failure
+--- PASS: TestDecodeOfferStringInvalid (0.00s)
+    --- PASS: TestDecodeOfferStringInvalid/wrong_HRP (0.00s)
+    --- PASS: TestDecodeOfferStringInvalid/reader_gate_failure (0.00s)
+=== CONT  TestMerkleRootUnsortedInput/unsorted
+=== CONT  TestValidateInvoiceErrorRead/unknown_even_zero-length_rejected
+=== CONT  TestValidateInvoiceErrorRead/unknown_even_rejected
+=== CONT  TestValidateInvoiceErrorRead/unknown_odd_tolerated
+--- PASS: TestValidateInvoiceErrorRead (0.00s)
+    --- PASS: TestValidateInvoiceErrorRead/known_only (0.00s)
+    --- PASS: TestValidateInvoiceErrorRead/unknown_even_zero-length_rejected (0.00s)
+    --- PASS: TestValidateInvoiceErrorRead/unknown_even_rejected (0.00s)
+    --- PASS: TestValidateInvoiceErrorRead/unknown_odd_tolerated (0.00s)
+=== CONT  TestMerkleRootEmptyInput/nil_slice
+=== CONT  TestMerkleRootUnsortedInput/sorted_accepted
+=== CONT  TestMerkleRootUnsortedInput/duplicate
+--- PASS: TestMerkleRootUnsortedInput (0.00s)
+    --- PASS: TestMerkleRootUnsortedInput/unsorted (0.00s)
+    --- PASS: TestMerkleRootUnsortedInput/sorted_accepted (0.00s)
+    --- PASS: TestMerkleRootUnsortedInput/duplicate (0.00s)
+=== CONT  TestValidateReadRejectsBadSignature/invoice_wrong_key
+=== CONT  TestMerkleVectorIntermediateHashes/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether
+--- PASS: TestMerkleVectorIntermediateHashes (0.00s)
+    --- PASS: TestMerkleVectorIntermediateHashes/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether (0.00s)
+=== CONT  TestValidateReadRejectsBadSignature/invoice_request_mutated_after_signing
+=== CONT  TestNonceHash/type_1_nonce
+=== CONT  TestMerkleRootVectors/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether
+--- PASS: TestMerkleRootVectors (0.00s)
+    --- PASS: TestMerkleRootVectors/BOAT_12_AETHER_invoice_request_vector,_signed_with_the_BOAT_signature_tag_aether (0.00s)
+=== CONT  TestNonceHash/type_1001_nonce_multi-byte_bigsize
+=== CONT  TestNonceHash/type_2_nonce
+--- PASS: TestNonceHash (0.00s)
+    --- PASS: TestNonceHash/type_1_nonce (0.00s)
+    --- PASS: TestNonceHash/type_1001_nonce_multi-byte_bigsize (0.00s)
+    --- PASS: TestNonceHash/type_2_nonce (0.00s)
+=== CONT  TestDecodeInvoiceStringInvalid/wrong_HRP
+=== CONT  TestMerkleRootEmptyInput/empty_slice
+--- PASS: TestMerkleRootEmptyInput (0.00s)
+    --- PASS: TestMerkleRootEmptyInput/nil_slice (0.00s)
+    --- PASS: TestMerkleRootEmptyInput/empty_slice (0.00s)
+=== CONT  TestDecodeInvoiceStringInvalid/malformed_bech32
+--- PASS: TestDecodeInvoiceStringInvalid (0.00s)
+    --- PASS: TestDecodeInvoiceStringInvalid/wrong_HRP (0.00s)
+    --- PASS: TestDecodeInvoiceStringInvalid/malformed_bech32 (0.00s)
+=== CONT  TestDecodeInvoiceError/truncated
+=== CONT  TestInvoiceErrorRoundTrip/all_fields
+=== CONT  TestInvoiceErrorEncodeValidates/missing_error
+=== CONT  TestDecodeInvoiceError/unknown_odd_tolerated
+--- PASS: TestDecodeInvoiceError (0.00s)
+    --- PASS: TestDecodeInvoiceError/truncated (0.00s)
+    --- PASS: TestDecodeInvoiceError/unknown_odd_tolerated (0.00s)
+=== CONT  TestDecodeRejectsNonMinimalFeatures/offer_features
+=== CONT  TestInvoiceErrorRoundTrip/minimal_error_only
+--- PASS: TestInvoiceErrorRoundTrip (0.00s)
+    --- PASS: TestInvoiceErrorRoundTrip/all_fields (0.00s)
+    --- PASS: TestInvoiceErrorRoundTrip/minimal_error_only (0.00s)
+=== CONT  TestDecodeRejectsNonMinimalFeatures/invoice_features
+=== CONT  TestInvoiceErrorEncodeValidates/non-utf8_error
+=== CONT  TestInvoiceErrorEncodeValidates/empty_error
+--- PASS: TestInvoiceErrorEncodeValidates (0.00s)
+    --- PASS: TestInvoiceErrorEncodeValidates/missing_error (0.00s)
+    --- PASS: TestInvoiceErrorEncodeValidates/non-utf8_error (0.00s)
+    --- PASS: TestInvoiceErrorEncodeValidates/empty_error (0.00s)
+=== CONT  TestBech32DecodeErrors/empty_string
+=== CONT  TestBech32DecodeErrors/invalid_character
+=== CONT  TestBech32DecodeErrors/separator_only
+=== CONT  TestBech32DecodeErrors/no_data_after_separator
+=== CONT  TestBech32DecodeErrors/no_separator
+--- PASS: TestBech32DecodeErrors (0.00s)
+    --- PASS: TestBech32DecodeErrors/empty_string (0.00s)
+    --- PASS: TestBech32DecodeErrors/invalid_character (0.00s)
+    --- PASS: TestBech32DecodeErrors/separator_only (0.00s)
+    --- PASS: TestBech32DecodeErrors/no_data_after_separator (0.00s)
+    --- PASS: TestBech32DecodeErrors/no_separator (0.00s)
+=== CONT  TestStripContinuation/no_continuation
+=== CONT  TestStripContinuation/trailing_plus_with_space
+=== CONT  TestStripContinuation/plus_inside_the_prefix_with_whitespace
+=== CONT  TestStripContinuation/plus_after_the_separator
+=== CONT  TestStripContinuation/plus_before_the_separator
+=== CONT  TestStripContinuation/plus_inside_the_prefix
+=== CONT  TestStripContinuation/plus_joined_to_plus_by_whitespace
+=== CONT  TestStripContinuation/consecutive_plus
+=== CONT  TestStripContinuation/leading_plus_with_whitespace
+=== CONT  TestStripContinuation/leading_plus
+=== CONT  TestStripContinuation/continuation_with_crlf_and_space
+=== CONT  TestStripContinuation/trailing_plus
+=== CONT  TestStripContinuation/continuation_with_every_ascii_whitespace
+=== CONT  TestStripContinuation/continuation_with_form_feed
+=== CONT  TestStripContinuation/continuation_with_vertical_tab
+=== CONT  TestStripContinuation/continuation_with_whitespace
+=== CONT  TestStripContinuation/continuation_with_newline
+=== CONT  TestStripContinuation/simple_continuation
+--- PASS: TestStripContinuation (0.01s)
+    --- PASS: TestStripContinuation/no_continuation (0.00s)
+    --- PASS: TestStripContinuation/trailing_plus_with_space (0.00s)
+    --- PASS: TestStripContinuation/plus_inside_the_prefix_with_whitespace (0.00s)
+    --- PASS: TestStripContinuation/plus_after_the_separator (0.00s)
+    --- PASS: TestStripContinuation/plus_before_the_separator (0.00s)
+    --- PASS: TestStripContinuation/plus_inside_the_prefix (0.00s)
+    --- PASS: TestStripContinuation/plus_joined_to_plus_by_whitespace (0.00s)
+    --- PASS: TestStripContinuation/consecutive_plus (0.00s)
+    --- PASS: TestStripContinuation/leading_plus_with_whitespace (0.00s)
+    --- PASS: TestStripContinuation/leading_plus (0.00s)
+    --- PASS: TestStripContinuation/continuation_with_crlf_and_space (0.00s)
+    --- PASS: TestStripContinuation/trailing_plus (0.00s)
+    --- PASS: TestStripContinuation/continuation_with_every_ascii_whitespace (0.00s)
+    --- PASS: TestStripContinuation/continuation_with_form_feed (0.00s)
+    --- PASS: TestStripContinuation/continuation_with_vertical_tab (0.00s)
+    --- PASS: TestStripContinuation/continuation_with_whitespace (0.00s)
+    --- PASS: TestStripContinuation/continuation_with_newline (0.00s)
+    --- PASS: TestStripContinuation/simple_continuation (0.00s)
+=== CONT  TestBech32RoundTrip/lno
+=== CONT  TestEncodeWritesMinimalFeatures/offer
+=== CONT  TestEncodeWritesMinimalFeatures/invoice
+=== CONT  TestBech32RoundTrip/lni
+=== CONT  TestBech32RoundTrip/lnr
+--- PASS: TestBech32RoundTrip (0.00s)
+    --- PASS: TestBech32RoundTrip/lno (0.00s)
+    --- PASS: TestBech32RoundTrip/lni (0.00s)
+    --- PASS: TestBech32RoundTrip/lnr (0.00s)
+=== CONT  TestEncodeWritesMinimalFeatures/invoice_request_for_an_offer
+=== CONT  TestEncodeWritesMinimalFeatures/invoice_request
+--- PASS: TestEncodeWritesMinimalFeatures (0.01s)
+    --- PASS: TestEncodeWritesMinimalFeatures/offer (0.00s)
+    --- PASS: TestEncodeWritesMinimalFeatures/invoice (0.00s)
+    --- PASS: TestEncodeWritesMinimalFeatures/invoice_request_for_an_offer (0.00s)
+    --- PASS: TestEncodeWritesMinimalFeatures/invoice_request (0.00s)
+=== CONT  TestEncodePayloadSize/nil_payload
+=== CONT  TestChainsRecordRoundTrip/single_testnet_chain
+=== CONT  TestEncodePayloadSize/one_byte_above_the_longest_payload
+=== CONT  TestEncodePayloadSize/longest_payload
+=== CONT  TestDecodeRejectsNonMinimalFeatures/invreq_features
+--- PASS: TestDecodeRejectsNonMinimalFeatures (0.00s)
+    --- PASS: TestDecodeRejectsNonMinimalFeatures/offer_features (0.00s)
+    --- PASS: TestDecodeRejectsNonMinimalFeatures/invoice_features (0.00s)
+    --- PASS: TestDecodeRejectsNonMinimalFeatures/invreq_features (0.00s)
+=== CONT  TestEncodePayloadSize/three_maximal_offer_fields
+--- PASS: TestValidateReadRejectsBadSignature (0.00s)
+    --- PASS: TestValidateReadRejectsBadSignature/invoice_request_wrong_key (0.00s)
+    --- PASS: TestValidateReadRejectsBadSignature/invoice_mutated_after_signing (0.04s)
+    --- PASS: TestValidateReadRejectsBadSignature/invoice_wrong_key (0.04s)
+    --- PASS: TestValidateReadRejectsBadSignature/invoice_request_mutated_after_signing (0.01s)
+=== CONT  TestEncodePayloadSize/one_byte
+=== CONT  TestEncodePayloadSize/empty_payload
+=== CONT  TestValidateOfferWrite/happy_path_with_issuer_id_only
+=== CONT  TestChainsRecordRoundTrip/two_chains_liquidv1_then_bitcoin
+=== CONT  TestChainsRecordRoundTrip/single_bitcoin_chain
+--- PASS: TestChainsRecordRoundTrip (0.00s)
+    --- PASS: TestChainsRecordRoundTrip/single_testnet_chain (0.00s)
+    --- PASS: TestChainsRecordRoundTrip/two_chains_liquidv1_then_bitcoin (0.00s)
+    --- PASS: TestChainsRecordRoundTrip/single_bitcoin_chain (0.00s)
+=== CONT  TestDecodeFallbackAddrsRejectsTruncated/missing_version_byte
+=== CONT  TestValidateOfferWrite/invalid_UTF-8_in_issuer
+=== CONT  TestValidateOfferWrite/invalid_UTF-8_in_description
+=== CONT  TestValidateOfferWrite/blinded_path_with_zero_hops
+=== CONT  TestValidateOfferWrite/empty_blinded_paths_list
+=== CONT  TestValidateOfferWrite/unknown_even_TLV_in_decoded_extras
+=== CONT  TestValidateOfferWrite/out-of-range_TLV_in_decoded_extras
+=== CONT  TestValidateOfferWrite/currency_unknown_ISO_4217_code
+=== CONT  TestValidateOfferWrite/currency_wrong_length
+=== CONT  TestValidateOfferWrite/empty_offer_chains
+=== CONT  TestValidateOfferWrite/present-but-nil_issuer_id
+=== CONT  TestValidateOfferWrite/no_issuer_or_paths
+=== CONT  TestValidateOfferWrite/zero_amount_with_description
+=== CONT  TestValidateOfferWrite/currency_without_amount
+=== CONT  TestValidateOfferWrite/amount_without_description
+--- PASS: TestValidateOfferWrite (0.00s)
+    --- PASS: TestValidateOfferWrite/happy_path_with_issuer_id_only (0.00s)
+    --- PASS: TestValidateOfferWrite/invalid_UTF-8_in_issuer (0.00s)
+    --- PASS: TestValidateOfferWrite/invalid_UTF-8_in_description (0.00s)
+    --- PASS: TestValidateOfferWrite/blinded_path_with_zero_hops (0.00s)
+    --- PASS: TestValidateOfferWrite/empty_blinded_paths_list (0.00s)
+    --- PASS: TestValidateOfferWrite/unknown_even_TLV_in_decoded_extras (0.00s)
+    --- PASS: TestValidateOfferWrite/out-of-range_TLV_in_decoded_extras (0.00s)
+    --- PASS: TestValidateOfferWrite/currency_unknown_ISO_4217_code (0.00s)
+    --- PASS: TestValidateOfferWrite/currency_wrong_length (0.00s)
+    --- PASS: TestValidateOfferWrite/empty_offer_chains (0.00s)
+    --- PASS: TestValidateOfferWrite/present-but-nil_issuer_id (0.00s)
+    --- PASS: TestValidateOfferWrite/no_issuer_or_paths (0.00s)
+    --- PASS: TestValidateOfferWrite/zero_amount_with_description (0.00s)
+    --- PASS: TestValidateOfferWrite/currency_without_amount (0.00s)
+    --- PASS: TestValidateOfferWrite/amount_without_description (0.00s)
+=== CONT  TestDecodeBlindedPayInfosRejectsTruncated/missing_fee_base
+=== CONT  TestDecodeFallbackAddrsRejectsTruncated/exceeds_cap
+=== CONT  TestDecodeFallbackAddrsRejectsTruncated/addrlen_exceeds_remaining
+=== CONT  TestDecodeFallbackAddrsRejectsTruncated/truncated_address_payload
+=== CONT  TestDecodeFallbackAddrsRejectsTruncated/missing_length_bytes
+--- PASS: TestDecodeFallbackAddrsRejectsTruncated (0.00s)
+    --- PASS: TestDecodeFallbackAddrsRejectsTruncated/missing_version_byte (0.00s)
+    --- PASS: TestDecodeFallbackAddrsRejectsTruncated/exceeds_cap (0.00s)
+    --- PASS: TestDecodeFallbackAddrsRejectsTruncated/addrlen_exceeds_remaining (0.00s)
+    --- PASS: TestDecodeFallbackAddrsRejectsTruncated/truncated_address_payload (0.00s)
+    --- PASS: TestDecodeFallbackAddrsRejectsTruncated/missing_length_bytes (0.00s)
+=== CONT  TestVerifyInvoiceDirect/valid_round-trip_verifies
+=== CONT  TestDecodeBlindedPayInfosRejectsTruncated/inverted_htlc_range
+=== CONT  TestDecodeBlindedPayInfosRejectsTruncated/non-minimal_features
+=== CONT  TestDecodeBlindedPayInfosRejectsTruncated/exceeds_cap
+=== CONT  TestDecodeBlindedPayInfosRejectsTruncated/features_length_exceeds_remaining
+--- PASS: TestDecodeBlindedPayInfosRejectsTruncated (0.00s)
+    --- PASS: TestDecodeBlindedPayInfosRejectsTruncated/missing_fee_base (0.00s)
+    --- PASS: TestDecodeBlindedPayInfosRejectsTruncated/inverted_htlc_range (0.00s)
+    --- PASS: TestDecodeBlindedPayInfosRejectsTruncated/non-minimal_features (0.00s)
+    --- PASS: TestDecodeBlindedPayInfosRejectsTruncated/exceeds_cap (0.00s)
+    --- PASS: TestDecodeBlindedPayInfosRejectsTruncated/features_length_exceeds_remaining (0.00s)
+=== CONT  TestDecodeChainsRecord/length_not_multiple_of_32
+=== CONT  TestVerifyInvoiceDirect/missing_signature
+=== CONT  TestVerifyInvoiceDirect/nil_invoice_node_id
+=== CONT  TestVerifyInvoiceDirect/missing_invoice_node_id
+=== CONT  TestVerifyInvoiceRequestDirect/valid_round-trip_verifies
+--- PASS: TestDecodeAcceptsAboveWriterLimit (0.59s)
+=== CONT  TestDecodeChainsRecord/exceeds_cap
+--- PASS: TestDecodeChainsRecord (0.00s)
+    --- PASS: TestDecodeChainsRecord/length_not_multiple_of_32 (0.00s)
+    --- PASS: TestDecodeChainsRecord/exceeds_cap (0.00s)
+--- PASS: TestVerifyInvoiceDirect (0.00s)
+    --- PASS: TestVerifyInvoiceDirect/valid_round-trip_verifies (0.00s)
+    --- PASS: TestVerifyInvoiceDirect/missing_signature (0.00s)
+    --- PASS: TestVerifyInvoiceDirect/nil_invoice_node_id (0.00s)
+    --- PASS: TestVerifyInvoiceDirect/missing_invoice_node_id (0.00s)
+=== CONT  TestVerifyInvoiceRequestDirect/missing_signature
+--- PASS: TestDecodeWrappedMaxPayload (0.59s)
+=== CONT  TestVerifyInvoiceRequestDirect/nil_invreq_payer_id
+=== CONT  TestSignatureVerifyRejectsTampering/tampered_root
+=== CONT  TestSignatureVerifyRejectsTampering/cross-tag_replay_rejected
+=== CONT  TestSignatureVerifyRejectsTampering/malformed_64-byte_signature
+=== CONT  TestNilKeyGuards/verify_signature_nil_key
+=== CONT  TestNilKeyGuards/sign_invoice_nil_key
+=== CONT  TestVerifyInvoiceRequestDirect/missing_invreq_payer_id
+=== CONT  TestNilKeyGuards/sign_invoice_request_nil_key
+--- PASS: TestVerifyInvoiceRequestDirect (0.00s)
+    --- PASS: TestVerifyInvoiceRequestDirect/missing_signature (0.00s)
+    --- PASS: TestVerifyInvoiceRequestDirect/valid_round-trip_verifies (0.00s)
+    --- PASS: TestVerifyInvoiceRequestDirect/nil_invreq_payer_id (0.00s)
+    --- PASS: TestVerifyInvoiceRequestDirect/missing_invreq_payer_id (0.00s)
+=== CONT  TestNilKeyGuards/sign_message_nil_key
+=== CONT  TestSignatureVerifyRejectsTampering/wrong_public_key
+=== CONT  TestSignatureVerifyRejectsTampering/tampered_signature_byte
+--- PASS: TestNilKeyGuards (0.00s)
+    --- PASS: TestNilKeyGuards/verify_signature_nil_key (0.00s)
+    --- PASS: TestNilKeyGuards/sign_invoice_nil_key (0.00s)
+    --- PASS: TestNilKeyGuards/sign_message_nil_key (0.00s)
+    --- PASS: TestNilKeyGuards/sign_invoice_request_nil_key (0.00s)
+--- PASS: TestSignatureVerifyRejectsTampering (0.06s)
+    --- PASS: TestSignatureVerifyRejectsTampering/tampered_root (0.00s)
+    --- PASS: TestSignatureVerifyRejectsTampering/cross-tag_replay_rejected (0.00s)
+    --- PASS: TestSignatureVerifyRejectsTampering/malformed_64-byte_signature (0.00s)
+    --- PASS: TestSignatureVerifyRejectsTampering/tampered_signature_byte (0.00s)
+    --- PASS: TestSignatureVerifyRejectsTampering/wrong_public_key (0.00s)
+--- PASS: TestEncodePayloadSize (0.00s)
+    --- PASS: TestEncodePayloadSize/nil_payload (0.00s)
+    --- PASS: TestEncodePayloadSize/one_byte_above_the_longest_payload (0.00s)
+    --- PASS: TestEncodePayloadSize/three_maximal_offer_fields (0.08s)
+    --- PASS: TestEncodePayloadSize/one_byte (0.00s)
+    --- PASS: TestEncodePayloadSize/empty_payload (0.00s)
+    --- PASS: TestEncodePayloadSize/longest_payload (0.22s)
+=== RUN   FuzzDecodeOffer
+=== RUN   FuzzDecodeOffer/seed#0
+=== RUN   FuzzDecodeOffer/seed#1
+=== RUN   FuzzDecodeOffer/seed#2
+=== RUN   FuzzDecodeOffer/seed#3
+=== RUN   FuzzDecodeOffer/seed#4
+=== RUN   FuzzDecodeOffer/seed#5
+=== RUN   FuzzDecodeOffer/seed#6
+=== RUN   FuzzDecodeOffer/seed#7
+=== RUN   FuzzDecodeOffer/seed#8
+=== RUN   FuzzDecodeOffer/seed#9
+=== RUN   FuzzDecodeOffer/seed#10
+=== RUN   FuzzDecodeOffer/seed#11
+=== RUN   FuzzDecodeOffer/seed#12
+=== RUN   FuzzDecodeOffer/seed#13
+=== RUN   FuzzDecodeOffer/seed#14
+=== RUN   FuzzDecodeOffer/seed#15
+=== RUN   FuzzDecodeOffer/seed#16
+=== RUN   FuzzDecodeOffer/seed#17
+=== RUN   FuzzDecodeOffer/seed#18
+=== RUN   FuzzDecodeOffer/seed#19
+=== RUN   FuzzDecodeOffer/seed#20
+=== RUN   FuzzDecodeOffer/seed#21
+=== RUN   FuzzDecodeOffer/seed#22
+=== RUN   FuzzDecodeOffer/seed#23
+=== RUN   FuzzDecodeOffer/seed#24
+=== RUN   FuzzDecodeOffer/seed#25
+=== RUN   FuzzDecodeOffer/seed#26
+=== RUN   FuzzDecodeOffer/seed#27
+=== RUN   FuzzDecodeOffer/seed#28
+=== RUN   FuzzDecodeOffer/seed#29
+=== RUN   FuzzDecodeOffer/seed#30
+=== RUN   FuzzDecodeOffer/seed#31
+=== RUN   FuzzDecodeOffer/seed#32
+=== RUN   FuzzDecodeOffer/seed#33
+=== RUN   FuzzDecodeOffer/seed#34
+=== RUN   FuzzDecodeOffer/seed#35
+=== RUN   FuzzDecodeOffer/seed#36
+=== RUN   FuzzDecodeOffer/seed#37
+=== RUN   FuzzDecodeOffer/seed#38
+=== RUN   FuzzDecodeOffer/seed#39
+=== RUN   FuzzDecodeOffer/seed#40
+=== RUN   FuzzDecodeOffer/seed#41
+=== RUN   FuzzDecodeOffer/seed#42
+=== RUN   FuzzDecodeOffer/seed#43
+=== RUN   FuzzDecodeOffer/seed#44
+=== RUN   FuzzDecodeOffer/seed#45
+=== RUN   FuzzDecodeOffer/seed#46
+=== RUN   FuzzDecodeOffer/seed#47
+=== RUN   FuzzDecodeOffer/seed#48
+=== RUN   FuzzDecodeOffer/seed#49
+=== RUN   FuzzDecodeOffer/seed#50
+--- PASS: FuzzDecodeOffer (0.01s)
+    --- PASS: FuzzDecodeOffer/seed#0 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#1 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#2 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#3 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#4 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#5 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#6 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#7 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#8 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#9 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#10 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#11 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#12 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#13 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#14 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#15 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#16 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#17 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#18 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#19 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#20 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#21 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#22 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#23 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#24 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#25 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#26 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#27 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#28 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#29 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#30 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#31 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#32 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#33 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#34 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#35 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#36 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#37 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#38 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#39 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#40 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#41 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#42 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#43 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#44 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#45 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#46 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#47 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#48 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#49 (0.00s)
+    --- PASS: FuzzDecodeOffer/seed#50 (0.00s)
+=== RUN   FuzzDecodeInvoiceRequest
+=== RUN   FuzzDecodeInvoiceRequest/seed#0
+--- PASS: FuzzDecodeInvoiceRequest (0.00s)
+    --- PASS: FuzzDecodeInvoiceRequest/seed#0 (0.00s)
+=== RUN   FuzzDecodeInvoice
+=== RUN   FuzzDecodeInvoice/seed#0
+--- PASS: FuzzDecodeInvoice (0.00s)
+    --- PASS: FuzzDecodeInvoice/seed#0 (0.00s)
+=== RUN   FuzzDecodeInvoiceError
+=== RUN   FuzzDecodeInvoiceError/seed#0
+--- PASS: FuzzDecodeInvoiceError (0.00s)
+    --- PASS: FuzzDecodeInvoiceError/seed#0 (0.00s)
+=== RUN   FuzzDecodeOfferString
+=== RUN   FuzzDecodeOfferString/seed#0
+=== RUN   FuzzDecodeOfferString/seed#1
+=== RUN   FuzzDecodeOfferString/seed#2
+=== RUN   FuzzDecodeOfferString/seed#3
+=== RUN   FuzzDecodeOfferString/seed#4
+=== RUN   FuzzDecodeOfferString/seed#5
+=== RUN   FuzzDecodeOfferString/seed#6
+=== RUN   FuzzDecodeOfferString/seed#7
+=== RUN   FuzzDecodeOfferString/seed#8
+=== RUN   FuzzDecodeOfferString/seed#9
+=== RUN   FuzzDecodeOfferString/seed#10
+=== RUN   FuzzDecodeOfferString/seed#11
+=== RUN   FuzzDecodeOfferString/seed#12
+=== RUN   FuzzDecodeOfferString/seed#13
+=== RUN   FuzzDecodeOfferString/seed#14
+=== RUN   FuzzDecodeOfferString/seed#15
+=== RUN   FuzzDecodeOfferString/seed#16
+=== RUN   FuzzDecodeOfferString/seed#17
+=== RUN   FuzzDecodeOfferString/seed#18
+=== RUN   FuzzDecodeOfferString/seed#19
+=== RUN   FuzzDecodeOfferString/seed#20
+=== RUN   FuzzDecodeOfferString/seed#21
+=== RUN   FuzzDecodeOfferString/seed#22
+=== RUN   FuzzDecodeOfferString/seed#23
+=== RUN   FuzzDecodeOfferString/seed#24
+=== RUN   FuzzDecodeOfferString/seed#25
+=== RUN   FuzzDecodeOfferString/seed#26
+=== RUN   FuzzDecodeOfferString/seed#27
+=== RUN   FuzzDecodeOfferString/seed#28
+=== RUN   FuzzDecodeOfferString/seed#29
+=== RUN   FuzzDecodeOfferString/seed#30
+=== RUN   FuzzDecodeOfferString/seed#31
+=== RUN   FuzzDecodeOfferString/seed#32
+=== RUN   FuzzDecodeOfferString/seed#33
+=== RUN   FuzzDecodeOfferString/seed#34
+=== RUN   FuzzDecodeOfferString/seed#35
+=== RUN   FuzzDecodeOfferString/seed#36
+=== RUN   FuzzDecodeOfferString/seed#37
+=== RUN   FuzzDecodeOfferString/seed#38
+=== RUN   FuzzDecodeOfferString/seed#39
+=== RUN   FuzzDecodeOfferString/seed#40
+=== RUN   FuzzDecodeOfferString/seed#41
+=== RUN   FuzzDecodeOfferString/seed#42
+=== RUN   FuzzDecodeOfferString/seed#43
+=== RUN   FuzzDecodeOfferString/seed#44
+=== RUN   FuzzDecodeOfferString/seed#45
+=== RUN   FuzzDecodeOfferString/seed#46
+=== RUN   FuzzDecodeOfferString/seed#47
+=== RUN   FuzzDecodeOfferString/seed#48
+=== RUN   FuzzDecodeOfferString/seed#49
+=== RUN   FuzzDecodeOfferString/seed#50
+=== RUN   FuzzDecodeOfferString/seed#51
+=== RUN   FuzzDecodeOfferString/seed#52
+--- PASS: FuzzDecodeOfferString (0.06s)
+    --- PASS: FuzzDecodeOfferString/seed#0 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#1 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#2 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#3 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#4 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#5 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#6 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#7 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#8 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#9 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#10 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#11 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#12 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#13 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#14 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#15 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#16 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#17 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#18 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#19 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#20 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#21 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#22 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#23 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#24 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#25 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#26 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#27 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#28 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#29 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#30 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#31 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#32 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#33 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#34 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#35 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#36 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#37 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#38 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#39 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#40 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#41 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#42 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#43 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#44 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#45 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#46 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#47 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#48 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#49 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#50 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#51 (0.00s)
+    --- PASS: FuzzDecodeOfferString/seed#52 (0.00s)
+=== RUN   FuzzDecodeInvoiceRequestString
+=== RUN   FuzzDecodeInvoiceRequestString/seed#0
+--- PASS: FuzzDecodeInvoiceRequestString (0.00s)
+    --- PASS: FuzzDecodeInvoiceRequestString/seed#0 (0.00s)
+=== RUN   FuzzDecodeInvoiceString
+=== RUN   FuzzDecodeInvoiceString/seed#0
+--- PASS: FuzzDecodeInvoiceString (0.00s)
+    --- PASS: FuzzDecodeInvoiceString/seed#0 (0.00s)
+=== RUN   FuzzBech32RoundTrip
+=== RUN   FuzzBech32RoundTrip/seed#0
+=== RUN   FuzzBech32RoundTrip/seed#1
+=== RUN   FuzzBech32RoundTrip/seed#2
+--- PASS: FuzzBech32RoundTrip (0.00s)
+    --- PASS: FuzzBech32RoundTrip/seed#0 (0.00s)
+    --- PASS: FuzzBech32RoundTrip/seed#1 (0.00s)
+    --- PASS: FuzzBech32RoundTrip/seed#2 (0.00s)
+=== RUN   FuzzMerkleRootDeterminism
+=== RUN   FuzzMerkleRootDeterminism/seed#0
+=== RUN   FuzzMerkleRootDeterminism/seed#1
+=== RUN   FuzzMerkleRootDeterminism/seed#2
+=== RUN   FuzzMerkleRootDeterminism/seed#3
+=== RUN   FuzzMerkleRootDeterminism/seed#4
+=== RUN   FuzzMerkleRootDeterminism/seed#5
+=== RUN   FuzzMerkleRootDeterminism/seed#6
+=== RUN   FuzzMerkleRootDeterminism/seed#7
+=== RUN   FuzzMerkleRootDeterminism/seed#8
+=== RUN   FuzzMerkleRootDeterminism/seed#9
+=== RUN   FuzzMerkleRootDeterminism/seed#10
+=== RUN   FuzzMerkleRootDeterminism/seed#11
+=== RUN   FuzzMerkleRootDeterminism/seed#12
+=== RUN   FuzzMerkleRootDeterminism/seed#13
+=== RUN   FuzzMerkleRootDeterminism/seed#14
+=== RUN   FuzzMerkleRootDeterminism/seed#15
+=== RUN   FuzzMerkleRootDeterminism/seed#16
+=== RUN   FuzzMerkleRootDeterminism/seed#17
+=== RUN   FuzzMerkleRootDeterminism/seed#18
+=== RUN   FuzzMerkleRootDeterminism/seed#19
+=== RUN   FuzzMerkleRootDeterminism/seed#20
+=== RUN   FuzzMerkleRootDeterminism/seed#21
+=== RUN   FuzzMerkleRootDeterminism/seed#22
+=== RUN   FuzzMerkleRootDeterminism/seed#23
+=== RUN   FuzzMerkleRootDeterminism/seed#24
+=== RUN   FuzzMerkleRootDeterminism/seed#25
+=== RUN   FuzzMerkleRootDeterminism/seed#26
+=== RUN   FuzzMerkleRootDeterminism/seed#27
+=== RUN   FuzzMerkleRootDeterminism/seed#28
+=== RUN   FuzzMerkleRootDeterminism/seed#29
+=== RUN   FuzzMerkleRootDeterminism/seed#30
+=== RUN   FuzzMerkleRootDeterminism/seed#31
+=== RUN   FuzzMerkleRootDeterminism/seed#32
+=== RUN   FuzzMerkleRootDeterminism/seed#33
+=== RUN   FuzzMerkleRootDeterminism/seed#34
+=== RUN   FuzzMerkleRootDeterminism/seed#35
+=== RUN   FuzzMerkleRootDeterminism/seed#36
+=== RUN   FuzzMerkleRootDeterminism/seed#37
+=== RUN   FuzzMerkleRootDeterminism/seed#38
+=== RUN   FuzzMerkleRootDeterminism/seed#39
+=== RUN   FuzzMerkleRootDeterminism/seed#40
+=== RUN   FuzzMerkleRootDeterminism/seed#41
+=== RUN   FuzzMerkleRootDeterminism/seed#42
+=== RUN   FuzzMerkleRootDeterminism/seed#43
+=== RUN   FuzzMerkleRootDeterminism/seed#44
+=== RUN   FuzzMerkleRootDeterminism/seed#45
+=== RUN   FuzzMerkleRootDeterminism/seed#46
+=== RUN   FuzzMerkleRootDeterminism/seed#47
+=== RUN   FuzzMerkleRootDeterminism/seed#48
+=== RUN   FuzzMerkleRootDeterminism/seed#49
+=== RUN   FuzzMerkleRootDeterminism/seed#50
+=== RUN   FuzzMerkleRootDeterminism/seed#51
+--- PASS: FuzzMerkleRootDeterminism (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#0 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#1 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#2 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#3 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#4 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#5 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#6 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#7 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#8 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#9 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#10 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#11 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#12 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#13 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#14 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#15 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#16 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#17 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#18 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#19 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#20 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#21 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#22 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#23 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#24 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#25 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#26 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#27 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#28 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#29 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#30 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#31 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#32 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#33 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#34 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#35 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#36 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#37 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#38 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#39 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#40 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#41 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#42 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#43 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#44 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#45 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#46 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#47 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#48 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#49 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#50 (0.00s)
+    --- PASS: FuzzMerkleRootDeterminism/seed#51 (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/boat12	1.112s
+
+Finished UTC: 2026-12-11 16:07:16
+Exit code: 0
+Duration seconds: 16

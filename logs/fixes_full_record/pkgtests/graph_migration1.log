@@ -1,0 +1,10 @@
+=== ./graph/db/migration1 ===
+Started UTC: 2026-12-11 18:02:20
+?   	github.com/novamailinc/ant/graph/db/migration1	[no test files]
+
+Finished UTC: 2026-12-11 18:02:36
+Exit code: 0
+Duration seconds: 16
+PASS count: 0
+FAIL count: 0
+SKIP count: 0

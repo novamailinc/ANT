@@ -1,0 +1,292 @@
+=== STEP 25: overcap 101 BTC refused ===
+Started UTC: 2026-12-11 16:19:20
+Command: python3 anttest/run_ant_overcap.py
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/26_regtest_overcap.log
+
+[16:19:21] STARTED pid 23191: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a
+[16:19:21] STARTED pid 23195: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_b
+[16:19:21] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:19:21] ERR: error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
+[16:19:23] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:19:23] OUT: 0
+[16:19:23] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_b -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[16:19:23] OUT: 0
+[16:19:23] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass createwallet miner
+[16:19:28] OUT: {
+  "name": "miner"
+}
+[16:19:28] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress miner
+[16:19:28] OUT: bcrt1qpmq029kmdvg2ct69rlxpr835ww4u5wze3emsq5
+[16:19:28] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 105 bcrt1qpmq029kmdvg2ct69rlxpr835ww4u5wze3emsq5
+[16:20:19] OUT: [
+  "734766a449333ff7d65b1bb91d32c338b77d5e87e9e4446bef8bb5d0e20d43a5",
+  "74f5a291cc64a7e33629f2987cd16e10bcd84e69536a16fd2762596c883beb27",
+  "11d129cd146bebe4a1a161b4a3ed185961d843be8868302aec656ba4cfd0554e",
+  "704ab57e5bffa7077409fe4ef0193668905a9ccf2348755b1c326fb5f6eab20d",
+  "05e98cdb8f95c26361d3dba053d461cb53ff3a5a39cf6020435323d65606b6bf",
+  "2cb2e1e5c7a7ab3a1d2d6d3ce1280701017b22e1162e4bf9aed83ba0e4452167",
+  "5d1cdba06a27ed9bca977f22e1bed3e444152aeff83c9f0567ab09f9136ab9e4",
+  "445c448df9166e4c4eed1895149bcce07b38e9f10edf3973be6020202c28a884",
+  "216d4125b1aae783449e427c9edac8f12d8a74e48dbf718b4bd45acb9be84db8",
+  "2f9d25341a6e4416cf399a15cf22339fab7cdbfb4bcbc333aff80e2d0ada7869",
+  "22eb8ad15a07647b83aa5f413228ead0dc4723896c2349abce33cf22a1378e87",
+  "3876839746a021179faba93f77d7f56b67a461f0f52e1ebca11990ef99e2654f",
+  "13d37901b41ba2472d1544eed8c96f8cc23c833aeef2c69b60d00541ec09faba",
+  "23cfe35e004b399289c7bb378a1a33181c2ddfb79fd87cccc5e6a508a34eeed1",
+  "648c2e85fd815b42c6d110d0d7b6e4d8d0540e85b774b24cd56fe6b95aca30c9",
+  "2205a46bdc0e6df63ff5d2f074c24002b299670e3ff61527fe21222051d64499",
+  "218aeb4e81dafed0a7851823bf056de62f8671d805423cdc6879fd6e0be6e387",
+  "696719de163cdc4abb044ff1643ca7c69076a7ea60c160992e71b846c96681ac",
+  "2ab6b6d3648fdc4c77c558956a56addaa756970b0d9013003216c1d2e6f71f3f",
+  "0f58fa19c650c0bb47bb6a81c3ffdae96edf062a7a88d984b8fc6e2da5ee7c19",
+  "20e5a6527759aedb09324eda376c5f5130788e98b1570cfd04f0c7d828f314ac",
+  "0be95bdc1eb029774baf404ddaba7d3e0ba2ae1e463a4d0e8a0734c9348ecc75",
+  "33f465623807a29673965c931a1bb79aea4e918d716acdefc54ac9d44f67c91a",
+  "20a776c3df6ef3cfba2ba4ccf1e30076eade0cd8233e838d6dd3bae38e8cf784",
+  "272bb50261cef69e367fee30896847681d8517e5d3383dfbed1b0e7b68da7c7b",
+  "34ae034360432a4a1caa039a8ffd2a7603e941fc99f7076665110f4b54530324",
+  "3048d322d1d53c63cb0bcf47de342b793840b9cfc70b5adb6428bf8a824b124c",
+  "104960fbd74f774d78b05eeb62896ade068b64bee5d60670c9ecd904feb10483",
+  "29c2010b476850ddf998afd21ab46df9d99
+[16:20:19] mined 105 blocks, last 69a22dcab0faffd84c2c212eefd432e4c4aaa41d8ed407db6a10b866778e6ee1
+[16:20:19] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getbalance *
+[16:20:21] OUT: 250.00000000
+[16:20:21] bitcoind A wallet balance 250.0 BTC
+[16:20:21] STARTED pid 23489: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --debuglevel=debug --noseedbackup
+[16:20:21] STARTED pid 23490: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_b --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:19443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29333 --rpclisten=127.0.0.1:11010 --listen=127.0.0.1:19736 --restlisten=127.0.0.1:18081 --debuglevel=debug --noseedbackup
+[16:20:21] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:22] ERR: [antcli] could not load global options: could not load TLS cert file: open /home/hatch/workspace/ant_regtest_overcap/ant_a/tls.cert: no such file or directory
+[16:20:24] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:24] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:26] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:26] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:28] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:29] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:31] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:31] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:33] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:34] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:36] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:36] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:38] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:39] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:41] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:41] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:43] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:44] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:46] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:46] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:48] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:49] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:51] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:51] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest_overcap/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[16:20:53] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:53] ERR: [antcli] rpc error: code = Unknown desc = the RPC server is in the process of starting up, but not yet ready to accept calls
+[16:20:55] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[16:20:56] OUT: {
+    "version": "0.21.99-beta commit=",
+    "commit_hash": "",
+    "identity_pubkey": "029ff94ed2481aed24d61bc80229108c80ed6e2454776941737f5d1e265774ac5a",
+    "alias": "029ff94ed2481aed24d6",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 105,
+    "block_hash": "69a22dcab0faffd84c2c212eefd432e4c4aaa41d8ed407db6a10b866778e6ee1",
+    "best_header_timestamp": "1797006019",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-blinding",
+            "is_required": false,
+            "is_known": true
+        
+[16:20:56] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_b --network=regtest --rpcserver=127.0.0.1:11010 getinfo
+[16:20:56] ERR: [antcli] rpc error: code = Unknown desc = the RPC server is in the process of starting up, but not yet ready to accept calls
+[16:20:58] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_b --network=regtest --rpcserver=127.0.0.1:11010 getinfo
+[16:20:58] OUT: {
+    "version": "0.21.99-beta commit=",
+    "commit_hash": "",
+    "identity_pubkey": "02cebbe1ae4f5d581676047d6d72414aaf40fbf3014a11934ff453ee08ac3e5884",
+    "alias": "02cebbe1ae4f5d581676",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 105,
+    "block_hash": "69a22dcab0faffd84c2c212eefd432e4c4aaa41d8ed407db6a10b866778e6ee1",
+    "best_header_timestamp": "1797006019",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-blinding",
+            "is_required": false,
+            "is_known": true
+        
+[16:20:58] ANT A identity 029ff94ed2481aed24d61bc80229108c80ed6e2454776941737f5d1e265774ac5a
+[16:20:58] ANT B identity 02cebbe1ae4f5d581676047d6d72414aaf40fbf3014a11934ff453ee08ac3e5884
+[16:20:58] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 newaddress p2wkh
+[16:20:59] OUT: {
+    "address": "bcrt1qat3vgtcr7ntpp090lsc7572edn48m5x0mc3hv7"
+}
+[16:20:59] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass sendtoaddress bcrt1qat3vgtcr7ntpp090lsc7572edn48m5x0mc3hv7 150
+[16:20:59] OUT: 88a382a57eeb603a38ef9361d1fdb29df8236dd5dcc699d59ec515a9c26183a5
+[16:20:59] funded ANT A 150 BTC, txid 88a382a57eeb603a38ef9361d1fdb29df8236dd5dcc699d59ec515a9c26183a5
+[16:20:59] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_overcap/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 6 bcrt1qpmq029kmdvg2ct69rlxpr835ww4u5wze3emsq5
+[16:21:02] OUT: [
+  "166a1d7eae1f6c010c0f797c2a156ac7fc3e783d50bd62f3ef1e2ad0e076463b",
+  "5abd2899ea328b545ddb1e6dd8918d8b773721d5f148c73e1dbe475558d201dd",
+  "13c3650bf0295c97e1a70b72c56cc699f6f8287cd56b11b1b0f94f1967f1d5b0",
+  "175aec86662a336d806d1c817b9846f7c7d6f4075d1ae4ec4ba59a92d1b8090d",
+  "75e5a23a37434c3810cef461393c495a11656804e6b95c5a64238d0e24494270",
+  "00dcef9e985961ddd391dc6934b7a79ea00956fb65e06ce9338f8662ffb2b8ec"
+]
+[16:21:02] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 walletbalance
+[16:21:02] OUT: {
+    "total_balance": "15000000000",
+    "confirmed_balance": "15000000000",
+    "unconfirmed_balance": "0",
+    "locked_balance": "0",
+    "reserved_balance_anchor_chan": "0",
+    "account_balance": {
+        "default": {
+            "confirmed_balance": "15000000000",
+            "unconfirmed_balance": "0"
+        }
+    }
+}
+[16:21:02] ANT A wallet balance {'total_balance': '15000000000', 'confirmed_balance': '15000000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '15000000000', 'unconfirmed_balance': '0'}}}
+[16:21:02] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 connect 02cebbe1ae4f5d581676047d6d72414aaf40fbf3014a11934ff453ee08ac3e5884@127.0.0.1:19736
+[16:21:03] OUT: {
+    "status": "connection to 02cebbe1ae4f5d581676047d6d72414aaf40fbf3014a11934ff453ee08ac3e5884@127.0.0.1:19736 initiated"
+}
+[16:21:03] ANT A connected to ANT B
+[16:21:03] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 openchannel --node_key=02cebbe1ae4f5d581676047d6d72414aaf40fbf3014a11934ff453ee08ac3e5884 --local_amt=10100000000 --sat_per_vbyte=2
+[16:21:04] openchannel 101 BTC exit 1
+[16:21:04] openchannel 101 BTC stdout 
+[16:21:04] openchannel 101 BTC stderr [antcli] rpc error: code = Unknown desc = received funding error from 02cebbe1ae4f5d581676047d6d72414aaf40fbf3014a11934ff453ee08ac3e5884: chan_id=63ad26ea538f573dc0192a52a1a386a649e6db652b1b954b432985bcbde19227, err=chan size of 101 BTC exceeds maximum chan size of 100 BTC
+[16:21:04] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_overcap/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[16:21:04] OUT: {
+    "channels": []
+}
+[16:21:04] ANT A channels after refused open: {'channels': []}
+[16:21:04] ANT OVERCAP REFUSED in 104.0 seconds
+
+Finished UTC: 2026-12-11 16:21:05
+Exit code: 0
+Duration seconds: 105

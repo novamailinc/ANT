@@ -1,0 +1,53 @@
+=== STEP 27 ROUND 3: core wiring mining fix ===
+Started UTC: 2026-12-11 16:32:17
+Reason: round 2 proved chain regtest, RPC, ZMQ, version, but getnewaddress returned empty because Bitcoin Core 31 does not auto create a default wallet, so generatetoaddress failed with Invalid address and getbalance failed with No wallet is loaded. Fix: createwallet first, then getnewaddress, then mine.
+
++ BITCOIND=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind
++ BITCOIN_CLI=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli
++ WORK=/home/hatch/workspace/ant_regtest_default3
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -daemon
+Bitcoin Core starting
++ sleep 5
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
++ head -6
+{
+  "chain": "regtest",
+  "blocks": 0,
+  "headers": 0,
+  "bestblockhash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+  "bits": "207fffff",
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass createwallet default
+{
+  "name": "default"
+}
+++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getnewaddress
++ ADDR=bcrt1quqes7lu86gry8nqqjrv63s22q8urw6c9sqhhdr
++ echo 'new address: bcrt1quqes7lu86gry8nqqjrv63s22q8urw6c9sqhhdr'
+new address: bcrt1quqes7lu86gry8nqqjrv63s22q8urw6c9sqhhdr
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 bcrt1quqes7lu86gry8nqqjrv63s22q8urw6c9sqhhdr
+[
+  "5798a9e202718af5d8d8f07f903542413f5a07b0a06775cea33080a86865b806"
+]
++ echo '--- getblockcount after mining ---'
+--- getblockcount after mining ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+1
++ echo '--- getbalance ---'
+--- getbalance ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbalance
+0.00000000
++ echo '--- getbestblockhash ---'
+--- getbestblockhash ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getbestblockhash
+5798a9e202718af5d8d8f07f903542413f5a07b0a06775cea33080a86865b806
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass stop
+Bitcoin Core stopping
++ sleep 3
++ ps aux
++ grep bitcoind
++ grep -v grep
++ echo 'no bitcoind processes running'
+no bitcoind processes running
+
+Finished UTC: 2026-12-11 16:32:29
+Exit code: 0

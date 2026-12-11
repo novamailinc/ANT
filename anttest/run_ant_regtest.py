@@ -81,6 +81,28 @@ def btc_cli(datadir, *args):
         return out
 
 
+
+
+def guard_chain(datadir):
+    """Fail at once unless the live bitcoind reports chain regtest.
+
+    Calls bitcoin-cli with no chain flag, so the chain reported is the
+    chain the running bitcoind actually serves. A bitcoind started
+    without regtest reports chain main and this raises at once.
+    """
+    cmd = [BITCOIN_CLI, "-datadir=" + datadir,
+           "-rpcuser=" + RPC_USER, "-rpcpassword=" + RPC_PASS,
+           "getblockchaininfo"]
+    proc = run(cmd)
+    info = json.loads(proc.stdout)
+    chain = info.get("chain")
+    note("REGTEST GUARD: %s chain reported is %s" % (datadir, chain))
+    if chain != "regtest":
+        raise RuntimeError(
+            "REGTEST GUARD FAIL: chain is %s, not regtest, in %s"
+            % (chain, datadir))
+    note("REGTEST GUARD PASS: chain is regtest in %s" % datadir)
+
 def antcli(antdir, rpcport, *args, timeout=120):
     cmd = [ANTCLI, "--antdir=" + antdir, "--network=regtest",
            "--rpcserver=127.0.0.1:%d" % rpcport] + list(args)
@@ -158,6 +180,7 @@ def main():
             wait_for(lambda d=datadir: btc_cli(d, "getblockcount"),
                      "bitcoind %s RPC" % name)
             note("bitcoind %s RPC up" % name)
+            guard_chain(datadir)
 
         # 2 Mine 101 blocks to operator A.
         btc_cli(os.path.join(WORK, "bitcoind_a"), "createwallet", "miner")

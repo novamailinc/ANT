@@ -194,7 +194,7 @@ func testMultiHopSendToRoute(ht *lntest.HarnessTest) {
 		st := ht.Subtest(tt)
 		runMultiHopSendToRoute(st, true)
 	})
-	if *dbBackendFlag == "bboat" {
+	if *dbBackendFlag == "bbolt" {
 		ht.Run("without cache", func(tt *testing.T) {
 			st := ht.Subtest(tt)
 			runMultiHopSendToRoute(st, false)

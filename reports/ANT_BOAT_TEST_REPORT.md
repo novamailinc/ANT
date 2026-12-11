@@ -51,6 +51,17 @@ Result: ANT REGTEST PASS in 199.4 seconds.
 6. Recovery: both nodes stopped, both restarted from their own data. After restart both synced at block height 113, same identities. ANT A local 1499996530 sats, remote 500000000 sats. The settled invoice was still present, amt paid 500000000 sats. Balances unchanged across the restart.
 7. No connection to the public Lightning Network was made in any test. Regtest only, localhost only.
 
-8. Test counts summary
+8. Three operator regtest, extra proof with the new BOAT constants
+
+Command: python3 anttest/run_ant_three_operator.py. Log: logs/boat_regtest_threeop.log.
+Result: ANT THREE OPERATOR PASS in 228.5 seconds.
+1. Three independent operators, A, B, and C, each with its own Bitcoin Core regtest node and its own ANT node. A identity 03719358a61420d902392a5d6dc5e54ec5cbfd8e6942e954deaeb8180af160bf3f. B identity 02f966f0087958e6babc2e83d1d90c3595cc98ad68d5b644083b9684f513656986. C identity 02e654dab8d60146eadfb170ed5d91c8b89a3204ed3e0ac0fc00ee7f72a58c9faf.
+2. Channel A-B funding txid 94792a792921ea6b4aa23ea8ec8a670b23ef05295d2b13bfa190a653829445fe. Channel B-C funding txid 433b0b2b3a98fd24848f958b88b9d8249b017670eac6c4f4781cdc0a1b9426dc.
+3. Payment A to B: 5 BTC, 500000000 sats, status SUCCEEDED, fee 0 sats, hash f0552495d70562ac25c29c62fc40da55dc0bb095ff658847abb1dd44ad358c7c.
+4. Payment B to C: 2 BTC, 200000000 sats, status SUCCEEDED, fee 0 sats, hash 29687ca0f53f2d4e53244c3b3b9655462c357fef1e0fde91022a529b216b298e.
+5. Payment C to A: 1 BTC, 100000000 sats, over 2 hops, status SUCCEEDED, fee 101 sats, hash 6907fe967ead6b43c93f5138704bdeee902d900476f9e94eaa5b05b5d63bb1d9. The first C to A attempt needed a retry while gossip found the route, the known gossip delay, then it succeeded.
+6. Recovery: all three nodes restarted, all synced at block height 113, same identities. ANT A channels after restart: local 1599996530, remote 400000000. ANT B channels: 400000000 and 1599996530, and 899996631 and 99999899. ANT C channels: 99999899 and 899996631.
+
+9. Test counts summary
 
 Pass: aether, lnrpc, boat12, brontide, netann, zpay32, boat12handler after fix, cmd/commands, lnwallet, funding, plus the combined regtest. Fail, environment only: the three invoices Postgres subtests, which need Docker, which this host does not have. The invoices SQLite tests are covered by the rerun in section 5, item 2. No test failure caused by the BOAT rename remains.

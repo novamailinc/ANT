@@ -18,7 +18,7 @@ import (
 )
 
 // openListAddressesWallet loads the saved wallet through ant's legacy API.
-// Each adapter receives the contents of the same private bboat snapshot.
+// Each adapter receives the contents of the same private bbolt snapshot.
 //
 // TODO(yy): remove it once kvdb is deprecated.
 func openListAddressesWallet(b *testing.B,
@@ -100,7 +100,7 @@ func openLegacyListAddressesSQL(b *testing.B, backend string) kvdb.Backend {
 	return db
 }
 
-// seedLegacyListAddressesSQL copies the closed bboat wallet into the selected
+// seedLegacyListAddressesSQL copies the closed bbolt wallet into the selected
 // SQL adapter before the RPC benchmark opens it.
 //
 // TODO(yy): remove it once kvdb is deprecated.
@@ -108,7 +108,7 @@ func seedLegacyListAddressesSQL(b *testing.B, dst kvdb.Backend, path string) {
 	b.Helper()
 
 	src, err := kvdb.Open(
-		kvdb.BoatBackendName, path, false, kvdb.DefaultDBTimeout, true,
+		kvdb.BoltBackendName, path, false, kvdb.DefaultDBTimeout, true,
 	)
 	require.NoError(b, err)
 	defer func() { require.NoError(b, src.Close()) }()

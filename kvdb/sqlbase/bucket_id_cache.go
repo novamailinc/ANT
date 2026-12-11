@@ -40,7 +40,7 @@ func newBucketIDKey(parentID *int64, key []byte) bucketIDKey {
 // transaction.
 //
 // Resolving a nested bucket costs a round trip to the database, whereas with
-// bboat it is an in-memory lookup. Callers are written with the bboat cost in
+// bbolt it is an in-memory lookup. Callers are written with the bbolt cost in
 // mind and resolve the same bucket path over and over within a transaction,
 // btcwallet for example does so for every address and account it reads.
 //

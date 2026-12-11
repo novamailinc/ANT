@@ -148,7 +148,7 @@ var (
 
 func makeTestDB(t *testing.T) (kvdb.Backend, error) {
 	db, err := kvdb.Create(
-		kvdb.BoatBackendName, t.TempDir()+"/test.db", true,
+		kvdb.BoltBackendName, t.TempDir()+"/test.db", true,
 		kvdb.DefaultDBTimeout, false,
 	)
 	if err != nil {

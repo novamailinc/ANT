@@ -43,9 +43,9 @@ func fileExists(path string) bool {
 	return true
 }
 
-// BoatBackendConfig is a struct that holds settings specific to the boat
+// BoltBackendConfig is a struct that holds settings specific to the boat
 // database backend.
-type BoatBackendConfig struct {
+type BoltBackendConfig struct {
 	// DBPath is the directory path in which the database file should be
 	// stored.
 	DBPath string
@@ -79,9 +79,9 @@ type BoatBackendConfig struct {
 	ReadOnly bool
 }
 
-// GetBoatBackend opens (or creates if doesn't exits) a bboat backed database
+// GetBoltBackend opens (or creates if doesn't exits) a bbolt backed database
 // and returns a kvdb.Backend wrapping it.
-func GetBoatBackend(cfg *BoatBackendConfig) (Backend, error) {
+func GetBoltBackend(cfg *BoltBackendConfig) (Backend, error) {
 	dbFilePath := filepath.Join(cfg.DBPath, cfg.DBFileName)
 
 	// Is this a new database?
@@ -93,7 +93,7 @@ func GetBoatBackend(cfg *BoatBackendConfig) (Backend, error) {
 		}
 
 		return Create(
-			BoatBackendName, dbFilePath,
+			BoltBackendName, dbFilePath,
 			cfg.NoFreelistSync, cfg.DBTimeout, cfg.ReadOnly,
 		)
 	}
@@ -107,7 +107,7 @@ func GetBoatBackend(cfg *BoatBackendConfig) (Backend, error) {
 	}
 
 	return Open(
-		BoatBackendName, dbFilePath,
+		BoltBackendName, dbFilePath,
 		cfg.NoFreelistSync, cfg.DBTimeout, cfg.ReadOnly,
 	)
 }
@@ -115,7 +115,7 @@ func GetBoatBackend(cfg *BoatBackendConfig) (Backend, error) {
 // compactAndSwap will attempt to write a new temporary DB file to disk with
 // the compacted database content, then atomically swap (via rename) the old
 // file for the new file by updating the name of the new file to the old.
-func compactAndSwap(cfg *BoatBackendConfig) error {
+func compactAndSwap(cfg *BoltBackendConfig) error {
 	sourceName := cfg.DBFileName
 
 	// If the main DB file isn't set, then we can't proceed.
@@ -241,12 +241,12 @@ func updateLastCompactionDate(dbFile string) error {
 	return os.WriteFile(tsFile, tsBytes[:], 0600)
 }
 
-// GetTestBackend opens (or creates if doesn't exist) a bboat or etcd
+// GetTestBackend opens (or creates if doesn't exist) a bbolt or etcd
 // backed database (for testing), and returns a kvdb.Backend and a cleanup
-// func. Whether to create/open bboat or embedded etcd database is based
+// func. Whether to create/open bbolt or embedded etcd database is based
 // on the TestBackend constant which is conditionally compiled with build tag.
 // The passed path is used to hold all db files, while the name is only used
-// for bboat.
+// for bbolt.
 func GetTestBackend(path, name string) (Backend, func(), error) {
 	empty := func() {}
 
@@ -293,7 +293,7 @@ func GetTestBackend(path, name string) (Backend, func(), error) {
 		}, nil
 
 	default:
-		db, err := GetBoatBackend(&BoatBackendConfig{
+		db, err := GetBoltBackend(&BoltBackendConfig{
 			DBPath:         path,
 			DBFileName:     name,
 			NoFreelistSync: true,

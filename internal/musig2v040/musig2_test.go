@@ -1045,7 +1045,10 @@ func testMultiPartySign(t *testing.T, taprootTweak []byte,
 	}
 
 	// Next, in the pre-signing phase, we'll send all the nonces to each
-	// signer.
+	// signer. Errors from the worker goroutines are reported through
+	// errCh and checked on the test goroutine after wg.Wait, because
+	// calling t.Fatalf from a non-test goroutine is a vet failure.
+	errCh := make(chan error, len(signers))
 	var wg sync.WaitGroup
 	for i, signCtx := range signers {
 
@@ -1061,17 +1064,24 @@ func testMultiPartySign(t *testing.T, taprootTweak []byte,
 				nonce := otherCtx.PublicNonce()
 				haveAll, err := signer.RegisterPubNonce(nonce)
 				if err != nil {
-					t.Fatalf("unable to add public nonce")
+					errCh <- fmt.Errorf("unable to add public nonce: %w", err)
+					return
 				}
 
 				if j == len(signers)-1 && !haveAll {
-					t.Fatalf("all public nonces should have been detected")
+					errCh <- fmt.Errorf("all public nonces should have been detected")
+					return
 				}
 			}
 		}(i, signCtx)
 	}
 
 	wg.Wait()
+	select {
+	case err := <-errCh:
+		t.Fatalf("pre-signing nonce exchange failed: %v", err)
+	default:
+	}
 
 	msg := sha256.Sum256([]byte("let's get taprooty"))
 

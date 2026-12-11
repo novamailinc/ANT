@@ -1,0 +1,8 @@
+=== PROBLEM 4 STEP 2: vet fix, rerun go vet ./... on the fixed package then full vet ===
+Started UTC: 2026-12-11 17:33:05
+--- go vet ./internal/musig2v040/ ---
+musig2 vet exit code: 0
+--- go test ./internal/musig2v040/ after fix ---
+ok  	github.com/novamailinc/ant/internal/musig2v040	42.003s
+musig2 test exit code: 0
+Finished UTC: 2026-12-11 17:33:57

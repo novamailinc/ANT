@@ -24,7 +24,7 @@ func MakeDB(t testing.TB) (kvdb.Backend, error) {
 	})
 
 	db, err := kvdb.Open(
-		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	if err != nil {

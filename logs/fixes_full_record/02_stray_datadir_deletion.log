@@ -1,0 +1,27 @@
+=== PROBLEM 1 STEP 2: peer evidence check and deletion ===
+Started UTC: 2026-12-11 17:05:18
+--- full case insensitive peer/outbound/connect grep on captured debug.log ---
+25:2026-12-11T16:30:01Z Using at most 125 automatic connections (4096 file descriptors available)
+53:2026-12-11T16:30:01Z Creating peers.dat because the file was not found ("/home/hatch/workspace/ant_regtest_default2/core/peers.dat")
+91:2026-12-11T16:30:02Z [warning] pcp: Could not connect to gateway: Operation not permitted (1)
+96:2026-12-11T16:30:02Z 0 block-relay-only anchors will be tried for connections.
+140:2026-12-11T16:31:09Z DumpAnchors: Flush 2 outbound block-relay-only peer addresses to anchors.dat started
+141:2026-12-11T16:31:09Z DumpAnchors: Flush 2 outbound block-relay-only peer addresses to anchors.dat completed (0.02s)
+--- verdict on peer claim ---
+debug.log shows 8 addresses found from mainnet DNS seeds and DumpAnchors flushing 2 outbound block-relay-only peer addresses at shutdown, but no log line records a completed peer connection. The claim no real peer connection succeeded is therefore NOT proven by this log and is withdrawn.
+--- PID 27534 kill record ---
+ps -p 27534 shows the process is not running. No kill command for PID 27534 appears in any log. The kill itself was not logged at the time and cannot be recreated. The process is gone because the host has rebooted since log 31, as shown by the current boot, and this live ps check is the only proof available now.
+no bitcoind process running
+    PID CMD
+PID 27534 not running
+--- deletion ---
+rm exit code: 0
+--- verification ---
+total 8
+drwxrws--- 1 root nogroup   66 Dec 11 17:05 .
+drwxrws--- 1 root nogroup 2616 Dec 11 16:31 ..
+drwx--S--- 1 root nogroup   68 Dec 11 16:30 ant
+-rw-rw---- 1 root nogroup 2560 Dec 11 16:30 run1_stdout.log
+-rw-rw---- 1 root nogroup  102 Dec 11 16:30 run2_stdout.log
+VERIFIED GONE: ant_regtest_default2/core does not exist
+Finished UTC: 2026-12-11 17:05:19

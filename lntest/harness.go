@@ -1491,7 +1491,7 @@ func (h *HarnessTest) IsPostgresBackend() bool {
 // UsesClosedChanTombstones reports whether the test harness's database
 // backend closes channels via tombstone markers rather than cascading the
 // nested-bucket delete. This is true on the KV-over-SQL backends (sqlite,
-// postgres) and false on bboat. Tests that observe forwarding-package or
+// postgres) and false on bbolt. Tests that observe forwarding-package or
 // revocation-log deletion immediately after a channel close should consult
 // this predicate; on tombstone backends the bulk state remains on disk
 // until the upcoming native-SQL channel-state migration reclaims it.

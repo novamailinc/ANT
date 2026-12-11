@@ -235,11 +235,11 @@ func NewKVStore(db kvdb.Backend, options ...StoreOptionModifier) (*KVStore,
 		chanCache:   newChannelCache(opts.ChannelCacheSize),
 	}
 	g.chanScheduler = batch.NewTimeScheduler(
-		batch.NewBoatBackend[kvdb.RwTx](db), &g.cacheMu,
+		batch.NewBoltBackend[kvdb.RwTx](db), &g.cacheMu,
 		opts.BatchCommitInterval,
 	)
 	g.nodeScheduler = batch.NewTimeScheduler(
-		batch.NewBoatBackend[kvdb.RwTx](db), nil,
+		batch.NewBoltBackend[kvdb.RwTx](db), nil,
 		opts.BatchCommitInterval,
 	)
 

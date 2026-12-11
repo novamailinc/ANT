@@ -3374,7 +3374,7 @@ func runTests(t *testing.T, walletDriver *lnwallet.WalletDriver,
 			// Start Alice - open a database, start a neutrino
 			// instance, and initialize a btcwallet driver for it.
 			aliceDB, err := walletdb.Create(
-				kvdb.BoatBackendName,
+				kvdb.BoltBackendName,
 				filepath.Join(tempTestDirAlice, "neutrino.db"),
 				true, kvdb.DefaultDBTimeout, false,
 			)
@@ -3406,7 +3406,7 @@ func runTests(t *testing.T, walletDriver *lnwallet.WalletDriver,
 			// Start Bob - open a database, start a neutrino
 			// instance, and initialize a btcwallet driver for it.
 			bobDB, err := walletdb.Create(
-				kvdb.BoatBackendName,
+				kvdb.BoltBackendName,
 				filepath.Join(tempTestDirBob, "neutrino.db"),
 				true, kvdb.DefaultDBTimeout, false,
 			)
@@ -3465,14 +3465,14 @@ func runTests(t *testing.T, walletDriver *lnwallet.WalletDriver,
 			t.Fatalf("unknown chain driver: %v", backEnd)
 		}
 
-		aliceMgrCfg, _ := lncfg.ResolveBoatWalletConfig(
+		aliceMgrCfg, _ := lncfg.ResolveBoltWalletConfig(
 			tempTestDirAlice, nil,
 		)
 		aliceMgrCfg.ChainParams = *netParams
 		aliceMgrCfg.ChainSource = aliceClient
 		aliceMgrCfg.RecoveryWindow = 2
 
-		bobMgrCfg, _ := lncfg.ResolveBoatWalletConfig(
+		bobMgrCfg, _ := lncfg.ResolveBoltWalletConfig(
 			tempTestDirBob, nil,
 		)
 		bobMgrCfg.ChainParams = *netParams

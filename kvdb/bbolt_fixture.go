@@ -23,7 +23,7 @@ func NewBoatFixture(t *testing.T) *boatFixture {
 func (b *boatFixture) NewBackend() walletdb.DB {
 	dbPath := filepath.Join(b.tempDir)
 
-	db, err := GetBoatBackend(&BoatBackendConfig{
+	db, err := GetBoltBackend(&BoltBackendConfig{
 		DBPath:         dbPath,
 		DBFileName:     "test.db",
 		NoFreelistSync: true,

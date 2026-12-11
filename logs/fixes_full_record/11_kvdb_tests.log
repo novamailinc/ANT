@@ -1,0 +1,27 @@
+=== PROBLEM 4 STEP 3: kvdb tests, separate module ===
+Started UTC: 2026-12-11 18:04:48
+kvdb is a separate Go module (kvdb/go.mod), so tests run from inside kvdb/
+go: downloading github.com/btcsuite/btclog/v2 v2.0.1-0.20250602222548-9967d19bb084
+go: downloading github.com/stretchr/testify v1.11.1
+go: downloading github.com/novamailinc/ant/healthcheck v1.2.4
+go: downloading github.com/davecgh/go-spew v1.1.1
+go: downloading github.com/pmezard/go-difflib v1.0.0
+# github.com/novamailinc/ant/kvdb
+boat_compact.go:17:2: reading github.com/novamailinc/ant/healthcheck/go.mod at revision healthcheck/v1.2.4: unknown revision healthcheck/v1.2.4
+FAIL	github.com/novamailinc/ant/kvdb [setup failed]
+?   	github.com/novamailinc/ant/kvdb/etcd	[no test files]
+?   	github.com/novamailinc/ant/kvdb/postgres	[no test files]
+=== RUN   TestDbConnSetBudget
+=== RUN   TestDbConnSetBudget/pgx
+=== RUN   TestDbConnSetBudget/no_shared_server
+=== RUN   TestDbConnSetBudget/mixed
+--- PASS: TestDbConnSetBudget (0.00s)
+    --- PASS: TestDbConnSetBudget/pgx (0.00s)
+    --- PASS: TestDbConnSetBudget/no_shared_server (0.00s)
+    --- PASS: TestDbConnSetBudget/mixed (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/kvdb/sqlbase	0.008s
+?   	github.com/novamailinc/ant/kvdb/sqlite	[no test files]
+FAIL
+kvdb test exit code: 1
+Finished UTC: 2026-12-11 18:05:13

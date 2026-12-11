@@ -3,10 +3,10 @@ package kvdb
 import "time"
 
 const (
-	// BoatBackendName is the name of the backend that should be passed into
+	// BoltBackendName is the name of the backend that should be passed into
 	// kvdb.Create to initialize a new instance of kvdb.Backend backed by a
-	// live instance of bboat.
-	BoatBackendName = "bdb"
+	// live instance of bbolt.
+	BoltBackendName = "bdb"
 
 	// EtcdBackendName is the name of the backend that should be passed into
 	// kvdb.Create to initialize a new instance of kvdb.Backend backed by a
@@ -29,12 +29,12 @@ const (
 	DefaultBoatAutoCompactMinAge = time.Hour * 24 * 7
 
 	// DefaultDBTimeout specifies the default timeout value when opening
-	// the bboat database.
+	// the bbolt database.
 	DefaultDBTimeout = time.Second * 60
 )
 
-// BoatConfig holds boat configuration.
-type BoatConfig struct {
+// BoltConfig holds boat configuration.
+type BoltConfig struct {
 	NoFreelistSync bool `long:"nofreelistsync" description:"Whether the databases used within ant should sync their freelist to disk. This is set to true by default, meaning we don't sync the free-list resulting in improved memory performance during operation, but with an increase in startup time."`
 
 	AutoCompact bool `long:"auto-compact" description:"Whether the databases used within ant should automatically be compacted on every startup (and if the database has the configured minimum age). This is disabled by default because it requires additional disk space to be available during the compaction that is freed afterwards. In general compaction leads to smaller database files."`

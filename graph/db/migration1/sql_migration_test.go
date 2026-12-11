@@ -976,9 +976,9 @@ func TestMigrationWithChannelDB(t *testing.T) {
 	chain := *chaincfg.MainNetParams.GenesisHash
 
 	// NOTE: set this to the name of the channel database file you want
-	// to use for the migration test. This may be either a bboat ".db" file
+	// to use for the migration test. This may be either a bbolt ".db" file
 	// or a SQLite ".sqlite" file. If you want to migrate from a
-	// bboat channel.db file, set this to "channel.db".
+	// bbolt channel.db file, set this to "channel.db".
 	const fileName = "channel.sqlite"
 
 	cfg := &SQLStoreConfig{
@@ -1011,7 +1011,7 @@ func TestMigrationWithChannelDB(t *testing.T) {
 	}
 
 	connectBBoat := func(t *testing.T, dbPath string) kvdb.Backend {
-		cfg := &kvdb.BoatBackendConfig{
+		cfg := &kvdb.BoltBackendConfig{
 			DBPath:            dbPath,
 			DBFileName:        fileName,
 			NoFreelistSync:    true,
@@ -1020,7 +1020,7 @@ func TestMigrationWithChannelDB(t *testing.T) {
 			DBTimeout:         kvdb.DefaultDBTimeout,
 		}
 
-		kvStore, err := kvdb.GetBoatBackend(cfg)
+		kvStore, err := kvdb.GetBoltBackend(cfg)
 		require.NoError(t, err)
 
 		return kvStore

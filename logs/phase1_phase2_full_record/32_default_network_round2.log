@@ -1,0 +1,146 @@
+=== STEP 26: fresh node default regtest, round 2, live regtest bitcoind ===
+Started UTC: 2026-12-11 16:31:25
+Command: bash -c 
+set -x
+BITCOIND="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind"
+BITCOIN_CLI="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli"
+WORK="$HOME/workspace/ant_regtest_default3"
+echo "--- bitcoind version ---"
+"$BITCOIND" --version | head -3
+echo "--- start bitcoind WITH -regtest ---"
+"$BITCOIND" -datadir="$WORK/core" -regtest -daemon
+sleep 5
+echo "--- verify chain is regtest before anything else ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+echo "--- getblockcount ---"
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+echo "--- run fresh node: full bitcoind backend flags, NO network flag, timeout 30 ---"
+timeout 30 "$HOME/workspace/ant_build/ant_phase1" --antdir="$WORK/ant" --bitcoin.active --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18555 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29000 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29001 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --noseedbackup > "$WORK/run1_stdout.log" 2>&1
+echo "run exit code: $? (124 means timeout killed it while still running, which is expected for a healthy started node)"
+echo "--- run stdout ---"
+cat "$WORK/run1_stdout.log"
+echo "--- grep network=regtest in ant log ---"
+grep -i "network=regtest" "$WORK/ant/logs/bitcoin/regtest/ant.log" 2>/dev/null
+echo "--- ant log tail ---"
+tail -5 "$WORK/ant/logs/bitcoin/regtest/ant.log" 2>/dev/null
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/32_default_network_round2.log
+
++ BITCOIND=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind
++ BITCOIN_CLI=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli
++ WORK=/home/hatch/workspace/ant_regtest_default3
++ echo '--- bitcoind version ---'
+--- bitcoind version ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind --version
++ head -3
+Bitcoin Core daemon version v31.1.0 bitcoind
+Copyright (C) 2009-2026 The Bitcoin Core developers
+
++ echo '--- start bitcoind WITH -regtest ---'
+--- start bitcoind WITH -regtest ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -daemon
+Bitcoin Core starting
++ sleep 5
++ echo '--- verify chain is regtest before anything else ---'
+--- verify chain is regtest before anything else ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+{
+  "chain": "regtest",
+  "blocks": 0,
+  "headers": 0,
+  "bestblockhash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+  "bits": "207fffff",
+  "target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+  "difficulty": 4.656542373906925e-10,
+  "time": 1296688602,
+  "mediantime": 1296688602,
+  "verificationprogress": 1.998724462017728e-06,
+  "initialblockdownload": true,
+  "chainwork": "0000000000000000000000000000000000000000000000000000000000000002",
+  "size_on_disk": 293,
+  "pruned": false,
+  "warnings": [
+  ]
+}
++ echo '--- getblockcount ---'
+--- getblockcount ---
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_default3/core -regtest -rpcport=18555 -rpcuser=ant -rpcpassword=antpass getblockcount
+0
++ echo '--- run fresh node: full bitcoind backend flags, NO network flag, timeout 30 ---'
+--- run fresh node: full bitcoind backend flags, NO network flag, timeout 30 ---
++ timeout 30 /home/hatch/workspace/ant_build/ant_phase1 --antdir=/home/hatch/workspace/ant_regtest_default3/ant --bitcoin.active --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18555 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29000 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29001 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --noseedbackup
++ echo 'run exit code: 124 (124 means timeout killed it while still running, which is expected for a healthy started node)'
+run exit code: 124 (124 means timeout killed it while still running, which is expected for a healthy started node)
++ echo '--- run stdout ---'
+--- run stdout ---
++ cat /home/hatch/workspace/ant_regtest_default3/run1_stdout.log
+2026-12-11 16:31:30.369 [WRN] ANT: open /home/hatch/workspace/ant_regtest_default3/ant/ant.conf: no such file or directory
+2026-12-11 16:31:30.374 [WRN] ANT: Config 'bitcoin.active' is deprecated, please remove it
+2026-12-11 16:31:30.374 [INF] ANT: Version Info rev="" version=0.21.99-beta commit="" debuglevel=production logging=info
+2026-12-11 16:31:30.374 [INF] ANT: Network Info rev="" active_chain=Bitcoin network=regtest
+2026-12-11 16:31:30.374 [INF] RPCS: Generating TLS certificates...
+2026-12-11 16:31:30.376 [INF] RPCS: Done generating TLS certificates
+2026-12-11 16:31:30.378 [INF] RPCS: RPC server listening on 127.0.0.1:11009
+2026-12-11 16:31:30.378 [INF] RPCS: gRPC proxy started at 127.0.0.1:18080
+2026-12-11 16:31:30.378 [INF] ANT: Opening the main database, this might take a few minutes...
+2026-12-11 16:31:30.378 [INF] ANT: Opening bboat database, sync_freelist=false, auto_compact=false
+2026-12-11 16:31:30.437 [INF] ANT: Creating local graph and channel state DB instances
+2026-12-11 16:31:30.477 [INF] CHDB: Checking for schema update: latest_version=35, db_version=35
+2026-12-11 16:31:30.477 [INF] CHDB: Applying 2 optional migrations
+2026-12-11 16:31:30.477 [INF] CHDB: Checking for optional update: name=prune_revocation_log
+2026-12-11 16:31:30.477 [INF] CHDB: Checking for optional update: name=gc_decayed_log
+2026-12-11 16:31:30.478 [INF] CHDB: Performing database optional migration: gc_decayed_log
+2026-12-11 16:31:30.478 [INF] CHDB: Migrating decayed log...
+2026-12-11 16:31:30.494 [INF] CHDB: Decayed log migrated successfully
+2026-12-11 16:31:30.524 [INF] CHDB: Successfully applied optional migration: gc_decayed_log
+2026-12-11 16:31:30.591 [INF] ANT: Database(s) now open (time_to_open=212.931362ms)!
+2026-12-11 16:31:30.632 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.632 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.644 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.644 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.644 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.644 [INF] CHRE: Initializing bitcoind backed fee estimator in CONSERVATIVE mode
+2026-12-11 16:31:30.644 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.644 [INF] RPCC: Established connection to RPC server 127.0.0.1:18555
+2026-12-11 16:31:30.644 [INF] BTWL: Started listening for bitcoind block notifications via ZMQ on 127.0.0.1:29000
+2026-12-11 16:31:30.645 [INF] BTWL: Started listening for bitcoind transaction notifications via ZMQ on 127.0.0.1:29001
+2026-12-11 16:31:51.207 [INF] CHRE: AetherWallet opened
+2026-12-11 16:31:51.340 [INF] HSWC: Cleaning circuits from disk for closed channels
+2026-12-11 16:31:51.341 [INF] HSWC: Finished cleaning: no closed channels found, no actions taken.
+2026-12-11 16:31:51.341 [INF] HSWC: Restoring in-memory circuit state from disk
+2026-12-11 16:31:51.378 [INF] HSWC: Payment circuits loaded: num_pending=0, num_open=0
+2026-12-11 16:31:51.472 [INF] CRTR: Loaded 0 mission control entries
+2026-12-11 16:31:51.504 [INF] ACSM: Access Manager initialized
+2026-12-11 16:31:51.505 [INF] SWPR: Migrating UTXO nursery finalized TXIDs
+2026-12-11 16:31:51.542 [INF] ANT: Channel backup proxy channel notifier starting
+2026-12-11 16:31:51.542 [INF] CHIO: Registered queue=1 with 4 blockbeat consumers
+2026-12-11 16:31:51.542 [INF] ATPL: Instantiating autopilot with active=false, max_channels=5, allocation=0.600000, min_chan_size=20000, max_chan_size=16777215, private=false, min_confs=1, conf_target=3
+2026-12-11 16:31:51.543 [INF] RRPC: Making macaroons for Router RPC Server at: /home/hatch/workspace/ant_regtest_default3/ant/data/chain/bitcoin/regtest/router.macaroon
+2026-12-11 16:31:51.557 [INF] ANT: We're not running within systemd or the service type is not 'notify'
+2026-12-11 16:31:51.560 [INF] ANT: Waiting for chain backend to finish sync rev="" start_height=0
+2026-12-11 16:32:00.271 [INF] ANT: Received terminated
+2026-12-11 16:32:00.271 [INF] ANT: Shutting down...
+2026-12-11 16:32:00.271 [INF] ANT: Gracefully shutting down with exit code 0 (stop requested).
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping RPC Server
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping RouterRPC Sub-RPC Server
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping VersionRPC Sub-RPC Server
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping WatchtowerClientRPC Sub-RPC Server
+2026-12-11 16:32:00.328 [INF] BTWL: Chain sync loop exiting due to wallet shutdown
+2026-12-11 16:32:00.328 [INF] ANT: Shutdown complete
++ echo '--- grep network=regtest in ant log ---'
+--- grep network=regtest in ant log ---
++ grep -i network=regtest /home/hatch/workspace/ant_regtest_default3/ant/logs/bitcoin/regtest/ant.log
+2026-12-11 16:31:30.374 [INF] ANT: Network Info rev="" active_chain=Bitcoin network=regtest
++ echo '--- ant log tail ---'
+--- ant log tail ---
++ tail -5 /home/hatch/workspace/ant_regtest_default3/ant/logs/bitcoin/regtest/ant.log
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping RouterRPC Sub-RPC Server
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping VersionRPC Sub-RPC Server
+2026-12-11 16:32:00.328 [INF] RPCS: Stopping WatchtowerClientRPC Sub-RPC Server
+2026-12-11 16:32:00.328 [INF] BTWL: Chain sync loop exiting due to wallet shutdown
+2026-12-11 16:32:00.328 [INF] ANT: Shutdown complete
+
+Finished UTC: 2026-12-11 16:32:00
+Exit code: 0
+Duration seconds: 35

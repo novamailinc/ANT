@@ -468,13 +468,13 @@ type harnessCfg struct {
 }
 
 func newClientDB(t *testing.T) *wtdb.ClientDB {
-	dbCfg := &kvdb.BoatConfig{
+	dbCfg := &kvdb.BoltConfig{
 		DBTimeout: kvdb.DefaultDBTimeout,
 	}
 
 	// Construct the ClientDB.
 	dir := t.TempDir()
-	bdb, err := wtdb.NewBoatBackendCreator(true, dir, "wtclient.db")(dbCfg)
+	bdb, err := wtdb.NewBoltBackendCreator(true, dir, "wtclient.db")(dbCfg)
 	require.NoError(t, err)
 
 	clientDB, err := wtdb.OpenClientDB(bdb)

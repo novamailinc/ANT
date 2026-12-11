@@ -29,7 +29,7 @@ import (
 // we will use to open the database connections. These should be changed to
 // point to your actual local test databases.
 const (
-	bboatDBPath          = "testdata/kvdb"
+	bboltDBPath          = "testdata/kvdb"
 	kvdbSqlitePath       = "testdata/kvdb"
 	nativeSQLSqlitePath  = "testdata"
 	kvdbPostgresDNS      = "postgres://test@localhost/graphbenchmark_kvdb"
@@ -79,12 +79,12 @@ type dbConnection struct {
 // contains a name and an open function. The open function is used to create
 // a new Store instance for the given database type.
 var (
-	// kvdbBBoatConn is a connection to a kvdb-bboat database called
+	// kvdbBBoatConn is a connection to a kvdb-bbolt database called
 	// channel.db.
 	kvdbBBoatConn = dbConnection{
-		name: "kvdb-bboat",
+		name: "kvdb-bbolt",
 		open: func(b testing.TB) Store {
-			return connectBBoatDB(b, bboatDBPath, kvdbBBoatFile)
+			return connectBBoatDB(b, bboltDBPath, kvdbBBoatFile)
 		},
 	}
 
@@ -241,9 +241,9 @@ func connectBBoatDB(t testing.TB, dbPath, fileName string) Store {
 	return newKVStore(t, kvdbBBoat(t, dbPath, fileName))
 }
 
-// kvdbBBoat creates a new bboat backend for testing.
+// kvdbBBoat creates a new bbolt backend for testing.
 func kvdbBBoat(t testing.TB, dbPath, fileName string) kvdb.Backend {
-	cfg := &kvdb.BoatBackendConfig{
+	cfg := &kvdb.BoltBackendConfig{
 		DBPath:            dbPath,
 		DBFileName:        fileName,
 		NoFreelistSync:    true,
@@ -252,7 +252,7 @@ func kvdbBBoat(t testing.TB, dbPath, fileName string) kvdb.Backend {
 		DBTimeout:         kvdb.DefaultDBTimeout,
 	}
 
-	kvStore, err := kvdb.GetBoatBackend(cfg)
+	kvStore, err := kvdb.GetBoltBackend(cfg)
 	require.NoError(t, err)
 
 	return kvStore
@@ -553,7 +553,7 @@ func syncGraph(t *testing.T, src, dest *ChannelGraph) {
 // graph cache from a populated database.
 //
 // NOTE: this is to be run against a local graph database. It can be run
-// either against a kvdb-bboat channel.db file, or a kvdb-sqlite channel.sqlite
+// either against a kvdb-bbolt channel.db file, or a kvdb-sqlite channel.sqlite
 // file or a postgres connection containing the channel graph in kvdb format and
 // finally, it can be run against a native SQL sqlite or postgres database.
 //
@@ -593,7 +593,7 @@ func BenchmarkCacheLoading(b *testing.B) {
 // implementations.
 //
 // NOTE: this is to be run against a local graph database. It can be run
-// either against a kvdb-bboat channel.db file, or a kvdb-sqlite channel.sqlite
+// either against a kvdb-bbolt channel.db file, or a kvdb-sqlite channel.sqlite
 // file or a postgres connection containing the channel graph in kvdb format and
 // finally, it can be run against a native SQL sqlite or postgres database.
 //

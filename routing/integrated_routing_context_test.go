@@ -150,7 +150,7 @@ func (c *integratedRoutingContext) testPayment(maxParts uint32,
 	})
 
 	db, err := kvdb.Open(
-		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	if err != nil {

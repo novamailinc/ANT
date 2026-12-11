@@ -1,0 +1,604 @@
+=== ./discovery ===
+Started UTC: 2026-12-11 17:37:35
+=== RUN   TestPurgeBanEntries
+=== PAUSE TestPurgeBanEntries
+=== RUN   TestGraphBootstrapperSkipsV2Onion
+=== PAUSE TestGraphBootstrapperSkipsV2Onion
+=== RUN   TestFallBackSRVLookupSkipsNonSRV
+=== PAUSE TestFallBackSRVLookupSkipsNonSRV
+=== RUN   TestFallBackSRVLookupNoSRVRecords
+=== PAUSE TestFallBackSRVLookupNoSRVRecords
+=== RUN   TestFallBackSRVLookupEmptyAnswer
+=== PAUSE TestFallBackSRVLookupEmptyAnswer
+=== RUN   TestFallBackSRVLookupNoShimAddrs
+=== PAUSE TestFallBackSRVLookupNoShimAddrs
+=== RUN   TestReplyShortChanIDsWithLegacyAlias
+=== PAUSE TestReplyShortChanIDsWithLegacyAlias
+=== RUN   TestFutureMsgCacheRetainedMemory
+=== PAUSE TestFutureMsgCacheRetainedMemory
+=== RUN   TestFutureMsgCacheWeightedEviction
+=== PAUSE TestFutureMsgCacheWeightedEviction
+=== RUN   TestAwaitGossipResultSuccess
+=== PAUSE TestAwaitGossipResultSuccess
+=== RUN   TestAwaitGossipResultError
+=== PAUSE TestAwaitGossipResultError
+=== RUN   TestAwaitGossipResultContextCancelled
+=== PAUSE TestAwaitGossipResultContextCancelled
+=== RUN   TestCompleteGossipResultIdempotent
+=== PAUSE TestCompleteGossipResultIdempotent
+=== RUN   TestProcessAnnouncement
+=== PAUSE TestProcessAnnouncement
+=== RUN   TestPrematureAnnouncement
+=== PAUSE TestPrematureAnnouncement
+=== RUN   TestSignatureAnnouncementLocalFirst
+=== PAUSE TestSignatureAnnouncementLocalFirst
+=== RUN   TestOrphanSignatureAnnouncement
+=== PAUSE TestOrphanSignatureAnnouncement
+=== RUN   TestSignatureAnnouncementRetryAtStartup
+=== PAUSE TestSignatureAnnouncementRetryAtStartup
+=== RUN   TestSignatureAnnouncementFullProofWhenRemoteProof
+=== PAUSE TestSignatureAnnouncementFullProofWhenRemoteProof
+=== RUN   TestDeDuplicatedAnnouncements
+=== PAUSE TestDeDuplicatedAnnouncements
+=== RUN   TestForwardPrivateNodeAnnouncement
+=== PAUSE TestForwardPrivateNodeAnnouncement
+=== RUN   TestRejectZombieEdge
+=== PAUSE TestRejectZombieEdge
+=== RUN   TestProcessZombieEdgeNowLive
+=== PAUSE TestProcessZombieEdgeNowLive
+=== RUN   TestReceiveRemoteChannelUpdateFirst
+=== PAUSE TestReceiveRemoteChannelUpdateFirst
+=== RUN   TestExtraDataChannelAnnouncementValidation
+=== PAUSE TestExtraDataChannelAnnouncementValidation
+=== RUN   TestExtraDataChannelUpdateValidation
+=== PAUSE TestExtraDataChannelUpdateValidation
+=== RUN   TestExtraDataNodeAnnouncementValidation
+=== PAUSE TestExtraDataNodeAnnouncementValidation
+=== RUN   TestZeroTimestampNodeAnnouncementRejection
+=== PAUSE TestZeroTimestampNodeAnnouncementRejection
+=== RUN   TestZeroTimestampChannelUpdateRejection
+=== PAUSE TestZeroTimestampChannelUpdateRejection
+=== RUN   TestRetransmit
+=== PAUSE TestRetransmit
+=== RUN   TestNodeAnnouncementNoChannels
+=== PAUSE TestNodeAnnouncementNoChannels
+=== RUN   TestOptionalFieldsChannelUpdateValidation
+=== PAUSE TestOptionalFieldsChannelUpdateValidation
+=== RUN   TestSendChannelUpdateReliably
+=== PAUSE TestSendChannelUpdateReliably
+=== RUN   TestPropagateChanPolicyUpdate
+=== PAUSE TestPropagateChanPolicyUpdate
+=== RUN   TestPeerAliasCollisionValidation
+=== PAUSE TestPeerAliasCollisionValidation
+=== RUN   TestProcessChannelAnnouncementOptionalMsgFields
+=== PAUSE TestProcessChannelAnnouncementOptionalMsgFields
+=== RUN   TestSplitAnnouncementsCorrectSubBatches
+--- PASS: TestSplitAnnouncementsCorrectSubBatches (0.39s)
+=== RUN   TestCalculateCorrectSubBatchSizes
+=== PAUSE TestCalculateCorrectSubBatchSizes
+=== RUN   TestCalculateCorrectSubBatchSizesDifferentDelay
+=== PAUSE TestCalculateCorrectSubBatchSizesDifferentDelay
+=== RUN   TestBroadcastAnnsAfterGraphSynced
+=== PAUSE TestBroadcastAnnsAfterGraphSynced
+=== RUN   TestRateLimitDeDup
+=== PAUSE TestRateLimitDeDup
+=== RUN   TestRateLimitChannelUpdates
+=== PAUSE TestRateLimitChannelUpdates
+=== RUN   TestIgnoreOwnAnnouncement
+=== PAUSE TestIgnoreOwnAnnouncement
+=== RUN   TestRejectCacheChannelAnn
+=== PAUSE TestRejectCacheChannelAnn
+=== RUN   TestFutureMsgCacheEviction
+=== PAUSE TestFutureMsgCacheEviction
+=== RUN   TestChanAnnBanningNonChanPeer
+=== PAUSE TestChanAnnBanningNonChanPeer
+=== RUN   TestChanAnnBanningChanPeer
+=== PAUSE TestChanAnnBanningChanPeer
+=== RUN   TestChannelOnChainRejectionZombie
+=== PAUSE TestChannelOnChainRejectionZombie
+=== RUN   TestRecoverGossipPanic
+=== PAUSE TestRecoverGossipPanic
+=== RUN   TestRecoverGossipPanicBlockedErrorChannel
+=== PAUSE TestRecoverGossipPanicBlockedErrorChannel
+=== RUN   TestRecoverGossipPanicSignalsDependents
+=== PAUSE TestRecoverGossipPanicSignalsDependents
+=== RUN   TestRecoverGossipPanicNilJobID
+=== PAUSE TestRecoverGossipPanicNilJobID
+=== RUN   TestGossiperShutdownWrongChainAnnouncement
+=== PAUSE TestGossiperShutdownWrongChainAnnouncement
+=== RUN   TestGossipSyncerRace
+=== PAUSE TestGossipSyncerRace
+=== RUN   TestPrematureAnnouncementProcessing
+=== PAUSE TestPrematureAnnouncementProcessing
+=== RUN   TestProcessRemoteAnnouncementPeerQuit
+=== PAUSE TestProcessRemoteAnnouncementPeerQuit
+=== RUN   TestProcessRemoteAnnouncementCtxCancel
+=== PAUSE TestProcessRemoteAnnouncementCtxCancel
+=== RUN   TestProcessRemoteAnnouncementGossiperQuit
+=== PAUSE TestProcessRemoteAnnouncementGossiperQuit
+=== RUN   TestMessageStoreMessages
+=== PAUSE TestMessageStoreMessages
+=== RUN   TestMessageStoreUnsupportedMessage
+=== PAUSE TestMessageStoreUnsupportedMessage
+=== RUN   TestMessageStoreDeleteMessage
+=== PAUSE TestMessageStoreDeleteMessage
+=== RUN   TestPrematureLocalProofKept
+=== PAUSE TestPrematureLocalProofKept
+=== RUN   TestLocalProofSkipsFutureCache
+=== PAUSE TestLocalProofSkipsFutureCache
+=== RUN   TestReliableSenderFlow
+=== PAUSE TestReliableSenderFlow
+=== RUN   TestReliableSenderStaleMessages
+=== PAUSE TestReliableSenderStaleMessages
+=== RUN   TestSyncManagerNumActiveSyncers
+=== PAUSE TestSyncManagerNumActiveSyncers
+=== RUN   TestSyncManagerNewActiveSyncerAfterDisconnect
+=== PAUSE TestSyncManagerNewActiveSyncerAfterDisconnect
+=== RUN   TestSyncManagerReplacesOversizedHistoricalSyncer
+=== PAUSE TestSyncManagerReplacesOversizedHistoricalSyncer
+=== RUN   TestSyncManagerAcksFailureBeforeReplacement
+=== PAUSE TestSyncManagerAcksFailureBeforeReplacement
+=== RUN   TestSyncManagerCompletesInitialSyncBeforeReusingPeer
+=== PAUSE TestSyncManagerCompletesInitialSyncBeforeReusingPeer
+=== RUN   TestSyncManagerRetainsFailureAcrossReconnect
+=== PAUSE TestSyncManagerRetainsFailureAcrossReconnect
+=== RUN   TestSyncManagerStartsLateHistoricalReplacement
+=== PAUSE TestSyncManagerStartsLateHistoricalReplacement
+=== RUN   TestSyncManagerIgnoresStaleHistoricalSyncFailure
+=== PAUSE TestSyncManagerIgnoresStaleHistoricalSyncFailure
+=== RUN   TestSyncManagerRotateActiveSyncerCandidate
+=== PAUSE TestSyncManagerRotateActiveSyncerCandidate
+=== RUN   TestSyncManagerNoInitialHistoricalSync
+=== PAUSE TestSyncManagerNoInitialHistoricalSync
+=== RUN   TestSyncManagerInitialHistoricalSync
+=== PAUSE TestSyncManagerInitialHistoricalSync
+=== RUN   TestSyncManagerHistoricalSyncOnReconnect
+=== PAUSE TestSyncManagerHistoricalSyncOnReconnect
+=== RUN   TestSyncManagerForceHistoricalSync
+=== PAUSE TestSyncManagerForceHistoricalSync
+=== RUN   TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement
+=== PAUSE TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement
+=== RUN   TestSyncManagerWaitUntilInitialHistoricalSync
+=== PAUSE TestSyncManagerWaitUntilInitialHistoricalSync
+=== RUN   TestDeriveRateLimitReservation
+=== RUN   TestDeriveRateLimitReservation/sequential_messages_have_increasing_delays
+    sync_manager_test.go:1120: Delay sequence: 0s → 99.97329ms → 199.973159ms (expected theoretical: 100ms)
+=== RUN   TestDeriveRateLimitReservation/propagates_serialization_errors
+=== RUN   TestDeriveRateLimitReservation/larger_messages_have_longer_delays
+--- PASS: TestDeriveRateLimitReservation (0.00s)
+    --- PASS: TestDeriveRateLimitReservation/sequential_messages_have_increasing_delays (0.00s)
+    --- PASS: TestDeriveRateLimitReservation/propagates_serialization_errors (0.00s)
+    --- PASS: TestDeriveRateLimitReservation/larger_messages_have_longer_delays (0.00s)
+=== RUN   TestGossipSyncerSingleBacklogSend
+=== PAUSE TestGossipSyncerSingleBacklogSend
+=== RUN   TestGossipSyncerQueueTimestampRange
+=== PAUSE TestGossipSyncerQueueTimestampRange
+=== RUN   TestGossipSyncerQueueTimestampRangeFull
+=== PAUSE TestGossipSyncerQueueTimestampRangeFull
+=== RUN   TestGossipSyncerQueueTimestampRangeConcurrent
+=== PAUSE TestGossipSyncerQueueTimestampRangeConcurrent
+=== RUN   TestGossipSyncerQueueShutdown
+=== PAUSE TestGossipSyncerQueueShutdown
+=== RUN   TestGossipSyncerQueueInvariants
+=== PAUSE TestGossipSyncerQueueInvariants
+=== RUN   TestGossipSyncerQueueOrder
+=== PAUSE TestGossipSyncerQueueOrder
+=== RUN   TestGossipSyncerFilterGossipMsgsNoHorizon
+=== PAUSE TestGossipSyncerFilterGossipMsgsNoHorizon
+=== RUN   TestGossipSyncerFilterGossipMsgsAllInMemory
+=== PAUSE TestGossipSyncerFilterGossipMsgsAllInMemory
+=== RUN   TestGossipSyncerLiveHorizonCoversInFlightUpdates
+=== PAUSE TestGossipSyncerLiveHorizonCoversInFlightUpdates
+=== RUN   TestGossipSyncerApplyNoHistoricalGossipFilter
+=== PAUSE TestGossipSyncerApplyNoHistoricalGossipFilter
+=== RUN   TestGossipSyncerApplyGossipFilter
+=== PAUSE TestGossipSyncerApplyGossipFilter
+=== RUN   TestGossipSyncerQueryChannelRangeWrongChainHash
+=== PAUSE TestGossipSyncerQueryChannelRangeWrongChainHash
+=== RUN   TestGossipSyncerReplyShortChanIDsWrongChainHash
+=== PAUSE TestGossipSyncerReplyShortChanIDsWrongChainHash
+=== RUN   TestGossipSyncerReplyShortChanIDs
+=== PAUSE TestGossipSyncerReplyShortChanIDs
+=== RUN   TestGossipSyncerReplyChanRangeQuery
+=== PAUSE TestGossipSyncerReplyChanRangeQuery
+=== RUN   TestGossipSyncerReplyChanRangeQueryDenseFirstBlock
+=== PAUSE TestGossipSyncerReplyChanRangeQueryDenseFirstBlock
+=== RUN   TestGossipSyncerReplyChanRangeQueryBlockRange
+=== PAUSE TestGossipSyncerReplyChanRangeQueryBlockRange
+=== RUN   TestGossipSyncerReplyChanRangeQueryNoNewChans
+=== PAUSE TestGossipSyncerReplyChanRangeQueryNoNewChans
+=== RUN   TestGossipSyncerGenChanRangeQuery
+=== PAUSE TestGossipSyncerGenChanRangeQuery
+=== RUN   TestGossipSyncerHistoricalChanRangePages
+=== PAUSE TestGossipSyncerHistoricalChanRangePages
+=== RUN   TestGossipSyncerHistoricalPageQueriesChannels
+=== PAUSE TestGossipSyncerHistoricalPageQueriesChannels
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights
+=== RUN   TestGossipSyncerMaxRepliesCutoff
+=== PAUSE TestGossipSyncerMaxRepliesCutoff
+=== RUN   TestGossipSyncerHistoricalMultiPageStaleAndFailure
+=== PAUSE TestGossipSyncerHistoricalMultiPageStaleAndFailure
+=== RUN   TestGossipSyncerProcessChanRangeReply
+=== PAUSE TestGossipSyncerProcessChanRangeReply
+=== RUN   TestGossipSyncerSynchronizeChanIDs
+=== PAUSE TestGossipSyncerSynchronizeChanIDs
+=== RUN   TestGossipSyncerRoutineSync
+=== PAUSE TestGossipSyncerRoutineSync
+=== RUN   TestGossipSyncerAlreadySynced
+=== PAUSE TestGossipSyncerAlreadySynced
+=== RUN   TestGossipSyncerSyncTransitions
+=== PAUSE TestGossipSyncerSyncTransitions
+=== RUN   TestProcessSyncTransitionShutdown
+=== PAUSE TestProcessSyncTransitionShutdown
+=== RUN   TestGossipSyncerHistoricalSync
+=== PAUSE TestGossipSyncerHistoricalSync
+=== RUN   TestGossipSyncerSyncedSignal
+=== PAUSE TestGossipSyncerSyncedSignal
+=== RUN   TestGossipSyncerMaxChannelRangeReplies
+=== PAUSE TestGossipSyncerMaxChannelRangeReplies
+=== RUN   TestGossipSyncerMaxChannelRangeSCIDs
+=== PAUSE TestGossipSyncerMaxChannelRangeSCIDs
+=== RUN   TestGossipSyncerRotatesOnRejectedChannelRange
+=== PAUSE TestGossipSyncerRotatesOnRejectedChannelRange
+=== RUN   TestGossipSyncerDoesNotReuseQueuedRangeReply
+=== PAUSE TestGossipSyncerDoesNotReuseQueuedRangeReply
+=== RUN   TestGossipSyncerChanRangeReplyNoQuery
+=== PAUSE TestGossipSyncerChanRangeReplyNoQuery
+=== RUN   TestGossipSyncerCountsReceivedEncoding
+=== PAUSE TestGossipSyncerCountsReceivedEncoding
+=== RUN   TestGossipSyncerStateHandlerErrors
+=== PAUSE TestGossipSyncerStateHandlerErrors
+=== RUN   TestValidationBarrierSemaphore
+=== PAUSE TestValidationBarrierSemaphore
+=== RUN   TestValidationBarrierQuit
+=== PAUSE TestValidationBarrierQuit
+=== RUN   TestValidationBarrierParentJobsClear
+=== PAUSE TestValidationBarrierParentJobsClear
+=== CONT  TestPurgeBanEntries
+--- PASS: TestPurgeBanEntries (0.00s)
+=== CONT  TestPrematureLocalProofKept
+=== RUN   TestPrematureLocalProofKept/control
+=== PAUSE TestPrematureLocalProofKept/control
+=== RUN   TestPrematureLocalProofKept/restart
+=== PAUSE TestPrematureLocalProofKept/restart
+=== RUN   TestPrematureLocalProofKept/eviction
+=== PAUSE TestPrematureLocalProofKept/eviction
+=== CONT  TestPrematureLocalProofKept/control
+=== CONT  TestRetransmit
+=== CONT  TestGossipSyncerReplyShortChanIDsWrongChainHash
+--- PASS: TestGossipSyncerReplyShortChanIDsWrongChainHash (0.00s)
+=== CONT  TestValidationBarrierParentJobsClear
+=== CONT  TestValidationBarrierQuit
+--- PASS: TestValidationBarrierParentJobsClear (0.00s)
+=== CONT  TestValidationBarrierSemaphore
+--- PASS: TestValidationBarrierSemaphore (0.05s)
+=== CONT  TestGossipSyncerStateHandlerErrors
+=== RUN   TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans
+=== PAUSE TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans
+=== RUN   TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans
+=== PAUSE TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans
+=== RUN   TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels
+=== PAUSE TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels
+=== RUN   TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels
+=== PAUSE TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels
+=== RUN   TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting
+=== PAUSE TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting
+=== CONT  TestGossipSyncerCountsReceivedEncoding
+--- PASS: TestGossipSyncerCountsReceivedEncoding (0.00s)
+=== CONT  TestGossipSyncerChanRangeReplyNoQuery
+--- PASS: TestGossipSyncerChanRangeReplyNoQuery (0.00s)
+=== CONT  TestGossipSyncerDoesNotReuseQueuedRangeReply
+--- PASS: TestValidationBarrierQuit (0.05s)
+=== CONT  TestGossipSyncerRotatesOnRejectedChannelRange
+=== RUN   TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit
+=== PAUSE TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit
+=== RUN   TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query
+=== PAUSE TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query
+=== CONT  TestGossipSyncerMaxChannelRangeSCIDs
+--- PASS: TestGossipSyncerMaxChannelRangeSCIDs (0.06s)
+=== CONT  TestGossipSyncerMaxChannelRangeReplies
+--- PASS: TestGossipSyncerDoesNotReuseQueuedRangeReply (0.23s)
+=== CONT  TestGossipSyncerSyncedSignal
+--- PASS: TestGossipSyncerSyncedSignal (0.00s)
+=== CONT  TestGossipSyncerHistoricalSync
+--- PASS: TestGossipSyncerHistoricalSync (0.00s)
+=== CONT  TestProcessSyncTransitionShutdown
+--- PASS: TestGossipSyncerMaxChannelRangeReplies (0.20s)
+=== CONT  TestGossipSyncerSyncTransitions
+=== RUN   TestGossipSyncerSyncTransitions/active_to_passive
+=== PAUSE TestGossipSyncerSyncTransitions/active_to_passive
+=== RUN   TestGossipSyncerSyncTransitions/passive_to_active
+=== PAUSE TestGossipSyncerSyncTransitions/passive_to_active
+=== CONT  TestGossipSyncerAlreadySynced
+--- PASS: TestGossipSyncerAlreadySynced (0.00s)
+=== CONT  TestGossipSyncerRoutineSync
+--- PASS: TestGossipSyncerRoutineSync (0.00s)
+=== CONT  TestGossipSyncerSynchronizeChanIDs
+--- PASS: TestGossipSyncerSynchronizeChanIDs (0.00s)
+=== CONT  TestGossipSyncerProcessChanRangeReply
+=== RUN   TestGossipSyncerProcessChanRangeReply/legacy
+=== PAUSE TestGossipSyncerProcessChanRangeReply/legacy
+=== RUN   TestGossipSyncerProcessChanRangeReply/block_ranges
+=== PAUSE TestGossipSyncerProcessChanRangeReply/block_ranges
+=== CONT  TestGossipSyncerHistoricalMultiPageStaleAndFailure
+--- PASS: TestGossipSyncerHistoricalMultiPageStaleAndFailure (0.27s)
+=== CONT  TestGossipSyncerMaxRepliesCutoff
+=== RUN   TestGossipSyncerMaxRepliesCutoff/non-legacy
+=== PAUSE TestGossipSyncerMaxRepliesCutoff/non-legacy
+=== RUN   TestGossipSyncerMaxRepliesCutoff/legacy
+=== PAUSE TestGossipSyncerMaxRepliesCutoff/legacy
+=== RUN   TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit
+=== PAUSE TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp
+=== CONT  TestGossipSyncerHistoricalPageQueriesChannels
+--- PASS: TestGossipSyncerHistoricalPageQueriesChannels (0.00s)
+=== CONT  TestGossipSyncerHistoricalChanRangePages
+--- PASS: TestGossipSyncerHistoricalChanRangePages (0.00s)
+=== CONT  TestGossipSyncerGenChanRangeQuery
+--- PASS: TestGossipSyncerGenChanRangeQuery (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQueryNoNewChans
+--- PASS: TestGossipSyncerReplyChanRangeQueryNoNewChans (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQueryBlockRange
+--- PASS: TestGossipSyncerReplyChanRangeQueryBlockRange (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQueryDenseFirstBlock
+--- PASS: TestGossipSyncerReplyChanRangeQueryDenseFirstBlock (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQuery
+--- PASS: TestGossipSyncerReplyChanRangeQuery (0.00s)
+=== CONT  TestGossipSyncerReplyShortChanIDs
+--- PASS: TestGossipSyncerReplyShortChanIDs (0.00s)
+=== CONT  TestChanAnnBanningChanPeer
+=== CONT  TestMessageStoreDeleteMessage
+--- PASS: TestChanAnnBanningChanPeer (1.34s)
+=== CONT  TestMessageStoreUnsupportedMessage
+--- PASS: TestRetransmit (2.50s)
+=== CONT  TestMessageStoreMessages
+--- PASS: TestMessageStoreUnsupportedMessage (1.37s)
+=== CONT  TestProcessRemoteAnnouncementGossiperQuit
+--- PASS: TestProcessRemoteAnnouncementGossiperQuit (0.00s)
+=== CONT  TestProcessRemoteAnnouncementCtxCancel
+--- PASS: TestProcessRemoteAnnouncementCtxCancel (0.00s)
+=== CONT  TestProcessRemoteAnnouncementPeerQuit
+--- PASS: TestProcessRemoteAnnouncementPeerQuit (0.00s)
+=== CONT  TestPrematureAnnouncementProcessing
+--- PASS: TestMessageStoreDeleteMessage (2.79s)
+=== CONT  TestGossipSyncerRace
+--- PASS: TestPrematureAnnouncementProcessing (0.70s)
+=== CONT  TestGossiperShutdownWrongChainAnnouncement
+--- PASS: TestGossipSyncerRace (0.59s)
+=== CONT  TestRecoverGossipPanicNilJobID
+--- PASS: TestMessageStoreMessages (1.90s)
+=== CONT  TestRecoverGossipPanicSignalsDependents
+--- PASS: TestGossiperShutdownWrongChainAnnouncement (0.61s)
+=== CONT  TestRecoverGossipPanicBlockedErrorChannel
+--- PASS: TestRecoverGossipPanicNilJobID (0.53s)
+=== CONT  TestRecoverGossipPanic
+=== RUN   TestRecoverGossipPanic/panic_with_full_message_context
+=== PAUSE TestRecoverGossipPanic/panic_with_full_message_context
+=== RUN   TestRecoverGossipPanic/panic_with_nil_message
+=== PAUSE TestRecoverGossipPanic/panic_with_nil_message
+=== RUN   TestRecoverGossipPanic/panic_with_nil_error_promise
+=== PAUSE TestRecoverGossipPanic/panic_with_nil_error_promise
+=== CONT  TestChannelOnChainRejectionZombie
+--- PASS: TestRecoverGossipPanicSignalsDependents (0.68s)
+=== CONT  TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement
+--- PASS: TestRecoverGossipPanicBlockedErrorChannel (0.53s)
+=== CONT  TestGossipSyncerQueryChannelRangeWrongChainHash
+--- PASS: TestGossipSyncerQueryChannelRangeWrongChainHash (0.00s)
+=== CONT  TestGossipSyncerApplyGossipFilter
+--- PASS: TestGossipSyncerApplyGossipFilter (0.00s)
+=== CONT  TestGossipSyncerApplyNoHistoricalGossipFilter
+--- PASS: TestChannelOnChainRejectionZombie (0.57s)
+=== CONT  TestGossipSyncerLiveHorizonCoversInFlightUpdates
+--- PASS: TestGossipSyncerLiveHorizonCoversInFlightUpdates (0.00s)
+=== CONT  TestGossipSyncerFilterGossipMsgsAllInMemory
+--- PASS: TestGossipSyncerFilterGossipMsgsAllInMemory (0.00s)
+=== CONT  TestGossipSyncerFilterGossipMsgsNoHorizon
+--- PASS: TestProcessSyncTransitionShutdown (5.10s)
+=== CONT  TestGossipSyncerQueueOrder
+--- PASS: TestGossipSyncerQueueOrder (0.00s)
+=== CONT  TestGossipSyncerQueueInvariants
+--- PASS: TestGossipSyncerFilterGossipMsgsNoHorizon (0.01s)
+=== CONT  TestGossipSyncerQueueShutdown
+--- PASS: TestGossipSyncerQueueShutdown (0.20s)
+=== CONT  TestGossipSyncerQueueTimestampRangeConcurrent
+--- PASS: TestGossipSyncerQueueTimestampRangeConcurrent (0.60s)
+=== CONT  TestGossipSyncerQueueTimestampRangeFull
+--- PASS: TestGossipSyncerQueueTimestampRangeFull (0.00s)
+=== CONT  TestGossipSyncerQueueTimestampRange
+--- PASS: TestGossipSyncerQueueTimestampRange (0.00s)
+=== CONT  TestGossipSyncerSingleBacklogSend
+--- PASS: TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement (1.20s)
+=== CONT  TestSyncManagerWaitUntilInitialHistoricalSync
+--- PASS: TestGossipSyncerSingleBacklogSend (0.40s)
+=== CONT  TestSyncManagerRetainsFailureAcrossReconnect
+--- PASS: TestGossipSyncerApplyNoHistoricalGossipFilter (3.00s)
+=== CONT  TestSyncManagerForceHistoricalSync
+--- PASS: TestSyncManagerRetainsFailureAcrossReconnect (2.00s)
+=== CONT  TestSyncManagerHistoricalSyncOnReconnect
+--- PASS: TestSyncManagerWaitUntilInitialHistoricalSync (2.80s)
+=== CONT  TestSyncManagerInitialHistoricalSync
+--- PASS: TestSyncManagerForceHistoricalSync (1.00s)
+=== CONT  TestSyncManagerNoInitialHistoricalSync
+--- PASS: TestSyncManagerHistoricalSyncOnReconnect (0.80s)
+=== CONT  TestSyncManagerRotateActiveSyncerCandidate
+--- PASS: TestSyncManagerInitialHistoricalSync (2.20s)
+=== CONT  TestSyncManagerIgnoresStaleHistoricalSyncFailure
+--- PASS: TestSyncManagerIgnoresStaleHistoricalSyncFailure (0.00s)
+=== CONT  TestSyncManagerStartsLateHistoricalReplacement
+--- PASS: TestSyncManagerNoInitialHistoricalSync (2.20s)
+=== CONT  TestSyncManagerNewActiveSyncerAfterDisconnect
+--- PASS: TestSyncManagerRotateActiveSyncerCandidate (2.21s)
+=== CONT  TestSyncManagerCompletesInitialSyncBeforeReusingPeer
+--- PASS: TestSyncManagerStartsLateHistoricalReplacement (1.01s)
+=== CONT  TestSyncManagerAcksFailureBeforeReplacement
+--- PASS: TestSyncManagerNewActiveSyncerAfterDisconnect (1.24s)
+=== CONT  TestSyncManagerReplacesOversizedHistoricalSyncer
+--- PASS: TestSyncManagerCompletesInitialSyncBeforeReusingPeer (1.60s)
+=== CONT  TestReliableSenderStaleMessages
+--- PASS: TestSyncManagerAcksFailureBeforeReplacement (1.00s)
+=== CONT  TestSyncManagerNumActiveSyncers
+--- PASS: TestReliableSenderStaleMessages (0.20s)
+=== CONT  TestPrematureAnnouncement
+=== CONT  TestZeroTimestampChannelUpdateRejection
+--- PASS: TestPrematureAnnouncement (0.37s)
+--- PASS: TestZeroTimestampChannelUpdateRejection (0.40s)
+=== CONT  TestZeroTimestampNodeAnnouncementRejection
+--- PASS: TestZeroTimestampNodeAnnouncementRejection (0.35s)
+=== CONT  TestExtraDataNodeAnnouncementValidation
+--- PASS: TestSyncManagerReplacesOversizedHistoricalSyncer (2.01s)
+=== CONT  TestExtraDataChannelUpdateValidation
+--- PASS: TestExtraDataNodeAnnouncementValidation (0.38s)
+=== CONT  TestExtraDataChannelAnnouncementValidation
+--- PASS: TestExtraDataChannelUpdateValidation (0.54s)
+=== CONT  TestReceiveRemoteChannelUpdateFirst
+--- PASS: TestExtraDataChannelAnnouncementValidation (0.50s)
+=== CONT  TestProcessZombieEdgeNowLive
+--- PASS: TestSyncManagerNumActiveSyncers (2.21s)
+=== CONT  TestRejectZombieEdge
+=== NAME  TestGossipSyncerQueueInvariants
+    syncer_queue_test.go:255: [rapid] OK, passed 100 tests (10.459975213s)
+--- PASS: TestGossipSyncerQueueInvariants (10.46s)
+=== CONT  TestForwardPrivateNodeAnnouncement
+--- PASS: TestRejectZombieEdge (1.07s)
+=== CONT  TestDeDuplicatedAnnouncements
+--- PASS: TestForwardPrivateNodeAnnouncement (0.94s)
+=== CONT  TestSignatureAnnouncementFullProofWhenRemoteProof
+--- PASS: TestProcessZombieEdgeNowLive (1.40s)
+=== CONT  TestSignatureAnnouncementRetryAtStartup
+--- PASS: TestDeDuplicatedAnnouncements (0.43s)
+=== CONT  TestOrphanSignatureAnnouncement
+--- PASS: TestReceiveRemoteChannelUpdateFirst (2.07s)
+=== CONT  TestSignatureAnnouncementLocalFirst
+--- PASS: TestSignatureAnnouncementFullProofWhenRemoteProof (1.86s)
+=== CONT  TestReplyShortChanIDsWithLegacyAlias
+--- PASS: TestOrphanSignatureAnnouncement (1.74s)
+=== CONT  TestProcessAnnouncement
+--- PASS: TestSignatureAnnouncementRetryAtStartup (2.27s)
+=== CONT  TestCompleteGossipResultIdempotent
+--- PASS: TestCompleteGossipResultIdempotent (0.00s)
+=== CONT  TestAwaitGossipResultContextCancelled
+--- PASS: TestAwaitGossipResultContextCancelled (0.00s)
+=== CONT  TestAwaitGossipResultError
+--- PASS: TestAwaitGossipResultError (0.00s)
+=== CONT  TestAwaitGossipResultSuccess
+--- PASS: TestAwaitGossipResultSuccess (0.00s)
+=== CONT  TestFutureMsgCacheWeightedEviction
+--- PASS: TestFutureMsgCacheWeightedEviction (0.11s)
+=== CONT  TestFutureMsgCacheRetainedMemory
+--- PASS: TestSignatureAnnouncementLocalFirst (2.00s)
+=== CONT  TestReliableSenderFlow
+--- PASS: TestFutureMsgCacheRetainedMemory (0.12s)
+=== CONT  TestCalculateCorrectSubBatchSizesDifferentDelay
+--- PASS: TestCalculateCorrectSubBatchSizesDifferentDelay (0.00s)
+=== CONT  TestChanAnnBanningNonChanPeer
+--- PASS: TestProcessAnnouncement (1.02s)
+=== CONT  TestFutureMsgCacheEviction
+--- PASS: TestFutureMsgCacheEviction (0.00s)
+=== CONT  TestRejectCacheChannelAnn
+--- PASS: TestChanAnnBanningNonChanPeer (0.79s)
+=== CONT  TestIgnoreOwnAnnouncement
+--- PASS: TestRejectCacheChannelAnn (0.36s)
+=== CONT  TestRateLimitChannelUpdates
+--- PASS: TestReplyShortChanIDsWithLegacyAlias (2.24s)
+=== CONT  TestRateLimitDeDup
+--- PASS: TestReliableSenderFlow (2.00s)
+=== CONT  TestBroadcastAnnsAfterGraphSynced
+--- PASS: TestBroadcastAnnsAfterGraphSynced (0.67s)
+=== CONT  TestFallBackSRVLookupSkipsNonSRV
+--- PASS: TestFallBackSRVLookupSkipsNonSRV (0.00s)
+=== CONT  TestFallBackSRVLookupNoShimAddrs
+--- PASS: TestFallBackSRVLookupNoShimAddrs (0.00s)
+=== CONT  TestFallBackSRVLookupEmptyAnswer
+--- PASS: TestFallBackSRVLookupEmptyAnswer (0.00s)
+=== CONT  TestFallBackSRVLookupNoSRVRecords
+--- PASS: TestFallBackSRVLookupNoSRVRecords (0.00s)
+=== CONT  TestPropagateChanPolicyUpdate
+--- PASS: TestRateLimitDeDup (1.10s)
+=== CONT  TestCalculateCorrectSubBatchSizes
+--- PASS: TestCalculateCorrectSubBatchSizes (0.00s)
+=== CONT  TestProcessChannelAnnouncementOptionalMsgFields
+--- PASS: TestIgnoreOwnAnnouncement (2.07s)
+=== CONT  TestPeerAliasCollisionValidation
+--- PASS: TestProcessChannelAnnouncementOptionalMsgFields (0.43s)
+=== CONT  TestOptionalFieldsChannelUpdateValidation
+--- PASS: TestPeerAliasCollisionValidation (0.44s)
+=== CONT  TestSendChannelUpdateReliably
+=== CONT  TestPrematureLocalProofKept/eviction
+--- PASS: TestOptionalFieldsChannelUpdateValidation (0.39s)
+=== CONT  TestGraphBootstrapperSkipsV2Onion
+--- PASS: TestGraphBootstrapperSkipsV2Onion (0.00s)
+=== CONT  TestNodeAnnouncementNoChannels
+--- PASS: TestNodeAnnouncementNoChannels (0.65s)
+=== CONT  TestPrematureLocalProofKept/restart
+--- PASS: TestPrematureLocalProofKept (0.00s)
+    --- PASS: TestPrematureLocalProofKept/control (0.91s)
+    --- PASS: TestPrematureLocalProofKept/eviction (0.56s)
+    --- PASS: TestPrematureLocalProofKept/restart (0.67s)
+=== CONT  TestLocalProofSkipsFutureCache
+--- PASS: TestLocalProofSkipsFutureCache (0.68s)
+=== CONT  TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans
+=== CONT  TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting
+=== CONT  TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels
+--- PASS: TestSendChannelUpdateReliably (3.82s)
+=== CONT  TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels
+=== CONT  TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans
+=== CONT  TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit
+=== CONT  TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query
+--- PASS: TestGossipSyncerRotatesOnRejectedChannelRange (0.00s)
+    --- PASS: TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit (0.00s)
+    --- PASS: TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query (0.00s)
+=== CONT  TestGossipSyncerSyncTransitions/active_to_passive
+=== CONT  TestGossipSyncerSyncTransitions/passive_to_active
+--- PASS: TestGossipSyncerSyncTransitions (0.00s)
+    --- PASS: TestGossipSyncerSyncTransitions/active_to_passive (0.00s)
+    --- PASS: TestGossipSyncerSyncTransitions/passive_to_active (0.00s)
+=== CONT  TestGossipSyncerProcessChanRangeReply/legacy
+=== CONT  TestGossipSyncerProcessChanRangeReply/block_ranges
+--- PASS: TestGossipSyncerProcessChanRangeReply (0.00s)
+    --- PASS: TestGossipSyncerProcessChanRangeReply/legacy (0.00s)
+    --- PASS: TestGossipSyncerProcessChanRangeReply/block_ranges (0.00s)
+=== CONT  TestGossipSyncerMaxRepliesCutoff/non-legacy
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero
+=== CONT  TestGossipSyncerMaxRepliesCutoff/legacy
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size
+--- PASS: TestGossipSyncerHistoricalBoundaryHeights (0.00s)
+    --- PASS: TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero (0.00s)
+    --- PASS: TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp (0.00s)
+    --- PASS: TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size (0.00s)
+=== CONT  TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit
+--- PASS: TestGossipSyncerMaxRepliesCutoff (0.00s)
+    --- PASS: TestGossipSyncerMaxRepliesCutoff/non-legacy (0.00s)
+    --- PASS: TestGossipSyncerMaxRepliesCutoff/legacy (0.00s)
+    --- PASS: TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit (0.00s)
+=== CONT  TestRecoverGossipPanic/panic_with_full_message_context
+--- PASS: TestGossipSyncerStateHandlerErrors (0.00s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans (0.50s)
+=== CONT  TestRecoverGossipPanic/panic_with_nil_error_promise
+--- PASS: TestRateLimitChannelUpdates (11.86s)
+=== CONT  TestRecoverGossipPanic/panic_with_nil_message
+--- PASS: TestPropagateChanPolicyUpdate (10.14s)
+--- PASS: TestRecoverGossipPanic (0.00s)
+    --- PASS: TestRecoverGossipPanic/panic_with_nil_error_promise (5.47s)
+    --- PASS: TestRecoverGossipPanic/panic_with_nil_message (0.85s)
+    --- PASS: TestRecoverGossipPanic/panic_with_full_message_context (5.91s)
+PASS
+ok  	github.com/novamailinc/ant/discovery	33.438s
+
+Finished UTC: 2026-12-11 17:39:20
+Exit code: 0
+Duration seconds: 105
+PASS count: 124
+FAIL count: 0
+SKIP count: 0

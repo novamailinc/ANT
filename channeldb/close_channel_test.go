@@ -430,7 +430,7 @@ func TestClosedChannelHiddenFromDirectMethods(t *testing.T) {
 }
 
 // TestCloseChannelSync exercises the synchronous one-shot close path used by
-// backends that do not opt in to tombstones (bboat, etcd). It locks in the
+// backends that do not opt in to tombstones (bbolt, etcd). It locks in the
 // invariant that after CloseChannel returns the channel bucket and its
 // revocation-log entries are already gone, and that the close summary,
 // historical record, and outpoint flip are all in place.

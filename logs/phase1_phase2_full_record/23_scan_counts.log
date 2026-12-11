@@ -1,0 +1,80 @@
+=== STEP 22: scan counts clean scope and full scope ===
+Started UTC: 2026-12-11 16:10:47
+Command: bash -c 
+echo "Clean scope excludes: bitcoin_core, logs, reports, ANT_FULL_TREE_LIST.txt, .gotmp"
+echo "Full scope excludes: .gotmp and logs/phase1_phase2_full_record, my own new logs, to avoid counting my own words"
+echo ""
+echo "=== CLEAN SCOPE ==="
+for pat in "Lightning Network" "Bitcoin Lightning" "Lightning" "lightning" "LND" "lnd" "lncli" "BOLT" "Bolt" "bolt" "BOAT" "Boat" "boat" "AETHER" "ANT" "github.com/lightningnetwork" "github.com/novamailinc/ant"; do
+  n=$(grep -r -o -I --exclude-dir=bitcoin_core --exclude-dir=logs --exclude-dir=reports --exclude-dir=.gotmp --exclude=ANT_FULL_TREE_LIST.txt -e "$pat" . 2>/dev/null | wc -l)
+  echo "clean | $pat | $n"
+done
+echo ""
+echo "=== FULL SCOPE ==="
+for pat in "Lightning Network" "Bitcoin Lightning" "Lightning" "lightning" "LND" "lnd" "lncli" "BOLT" "Bolt" "bolt" "BOAT" "Boat" "boat" "AETHER" "ANT" "github.com/lightningnetwork" "github.com/novamailinc/ant"; do
+  n=$(grep -r -o -I --exclude-dir=.gotmp --exclude-dir=phase1_phase2_full_record -e "$pat" . 2>/dev/null | wc -l)
+  echo "full | $pat | $n"
+done
+echo ""
+echo "=== BOLT remaining files, clean scope, first 50 ==="
+grep -r -l -I --exclude-dir=bitcoin_core --exclude-dir=logs --exclude-dir=reports --exclude-dir=.gotmp --exclude=ANT_FULL_TREE_LIST.txt -e "BOLT" -e "Bolt" -e "bolt" . 2>/dev/null | head -50
+echo "=== BOLT remaining count of files, clean scope ==="
+grep -r -l -I --exclude-dir=bitcoin_core --exclude-dir=logs --exclude-dir=reports --exclude-dir=.gotmp --exclude=ANT_FULL_TREE_LIST.txt -e "BOLT" -e "Bolt" -e "bolt" . 2>/dev/null | wc -l
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/phase1_phase2_full_record/23_scan_counts.log
+
+Clean scope excludes: bitcoin_core, logs, reports, ANT_FULL_TREE_LIST.txt, .gotmp
+Full scope excludes: .gotmp and logs/phase1_phase2_full_record, my own new logs, to avoid counting my own words
+
+=== CLEAN SCOPE ===
+clean | Lightning Network | 7
+clean | Bitcoin Lightning | 0
+clean | Lightning | 14
+clean | lightning | 308
+clean | LND | 34
+clean | lnd | 65
+clean | lncli | 2
+clean | BOLT | 0
+clean | Bolt | 0
+clean | bolt | 21
+clean | BOAT | 895
+clean | Boat | 873
+clean | boat | 1070
+clean | AETHER | 2691
+clean | ANT | 650
+clean | github.com/lightningnetwork | 95
+clean | github.com/novamailinc/ant | 6832
+
+=== FULL SCOPE ===
+full | Lightning Network | 140
+full | Bitcoin Lightning | 36
+full | Lightning | 538
+full | lightning | 1178
+full | LND | 242
+full | lnd | 530
+full | lncli | 143
+full | BOLT | 61
+full | Bolt | 30
+full | bolt | 123
+full | BOAT | 1031
+full | Boat | 907
+full | boat | 1380
+full | AETHER | 3275
+full | ANT | 1554
+full | github.com/lightningnetwork | 383
+full | github.com/novamailinc/ant | 9603
+
+=== BOLT remaining files, clean scope, first 50 ===
+./channeldb/README.md
+./kvdb/go.mod
+./kvdb/go.sum
+./kvdb/boat_compact.go
+./go.mod
+./go.sum
+=== BOLT remaining count of files, clean scope ===
+6
+
+Finished UTC: 2026-12-11 16:11:21
+Exit code: 0
+Duration seconds: 34
