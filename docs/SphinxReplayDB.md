@@ -67,7 +67,7 @@ Privacy Properties:
    the next hop's information
 
 
-The detailed mechanics are described in [BOLT 04](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
+The detailed mechanics are described in [BOAT 04](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
 
 
 ## Replaying Onion Packets
@@ -122,7 +122,7 @@ nodes anyways as that would entail a risk of losing funds.
 
 Sphinx replay protection storage for the different backends:
 
-1. When running ANT with the BBolt backend the db is called: `sphinxreplay.db`.
+1. When running ANT with the BBoat backend the db is called: `sphinxreplay.db`.
 
 2. For Postgres the table is called: `decayedlogdb_kv`.
 
@@ -144,7 +144,7 @@ When ANT encounters a replay, it will reject the HTLC and it will not signal a
 specific error that a replay occurred which would reveal that the node was
 indeed part of the route in the onion packet. ANT will reject the HTLC and
 respond with the message `invalid_onion_version`. See
-[BOLT 04](https://github.com/lightning/bolts/blob/master/04-onion-routing.md)
+[BOAT 04](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
 
 
 ## Other attacks

@@ -18,7 +18,7 @@
 
 ### Interoperability 
 * [ANT now waits until the peer's `funding_locked` is received before sending the initial
-  `channel_update`. The BOLT specification requires this.](https://github.com/novamailinc/ant/pull/6664)
+  `channel_update`. The BOAT specification requires this.](https://github.com/novamailinc/ant/pull/6664)
 
 ## Build system
 

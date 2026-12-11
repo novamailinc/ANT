@@ -651,7 +651,7 @@ message OnionMessageUpdate {
     // decryption key.
     bytes path_key = 2;
 
-    // Serialized Sphinx onion packet (BOLT 4) containing the layered, per-hop
+    // Serialized Sphinx onion packet (BOAT 4) containing the layered, per-hop
     // encrypted payloads and routing instructions used to forward this message
     // along its designated path.
     bytes onion = 3;
@@ -691,7 +691,7 @@ message SendOnionMessageRequest {
     // decryption key.
     bytes path_key = 2;
 
-    // Serialized Sphinx onion packet (BOLT 4) containing the layered, per-hop
+    // Serialized Sphinx onion packet (BOAT 4) containing the layered, per-hop
     // encrypted payloads and routing instructions used to forward this message
     // along its designated path.
     bytes onion = 3;
@@ -2908,8 +2908,8 @@ message PendingChannelsResponse {
         // and can immediately start using it. For public channels, this does
         // not imply a channel_announcement has been gossiped. It only becomes
         // public on the network after 6 on‐chain confirmations.
-        // See BOLT07 "Routing Gossip":
-        // https://github.com/lightning/bolts/blob/master/07-routing-gossip.md
+        // See BOAT07 "Routing Gossip":
+        // BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
         //
         // ZeroConf channels bypass the pending state entirely: they are marked
         // active immediately upon creation, so they never show up as "pending".
@@ -3397,7 +3397,7 @@ message Hop {
     the receiver will treat all received payments including the same
     (payment_addr, set_id) pair  as being part of one logical payment. The
     payment will be settled by XORing the root_share's together and deriving the
-    child hashes and preimages according to BOLT XX. Must be used in conjunction
+    child hashes and preimages according to BOAT XX. Must be used in conjunction
     with mpp_record.
     */
     AMPRecord amp_record = 12;
@@ -3445,7 +3445,7 @@ message MPPRecord {
     payer of a multi-path payment. The payment_addr must be the same for all
     subpayments, and match the payment_addr provided in the receiver's invoice.
     The same payment_addr must be used on all subpayments. This is also called
-    payment secret in specifications (e.g. BOLT 11).
+    payment secret in specifications (e.g. BOAT 11).
     */
     bytes payment_addr = 11;
 
@@ -4125,7 +4125,7 @@ message Invoice {
 
     /*
     The payment address of this invoice. This is also called payment secret in
-    specifications (e.g. BOLT 11). This value will be used in MPP payments, and
+    specifications (e.g. BOAT 11). This value will be used in MPP payments, and
     also for newer invoices that always require the MPP payload for added
     end-to-end security.
     Note: Output only, don't specify for creating an invoice.
@@ -4174,13 +4174,13 @@ message Invoice {
     bool preimage_released = 31;
 
     /*
-    BOLT 12-specific invoice context, set only for an invoice that the
-    node made with the BOLT 12 offer protocol. A client checks that it is
-    set to find a BOLT 12 invoice. Contains offer identity, payer identity,
-    and negotiation parameters that have no BOLT 11 equivalent. Old callers
+    BOAT 12-specific invoice context, set only for an invoice that the
+    node made with the BOAT 12 offer protocol. A client checks that it is
+    set to find a BOAT 12 invoice. Contains offer identity, payer identity,
+    and negotiation parameters that have no BOAT 11 equivalent. Old callers
     can safely ignore this field.
 
-    The node stores a received BOLT 12 invoice when its HTLC set completes,
+    The node stores a received BOAT 12 invoice when its HTLC set completes,
     and it does not keep the signed lni1... invoice. So payment_request is
     empty, and no RPC returns the lni1... invoice. SubscribeInvoices sends
     the Open event when the node stores the invoice, and the Settled event
@@ -4188,7 +4188,7 @@ message Invoice {
     CancelInvoice cancels it.
     Note: Output only, don't specify for creating an invoice.
     */
-    OfferInvoiceDetail bolt12_detail = 32;
+    OfferInvoiceDetail boat12_detail = 32;
 }
 
 message OfferInvoiceDetail {
@@ -4351,7 +4351,7 @@ message AddInvoiceResponse {
 
     /*
     The payment address of the generated invoice. This is also called
-    payment secret in specifications (e.g. BOLT 11). This value should be used
+    payment secret in specifications (e.g. BOAT 11). This value should be used
     in all payments for this invoice as we require it for end to end security.
     */
     bytes payment_addr = 17;
@@ -4740,7 +4740,7 @@ message PayReq {
     // non-blinded payment requests, this is the payee's node public key.
     string destination = 1;
 
-    // The hex-encoded payment hash (BOLT-11 `p` field).
+    // The hex-encoded payment hash (BOAT-11 `p` field).
     string payment_hash = 2;
 
     // The amount in satoshis. 0 if the payment request does not specify an
@@ -4752,32 +4752,32 @@ message PayReq {
     int64 timestamp = 4;
 
     // The expiry duration in seconds relative to the `timestamp` field. If
-    // the payment request omits the BOLT-11 `x` expiry field, the BOLT-11
+    // the payment request omits the BOAT-11 `x` expiry field, the BOAT-11
     // default of 3600 seconds is returned.
     int64 expiry = 5;
 
-    // The description (memo) of the payment (BOLT-11 `d` field). Empty if the
+    // The description (memo) of the payment (BOAT-11 `d` field). Empty if the
     // payment request carries a description hash instead.
     string description = 6;
 
-    // The hex-encoded SHA-256 hash of the payment description (BOLT-11 `h`
+    // The hex-encoded SHA-256 hash of the payment description (BOAT-11 `h`
     // field). Empty if not present.
     string description_hash = 7;
 
-    // The on-chain fallback address (BOLT-11 `f` field), encoded for the active
+    // The on-chain fallback address (BOAT-11 `f` field), encoded for the active
     // network. Empty if not present.
     string fallback_addr = 8;
 
-    // The minimum CLTV expiry delta for the final hop (BOLT-11 `c` field). If
+    // The minimum CLTV expiry delta for the final hop (BOAT-11 `c` field). If
     // the payment request omits it, `zpay32.DefaultAssumedFinalCLTVDelta` is
     // returned. This field is ignored for blinded payment paths.
     int64 cltv_expiry = 9;
 
     // Route hints that can each be individually used to assist in reaching the
-    // payment request's destination (BOLT-11 `r` field).
+    // payment request's destination (BOAT-11 `r` field).
     repeated RouteHint route_hints = 10;
 
-    // The payment address, also known as the payment secret (BOLT-11 `s`
+    // The payment address, also known as the payment secret (BOAT-11 `s`
     // field). This value is used in MPP payments and required by newer payment
     // requests. It is 32 zero bytes if not present. When using REST, this field
     // is base64 encoded.
@@ -4787,7 +4787,7 @@ message PayReq {
     // amount.
     int64 num_msat = 12;
 
-    // The feature bits advertised in the payment request (BOLT-11 `9` field).
+    // The feature bits advertised in the payment request (BOAT-11 `9` field).
     map<uint32, Feature> features = 13;
 
     // The blinded payment paths included in the payment request, if any.
@@ -5218,7 +5218,7 @@ message Failure {
     enum FailureCode {
         /*
         The numbers assigned in this enumeration match the failure codes as
-        defined in BOLT #4. Because protobuf 3 requires enums to start with 0,
+        defined in BOAT #4. Because protobuf 3 requires enums to start with 0,
         a RESERVED value is added.
         */
         RESERVED = 0;

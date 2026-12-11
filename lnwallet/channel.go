@@ -4078,10 +4078,10 @@ func (lc *AetherChannel) getUnsignedAckedUpdates(
 }
 
 // CalcFeeBuffer calculates a FeeBuffer in accordance with the recommended
-// amount specified in BOLT 02. It accounts for two times the current fee rate
+// amount specified in BOAT 02. It accounts for two times the current fee rate
 // plus an additional htlc at this higher fee rate which allows our peer to add
 // an htlc even if our channel is drained locally.
-// See: https://github.com/lightning/bolts/blob/master/02-peer-protocol.md
+// See: BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 func CalcFeeBuffer(feePerKw chainfee.SatPerKWeight,
 	commitWeight lntypes.WeightUnit) lnwire.MilliSatoshi {
 
@@ -4119,11 +4119,11 @@ const (
 	// More information about the issue and the simplified commitment flow
 	// can be found here:
 	// https://github.com/novamailinc/ant/issues/7657
-	// https://github.com/lightning/bolts/pull/867
+	// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 	//
 	// The last advantage is that we can react to fee spikes (up or down)
 	// by accounting for at least twice the size of the current fee rate
-	// (BOLT02). It also accounts for decreases in the fee rate because
+	// (BOAT02). It also accounts for decreases in the fee rate because
 	// former dust htlcs might now become normal outputs so the overall
 	// fee might increase although the fee rate decreases (this is only true
 	// for non-anchor channels because htlcs have to account for their
@@ -6251,7 +6251,7 @@ func (lc *AetherChannel) RevokeCurrentCommitment() (*lnwire.RevokeAndAck,
 // extractRevokeAndAckNonce extracts the next verification nonce from a
 // RevokeAndAck message. It prioritizes the new LocalNonces field over the
 // legacy LocalNonce field for backwards compatibility. The fundingTxid is used
-// to validate the nonce map key per the spec (bolts#995). If neither field is
+// to validate the nonce map key per the spec (boats#995). If neither field is
 // present, an error is returned.
 func extractRevokeAndAckNonce(revMsg *lnwire.RevokeAndAck,
 	fundingTxid chainhash.Hash) (lnwire.Musig2Nonce, error) {
@@ -6618,7 +6618,7 @@ func (lc *AetherChannel) AddHTLC(htlc *lnwire.UpdateAddHTLC,
 // addHTLC adds an HTLC to the state machine's local update log. It provides
 // the ability to enforce a buffer on the local balance when we are the
 // initiator of the channel. This is useful when checking the edge cases of a
-// channel state e.g. the BOLT 03 test vectors.
+// channel state e.g. the BOAT 03 test vectors.
 //
 // The additional openKey argument corresponds to the incoming CircuitKey of the
 // committed circuit for this HTLC. This value should never be nil.
@@ -9856,7 +9856,7 @@ func (lc *AetherChannel) availableCommitmentBalance(view *HtlcView,
 	// report our available balance just below the non-dust amount, to
 	// avoid attempting HTLCs larger than this size.
 	if theirBalance < commitFeeWithHtlc && ourBalance >= nonDustHtlcAmt {
-		// see https://github.com/lightning/bolts/issues/728
+		// see BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 		ourReportedBalance := nonDustHtlcAmt - 1
 		lc.log.Infof("Reducing local (reported) balance "+
 			"(from %v to %v): remote side does not have enough "+
@@ -9930,7 +9930,7 @@ func (lc *AetherChannel) validateFeeRate(feePerKw chainfee.SatPerKWeight) error 
 	}
 
 	// TODO(halseth): should fail if fee update is unreasonable,
-	// as specified in BOLT#2.
+	// as specified in BOAT#2.
 	//  * COMMENT(roasbeef): can cross-check with our ideal fee rate
 
 	return nil

@@ -79,11 +79,11 @@ func newDecodeOptions() *decodeOptions {
 }
 
 // Decode parses the provided encoded invoice and returns a decoded Invoice if
-// it is valid by BOLT-0011 and matches the provided active network.
+// it is valid by BOAT-0011 and matches the provided active network.
 func Decode(invoice string, net *chaincfg.Params, opts ...DecodeOption) (
 	*Invoice, error) {
 
-	return decode(invoice, net, lnwire.ValidateBoltText, opts...)
+	return decode(invoice, net, lnwire.ValidateBoatText, opts...)
 }
 
 // DecodeStoredInvoice decodes a previously persisted local invoice for
@@ -94,7 +94,7 @@ func DecodeStoredInvoice(invoice string, net *chaincfg.Params) (
 
 	return decode(invoice, net, func(data []byte) error {
 		if !utf8.Valid(data) {
-			return lnwire.ErrInvalidBoltTextUTF8
+			return lnwire.ErrInvalidBoatTextUTF8
 		}
 
 		return nil
@@ -214,7 +214,7 @@ func decode(invoice string, net *chaincfg.Params,
 			return nil, fmt.Errorf("invalid invoice signature")
 		}
 
-		// BOLT 11 only lets a reader accept a high-S signature when it
+		// BOAT 11 only lets a reader accept a high-S signature when it
 		// recovers the public key from it. With an explicit `n` field
 		// the signature must be in low-S form.
 		var sigS btcec.ModNScalar
@@ -378,7 +378,7 @@ func parseTaggedFields(invoice *Invoice, fields []byte, net *chaincfg.Params,
 
 		case fieldTypeN:
 			if invoice.Destination != nil {
-				// BOLT 11 only requires exactly one `p` and
+				// BOAT 11 only requires exactly one `p` and
 				// one `s` field, so for a repeated field we
 				// keep the first one we saw.
 				continue
@@ -388,7 +388,7 @@ func parseTaggedFields(invoice *Invoice, fields []byte, net *chaincfg.Params,
 
 		case fieldTypeH:
 			if invoice.DescriptionHash != nil {
-				// BOLT 11 only requires exactly one `p` and
+				// BOAT 11 only requires exactly one `p` and
 				// one `s` field, so for a repeated field we
 				// keep the first one we saw.
 				continue
@@ -489,7 +489,7 @@ func parseFieldDataLength(data []byte) (uint16, error) {
 func parse32Bytes(data []byte) (*[32]byte, error) {
 	var paymentHash [32]byte
 
-	// BOLT 11 requires a reader to fail on a fixed length field (p, h, s,
+	// BOAT 11 requires a reader to fail on a fixed length field (p, h, s,
 	// n) with the wrong length, rather than skip it.
 	if len(data) != hashBase32Len {
 		return nil, fmt.Errorf("%w: got %d groups, expected %d",
@@ -534,7 +534,7 @@ func parseMetadata(data []byte) ([]byte, error) {
 // parseDestination converts the data (encoded in base32) into a 33-byte public
 // key of the payee node.
 func parseDestination(data []byte) (*btcec.PublicKey, error) {
-	// BOLT 11 requires a reader to fail on a destination field that
+	// BOAT 11 requires a reader to fail on a destination field that
 	// doesn't have a length of 53, rather than skip it.
 	if len(data) != pubKeyBase32Len {
 		return nil, fmt.Errorf("%w: got %d groups, expected %d",

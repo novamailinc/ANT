@@ -228,7 +228,7 @@ func TestTrackPaymentsNoInflightUpdates(t *testing.T) {
 // TestIsLsp tests the isLSP heuristic. It validates all three LSP detection
 // rules:
 // Rule 1: Invoice target is public => not LSP.
-// Rule 2: All destination hop hints are private => not LSP (Boltz case).
+// Rule 2: All destination hop hints are private => not LSP (Boatz case).
 // Rule 3: At least one destination hop hint is public => LSP (Muun case).
 func TestIsLsp(t *testing.T) {
 	// Setup test nodes:

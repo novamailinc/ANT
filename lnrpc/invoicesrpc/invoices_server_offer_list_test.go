@@ -14,11 +14,11 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-// fakeBolt12Backend serves fixed offers and records the arguments of the
+// fakeBoat12Backend serves fixed offers and records the arguments of the
 // offer list, disable and enable calls. The embedded interface is nil, so a
 // method the fake does not override panics.
-type fakeBolt12Backend struct {
-	Bolt12Backend
+type fakeBoat12Backend struct {
+	Boat12Backend
 
 	offers     []*Offer
 	afterIndex uint64
@@ -31,7 +31,7 @@ type fakeBolt12Backend struct {
 }
 
 // ListOffers returns the fixed offers and records its arguments.
-func (f *fakeBolt12Backend) ListOffers(_ context.Context, afterIndex uint64,
+func (f *fakeBoat12Backend) ListOffers(_ context.Context, afterIndex uint64,
 	limit uint32) ([]*Offer, error) {
 
 	f.afterIndex = afterIndex
@@ -41,7 +41,7 @@ func (f *fakeBolt12Backend) ListOffers(_ context.Context, afterIndex uint64,
 }
 
 // DisableOffer records the offer hash and returns disableErr.
-func (f *fakeBolt12Backend) DisableOffer(_ context.Context,
+func (f *fakeBoat12Backend) DisableOffer(_ context.Context,
 	offerHash [32]byte) error {
 
 	f.disabled = offerHash
@@ -50,7 +50,7 @@ func (f *fakeBolt12Backend) DisableOffer(_ context.Context,
 }
 
 // EnableOffer records the offer hash and returns enableErr.
-func (f *fakeBolt12Backend) EnableOffer(_ context.Context,
+func (f *fakeBoat12Backend) EnableOffer(_ context.Context,
 	offerHash [32]byte) error {
 
 	f.enabled = offerHash
@@ -58,7 +58,7 @@ func (f *fakeBolt12Backend) EnableOffer(_ context.Context,
 	return f.enableErr
 }
 
-// TestListOffersWithoutBackend verifies that a node without a BOLT 12 backend
+// TestListOffersWithoutBackend verifies that a node without a BOAT 12 backend
 // fails the call.
 func TestListOffersWithoutBackend(t *testing.T) {
 	t.Parallel()
@@ -69,7 +69,7 @@ func TestListOffersWithoutBackend(t *testing.T) {
 	require.Equal(t, codes.FailedPrecondition, status.Code(err))
 }
 
-// TestDecodeOfferWithoutBackend verifies that a server without a BOLT 12
+// TestDecodeOfferWithoutBackend verifies that a server without a BOAT 12
 // backend fails the call and does not panic.
 func TestDecodeOfferWithoutBackend(t *testing.T) {
 	t.Parallel()
@@ -85,8 +85,8 @@ func TestDecodeOfferWithoutBackend(t *testing.T) {
 func TestListOffers(t *testing.T) {
 	t.Parallel()
 
-	backend := &fakeBolt12Backend{}
-	server := &Server{cfg: &Config{Bolt12Backend: backend}}
+	backend := &fakeBoat12Backend{}
+	server := &Server{cfg: &Config{Boat12Backend: backend}}
 
 	resp, err := server.ListOffers(t.Context(), &ListOffersRequest{
 		IndexOffset: 7,
@@ -118,7 +118,7 @@ func TestListOffersBackendError(t *testing.T) {
 
 	backendErr := errors.New("list failed")
 	server := &Server{cfg: &Config{
-		Bolt12Backend: &fakeBolt12Backend{listErr: backendErr},
+		Boat12Backend: &fakeBoat12Backend{listErr: backendErr},
 	}}
 
 	_, err := server.ListOffers(t.Context(), &ListOffersRequest{})
@@ -127,14 +127,14 @@ func TestListOffersBackendError(t *testing.T) {
 
 // testOfferState checks the gRPC code of a disable or enable call.
 func testOfferState(t *testing.T, call func(*Server, context.Context,
-	[]byte) error, state func(*fakeBolt12Backend) [32]byte) {
+	[]byte) error, state func(*fakeBoat12Backend) [32]byte) {
 
 	t.Helper()
 
 	hash := [32]byte{2}
 	tests := []struct {
 		name    string
-		backend *fakeBolt12Backend
+		backend *fakeBoat12Backend
 		hash    []byte
 		code    codes.Code
 	}{
@@ -145,13 +145,13 @@ func testOfferState(t *testing.T, call func(*Server, context.Context,
 		},
 		{
 			name:    "short offer hash",
-			backend: &fakeBolt12Backend{},
+			backend: &fakeBoat12Backend{},
 			hash:    hash[:31],
 			code:    codes.InvalidArgument,
 		},
 		{
 			name: "unknown offer",
-			backend: &fakeBolt12Backend{
+			backend: &fakeBoat12Backend{
 				disableErr: offers.ErrOfferNotFound,
 				enableErr:  offers.ErrOfferNotFound,
 			},
@@ -160,7 +160,7 @@ func testOfferState(t *testing.T, call func(*Server, context.Context,
 		},
 		{
 			name: "backend error",
-			backend: &fakeBolt12Backend{
+			backend: &fakeBoat12Backend{
 				disableErr: errors.New("disable failed"),
 				enableErr:  errors.New("enable failed"),
 			},
@@ -169,7 +169,7 @@ func testOfferState(t *testing.T, call func(*Server, context.Context,
 		},
 		{
 			name:    "ok",
-			backend: &fakeBolt12Backend{},
+			backend: &fakeBoat12Backend{},
 			hash:    hash[:],
 			code:    codes.OK,
 		},
@@ -181,7 +181,7 @@ func testOfferState(t *testing.T, call func(*Server, context.Context,
 
 			cfg := &Config{}
 			if test.backend != nil {
-				cfg.Bolt12Backend = test.backend
+				cfg.Boat12Backend = test.backend
 			}
 
 			err := call(&Server{cfg: cfg}, t.Context(), test.hash)
@@ -207,7 +207,7 @@ func TestDisableOffer(t *testing.T) {
 
 			return err
 		},
-		func(b *fakeBolt12Backend) [32]byte {
+		func(b *fakeBoat12Backend) [32]byte {
 			return b.disabled
 		},
 	)
@@ -226,7 +226,7 @@ func TestEnableOffer(t *testing.T) {
 
 			return err
 		},
-		func(b *fakeBolt12Backend) [32]byte {
+		func(b *fakeBoat12Backend) [32]byte {
 			return b.enabled
 		},
 	)

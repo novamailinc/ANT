@@ -474,12 +474,12 @@ func TestLocalNextUpdateNum(t *testing.T) {
 
 	// createTwoChannels is a helper closure that creates two testing
 	// channels and returns the channels sorted by their nodePub to match
-	// how they are stored in boltdb.
+	// how they are stored in boatdb.
 	createTwoChannels := func() (*mig26.OpenChannel, *mig26.OpenChannel) {
 		c1 := createTestChannel(nil)
 		c2 := createTestChannel(nil)
 
-		// If c1 is greater than c2, boltdb will put c2 before c1.
+		// If c1 is greater than c2, boatdb will put c2 before c1.
 		if bytes.Compare(
 			c1.IdentityPub.SerializeCompressed(),
 			c2.IdentityPub.SerializeCompressed(),

@@ -337,7 +337,7 @@ func TestReputationDecision(t *testing.T) {
 	})
 }
 
-// TestInFlightRiskDecision checks that withInFlight, the verdict BOLT #1280
+// TestInFlightRiskDecision checks that withInFlight, the verdict BOAT #1280
 // defines, also charges the risk of the accountable HTLCs already pending on
 // the outgoing channel, while unaccountable ones add none.
 func TestInFlightRiskDecision(t *testing.T) {

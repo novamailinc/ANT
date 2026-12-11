@@ -148,7 +148,7 @@ var (
 
 func makeTestDB(t *testing.T) (kvdb.Backend, error) {
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, t.TempDir()+"/test.db", true,
+		kvdb.BoatBackendName, t.TempDir()+"/test.db", true,
 		kvdb.DefaultDBTimeout, false,
 	)
 	if err != nil {
@@ -162,7 +162,7 @@ func makeTestDB(t *testing.T) (kvdb.Backend, error) {
 	return db, nil
 }
 
-func newTestBoltArbLog(t *testing.T, chainhash chainhash.Hash,
+func newTestBoatArbLog(t *testing.T, chainhash chainhash.Hash,
 	op wire.OutPoint) (ArbitratorLog, error) {
 
 	testDB, err := makeTestDB(t)
@@ -177,7 +177,7 @@ func newTestBoltArbLog(t *testing.T, chainhash chainhash.Hash,
 			return nil
 		},
 	}
-	testLog, err := newBoltArbitratorLog(testDB, testArbCfg, chainhash, op)
+	testLog, err := newBoatArbitratorLog(testDB, testArbCfg, chainhash, op)
 	if err != nil {
 		return nil, err
 	}
@@ -295,8 +295,8 @@ func TestContractInsertionRetrieval(t *testing.T) {
 	t.Parallel()
 
 	// First, we'll create a test instance of the ArbitratorLog
-	// implementation backed by boltdb.
-	testLog, err := newTestBoltArbLog(
+	// implementation backed by boatdb.
+	testLog, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")
@@ -431,8 +431,8 @@ func TestContractResolution(t *testing.T) {
 	t.Parallel()
 
 	// First, we'll create a test instance of the ArbitratorLog
-	// implementation backed by boltdb.
-	testLog, err := newTestBoltArbLog(
+	// implementation backed by boatdb.
+	testLog, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")
@@ -484,8 +484,8 @@ func TestContractSwapping(t *testing.T) {
 	t.Parallel()
 
 	// First, we'll create a test instance of the ArbitratorLog
-	// implementation backed by boltdb.
-	testLog, err := newTestBoltArbLog(
+	// implementation backed by boatdb.
+	testLog, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")
@@ -541,8 +541,8 @@ func TestContractResolutionsStorage(t *testing.T) {
 	t.Parallel()
 
 	// First, we'll create a test instance of the ArbitratorLog
-	// implementation backed by boltdb.
-	testLog, err := newTestBoltArbLog(
+	// implementation backed by boatdb.
+	testLog, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")
@@ -654,7 +654,7 @@ func TestContractResolutionsStorage(t *testing.T) {
 func TestStateMutation(t *testing.T) {
 	t.Parallel()
 
-	testLog, err := newTestBoltArbLog(
+	testLog, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")
@@ -701,12 +701,12 @@ func TestScopeIsolation(t *testing.T) {
 
 	// We'll create two distinct test logs. Each log will have a unique
 	// scope key, and therefore should be isolated from the other on disk.
-	testLog1, err := newTestBoltArbLog(
+	testLog1, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")
 
-	testLog2, err := newTestBoltArbLog(
+	testLog2, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint2,
 	)
 	require.NoError(t, err, "unable to create test log")
@@ -746,7 +746,7 @@ func TestScopeIsolation(t *testing.T) {
 func TestCommitSetStorage(t *testing.T) {
 	t.Parallel()
 
-	testLog, err := newTestBoltArbLog(
+	testLog, err := newTestBoatArbLog(
 		t, testChainHash, testChanPoint1,
 	)
 	require.NoError(t, err, "unable to create test log")

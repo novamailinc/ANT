@@ -624,7 +624,7 @@ func (r *ChannelReservation) CommitConstraints(
 
 // validateReserveBounds checks that both ChannelReserve values are above both
 // DustLimit values. This not only avoids stuck channels, but is also mandated
-// by BOLT#02 even if it's not explicit. This returns true if the bounds are
+// by BOAT#02 even if it's not explicit. This returns true if the bounds are
 // valid. This function should be called with the lock held.
 func (r *ChannelReservation) validateReserveBounds() bool {
 	ourDustLimit := r.ourContribution.DustLimit
@@ -654,7 +654,7 @@ func (r *ChannelReservation) validateReserveBounds() bool {
 //
 // Two checks are made, and both are needed:
 //
-// 1. The BOLT#02 requirement, which the receiver of open_channel MUST apply:
+// 1. The BOAT#02 requirement, which the receiver of open_channel MUST apply:
 // both to_local and to_remote are less than or equal to
 // channel_reserve_satoshis, the single value the initiator named in
 // open_channel. That value is the reserve the initiator requires of us.
@@ -681,7 +681,7 @@ func (r *ChannelReservation) validateInitialBalances() error {
 
 	// The reserve in our contribution is the one the initiator set in
 	// open_channel: the reserve the initiator requires OF US, which is the
-	// single value BOLT#02 compares both initial outputs against. The one
+	// single value BOAT#02 compares both initial outputs against. The one
 	// in their contribution is the reserve WE named for them in
 	// accept_channel.
 	reserveInitiatorRequiresOfUs := r.ourContribution.ChanReserve
@@ -1077,7 +1077,7 @@ func VerifyConstraints(bounds *channeldb.ChannelStateBounds,
 	}
 
 	// Fail if maxHtlcs is above the maximum allowed number of 483.  This
-	// number is specified in BOLT-02.
+	// number is specified in BOAT-02.
 	if bounds.MaxAcceptedHtlcs > uint16(input.MaxHTLCNumber/2) {
 		return ErrMaxHtlcNumTooLarge(
 			bounds.MaxAcceptedHtlcs, uint16(input.MaxHTLCNumber/2),

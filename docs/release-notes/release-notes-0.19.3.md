@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -83,7 +83,7 @@
 
 # Technical and Architectural Updates
 
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 ## Testing
 

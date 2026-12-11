@@ -39,7 +39,7 @@ type ChannelUpdate2 struct {
 	ChainHash tlv.OptionalRecordT[tlv.TlvType0, chainhash.Hash]
 
 	// ShortChannelID identifies the channel and the side of it that sent
-	// this update. It is BOLT 1's `sciddir_or_pubkey` type constrained to
+	// this update. It is BOAT 1's `sciddir_or_pubkey` type constrained to
 	// the `sciddir` form: 9 wire bytes of `<dirbyte><scid>`, where the
 	// direction byte is `0` for `node_id_1` and `1` for `node_id_2`. It is
 	// the only field that says which side sent the update.

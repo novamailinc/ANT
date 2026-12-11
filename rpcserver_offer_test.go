@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/btcsuite/btcd/btcec/v2"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/chainreg"
 	"github.com/novamailinc/ant/lnrpc/invoicesrpc"
 	"github.com/novamailinc/ant/tlv"
@@ -12,14 +12,14 @@ import (
 )
 
 // TestDecodeOfferWithoutOfferStore verifies that DecodeOffer works when the
-// node runs without BOLT 12 offers.
+// node runs without BOAT 12 offers.
 func TestDecodeOfferWithoutOfferStore(t *testing.T) {
 	t.Parallel()
 
 	issuerKey, err := btcec.NewPrivateKey()
 	require.NoError(t, err)
 
-	offer := &bolt12.Offer{
+	offer := &boat12.Offer{
 		OfferDescription: tlv.SomeRecordT(
 			tlv.NewPrimitiveRecord[tlv.TlvType10](
 				tlv.Blob("coffee"),
@@ -31,7 +31,7 @@ func TestDecodeOfferWithoutOfferStore(t *testing.T) {
 			),
 		),
 	}
-	encoded, err := bolt12.EncodeOfferString(offer)
+	encoded, err := boat12.EncodeOfferString(offer)
 	require.NoError(t, err)
 
 	rpc := &rpcServer{
@@ -57,7 +57,7 @@ func TestListOffersWithoutOfferStore(t *testing.T) {
 	rpc := &rpcServer{server: &server{cfg: &Config{}}}
 
 	_, err := rpc.ListOffers(t.Context(), 0, 10)
-	require.ErrorIs(t, err, invoicesrpc.ErrBolt12Disabled)
+	require.ErrorIs(t, err, invoicesrpc.ErrBoat12Disabled)
 }
 
 // TestDisableOfferWithoutOfferStore verifies that DisableOffer returns the
@@ -68,7 +68,7 @@ func TestDisableOfferWithoutOfferStore(t *testing.T) {
 	rpc := &rpcServer{server: &server{cfg: &Config{}}}
 
 	err := rpc.DisableOffer(t.Context(), [32]byte{1})
-	require.ErrorIs(t, err, invoicesrpc.ErrBolt12Disabled)
+	require.ErrorIs(t, err, invoicesrpc.ErrBoat12Disabled)
 }
 
 // TestEnableOfferWithoutOfferStore verifies that EnableOffer returns the
@@ -79,5 +79,5 @@ func TestEnableOfferWithoutOfferStore(t *testing.T) {
 	rpc := &rpcServer{server: &server{cfg: &Config{}}}
 
 	err := rpc.EnableOffer(t.Context(), [32]byte{1})
-	require.ErrorIs(t, err, invoicesrpc.ErrBolt12Disabled)
+	require.ErrorIs(t, err, invoicesrpc.ErrBoat12Disabled)
 }

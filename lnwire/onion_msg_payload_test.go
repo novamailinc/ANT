@@ -206,7 +206,7 @@ func TestOnionMessagePayloadRoundTrip(t *testing.T) {
 	t.Run("multiple final hop payloads rejected", func(t *testing.T) {
 		t.Parallel()
 
-		// BOLT 4 requires the final node to ignore an onion message
+		// BOAT 4 requires the final node to ignore an onion message
 		// that carries more than one final hop payload field, so decode
 		// must reject a payload bundling invoice_request, invoice, and
 		// invoice_error together.
@@ -313,7 +313,7 @@ func TestOnionMessagePayloadRoundTrip(t *testing.T) {
 		t.Parallel()
 
 		// Type 70 is in the final hop range but is an unknown even
-		// type, so BOLT 4 requires the message to be ignored.
+		// type, so BOAT 4 requires the message to be ignored.
 		original := &OnionMessagePayload{
 			FinalHopTLVs: []*FinalHopTLV{
 				{
@@ -474,7 +474,7 @@ func TestOnionMessagePayloadRoundTripQuickCheck(t *testing.T) {
 		// Optionally include a final hop payload. We use the three
 		// known even types (64, 66, 68) since unknown even types would
 		// cause decode to fail. At most one payload field is drawn
-		// because BOLT 4 requires decode to reject more than one.
+		// because BOAT 4 requires decode to reject more than one.
 		knownTypes := []tlv.Type{
 			InvoiceRequestNamespaceType,
 			InvoiceNamespaceType,

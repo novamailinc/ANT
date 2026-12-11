@@ -38,10 +38,10 @@ const (
 
 	// MinCLTVDelta is the minimum CLTV value accepted by ANT for all
 	// timelock deltas. This includes both forwarding CLTV deltas set on
-	// channel updates, as well as final CLTV deltas used to create BOLT 11
+	// channel updates, as well as final CLTV deltas used to create BOAT 11
 	// payment requests.
 	//
-	// NOTE: For payment requests, BOLT 11 stipulates that a final CLTV
+	// NOTE: For payment requests, BOAT 11 stipulates that a final CLTV
 	// delta of 9 should be used when no value is decoded. This however
 	// leads to inflexibility in upgrading this default parameter, since it
 	// can create inconsistencies around the assumed value between sender
@@ -74,8 +74,8 @@ var (
 		"supported")
 
 	// ErrHintsAndBlinded is returned if a route request has both
-	// bolt 11 route hints and a blinded path set.
-	ErrHintsAndBlinded = errors.New("bolt 11 route hints and blinded " +
+	// boat 11 route hints and a blinded path set.
+	ErrHintsAndBlinded = errors.New("boat 11 route hints and blinded " +
 		"paths are mutually exclusive")
 
 	// ErrExpiryAndBlinded is returned if a final cltv and a blinded path

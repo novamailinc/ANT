@@ -3,7 +3,7 @@
 *Table of Contents*  
 - [Overview](#overview)  
 - [Operation Modes](#operation-modes)  
-- [Stage 1: Migration from bbolt to SQLite/Postgres (kvdb)](#stage-1-migration-from-bbolt-to-sqlitepostgres-kvdb)  
+- [Stage 1: Migration from bboat to SQLite/Postgres (kvdb)](#stage-1-migration-from-bboat-to-sqlitepostgres-kvdb)  
   - [Choosing Your Target Backend](#choosing-your-target-backend)  
   - [Postgres kvdb Migration](#postgres-kvdb-migration)  
   - [SQLite kvdb Migration](#sqlite-kvdb-migration)  
@@ -24,7 +24,7 @@
 
 ## Overview
 
-The `ANT Database Upgrade` process enables node operators to migrate from the legacy **bbolt** key-value store to modern **SQLite** or **PostgreSQL** backends—first in **kvdb mode**, then ultimately to a **relational database** format. This two-stage migration addresses long-standing performance bottlenecks, and lays the foundation for scalable, maintainable node operations.
+The `ANT Database Upgrade` process enables node operators to migrate from the legacy **bboat** key-value store to modern **SQLite** or **PostgreSQL** backends—first in **kvdb mode**, then ultimately to a **relational database** format. This two-stage migration addresses long-standing performance bottlenecks, and lays the foundation for scalable, maintainable node operations.
 
 This guide explains the migration path, backend trade-offs, subsystem readiness, and best practices for safely upgrading your ANT database.
 
@@ -37,7 +37,7 @@ The ANT database upgrade operates in two sequential stages, each with distinct t
 ```mermaid
 flowchart TD
     %% 1. Define all nodes
-    Bbolt["Bbolt (kvdb)"]
+    Bboat["Bboat (kvdb)"]
     SQLite["SQLite (kvdb)"]
     Postgres["Postgres (kvdb)"]
     
@@ -52,8 +52,8 @@ flowchart TD
     M4_Postgres["Migration #4 (ant v0.22)<br>Btcwallet & Channel State"]
 
     %% 2. Define all links (within and between graphs)
-    Bbolt --> SQLite
-    Bbolt --> Postgres
+    Bboat --> SQLite
+    Bboat --> Postgres
     
     SQLite --> M1_Sqlite
     M1_Sqlite --> M2_Sqlite
@@ -67,7 +67,7 @@ flowchart TD
 
     %% 3. Group nodes into subgraphs
     subgraph "Step 1: Migration via lndinit"
-        Bbolt
+        Bboat
         SQLite
         Postgres
     end
@@ -85,24 +85,24 @@ flowchart TD
 
     %% 4. Apply Styles
     %% Define classes with explicit dark text color (#333)
-    classDef bboltNode fill:#e2e3e5,stroke:#383d41,color:#333
+    classDef bboatNode fill:#e2e3e5,stroke:#383d41,color:#333
     classDef sqliteNode fill:#d4edda,stroke:#155724,color:#333
     classDef postgresNode fill:#cce5ff,stroke:#004085,color:#333
 
     %% Apply classes to nodes
-    class Bbolt bboltNode
+    class Bboat bboatNode
     class SQLite,M1_Sqlite,M2_Sqlite,M3_Sqlite,M4_Sqlite sqliteNode
     class Postgres,M1_Postgres,M2_Postgres,M3_Postgres,M4_Postgres postgresNode
 ```
 
-- **Stage 1**: Migrate from bbolt to a SQL-based **kvdb** backend using the [lndinit](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md) tool.
+- **Stage 1**: Migrate from bboat to a SQL-based **kvdb** backend using the [lndinit](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md) tool.
 - **Stage 2**: Incrementally migrate subsystem data (invoices, graph, payments, etc.) from **kvdb** to SQL native **relational tables** as support becomes available.
 
 ---
 
-## Stage 1: Migration from bbolt to SQLite/Postgres (kvdb)
+## Stage 1: Migration from bboat to SQLite/Postgres (kvdb)
 
-ANT cannot run with mixed backends, so all users must first leave bbolt behind. This stage uses the `lndinit` utility to perform an offline migration.
+ANT cannot run with mixed backends, so all users must first leave bboat behind. This stage uses the `lndinit` utility to perform an offline migration.
 
 ### Choosing Your Target Backend
 
@@ -198,7 +198,7 @@ cp -r ~/.ant ~/ant-backup-$(date +%Y%m%d)
 
 # Run migration (e.g. sqlite)
 lndinit --debuglevel info migrate-db \
---source.bolt.data-dir ~/.ant/data \
+--source.boat.data-dir ~/.ant/data \
 --dest.backend sqlite \
 --dest.sqlite.data-dir ~/.ant/data --network mainnet
 
@@ -244,7 +244,7 @@ Node operators should monitor:
 
 ## Conclusion
 
-The ANT database upgrade is a strategic two-stage process designed to eliminate bbolt performance limitations while ensuring data integrity and operational continuity.
+The ANT database upgrade is a strategic two-stage process designed to eliminate bboat performance limitations while ensuring data integrity and operational continuity.
 
 By **first migrating to SQLite/Postgres kvdb** and **then adopting relational backends incrementally**, node operators can achieve significant performance gains—especially for payment-heavy workloads—without rushing into unstable configurations.
 

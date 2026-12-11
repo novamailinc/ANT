@@ -39,7 +39,7 @@ func TestMigrateRevocationLog(t *testing.T) {
 	alice1, alice2 := createTwoChannels()
 	bob1, bob2 := createTwoChannels()
 
-	// Sort the two peers to match the order saved in boltdb.
+	// Sort the two peers to match the order saved in boatdb.
 	if bytes.Compare(
 		alice1.IdentityPub.SerializeCompressed(),
 		bob1.IdentityPub.SerializeCompressed(),
@@ -198,7 +198,7 @@ func createTwoChannels() (*mig26.OpenChannel, *mig26.OpenChannel) {
 	c1 := createTestChannel(nil)
 	c2 := createTestChannel(c1.IdentityPub)
 
-	// If c1 is greater than c2, boltdb will put c2 before c1.
+	// If c1 is greater than c2, boatdb will put c2 before c1.
 	if bytes.Compare(
 		c1.FundingOutpoint.Hash[:],
 		c2.FundingOutpoint.Hash[:],
@@ -341,7 +341,7 @@ func buildChannelCases(c *mig26.OpenChannel,
 	}
 
 	// Check that the already migrated logs are overwritten. For two
-	// channels sorted and stored in boltdb, when the first channel has
+	// channels sorted and stored in boatdb, when the first channel has
 	// unfinished migrations, even channel two has migrated logs, they will
 	// be overwritten to make sure the data stay consistent.
 	if overwrite {

@@ -171,8 +171,8 @@ type HTLC struct {
 	// with the HTLC via TLVs. This data *must* already be encoded as a
 	// TLV stream, and may be empty. The length of this data is naturally
 	// limited by the space available to TLVs in update_add_htlc:
-	// = 65535 bytes (bolt 8 maximum message size):
-	// - 2 bytes (bolt 1 message_type)
+	// = 65535 bytes (boat 8 maximum message size):
+	// - 2 bytes (boat 1 message_type)
 	// - 32 bytes (channel_id)
 	// - 8 bytes (id)
 	// - 8 bytes (amount_msat)

@@ -1889,7 +1889,7 @@ func (s *Server) XAddLocalChanAliases(_ context.Context,
 			aliasScid := lnwire.NewShortChanIDFromInt(rpcAlias)
 
 			// But we only add it, if it's a valid alias, as defined
-			// by the BOLT spec.
+			// by the BOAT spec.
 			if !aliasmgr.IsAlias(aliasScid) {
 				return nil, fmt.Errorf("%w: SCID alias %v is "+
 					"not a valid alias", ErrNoValidAlias,

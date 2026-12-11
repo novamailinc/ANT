@@ -126,7 +126,7 @@ type Payload interface {
 	TotalAmtMsat() lnwire.MilliSatoshi
 
 	// InvoiceEnvelope returns the invoice envelope from the final-hop
-	// encrypted data of a BOLT 12 blinded path. Returns nil for BOLT 11
+	// encrypted data of a BOAT 12 blinded path. Returns nil for BOAT 11
 	// blinded paths.
 	InvoiceEnvelope() []byte
 }
@@ -274,10 +274,10 @@ type HtlcModifyResponse struct {
 // intercepted by the invoice interceptor.
 type HtlcModifyCallback func(HtlcModifyRequest) (*HtlcModifyResponse, error)
 
-// Bolt12Reconstructor rebuilds a BOLT 12 invoice from the invoice envelope of
-// an HTLC. The node stores a BOLT 12 invoice of an offer only when its HTLC set
+// Boat12Reconstructor rebuilds a BOAT 12 invoice from the invoice envelope of
+// an HTLC. The node stores a BOAT 12 invoice of an offer only when its HTLC set
 // completes, so the registry rebuilds the invoice for each HTLC before that.
-type Bolt12Reconstructor interface {
+type Boat12Reconstructor interface {
 	// ReconstructInvoice rebuilds a fully populated Invoice from an
 	// invoice envelope and the offer that backs it, after it checks that
 	// the payment path id authenticates the envelope. It refuses an

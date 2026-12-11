@@ -21,10 +21,10 @@ const (
 func startup(dbPath string, notifier bool) (sphinx.ReplayLog,
 	*mock.ChainNotifier, *sphinx.HashPrefix, func(), error) {
 
-	cfg := &kvdb.BoltConfig{
+	cfg := &kvdb.BoatConfig{
 		DBTimeout: time.Second,
 	}
-	backend, err := NewBoltBackendCreator(dbPath, "sphinxreplay.db")(cfg)
+	backend, err := NewBoatBackendCreator(dbPath, "sphinxreplay.db")(cfg)
 	if err != nil {
 		return nil, nil, nil, nil, fmt.Errorf("unable to create temporary "+
 			"decayed log db: %v", err)

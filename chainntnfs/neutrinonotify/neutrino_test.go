@@ -35,9 +35,9 @@ func TestHistoricalConfDetailsAfterRollback(t *testing.T) {
 	// from the same store that historicalConfDetails will actually read.
 	dir := t.TempDir()
 
-	// Use Bolt for Neutrino's header store under every kvdb build tag.
+	// Use Boat for Neutrino's header store under every kvdb build tag.
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, filepath.Join(dir, "headers.db"), true,
+		kvdb.BoatBackendName, filepath.Join(dir, "headers.db"), true,
 		kvdb.DefaultDBTimeout, false,
 	)
 	require.NoError(t, err)

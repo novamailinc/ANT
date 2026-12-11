@@ -2257,7 +2257,7 @@ func TestHTLCSet(t *testing.T) {
 }
 
 // TestInvoiceIsKeysend verifies that only an invoice without a payment request
-// that is neither AMP nor BOLT 12 counts as a keysend invoice.
+// that is neither AMP nor BOAT 12 counts as a keysend invoice.
 func TestInvoiceIsKeysend(t *testing.T) {
 	t.Parallel()
 
@@ -2285,8 +2285,8 @@ func TestInvoiceIsKeysend(t *testing.T) {
 			},
 		},
 		{
-			name:    "BOLT 12",
-			invoice: invpkg.Invoice{IsBolt12: true},
+			name:    "BOAT 12",
+			invoice: invpkg.Invoice{IsBoat12: true},
 		},
 	}
 
@@ -3100,17 +3100,17 @@ func testFinalizeHtlcs(t *testing.T,
 	require.NotContains(t, pendingSettle, payHash)
 }
 
-// TestCopyInvoiceBolt12 verifies that CopyInvoice keeps the BOLT 12 fields,
-// so an update callback does not see a BOLT 12 invoice as a keysend invoice,
+// TestCopyInvoiceBoat12 verifies that CopyInvoice keeps the BOAT 12 fields,
+// so an update callback does not see a BOAT 12 invoice as a keysend invoice,
 // and that the copy shares no slice with the source.
-func TestCopyInvoiceBolt12(t *testing.T) {
+func TestCopyInvoiceBoat12(t *testing.T) {
 	t.Parallel()
 
 	src := &invpkg.Invoice{
 		Terms:           invpkg.ContractTerm{Features: emptyFeatures},
-		IsBolt12:        true,
+		IsBoat12:        true,
 		OfferID:         fn.Some(int64(7)),
-		Bolt12Envelope:  []byte{1, 2, 3},
+		Boat12Envelope:  []byte{1, 2, 3},
 		OfferHash:       []byte{4, 5},
 		InvreqPayerID:   []byte{6, 7},
 		InvreqQuantity:  3,
@@ -3119,29 +3119,29 @@ func TestCopyInvoiceBolt12(t *testing.T) {
 
 	dest, err := invpkg.CopyInvoice(src)
 	require.NoError(t, err)
-	require.True(t, dest.IsBolt12)
+	require.True(t, dest.IsBoat12)
 	require.False(t, dest.IsKeysend())
 	require.Equal(t, src.OfferID, dest.OfferID)
-	require.Equal(t, src.Bolt12Envelope, dest.Bolt12Envelope)
+	require.Equal(t, src.Boat12Envelope, dest.Boat12Envelope)
 	require.Equal(t, src.OfferHash, dest.OfferHash)
 	require.Equal(t, src.InvreqPayerID, dest.InvreqPayerID)
 	require.Equal(t, src.InvreqQuantity, dest.InvreqQuantity)
 	require.Equal(t, src.InvreqPayerNote, dest.InvreqPayerNote)
 
-	dest.Bolt12Envelope[0] = 9
+	dest.Boat12Envelope[0] = 9
 	dest.OfferHash[0] = 9
 	dest.InvreqPayerID[0] = 9
 	dest.InvreqPayerNote[0] = 'x'
-	require.Equal(t, []byte{1, 2, 3}, src.Bolt12Envelope)
+	require.Equal(t, []byte{1, 2, 3}, src.Boat12Envelope)
 	require.Equal(t, []byte{4, 5}, src.OfferHash)
 	require.Equal(t, []byte{6, 7}, src.InvreqPayerID)
 	require.Equal(t, []byte("tip"), src.InvreqPayerNote)
 
-	// A BOLT 11 invoice keeps nil BOLT 12 fields in its copy.
-	bolt11, err := invpkg.CopyInvoice(&invpkg.Invoice{
+	// A BOAT 11 invoice keeps nil BOAT 12 fields in its copy.
+	boat11, err := invpkg.CopyInvoice(&invpkg.Invoice{
 		Terms: invpkg.ContractTerm{Features: emptyFeatures},
 	})
 	require.NoError(t, err)
-	require.Nil(t, bolt11.Bolt12Envelope)
-	require.Nil(t, bolt11.InvreqPayerNote)
+	require.Nil(t, boat11.Boat12Envelope)
+	require.Nil(t, boat11.InvreqPayerNote)
 }

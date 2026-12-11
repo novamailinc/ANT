@@ -8,14 +8,14 @@ import (
 )
 
 // OnionMessage is a message that carries an onion-encrypted payload.
-// This is used for BOLT12 messages.
+// This is used for BOAT12 messages.
 type OnionMessage struct {
 	// PathKey is the route blinding ephemeral pubkey to be used for
 	// the onion message.
 	PathKey *btcec.PublicKey
 
 	// OnionBlob contains the onion_message_packet, the raw serialized
-	// Sphinx onion packet (BOLT 4) containing the layered, per-hop
+	// Sphinx onion packet (BOAT 4) containing the layered, per-hop
 	// encrypted payloads and routing instructions used to forward this
 	// message along its designated path. This blob should be handled in the
 	// same manner as onion_routing_packet used to route HTLCs, with the

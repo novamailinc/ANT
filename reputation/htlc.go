@@ -47,7 +47,7 @@ type pendingHTLC struct {
 	risk uint64
 }
 
-// opportunityCost implements the BOLT #1280 opportunity_cost:
+// opportunityCost implements the BOAT #1280 opportunity_cost:
 //
 //	max(0, (resolution_time - resolution_period)/resolution_period) * fees
 //

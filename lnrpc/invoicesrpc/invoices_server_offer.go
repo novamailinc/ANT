@@ -14,16 +14,16 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-// CreateOffer creates a persisted BOLT 12 offer and returns its encoded
+// CreateOffer creates a persisted BOAT 12 offer and returns its encoded
 // string and offer hash.
 func (s *Server) CreateOffer(ctx context.Context,
 	req *CreateOfferRequest) (*CreateOfferResponse, error) {
 
 	if s.cfg.OfferCreator == nil {
-		return nil, ErrBolt12Disabled
+		return nil, ErrBoat12Disabled
 	}
 
-	// BOLT 12 requires a description for an offer with an amount. The
+	// BOAT 12 requires a description for an offer with an amount. The
 	// encoder enforces it too, but its error has no gRPC code.
 	if req.AmountMsat > 0 && req.Description == "" {
 		return nil, status.Error(codes.InvalidArgument, "an offer "+
@@ -59,16 +59,16 @@ func (s *Server) CreateOffer(ctx context.Context,
 	}, nil
 }
 
-// DecodeOffer returns the fields of a bech32-encoded BOLT 12 offer string.
+// DecodeOffer returns the fields of a bech32-encoded BOAT 12 offer string.
 // It returns an error if the offer string is malformed.
 func (s *Server) DecodeOffer(ctx context.Context,
 	req *DecodeOfferRequest) (*DecodeOfferResponse, error) {
 
-	if s.cfg.Bolt12Backend == nil {
-		return nil, ErrBolt12Disabled
+	if s.cfg.Boat12Backend == nil {
+		return nil, ErrBoat12Disabled
 	}
 
-	return s.cfg.Bolt12Backend.DecodeOffer(ctx, req)
+	return s.cfg.Boat12Backend.DecodeOffer(ctx, req)
 }
 
 // defaultNumMaxOffers is the number of offers ListOffers returns when the
@@ -79,8 +79,8 @@ const defaultNumMaxOffers = 100
 func (s *Server) ListOffers(ctx context.Context,
 	req *ListOffersRequest) (*ListOffersResponse, error) {
 
-	if s.cfg.Bolt12Backend == nil {
-		return nil, ErrBolt12Disabled
+	if s.cfg.Boat12Backend == nil {
+		return nil, ErrBoat12Disabled
 	}
 
 	limit := req.NumMaxOffers
@@ -88,7 +88,7 @@ func (s *Server) ListOffers(ctx context.Context,
 		limit = defaultNumMaxOffers
 	}
 
-	list, err := s.cfg.Bolt12Backend.ListOffers(
+	list, err := s.cfg.Boat12Backend.ListOffers(
 		ctx, req.IndexOffset, limit,
 	)
 	if err != nil {
@@ -133,13 +133,13 @@ func (s *Server) EnableOffer(ctx context.Context,
 }
 
 // setOfferDisabled sets whether the offer with the given hash is disabled,
-// through the BOLT 12 backend. It returns ErrBolt12Disabled when the node has
+// through the BOAT 12 backend. It returns ErrBoat12Disabled when the node has
 // no backend, and InvalidArgument when the hash is not 32 bytes.
 func (s *Server) setOfferDisabled(ctx context.Context, offerHash []byte,
 	disabled bool) error {
 
-	if s.cfg.Bolt12Backend == nil {
-		return ErrBolt12Disabled
+	if s.cfg.Boat12Backend == nil {
+		return ErrBoat12Disabled
 	}
 
 	hash, err := lntypes.MakeHash(offerHash)
@@ -149,9 +149,9 @@ func (s *Server) setOfferDisabled(ctx context.Context, offerHash []byte,
 	}
 
 	if disabled {
-		err = s.cfg.Bolt12Backend.DisableOffer(ctx, hash)
+		err = s.cfg.Boat12Backend.DisableOffer(ctx, hash)
 	} else {
-		err = s.cfg.Bolt12Backend.EnableOffer(ctx, hash)
+		err = s.cfg.Boat12Backend.EnableOffer(ctx, hash)
 	}
 	switch {
 	case errors.Is(err, offers.ErrOfferNotFound):

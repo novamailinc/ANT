@@ -78,7 +78,7 @@ const (
 
 	// MaxBtcFundingAmount is a soft-limit of the maximum channel size
 	// currently accepted on the Bitcoin chain within the AETHER
-	// Protocol. This limit is defined in BOLT-0002, and serves as an
+	// Protocol. This limit is defined in BOAT-0002, and serves as an
 	// initial precautionary limit while implementations are battle tested
 	// in the real world.
 	MaxBtcFundingAmount = btcutil.Amount(1<<24) - 1
@@ -113,7 +113,7 @@ const (
 
 	// maxCommitFeeRateMultiplier is the multiple of our own commitment fee
 	// rate estimate that we'll tolerate as the initial fee rate of a
-	// channel opened by a remote peer. BOLT-02 requires that we fail a
+	// channel opened by a remote peer. BOAT-02 requires that we fail a
 	// channel whose feerate_per_kw we consider "unreasonably large", but
 	// leaves the threshold up to each implementation. Both CLN and Eclair
 	// settle on 10x their own estimate, so we do the same.
@@ -1275,7 +1275,7 @@ func (f *Manager) stateStep(channel *chanstate.OpenChannel,
 	// graph and the channel announcement was not sent.
 	case channelReadySent:
 		// We must wait until we've received the peer's channel_ready
-		// before sending a channel_update according to BOLT#07.
+		// before sending a channel_update according to BOAT#07.
 		received, err := f.receivedChannelReady(
 			channel.IdentityPub, chanID,
 		)
@@ -1523,7 +1523,7 @@ func (f *Manager) maxRemoteCommitFeeRate() chainfee.SatPerKWeight {
 
 // checkCommitFeeRate fails the funding flow if the commitment fee rate the
 // initiator proposed in open_channel is above the bound we derive from our
-// own fee estimate, as BOLT-02 requires. It reports whether the flow was
+// own fee estimate, as BOAT-02 requires. It reports whether the flow was
 // failed, and so whether the caller must return.
 //
 // The bound is consulted only after the caller's cheap admission checks have
@@ -1563,7 +1563,7 @@ func (f *Manager) fundeeProcessOpenChannel(peer lnpeer.Peer,
 	// Create the channel identifier.
 	cid := newChanIdentifier(msg.PendingChannelID)
 
-	// Enforce BOLT-02: push_msat MUST be <= 1000 * funding_satoshis. We
+	// Enforce BOAT-02: push_msat MUST be <= 1000 * funding_satoshis. We
 	// compare in satoshi space so neither side can overflow uint64 for
 	// any non-negative funding amount: split push_msat into its
 	// integer-satoshi and sub-satoshi parts and reject when it strictly
@@ -1680,7 +1680,7 @@ func (f *Manager) fundeeProcessOpenChannel(peer lnpeer.Peer,
 		return
 	}
 
-	// Enforce BOLT-02: the receiver MUST fail the channel if it considers
+	// Enforce BOAT-02: the receiver MUST fail the channel if it considers
 	// feerate_per_kw unreasonably large. The initiator pays the commitment
 	// fee out of its own balance, so an absurd rate burns most of the
 	// channel capacity before either party can use it.
@@ -1701,7 +1701,7 @@ func (f *Manager) fundeeProcessOpenChannel(peer lnpeer.Peer,
 		return
 	}
 
-	// Enforce BOLT-02: The funder MUST set the channel_type in
+	// Enforce BOAT-02: The funder MUST set the channel_type in
 	// open_channel. Reject if it's omitted.
 	if msg.ChannelType == nil {
 		f.failFundingFlow(peer, cid, lnwire.ErrChanTypeRequired)
@@ -2027,7 +2027,7 @@ func (f *Manager) fundeeProcessOpenChannel(peer lnpeer.Peer,
 	// Therefore, take the maximum of msg.DustLimit and our dust limit.
 	//
 	// NOTE: Even with this bounding, the ChannelAcceptor may return an
-	// BOLT#02-invalid ChannelReserve.
+	// BOAT#02-invalid ChannelReserve.
 	maxDustLimit := reservation.OurContribution().DustLimit
 	if msg.DustLimit > maxDustLimit {
 		maxDustLimit = msg.DustLimit
@@ -2865,7 +2865,7 @@ func (f *Manager) fundeeProcessFundingCreated(peer lnpeer.Peer,
 	// of confirmations, then start normal operations.
 	//
 	// When we get to this point we have sent the signComplete message to
-	// the channel funder, and BOLT#2 specifies that we MUST remember the
+	// the channel funder, and BOAT#2 specifies that we MUST remember the
 	// channel for reconnection. The channel is already marked
 	// as pending in the database, so in case of a disconnect or restart,
 	// we will continue waiting for the confirmation the next time we start

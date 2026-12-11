@@ -10,9 +10,9 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// TestValidateBolt12OffersNativeSQL verifies that builds with the development
-// migrations accept BOLT 12 offers when native SQL is enabled.
-func TestValidateBolt12OffersNativeSQL(t *testing.T) {
+// TestValidateBoat12OffersNativeSQL verifies that builds with the development
+// migrations accept BOAT 12 offers when native SQL is enabled.
+func TestValidateBoat12OffersNativeSQL(t *testing.T) {
 	t.Parallel()
 
 	cfg := &Config{
@@ -22,5 +22,5 @@ func TestValidateBolt12OffersNativeSQL(t *testing.T) {
 			TimeLockDelta: chainreg.DefaultBitcoinTimeLockDelta,
 		},
 	}
-	require.NoError(t, validateBolt12Offers(cfg))
+	require.NoError(t, validateBoat12Offers(cfg))
 }

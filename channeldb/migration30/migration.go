@@ -400,7 +400,7 @@ func readOldRevocationLogs(openChanBucket kvdb.RwBucket,
 	// revocation logs sent over the result channels.
 	//
 	// NOTE: the order of the logs cannot be guaranteed, which is fine as
-	// boltdb will take care of the orders when saving them.
+	// boatdb will take care of the orders when saving them.
 	collectLogs := func() error {
 		wg.Wait()
 

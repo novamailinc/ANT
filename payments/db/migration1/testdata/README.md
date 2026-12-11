@@ -1,6 +1,6 @@
 # Payment Migration External Testdata
 
-This directory holds a real `channel.db` (bbolt) or `channel.sqlite` file for
+This directory holds a real `channel.db` (bboat) or `channel.sqlite` file for
 testing the payments KV to SQL migration locally. You can also point the test
 at an existing Postgres-backed kvdb instance.
 

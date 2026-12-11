@@ -920,7 +920,7 @@ func (cm *circuitMap) CommitCircuits(circuits ...*PaymentCircuit) (
 	}
 
 	// Write the entire batch of circuits to the persistent circuit bucket
-	// using bolt's Batch write. This method must be called from multiple,
+	// using boat's Batch write. This method must be called from multiple,
 	// distinct goroutines to have any impact on performance.
 	err := kvdb.Batch(cm.cfg.DB, func(tx kvdb.RwTx) error {
 		circuitBkt := tx.ReadWriteBucket(circuitAddKey)

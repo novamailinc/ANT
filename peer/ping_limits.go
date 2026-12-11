@@ -32,7 +32,7 @@ func defaultPingLimiter() *rate.Limiter {
 
 // calcPingCost scales admitted Ping work by requested Pong size so one limiter
 // bounds both request rate and response bandwidth. Oversized requests use one
-// token because BOLT 1 requires no reply, but still consume flood capacity.
+// token because BOAT 1 requires no reply, but still consume flood capacity.
 func calcPingCost(ping *lnwire.Ping) int {
 	if ping.NumPongBytes > lnwire.MaxPongBytes {
 		return 1

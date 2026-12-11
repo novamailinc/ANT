@@ -18,7 +18,7 @@ import (
 )
 
 // Decode parses the provided encoded invoice and returns a decoded Invoice if
-// it is valid by BOLT-0011 and matches the provided active network.
+// it is valid by BOAT-0011 and matches the provided active network.
 func Decode(invoice string, net *chaincfg.Params) (*Invoice, error) {
 	decodedInvoice := Invoice{}
 
@@ -307,7 +307,7 @@ func parseFieldDataLength(data []byte) (uint16, error) {
 func parse32Bytes(data []byte) (*[32]byte, error) {
 	var paymentHash [32]byte
 
-	// As BOLT-11 states, a reader must skip over the 32-byte fields if
+	// As BOAT-11 states, a reader must skip over the 32-byte fields if
 	// it does not have a length of 52, so avoid returning an error.
 	if len(data) != hashBase32Len {
 		return nil, nil
@@ -339,7 +339,7 @@ func parseDescription(data []byte) (*string, error) {
 // parseDestination converts the data (encoded in base32) into a 33-byte public
 // key of the payee node.
 func parseDestination(data []byte) (*btcec.PublicKey, error) {
-	// As BOLT-11 states, a reader must skip over the destination field
+	// As BOAT-11 states, a reader must skip over the destination field
 	// if it does not have a length of 53, so avoid returning an error.
 	if len(data) != pubKeyBase32Len {
 		return nil, nil

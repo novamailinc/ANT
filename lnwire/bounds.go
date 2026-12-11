@@ -6,7 +6,7 @@ import (
 	"github.com/btcsuite/btcd/btcec/v2"
 )
 
-// BOLT 4 blinded-path field bounds. Each constant matches the format ceiling
+// BOAT 4 blinded-path field bounds. Each constant matches the format ceiling
 // imposed by the spec encoding (uint8 num_hops, uint16 enclen).
 const (
 	// pubKeyLen aliases the upstream compressed-pubkey length for shorter

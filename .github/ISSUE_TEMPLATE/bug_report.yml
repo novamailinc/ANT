@@ -102,9 +102,9 @@ body:
    attributes:
      label: Debug Information
      description: "Please include/upload relevant logs or stack traces with
-      [appropriate subsystem log levels](https://github.com/lightningnetwork/ant/blob/master/docs/debugging_ant.md#debug-logging).
-      Also relevant are [goroutine](https://github.com/lightningnetwork/ant/blob/master/docs/debugging_ant.md#goroutine-profile)
-      for hanging commands or [memory](https://github.com/lightningnetwork/ant/blob/master/docs/debugging_ant.md#heap-profile)
+      [appropriate subsystem log levels](https://github.com/novamailinc/ant/blob/master/docs/debugging_ant.md#debug-logging).
+      Also relevant are [goroutine](https://github.com/novamailinc/ant/blob/master/docs/debugging_ant.md#goroutine-profile)
+      for hanging commands or [memory](https://github.com/novamailinc/ant/blob/master/docs/debugging_ant.md#heap-profile)
       profiles."
 
  - type: textarea

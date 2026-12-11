@@ -265,9 +265,9 @@ func TestNodeAnn2AddressesIgnorePortZero(t *testing.T) {
 	require.Equal(t, []net.Addr{ip4, ip6, onn, dns}, decoded.Addresses())
 }
 
-// TestNodeAlias2BoltText verifies BOLT 1 text validation on both the V2
+// TestNodeAlias2BoatText verifies BOAT 1 text validation on both the V2
 // encoder and decoder.
-func TestNodeAlias2BoltText(t *testing.T) {
+func TestNodeAlias2BoatText(t *testing.T) {
 	t.Parallel()
 
 	for _, tc := range aliasTextCases() {

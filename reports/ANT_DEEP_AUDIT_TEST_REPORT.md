@@ -23,12 +23,12 @@
     2. ./lnrpc/ ok in 0.129s, 11 tests listed by go test -list
     3. ./lnwallet/ ok in 190.017s
     4. ./funding/ ok in 36.985s
-    5. ./bolt12/ ok in 0.676s
+    5. ./boat12/ ok in 0.676s
     6. ./netann/ ok in 10.693s
     7. ./brontide/ FAIL on the first run, then ok after the fix, see item 11
     8. ./channeldb/ ok in 151.635s
     9. ./zpay32/ ok in 0.222s
-11. brontide failure and fix. The first run failed TestBolt0008TestVectors with act one mismatch, because the AETHER prologue "aether" replaced the BOLT 8 prologue "lightning". The test was renamed to TestAetherHandshakeVectors and the expected act one, act two and act three values were updated to the AETHER values. Rerun: go test -count=1 -run TestAetherHandshakeVectors ./brontide/ ok, and go test -count=1 ./brontide/ ok in 0.087s. The live proof that two ANT nodes handshake is the combined regtest in section 4.
+11. brontide failure and fix. The first run failed TestBoat0008TestVectors with act one mismatch, because the AETHER prologue "aether" replaced the BOAT 8 prologue "lightning". The test was renamed to TestAetherHandshakeVectors and the expected act one, act two and act three values were updated to the AETHER values. Rerun: go test -count=1 -run TestAetherHandshakeVectors ./brontide/ ok, and go test -count=1 ./brontide/ ok in 0.087s. The live proof that two ANT nodes handshake is the combined regtest in section 4.
 12. Note on test counts. The pass and fail and duration for every package above are from the run. Exact per test counts for lnwallet, funding, channeldb, netann and zpay32 were not listed separately, because listing them requires compiling each test binary again on a loaded host. The aether count 13 and lnrpc count 11 were listed.
 
 ## 4. Combined regtest, two operators

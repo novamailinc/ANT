@@ -2862,8 +2862,8 @@ func ValidateUpfrontShutdown(shutdown lnwire.DeliveryAddress,
 		scriptClass == txscript.WitnessV0ScriptHashTy,
 		scriptClass == txscript.WitnessV1TaprootTy:
 
-		// The above three types are permitted according to BOLT#02 and
-		// BOLT#05.  Everything else is disallowed.
+		// The above three types are permitted according to BOAT#02 and
+		// BOAT#05.  Everything else is disallowed.
 		return true
 
 	// In this case, we don't know about the actual script template, but it

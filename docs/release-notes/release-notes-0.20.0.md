@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -35,7 +35,7 @@
 - Fixed [shutdown deadlock](https://github.com/novamailinc/ant/pull/10042)
   when we fail starting up ANT before we startup the chanbackup sub-server.
 
-- Fixed BOLT-11 invoice parsing behavior: [now errors](
+- Fixed BOAT-11 invoice parsing behavior: [now errors](
   https://github.com/novamailinc/ant/pull/9993) are returned when receiving
   empty route hints or a non-UTF-8-encoded description.
 
@@ -73,7 +73,7 @@ reflect their state on the channel commitment without having to send or receive
 a certain amount of msats.
 
 - Added support for [P2TR Fallback Addresses](
-  https://github.com/novamailinc/ant/pull/9975) in BOLT-11 invoices.
+  https://github.com/novamailinc/ant/pull/9975) in BOAT-11 invoices.
 
 - A new experimental RPC endpoint
   [XFindBaseLocalChanAlias](https://github.com/novamailinc/ant/pull/10133)
@@ -270,7 +270,7 @@ reader of a payment request.
   [hidden](https://github.com/novamailinc/ant/pull/10254).
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * Explicitly define the [inbound fee TLV 
   record](https://github.com/novamailinc/ant/pull/9897) on the 
@@ -281,12 +281,12 @@ reader of a payment request.
   feature bit. In those cases, just treat the feature as mandatory. 
 
 * [Require invoices to include a payment address or blinded paths](https://github.com/novamailinc/ant/pull/9752) 
-  to comply with updated BOLT 11 specifications before sending payments.
+  to comply with updated BOAT 11 specifications before sending payments.
 
 * [ANT can now recognize DNS address type in node
   announcement msg](https://github.com/novamailinc/ant/pull/9455). This
   allows users to forward node announcement with valid DNS address types. The
-  validity aligns with Bolt 07 DNS constraints.
+  validity aligns with Boat 07 DNS constraints.
 
 ## Testing
 

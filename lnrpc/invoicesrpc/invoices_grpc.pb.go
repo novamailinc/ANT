@@ -66,29 +66,29 @@ type InvoicesClient interface {
 	// some aspects of the HTLC in order to pass the invoice acceptance tests.
 	HtlcModifier(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[HtlcModifyResponse, HtlcModifyRequest], error)
 	// antcli: `createoffer`
-	// CreateOffer creates a new BOLT 12 offer. The offer is persisted in the
+	// CreateOffer creates a new BOAT 12 offer. The offer is persisted in the
 	// offer store and the encoded offer string (lno1...) is returned. The node
-	// must run with --protocol.bolt12-offers.
+	// must run with --protocol.boat12-offers.
 	CreateOffer(ctx context.Context, in *CreateOfferRequest, opts ...grpc.CallOption) (*CreateOfferResponse, error)
 	// antcli: `decodeoffer`
-	// DecodeOffer takes a bech32-encoded BOLT 12 offer string (lno1...) and
+	// DecodeOffer takes a bech32-encoded BOAT 12 offer string (lno1...) and
 	// returns the decoded fields. This is a stateless utility analogous to
-	// DecodePayReq for BOLT 11. It needs no offer store.
+	// DecodePayReq for BOAT 11. It needs no offer store.
 	DecodeOffer(ctx context.Context, in *DecodeOfferRequest, opts ...grpc.CallOption) (*DecodeOfferResponse, error)
 	// antcli: `listoffers`
 	// ListOffers returns the offers of this node in creation order. The node
-	// must run with --protocol.bolt12-offers.
+	// must run with --protocol.boat12-offers.
 	ListOffers(ctx context.Context, in *ListOffersRequest, opts ...grpc.CallOption) (*ListOffersResponse, error)
 	// antcli: `disableoffer`
 	// DisableOffer disables an offer of this node. A disabled offer takes no
 	// new invoice requests and no new payments. It also takes no payments for
 	// the invoices it already issued. Disabling a disabled offer succeeds. The
-	// node must run with --protocol.bolt12-offers.
+	// node must run with --protocol.boat12-offers.
 	DisableOffer(ctx context.Context, in *DisableOfferRequest, opts ...grpc.CallOption) (*DisableOfferResponse, error)
 	// antcli: `enableoffer`
 	// EnableOffer enables an offer of this node again. An enabled offer takes
 	// new invoice requests and new payments. Enabling an enabled offer
-	// succeeds. The node must run with --protocol.bolt12-offers.
+	// succeeds. The node must run with --protocol.boat12-offers.
 	EnableOffer(ctx context.Context, in *EnableOfferRequest, opts ...grpc.CallOption) (*EnableOfferResponse, error)
 }
 
@@ -255,29 +255,29 @@ type InvoicesServer interface {
 	// some aspects of the HTLC in order to pass the invoice acceptance tests.
 	HtlcModifier(grpc.BidiStreamingServer[HtlcModifyResponse, HtlcModifyRequest]) error
 	// antcli: `createoffer`
-	// CreateOffer creates a new BOLT 12 offer. The offer is persisted in the
+	// CreateOffer creates a new BOAT 12 offer. The offer is persisted in the
 	// offer store and the encoded offer string (lno1...) is returned. The node
-	// must run with --protocol.bolt12-offers.
+	// must run with --protocol.boat12-offers.
 	CreateOffer(context.Context, *CreateOfferRequest) (*CreateOfferResponse, error)
 	// antcli: `decodeoffer`
-	// DecodeOffer takes a bech32-encoded BOLT 12 offer string (lno1...) and
+	// DecodeOffer takes a bech32-encoded BOAT 12 offer string (lno1...) and
 	// returns the decoded fields. This is a stateless utility analogous to
-	// DecodePayReq for BOLT 11. It needs no offer store.
+	// DecodePayReq for BOAT 11. It needs no offer store.
 	DecodeOffer(context.Context, *DecodeOfferRequest) (*DecodeOfferResponse, error)
 	// antcli: `listoffers`
 	// ListOffers returns the offers of this node in creation order. The node
-	// must run with --protocol.bolt12-offers.
+	// must run with --protocol.boat12-offers.
 	ListOffers(context.Context, *ListOffersRequest) (*ListOffersResponse, error)
 	// antcli: `disableoffer`
 	// DisableOffer disables an offer of this node. A disabled offer takes no
 	// new invoice requests and no new payments. It also takes no payments for
 	// the invoices it already issued. Disabling a disabled offer succeeds. The
-	// node must run with --protocol.bolt12-offers.
+	// node must run with --protocol.boat12-offers.
 	DisableOffer(context.Context, *DisableOfferRequest) (*DisableOfferResponse, error)
 	// antcli: `enableoffer`
 	// EnableOffer enables an offer of this node again. An enabled offer takes
 	// new invoice requests and new payments. Enabling an enabled offer
-	// succeeds. The node must run with --protocol.bolt12-offers.
+	// succeeds. The node must run with --protocol.boat12-offers.
 	EnableOffer(context.Context, *EnableOfferRequest) (*EnableOfferResponse, error)
 	mustEmbedUnimplementedInvoicesServer()
 }

@@ -9,7 +9,7 @@ import (
 
 // MaxRecordSize is the maximum size of a particular record that will be parsed
 // by a stream decoder. This value is currently chosen to the be equal to the
-// maximum message size permitted by BOLT 1, as no record should be bigger than
+// maximum message size permitted by BOAT 1, as no record should be bigger than
 // an entire message.
 const MaxRecordSize = 65535 // 65KB
 

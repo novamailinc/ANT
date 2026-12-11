@@ -7,7 +7,7 @@ import (
 
 	"github.com/btcsuite/btcd/btcec/v2"
 	"github.com/btcsuite/btcd/chaincfg/v2"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/clock"
 	"github.com/novamailinc/ant/fn/v2"
 	"github.com/novamailinc/ant/lnwire"
@@ -65,10 +65,10 @@ type CreateOfferResult struct {
 	Encoded string
 }
 
-// CreateOffer creates and stores a BOLT 12 offer. It returns the encoded string
+// CreateOffer creates and stores a BOAT 12 offer. It returns the encoded string
 // and the offer hash. It rejects an absolute expiry at or before the time of
-// clk. Any other invalid parameter returns the bolt12 validation error,
-// wrapped. It stores only an offer that the bolt12 reader accepts. The store
+// clk. Any other invalid parameter returns the boat12 validation error,
+// wrapped. It stores only an offer that the boat12 reader accepts. The store
 // sets the creation time from its own clock, so clk must be that same clock.
 // Otherwise the expiry check and the stored creation time can disagree.
 func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
@@ -81,7 +81,7 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 		return nil, ErrExpiryNotInFuture
 	}
 
-	offer := &bolt12.Offer{}
+	offer := &boat12.Offer{}
 
 	params.Identity.WhenLeft(func(key *btcec.PublicKey) {
 		offer.OfferIssuerID = tlv.SomeRecordT(
@@ -92,8 +92,8 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 	})
 	if len(params.Chains) > 0 {
 		offer.OfferChains = tlv.SomeRecordT(
-			tlv.RecordT[tlv.TlvType2, bolt12.ChainsRecord]{
-				Val: bolt12.ChainsRecord{
+			tlv.RecordT[tlv.TlvType2, boat12.ChainsRecord]{
+				Val: boat12.ChainsRecord{
 					Chains: params.Chains,
 				},
 			},
@@ -109,18 +109,18 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 	}
 
 	if params.AmountMsat > 0 {
-		amount := bolt12.TUint64(params.AmountMsat)
+		amount := boat12.TUint64(params.AmountMsat)
 		offer.OfferAmount = tlv.SomeRecordT(
-			tlv.RecordT[tlv.TlvType8, bolt12.TUint64]{
+			tlv.RecordT[tlv.TlvType8, boat12.TUint64]{
 				Val: amount,
 			},
 		)
 	}
 
 	if params.AbsoluteExpiry > 0 {
-		expiry := bolt12.TUint64(params.AbsoluteExpiry)
+		expiry := boat12.TUint64(params.AbsoluteExpiry)
 		offer.OfferAbsoluteExpiry = tlv.SomeRecordT(
-			tlv.RecordT[tlv.TlvType14, bolt12.TUint64]{
+			tlv.RecordT[tlv.TlvType14, boat12.TUint64]{
 				Val: expiry,
 			},
 		)
@@ -128,8 +128,8 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 
 	params.QuantityMax.WhenSome(func(qty uint64) {
 		offer.OfferQuantityMax = tlv.SomeRecordT(
-			tlv.RecordT[tlv.TlvType20, bolt12.TUint64]{
-				Val: bolt12.TUint64(qty),
+			tlv.RecordT[tlv.TlvType20, boat12.TUint64]{
+				Val: boat12.TUint64(qty),
 			},
 		)
 	})
@@ -140,7 +140,7 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 		return nil, err
 	}
 
-	encoded, err := bolt12.EncodeOfferString(offer)
+	encoded, err := boat12.EncodeOfferString(offer)
 	if err != nil {
 		return nil, fmt.Errorf("encode offer: %w", err)
 	}
@@ -152,12 +152,12 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 	if len(params.Chains) > 0 {
 		readChain = params.Chains[0]
 	}
-	_, err = bolt12.DecodeOfferString(encoded, clk.Now(), readChain)
+	_, err = boat12.DecodeOfferString(encoded, clk.Now(), readChain)
 	if err != nil {
 		return nil, fmt.Errorf("decode offer: %w", err)
 	}
 
-	offerHash, err := bolt12.OfferHash(offer)
+	offerHash, err := boat12.OfferHash(offer)
 	if err != nil {
 		return nil, fmt.Errorf("offer hash: %w", err)
 	}
@@ -179,7 +179,7 @@ func CreateOffer(ctx context.Context, store Store, clk clock.Clock,
 
 // setOfferPaths builds the offer_paths of an offer whose identity is a paths
 // builder, and adds them to the offer.
-func setOfferPaths(offer *bolt12.Offer,
+func setOfferPaths(offer *boat12.Offer,
 	identity fn.Either[*btcec.PublicKey, PathsBuilder]) error {
 
 	if !identity.IsRight() {
@@ -191,7 +191,7 @@ func setOfferPaths(offer *bolt12.Offer,
 		return errors.New("offer paths builder is nil")
 	}
 
-	offerHash, err := bolt12.OfferHashWithoutPaths(offer)
+	offerHash, err := boat12.OfferHashWithoutPaths(offer)
 	if err != nil {
 		return fmt.Errorf("offer hash without paths: %w", err)
 	}

@@ -161,7 +161,7 @@ func TestDeriveIndex(t *testing.T) {
 	}
 }
 
-// deriveElementTests encodes the test vectors specified in BOLT-03,
+// deriveElementTests encodes the test vectors specified in BOAT-03,
 // Appendix D, Generation Tests.
 var deriveElementTests = []struct {
 	name       string

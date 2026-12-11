@@ -1,0 +1,14 @@
+[
+  {
+    "H(signature_tag,merkle)": "cf2f5d76ec89b3c14df61ce58a36d738bd2b20515f7e8405257555f8879d3cc3",
+    "boat12": "lnr1qqyx6et5v9jxzarppg9kgetnvdexjur5d9hku5szq059sggry3jnatzrgjyqqtxqdwlm0ug0uxyerc6lnljrqtd75mfr20wq4vw0qspkxej4c530zet2shqevdarhz6dhs9ar0z0sdfjt7dfrulpu8shhfylxag8lltgr0uhfq5hvp5946hugdjzvtq92ds3hlv5p7nvwty52",
+    "branches": [],
+    "comment": "BOAT 12 AETHER invoice request vector, signed with the BOAT signature tag aether",
+    "first-tlv": "00086d65",
+    "leaves": [],
+    "merkle": "59ea5872bfeb629b925f62e1cee44e68f5b8bb8c7f0d0373edc51ea1bc15f43b",
+    "signature": "3636655c522f1656a85c19637a3b8b4dbc0bd1bc4f835325f9a91f3e1e1e17ba49f37507ffd681bf974829760685aeafc4364262c0553611bfd940fa6c72c945",
+    "signature_tag": "aetherinvoice_requestsignature",
+    "tlv": "invoice_request"
+  }
+]

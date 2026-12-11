@@ -233,8 +233,8 @@ func (b *BudgetAggregator) filterInputs(inputs InputsMap) InputsMap {
 		// to unify calculations used in the `TxWeightEstimator` inside
 		// `input/size.go` and `weightEstimator` in
 		// `weight_estimator.go`. And calculate the expected weights
-		// similar to BOLT-3:
-		// https://github.com/lightning/bolts/blob/master/03-transactions.md#appendix-a-expected-weights
+		// similar to BOAT-3:
+		// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 		wu := lntypes.VByte(input.InputSize).ToWU() + witnessSize
 
 		// If an aux sweeper is set, it may contribute an extra budget

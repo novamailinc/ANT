@@ -39,7 +39,7 @@ type Node interface {
 // as signals for various AttachmentHeuristic implementations.
 type LocalChannel struct {
 	// ChanID is the short channel ID for this channel as defined within
-	// BOLT-0007.
+	// BOAT-0007.
 	ChanID lnwire.ShortChannelID
 
 	// Balance is the local balance of the channel expressed in satoshis.
@@ -58,7 +58,7 @@ type LocalChannel struct {
 // will allow callers to traverse the graph in an object-oriented manner.
 type ChannelEdge struct {
 	// ChanID is the short channel ID for this channel as defined within
-	// BOLT-0007.
+	// BOAT-0007.
 	ChanID lnwire.ShortChannelID
 
 	// Capacity is the capacity of the channel expressed in satoshis.

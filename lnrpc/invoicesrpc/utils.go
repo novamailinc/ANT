@@ -18,13 +18,13 @@ import (
 // decodePayReq decodes the invoice payment request if present. This is needed,
 // because not all information is stored in dedicated invoice fields. If there
 // is no payment request present, a dummy request will be returned. This can
-// happen with just-in-time inserted keysend invoices. A BOLT 12 invoice also
+// happen with just-in-time inserted keysend invoices. A BOAT 12 invoice also
 // gets the dummy request, because zpay32 cannot decode its lni1 string.
 func decodePayReq(invoice *invoices.Invoice,
 	activeNetParams *chaincfg.Params) (*zpay32.Invoice, error) {
 
 	paymentRequest := string(invoice.PaymentRequest)
-	if paymentRequest == "" || invoice.IsBolt12 {
+	if paymentRequest == "" || invoice.IsBoat12 {
 		preimage := invoice.Terms.PaymentPreimage
 		if preimage == nil {
 			return &zpay32.Invoice{}, nil
@@ -229,8 +229,8 @@ func CreateRPCInvoice(invoice *invoices.Invoice,
 		IsBlinded:   invoice.IsBlinded(),
 	}
 
-	if invoice.IsBolt12 {
-		rpcInvoice.Bolt12Detail = marshalBolt12Detail(invoice)
+	if invoice.IsBoat12 {
+		rpcInvoice.Boat12Detail = marshalBoat12Detail(invoice)
 	}
 
 	rpcInvoice.PreimageReleased = preimageReleased
@@ -306,9 +306,9 @@ func CreateRPCInvoiceWithStatus(invoice *invoices.Invoice,
 	return rpcInvoice, nil
 }
 
-// marshalBolt12Detail maps the offer hash, payer id and quantity of a BOLT 12
+// marshalBoat12Detail maps the offer hash, payer id and quantity of a BOAT 12
 // invoice to its RPC detail.
-func marshalBolt12Detail(invoice *invoices.Invoice) *lnrpc.OfferInvoiceDetail {
+func marshalBoat12Detail(invoice *invoices.Invoice) *lnrpc.OfferInvoiceDetail {
 	// A proto string must be valid UTF-8, and the codec does not check
 	// the payer note.
 	payerNote := strings.ToValidUTF8(

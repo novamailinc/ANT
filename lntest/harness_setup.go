@@ -163,8 +163,8 @@ func prepareDBBackend(t *testing.T,
 
 	var dbBackend node.DatabaseBackend
 	switch dbBackendName {
-	case "bbolt":
-		dbBackend = node.BackendBbolt
+	case "bboat":
+		dbBackend = node.BackendBboat
 
 	case "etcd":
 		dbBackend = node.BackendEtcd

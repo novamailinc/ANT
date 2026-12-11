@@ -50,7 +50,7 @@ func TestRetry(t *testing.T) {
 		called int
 	)
 	sched := NewTimeScheduler[kvdb.RwTx](
-		NewBoltBackend[kvdb.RwTx](db), &mu, time.Second,
+		NewBoatBackend[kvdb.RwTx](db), &mu, time.Second,
 	)
 
 	// First, we construct a request that should retry individually and
@@ -100,7 +100,7 @@ func TestReadOnly(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()
 
-	t.Run("bbolt-ReadWrite", func(t *testing.T) {
+	t.Run("bboat-ReadWrite", func(t *testing.T) {
 		db, err := walletdb.Create(
 			"bdb", filepath.Join(t.TempDir(), "weks.db"), true,
 			kvdb.DefaultDBTimeout, false,
@@ -113,9 +113,9 @@ func TestReadOnly(t *testing.T) {
 			require.NoError(t, db.Close())
 		})
 
-		// Create a bbolt read-write scheduler.
+		// Create a bboat read-write scheduler.
 		rwSche := NewTimeScheduler[kvdb.RwTx](
-			NewBoltBackend[kvdb.RwTx](db), nil, time.Second,
+			NewBoatBackend[kvdb.RwTx](db), nil, time.Second,
 		)
 
 		// Call it without a read-only option.
@@ -193,10 +193,10 @@ func TestReadOnly(t *testing.T) {
 		require.Equal(t, 100, writes)
 	})
 
-	// Note that if the scheduler is initialized with a read-only bbolt tx,
+	// Note that if the scheduler is initialized with a read-only bboat tx,
 	// then the ReadOnly option does nothing as it will be read-only
 	// regardless.
-	t.Run("bbolt-ReadOnly", func(t *testing.T) {
+	t.Run("bboat-ReadOnly", func(t *testing.T) {
 		db, err := walletdb.Create(
 			"bdb", filepath.Join(t.TempDir(), "weks.db"), true,
 			kvdb.DefaultDBTimeout, false,
@@ -209,9 +209,9 @@ func TestReadOnly(t *testing.T) {
 			require.NoError(t, db.Close())
 		})
 
-		// Create a bbolt read only scheduler.
+		// Create a bboat read only scheduler.
 		rwSche := NewTimeScheduler[kvdb.RTx](
-			NewBoltBackend[kvdb.RTx](db), nil, time.Second,
+			NewBoatBackend[kvdb.RTx](db), nil, time.Second,
 		)
 
 		// Call it without a read-only option.
@@ -353,9 +353,9 @@ func TestReadOnly(t *testing.T) {
 	})
 }
 
-// BenchmarkBoltBatching benchmarks the performance of the batch scheduler
-// against the bolt backend.
-func BenchmarkBoltBatching(b *testing.B) {
+// BenchmarkBoatBatching benchmarks the performance of the batch scheduler
+// against the boat backend.
+func BenchmarkBoatBatching(b *testing.B) {
 	setUpDB := func(b *testing.B) kvdb.Backend {
 		// Create a new database backend for the test.
 		backend, backendCleanup, err := kvdb.GetTestBackend(
@@ -459,7 +459,7 @@ func BenchmarkBoltBatching(b *testing.B) {
 		db := setUpDB(b)
 
 		scheduler := NewTimeScheduler(
-			NewBoltBackend[kvdb.RwTx](db), nil, interval,
+			NewBoatBackend[kvdb.RwTx](db), nil, interval,
 		)
 
 		var opts []SchedulerOption

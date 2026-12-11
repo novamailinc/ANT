@@ -325,7 +325,7 @@ func (c *ChannelGraphBootstrapper) Name() string {
 
 // DNSSeedBootstrapper as an implementation of the NetworkPeerBootstrapper
 // interface which implements peer bootstrapping via a special DNS seed as
-// defined in BOLT-0010. For further details concerning AETHER's current DNS
+// defined in BOAT-0010. For further details concerning AETHER's current DNS
 // boot strapping protocol, see this link:
 //   - https://github.com/lightningnetwork/lightning-rfc/blob/master/10-dns-bootstrap.md
 type DNSSeedBootstrapper struct {
@@ -350,7 +350,7 @@ var _ NetworkPeerBootstrapper = (*ChannelGraphBootstrapper)(nil)
 
 // NewDNSSeedBootstrapper returns a new instance of the DNSSeedBootstrapper.
 // The set of passed seeds should point to DNS servers that properly implement
-// AETHER's DNS peer bootstrapping protocol as defined in BOLT-0010. The set
+// AETHER's DNS peer bootstrapping protocol as defined in BOAT-0010. The set
 // of passed DNS seeds should come in pairs, with the second host name to be
 // used as a fallback for manual TCP resolution in the case of an error
 // receiving the UDP response. The second host should return a single A record
@@ -614,7 +614,7 @@ search:
 // Name returns a human readable string which names the concrete
 // implementation of the NetworkPeerBootstrapper.
 func (d *DNSSeedBootstrapper) Name() string {
-	return fmt.Sprintf("BOLT-0010 DNS Seed: %v", d.dnsSeeds)
+	return fmt.Sprintf("BOAT-0010 DNS Seed: %v", d.dnsSeeds)
 }
 
 // hashAccumulator is an interface that defines the methods required for

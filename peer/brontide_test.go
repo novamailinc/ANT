@@ -1826,7 +1826,7 @@ func TestPeerCustomMessage(t *testing.T) {
 }
 
 // TestPeerIgnoresPingWithoutPongReply ensures we keep the connection alive for
-// pings using the BOLT 1 no-reply sentinel range.
+// pings using the BOAT 1 no-reply sentinel range.
 func TestPeerIgnoresPingWithoutPongReply(t *testing.T) {
 	t.Parallel()
 
@@ -1859,7 +1859,7 @@ func TestPeerIgnoresPingWithoutPongReply(t *testing.T) {
 		}
 	}
 
-	// Act: Send the largest Ping BOLT 1 still requires us to answer,
+	// Act: Send the largest Ping BOAT 1 still requires us to answer,
 	// then read its response before exercising the adjacent no-reply value.
 	writePing(&lnwire.Ping{NumPongBytes: lnwire.MaxPongBytes})
 	rawMsg, err := fn.RecvOrTimeout(mockConn.writtenMessages, timeout)
@@ -1874,7 +1874,7 @@ func TestPeerIgnoresPingWithoutPongReply(t *testing.T) {
 	require.True(t, ok)
 	require.Len(t, pong.PongBytes, int(lnwire.MaxPongBytes))
 
-	// Act: Send the first BOLT 1 no-reply value and retain a
+	// Act: Send the first BOAT 1 no-reply value and retain a
 	// payload that shows when the read loop has processed it.
 	ignoredPayload := []byte{1, 2, 3}
 	writePing(&lnwire.Ping{
@@ -1988,7 +1988,7 @@ func TestPeerPingLimitsAllowHonestCadence(t *testing.T) {
 }
 
 // TestPeerValidPingsReceivePongs verifies that every Ping admitted by the
-// flood limiter receives the Pong response mandated by BOLT 1.
+// flood limiter receives the Pong response mandated by BOAT 1.
 func TestPeerValidPingsReceivePongs(t *testing.T) {
 	t.Parallel()
 
@@ -2163,7 +2163,7 @@ func TestPeerPingFloodDisconnects(t *testing.T) {
 	peer.msgRouter = fn.Some[msgmux.Router](router)
 	peer.globalMsgRouter = true
 
-	// Arrange: Encode one BOLT 1 no-reply request, then register
+	// Arrange: Encode one BOAT 1 no-reply request, then register
 	// the read loop with the control group for joinable teardown.
 	var b bytes.Buffer
 	_, err := lnwire.WriteMessage(&b, &lnwire.Ping{
@@ -2974,7 +2974,7 @@ func TestPeerPriorityMessageSharesQueueBudget(t *testing.T) {
 func TestMessageSummaryPingIncludesNumPongBytes(t *testing.T) {
 	t.Parallel()
 
-	// Arrange: Build a ping that uses the BOLT 1 no-reply sentinel range.
+	// Arrange: Build a ping that uses the BOAT 1 no-reply sentinel range.
 	msg := &lnwire.Ping{
 		NumPongBytes: 65535,
 		PaddingBytes: []byte{1, 2, 3},
@@ -4486,7 +4486,7 @@ func TestRbfCloseCancelReleasesOnlyItsCaller(t *testing.T) {
 // TestPendingChannelReestablishOnReconnect verifies that a remembered pending
 // channel participates in state synchronization after a reconnect.
 //
-// BOLT 2, Message Retransmission, does not mention confirmation:
+// BOAT 2, Message Retransmission, does not mention confirmation:
 //
 //	A funding node, upon disconnection, if it has broadcast the funding
 //	transaction: MUST remember the channel for reconnection.
@@ -4533,7 +4533,7 @@ func TestPendingChannelReestablishOnReconnect(t *testing.T) {
 	require.NoError(t, err)
 	require.Len(t, channels, 1)
 
-	// These three fields are the BOLT 2 precondition, not a local
+	// These three fields are the BOAT 2 precondition, not a local
 	// policy. Confirmation is not one of them.
 	dbChan := channels[0]
 	require.True(t, dbChan.IsInitiator, "funding node")
@@ -4563,7 +4563,7 @@ func TestPendingChannelReestablishOnReconnect(t *testing.T) {
 	}
 
 	require.True(t, found, "funding node remembered pending channel %v "+
-		"but did not transmit channel_reestablish (BOLT 2, Message "+
+		"but did not transmit channel_reestablish (BOAT 2, Message "+
 		"Retransmission)", want.ChanID)
 }
 

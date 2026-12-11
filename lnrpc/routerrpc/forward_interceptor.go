@@ -191,7 +191,7 @@ func (r *forwardInterceptor) resolveFromClient(
 			}
 
 			// Verify that the size is equal to the fixed failure
-			// message size + hmac + two uint16 lengths. See BOLT
+			// message size + hmac + two uint16 lengths. See BOAT
 			// #4.
 			if len(in.FailureMessage) !=
 				lnwire.FailureMessageLength+32+2+2 {

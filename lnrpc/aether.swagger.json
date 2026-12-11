@@ -3076,7 +3076,7 @@
         "UNREADABLE_FAILURE"
       ],
       "default": "RESERVED",
-      "description": " - RESERVED: The numbers assigned in this enumeration match the failure codes as\ndefined in BOLT #4. Because protobuf 3 requires enums to start with 0,\na RESERVED value is added.\n - INTERNAL_FAILURE: An internal error occurred.\n - UNKNOWN_FAILURE: The error source is known, but the failure itself couldn't be decoded.\n - UNREADABLE_FAILURE: An unreadable failure result is returned if the received failure message\ncannot be decrypted. In that case the error source is unknown."
+      "description": " - RESERVED: The numbers assigned in this enumeration match the failure codes as\ndefined in BOAT #4. Because protobuf 3 requires enums to start with 0,\na RESERVED value is added.\n - INTERNAL_FAILURE: An internal error occurred.\n - UNKNOWN_FAILURE: The error source is known, but the failure itself couldn't be decoded.\n - UNREADABLE_FAILURE: An unreadable failure result is returned if the received failure message\ncannot be decrypted. In that case the error source is unknown."
     },
     "ForceClosedChannelAnchorState": {
       "type": "string",
@@ -3321,7 +3321,7 @@
         "confirmations_until_active": {
           "type": "integer",
           "format": "int64",
-          "description": "The number of blocks remaining until the channel status changes from\npending to active. A value of 0 indicates that the channel is now\nactive.\n\n\"Active\" here means both channel peers have the channel marked OPEN\nand can immediately start using it. For public channels, this does\nnot imply a channel_announcement has been gossiped. It only becomes\npublic on the network after 6 on‐chain confirmations.\nSee BOLT07 \"Routing Gossip\":\nhttps://github.com/lightning/bolts/blob/master/07-routing-gossip.md\n\nZeroConf channels bypass the pending state entirely: they are marked\nactive immediately upon creation, so they never show up as \"pending\"."
+          "description": "The number of blocks remaining until the channel status changes from\npending to active. A value of 0 indicates that the channel is now\nactive.\n\n\"Active\" here means both channel peers have the channel marked OPEN\nand can immediately start using it. For public channels, this does\nnot imply a channel_announcement has been gossiped. It only becomes\npublic on the network after 6 on‐chain confirmations.\nSee BOAT07 \"Routing Gossip\":\nBOAT specification in reports/ANT_BOAT_SPECIFICATION.md channels bypass the pending state entirely: they are marked\nactive immediately upon creation, so they never show up as \"pending\"."
         },
         "confirmation_height": {
           "type": "integer",
@@ -3466,7 +3466,7 @@
         "payment_addr": {
           "type": "string",
           "format": "byte",
-          "description": "The payment address of the generated invoice. This is also called\npayment secret in specifications (e.g. BOLT 11). This value should be used\nin all payments for this invoice as we require it for end to end security."
+          "description": "The payment address of the generated invoice. This is also called\npayment secret in specifications (e.g. BOAT 11). This value should be used\nin all payments for this invoice as we require it for end to end security."
         }
       }
     },
@@ -5735,7 +5735,7 @@
         },
         "amp_record": {
           "$ref": "#/definitions/lnrpcAMPRecord",
-          "description": "An optional TLV record that signals the use of an AMP payment. If present,\nthe receiver will treat all received payments including the same\n(payment_addr, set_id) pair  as being part of one logical payment. The\npayment will be settled by XORing the root_share's together and deriving the\nchild hashes and preimages according to BOLT XX. Must be used in conjunction\nwith mpp_record."
+          "description": "An optional TLV record that signals the use of an AMP payment. If present,\nthe receiver will treat all received payments including the same\n(payment_addr, set_id) pair  as being part of one logical payment. The\npayment will be settled by XORing the root_share's together and deriving the\nchild hashes and preimages according to BOAT XX. Must be used in conjunction\nwith mpp_record."
         },
         "custom_records": {
           "type": "object",
@@ -5978,7 +5978,7 @@
         "payment_addr": {
           "type": "string",
           "format": "byte",
-          "description": "The payment address of this invoice. This is also called payment secret in\nspecifications (e.g. BOLT 11). This value will be used in MPP payments, and\nalso for newer invoices that always require the MPP payload for added\nend-to-end security.\nNote: Output only, don't specify for creating an invoice."
+          "description": "The payment address of this invoice. This is also called payment secret in\nspecifications (e.g. BOAT 11). This value will be used in MPP payments, and\nalso for newer invoices that always require the MPP payload for added\nend-to-end security.\nNote: Output only, don't specify for creating an invoice."
         },
         "is_amp": {
           "type": "boolean",
@@ -6004,9 +6004,9 @@
           "type": "boolean",
           "description": "Whether ant committed to releasing the preimage for this ordinary invoice,\nincluding when collection later failed. This is derived from the invoice\nand HTLC states, not from whether ant knows the preimage. It does not prove\nthe payer received the preimage, and false does not guarantee the secret\nis unknown elsewhere. Clients must not infer preimage privacy from\nCANCELED alone when refunding a counterpart payment or reusing a hash.\nThis field is not supported for AMP invoices and is false for them.\nNote: Output only, don't specify for creating an invoice."
         },
-        "bolt12_detail": {
+        "boat12_detail": {
           "$ref": "#/definitions/lnrpcOfferInvoiceDetail",
-          "description": "BOLT 12-specific invoice context, set only for an invoice that the\nnode made with the BOLT 12 offer protocol. A client checks that it is\nset to find a BOLT 12 invoice. Contains offer identity, payer identity,\nand negotiation parameters that have no BOLT 11 equivalent. Old callers\ncan safely ignore this field.\n\nThe node stores a received BOLT 12 invoice when its HTLC set completes,\nand it does not keep the signed lni1... invoice. So payment_request is\nempty, and no RPC returns the lni1... invoice. SubscribeInvoices sends\nthe Open event when the node stores the invoice, and the Settled event\nwhen its HTLCs are final. The node stores an unpaid invoice only when\nCancelInvoice cancels it.\nNote: Output only, don't specify for creating an invoice."
+          "description": "BOAT 12-specific invoice context, set only for an invoice that the\nnode made with the BOAT 12 offer protocol. A client checks that it is\nset to find a BOAT 12 invoice. Contains offer identity, payer identity,\nand negotiation parameters that have no BOAT 11 equivalent. Old callers\ncan safely ignore this field.\n\nThe node stores a received BOAT 12 invoice when its HTLC set completes,\nand it does not keep the signed lni1... invoice. So payment_request is\nempty, and no RPC returns the lni1... invoice. SubscribeInvoices sends\nthe Open event when the node stores the invoice, and the Settled event\nwhen its HTLCs are final. The node stores an unpaid invoice only when\nCancelInvoice cancels it.\nNote: Output only, don't specify for creating an invoice."
         }
       }
     },
@@ -6264,7 +6264,7 @@
         "payment_addr": {
           "type": "string",
           "format": "byte",
-          "description": "A unique, random identifier used to authenticate the sender as the intended\npayer of a multi-path payment. The payment_addr must be the same for all\nsubpayments, and match the payment_addr provided in the receiver's invoice.\nThe same payment_addr must be used on all subpayments. This is also called\npayment secret in specifications (e.g. BOLT 11)."
+          "description": "A unique, random identifier used to authenticate the sender as the intended\npayer of a multi-path payment. The payment_addr must be the same for all\nsubpayments, and match the payment_addr provided in the receiver's invoice.\nThe same payment_addr must be used on all subpayments. This is also called\npayment secret in specifications (e.g. BOAT 11)."
         },
         "total_amt_msat": {
           "type": "string",
@@ -6593,7 +6593,7 @@
         "onion": {
           "type": "string",
           "format": "byte",
-          "description": "Serialized Sphinx onion packet (BOLT 4) containing the layered, per-hop\nencrypted payloads and routing instructions used to forward this message\nalong its designated path."
+          "description": "Serialized Sphinx onion packet (BOAT 4) containing the layered, per-hop\nencrypted payloads and routing instructions used to forward this message\nalong its designated path."
         },
         "reply_path": {
           "$ref": "#/definitions/lnrpcBlindedPath",
@@ -6864,7 +6864,7 @@
         },
         "payment_hash": {
           "type": "string",
-          "description": "The hex-encoded payment hash (BOLT-11 `p` field)."
+          "description": "The hex-encoded payment hash (BOAT-11 `p` field)."
         },
         "num_satoshis": {
           "type": "string",
@@ -6879,24 +6879,24 @@
         "expiry": {
           "type": "string",
           "format": "int64",
-          "description": "The expiry duration in seconds relative to the `timestamp` field. If\nthe payment request omits the BOLT-11 `x` expiry field, the BOLT-11\ndefault of 3600 seconds is returned."
+          "description": "The expiry duration in seconds relative to the `timestamp` field. If\nthe payment request omits the BOAT-11 `x` expiry field, the BOAT-11\ndefault of 3600 seconds is returned."
         },
         "description": {
           "type": "string",
-          "description": "The description (memo) of the payment (BOLT-11 `d` field). Empty if the\npayment request carries a description hash instead."
+          "description": "The description (memo) of the payment (BOAT-11 `d` field). Empty if the\npayment request carries a description hash instead."
         },
         "description_hash": {
           "type": "string",
-          "description": "The hex-encoded SHA-256 hash of the payment description (BOLT-11 `h`\nfield). Empty if not present."
+          "description": "The hex-encoded SHA-256 hash of the payment description (BOAT-11 `h`\nfield). Empty if not present."
         },
         "fallback_addr": {
           "type": "string",
-          "description": "The on-chain fallback address (BOLT-11 `f` field), encoded for the active\nnetwork. Empty if not present."
+          "description": "The on-chain fallback address (BOAT-11 `f` field), encoded for the active\nnetwork. Empty if not present."
         },
         "cltv_expiry": {
           "type": "string",
           "format": "int64",
-          "description": "The minimum CLTV expiry delta for the final hop (BOLT-11 `c` field). If\nthe payment request omits it, `zpay32.DefaultAssumedFinalCLTVDelta` is\nreturned. This field is ignored for blinded payment paths."
+          "description": "The minimum CLTV expiry delta for the final hop (BOAT-11 `c` field). If\nthe payment request omits it, `zpay32.DefaultAssumedFinalCLTVDelta` is\nreturned. This field is ignored for blinded payment paths."
         },
         "route_hints": {
           "type": "array",
@@ -6904,12 +6904,12 @@
             "type": "object",
             "$ref": "#/definitions/lnrpcRouteHint"
           },
-          "description": "Route hints that can each be individually used to assist in reaching the\npayment request's destination (BOLT-11 `r` field)."
+          "description": "Route hints that can each be individually used to assist in reaching the\npayment request's destination (BOAT-11 `r` field)."
         },
         "payment_addr": {
           "type": "string",
           "format": "byte",
-          "description": "The payment address, also known as the payment secret (BOLT-11 `s`\nfield). This value is used in MPP payments and required by newer payment\nrequests. It is 32 zero bytes if not present. When using REST, this field\nis base64 encoded."
+          "description": "The payment address, also known as the payment secret (BOAT-11 `s`\nfield). This value is used in MPP payments and required by newer payment\nrequests. It is 32 zero bytes if not present. When using REST, this field\nis base64 encoded."
         },
         "num_msat": {
           "type": "string",
@@ -6921,7 +6921,7 @@
           "additionalProperties": {
             "$ref": "#/definitions/lnrpcFeature"
           },
-          "description": "The feature bits advertised in the payment request (BOLT-11 `9` field)."
+          "description": "The feature bits advertised in the payment request (BOAT-11 `9` field)."
         },
         "blinded_paths": {
           "type": "array",
@@ -7788,7 +7788,7 @@
         "onion": {
           "type": "string",
           "format": "byte",
-          "description": "Serialized Sphinx onion packet (BOLT 4) containing the layered, per-hop\nencrypted payloads and routing instructions used to forward this message\nalong its designated path."
+          "description": "Serialized Sphinx onion packet (BOAT 4) containing the layered, per-hop\nencrypted payloads and routing instructions used to forward this message\nalong its designated path."
         }
       }
     },

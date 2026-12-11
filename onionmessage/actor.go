@@ -30,7 +30,7 @@ const (
 	// DefaultPeerOnionMsgKbps is the default sustained per-peer onion
 	// message ingress rate, in decimal kilobits per second (1 Kbps =
 	// 1000 bits/s). Sizing is expressed against a 32 KiB onion_message
-	// packet (the BOLT 4 spec cap on the sphinx-level payload inside
+	// packet (the BOAT 4 spec cap on the sphinx-level payload inside
 	// onion_message), not the 65 KiB lnwire envelope cap — at ~32 KiB
 	// per packet this is roughly two such messages per second per peer.
 	// A value of zero disables the per-peer limiter entirely.
@@ -52,7 +52,7 @@ const (
 
 	// DefaultGlobalOnionMsgBurstBytes is the default global token bucket
 	// depth, in bytes. Sized to hold approximately fifty 32 KiB onion
-	// message packets, measured against the BOLT 4 onion_message_packet
+	// message packets, measured against the BOAT 4 onion_message_packet
 	// cap rather than the 65 KiB lnwire envelope cap (see
 	// DefaultPeerOnionMsgKbps).
 	DefaultGlobalOnionMsgBurstBytes = 50 * 32 * 1024

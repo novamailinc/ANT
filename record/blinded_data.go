@@ -58,10 +58,10 @@ type BlindedRouteData struct {
 	Features tlv.OptionalRecordT[tlv.TlvType14, lnwire.FeatureVector]
 
 	// InvoiceEnvelope is an optional envelope carrying the data needed
-	// to reconstruct a BOLT 12 invoice at HTLC settlement time.
+	// to reconstruct a BOAT 12 invoice at HTLC settlement time.
 	// It uses the custom TLV range (65536 or higher), so it cannot collide
 	// with future spec-assigned types in encrypted_recipient_data. Only
-	// BOLT 12 invoices set it.
+	// BOAT 12 invoices set it.
 	InvoiceEnvelope tlv.OptionalRecordT[tlv.TlvType65538, []byte]
 }
 
@@ -142,8 +142,8 @@ func NewNonFinalBlindedRouteDataOnionMessage(
 }
 
 // NewFinalHopBlindedRouteData creates the data that's provided for the final
-// hop in a blinded route. The optional invoiceEnvelope carries BOLT 12 invoice
-// data for stateless settlement. Pass nil for BOLT 11 blinded paths.
+// hop in a blinded route. The optional invoiceEnvelope carries BOAT 12 invoice
+// data for stateless settlement. Pass nil for BOAT 11 blinded paths.
 func NewFinalHopBlindedRouteData(constraints *PaymentConstraints,
 	pathID []byte, invoiceEnvelope []byte) *BlindedRouteData {
 

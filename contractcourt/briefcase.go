@@ -402,9 +402,9 @@ var (
 	errNoCommitSet = fmt.Errorf("no commit set exists")
 )
 
-// boltArbitratorLog is an implementation of the ArbitratorLog interface backed
-// by a bolt DB instance.
-type boltArbitratorLog struct {
+// boatArbitratorLog is an implementation of the ArbitratorLog interface backed
+// by a boat DB instance.
+type boatArbitratorLog struct {
 	db kvdb.Backend
 
 	cfg ChannelArbitratorConfig
@@ -412,26 +412,26 @@ type boltArbitratorLog struct {
 	scopeKey logScope
 }
 
-// newBoltArbitratorLog returns a new instance of the boltArbitratorLog given
+// newBoatArbitratorLog returns a new instance of the boatArbitratorLog given
 // an arbitrator config, and the items needed to create its log scope.
-func newBoltArbitratorLog(db kvdb.Backend, cfg ChannelArbitratorConfig,
-	chainHash chainhash.Hash, chanPoint wire.OutPoint) (*boltArbitratorLog, error) {
+func newBoatArbitratorLog(db kvdb.Backend, cfg ChannelArbitratorConfig,
+	chainHash chainhash.Hash, chanPoint wire.OutPoint) (*boatArbitratorLog, error) {
 
 	scope, err := newLogScope(chainHash, chanPoint)
 	if err != nil {
 		return nil, err
 	}
 
-	return &boltArbitratorLog{
+	return &boatArbitratorLog{
 		db:       db,
 		cfg:      cfg,
 		scopeKey: *scope,
 	}, nil
 }
 
-// A compile time check to ensure boltArbitratorLog meets the ArbitratorLog
+// A compile time check to ensure boatArbitratorLog meets the ArbitratorLog
 // interface.
-var _ ArbitratorLog = (*boltArbitratorLog)(nil)
+var _ ArbitratorLog = (*boatArbitratorLog)(nil)
 
 func fetchContractReadBucket(tx kvdb.RTx, scopeKey []byte) (kvdb.RBucket, error) {
 	scopeBucket := tx.ReadBucket(scopeKey)
@@ -465,7 +465,7 @@ func fetchContractWriteBucket(tx kvdb.RwTx, scopeKey []byte) (kvdb.RwBucket, err
 
 // writeResolver is a helper method that writes a contract resolver and stores
 // it it within the passed contractBucket using its unique resolutionsKey key.
-func (b *boltArbitratorLog) writeResolver(contractBucket kvdb.RwBucket,
+func (b *boatArbitratorLog) writeResolver(contractBucket kvdb.RwBucket,
 	res ContractResolver) error {
 
 	// Only persist resolvers that are stateful. Stateless resolvers don't
@@ -513,7 +513,7 @@ func (b *boltArbitratorLog) writeResolver(contractBucket kvdb.RwBucket,
 // the lookup will be done in its own transaction.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) CurrentState(tx kvdb.RTx) (ArbitratorState, error) {
+func (b *boatArbitratorLog) CurrentState(tx kvdb.RTx) (ArbitratorState, error) {
 	var (
 		s   ArbitratorState
 		err error
@@ -537,7 +537,7 @@ func (b *boltArbitratorLog) CurrentState(tx kvdb.RTx) (ArbitratorState, error) {
 	return s, nil
 }
 
-func (b *boltArbitratorLog) currentState(tx kvdb.RTx) (ArbitratorState, error) {
+func (b *boatArbitratorLog) currentState(tx kvdb.RTx) (ArbitratorState, error) {
 	scopeBucket := tx.ReadBucket(b.scopeKey[:])
 	if scopeBucket == nil {
 		return 0, errScopeBucketNoExist
@@ -554,7 +554,7 @@ func (b *boltArbitratorLog) currentState(tx kvdb.RTx) (ArbitratorState, error) {
 // CommitState persists, the current state of the chain attendant.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) CommitState(s ArbitratorState) error {
+func (b *boatArbitratorLog) CommitState(s ArbitratorState) error {
 	return kvdb.Batch(b.db, func(tx kvdb.RwTx) error {
 		scopeBucket, err := tx.CreateTopLevelBucket(b.scopeKey[:])
 		if err != nil {
@@ -569,7 +569,7 @@ func (b *boltArbitratorLog) CommitState(s ArbitratorState) error {
 // previously written to the log.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) FetchUnresolvedContracts() ([]ContractResolver, error) {
+func (b *boatArbitratorLog) FetchUnresolvedContracts() ([]ContractResolver, error) {
 	resolverCfg := ResolverConfig{
 		ChannelArbitratorConfig: b.cfg,
 		Checkpoint:              b.checkpointContract,
@@ -654,7 +654,7 @@ func (b *boltArbitratorLog) FetchUnresolvedContracts() ([]ContractResolver, erro
 // swapped out, or resolved.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) InsertUnresolvedContracts(reports []*channeldb.ResolverReport,
+func (b *boatArbitratorLog) InsertUnresolvedContracts(reports []*channeldb.ResolverReport,
 	resolvers ...ContractResolver) error {
 
 	return kvdb.Batch(b.db, func(tx kvdb.RwTx) error {
@@ -687,7 +687,7 @@ func (b *boltArbitratorLog) InsertUnresolvedContracts(reports []*channeldb.Resol
 // it produces another contract that needs to be resolved.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) SwapContract(oldContract, newContract ContractResolver) error {
+func (b *boatArbitratorLog) SwapContract(oldContract, newContract ContractResolver) error {
 	return kvdb.Batch(b.db, func(tx kvdb.RwTx) error {
 		contractBucket, err := fetchContractWriteBucket(tx, b.scopeKey[:])
 		if err != nil {
@@ -707,7 +707,7 @@ func (b *boltArbitratorLog) SwapContract(oldContract, newContract ContractResolv
 // fully resolved, it is deleted from persistent storage.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) ResolveContract(res ContractResolver) error {
+func (b *boatArbitratorLog) ResolveContract(res ContractResolver) error {
 	return kvdb.Batch(b.db, func(tx kvdb.RwTx) error {
 		contractBucket, err := fetchContractWriteBucket(tx, b.scopeKey[:])
 		if err != nil {
@@ -725,7 +725,7 @@ func (b *boltArbitratorLog) ResolveContract(res ContractResolver) error {
 // that the remote party has gone on-chain.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) LogContractResolutions(c *ContractResolutions) error {
+func (b *boatArbitratorLog) LogContractResolutions(c *ContractResolutions) error {
 	return kvdb.Batch(b.db, func(tx kvdb.RwTx) error {
 		scopeBucket, err := tx.CreateTopLevelBucket(b.scopeKey[:])
 		if err != nil {
@@ -861,7 +861,7 @@ func (b *boltArbitratorLog) LogContractResolutions(c *ContractResolutions) error
 // resolutions from persistent storage.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) FetchContractResolutions() (*ContractResolutions, error) {
+func (b *boatArbitratorLog) FetchContractResolutions() (*ContractResolutions, error) {
 	var c *ContractResolutions
 	err := kvdb.View(b.db, func(tx kvdb.RTx) error {
 		scopeBucket := tx.ReadBucket(b.scopeKey[:])
@@ -1017,7 +1017,7 @@ func (b *boltArbitratorLog) FetchContractResolutions() (*ContractResolutions, er
 // forward.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) FetchChainActions() (ChainActionMap, error) {
+func (b *boatArbitratorLog) FetchChainActions() (ChainActionMap, error) {
 	var actionsMap ChainActionMap
 
 	err := kvdb.View(b.db, func(tx kvdb.RTx) error {
@@ -1063,7 +1063,7 @@ func (b *boltArbitratorLog) FetchChainActions() (ChainActionMap, error) {
 // based on the confirmed and pending commitment state.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) InsertConfirmedCommitSet(c *CommitSet) error {
+func (b *boatArbitratorLog) InsertConfirmedCommitSet(c *CommitSet) error {
 	return kvdb.Batch(b.db, func(tx kvdb.RwTx) error {
 		scopeBucket, err := tx.CreateTopLevelBucket(b.scopeKey[:])
 		if err != nil {
@@ -1084,7 +1084,7 @@ func (b *boltArbitratorLog) InsertConfirmedCommitSet(c *CommitSet) error {
 // is non-nil, otherwise the lookup will be done in its own transaction.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) FetchConfirmedCommitSet(tx kvdb.RTx) (*CommitSet, error) {
+func (b *boatArbitratorLog) FetchConfirmedCommitSet(tx kvdb.RTx) (*CommitSet, error) {
 	if tx != nil {
 		return b.fetchConfirmedCommitSet(tx)
 	}
@@ -1104,7 +1104,7 @@ func (b *boltArbitratorLog) FetchConfirmedCommitSet(tx kvdb.RTx) (*CommitSet, er
 	return c, nil
 }
 
-func (b *boltArbitratorLog) fetchConfirmedCommitSet(tx kvdb.RTx) (*CommitSet,
+func (b *boatArbitratorLog) fetchConfirmedCommitSet(tx kvdb.RTx) (*CommitSet,
 	error) {
 
 	scopeBucket := tx.ReadBucket(b.scopeKey[:])
@@ -1125,7 +1125,7 @@ func (b *boltArbitratorLog) fetchConfirmedCommitSet(tx kvdb.RTx) (*CommitSet,
 // on-disk state within the persistent log.
 //
 // NOTE: Part of the ContractResolver interface.
-func (b *boltArbitratorLog) WipeHistory() error {
+func (b *boatArbitratorLog) WipeHistory() error {
 	return kvdb.Update(b.db, func(tx kvdb.RwTx) error {
 		scopeBucket, err := tx.CreateTopLevelBucket(b.scopeKey[:])
 		if err != nil {
@@ -1172,7 +1172,7 @@ func (b *boltArbitratorLog) WipeHistory() error {
 // ContractResolver instances to checkpoint their state once they reach
 // milestones during contract resolution. If the report provided is non-nil,
 // it should also be recorded.
-func (b *boltArbitratorLog) checkpointContract(c ContractResolver,
+func (b *boatArbitratorLog) checkpointContract(c ContractResolver,
 	reports ...*channeldb.ResolverReport) error {
 
 	return kvdb.Update(b.db, func(tx kvdb.RwTx) error {

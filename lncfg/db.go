@@ -42,7 +42,7 @@ const (
 	SqliteTowerDBName    = "watchtower.sqlite"
 	SqliteNativeDBName   = "ant.sqlite"
 
-	BoltBackend                = "bolt"
+	BoatBackend                = "boat"
 	EtcdBackend                = "etcd"
 	PostgresBackend            = "postgres"
 	SqliteBackend              = "sqlite"
@@ -86,7 +86,7 @@ type DB struct {
 
 	Etcd *etcd.Config `group:"etcd" namespace:"etcd" description:"Etcd settings."`
 
-	Bolt *kvdb.BoltConfig `group:"bolt" namespace:"bolt" description:"Bolt settings."`
+	Boat *kvdb.BoatConfig `group:"boat" namespace:"boat" description:"Boat settings."`
 
 	Postgres *sqldb.PostgresConfig `group:"postgres" namespace:"postgres" description:"Postgres settings."`
 
@@ -98,7 +98,7 @@ type DB struct {
 
 	SkipNativeSQLMigration bool `long:"skip-native-sql-migration" description:"If set to true, the KV to native SQL migration will be skipped. Note that this option is intended for users who experience non-resolvable migration errors. Enabling after there is a non-resolvable migration error that resulted in an incomplete migration will cause that partial migration to be abandoned and ignored and an empty database will be used instead. Since invoices are currently the only native SQL database used, our channels will still work but the invoice history will be forgotten. This option has no effect if native SQL is not in use (db.use-native-sql=false)."`
 
-	NoGraphCache bool `long:"no-graph-cache" description:"Don't use the in-memory graph cache for path finding. Much slower but uses less RAM. Can only be used with a bolt database backend."`
+	NoGraphCache bool `long:"no-graph-cache" description:"Don't use the in-memory graph cache for path finding. Much slower but uses less RAM. Can only be used with a boat database backend."`
 
 	SyncGraphCacheLoad bool `long:"sync-graph-cache-load" description:"Force synchronous loading of the graph cache. This will block the startup until the graph cache is fully loaded into memory. This is useful if any bugs appear with the new async loading feature of the graph cache."`
 
@@ -112,11 +112,11 @@ type DB struct {
 // DefaultDB creates and returns a new default DB config.
 func DefaultDB() *DB {
 	return &DB{
-		Backend:             BoltBackend,
+		Backend:             BoatBackend,
 		BatchCommitInterval: DefaultBatchCommitInterval,
-		Bolt: &kvdb.BoltConfig{
+		Boat: &kvdb.BoatConfig{
 			NoFreelistSync:    true,
-			AutoCompactMinAge: kvdb.DefaultBoltAutoCompactMinAge,
+			AutoCompactMinAge: kvdb.DefaultBoatAutoCompactMinAge,
 			DBTimeout:         kvdb.DefaultDBTimeout,
 		},
 		Etcd: &etcd.Config{
@@ -149,14 +149,14 @@ func DefaultDB() *DB {
 // Validate validates the DB config.
 func (db *DB) Validate() error {
 	switch db.Backend {
-	case BoltBackend:
+	case BoatBackend:
 		if db.UseNativeSQL {
-			return fmt.Errorf("cannot use native SQL with bolt " +
+			return fmt.Errorf("cannot use native SQL with boat " +
 				"backend")
 		}
 		if db.UseNativeSQLWallet {
 			return fmt.Errorf("cannot use native SQL wallet " +
-				"with bolt backend")
+				"with boat backend")
 		}
 
 	case SqliteBackend:
@@ -184,19 +184,19 @@ func (db *DB) Validate() error {
 
 	default:
 		return fmt.Errorf("unknown backend, must be either '%v', "+
-			"'%v', '%v' or '%v'", BoltBackend, EtcdBackend,
+			"'%v', '%v' or '%v'", BoatBackend, EtcdBackend,
 			PostgresBackend, SqliteBackend)
 	}
 
 	// The path finding uses a manual read transaction that's open for a
 	// potentially long time. That works fine with the locking model of
-	// bbolt but can lead to locks or rolled back transactions with etcd or
+	// bboat but can lead to locks or rolled back transactions with etcd or
 	// postgres. And since we already have a smaller memory footprint for
-	// remote database setups (due to not needing to memory-map the bbolt DB
+	// remote database setups (due to not needing to memory-map the bboat DB
 	// files), we can keep the graph in memory instead. But for mobile
 	// devices the tradeoff between a smaller memory footprint and the
 	// longer time needed for path finding might be a desirable one.
-	if db.NoGraphCache && db.Backend != BoltBackend {
+	if db.NoGraphCache && db.Backend != BoatBackend {
 		return fmt.Errorf("cannot use no-graph-cache with database "+
 			"backend '%v'", db.Backend)
 	}
@@ -269,8 +269,8 @@ type DatabaseBackends struct {
 	WalletDBCfg wallet.ManagerConfig
 
 	// WalletDBProbe opens an existing legacy KVDB wallet database without
-	// creating a new bbolt file. Separate from WalletDBCfg.OpenKVDB (which
-	// creates wallet.db via kvdb.GetBoltBackend when absent), this probe
+	// creating a new bboat file. Separate from WalletDBCfg.OpenKVDB (which
+	// creates wallet.db via kvdb.GetBoatBackend when absent), this probe
 	// lets pre-unlock discovery check existence and must be closed by the
 	// caller. Nil when native SQL wallet storage is selected.
 	//
@@ -284,7 +284,7 @@ type DatabaseBackends struct {
 	NativeSQLStore sqldb.DB
 
 	// Remote indicates whether the database backends are remote, possibly
-	// replicated instances or local bbolt or sqlite backed databases.
+	// replicated instances or local bboat or sqlite backed databases.
 	Remote bool
 
 	// CloseFuncs is a map of close functions for each of the initialized
@@ -325,14 +325,14 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 	if db.UseNativeSQLWallet &&
 		(db.Backend == PostgresBackend || db.Backend == SqliteBackend) {
 
-		boltWalletPath := filepath.Join(walletDBPath, WalletDBName)
-		if lnrpc.FileExists(boltWalletPath) {
+		boatWalletPath := filepath.Join(walletDBPath, WalletDBName)
+		if lnrpc.FileExists(boatWalletPath) {
 			return nil, fmt.Errorf("cannot enable "+
-				"--db.use-native-sql-wallet: legacy bbolt "+
+				"--db.use-native-sql-wallet: legacy bboat "+
 				"wallet database %q exists; automatic "+
 				"migration is not supported, remove "+
 				"--db.use-native-sql-wallet to open the "+
-				"existing wallet", boltWalletPath)
+				"existing wallet", boatWalletPath)
 		}
 	}
 
@@ -357,7 +357,7 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 	switch db.Backend {
 	case EtcdBackend:
 		// As long as the graph data, channel state and height hint
-		// cache are all still in the channel.db file in bolt, we
+		// cache are all still in the channel.db file in boat, we
 		// replicate the same behavior here and use the same etcd
 		// backend for those three sub DBs. But we namespace it properly
 		// to make such a split even easier in the future. This will
@@ -531,11 +531,11 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 		}
 
 		// Warn if the user is trying to switch over to a Postgres DB
-		// while there is a wallet or channel bbolt DB still present.
-		warnExistingBoltDBs(
+		// while there is a wallet or channel bboat DB still present.
+		warnExistingBoatDBs(
 			logger, "postgres", walletDBPath, WalletDBName,
 		)
-		warnExistingBoltDBs(
+		warnExistingBoatDBs(
 			logger, "postgres", chanDBPath, ChannelDBName,
 		)
 
@@ -645,11 +645,11 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 		}
 
 		// Warn if the user is trying to switch over to a sqlite DB
-		// while there is a wallet or channel bbolt DB still present.
-		warnExistingBoltDBs(
+		// while there is a wallet or channel bboat DB still present.
+		warnExistingBoatDBs(
 			logger, "sqlite", walletDBPath, WalletDBName,
 		)
-		warnExistingBoltDBs(
+		warnExistingBoatDBs(
 			logger, "sqlite", chanDBPath, ChannelDBName,
 		)
 
@@ -670,40 +670,40 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 		}, nil
 	}
 
-	// We're using all bbolt based databases by default.
-	boltBackend, err := kvdb.GetBoltBackend(&kvdb.BoltBackendConfig{
+	// We're using all bboat based databases by default.
+	boatBackend, err := kvdb.GetBoatBackend(&kvdb.BoatBackendConfig{
 		DBPath:            chanDBPath,
 		DBFileName:        ChannelDBName,
-		DBTimeout:         db.Bolt.DBTimeout,
-		NoFreelistSync:    db.Bolt.NoFreelistSync,
-		AutoCompact:       db.Bolt.AutoCompact,
-		AutoCompactMinAge: db.Bolt.AutoCompactMinAge,
+		DBTimeout:         db.Boat.DBTimeout,
+		NoFreelistSync:    db.Boat.NoFreelistSync,
+		AutoCompact:       db.Boat.AutoCompact,
+		AutoCompactMinAge: db.Boat.AutoCompactMinAge,
 	})
 	if err != nil {
-		return nil, fmt.Errorf("error opening bolt DB: %w", err)
+		return nil, fmt.Errorf("error opening boat DB: %w", err)
 	}
-	closeFuncs[NSChannelDB] = boltBackend.Close
+	closeFuncs[NSChannelDB] = boatBackend.Close
 
-	macaroonBackend, err := kvdb.GetBoltBackend(&kvdb.BoltBackendConfig{
+	macaroonBackend, err := kvdb.GetBoatBackend(&kvdb.BoatBackendConfig{
 		DBPath:            walletDBPath,
 		DBFileName:        MacaroonDBName,
-		DBTimeout:         db.Bolt.DBTimeout,
-		NoFreelistSync:    db.Bolt.NoFreelistSync,
-		AutoCompact:       db.Bolt.AutoCompact,
-		AutoCompactMinAge: db.Bolt.AutoCompactMinAge,
+		DBTimeout:         db.Boat.DBTimeout,
+		NoFreelistSync:    db.Boat.NoFreelistSync,
+		AutoCompact:       db.Boat.AutoCompact,
+		AutoCompactMinAge: db.Boat.AutoCompactMinAge,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("error opening macaroon DB: %w", err)
 	}
 	closeFuncs[NSMacaroonDB] = macaroonBackend.Close
 
-	decayedLogBackend, err := kvdb.GetBoltBackend(&kvdb.BoltBackendConfig{
+	decayedLogBackend, err := kvdb.GetBoatBackend(&kvdb.BoatBackendConfig{
 		DBPath:            chanDBPath,
 		DBFileName:        DecayedLogDbName,
-		DBTimeout:         db.Bolt.DBTimeout,
-		NoFreelistSync:    db.Bolt.NoFreelistSync,
-		AutoCompact:       db.Bolt.AutoCompact,
-		AutoCompactMinAge: db.Bolt.AutoCompactMinAge,
+		DBTimeout:         db.Boat.DBTimeout,
+		NoFreelistSync:    db.Boat.NoFreelistSync,
+		AutoCompact:       db.Boat.AutoCompact,
+		AutoCompactMinAge: db.Boat.AutoCompactMinAge,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("error opening decayed log DB: %w", err)
@@ -714,14 +714,14 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 	// handle it being nil properly in the main server.
 	var towerClientBackend kvdb.Backend
 	if towerClientEnabled {
-		towerClientBackend, err = kvdb.GetBoltBackend(
-			&kvdb.BoltBackendConfig{
+		towerClientBackend, err = kvdb.GetBoatBackend(
+			&kvdb.BoatBackendConfig{
 				DBPath:            chanDBPath,
 				DBFileName:        TowerClientDBName,
-				DBTimeout:         db.Bolt.DBTimeout,
-				NoFreelistSync:    db.Bolt.NoFreelistSync,
-				AutoCompact:       db.Bolt.AutoCompact,
-				AutoCompactMinAge: db.Bolt.AutoCompactMinAge,
+				DBTimeout:         db.Boat.DBTimeout,
+				NoFreelistSync:    db.Boat.NoFreelistSync,
+				AutoCompact:       db.Boat.AutoCompact,
+				AutoCompactMinAge: db.Boat.AutoCompactMinAge,
 			},
 		)
 		if err != nil {
@@ -735,14 +735,14 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 	// handle it being nil properly in the main server.
 	var towerServerBackend kvdb.Backend
 	if towerServerEnabled {
-		towerServerBackend, err = kvdb.GetBoltBackend(
-			&kvdb.BoltBackendConfig{
+		towerServerBackend, err = kvdb.GetBoatBackend(
+			&kvdb.BoatBackendConfig{
 				DBPath:            towerServerDBPath,
 				DBFileName:        TowerServerDBName,
-				DBTimeout:         db.Bolt.DBTimeout,
-				NoFreelistSync:    db.Bolt.NoFreelistSync,
-				AutoCompact:       db.Bolt.AutoCompact,
-				AutoCompactMinAge: db.Bolt.AutoCompactMinAge,
+				DBTimeout:         db.Boat.DBTimeout,
+				NoFreelistSync:    db.Boat.NoFreelistSync,
+				AutoCompact:       db.Boat.AutoCompact,
+				AutoCompactMinAge: db.Boat.AutoCompactMinAge,
 			},
 		)
 		if err != nil {
@@ -753,7 +753,7 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 	}
 
 	walletDBCfg, probe, err := resolveLocalWalletConfig(
-		ctx, walletDBPath, db.Bolt,
+		ctx, walletDBPath, db.Boat,
 	)
 	if err != nil {
 		return nil, err
@@ -762,9 +762,9 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 	returnEarly = false
 
 	return &DatabaseBackends{
-		GraphDB:       boltBackend,
-		ChanStateDB:   boltBackend,
-		HeightHintDB:  boltBackend,
+		GraphDB:       boatBackend,
+		ChanStateDB:   boatBackend,
+		HeightHintDB:  boatBackend,
 		MacaroonDB:    macaroonBackend,
 		DecayedLogDB:  decayedLogBackend,
 		TowerClientDB: towerClientBackend,
@@ -794,15 +794,15 @@ func newKVDBManagerConfig(
 	}
 }
 
-// NewBoltWalletProbe returns a non-creating Bolt opener for pre-unlock wallet
+// NewBoatWalletProbe returns a non-creating Boat opener for pre-unlock wallet
 // discovery at dataSource. Unlike Manager's OpenKVDB opener (which calls
-// kvdb.GetBoltBackend and creates wallet.db when absent), this probe opens an
-// existing Bolt file without creating or compacting it and must be closed by
+// kvdb.GetBoatBackend and creates wallet.db when absent), this probe opens an
+// existing Boat file without creating or compacting it and must be closed by
 // the caller.
 //
 // TODO(yy): temporary KVDB coexistence guard; remove once KVDB is deprecated so
 // NewManager + Start handles wallet discovery directly.
-func NewBoltWalletProbe(dataSource string, noFreelistSync bool,
+func NewBoatWalletProbe(dataSource string, noFreelistSync bool,
 	dbTimeout time.Duration) func(context.Context) (walletdb.DB, error) {
 
 	if dbTimeout == 0 {
@@ -810,13 +810,13 @@ func NewBoltWalletProbe(dataSource string, noFreelistSync bool,
 	}
 
 	return func(ctx context.Context) (walletdb.DB, error) {
-		// Check cancellation before acquiring Bolt's file lock.
+		// Check cancellation before acquiring Boat's file lock.
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
 
 		return kvdb.Open(
-			kvdb.BoltBackendName, dataSource, noFreelistSync,
+			kvdb.BoatBackendName, dataSource, noFreelistSync,
 			dbTimeout, true,
 		)
 	}
@@ -1066,12 +1066,12 @@ func resolveSqliteWalletConfig(ctx context.Context, sqliteConfig *sqlite.Config,
 	}, nil
 }
 
-// resolveLocalWalletConfig resolves a local bbolt wallet directory, failing
+// resolveLocalWalletConfig resolves a local bboat wallet directory, failing
 // fast when a native SQLite wallet database already exists in walletDBPath.
 //
 // TODO(yy): remove it once kvdb is deprecated.
 func resolveLocalWalletConfig(ctx context.Context, walletDBPath string,
-	boltCfg *kvdb.BoltConfig) (wallet.ManagerConfig,
+	boatCfg *kvdb.BoatConfig) (wallet.ManagerConfig,
 	func(context.Context) (walletdb.DB, error), error) {
 
 	nativeWalletPath := filepath.Join(walletDBPath, SqliteWalletDBName)
@@ -1087,17 +1087,17 @@ func resolveLocalWalletConfig(ctx context.Context, walletDBPath string,
 			nativeWalletPath)
 	}
 
-	mgrCfg, openExisting := ResolveBoltWalletConfig(walletDBPath, boltCfg)
+	mgrCfg, openExisting := ResolveBoatWalletConfig(walletDBPath, boatCfg)
 
 	return mgrCfg, openExisting, nil
 }
 
-// ResolveBoltWalletConfig configures wallet storage for a local bbolt
+// ResolveBoatWalletConfig configures wallet storage for a local bboat
 // directory and its non-creating discovery opener.
 //
 // TODO(yy): remove it once kvdb is deprecated.
-func ResolveBoltWalletConfig(walletDBPath string,
-	boltCfg *kvdb.BoltConfig) (wallet.ManagerConfig,
+func ResolveBoatWalletConfig(walletDBPath string,
+	boatCfg *kvdb.BoatConfig) (wallet.ManagerConfig,
 	func(context.Context) (walletdb.DB, error)) {
 
 	var (
@@ -1106,16 +1106,16 @@ func ResolveBoltWalletConfig(walletDBPath string,
 		autoCompact       bool
 		autoCompactMinAge time.Duration
 	)
-	if boltCfg != nil {
-		if boltCfg.DBTimeout != 0 {
-			dbTimeout = boltCfg.DBTimeout
+	if boatCfg != nil {
+		if boatCfg.DBTimeout != 0 {
+			dbTimeout = boatCfg.DBTimeout
 		}
-		noFreelistSync = boltCfg.NoFreelistSync
-		autoCompact = boltCfg.AutoCompact
-		autoCompactMinAge = boltCfg.AutoCompactMinAge
+		noFreelistSync = boatCfg.NoFreelistSync
+		autoCompact = boatCfg.AutoCompact
+		autoCompactMinAge = boatCfg.AutoCompactMinAge
 	}
 
-	boltWalletCfg := &kvdb.BoltBackendConfig{
+	boatWalletCfg := &kvdb.BoatBackendConfig{
 		DBPath:            walletDBPath,
 		DBFileName:        WalletDBName,
 		DBTimeout:         dbTimeout,
@@ -1124,12 +1124,12 @@ func ResolveBoltWalletConfig(walletDBPath string,
 		AutoCompactMinAge: autoCompactMinAge,
 	}
 
-	probe := NewBoltWalletProbe(
+	probe := NewBoatWalletProbe(
 		filepath.Join(walletDBPath, WalletDBName), noFreelistSync,
 		dbTimeout,
 	)
 	mgrCfg := newKVDBManagerConfig(func() (walletdb.DB, error) {
-		return kvdb.GetBoltBackend(boltWalletCfg)
+		return kvdb.GetBoatBackend(boatWalletCfg)
 	})
 
 	return mgrCfg, probe
@@ -1146,11 +1146,11 @@ func SignetChallengeDigest(challenge []byte) []byte {
 	return chainhash.DoubleHashB(buf)
 }
 
-// warnExistingBoltDBs checks if there is an existing bbolt database in the
+// warnExistingBoatDBs checks if there is an existing bboat database in the
 // given location and logs a warning if so.
-func warnExistingBoltDBs(log btclog.Logger, dbType, dir, fileName string) {
+func warnExistingBoatDBs(log btclog.Logger, dbType, dir, fileName string) {
 	if lnrpc.FileExists(filepath.Join(dir, fileName)) {
-		log.Warnf("Found existing bbolt database file in %s/%s while "+
+		log.Warnf("Found existing bboat database file in %s/%s while "+
 			"using database type %s. Existing data will NOT be "+
 			"migrated to %s automatically!", dir, fileName, dbType,
 			dbType)

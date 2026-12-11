@@ -35,11 +35,11 @@ import (
 /**
 * This file implements that different types of transactions used in the
 * aether protocol are created correctly. To do so, the tests use the test
-* vectors defined in Appendix B & C of BOLT 03.
+* vectors defined in Appendix B & C of BOAT 03.
  */
 
 // testContext contains the test parameters defined in Appendix B & C of the
-// BOLT 03 spec.
+// BOAT 03 spec.
 type testContext struct {
 	localFundingPrivkey                *btcec.PrivateKey
 	localPaymentBasepointSecret        *btcec.PrivateKey
@@ -61,7 +61,7 @@ type testContext struct {
 }
 
 // newTestContext populates a new testContext struct with the constant
-// parameters defined in the BOLT 03 spec.
+// parameters defined in the BOAT 03 spec.
 func newTestContext(t *testing.T) *testContext {
 	tc := new(testContext)
 
@@ -196,7 +196,7 @@ type testCase struct {
 }
 
 // TestCommitmentAndHTLCTransactions checks the test vectors specified in
-// BOLT 03, Appendix C. This deterministically generates commitment and second
+// BOAT 03, Appendix C. This deterministically generates commitment and second
 // level HTLC transactions and checks that they match the expected values.
 func TestCommitmentAndHTLCTransactions(t *testing.T) {
 	t.Parallel()

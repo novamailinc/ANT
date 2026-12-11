@@ -30,7 +30,7 @@ type NodeTraverser interface {
 }
 
 // Store represents the main interface for the channel graph database for all
-// channels and nodes gossiped via the V1 gossip protocol as defined in BOLT 7.
+// channels and nodes gossiped via the V1 gossip protocol as defined in BOAT 7.
 type Store interface { //nolint:interfacebloat
 	// ForEachNodeDirectedChannel calls the callback for every channel of
 	// the given node.
@@ -116,7 +116,7 @@ type Store interface { //nolint:interfacebloat
 
 	// NodeUpdatesInHorizon returns all the known aether nodes which have
 	// updates within the passed range for the given gossip version. For v1
-	// gossip, the range is time-based with [start, end) per BOLT 07. This
+	// gossip, the range is time-based with [start, end) per BOAT 07. This
 	// method can be used by two nodes to quickly determine if they have
 	// the same set of up to date node announcements.
 	NodeUpdatesInHorizon(ctx context.Context, v lnwire.GossipVersion,
@@ -251,7 +251,7 @@ type Store interface { //nolint:interfacebloat
 	// ChanUpdatesInHorizon returns all the known channel edges which have
 	// at least one edge update within the specified range for the given
 	// gossip version. For v1 gossip, the range is time-based with
-	// [start, end) per BOLT 07.
+	// [start, end) per BOAT 07.
 	ChanUpdatesInHorizon(ctx context.Context, v lnwire.GossipVersion,
 		r ChanUpdateRange,
 		opts ...IteratorOption) iter.Seq2[ChannelEdge, error]

@@ -542,7 +542,7 @@ func migratePayment(ctx context.Context, payment *MPPayment, hash lntypes.Hash,
 		_, err = sqlDB.InsertPaymentIntent(
 			ctx, sqlc.InsertPaymentIntentParams{
 				PaymentID:     paymentID,
-				IntentType:    int16(PaymentIntentTypeBolt11),
+				IntentType:    int16(PaymentIntentTypeBoat11),
 				IntentPayload: payment.Info.PaymentRequest,
 			},
 		)

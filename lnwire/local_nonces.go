@@ -12,7 +12,7 @@ import (
 )
 
 // LocalNoncesRecordTypeDef is the concrete TLV record type for LocalNoncesData.
-// This is type 22 as defined in the BOLT specification for channel
+// This is type 22 as defined in the BOAT specification for channel
 // reestablish.
 type LocalNoncesRecordTypeDef = tlv.TlvType22
 

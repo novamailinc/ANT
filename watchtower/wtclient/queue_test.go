@@ -41,11 +41,11 @@ func TestDiskOverflowQueue(t *testing.T) {
 	}
 
 	initDB := func() wtdb.Queue[*wtdb.BackupID] {
-		dbCfg := &kvdb.BoltConfig{
+		dbCfg := &kvdb.BoatConfig{
 			DBTimeout: kvdb.DefaultDBTimeout,
 		}
 
-		bdb, err := wtdb.NewBoltBackendCreator(
+		bdb, err := wtdb.NewBoatBackendCreator(
 			true, t.TempDir(), "wtclient.db",
 		)(dbCfg)
 		require.NoError(t, err)

@@ -1826,9 +1826,9 @@ var deletePaymentsCommand = cli.Command{
 	the information about any failed HTLC attempts during the payment.
 
 	NOTE: Removing payments from the database does free up disk space within
-	the internal bbolt database. But that disk space is only reclaimed after
+	the internal bboat database. But that disk space is only reclaimed after
 	compacting the database. Users might want to turn on auto compaction
-	(db.bolt.auto-compact=true in the config file or --db.bolt.auto-compact
+	(db.boat.auto-compact=true in the config file or --db.boat.auto-compact
 	as a command line flag) and restart ant after deleting a large number of
 	payments to see a reduction in the file size of the channel.db file.
 	`,
@@ -1975,9 +1975,9 @@ var deleteFwdHistoryCommand = cli.Command{
 	  antcli deletefwdhistory --before=1640995200 
 
 	NOTE: As with deletepayments, removing events from the database frees up
-	disk space within bbolt, but that space is only reclaimed after 
+	disk space within bboat, but that space is only reclaimed after 
 	compacting the database. Consider enabling auto-compaction 
-	(db.bolt.auto-compact=true).
+	(db.boat.auto-compact=true).
 
 	WARNING: This operation is irreversible. Deleted forwarding history 
 	cannot be recovered. A minimum age validation is enforced to prevent 

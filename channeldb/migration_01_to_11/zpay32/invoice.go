@@ -328,7 +328,7 @@ func (invoice *Invoice) MinFinalCLTVExpiry() uint64 {
 }
 
 // validateInvoice does a sanity check of the provided Invoice, making sure it
-// has all the necessary fields set for it to be considered valid by BOLT-0011.
+// has all the necessary fields set for it to be considered valid by BOAT-0011.
 func validateInvoice(invoice *Invoice) error {
 	// The net must be set.
 	if invoice.Net == nil {

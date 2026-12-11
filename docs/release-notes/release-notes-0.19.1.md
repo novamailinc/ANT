@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -83,7 +83,7 @@
 | [`routerrpc.TrackPaymentV2`](https://aether.engineering/api-docs/api/ant/router/track-payment-v2/) | ✅ | `GET` | `/v2/router/track/{payment_hash}` |
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 ## Testing
 

@@ -26,8 +26,8 @@ autopilot {'AETHER': 5, 'github.com/novamailinc/ant': 23, 'lnd': 2}
 batch {'github.com/novamailinc/ant': 7}
 bitcoin_core {'Lightning Network': 3, 'Lightning': 4, 'AETHER': 11, 'ANT_word': 4}
 blockcache {'lightning': 5, 'github.com/novamailinc/ant': 2}
-bolt12 {'github.com/novamailinc/ant': 43, 'lightning': 6, 'Lightning': 2, 'AETHER': 3}
-bolt12handler {'github.com/novamailinc/ant': 107, 'lightning': 20, 'github.com/lightningnetwork': 10, 'lnd': 1}
+boat12 {'github.com/novamailinc/ant': 43, 'lightning': 6, 'Lightning': 2, 'AETHER': 3}
+boat12handler {'github.com/novamailinc/ant': 107, 'lightning': 20, 'github.com/lightningnetwork': 10, 'lnd': 1}
 brontide {'AETHER': 1, 'github.com/novamailinc/ant': 12, 'lightning': 5, 'lnd': 1}
 buffer {'github.com/novamailinc/ant': 3, 'AETHER': 1}
 build {'LND': 1, 'lnd': 1, 'github.com/novamailinc/ant': 1, 'AETHER': 1}

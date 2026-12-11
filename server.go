@@ -30,8 +30,8 @@ import (
 	"github.com/novamailinc/ant/actor"
 	"github.com/novamailinc/ant/aliasmgr"
 	"github.com/novamailinc/ant/autopilot"
-	"github.com/novamailinc/ant/bolt12"
-	"github.com/novamailinc/ant/bolt12handler"
+	"github.com/novamailinc/ant/boat12"
+	"github.com/novamailinc/ant/boat12handler"
 	"github.com/novamailinc/ant/brontide"
 	"github.com/novamailinc/ant/build"
 	"github.com/novamailinc/ant/chainio"
@@ -146,7 +146,7 @@ var (
 
 	// MaxFundingAmount is a soft-limit of the maximum channel size
 	// currently accepted within the AETHER Protocol. This is
-	// defined in BOLT-0002, and serves as an initial precautionary limit
+	// defined in BOAT-0002, and serves as an initial precautionary limit
 	// while implementations are battle tested in the real world.
 	//
 	// At the moment, this value depends on which chain is active. It is set
@@ -392,9 +392,9 @@ type server struct {
 
 	controlTower routing.ControlTower
 
-	// bolt12PathIDKey computes the path ids of the blinded paths that this
+	// boat12PathIDKey computes the path ids of the blinded paths that this
 	// node makes to itself.
-	bolt12PathIDKey bolt12handler.PathIDKey
+	boat12PathIDKey boat12handler.PathIDKey
 
 	authGossiper *discovery.AuthenticatedGossiper
 
@@ -482,14 +482,14 @@ type server struct {
 	// turned off).
 	onionLimiter onionmessage.IngressLimiter
 
-	// bolt12Handler handles incoming BOLT 12 invoice requests and
+	// boat12Handler handles incoming BOAT 12 invoice requests and
 	// generates signed invoices in response.
-	bolt12Handler *bolt12handler.Handler
+	boat12Handler *boat12handler.Handler
 
-	// bolt12Replier sends invoice replies via onion messages.
-	bolt12Replier *bolt12handler.ServerOnionReplier
+	// boat12Replier sends invoice replies via onion messages.
+	boat12Replier *boat12handler.ServerOnionReplier
 
-	// offerStore persists and queries BOLT 12 offers.
+	// offerStore persists and queries BOAT 12 offers.
 	offerStore offers.Store
 
 	// txPublisher is a publisher with fee-bumping capability.
@@ -979,27 +979,27 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 		dbs.InvoiceDB, expiryWatcher, &registryConfig,
 	)
 
-	// BOLT 12 needs native SQL, so set it up only with the offer store.
+	// BOAT 12 needs native SQL, so set it up only with the offer store.
 	if s.offerStore != nil {
-		signer := bolt12handler.NewKeyRingSigner(
+		signer := boat12handler.NewKeyRingSigner(
 			cc.KeyRing, nodeKeyDesc.KeyLocator,
 			nodeKeyECDH.PubKey(),
 		)
-		s.bolt12Replier = bolt12handler.NewServerOnionReplier(
+		s.boat12Replier = boat12handler.NewServerOnionReplier(
 			s, s.findReplyRoute,
 		)
 
-		s.bolt12PathIDKey, err = bolt12handler.DerivePathIDKey(
+		s.boat12PathIDKey, err = boat12handler.DerivePathIDKey(
 			nodeKeyECDH,
 		)
 		if err != nil {
 			return nil, err
 		}
 
-		// Use the final CLTV delta of BOLT 11 invoices.
-		s.bolt12Handler, err = bolt12handler.NewHandler(
-			s.offerStore, s.bolt12Replier, signer,
-			s.bolt12PathIDKey,
+		// Use the final CLTV delta of BOAT 11 invoices.
+		s.boat12Handler, err = boat12handler.NewHandler(
+			s.offerStore, s.boat12Replier, signer,
+			s.boat12PathIDKey,
 			s,
 			clock.NewDefaultClock(),
 			*s.cfg.ActiveNetParams.GenesisHash,
@@ -1009,11 +1009,11 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 			return nil, err
 		}
 
-		// The registry rebuilds a BOLT 12 invoice from the invoice
+		// The registry rebuilds a BOAT 12 invoice from the invoice
 		// envelope of each HTLC.
-		registryConfig.Bolt12Reconstructor =
-			bolt12handler.NewReconstructor(
-				s.bolt12PathIDKey, s.offerStore,
+		registryConfig.Boat12Reconstructor =
+			boat12handler.NewReconstructor(
+				s.boat12PathIDKey, s.offerStore,
 				*s.cfg.ActiveNetParams.GenesisHash,
 				uint16(cfg.Bitcoin.TimeLockDelta),
 				registryConfig.Clock,
@@ -1926,7 +1926,7 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 			// at least 1% of the total channel capacity at all
 			// times. If this value ends up dipping below the dust
 			// limit, then we'll use the dust limit itself as the
-			// reserve as required by BOLT #2.
+			// reserve as required by BOAT #2.
 			reserve := chanAmt / 100
 			if reserve < dustLimit {
 				reserve = dustLimit
@@ -2590,7 +2590,7 @@ func (s *server) Start(ctx context.Context) error {
 
 	// If one sub system fails to start, the following code ensures that the
 	// previous started ones are stopped. It also ensures a proper wallet
-	// shutdown which is important for releasing its resources (boltdb, etc...)
+	// shutdown which is important for releasing its resources (boatdb, etc...)
 	cleanup := cleaner{}
 
 	s.start.Do(func() {
@@ -2621,13 +2621,13 @@ func (s *server) Start(ctx context.Context) error {
 			return
 		}
 
-		if s.bolt12Handler != nil {
+		if s.boat12Handler != nil {
 			cleanup = cleanup.add(func() error {
-				s.bolt12Handler.Stop()
+				s.boat12Handler.Stop()
 
 				return nil
 			})
-			resolver := bolt12handler.NewGraphIntroResolver(
+			resolver := boat12handler.NewGraphIntroResolver(
 				s.graphDB,
 			)
 			ourPub := s.identityECDH.PubKey()
@@ -2638,7 +2638,7 @@ func (s *server) Start(ctx context.Context) error {
 				),
 				ourPub,
 			)
-			err := s.bolt12Handler.Start(
+			err := s.boat12Handler.Start(
 				ctx, s, resolver, peeler,
 			)
 			if err != nil {
@@ -3175,8 +3175,8 @@ func (s *server) Stop() error {
 		if err := s.invoices.Stop(); err != nil {
 			srvrLog.Warnf("failed to stop invoices: %v", err)
 		}
-		if s.bolt12Handler != nil {
-			s.bolt12Handler.Stop()
+		if s.boat12Handler != nil {
+			s.boat12Handler.Stop()
 		}
 		if err := s.interceptableSwitch.Stop(); err != nil {
 			srvrLog.Warnf("failed to stop interceptable "+
@@ -4851,7 +4851,7 @@ func (s *server) SubscribeOnionMessages() (*subscribe.Client, error) {
 }
 
 // offerChains returns the offer_chains of an offer for the chain with the
-// given genesis hash. BOLT 12 says to omit the field for Bitcoin mainnet,
+// given genesis hash. BOAT 12 says to omit the field for Bitcoin mainnet,
 // which a reader assumes when the field is absent. Other chains need it, so
 // that a payer can check the chain.
 func offerChains(genesisHash chainhash.Hash) [][32]byte {
@@ -4862,7 +4862,7 @@ func offerChains(genesisHash chainhash.Hash) [][32]byte {
 	return [][32]byte{genesisHash}
 }
 
-// CreateOffer creates a new BOLT 12 offer, persists it in the offer
+// CreateOffer creates a new BOAT 12 offer, persists it in the offer
 // store, and returns the encoded offer string and offer hash. The offer
 // reaches the node over blinded message paths in offer_paths, and pathCfg
 // overrides the routing.blinding defaults for them. If publicNodeID is set,
@@ -4908,8 +4908,8 @@ func (s *server) CreateOffer(ctx context.Context,
 		build := func(offerHash [32]byte) ([]lnwire.BlindedPath,
 			error) {
 
-			pathID := s.bolt12PathIDKey.New(
-				bolt12handler.PathIDOffer, offerHash,
+			pathID := s.boat12PathIDKey.New(
+				boat12handler.PathIDOffer, offerHash,
 			)
 
 			return blindedpath.BuildOfferPaths(
@@ -6189,12 +6189,12 @@ func (s *server) SendOnionMessage(ctx context.Context, peerPub [33]byte,
 }
 
 // replyRouteTimeout bounds the search for a route to the introduction node of
-// a BOLT 12 reply path. The payer chooses that node, and a node without a
+// a BOAT 12 reply path. The payer chooses that node, and a node without a
 // route from us makes the search walk the whole graph.
 const replyRouteTimeout = 5 * time.Second
 
 // findReplyRoute finds a route of onion message hops to the introduction node
-// of a BOLT 12 reply path. The first hop of the route is a connected peer.
+// of a BOAT 12 reply path. The first hop of the route is a connected peer.
 func (s *server) findReplyRoute(ctx context.Context,
 	introNode route.Vertex) ([]route.Vertex, error) {
 
@@ -6380,7 +6380,7 @@ func (s *server) ChanHasRbfCoopCloser(peerPub *btcec.PublicKey,
 
 // calculateNodeAnnouncementTimestamp returns the timestamp to use for a node
 // announcement, ensuring it's at least one second after the previously
-// persisted timestamp. This ensures BOLT-07 compliance, which requires node
+// persisted timestamp. This ensures BOAT-07 compliance, which requires node
 // announcements to have strictly increasing timestamps.
 func calculateNodeAnnouncementTimestamp(persistedTime,
 	currentTime time.Time) time.Time {
@@ -6639,24 +6639,24 @@ func isClosedSCID(db closedChannelSource,
 	return false, nil
 }
 
-// bolt12PaymentPathLifetime is the number of blocks for which a BOLT 12
+// boat12PaymentPathLifetime is the number of blocks for which a BOAT 12
 // payment path stays valid. The path's max_cltv_expiry bounds the CLTV of the
 // payer's HTLC. A payer adds slack to the final CLTV that the receiver does
 // not see, so the lifetime must be much larger than the invoice expiry. The
 // value equals htlcswitch.DefaultMaxOutgoingCltvExpiry.
-const bolt12PaymentPathLifetime = 2016
+const boat12PaymentPathLifetime = 2016
 
-// A compile-time check that the server builds BOLT 12 payment paths.
-var _ bolt12handler.PaymentPathBuilder = (*server)(nil)
+// A compile-time check that the server builds BOAT 12 payment paths.
+var _ boat12handler.PaymentPathBuilder = (*server)(nil)
 
-// BuildPaymentPaths builds blinded payment paths for a BOLT 12 invoice with
+// BuildPaymentPaths builds blinded payment paths for a BOAT 12 invoice with
 // the router's blinded path search. It runs only after Start, when the router
 // has started. The router search takes no context, so ctx ends only the
 // channel lookups that follow it.
 //
-// NOTE: This is part of the bolt12handler.PaymentPathBuilder interface.
+// NOTE: This is part of the boat12handler.PaymentPathBuilder interface.
 func (s *server) BuildPaymentPaths(ctx context.Context, amountMsat uint64,
-	pathID, invoiceEnvelope []byte) (*bolt12handler.PaymentPathResult,
+	pathID, invoiceEnvelope []byte) (*boat12handler.PaymentPathResult,
 	error) {
 
 	if err := ctx.Err(); err != nil {
@@ -6665,7 +6665,7 @@ func (s *server) BuildPaymentPaths(ctx context.Context, amountMsat uint64,
 
 	blindCfg := s.cfg.Routing.BlindedPaths
 
-	// Use the routing.blinding options of BOLT 11 invoices. A node without
+	// Use the routing.blinding options of BOAT 11 invoices. A node without
 	// a path gets the single-hop path of the invoice generator.
 	restrictions := &routing.BlindedPathRestrictions{
 		MinDistanceFromIntroNode: blindCfg.MinNumRealHops,
@@ -6721,13 +6721,13 @@ func (s *server) BuildPaymentPaths(ctx context.Context, amountMsat uint64,
 			ValueMsat:       lnwire.MilliSatoshi(amountMsat),
 
 			// With blinded paths, the receiver adds the block
-			// padding, see bolt12handler.InvoiceConfig.
+			// padding, see boat12handler.InvoiceConfig.
 			MinFinalCLTVExpiryDelta: uint32(finalCLTVDelta) +
 				uint32(routing.BlockPadding),
-			BlocksUntilExpiry: bolt12PaymentPathLifetime,
+			BlocksUntilExpiry: boat12PaymentPathLifetime,
 			MinNumHops:        restrictions.NumHops,
 
-			// The dummy-hop policy matches the one of BOLT 11
+			// The dummy-hop policy matches the one of BOAT 11
 			// AddInvoice. The router uses it only for a path
 			// without real hops, and then sets the max HTLC to
 			// the average capacity of our own channels.
@@ -6744,9 +6744,9 @@ func (s *server) BuildPaymentPaths(ctx context.Context, amountMsat uint64,
 		return nil, err
 	}
 
-	result := &bolt12handler.PaymentPathResult{
+	result := &boat12handler.PaymentPathResult{
 		Paths:    make([]lnwire.BlindedPath, len(paths)),
-		PayInfos: make([]bolt12.BlindedPayInfo, len(paths)),
+		PayInfos: make([]boat12.BlindedPayInfo, len(paths)),
 	}
 
 	for i, p := range paths {
@@ -6772,7 +6772,7 @@ func (s *server) BuildPaymentPaths(ctx context.Context, amountMsat uint64,
 			BlindingPoint:    p.FirstEphemeralBlindingPoint,
 			Hops:             hops,
 		}
-		result.PayInfos[i] = bolt12.BlindedPayInfo{
+		result.PayInfos[i] = boat12.BlindedPayInfo{
 			FeeBaseMsat:               p.FeeBaseMsat,
 			FeeProportionalMillionths: p.FeeRate,
 			CltvExpiryDelta:           p.CltvExpiryDelta,

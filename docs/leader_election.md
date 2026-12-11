@@ -1,6 +1,6 @@
 # Increasing ANT reliability by clustering
 
-Normally ANT nodes use the embedded bbolt database to store all important states.
+Normally ANT nodes use the embedded bboat database to store all important states.
 This method of running has been proven to work well in a variety of environments,
 from mobile clients to large nodes serving hundreds of channels. With scale however
 it is desirable to be able to replicate ANT's state to quickly and reliably move nodes,

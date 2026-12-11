@@ -4737,7 +4737,7 @@ func (l *channelLink) processRemoteRevokeAndAck(ctx context.Context,
 // processRemoteUpdateFee takes an `UpdateFee` msg sent from the remote and
 // processes it.
 func (l *channelLink) processRemoteUpdateFee(msg *lnwire.UpdateFee) error {
-	// BOLT 2 only permits the channel initiator to send fee updates.
+	// BOAT 2 only permits the channel initiator to send fee updates.
 	// Validate the sender's role before applying message-specific
 	// calculations.
 	if l.channel.IsInitiator() {

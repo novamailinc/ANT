@@ -454,43 +454,43 @@ type Invoice struct {
 	// Accepted state or be settled right away.
 	HodlInvoice bool
 
-	// IsBolt12 indicates whether this invoice was created via the
-	// BOLT 12 offer/invoice-request protocol.
-	IsBolt12 bool
+	// IsBoat12 indicates whether this invoice was created via the
+	// BOAT 12 offer/invoice-request protocol.
+	IsBoat12 bool
 
 	// OfferID is the database primary key of the offer that spawned
-	// this invoice. It is None for BOLT 11 invoices and BOLT 12 invoices
+	// this invoice. It is None for BOAT 11 invoices and BOAT 12 invoices
 	// not tied to an offer. The caller sets it from the offer that the
-	// offer hash in Bolt12Envelope names. The store does not check this.
+	// offer hash in Boat12Envelope names. The store does not check this.
 	OfferID fn.Option[int64]
 
-	// Bolt12Envelope is the invoice envelope that the payment of a BOLT 12
-	// invoice carried. It is the authoritative source of the BOLT 12
-	// order data. The store writes it and refuses a BOLT 12 invoice
-	// without it. It is nil for BOLT 11.
-	Bolt12Envelope []byte
+	// Boat12Envelope is the invoice envelope that the payment of a BOAT 12
+	// invoice carried. It is the authoritative source of the BOAT 12
+	// order data. The store writes it and refuses a BOAT 12 invoice
+	// without it. It is nil for BOAT 11.
+	Boat12Envelope []byte
 
 	// OfferHash is the 32-byte SHA256 hash of the TLV-encoded offer. It
 	// is the external identifier in RPC responses. The store decodes it
-	// from Bolt12Envelope on read. It is nil for an invoice that answers
+	// from Boat12Envelope on read. It is nil for an invoice that answers
 	// no offer.
 	OfferHash []byte
 
 	// InvreqPayerID is the 33-byte compressed pubkey from the
 	// invreq_payer_id TLV (type 88) in the invoice request. The store
-	// decodes it from Bolt12Envelope on read. Nil for BOLT 11.
+	// decodes it from Boat12Envelope on read. Nil for BOAT 11.
 	InvreqPayerID []byte
 
 	// InvreqQuantity is the number of items requested by the payer
 	// (invreq_quantity, TLV type 86). The store decodes it from
-	// Bolt12Envelope on read. Zero when the request has no
-	// invreq_quantity, and for BOLT 11.
+	// Boat12Envelope on read. Zero when the request has no
+	// invreq_quantity, and for BOAT 11.
 	InvreqQuantity uint64
 
 	// InvreqPayerNote is the invreq_payer_note of the invoice request
 	// (TLV type 89), cut to its first 64 bytes. The store decodes it from
-	// Bolt12Envelope on read. Nil when the request has no note, and for
-	// BOLT 11.
+	// Boat12Envelope on read. Nil when the request has no note, and for
+	// BOAT 11.
 	InvreqPayerNote []byte
 }
 
@@ -549,9 +549,9 @@ func (i *Invoice) IsKeysend() bool {
 	// TODO(positiveblue): look for a more reliable way to tests if
 	// an invoice is keysend.
 	//
-	// A settled BOLT 12 invoice also has no payment request, because the
+	// A settled BOAT 12 invoice also has no payment request, because the
 	// signed lni1... string is not kept after it is sent to the payer.
-	return len(i.PaymentRequest) == 0 && !i.IsAMP() && !i.IsBolt12
+	return len(i.PaymentRequest) == 0 && !i.IsAMP() && !i.IsBoat12
 }
 
 // IsAMP returns true if the invoice is an AMP invoice.
@@ -571,7 +571,7 @@ func (i *Invoice) IsBlinded() bool {
 		return false
 	}
 
-	return i.Terms.Features.IsSet(lnwire.Bolt11BlindedPathsRequired)
+	return i.Terms.Features.IsSet(lnwire.Boat11BlindedPathsRequired)
 }
 
 // HtlcState defines the states an htlc paying to an invoice can be in.
@@ -927,9 +927,9 @@ func ValidateInvoice(i *Invoice, paymentHash lntypes.Hash) error {
 		return errors.New("this invoice must have a preimage")
 	}
 
-	// Only a BOLT 12 invoice gets its row when its HTLC set completes, so
+	// Only a BOAT 12 invoice gets its row when its HTLC set completes, so
 	// only such an invoice can have HTLCs when it is added.
-	if len(i.Htlcs) > 0 && !i.IsBolt12 {
+	if len(i.Htlcs) > 0 && !i.IsBoat12 {
 		return ErrInvoiceHasHtlcs
 	}
 
@@ -980,9 +980,9 @@ func CopyInvoice(src *Invoice) (*Invoice, error) {
 		AMPState:    make(map[SetID]InvoiceStateAMP),
 		HodlInvoice: src.HodlInvoice,
 
-		IsBolt12:        src.IsBolt12,
+		IsBoat12:        src.IsBoat12,
 		OfferID:         src.OfferID,
-		Bolt12Envelope:  bytes.Clone(src.Bolt12Envelope),
+		Boat12Envelope:  bytes.Clone(src.Boat12Envelope),
 		OfferHash:       bytes.Clone(src.OfferHash),
 		InvreqPayerID:   bytes.Clone(src.InvreqPayerID),
 		InvreqQuantity:  src.InvreqQuantity,

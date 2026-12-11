@@ -17,7 +17,7 @@ import (
 	"github.com/btcsuite/btcd/rpcclient"
 	"github.com/btcsuite/btcd/wire/v2"
 	"github.com/btcsuite/btcwallet/chain"
-	_ "github.com/btcsuite/btcwallet/walletdb/bdb" // Required to auto-register the boltdb walletdb implementation.
+	_ "github.com/btcsuite/btcwallet/walletdb/bdb" // Required to auto-register the boatdb walletdb implementation.
 	"github.com/lightninglabs/neutrino"
 	"github.com/novamailinc/ant/blockcache"
 	"github.com/novamailinc/ant/chainntnfs"

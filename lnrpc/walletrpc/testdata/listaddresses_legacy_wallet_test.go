@@ -18,7 +18,7 @@ import (
 )
 
 // openListAddressesWallet loads the saved wallet through ant's legacy API.
-// Each adapter receives the contents of the same private bbolt snapshot.
+// Each adapter receives the contents of the same private bboat snapshot.
 //
 // TODO(yy): remove it once kvdb is deprecated.
 func openListAddressesWallet(b *testing.B,
@@ -28,15 +28,15 @@ func openListAddressesWallet(b *testing.B,
 
 	fixture := filepath.Join(fixtureDir, "kvdb", workload+".db")
 	path := copyListAddressesFixture(b, fixture, lncfg.WalletDBName)
-	boltCfg := lncfg.DefaultDB().Bolt
+	boatCfg := lncfg.DefaultDB().Boat
 
 	// The local loader owns its database. For a SQL adapter, open and
 	// seed the external database before handing it to the same loader.
 	var option btcwallet.LoaderOption
 	if backend == "kvdb" {
 		option = btcwallet.LoaderWithLocalWalletDB(
-			filepath.Dir(path), boltCfg.NoFreelistSync,
-			boltCfg.DBTimeout,
+			filepath.Dir(path), boatCfg.NoFreelistSync,
+			boatCfg.DBTimeout,
 		)
 	} else {
 		db := openLegacyListAddressesSQL(b, backend)
@@ -100,7 +100,7 @@ func openLegacyListAddressesSQL(b *testing.B, backend string) kvdb.Backend {
 	return db
 }
 
-// seedLegacyListAddressesSQL copies the closed bbolt wallet into the selected
+// seedLegacyListAddressesSQL copies the closed bboat wallet into the selected
 // SQL adapter before the RPC benchmark opens it.
 //
 // TODO(yy): remove it once kvdb is deprecated.
@@ -108,7 +108,7 @@ func seedLegacyListAddressesSQL(b *testing.B, dst kvdb.Backend, path string) {
 	b.Helper()
 
 	src, err := kvdb.Open(
-		kvdb.BoltBackendName, path, false, kvdb.DefaultDBTimeout, true,
+		kvdb.BoatBackendName, path, false, kvdb.DefaultDBTimeout, true,
 	)
 	require.NoError(b, err)
 	defer func() { require.NoError(b, src.Close()) }()

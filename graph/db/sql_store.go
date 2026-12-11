@@ -1406,7 +1406,7 @@ func (s *SQLStore) updateChanCacheBatch(v lnwire.GossipVersion,
 
 // ChanUpdatesInHorizon returns all the known channel edges which have at least
 // one edge update within the specified range for the given gossip version. For
-// v1, the range is time-based with [start, end) per BOLT 07.
+// v1, the range is time-based with [start, end) per BOAT 07.
 //
 // NOTE: This is part of the Store interface.
 func (s *SQLStore) ChanUpdatesInHorizon(ctx context.Context,

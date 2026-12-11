@@ -75,12 +75,12 @@ type Config struct {
 	// data from the invoice.
 	ParseAuxData func(message proto.Message) error
 
-	// OfferCreator is nil when the node runs without BOLT 12 offers.
+	// OfferCreator is nil when the node runs without BOAT 12 offers.
 	OfferCreator OfferCreator
 
-	// Bolt12Backend is always set because DecodeOffer needs no offer
+	// Boat12Backend is always set because DecodeOffer needs no offer
 	// store.
-	Bolt12Backend Bolt12Backend
+	Boat12Backend Boat12Backend
 
 	// UseStatusPendingSettle indicates whether the invoice RPCs should
 	// report PENDING_SETTLE and FAILED to clients that understand them.

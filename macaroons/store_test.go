@@ -22,7 +22,7 @@ var (
 	)
 )
 
-// newTestStore creates a new bolt DB in a temporary directory and then
+// newTestStore creates a new boat DB in a temporary directory and then
 // initializes a root key storage for that DB.
 func newTestStore(t *testing.T) (string, *macaroons.RootKeyStorage) {
 	tempDir := t.TempDir()
@@ -32,11 +32,11 @@ func newTestStore(t *testing.T) (string, *macaroons.RootKeyStorage) {
 	return tempDir, store
 }
 
-// openTestStore opens an existing bolt DB and then initializes a root key
+// openTestStore opens an existing boat DB and then initializes a root key
 // storage for that DB.
 func openTestStore(t *testing.T, tempDir string) *macaroons.RootKeyStorage {
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, path.Join(tempDir, "weks.db"), true,
+		kvdb.BoatBackendName, path.Join(tempDir, "weks.db"), true,
 		kvdb.DefaultDBTimeout, false,
 	)
 	require.NoError(t, err)

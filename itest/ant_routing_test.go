@@ -194,7 +194,7 @@ func testMultiHopSendToRoute(ht *lntest.HarnessTest) {
 		st := ht.Subtest(tt)
 		runMultiHopSendToRoute(st, true)
 	})
-	if *dbBackendFlag == "bbolt" {
+	if *dbBackendFlag == "bboat" {
 		ht.Run("without cache", func(tt *testing.T) {
 			st := ht.Subtest(tt)
 			runMultiHopSendToRoute(st, false)
@@ -1450,7 +1450,7 @@ func testFeeLimitAfterQueryRoutes(ht *lntest.HarnessTest) {
 	ht.SendPaymentAssertSettled(alice, sendReq)
 }
 
-// computeFee calculates the payment fee as specified in BOLT07.
+// computeFee calculates the payment fee as specified in BOAT07.
 func computeFee(baseFee, feeRate, amt lnwire.MilliSatoshi) lnwire.MilliSatoshi {
 	return baseFee + amt*feeRate/1000000
 }

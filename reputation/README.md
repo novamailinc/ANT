@@ -6,8 +6,8 @@ reputation
 [![GoDoc](https://img.shields.io/badge/godoc-reference-blue.svg)](http://godoc.org/github.com/novamailinc/ant/reputation)
 
 The reputation package implements local reputation tracking to help mitigate
-channel jamming, following the scoring recommended in [BOLT
-\#1280](https://github.com/lightning/bolts/pull/1280) (local resource
+channel jamming, following the scoring recommended in [BOAT
+\#1280](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md) (local resource
 conservation). A forwarding node uses it to build an unforgeable history of how
 each channel has behaved as an outgoing peer, so that it can later distinguish
 peers that are likely being used to jam its channels from those that are not.

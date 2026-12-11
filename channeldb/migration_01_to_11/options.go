@@ -14,7 +14,7 @@ const (
 	DefaultChannelCacheSize = 20000
 
 	// DefaultDBTimeout specifies the default timeout value when opening
-	// the bbolt database.
+	// the bboat database.
 	DefaultDBTimeout = time.Second * 60
 )
 

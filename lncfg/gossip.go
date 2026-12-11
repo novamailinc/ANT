@@ -17,7 +17,7 @@ import (
 // value used for AnnouncementConf. However the receiver should be able to
 // decide which channels to be included in its local graph, more details can be
 // found:
-// - https://github.com/lightning/bolts/pull/1215#issuecomment-2557337202
+// - BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 const minAnnouncementConf = 3
 
 //nolint:ll

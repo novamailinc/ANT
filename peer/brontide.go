@@ -1520,7 +1520,7 @@ func (p *Brontide) loadActiveChannels(chans []*chanstate.OpenChannel) (
 		// channels. Adding them here would just be extra work as we'll
 		// tear them down when creating + adding the final link.
 		//
-		// BOLT 2 requires channel_reestablish on reconnection for each
+		// BOAT 2 requires channel_reestablish on reconnection for each
 		// remembered channel. Confirmation is not a condition. Start
 		// writes this message before the write handler. The link
 		// created after confirmation must not send a second copy.
@@ -2879,14 +2879,14 @@ out:
 			// the relevant atomic variable.
 			p.lastPingPayload.Store(msg.PaddingBytes[:])
 
-			// BOLT 1 requires us to ignore pings requesting 65532
+			// BOAT 1 requires us to ignore pings requesting 65532
 			// or more pong bytes instead of replying or
 			// disconnecting.
 			if msg.NumPongBytes > lnwire.MaxPongBytes {
 				continue
 			}
 
-			// BOLT 1 requires a Pong of the requested size for
+			// BOAT 1 requires a Pong of the requested size for
 			// every Ping below the size ceiling. The request flood
 			// limiter above disconnects abusive peers first.
 			pong := lnwire.NewPong(p.cfg.PongBuf[0:msg.NumPongBytes])
@@ -4287,7 +4287,7 @@ func (p *Brontide) restartCoopClose(lnChan *lnwallet.AetherChannel) (
 	// tx exists, fall through and re-drive the close negotiation via
 	// ShutdownInfo or LocalUpfrontShutdownScript.
 	//
-	// BOLT#2 requires that we retransmit Shutdown exactly, but doing so
+	// BOAT#2 requires that we retransmit Shutdown exactly, but doing so
 	// would mean persisting the RPC-provided close script.  Instead use
 	// the LocalUpfrontShutdownScript or generate a script.
 	c := lnChan.State()

@@ -278,188 +278,188 @@
   "blockcache/blockcache_test.go": {
    "lightning": 2
   },
-  "bolt12/decode.go": {
+  "boat12/decode.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/decode_test.go": {
+  "boat12/decode_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/fuzz_test.go": {
+  "boat12/fuzz_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/helpers_test.go": {
+  "boat12/helpers_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/invoice.go": {
+  "boat12/invoice.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/invoice_error.go": {
+  "boat12/invoice_error.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/invoice_error_test.go": {
+  "boat12/invoice_error_test.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/invoice_request.go": {
+  "boat12/invoice_request.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/invoice_request_test.go": {
+  "boat12/invoice_request_test.go": {
    "github.com/novamailinc/ant": 2,
    "lightning": 1
   },
-  "bolt12/invoice_string_test.go": {
+  "boat12/invoice_string_test.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/invoice_test.go": {
+  "boat12/invoice_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/merkle.go": {
+  "boat12/merkle.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/merkle_test.go": {
+  "boat12/merkle_test.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/offer.go": {
+  "boat12/offer.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/offer_hash.go": {
+  "boat12/offer_hash.go": {
    "AETHER": 1,
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/offer_hash_test.go": {
+  "boat12/offer_hash_test.go": {
    "AETHER": 4,
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/offer_test.go": {
+  "boat12/offer_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/pure_tlv.go": {
+  "boat12/pure_tlv.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/signature.go": {
+  "boat12/signature.go": {
    "lightning": 2
   },
-  "bolt12/signature_test.go": {
+  "boat12/signature_test.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/subtypes.go": {
+  "boat12/subtypes.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12/subtypes_test.go": {
+  "boat12/subtypes_test.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/test-vectors/signature-test.json": {
+  "boat12/test-vectors/signature-test.json": {
    "lightning": 1
   },
-  "bolt12/tlv_types.go": {
+  "boat12/tlv_types.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12/validate.go": {
+  "boat12/validate.go": {
    "github.com/novamailinc/ant": 3
   },
-  "bolt12/validate_test.go": {
+  "boat12/validate_test.go": {
    "github.com/novamailinc/ant": 3
   },
-  "bolt12handler/arrival_test.go": {
+  "boat12handler/arrival_test.go": {
    "github.com/novamailinc/ant": 3
   },
-  "bolt12handler/blinded_key_test.go": {
+  "boat12handler/blinded_key_test.go": {
    "github.com/lightningnetwork": 1,
    "lightning": 2
   },
-  "bolt12handler/disabled_offer_test.go": {
+  "boat12handler/disabled_offer_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12handler/dispatcher.go": {
+  "boat12handler/dispatcher.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 3,
    "lightning": 2
   },
-  "bolt12handler/dispatcher_test.go": {
+  "boat12handler/dispatcher_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 6,
    "lightning": 2
   },
-  "bolt12handler/envelope/envelope.go": {
+  "boat12handler/envelope/envelope.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12handler/envelope/envelope_test.go": {
+  "boat12handler/envelope/envelope_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12handler/envelope_test.go": {
+  "boat12handler/envelope_test.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12handler/generate.go": {
+  "boat12handler/generate.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 9,
    "lightning": 2
   },
-  "bolt12handler/generate_test.go": {
+  "boat12handler/generate_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 9,
    "lightning": 2
   },
-  "bolt12handler/handler.go": {
+  "boat12handler/handler.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 7,
    "lightning": 2
   },
-  "bolt12handler/handler_test.go": {
+  "boat12handler/handler_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 8,
    "lightning": 2
   },
-  "bolt12handler/helpers_test.go": {
+  "boat12handler/helpers_test.go": {
    "github.com/novamailinc/ant": 5
   },
-  "bolt12handler/intro_resolver.go": {
+  "boat12handler/intro_resolver.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12handler/intro_resolver_test.go": {
+  "boat12handler/intro_resolver_test.go": {
    "github.com/novamailinc/ant": 3
   },
-  "bolt12handler/keyring_signer.go": {
+  "boat12handler/keyring_signer.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12handler/keyring_signer_test.go": {
+  "boat12handler/keyring_signer_test.go": {
    "github.com/novamailinc/ant": 3
   },
-  "bolt12handler/log.go": {
+  "boat12handler/log.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12handler/path_id.go": {
+  "boat12handler/path_id.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12handler/path_id_test.go": {
+  "boat12handler/path_id_test.go": {
    "github.com/novamailinc/ant": 2
   },
-  "bolt12handler/reconstruct.go": {
+  "boat12handler/reconstruct.go": {
    "github.com/novamailinc/ant": 9
   },
-  "bolt12handler/reconstruct_test.go": {
+  "boat12handler/reconstruct_test.go": {
    "github.com/novamailinc/ant": 9
   },
-  "bolt12handler/replier.go": {
+  "boat12handler/replier.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 5,
    "lightning": 2
   },
-  "bolt12handler/replier_route_ctx_test.go": {
+  "boat12handler/replier_route_ctx_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 1,
    "lightning": 2
   },
-  "bolt12handler/replier_test.go": {
+  "boat12handler/replier_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 5,
    "lightning": 2
   },
-  "bolt12handler/signer.go": {
+  "boat12handler/signer.go": {
    "github.com/novamailinc/ant": 1
   },
-  "bolt12handler/validate.go": {
+  "boat12handler/validate.go": {
    "github.com/novamailinc/ant": 4
   },
-  "bolt12handler/validate_test.go": {
+  "boat12handler/validate_test.go": {
    "github.com/novamailinc/ant": 3
   },
   "brontide/README.md": {
@@ -2632,13 +2632,13 @@
   "intercepted_forward.go": {
    "github.com/novamailinc/ant": 4
   },
-  "invoices/bolt12_invoice_test.go": {
+  "invoices/boat12_invoice_test.go": {
    "github.com/novamailinc/ant": 9
   },
-  "invoices/bolt12_registry_test.go": {
+  "invoices/boat12_registry_test.go": {
    "github.com/novamailinc/ant": 9
   },
-  "invoices/bolt12_sets.go": {
+  "invoices/boat12_sets.go": {
    "github.com/novamailinc/ant": 2
   },
   "invoices/final_htlc_source.go": {
@@ -2748,17 +2748,17 @@
   "itest/lnd_amp_test.go": {
    "github.com/novamailinc/ant": 8
   },
-  "itest/lnd_bolt12_offer_list_test.go": {
+  "itest/lnd_boat12_offer_list_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 8,
    "lightning": 2
   },
-  "itest/lnd_bolt12_receiver_test.go": {
+  "itest/lnd_boat12_receiver_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 11,
    "lightning": 2
   },
-  "itest/lnd_bolt12_test.go": {
+  "itest/lnd_boat12_test.go": {
    "github.com/lightningnetwork": 1,
    "github.com/novamailinc/ant": 12,
    "lightning": 2
@@ -3045,7 +3045,7 @@
   "keychain/derivation.go": {
    "AETHER": 1
   },
-  "kvdb/bolt_compact.go": {
+  "kvdb/boat_compact.go": {
    "github.com/novamailinc/ant": 1
   },
   "kvdb/etcd/stm.go": {
@@ -6263,12 +6263,12 @@
    "github.com/novamailinc/ant": 2,
    "lightning": 5
   },
-  "bolt12": {
+  "boat12": {
    "AETHER": 5,
    "github.com/novamailinc/ant": 43,
    "lightning": 4
   },
-  "bolt12handler": {
+  "boat12handler": {
    "github.com/lightningnetwork": 10,
    "github.com/novamailinc/ant": 107,
    "lightning": 20

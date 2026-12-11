@@ -12,13 +12,13 @@ import (
 func TestDBDefaultConfig(t *testing.T) {
 	defaultConfig := lncfg.DefaultDB()
 
-	require.Equal(t, lncfg.BoltBackend, defaultConfig.Backend)
+	require.Equal(t, lncfg.BoatBackend, defaultConfig.Backend)
 	require.Equal(
-		t, kvdb.DefaultBoltAutoCompactMinAge,
-		defaultConfig.Bolt.AutoCompactMinAge,
+		t, kvdb.DefaultBoatAutoCompactMinAge,
+		defaultConfig.Boat.AutoCompactMinAge,
 	)
-	require.Equal(t, kvdb.DefaultDBTimeout, defaultConfig.Bolt.DBTimeout)
+	require.Equal(t, kvdb.DefaultDBTimeout, defaultConfig.Boat.DBTimeout)
 	// Implicitly, the following fields are default to false.
-	require.False(t, defaultConfig.Bolt.AutoCompact)
-	require.True(t, defaultConfig.Bolt.NoFreelistSync)
+	require.False(t, defaultConfig.Boat.AutoCompact)
+	require.True(t, defaultConfig.Boat.NoFreelistSync)
 }

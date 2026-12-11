@@ -1,0 +1,149 @@
+Phase 1 and Phase 2 full record. Stability checks for BOAT rename work.
+Rule: do not run tests on a tree that is changing. Start Phase 1 only when no file has changed in the last 10 minutes and reports/ANT_BOAT_SPECIFICATION.md exists, or BOAT work is confirmed finished by other evidence.
+
+Check 1
+Timestamp UTC: 2026-12-11 14:21:31 UTC
+Command: find ~/workspace/ant -type f -mmin -10 | wc -l
+Result: 32 files modified in last 10 minutes
+Latest modified file: ~/workspace/ant/boat12/test-vectors/boat-signature-test.json at 2026-12-11 14:21:29 UTC, 2 seconds before check
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Local tree: 5785 files, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 2
+Timestamp UTC: 2026-12-11 14:26:48 UTC
+Command: find ~/workspace/ant -type f -mmin -10 | wc -l ; find ~/workspace/ant -type f -mmin -5 | wc -l
+Result: 10 files modified in last 10 minutes, 4 files modified in last 5 minutes
+Latest modified file: ~/workspace/ant/logs/boat_tests1.log at 2026-12-11 14:26:31 UTC, 17 seconds before check, BOAT agent is writing test logs
+Other recent files: boat12/offer_test.go and boat12/invoice_request_test.go at 14:23:13 UTC
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Local tree: 5785 files, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 3
+Timestamp UTC: 2026-12-11 14:32:07 UTC
+Command: find ~/workspace/ant -type f -mmin -10 | wc -l ; find ~/workspace/ant -type f -mmin -5 | wc -l
+Result: 6 files modified in last 10 minutes, 3 files modified in last 5 minutes
+Latest BOAT agent files: ~/workspace/ant/logs/boat_tests1.log at 2026-12-11 14:28:04 UTC, ~/workspace/ant/channeldb/README.md and ~/workspace/ant/kvdb/boat_compact.go at 14:27:58 UTC
+Note: one of the 6 files is my own stability log at 14:27:00 UTC, so BOAT agent activity is 3 files in the window plus the test log
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Local tree: 5785 files, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 4
+Timestamp UTC: 2026-12-11 14:37:24 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 3 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/logs/boat_tests1.log at 2026-12-11 14:36:43 UTC, 41 seconds before check, BOAT agent is still running tests and writing logs
+Other files in window: channeldb/README.md and kvdb/boat_compact.go at 14:27:58 UTC
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Local tree: 5785 files, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 5
+Timestamp UTC: 2026-12-11 14:42:42 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 1 BOAT agent file modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/logs/boat_tests1.log at 2026-12-11 14:39:25 UTC, about 3 minutes before check, BOAT agent is still running tests and writing logs
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Local tree: 5785 files, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 6
+Timestamp UTC: 2026-12-11 14:48:03 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 1 BOAT agent file modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/logs/boat_tests1.log at 2026-12-11 14:43:28 UTC, about 4 minutes 35 seconds before check
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+BOAT agent status, checked once at 14:48 UTC via subagent list: agent c3d38d59 still running, running 2481 seconds, last activity 52 seconds ago. BOAT work is not finished.
+Local tree: 5785 files, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 7
+Timestamp UTC: 2026-12-11 14:53:26 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 0 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/logs/boat_tests1.log at 2026-12-11 14:43:28 UTC, 9 minutes 58 seconds before check, just over 10 minutes old by the time find ran
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+BOAT agent status, checked once at 14:53 UTC via subagent list: agent c3d38d59 STILL RUNNING, running 2804 seconds, last activity 2 seconds ago. The agent is active right now, likely inside a long test run or the push step, which writes no files until it finishes.
+Local tree: 5785 files, 93M
+Decision: File mtime rule alone says stable, but the BOAT agent is still running and active, and the BOAT specification still does not exist, so the BOAT work is NOT finished. Starting Phase 1 now would risk testing a tree the BOAT agent then changes, and Phase 2 regtest ports would collide with the BOAT agent's own regtest runs. Do not start Phase 1 yet. Wait 5 minutes and recheck.
+
+Check 8
+Timestamp UTC: 2026-12-11 14:58:52 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 2 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent files: ~/workspace/ant/boat12handler/boat_pathid_gen_test.go at 2026-12-11 14:57:51 UTC, 1 minute before check, and ~/workspace/ant/logs/boat_tests1.log at 14:57:30 UTC
+Local tree: 5786 files, up from 5785, 93M
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Decision: TREE STILL CHANGING. The BOAT agent was in a long quiet test run and is now editing files again. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 9
+Timestamp UTC: 2026-12-11 15:04:04 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 5 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent files: ~/workspace/ant/logs/boat_build_ant.log at 2026-12-11 15:03:15 UTC, 49 seconds before check, ~/workspace/ant/logs/boat_lnwallet_funding.log at 15:03:07 UTC, ~/workspace/ant/logs/boat_invoices2.log at 15:03:03 UTC, ~/workspace/ant/boat12handler/path_id_test.go at 15:02:00 UTC
+Local tree: 5788 files, up from 5786, 93M
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Decision: TREE STILL CHANGING. The BOAT agent is running builds and tests right now. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 10
+Timestamp UTC: 2026-12-11 15:09:22 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 15 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent files: ~/workspace/ant/ANT_FULL_TREE_LIST.txt and several reports/ANT_DEEP_AUDIT_*.md at 2026-12-11 15:06:36 UTC, about 3 minutes before check, plus logs/ant_inventory_after_scan.log and logs/boat_build_antcli.log
+Local tree: 5789 files, up from 5788, 93M
+BOAT specification file reports/ANT_BOAT_SPECIFICATION.md: NOT FOUND
+Decision: TREE STILL CHANGING. The BOAT agent is now updating reports, inventory, and the tree list, likely nearing the end, but not finished. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 11
+Timestamp UTC: 2026-12-11 15:14:31 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 17 BOAT agent files modified in last 10 minutes, excluding my own log dir
+NEW: BOAT specification now exists. reports/ANT_BOAT_SPECIFICATION.md, 7830 bytes, written 2026-12-11 15:10:27 UTC. Also reports/ANT_BOAT_INVENTORY.md, 9606 bytes, 15:10:17 UTC, and reports/ANT_BOAT_RENAME_REPORT.md, 5975 bytes, 15:11:10 UTC. README.md also updated 15:10:27 UTC.
+Latest BOAT agent file: ~/workspace/ant/logs/boat_regtest.log at 2026-12-11 15:13:56 UTC, 35 seconds before check. The BOAT agent is now running its regtest.
+Local tree: 5793 files, up from 5789, 93M
+Decision: TREE STILL CHANGING. The BOAT reports are written but the BOAT agent is still running its regtest, and has not pushed yet. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 12
+Timestamp UTC: 2026-12-11 15:19:39 UTC
+Recovery note: the previous sleep 300 command (session proc_690bae2d16bb) was interrupted by a runtime restart with no confirmed final result. Verified: the Check 11 append DID take effect, it is in this log. The sleep itself did not complete as a command, but 5 minutes 8 seconds elapsed between Check 11 at 15:14:31 UTC and this check at 15:19:39 UTC, so the wait interval was in fact observed.
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 8 BOAT agent files modified in last 10 minutes, excluding my own log dir
+NEW: reports/ANT_BOAT_TEST_REPORT.md now exists, 4577 bytes, written 2026-12-11 15:15:05 UTC
+Latest BOAT agent files: ~/workspace/ant/logs/boat_invoices_sqlite1.log at 2026-12-11 15:18:20 UTC, about 1 minute before check, and ~/workspace/ant/logs/boat_invoices2.log at 15:16:58 UTC
+Local tree: 5795 files, up from 5793, 93M
+Decision: TREE STILL CHANGING. The BOAT agent is still running tests. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 13
+Timestamp UTC: 2026-12-11 15:24:54 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 4 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent files: ~/workspace/ant/logs/boat_invoices_sqlite2.log at 2026-12-11 15:20:59 UTC, about 4 minutes before check, and ~/workspace/ant/logs/boat_invoices_sqlite1.log at 15:20:18 UTC
+Local tree: 5796 files, up from 5795, 93M
+Decision: TREE STILL CHANGING. The BOAT agent is still running invoice tests. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 14
+Timestamp UTC: 2026-12-11 15:30:03 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 2 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent file: ~/workspace/ant/logs/boat_invoices_sqlite2.log at 2026-12-11 15:29:46 UTC, 17 seconds before check. The BOAT agent is still running invoice tests.
+Local tree: 5796 files, unchanged, 93M
+Decision: TREE STILL CHANGING. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 15
+Timestamp UTC: 2026-12-11 15:35:13 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 2 BOAT agent files modified in last 10 minutes, excluding my own log dir
+Latest BOAT agent files: ~/workspace/ant/reports/ANT_BOAT_TEST_REPORT.md updated at 2026-12-11 15:30:28 UTC, grew from 4577 to 5611 bytes, and ~/workspace/ant/logs/boat_invoices_sqlite2.log at 15:29:46 UTC
+Local tree: 5796 files, unchanged, 93M
+Decision: TREE STILL CHANGING. The BOAT agent updated its test report 5 minutes ago and may be nearing the end, but no push or package has appeared yet. Do not start Phase 1. Wait 5 minutes and recheck.
+
+Check 16
+Timestamp UTC: 2026-12-11 15:40:24 UTC
+Command: find ~/workspace/ant -type f -mmin -10 -not -path "*/phase1_phase2_full_record/*" | wc -l
+Result: 1 BOAT agent file modified in last 10 minutes, excluding my own log dir
+That file: ~/workspace/ant/reports/ANT_BOAT_TEST_REPORT.md at 2026-12-11 15:30:28 UTC, 9 minutes 56 seconds before check, borderline inside the 10 minute window
+No new files since 15:30:28 UTC. No BOAT zip package in ~/workspace/your_files yet. No new push evidence yet.
+Local tree: 5796 files, unchanged, 93M
+Decision: TREE STILL CHANGING by the strict 10 minute rule, though only borderline. The BOAT agent may be inside a long regtest run or the push step, which writes no files until it finishes. Do not start Phase 1. Wait 5 minutes and recheck.

@@ -1,0 +1,19 @@
+--- FAIL: TestMigrateLegacyAMPInvoice (0.00s)
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:271
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrateLegacyAMPInvoice
+        	Messages:   	Could not start resource
+--- FAIL: TestInvoices (0.13s)
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/invoices_test.go:240
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestInvoices
+        	Messages:   	Could not start resource
+FAIL
+FAIL	github.com/novamailinc/ant/invoices	504.010s
+FAIL

@@ -322,7 +322,7 @@ deployment with mixed-implementation drivers.
 - Pathfinding for onion messages (#10612) — used internally by ant
   but not exposed via a user-facing RPC in v0.21.0, so not
   directly testable from outside this release. Confirm via itests.
-- BOLT-12 offers / blinded-payment-route construction — separate
+- BOAT-12 offers / blinded-payment-route construction — separate
   feature, not in v0.21.0.
 - ant-as-sender of onion messages — v0.21.0 is forwarding-only
   from the operator's perspective. The `SendOnionMessage` RPC is

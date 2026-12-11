@@ -40,13 +40,13 @@ const (
 var ErrNotFinalPayload = errors.New("final hop payloads type should be >= 64")
 
 // ErrUnknownEvenType is returned when an onion message payload contains an
-// unknown even TLV type. BOLT 4 requires the whole message to be ignored in
+// unknown even TLV type. BOAT 4 requires the whole message to be ignored in
 // this case, because even types are "must understand".
 var ErrUnknownEvenType = errors.New("onion message payload contains unknown " +
 	"even tlv type")
 
 // ErrMultipleFinalHopPayloads is returned when an onion message payload for the
-// final hop contains more than one payload field (tlv type >= 64). BOLT 4
+// final hop contains more than one payload field (tlv type >= 64). BOAT 4
 // requires the message to be ignored in this case.
 var ErrMultipleFinalHopPayloads = errors.New("onion message payload contains " +
 	"more than one final hop payload field")
@@ -196,7 +196,7 @@ func (o *OnionMessagePayload) Decode(r io.Reader) (map[tlv.Type][]byte, error) {
 			continue
 		}
 
-		// BOLT 4: if the onionmsg_tlv contains unknown even types, the
+		// BOAT 4: if the onionmsg_tlv contains unknown even types, the
 		// whole message must be ignored, since even types are
 		// "must understand". This applies regardless of the type range,
 		// so we check it before skipping types outside the final hop
@@ -247,7 +247,7 @@ func (o *OnionMessagePayload) Decode(r io.Reader) (map[tlv.Type][]byte, error) {
 		)
 	}
 
-	// BOLT 4: the final node must ignore an onion message whose
+	// BOAT 4: the final node must ignore an onion message whose
 	// onionmsg_tlv contains more than one payload field (tlv type >= 64).
 	// Every entry in FinalHopTLVs is in the final hop range by
 	// construction, so its length is the number of payload fields present.

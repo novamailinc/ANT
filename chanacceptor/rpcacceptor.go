@@ -39,7 +39,7 @@ var (
 		"channel, but also includes custom error")
 
 	// errMaxHtlcTooHigh is returned if our htlc count exceeds the number
-	// hard-set by BOLT 2.
+	// hard-set by BOAT 2.
 	errMaxHtlcTooHigh = fmt.Errorf("htlc limit exceeds spec limit of: %v",
 		input.MaxHTLCNumber/2)
 
@@ -518,7 +518,7 @@ func (r *RPCAcceptor) validateAcceptorResponse(dustLimit btcutil.Amount,
 
 	channelStr := hex.EncodeToString(req.PendingChanId)
 
-	// Check that the max htlc count is within the BOLT 2 hard-limit of 483.
+	// Check that the max htlc count is within the BOAT 2 hard-limit of 483.
 	// The initiating side should fail values above this anyway, but we
 	// catch the invalid user input here.
 	if req.MaxHtlcCount > input.MaxHTLCNumber/2 {
@@ -531,7 +531,7 @@ func (r *RPCAcceptor) validateAcceptorResponse(dustLimit btcutil.Amount,
 
 	// Ensure that the reserve that has been proposed, if it is set, is at
 	// least the dust limit that was proposed by the remote peer. This is
-	// required by BOLT 2.
+	// required by BOAT 2.
 	reserveSat := btcutil.Amount(req.ReserveSat)
 	if reserveSat != 0 && reserveSat < dustLimit {
 		log.Errorf("Remote reserve: %v sat for channel: %v must be "+

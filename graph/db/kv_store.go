@@ -235,11 +235,11 @@ func NewKVStore(db kvdb.Backend, options ...StoreOptionModifier) (*KVStore,
 		chanCache:   newChannelCache(opts.ChannelCacheSize),
 	}
 	g.chanScheduler = batch.NewTimeScheduler(
-		batch.NewBoltBackend[kvdb.RwTx](db), &g.cacheMu,
+		batch.NewBoatBackend[kvdb.RwTx](db), &g.cacheMu,
 		opts.BatchCommitInterval,
 	)
 	g.nodeScheduler = batch.NewTimeScheduler(
-		batch.NewBoltBackend[kvdb.RwTx](db), nil,
+		batch.NewBoatBackend[kvdb.RwTx](db), nil,
 		opts.BatchCommitInterval,
 	)
 
@@ -2292,7 +2292,7 @@ func (c *KVStore) fetchNextChanUpdateBatch(
 		// we exceed the ending time.
 		for len(batch) < state.batchSize && indexKey != nil {
 			// If we've reached or passed the end time, break
-			// out. Per BOLT 07, the end time is exclusive.
+			// out. Per BOAT 07, the end time is exclusive.
 			if bytes.Compare(indexKey, endTimeBytes[:]) >= 0 {
 				break
 			}
@@ -2381,7 +2381,7 @@ func (c *KVStore) fetchNextChanUpdateBatch(
 
 		// If we haven't yet reached the endTimeBytes, then we still
 		// have more entries to deliver. The end time is exclusive
-		// per BOLT 07.
+		// per BOAT 07.
 		if indexKey != nil &&
 			bytes.Compare(indexKey, endTimeBytes[:]) < 0 {
 
@@ -2402,7 +2402,7 @@ func (c *KVStore) fetchNextChanUpdateBatch(
 
 // ChanUpdatesInHorizon returns all the known channel edges which have at least
 // one edge update within the specified range for the given gossip version. For
-// v1, the range is time-based with [start, end) per BOLT 07.
+// v1, the range is time-based with [start, end) per BOAT 07.
 func (c *KVStore) ChanUpdatesInHorizon(_ context.Context,
 	v lnwire.GossipVersion, r ChanUpdateRange,
 	opts ...IteratorOption) iter.Seq2[ChannelEdge, error] {
@@ -2587,7 +2587,7 @@ func (c *KVStore) fetchNextNodeBatch(
 			// Extract the timestamp from the index key (first 8
 			// bytes). Only compare timestamps, not the full key
 			// with pubkey.
-			// The end time is exclusive per BOLT 07.
+			// The end time is exclusive per BOAT 07.
 			keyTimestamp := byteOrder.Uint64(indexKey[:8])
 			endTimestamp := uint64(state.endTime.Unix())
 			if keyTimestamp >= endTimestamp {
@@ -2629,7 +2629,7 @@ func (c *KVStore) fetchNextNodeBatch(
 
 		// If we haven't yet reached the endTime, then we still
 		// have more entries to deliver. The end time is exclusive
-		// per BOLT 07.
+		// per BOAT 07.
 		if indexKey != nil {
 			keyTimestamp := byteOrder.Uint64(indexKey[:8])
 			endTimestamp := uint64(state.endTime.Unix())
@@ -2667,7 +2667,7 @@ func (c *KVStore) fetchNextNodeBatch(
 
 // NodeUpdatesInHorizon returns all the known aether nodes which have
 // updates within the passed range for the given gossip version. For v1, the
-// range is time-based with [start, end) per BOLT 07.
+// range is time-based with [start, end) per BOAT 07.
 func (c *KVStore) NodeUpdatesInHorizon(_ context.Context,
 	v lnwire.GossipVersion, r NodeUpdateRange,
 	opts ...IteratorOption) iter.Seq2[*models.Node, error] {
@@ -3934,7 +3934,7 @@ func (c *KVStore) ForEachSourceNodeChannel(_ context.Context,
 //
 // Unknown policies are passed into the callback as nil values.
 //
-// If the caller wishes to re-use an existing boltdb transaction, then it
+// If the caller wishes to re-use an existing boatdb transaction, then it
 // should be passed as the first argument.  Otherwise, the first argument should
 // be nil and a fresh transaction will be created to execute the graph
 // traversal.

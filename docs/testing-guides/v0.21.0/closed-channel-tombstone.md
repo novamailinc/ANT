@@ -17,7 +17,7 @@
 > path. Treat the v0.21.0 upgrade as one-way on sqlite/postgres if
 > you close any channels on it.
 >
-> bbolt and etcd users are unaffected — the close path on those
+> bboat and etcd users are unaffected — the close path on those
 > backends still deletes the `chanBucket` synchronously.
 
 ## What this feature does
@@ -37,7 +37,7 @@ the lifetime of the database; the authoritative closed-channel
 marker is the existing outpoint-index flip from `outpointOpen` to
 `outpointClosed`. Every reader of the open-channel bucket has been
 updated to consult the outpoint index before treating a channel as
-open. bbolt and etcd retain the synchronous one-shot close path (the
+open. bboat and etcd retain the synchronous one-shot close path (the
 cascade is cheap there).
 
 The bulk historical state is reclaimed wholesale by the upcoming
@@ -53,7 +53,7 @@ native-SQL channel-state migration in a future release.
 - A new code path (post-v0.21.0) that creates a channel whose
   outpoint is in the closed-index but whose chanBucket still has the
   old state → potential state confusion on funding-output collision.
-- bbolt/etcd path **must** keep the synchronous delete; if a future
+- bboat/etcd path **must** keep the synchronous delete; if a future
   refactor moves them onto the tombstone path, those operators lose
   the data-reclaim property silently.
 
@@ -61,7 +61,7 @@ native-SQL channel-state migration in a future release.
 
 - **ant build:** v0.21.0-beta.rc1 or newer.
 - **Two pairs of test environments:** one on `sqlite` (or `postgres`),
-  one on `bbolt`. The cross-check between them is the point.
+  one on `bboat`. The cross-check between them is the point.
 - **Tools:** `antcli`, `bitcoin-cli`, `sqlite3` (or `psql`), `jq`.
 - **A pre-0.21 ant binary** in reach for the downgrade scenario
   (S5). Only run S5 against a throwaway copy of the database — the
@@ -70,7 +70,7 @@ native-SQL channel-state migration in a future release.
 ## Setup
 
 ```bash
-# 1. Start Alice on sqlite (or postgres). Start Bob on bbolt
+# 1. Start Alice on sqlite (or postgres). Start Bob on bboat
 #    (so we can cross-check against the other backend).
 # 2. Open and confirm a channel between Alice and Bob (any commitment
 #    type). Push a handful of small payments to populate the
@@ -157,21 +157,21 @@ predicate. The point is: rows exist for the closed channel.)
 
 ---
 
-### S4: bbolt control — chanBucket IS deleted
+### S4: bboat control — chanBucket IS deleted
 
-**Goal:** Cross-check that bbolt/etcd retain the synchronous delete.
+**Goal:** Cross-check that bboat/etcd retain the synchronous delete.
 
 **Steps:**
-- Repeat S1+S3 on Bob (bbolt). Verify with the equivalent bbolt
-  introspection (e.g. `bbolt` CLI or `lndinit dump` against the
+- Repeat S1+S3 on Bob (bboat). Verify with the equivalent bboat
+  introspection (e.g. `bboat` CLI or `lndinit dump` against the
   channel.db).
 
 **Pass/Fail signal:**
-- **PASS** if on bbolt the chanBucket for the closed channel is
+- **PASS** if on bboat the chanBucket for the closed channel is
   gone (delete still happened) and `closedchannels` still records
   the close. Both backends should expose the same operator-facing
   state via RPC; only the on-disk representation differs.
-- **FAIL** if bbolt left chanBucket rows behind (the change leaked
+- **FAIL** if bboat left chanBucket rows behind (the change leaked
   to the wrong backend) or removed the closed-channel summary.
 
 ---
@@ -256,4 +256,4 @@ doesn't anymore.
 - Performance benchmarks of the close path on multi-million-state
   channels — qualitative confirmation (no stall) suffices for the
   RC.
-- bbolt-to-sqlite conversion (use `lndinit`).
+- bboat-to-sqlite conversion (use `lndinit`).

@@ -25,7 +25,7 @@ func newDecayingAverage(start time.Time,
 }
 
 // decayRateForWindow computes the per-second decay rate for the given window.
-// BOLT #1280 defines decay_rate = (1/2)^(1/(ln2 * window)); raised to elapsed
+// BOAT #1280 defines decay_rate = (1/2)^(1/(ln2 * window)); raised to elapsed
 // seconds this is e^(-elapsed/window), so the value decays to 1/e of itself
 // over a full window.
 func decayRateForWindow(window time.Duration) float64 {

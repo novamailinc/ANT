@@ -9,11 +9,11 @@ import (
 )
 
 // TestPingDecodeAllowsNoReplyPongSizes asserts that ping messages using the
-// BOLT 1 no-reply sentinel range still deserialize successfully.
+// BOAT 1 no-reply sentinel range still deserialize successfully.
 func TestPingDecodeAllowsNoReplyPongSizes(t *testing.T) {
 	t.Parallel()
 
-	// Arrange: Pick values from the BOLT 1 no-reply range. These
+	// Arrange: Pick values from the BOAT 1 no-reply range. These
 	// pings are valid on the wire and should decode successfully
 	// even though they do not require a pong response.
 	testCases := []uint16{65532, 65535}

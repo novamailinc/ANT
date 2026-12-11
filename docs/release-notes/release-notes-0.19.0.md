@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -142,8 +142,8 @@ when running ANT with an aux component injected (custom channels).
 
 * `ant` now [supports the new RBF cooperative close
   flow](https://github.com/novamailinc/ant/pull/9610). This flow is based
-  on a new protocol `option_simple_close` defined with the bolt proposal
-  [1205](https://github.com/lightning/bolts/pull/1205)
+  on a new protocol `option_simple_close` defined with the boat proposal
+  [1205](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
   Unlike the old flow, this version now uses RBF to enable either side to
   increase their fee rate using their _own_ channel funds.
   This replaces the old "negotiation" logic that could fail, with a version
@@ -171,7 +171,7 @@ when running ANT with an aux component injected (custom channels).
   - Taproot asset channels
 
 * [Support](https://github.com/novamailinc/ant/pull/8390) for 
-  [experimental endorsement](https://github.com/lightning/blips/pull/27) 
+  [experimental endorsement](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md) 
   signal relay was added. This signal has *no impact* on routing, and
   is deployed experimentally to assist ongoing channel jamming research.
 
@@ -246,7 +246,7 @@ when running ANT with an aux component injected (custom channels).
 
 * [Enhance](https://github.com/novamailinc/ant/pull/9390) the
   `antcli listchannels` and `antcli closedchannels` output by adding the human
-  readable short channel id and the channel id defined in BOLT02. Moreover
+  readable short channel id and the channel id defined in BOAT02. Moreover
   change the misnomer of `chan_id` which was describing the short channel
   id to `scid` to represent what it really is.
 
@@ -445,7 +445,7 @@ The underlying functionality between those two options remain the same.
   field names. The field previously named `chan_id` (which actually contained
   the short channel ID) has been renamed to `scid` to correctly represent its
   content. The `chan_id` field now contains the actual channel ID as defined
-  in BOLT02. This is a breaking change for any automation scripts that parse
+  in BOAT02. This is a breaking change for any automation scripts that parse
   the `chan_id` field from the command output. Please update your scripts to
   use the new `scid` field name if you were previously using the 
   short channel ID value. For more details, see 
@@ -491,7 +491,7 @@ the on going rate we'll permit.
 | [`routerrpc.TrackPaymentV2`](https://aether.engineering/api-docs/api/ant/router/track-payment-v2/) | ✅ | `GET` | `/v2/router/track/{payment_hash}` |
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * Add new [lnwire](https://github.com/novamailinc/ant/pull/8044) messages
   for the Gossip 1.75 protocol.

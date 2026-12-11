@@ -673,7 +673,7 @@ func validateShutdownScript(upfrontScript, peerScript lnwire.DeliveryAddress,
 	}
 
 	// If an upfront shutdown script was provided, disconnect from the peer, as
-	// per BOLT 2, and return an error.
+	// per BOAT 2, and return an error.
 	if !bytes.Equal(upfrontScript, peerScript) {
 		chancloserLog.Warnf("peer's script: %x does not match upfront "+
 			"shutdown script: %x", peerScript, upfrontScript)

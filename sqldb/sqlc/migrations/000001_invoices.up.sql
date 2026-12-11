@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS invoices (
     amount_msat BIGINT NOT NULL, 
 
     -- Delta to use for the time-lock of the CLTV extended to the final hop.
-    -- BOLT12 invoices will have this field set to NULL.
+    -- BOAT12 invoices will have this field set to NULL.
     cltv_delta INTEGER,
 
     -- The time before this invoice expiries, in seconds.
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS invoices (
 
     -- A randomly generated value include in the MPP record by the sender to 
     -- prevent probing of the receiver.
-    -- This field corresponds to the `payment_secret` specified in BOLT 11.
+    -- This field corresponds to the `payment_secret` specified in BOAT 11.
     payment_addr BLOB UNIQUE,
 
     -- The encoded payment request for this invoice. Some invoice types may 
@@ -148,7 +148,7 @@ CREATE INDEX IF NOT EXISTS invoice_htlc_invoice_id_idx ON invoice_htlcs(invoice_
 -- accompanied an htlc.
 CREATE TABLE IF NOT EXISTS invoice_htlc_custom_records (
     -- The custom type identifier for this record.
-    -- The range of values for custom records key is defined in BOLT 01.
+    -- The range of values for custom records key is defined in BOAT 01.
     key BIGINT NOT NULL,
 
     -- The custom value for this record.

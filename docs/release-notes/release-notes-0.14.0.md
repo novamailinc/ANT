@@ -63,16 +63,16 @@ for more information.
 
 This release adds [support for Postgres as a database
 backend](https://github.com/novamailinc/ant/pull/5366) to ant. Postgres
-has several advantages over the default bbolt backend:
+has several advantages over the default bboat backend:
 * Better handling of large data sets.
 * On-the-fly database compaction (auto vacuum).
 * Database replication.
-* Inspect data while ant is running (bbolt opens the database exclusively).
+* Inspect data while ant is running (bboat opens the database exclusively).
 * Usage of industry-standard tools to manage the stored data, get performance
   metrics, etc.
 
 Furthermore, the SQL platform opens up possibilities to improve ant's
-performance in the future. Bbolt's single-writer model is a severe performance
+performance in the future. Bboat's single-writer model is a severe performance
 bottleneck, whereas Postgres offers a variety of locking models. Additionally,
 structured tables reduce the need for custom serialization/deserialization code
 in `ant`, saving developer time and limiting the potential for bugs.
@@ -93,7 +93,7 @@ removes zombie channels from the graph, reducing the number of channels that
 need to be kept in memory.
 
 There is a [fallback option](https://github.com/novamailinc/ant/pull/5840)
-`db.no-graph-cache=true` that can be used when running a Bolt (`bbolt`) based
+`db.no-graph-cache=true` that can be used when running a Boat (`bboat`) based
 database backend. Using the database for path finding is considerably slower
 than using the in-memory graph cache but uses less RAM. The fallback option is
 not available for `etcd` or Postgres database backends because of the way they
@@ -348,7 +348,7 @@ messages directly. There is no routing/path finding involved.
 
 ## Misc
 
-* The direct use of certain syscalls in packages such as `bbolt` or `ant`'s own
+* The direct use of certain syscalls in packages such as `bboat` or `ant`'s own
   `healthcheck` package made it impossible to import `ant` code as a library
   into projects that are compiled to WASM binaries. [That problem was fixed by
   guarding those syscalls with build tags](https://github.com/novamailinc/ant/pull/5526).

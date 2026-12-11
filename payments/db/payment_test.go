@@ -93,7 +93,7 @@ var (
 			{
 				// Final hop must have AmtToForward,
 				// OutgoingTimeLock, and TotalAmtMsat per
-				// BOLT spec. We use the correct values here
+				// BOAT spec. We use the correct values here
 				// although it is not tested in this test.
 				PubKeyBytes:      vertex,
 				EncryptedData:    []byte{2, 2, 2},

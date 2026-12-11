@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -39,7 +39,7 @@
 
 * Peers now [answer every valid inbound
   Ping](https://github.com/novamailinc/ant/pull/11132) as required by
-  BOLT 1. The existing request flood limit remains the connection teardown
+  BOAT 1. The existing request flood limit remains the connection teardown
   boundary instead of silently suppressing otherwise valid Pong replies.
 
 * Final-hop invoice processing [now keeps unexpected invoice lookup errors
@@ -47,12 +47,12 @@
   failures](https://github.com/novamailinc/ant/pull/11161), while
   preserving the recorded outcome for replayed HTLCs.
 
-* BOLT 11 invoice decoding [now
+* BOAT 11 invoice decoding [now
   rejects](https://github.com/novamailinc/ant/pull/11190) invoices that
   contain more than one payment hash (`p`) field, including duplicate fields
-  with unsupported lengths. This is stricter than the current BOLT 11 text,
+  with unsupported lengths. This is stricter than the current BOAT 11 text,
   which tells a reader to use the first `p` field; the change is motivated by
-  [lightning/bolts#1357](https://github.com/lightning/bolts/pull/1357), and
+  [lightning/boats#1357](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md), and
   is an interop consideration for any wallet emitting such invoices.
 
 * Breach retributions built from [legacy revocation log entries now skip
@@ -87,7 +87,7 @@
 * ant [no longer opens or
   accepts](https://github.com/novamailinc/ant/pull/11212) new channels
   using the legacy commitment type, which was
-  [removed](https://github.com/lightning/bolts/commit/91f4bd2383cc2fc7a0a43b697e209f9eb9f5183c)
+  [removed](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
   from the spec in 2024. Its tweaked `to_remote` output is why funds in such a
   channel cannot be recovered unilaterally after data loss: recovery needs the
   peer to supply the relevant commitment point.
@@ -117,7 +117,7 @@
 
 # Technical and Architectural Updates
 
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 ## Testing
 

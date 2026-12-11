@@ -225,7 +225,7 @@ generator).
 - **Useful log lines:** `reorg`, `close confirmation`, `cltv_expiry`,
   `blocks_til`.
 - **State to query:** `pendingchannels`, `closedchannels`,
-  `decodepayreq <bolt11>` to inspect a captured invoice's delta.
+  `decodepayreq <boat11>` to inspect a captured invoice's delta.
 - **Scaling math regression:** if S1/S2/S3 don't show monotonically
   increasing conf counts, dump the capacity-to-conf mapping from
   the daemon's log at close time and cross-check against #10331.

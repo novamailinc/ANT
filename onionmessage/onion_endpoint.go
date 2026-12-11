@@ -41,7 +41,7 @@ type OnionMessageUpdate struct {
 
 	// Delivered is true when this node is the final hop of the message.
 	// For a forwarded message, CustomRecords and ReplyPath come from the
-	// payload of this hop, and BOLT 4 tells a forwarding node to ignore
+	// payload of this hop, and BOAT 4 tells a forwarding node to ignore
 	// them.
 	Delivered bool
 }

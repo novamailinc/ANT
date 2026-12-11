@@ -64,7 +64,7 @@ func TestReservationAuxChanStatePopulatesNegotiatedConfigs(t *testing.T) {
 // TestValidateInitialBalances checks the two conditions that fail a channel
 // whose initial commitment leaves neither side able to spend.
 //
-// The first is the BOLT#02 MUST: both initial outputs at or below the single
+// The first is the BOAT#02 MUST: both initial outputs at or below the single
 // channel_reserve_satoshis the initiator named in open_channel, which is the
 // reserve the initiator requires of us. The second is the usability check:
 // each output at or below the reserve its own side must maintain. The
@@ -162,7 +162,7 @@ func TestValidateInitialBalances(t *testing.T) {
 			// 5000 and the initiator's balance is 8000,
 			// so they can still spend, but both outputs
 			// are at or below the initiator's 10000
-			// reserve, so BOLT#02 requires us to fail the
+			// reserve, so BOAT#02 requires us to fail the
 			// channel.
 			//
 			// This case exists to pin that behaviour. A
@@ -355,7 +355,7 @@ func TestValidateInitialBalancesUnionIsAdditive(t *testing.T) {
 
 					err := res.validateInitialBalances()
 
-					// What the BOLT-02 comparison on its
+					// What the BOAT-02 comparison on its
 					// own would have done, computed here
 					// rather than read from the code under
 					// test.

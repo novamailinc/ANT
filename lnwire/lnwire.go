@@ -52,23 +52,23 @@ const (
 	dnsAddrOverhead = 3
 )
 
-// ValidBoltText reports whether data is valid UTF-8 text per the BOLT 1
+// ValidBoatText reports whether data is valid UTF-8 text per the BOAT 1
 // reader requirements: it contains no character from the Cc, Cf, Cs or Co
 // general categories, and neither the line separator U+2028 nor the
 // paragraph separator U+2029. Unassigned code points (Cn) are tolerated so
 // strings using characters from Unicode versions newer than Go's tables
 // keep working.
-func ValidBoltText(data []byte) bool {
-	return ValidateBoltText(data) == nil
+func ValidBoatText(data []byte) bool {
+	return ValidateBoatText(data) == nil
 }
 
-// ErrInvalidBoltTextUTF8 indicates malformed UTF-8 in a BOLT text field.
-var ErrInvalidBoltTextUTF8 = errors.New("invalid UTF-8")
+// ErrInvalidBoatTextUTF8 indicates malformed UTF-8 in a BOAT text field.
+var ErrInvalidBoatTextUTF8 = errors.New("invalid UTF-8")
 
-// ValidateBoltText checks the BOLT 1 reader rules and identifies invalid text.
-func ValidateBoltText(data []byte) error {
+// ValidateBoatText checks the BOAT 1 reader rules and identifies invalid text.
+func ValidateBoatText(data []byte) error {
 	if !utf8.Valid(data) {
-		return ErrInvalidBoltTextUTF8
+		return ErrInvalidBoatTextUTF8
 	}
 
 	for _, r := range string(data) {
@@ -84,22 +84,22 @@ func ValidateBoltText(data []byte) error {
 	return nil
 }
 
-// ValidBoltTextForWrite validates locally authored BOLT 1 text. Writers
+// ValidBoatTextForWrite validates locally authored BOAT 1 text. Writers
 // must exclude unassigned code points as well as the categories readers
 // reject.
-func ValidBoltTextForWrite(data []byte) bool {
-	return ValidateBoltTextForWrite(data) == nil
+func ValidBoatTextForWrite(data []byte) bool {
+	return ValidateBoatTextForWrite(data) == nil
 }
 
-// ValidateBoltTextForWrite checks the BOLT 1 writer rules and identifies
+// ValidateBoatTextForWrite checks the BOAT 1 writer rules and identifies
 // invalid text.
-func ValidateBoltTextForWrite(data []byte) error {
+func ValidateBoatTextForWrite(data []byte) error {
 	if !utf8.Valid(data) {
-		return ErrInvalidBoltTextUTF8
+		return ErrInvalidBoatTextUTF8
 	}
 
 	for _, r := range string(data) {
-		// These are the assigned categories outside C*. For Z, BOLT 1
+		// These are the assigned categories outside C*. For Z, BOAT 1
 		// allows space separators only.
 		if !unicode.In(r, unicode.L, unicode.M, unicode.N, unicode.P,
 			unicode.S, unicode.Zs) {
@@ -115,7 +115,7 @@ func ValidateBoltTextForWrite(data []byte) error {
 // fixed-width field's trailing NUL padding. Embedded NUL is not padding and
 // remains invalid.
 func validateNodeAlias(alias []byte) error {
-	if err := ValidateBoltText(bytes.TrimRight(alias, "\x00")); err != nil {
+	if err := ValidateBoatText(bytes.TrimRight(alias, "\x00")); err != nil {
 		return &ErrInvalidNodeAlias{cause: err}
 	}
 
@@ -902,7 +902,7 @@ func ReadElements(r io.Reader, elements ...interface{}) error {
 }
 
 // ReadAddress attempts to read a single address descriptor (as defined in
-// Bolt 7) from the passed io.Reader. The total length of the address section
+// Boat 7) from the passed io.Reader. The total length of the address section
 // (in bytes) must be provided so that we can ensure we don't read beyond the
 // end of the address section. The number of bytes read from the reader and the
 // parsed net.Addr are returned.

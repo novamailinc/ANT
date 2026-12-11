@@ -94,18 +94,18 @@ var (
 		"invoice with payment hash already exists",
 	)
 
-	// ErrBolt12NoEnvelope is returned when a BOLT 12 invoice without an
+	// ErrBoat12NoEnvelope is returned when a BOAT 12 invoice without an
 	// invoice envelope is added.
-	ErrBolt12NoEnvelope = errors.New("BOLT 12 invoice has no envelope")
+	ErrBoat12NoEnvelope = errors.New("BOAT 12 invoice has no envelope")
 
-	// ErrBolt12BadEnvelope is returned when the invoice envelope of a
-	// BOLT 12 invoice does not decode.
-	ErrBolt12BadEnvelope = errors.New("BOLT 12 invoice envelope does " +
+	// ErrBoat12BadEnvelope is returned when the invoice envelope of a
+	// BOAT 12 invoice does not decode.
+	ErrBoat12BadEnvelope = errors.New("BOAT 12 invoice envelope does " +
 		"not decode")
 
-	// ErrBolt12AMP is returned when an invoice is both a BOLT 12 and an
+	// ErrBoat12AMP is returned when an invoice is both a BOAT 12 and an
 	// AMP invoice.
-	ErrBolt12AMP = errors.New("a BOLT 12 invoice cannot be an AMP " +
+	ErrBoat12AMP = errors.New("a BOAT 12 invoice cannot be an AMP " +
 		"invoice")
 
 	// ErrDuplicatePayAddr is returned when an invoice with the target

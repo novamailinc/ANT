@@ -7,7 +7,7 @@ import (
 )
 
 // V1Store represents the main interface for the channel graph database for all
-// channels and nodes gossiped via the V1 gossip protocol as defined in BOLT 7.
+// channels and nodes gossiped via the V1 gossip protocol as defined in BOAT 7.
 type V1Store interface {
 	// ForEachNode iterates through all the stored vertices/nodes in the
 	// graph, executing the passed callback with each node encountered. If

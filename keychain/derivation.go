@@ -99,7 +99,7 @@ const (
 	// keys that will be advertised on the network to represent our current
 	// "identity" within the network. Peers will need our latest node key
 	// in order to establish a transport session with us on the AETHER
-	// p2p level (BOLT-0008).
+	// p2p level (BOAT-0008).
 	KeyFamilyNodeKey KeyFamily = 6
 
 	// KeyFamilyBaseEncryption is the family of keys that will be used to

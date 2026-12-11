@@ -70,22 +70,22 @@ service Invoices {
         returns (stream HtlcModifyRequest);
 
     /* antcli: `createoffer`
-    CreateOffer creates a new BOLT 12 offer. The offer is persisted in the
+    CreateOffer creates a new BOAT 12 offer. The offer is persisted in the
     offer store and the encoded offer string (lno1...) is returned. The node
-    must run with --protocol.bolt12-offers.
+    must run with --protocol.boat12-offers.
     */
     rpc CreateOffer (CreateOfferRequest) returns (CreateOfferResponse);
 
     /* antcli: `decodeoffer`
-    DecodeOffer takes a bech32-encoded BOLT 12 offer string (lno1...) and
+    DecodeOffer takes a bech32-encoded BOAT 12 offer string (lno1...) and
     returns the decoded fields. This is a stateless utility analogous to
-    DecodePayReq for BOLT 11. It needs no offer store.
+    DecodePayReq for BOAT 11. It needs no offer store.
     */
     rpc DecodeOffer (DecodeOfferRequest) returns (DecodeOfferResponse);
 
     /* antcli: `listoffers`
     ListOffers returns the offers of this node in creation order. The node
-    must run with --protocol.bolt12-offers.
+    must run with --protocol.boat12-offers.
     */
     rpc ListOffers (ListOffersRequest) returns (ListOffersResponse);
 
@@ -93,14 +93,14 @@ service Invoices {
     DisableOffer disables an offer of this node. A disabled offer takes no
     new invoice requests and no new payments. It also takes no payments for
     the invoices it already issued. Disabling a disabled offer succeeds. The
-    node must run with --protocol.bolt12-offers.
+    node must run with --protocol.boat12-offers.
     */
     rpc DisableOffer (DisableOfferRequest) returns (DisableOfferResponse);
 
     /* antcli: `enableoffer`
     EnableOffer enables an offer of this node again. An enabled offer takes
     new invoice requests and new payments. Enabling an enabled offer
-    succeeds. The node must run with --protocol.bolt12-offers.
+    succeeds. The node must run with --protocol.boat12-offers.
     */
     rpc EnableOffer (EnableOfferRequest) returns (EnableOfferResponse);
 }
@@ -183,7 +183,7 @@ message AddHoldInvoiceResp {
 
     /*
     The payment address of the generated invoice. This is also called
-    the payment secret in specifications (e.g. BOLT 11). This value should
+    the payment secret in specifications (e.g. BOAT 11). This value should
     be used in all payments for this invoice as we require it for end to end
     security.
     */

@@ -52,7 +52,7 @@ func (p *PrivateEdge) EdgePolicy() *models.CachedEdgePolicy {
 	return p.policy
 }
 
-// IntermediatePayloadSize returns the sphinx payload size defined in BOLT04 if
+// IntermediatePayloadSize returns the sphinx payload size defined in BOAT04 if
 // this edge were to be included in a route.
 func (p *PrivateEdge) IntermediatePayloadSize(amount lnwire.MilliSatoshi,
 	expiry uint32, channelID uint64) uint64 {
@@ -115,7 +115,7 @@ func (b *BlindedEdge) EdgePolicy() *models.CachedEdgePolicy {
 	return b.policy
 }
 
-// IntermediatePayloadSize returns the sphinx payload size defined in BOLT04 if
+// IntermediatePayloadSize returns the sphinx payload size defined in BOAT04 if
 // this edge were to be included in a route.
 func (b *BlindedEdge) IntermediatePayloadSize(_ lnwire.MilliSatoshi, _ uint32,
 	_ uint64) uint64 {

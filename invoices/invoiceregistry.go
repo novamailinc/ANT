@@ -89,10 +89,10 @@ type RegistryConfig struct {
 	// uses DefaultSettleReconcileInterval, and idle passes skip scans.
 	SettleReconcileInterval time.Duration
 
-	// Bolt12Reconstructor rebuilds BOLT 12 invoices from the invoice
+	// Boat12Reconstructor rebuilds BOAT 12 invoices from the invoice
 	// envelopes of their HTLCs. When nil, the registry rebuilds no
 	// invoice.
-	Bolt12Reconstructor Bolt12Reconstructor
+	Boat12Reconstructor Boat12Reconstructor
 }
 
 // htlcReleaseEvent describes an htlc auto-release event. It is used to release
@@ -172,19 +172,19 @@ type InvoiceRegistry struct {
 	// The registry lock protects it through preimage release/finalization.
 	pendingSettles map[CircuitKey]lntypes.Hash
 
-	// bolt12SetsMtx protects bolt12Sets. The registry lock does not
+	// boat12SetsMtx protects boat12Sets. The registry lock does not
 	// protect the map, because the HTLC timer of the event loop cancels
 	// HTLCs of a memory set without that lock. A caller that takes both
 	// takes the registry lock first. Nothing sends an invoice event while
 	// it holds this mutex, because the event loop can wait for it.
-	bolt12SetsMtx sync.Mutex
+	boat12SetsMtx sync.Mutex
 
-	// bolt12Sets maps the payment hash of a rebuilt BOLT 12 invoice
+	// boat12Sets maps the payment hash of a rebuilt BOAT 12 invoice
 	// without a row to that invoice and its HTLC set. An entry is never
 	// changed, only replaced. A payment hash never has both an invoice
 	// row and a memory set, because the entry is deleted in the same step
 	// that writes the row.
-	bolt12Sets map[lntypes.Hash]*Invoice
+	boat12Sets map[lntypes.Hash]*Invoice
 
 	wg   sync.WaitGroup
 	quit chan struct{}
@@ -212,7 +212,7 @@ func NewRegistry(idb InvoiceDB, expiryWatcher *InvoiceExpiryWatcher,
 		),
 		cfg:                 cfg,
 		htlcAutoReleaseChan: make(chan *htlcReleaseEvent),
-		bolt12Sets:          make(map[lntypes.Hash]*Invoice),
+		boat12Sets:          make(map[lntypes.Hash]*Invoice),
 		expiryWatcher:       expiryWatcher,
 		pendingSettles:      make(map[CircuitKey]lntypes.Hash),
 		quit:                make(chan struct{}),
@@ -792,8 +792,8 @@ func (i *InvoiceRegistry) cancelSingleHtlc(invoiceRef InvoiceRef,
 		// A memory set is deleted when its last HTLC is canceled, and
 		// the payer can start a new set for the same hash. The timer
 		// of an HTLC of the old set then does not find its HTLC here.
-		if !ok && invoice.IsBolt12 {
-			log.Debugf("CancelSingleHtlc: htlc %v not in BOLT 12 "+
+		if !ok && invoice.IsBoat12 {
+			log.Debugf("CancelSingleHtlc: htlc %v not in BOAT 12 "+
 				"set %v", key, invoiceRef)
 
 			return nil, nil
@@ -1211,7 +1211,7 @@ func (i *InvoiceRegistry) notifyExitHopHtlcLocked(
 	// Look up the current invoice state to detect replays and provide
 	// existing HTLCs to the interceptor.
 	// inMemory is true when the invoice has no row and comes from the
-	// memory set of a BOLT 12 HTLC set that is not complete. The error is
+	// memory set of a BOAT 12 HTLC set that is not complete. The error is
 	// then nil.
 	existingInvoice, inMemory, err := i.lookupInvoice(
 		context.Background(), invoiceRef,
@@ -1226,13 +1226,13 @@ func (i *InvoiceRegistry) notifyExitHopHtlcLocked(
 	// Its rebuild could refuse an HTLC that the set already counts.
 	case inMemory && held:
 
-	case (inMemory || isInvoiceNotFound(err)) && i.rebuildsBolt12(ctx):
+	case (inMemory || isInvoiceNotFound(err)) && i.rebuildsBoat12(ctx):
 		// Each HTLC of a set runs the rebuild, so each HTLC passes
 		// the checks of the envelope, the expiry and the offer.
 		var rErr error
-		rebuilt, rErr = i.rebuildBolt12Invoice(ctx)
+		rebuilt, rErr = i.rebuildBoat12Invoice(ctx)
 		if rErr != nil {
-			log.Debugf("BOLT 12 reconstruction failed for "+
+			log.Debugf("BOAT 12 reconstruction failed for "+
 				"hash=%v: %v", ctx.hash, rErr)
 
 			return ctx.failRes(ResultInvoiceNotFound), nil, nil
@@ -1245,7 +1245,7 @@ func (i *InvoiceRegistry) notifyExitHopHtlcLocked(
 	// Only an HTLC with an envelope that rebuilds can join a memory set.
 	case inMemory:
 		log.Debugf("HTLC without invoice envelope or path id for "+
-			"BOLT 12 set hash=%v, failing htlc", ctx.hash)
+			"BOAT 12 set hash=%v, failing htlc", ctx.hash)
 
 		return ctx.failRes(ResultInvoiceNotFound), nil, nil
 
@@ -1343,7 +1343,7 @@ func (i *InvoiceRegistry) notifyExitHopHtlcLocked(
 				}
 
 				// Pack `ExternalValidationFailed` in
-				// `FailIncorrectDetails`. BOLT 04 defines the
+				// `FailIncorrectDetails`. BOAT 04 defines the
 				// codes but allows arbitrary text. Return a
 				// custom message.
 				resolution = NewFailResolution(
@@ -1756,7 +1756,7 @@ func (i *InvoiceRegistry) cancelInvoiceImpl(ctx context.Context,
 	i.notifyClients(payHash, invoice, nil)
 
 	// Attempt to also delete the invoice if requested through the registry
-	// config. A BOLT 12 invoice keeps its canceled row.
+	// config. A BOAT 12 invoice keeps its canceled row.
 	if i.cfg.GcCanceledInvoicesOnTheFly &&
 		CheckCanceledDelete(invoice) == nil {
 

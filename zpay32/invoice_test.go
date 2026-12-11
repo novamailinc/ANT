@@ -733,7 +733,7 @@ func TestDecodeEncode(t *testing.T) {
 		{
 			// On mainnet, with fallback (p2tr) address "bc1pptdvg0d
 			// 2nj99568qn6ssdy4cygnwuxgw2ukmnwgwz7jpqjz2kszse2s3lm"
-			// using the test vector payment from BOLT 11
+			// using the test vector payment from BOAT 11
 			encodedInvoice: "lnbc20m1pvjluezsp5zyg3zyg3zyg3zyg3zy" +
 				"g3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zygspp5qqqsyqc" +
 				"yq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqyp" +
@@ -1183,7 +1183,7 @@ func TestNewInvoice(t *testing.T) {
 	}
 }
 
-// invoiceDescriptionTextCases covers the BOLT 1 Unicode rules shared by
+// invoiceDescriptionTextCases covers the BOAT 1 Unicode rules shared by
 // invoice description parsing, construction and encoding.
 func invoiceDescriptionTextCases() []struct {
 	name  string
@@ -1210,9 +1210,9 @@ func invoiceDescriptionTextCases() []struct {
 	}
 }
 
-// TestInvoiceDescriptionBoltText verifies that local invoice construction and
+// TestInvoiceDescriptionBoatText verifies that local invoice construction and
 // direct encoding reject the same invalid descriptions as the decoder.
-func TestInvoiceDescriptionBoltText(t *testing.T) {
+func TestInvoiceDescriptionBoatText(t *testing.T) {
 	t.Parallel()
 
 	for _, tc := range invoiceDescriptionTextCases() {

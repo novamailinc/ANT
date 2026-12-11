@@ -40,8 +40,8 @@ type ForwardingInfo struct {
 	PathID *chainhash.Hash
 
 	// InvoiceEnvelope is the invoice envelope from the final-hop
-	// encrypted data of a BOLT 12 blinded path. The payment path id
-	// authenticates it. It is nil for BOLT 11 blinded paths.
+	// encrypted data of a BOAT 12 blinded path. The payment path id
+	// authenticates it. It is nil for BOAT 11 blinded paths.
 	InvoiceEnvelope []byte
 }
 

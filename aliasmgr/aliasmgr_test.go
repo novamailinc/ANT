@@ -18,7 +18,7 @@ func TestAliasStorePeerAlias(t *testing.T) {
 	// Create the backend database and use this to create the aliasStore.
 	dbPath := filepath.Join(t.TempDir(), "testdb")
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	require.NoError(t, err)
@@ -52,7 +52,7 @@ func TestAliasStoreRequest(t *testing.T) {
 	// Create the backend database and use this to create the aliasStore.
 	dbPath := filepath.Join(t.TempDir(), "testdb")
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	require.NoError(t, err)
@@ -85,7 +85,7 @@ func TestAliasLifecycle(t *testing.T) {
 	// Create the backend database and use this to create the aliasStore.
 	dbPath := filepath.Join(t.TempDir(), "testdb")
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	require.NoError(t, err)

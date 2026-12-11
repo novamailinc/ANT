@@ -728,10 +728,10 @@ func TestMigrationConfigConsistency(t *testing.T) {
 	}
 }
 
-// TestReleaseMigrationsHaveBolt12Tables verifies that the BOLT 12 migrations
+// TestReleaseMigrationsHaveBoat12Tables verifies that the BOAT 12 migrations
 // keep the versions that existing databases record. Every build then applies
 // them under the same versions, and a database stays valid.
-func TestReleaseMigrationsHaveBolt12Tables(t *testing.T) {
+func TestReleaseMigrationsHaveBoat12Tables(t *testing.T) {
 	t.Parallel()
 
 	got := make(map[string]MigrationConfig)
@@ -739,7 +739,7 @@ func TestReleaseMigrationsHaveBolt12Tables(t *testing.T) {
 		got[m.Name] = m
 	}
 
-	// The BOLT 12 migrations follow the last earlier release migration,
+	// The BOAT 12 migrations follow the last earlier release migration,
 	// which has version 19 and schema version 16.
 	for _, want := range []MigrationConfig{
 		{
@@ -748,7 +748,7 @@ func TestReleaseMigrationsHaveBolt12Tables(t *testing.T) {
 			SchemaVersion: 17,
 		},
 		{
-			Name:          "000018_bolt12_invoices",
+			Name:          "000018_boat12_invoices",
 			Version:       21,
 			SchemaVersion: 18,
 		},

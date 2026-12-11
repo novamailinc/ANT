@@ -533,7 +533,7 @@ func TestDeriveBlindedRouteNextHop(t *testing.T) {
 			expectedHop: NewNodeNextHop(nextNodeRaw),
 		},
 		{
-			// BOLT 4 requires a non-final blinded hop to set
+			// BOAT 4 requires a non-final blinded hop to set
 			// exactly one of short_channel_id or next_node_id, so
 			// setting both must be rejected.
 			name: "both present is an error",
@@ -607,7 +607,7 @@ func TestDeriveBlindedRouteNextHop(t *testing.T) {
 // both short_channel_id and next_node_id is rejected for a final hop and for a
 // dummy hop (next_node_id == our own pubkey), not just an intermediate hop. The
 // mutual-exclusivity check runs before the final-hop and dummy-hop branches, so
-// none of them accept a hop that violates BOLT 4. The intermediate case is
+// none of them accept a hop that violates BOAT 4. The intermediate case is
 // already covered by TestDeriveBlindedRouteNextHop.
 func TestBlindedHopBothNextHopFieldsRejected(t *testing.T) {
 	t.Parallel()
@@ -848,7 +848,7 @@ func TestBlindedRouteDummyHopPeeledLocally(t *testing.T) {
 
 // TestFinalHopInvoiceEnvelope verifies that the payload of a blinded final hop
 // gives the invoice envelope of its encrypted data, from which the registry
-// rebuilds a BOLT 12 invoice.
+// rebuilds a BOAT 12 invoice.
 func TestFinalHopInvoiceEnvelope(t *testing.T) {
 	t.Parallel()
 

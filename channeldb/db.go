@@ -376,12 +376,12 @@ type DB struct {
 func OpenForTesting(t testing.TB, dbPath string,
 	modifiers ...OptionModifier) *DB {
 
-	backend, err := kvdb.GetBoltBackend(&kvdb.BoltBackendConfig{
+	backend, err := kvdb.GetBoatBackend(&kvdb.BoatBackendConfig{
 		DBPath:            dbPath,
 		DBFileName:        dbName,
 		NoFreelistSync:    true,
 		AutoCompact:       false,
-		AutoCompactMinAge: kvdb.DefaultBoltAutoCompactMinAge,
+		AutoCompactMinAge: kvdb.DefaultBoatAutoCompactMinAge,
 		DBTimeout:         kvdb.DefaultDBTimeout,
 	})
 	require.NoError(t, err)

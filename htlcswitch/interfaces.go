@@ -399,7 +399,7 @@ type InterceptableHtlcForwarder interface {
 type ForwardInterceptor func(InterceptedPacket) error
 
 // NodeIDForwardSCID is the sentinel outgoing SCID reported to HTLC interceptor
-// clients (at the RPC boundary) for a next hop identified by node ID (BOLT 4
+// clients (at the RPC boundary) for a next hop identified by node ID (BOAT 4
 // next_node_id) rather than by channel. All bits are set, an out-of-range value
 // that can never match a real or alias channel, so a client switching on a zero
 // SCID to detect the exit hop does not read the forward as a final receive. The

@@ -13,7 +13,7 @@ import (
 // path config that the node cannot use for offer paths.
 var ErrInvalidPathConfig = errors.New("invalid offer path config")
 
-// OfferCreator creates and stores the BOLT 12 offers of this node.
+// OfferCreator creates and stores the BOAT 12 offers of this node.
 type OfferCreator interface {
 	// CreateOffer creates an offer, stores it, and returns its encoded
 	// string and offer hash. The offer reaches the node over blinded

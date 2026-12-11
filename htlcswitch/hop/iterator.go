@@ -232,7 +232,7 @@ func parseAndValidateRecipientData(r *sphinxHopIterator, payload *Payload,
 		return nil, routeRole, err
 	}
 
-	// BOLT 4 requires a blinded hop to set exactly one of short_channel_id
+	// BOAT 4 requires a blinded hop to set exactly one of short_channel_id
 	// or next_node_id. Reject a hop that sets both here.
 	if routeData.ShortChannelID.IsSome() && routeData.NextNodeID.IsSome() {
 		return nil, routeRole, fmt.Errorf("blinded hop sets both " +
@@ -271,7 +271,7 @@ func deriveBlindedRouteFinalHopForwardingInfo(
 		}
 	}
 
-	// The registry rebuilds a BOLT 12 invoice from the optional envelope.
+	// The registry rebuilds a BOAT 12 invoice from the optional envelope.
 	invoiceEnvelope := routeData.InvoiceEnvelope.ValOpt().UnwrapOr(nil)
 
 	payload.FwdInfo = ForwardingInfo{

@@ -348,10 +348,10 @@ func TestValidateChannelPolicyTimeLockDelta(t *testing.T) {
 	require.ErrorContains(t, err, "exceeds max-cltv-expiry")
 }
 
-// TestValidateBolt12Offers verifies that the startup check refuses BOLT 12
+// TestValidateBoat12Offers verifies that the startup check refuses BOAT 12
 // offers on a node that cannot hold their tables or deliver their messages,
 // and accepts them when all rules are met.
-func TestValidateBolt12Offers(t *testing.T) {
+func TestValidateBoat12Offers(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
@@ -408,7 +408,7 @@ func TestValidateBolt12Offers(t *testing.T) {
 			}
 			tc.modify(cfg)
 
-			err := validateBolt12Offers(cfg)
+			err := validateBoat12Offers(cfg)
 			if tc.wantErr == "" {
 				require.NoError(t, err)
 

@@ -616,36 +616,36 @@ var allTestCases = []*lntest.TestCase{
 		TestFunc: testOnionMessageForwarding,
 	},
 	{
-		Name:     "bolt12 create offer",
+		Name:     "boat12 create offer",
 		TestFunc: testCreateOffer,
 	},
 	{
-		Name:     "bolt12 invoice request",
-		TestFunc: testBolt12InvoiceRequest,
+		Name:     "boat12 invoice request",
+		TestFunc: testBoat12InvoiceRequest,
 	},
 	{
-		Name:     "bolt12 receive and settle",
-		TestFunc: testBolt12ReceiveSettle,
+		Name:     "boat12 receive and settle",
+		TestFunc: testBoat12ReceiveSettle,
 	},
 	{
-		Name:     "bolt12 receive over multi-hop paths",
-		TestFunc: testBolt12ReceiveMultiHop,
+		Name:     "boat12 receive over multi-hop paths",
+		TestFunc: testBoat12ReceiveMultiHop,
 	},
 	{
-		Name:     "bolt12 receive with a blinded offer",
-		TestFunc: testBolt12ReceiveBlindedOffer,
+		Name:     "boat12 receive with a blinded offer",
+		TestFunc: testBoat12ReceiveBlindedOffer,
 	},
 	{
-		Name:     "bolt12 offer management",
-		TestFunc: testBolt12OfferManagement,
+		Name:     "boat12 offer management",
+		TestFunc: testBoat12OfferManagement,
 	},
 	{
-		Name:     "bolt12 multi-part settle",
-		TestFunc: testBolt12MultiPartSettle,
+		Name:     "boat12 multi-part settle",
+		TestFunc: testBoat12MultiPartSettle,
 	},
 	{
-		Name:     "bolt12 cancel held set",
-		TestFunc: testBolt12CancelHeldSet,
+		Name:     "boat12 cancel held set",
+		TestFunc: testBoat12CancelHeldSet,
 	},
 	{
 		Name:     "sign verify message with addr",

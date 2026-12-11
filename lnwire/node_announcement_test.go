@@ -62,7 +62,7 @@ func TestNodeAliasValidation(t *testing.T) {
 	require.Equal(t, unassigned, alias.String())
 }
 
-// aliasTextCases covers the BOLT 1 Unicode rules for every UTF-8 text field.
+// aliasTextCases covers the BOAT 1 Unicode rules for every UTF-8 text field.
 func aliasTextCases() []struct {
 	name  string
 	text  string

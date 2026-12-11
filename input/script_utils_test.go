@@ -1979,7 +1979,7 @@ func TestSpendAnchor(t *testing.T) {
 }
 
 // TestSpecificationKeyDerivation implements the test vectors provided in
-// BOLT-03, Appendix E.
+// BOAT-03, Appendix E.
 func TestSpecificationKeyDerivation(t *testing.T) {
 	const (
 		baseSecretHex          = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"

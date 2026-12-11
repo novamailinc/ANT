@@ -1223,7 +1223,7 @@ func checkCommittedUpdates(t *testing.T, actualUpdates,
 // and the mock implementation. This ensures that all databases function
 // identically, especially in the negative paths.
 func TestClientDB(t *testing.T) {
-	dbCfg := &kvdb.BoltConfig{DBTimeout: kvdb.DefaultDBTimeout}
+	dbCfg := &kvdb.BoatConfig{DBTimeout: kvdb.DefaultDBTimeout}
 	dbs := []struct {
 		name string
 		init clientDBInit
@@ -1231,7 +1231,7 @@ func TestClientDB(t *testing.T) {
 		{
 			name: "fresh clientdb",
 			init: func(t *testing.T) wtclient.DB {
-				bdb, err := wtdb.NewBoltBackendCreator(
+				bdb, err := wtdb.NewBoatBackendCreator(
 					true, t.TempDir(), "wtclient.db",
 				)(dbCfg)
 				require.NoError(t, err)
@@ -1251,7 +1251,7 @@ func TestClientDB(t *testing.T) {
 			init: func(t *testing.T) wtclient.DB {
 				path := t.TempDir()
 
-				bdb, err := wtdb.NewBoltBackendCreator(
+				bdb, err := wtdb.NewBoatBackendCreator(
 					true, path, "wtclient.db",
 				)(dbCfg)
 				require.NoError(t, err)
@@ -1260,7 +1260,7 @@ func TestClientDB(t *testing.T) {
 				require.NoError(t, err)
 				db.Close()
 
-				bdb, err = wtdb.NewBoltBackendCreator(
+				bdb, err = wtdb.NewBoatBackendCreator(
 					true, path, "wtclient.db",
 				)(dbCfg)
 				require.NoError(t, err)

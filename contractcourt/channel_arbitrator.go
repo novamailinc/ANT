@@ -46,8 +46,8 @@ const (
 
 	// AnchorOutputValue is the output value for the anchor output of an
 	// anchor channel.
-	// See BOLT 03 for more details:
-	// https://github.com/lightning/bolts/blob/master/03-transactions.md
+	// See BOAT 03 for more details:
+	// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 	AnchorOutputValue = btcutil.Amount(330)
 )
 
@@ -3250,7 +3250,7 @@ func (c *ChannelArbitrator) Name() string {
 func (c *ChannelArbitrator) checkLegacyBreach() (ArbitratorState, error) {
 	// A previous version of the channel arbitrator would make the breach
 	// close skip to StateFullyResolved. If there are no contract
-	// resolutions in the bolt arbitrator log, then this is an older breach
+	// resolutions in the boat arbitrator log, then this is an older breach
 	// close. Otherwise, if there are resolutions, the state should advance
 	// to StateContractClosed.
 	_, err := c.log.FetchContractResolutions()

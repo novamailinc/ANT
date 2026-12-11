@@ -72,7 +72,7 @@ func (s Set) String() string {
 func (s Set) Maximum() lnwire.FeatureBit {
 	switch s {
 	case SetInvoice, SetInvoiceAmp:
-		return lnwire.MaxBolt11Feature
+		return lnwire.MaxBoat11Feature
 
 	// The space available in other sets is > math.MaxUint16, so we just
 	// return the maximum value our expression of a feature bit allows so

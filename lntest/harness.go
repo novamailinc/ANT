@@ -747,7 +747,7 @@ func (h *HarnessTest) NewNodeEtcd(name string, etcdCfg *etcd.Config,
 	leaderSessionTTL int) *node.HarnessNode {
 
 	// We don't want to use the embedded etcd instance.
-	h.manager.dbBackend = node.BackendBbolt
+	h.manager.dbBackend = node.BackendBboat
 
 	extraArgs := node.ExtraArgsEtcd(
 		etcdCfg, name, cluster, leaderSessionTTL,
@@ -770,7 +770,7 @@ func (h *HarnessTest) NewNodeWithSeedEtcd(name string, etcdCfg *etcd.Config,
 	leaderSessionTTL int) (*node.HarnessNode, []string, []byte) {
 
 	// We don't want to use the embedded etcd instance.
-	h.manager.dbBackend = node.BackendBbolt
+	h.manager.dbBackend = node.BackendBboat
 
 	// Create a request to generate a new aezeed. The new seed will have
 	// the same password as the internal wallet.
@@ -1010,7 +1010,7 @@ type OpenChannelParams struct {
 	// RemoteChanReserveSat is the channel reserve, in satoshis, that the
 	// initiator requires the remote peer to maintain. It is the value that
 	// rides in open_channel as channel_reserve_satoshis, and so the value
-	// BOLT-02 compares both initial commitment outputs against. Zero leaves
+	// BOAT-02 compares both initial commitment outputs against. Zero leaves
 	// the node's own default in place.
 	RemoteChanReserveSat uint64
 
@@ -1491,7 +1491,7 @@ func (h *HarnessTest) IsPostgresBackend() bool {
 // UsesClosedChanTombstones reports whether the test harness's database
 // backend closes channels via tombstone markers rather than cascading the
 // nested-bucket delete. This is true on the KV-over-SQL backends (sqlite,
-// postgres) and false on bbolt. Tests that observe forwarding-package or
+// postgres) and false on bboat. Tests that observe forwarding-package or
 // revocation-log deletion immediately after a channel close should consult
 // this predicate; on tombstone backends the bulk state remains on disk
 // until the upcoming native-SQL channel-state migration reclaims it.

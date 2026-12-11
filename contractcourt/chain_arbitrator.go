@@ -541,7 +541,7 @@ func newActiveChannelArbitrator(channel *chanstate.OpenChannel,
 	//
 	// TODO(roasbeef); abstraction leak...
 	//  * rework: adaptor method to set log scope w/ factory func
-	chanLog, err := newBoltArbitratorLog(
+	chanLog, err := newBoatArbitratorLog(
 		c.chanSource.Backend, arbCfg, c.cfg.ChainHash, chanPoint,
 	)
 	if err != nil {
@@ -1473,7 +1473,7 @@ func (c *ChainArbitrator) loadPendingCloseChannels() error {
 				c.notifyChannelResolved(chanPoint)
 			},
 		}
-		chanLog, err := newBoltArbitratorLog(
+		chanLog, err := newBoatArbitratorLog(
 			c.chanSource.Backend, arbCfg, c.cfg.ChainHash, chanPoint,
 		)
 		if err != nil {

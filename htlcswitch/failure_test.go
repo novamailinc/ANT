@@ -24,7 +24,7 @@ func TestLongFailureMessage(t *testing.T) {
 		Reason     string   `json:"reason"`
 	}
 
-	// Use long 1024-byte test vector from BOLT 04.
+	// Use long 1024-byte test vector from BOAT 04.
 	testDataBytes, err := os.ReadFile("testdata/long_failure_msg.json")
 	require.NoError(t, err)
 	require.NoError(t, json.Unmarshal(testDataBytes, &testData))

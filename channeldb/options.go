@@ -34,7 +34,7 @@ type OptionalMiragtionConfig struct {
 	// DecayedLog is a reference to the decayed log database. The channeldb
 	// is inherently part of the optional migration flow so there is no need
 	// to specify it here. The DecayedLog is a separate database in case the
-	// kvdb backend is set to `bbolt`. And also for the kvdb SQL backend
+	// kvdb backend is set to `bboat`. And also for the kvdb SQL backend
 	// case it is a separate table therefore we need to reference it here
 	// as well to use the right query to access the decayed log.
 	DecayedLog kvdb.Backend
@@ -78,7 +78,7 @@ type Options struct {
 	// backends (sqlite, postgres) opt in because nested-bucket deletes
 	// inside a write transaction translate into a long-running
 	// ON DELETE CASCADE that holds the database write-lock for many
-	// seconds on long-lived channels. bbolt and etcd leave this off; the
+	// seconds on long-lived channels. bboat and etcd leave this off; the
 	// synchronous delete is already cheap there.
 	tombstoneClosedChannels bool
 }
@@ -165,7 +165,7 @@ func OptionGcDecayedLog(noGc bool) OptionModifier {
 // OptionTombstoneClosedChannels controls whether CloseChannel skips the
 // cascading deletion of nested per-channel state and relies on the
 // outpoint-index flip to mark the channel as closed. Set this to true on
-// KV-over-SQL backends (sqlite, postgres); leave it false for bbolt and
+// KV-over-SQL backends (sqlite, postgres); leave it false for bboat and
 // etcd.
 func OptionTombstoneClosedChannels(enabled bool) OptionModifier {
 	return func(o *Options) {

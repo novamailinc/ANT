@@ -1257,15 +1257,15 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 		return nil, mkErr("%s", err)
 	}
 
-	if cfg.ProtocolOptions.Bolt12OffersEnabled() {
-		if err := validateBolt12Offers(&cfg); err != nil {
+	if cfg.ProtocolOptions.Boat12OffersEnabled() {
+		if err := validateBoat12Offers(&cfg); err != nil {
 			return nil, mkErr("%s", err)
 		}
 	}
 
 	// Ensure that --maxchansize is properly handled when set by user.
 	// For non-Wumbo channels this limit remains 16777215 satoshis by default
-	// as specified in BOLT-02. For wumbo channels this limit is 10000000000
+	// as specified in BOAT-02. For wumbo channels this limit is 10000000000
 	// satoshis (100 BTC) in AETHER, raised from the old 10 BTC limit.
 	// Always enforce --maxchansize explicitly set by user.
 	// If unset (marked by 0 value), then enforce proper default.
@@ -1287,7 +1287,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	}
 
 	// Don't allow superfluous --maxchansize greater than
-	// BOLT 02 soft-limit for non-wumbo channel
+	// BOAT 02 soft-limit for non-wumbo channel
 	if !cfg.ProtocolOptions.Wumbo() &&
 		cfg.MaxChanSize > int64(MaxFundingAmount) {
 
@@ -1838,7 +1838,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 		return nil, mkErr("maxbackoff must be greater than minbackoff")
 	}
 
-	// Newer versions of ant added a new sub-config for bolt-specific
+	// Newer versions of ant added a new sub-config for boat-specific
 	// parameters. However, we want to also allow existing users to use the
 	// value on the top-level config. If the outer config value is set,
 	// then we'll use that directly.
@@ -1847,7 +1847,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 		return nil, mkErr("error parsing freelist sync flag: %v", err)
 	}
 	if flagSet {
-		cfg.DB.Bolt.NoFreelistSync = !cfg.SyncFreelist
+		cfg.DB.Boat.NoFreelistSync = !cfg.SyncFreelist
 	}
 
 	// Parse any extra sqlite pragma options that may have been provided
@@ -2064,7 +2064,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	return &cfg, nil
 }
 
-// graphDatabaseDir returns the default directory where the local bolt graph db
+// graphDatabaseDir returns the default directory where the local boat graph db
 // files are stored.
 func (c *Config) graphDatabaseDir() string {
 	return filepath.Join(
@@ -2676,29 +2676,29 @@ func logWarningsForDeprecation(cfg Config) {
 	}
 }
 
-// validateBolt12Offers makes sure that the node can run BOLT 12 offers. The
+// validateBoat12Offers makes sure that the node can run BOAT 12 offers. The
 // offer store lives in native SQL. Checking at startup keeps a node from
 // failing later, on the first offer or the first payment.
-func validateBolt12Offers(cfg *Config) error {
+func validateBoat12Offers(cfg *Config) error {
 	if cfg.ProtocolOptions.NoOnionMessages() {
-		return errors.New("protocol.bolt12-offers needs onion messages")
+		return errors.New("protocol.boat12-offers needs onion messages")
 	}
 
 	if cfg.ProtocolOptions.NoRouteBlinding() {
-		return errors.New("protocol.bolt12-offers needs route blinding")
+		return errors.New("protocol.boat12-offers needs route blinding")
 	}
 
 	if cfg.DB == nil || !cfg.DB.UseNativeSQL {
-		return errors.New("protocol.bolt12-offers needs " +
+		return errors.New("protocol.boat12-offers needs " +
 			"db.use-native-sql")
 	}
 
 	// The payment paths add routing.BlockPadding to the final CLTV delta
-	// in a uint16, so the BOLT 12 handler refuses a larger delta. The
+	// in a uint16, so the BOAT 12 handler refuses a larger delta. The
 	// general config check sets only the lower bound.
 	maxDelta := uint32(math.MaxUint16 - routing.BlockPadding)
 	if cfg.Bitcoin.TimeLockDelta > maxDelta {
-		return fmt.Errorf("protocol.bolt12-offers needs "+
+		return fmt.Errorf("protocol.boat12-offers needs "+
 			"bitcoin.timelockdelta of at most %d", maxDelta)
 	}
 

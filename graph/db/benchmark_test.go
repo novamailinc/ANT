@@ -29,14 +29,14 @@ import (
 // we will use to open the database connections. These should be changed to
 // point to your actual local test databases.
 const (
-	bboltDBPath          = "testdata/kvdb"
+	bboatDBPath          = "testdata/kvdb"
 	kvdbSqlitePath       = "testdata/kvdb"
 	nativeSQLSqlitePath  = "testdata"
 	kvdbPostgresDNS      = "postgres://test@localhost/graphbenchmark_kvdb"
 	nativeSQLPostgresDNS = "postgres://test@localhost/graphbenchmark"
 
 	kvdbSqliteFile      = "channel.sqlite"
-	kvdbBBoltFile       = "channel.db"
+	kvdbBBoatFile       = "channel.db"
 	nativeSQLSqliteFile = "ant.sqlite"
 
 	testMaxSQLiteConnections   = 2
@@ -79,12 +79,12 @@ type dbConnection struct {
 // contains a name and an open function. The open function is used to create
 // a new Store instance for the given database type.
 var (
-	// kvdbBBoltConn is a connection to a kvdb-bbolt database called
+	// kvdbBBoatConn is a connection to a kvdb-bboat database called
 	// channel.db.
-	kvdbBBoltConn = dbConnection{
-		name: "kvdb-bbolt",
+	kvdbBBoatConn = dbConnection{
+		name: "kvdb-bboat",
 		open: func(b testing.TB) Store {
-			return connectBBoltDB(b, bboltDBPath, kvdbBBoltFile)
+			return connectBBoatDB(b, bboatDBPath, kvdbBBoatFile)
 		},
 	}
 
@@ -236,23 +236,23 @@ func connectKVDBSqlite(t testing.TB, dbPath, fileName string) Store {
 	return newKVStore(t, kvdbSqlite(t, dbPath, fileName))
 }
 
-// connectBBoltDB creates a new BBolt database connection for testing.
-func connectBBoltDB(t testing.TB, dbPath, fileName string) Store {
-	return newKVStore(t, kvdbBBolt(t, dbPath, fileName))
+// connectBBoatDB creates a new BBoat database connection for testing.
+func connectBBoatDB(t testing.TB, dbPath, fileName string) Store {
+	return newKVStore(t, kvdbBBoat(t, dbPath, fileName))
 }
 
-// kvdbBBolt creates a new bbolt backend for testing.
-func kvdbBBolt(t testing.TB, dbPath, fileName string) kvdb.Backend {
-	cfg := &kvdb.BoltBackendConfig{
+// kvdbBBoat creates a new bboat backend for testing.
+func kvdbBBoat(t testing.TB, dbPath, fileName string) kvdb.Backend {
+	cfg := &kvdb.BoatBackendConfig{
 		DBPath:            dbPath,
 		DBFileName:        fileName,
 		NoFreelistSync:    true,
 		AutoCompact:       false,
-		AutoCompactMinAge: kvdb.DefaultBoltAutoCompactMinAge,
+		AutoCompactMinAge: kvdb.DefaultBoatAutoCompactMinAge,
 		DBTimeout:         kvdb.DefaultDBTimeout,
 	}
 
-	kvStore, err := kvdb.GetBoltBackend(cfg)
+	kvStore, err := kvdb.GetBoatBackend(cfg)
 	require.NoError(t, err)
 
 	return kvStore
@@ -329,7 +329,7 @@ func TestPopulateDBs(t *testing.T) {
 
 	// Populate this list with the desired destination databases.
 	destinations := []dbConnection{
-		kvdbBBoltConn,
+		kvdbBBoatConn,
 		nativeSQLSqliteConn,
 		kvdbPostgresConn,
 		nativeSQLPostgresConn,
@@ -553,7 +553,7 @@ func syncGraph(t *testing.T, src, dest *ChannelGraph) {
 // graph cache from a populated database.
 //
 // NOTE: this is to be run against a local graph database. It can be run
-// either against a kvdb-bbolt channel.db file, or a kvdb-sqlite channel.sqlite
+// either against a kvdb-bboat channel.db file, or a kvdb-sqlite channel.sqlite
 // file or a postgres connection containing the channel graph in kvdb format and
 // finally, it can be run against a native SQL sqlite or postgres database.
 //
@@ -563,7 +563,7 @@ func BenchmarkCacheLoading(b *testing.B) {
 	ctx := b.Context()
 
 	tests := []dbConnection{
-		kvdbBBoltConn,
+		kvdbBBoatConn,
 		kvdbSqliteConn,
 		nativeSQLSqliteConn,
 		kvdbPostgresConn,
@@ -593,7 +593,7 @@ func BenchmarkCacheLoading(b *testing.B) {
 // implementations.
 //
 // NOTE: this is to be run against a local graph database. It can be run
-// either against a kvdb-bbolt channel.db file, or a kvdb-sqlite channel.sqlite
+// either against a kvdb-bboat channel.db file, or a kvdb-sqlite channel.sqlite
 // file or a postgres connection containing the channel graph in kvdb format and
 // finally, it can be run against a native SQL sqlite or postgres database.
 //
@@ -603,7 +603,7 @@ func BenchmarkGraphReadMethods(b *testing.B) {
 	ctx := b.Context()
 
 	backends := []dbConnection{
-		kvdbBBoltConn,
+		kvdbBBoatConn,
 		kvdbSqliteConn,
 		nativeSQLSqliteConn,
 		kvdbPostgresConn,

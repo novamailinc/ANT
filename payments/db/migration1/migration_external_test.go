@@ -23,7 +23,7 @@ import (
 )
 
 // TestMigrationWithExternalDB tests the migration of the payment store from a
-// bolt backed channel.db or a kvdb channel.sqlite to a SQL database. Note that
+// boat backed channel.db or a kvdb channel.sqlite to a SQL database. Note that
 // this test does not attempt to be a complete migration test for all payment
 // store types but rather is added as a tool for developers and users to debug
 // payment migration issues with an actual channel.db/channel.sqlite file.
@@ -39,9 +39,9 @@ func TestMigrationWithExternalDB(t *testing.T) {
 	t.Skipf("skipping test meant for local debugging only")
 
 	// NOTE: set this to the name of the channel database file you want
-	// to use for the migration test. This may be either a bbolt ".db" file
+	// to use for the migration test. This may be either a bboat ".db" file
 	// or a SQLite ".sqlite" file. If you want to migrate from a
-	// bbolt channel.db file, set this to "channel.db".
+	// bboat channel.db file, set this to "channel.db".
 	const fileName = "channel.db"
 
 	// NOTE: if set, this test will prefer migrating from a Postgres-backed
@@ -50,7 +50,7 @@ func TestMigrationWithExternalDB(t *testing.T) {
 	const postgresKVPfx = "channeldb"
 	const logSequenceOrder = false
 
-	// Determine if we are using a SQLite file or a Bolt DB file.
+	// Determine if we are using a SQLite file or a Boat DB file.
 	isSqlite := strings.HasSuffix(fileName, ".sqlite")
 
 	// Set up logging for the test.
@@ -131,18 +131,18 @@ func TestMigrationWithExternalDB(t *testing.T) {
 		return connectPostgres(t, postgresKVDSN, postgresKVPfx)
 	}
 
-	connectBBolt := func(t *testing.T, dbPath string) kvdb.Backend {
-		cfg := &kvdb.BoltBackendConfig{
+	connectBBoat := func(t *testing.T, dbPath string) kvdb.Backend {
+		cfg := &kvdb.BoatBackendConfig{
 			DBPath:            dbPath,
 			DBFileName:        fileName,
 			NoFreelistSync:    true,
 			AutoCompact:       false,
-			AutoCompactMinAge: kvdb.DefaultBoltAutoCompactMinAge,
+			AutoCompactMinAge: kvdb.DefaultBoatAutoCompactMinAge,
 			DBTimeout:         kvdb.DefaultDBTimeout,
 			ReadOnly:          true,
 		}
 
-		kvStore, err := kvdb.GetBoltBackend(cfg)
+		kvStore, err := kvdb.GetBoatBackend(cfg)
 		require.NoError(t, err)
 
 		t.Cleanup(func() { _ = kvStore.Close() })
@@ -197,7 +197,7 @@ func TestMigrationWithExternalDB(t *testing.T) {
 			chanDBPath := path.Join(test.dbPath, fileName)
 			t.Logf("Connecting to channel DB at: %s", chanDBPath)
 
-			connectDB := connectBBolt
+			connectDB := connectBBoat
 			if isSqlite {
 				connectDB = connectSQLite
 			}

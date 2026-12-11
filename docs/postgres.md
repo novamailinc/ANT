@@ -58,7 +58,7 @@ In case a replication architecture is planned, streaming replication should be a
 
 ## What is in the database?
 
-At present, the Postgres Database functions as a Key-Value Store, much as Bolt DB does. Some values are TLV-encoded while others are not. More schema will be introduced over time. At present the schema for each table/relation is simply: `key`, `value`, `parent_id`, `id`, `sequence`.
+At present, the Postgres Database functions as a Key-Value Store, much as Boat DB does. Some values are TLV-encoded while others are not. More schema will be introduced over time. At present the schema for each table/relation is simply: `key`, `value`, `parent_id`, `id`, `sequence`.
 
 List of tables/relations:
 

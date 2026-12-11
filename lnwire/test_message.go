@@ -2200,7 +2200,7 @@ func (c *Error) RandTestMessage(t *rapid.T) Message {
 	return msg
 }
 
-// genValidHostname generates a random valid hostname according to BOLT #7
+// genValidHostname generates a random valid hostname according to BOAT #7
 // rules.
 func genValidHostname(t *rapid.T) string {
 	// Valid characters: a-z, A-Z, 0-9, -, .

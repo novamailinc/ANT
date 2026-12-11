@@ -35,7 +35,7 @@ type BuildBlindedMessagePathCfg struct {
 
 // BuildBlindedMessagePaths constructs a set of blinded onion message paths to
 // this node using the provided configuration. Each path is suitable for use as
-// a reply_path or offer_path in BOLT 12 messages.
+// a reply_path or offer_path in BOAT 12 messages.
 func BuildBlindedMessagePaths(cfg *BuildBlindedMessagePathCfg) (
 	[]*sphinx.BlindedPathInfo, error) {
 

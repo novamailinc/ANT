@@ -1,0 +1,671 @@
+--- FAIL: TestMigrateLegacyAMPInvoice (0.01s)
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:271
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrateLegacyAMPInvoice
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrateSingleInvoiceRapid (376.90s)
+    --- FAIL: TestMigrateSingleInvoiceRapid/Postgres (0.06s)
+        postgres_fixture.go:70: 
+            	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+            	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:572
+            	Error:      	Received unexpected error:
+            	            	dial unix /var/run/docker.sock: connect: no such file or directory
+            	Test:       	TestMigrateSingleInvoiceRapid/Postgres
+            	Messages:   	Could not start resource
+--- FAIL: TestBoat12SQLStore (11.04s)
+    --- FAIL: TestBoat12SQLStore/Postgres (0.00s)
+        postgres_fixture.go:70: 
+            	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+            	            				/home/hatch/workspace/ant/invoices/boat12_invoice_test.go:106
+            	            				/home/hatch/workspace/ant/invoices/boat12_invoice_test.go:87
+            	Error:      	Received unexpected error:
+            	            	dial unix /var/run/docker.sock: connect: no such file or directory
+            	Test:       	TestBoat12SQLStore/Postgres
+            	Messages:   	Could not start resource
+--- FAIL: TestInvoiceRegistry (28.15s)
+    --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres (0.04s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup (0.04s)
+            postgres_fixture.go:70: 
+                	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:659
+                	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/sync/once.go:78
+                	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/sync/once.go:69
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:654
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:127
+                	Error:      	Received unexpected error:
+                	            	dial unix /var/run/docker.sock: connect: no such file or directory
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup
+                	Messages:   	Could not start resource
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:146
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:160
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:203
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:257
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:319
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:359
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:404
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:447
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2374
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3167
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3132
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1172
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2999
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2904
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1077
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2808
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:915
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2488
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:827
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3894
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3766
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/FailPartialAMPPayment_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3560
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3445
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2278
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/reflect/value.go:586
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/reflect/value.go:369
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/quick/quick.go:290
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2363
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/MppPayment_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2161
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/MppPayment_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/UnknownInvoice_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1869
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/UnknownInvoice_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/CancelHoldInvoice_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1789
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/CancelHoldInvoice_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/SettleHoldInvoice_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1589
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/SettleHoldInvoice_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4191
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4189
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4088
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/settle_collection_registry_test.go:22
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4015
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:728
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/SettleInvoice_Postgres (0.00s)
+        invoiceregistry_test.go:679: 
+            	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+            	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1205
+            	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestInvoiceRegistry/SettleInvoice_Postgres
+            	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2646
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2658
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2654
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2650
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/HoldKeysend_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/HoldKeysend_Postgres/settle (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2061
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2039
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/HoldKeysend_Postgres/settle
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/HoldKeysend_Postgres/timeout (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2061
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2042
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/KeySend_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/KeySend_Postgres/enabled (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1914
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1894
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/KeySend_Postgres/enabled
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/KeySend_Postgres/disabled (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1914
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1897
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/KeySend_Postgres/disabled
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4389
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4389
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4389
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4266
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4266
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+                	Messages:   	Postgres fixture setup failed
+    --- FAIL: TestInvoiceRegistry/CancelInvoice_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect (0.01s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1441
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1573
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+                	Messages:   	Postgres fixture setup failed
+        --- FAIL: TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect (0.00s)
+            invoiceregistry_test.go:679: 
+                	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+                	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1441
+                	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1577
+                	Error:      	Expected value not to be nil.
+                	Test:       	TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+                	Messages:   	Postgres fixture setup failed
+--- FAIL: TestInvoices (0.07s)
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/invoices_test.go:240
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestInvoices
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrationWithChannelDB (0.00s)
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/kv_sql_migration_test.go:30
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrationWithChannelDB
+        	Messages:   	Could not start resource
+FAIL
+FAIL	github.com/novamailinc/ant/invoices	782.436s
+FAIL

@@ -2,7 +2,7 @@
 -- Payment System Schema Migration
 -- ─────────────────────────────────────────────
 -- This migration creates the complete payment system schema including:
--- - Payment intents (only BOLT 11 invoices for now)
+-- - Payment intents (only BOAT 11 invoices for now)
 -- - Payment attempts and HTLC tracking
 -- - Route hops and custom TLV records
 -- - Resolution tracking for settled/failed payments
@@ -54,8 +54,8 @@ ON payments(created_at);
 -- ─────────────────────────────────────────────
 -- Stores the descriptor of what the payment is paying for.
 -- Depending on the type, the payload might contain:
--- - BOLT 11 invoice data
--- - BOLT 12 offer data
+-- - BOAT 11 invoice data
+-- - BOAT 12 offer data
 -- - NULL for legacy hash-only/keysend style payments
 -- ─────────────────────────────────────────────
 
@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS payment_intents (
     -- When the payment is deleted, the intent is automatically deleted
     payment_id BIGINT NOT NULL REFERENCES payments (id) ON DELETE CASCADE,
 
-    -- The type of intent (e.g. 0 = bolt11_invoice, 1 = bolt12_invoice)
+    -- The type of intent (e.g. 0 = boat11_invoice, 1 = boat12_invoice)
     -- Uses SMALLINT (int16) for efficient storage of enum values
     intent_type SMALLINT NOT NULL,
 
@@ -78,8 +78,8 @@ CREATE TABLE IF NOT EXISTS payment_intents (
     -- Ensure one-to-one relationship: each payment has at most one intent.
     -- Currently we only support one intent per payment this makes sure we do
     -- not accidentally pay the same request multiple times. This currently
-    -- only has bolt 11 payment requests/invoices. But in the future this can
-    -- also include BOLT 12 offers/invoices.
+    -- only has boat 11 payment requests/invoices. But in the future this can
+    -- also include BOAT 12 offers/invoices.
     CONSTRAINT idx_payment_intents_payment_id_unique
     UNIQUE (payment_id)
 );

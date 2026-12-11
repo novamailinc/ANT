@@ -19,7 +19,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// TestMigrationWithChannelDB tests the migration of invoices from a bolt backed
+// TestMigrationWithChannelDB tests the migration of invoices from a boat backed
 // channel.db to a SQL database. Note that this test does not attempt to be a
 // complete migration test for all invoice types but rather is added as a tool
 // for developers and users to debug invoice migration issues with an actual
@@ -88,7 +88,7 @@ func TestMigrationWithChannelDB(t *testing.T) {
 			// As a sanity check, fetch more invoices than we have
 			// to ensure that we did not add any extra invoices.
 			// Note that we don't really have a way to know the
-			// exact number of invoices in the bolt db without first
+			// exact number of invoices in the boat db without first
 			// iterating over all of them, but for test purposes
 			// constant should be enough.
 			NumMaxInvoices: 9999,

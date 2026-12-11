@@ -7,7 +7,7 @@ import "github.com/novamailinc/ant/lnwire"
 type setDesc map[lnwire.FeatureBit]map[Set]struct{}
 
 // defaultSetDesc are the default set descriptors for generating feature
-// vectors. Each set is annotated with the corresponding identifier from BOLT 9
+// vectors. Each set is annotated with the corresponding identifier from BOAT 9
 // indicating where it should be advertised.
 var defaultSetDesc = setDesc{
 	lnwire.DataLossProtectRequired: {

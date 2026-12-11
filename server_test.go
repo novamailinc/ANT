@@ -97,7 +97,7 @@ func TestValidatePeerAlias(t *testing.T) {
 
 // TestNodeAnnouncementTimestampComparison tests the timestamp comparison
 // logic used in setSelfNode to ensure node announcements have strictly
-// increasing timestamps at second precision (as required by BOLT-07 and
+// increasing timestamps at second precision (as required by BOAT-07 and
 // enforced by the database storage).
 func TestNodeAnnouncementTimestampComparison(t *testing.T) {
 	t.Parallel()

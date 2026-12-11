@@ -17,7 +17,7 @@ var (
 	// stores all data related to payments.
 	//
 	// Within the payments bucket, each invoice is keyed by its invoice ID
-	// which is a monotonically increasing uint64.  BoltDB's sequence
+	// which is a monotonically increasing uint64.  BoatDB's sequence
 	// feature is used for generating monotonically increasing id.
 	//
 	// NOTE: Deprecated. Kept around for migration purposes.
@@ -158,7 +158,7 @@ func (db *DB) fetchPaymentStatus(paymentHash [32]byte) (PaymentStatus, error) {
 
 // fetchPaymentStatusTx is a helper method that returns the payment status for
 // outgoing payment.  If status of the payment isn't found, it will default to
-// "StatusUnknown". It accepts the boltdb transactions such that this method
+// "StatusUnknown". It accepts the boatdb transactions such that this method
 // can be composed into other atomic operations.
 //
 // NOTE: Deprecated. Kept around for migration purposes.

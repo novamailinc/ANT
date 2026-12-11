@@ -429,14 +429,14 @@ func TestSerialiseFieldsToSignFn(t *testing.T) {
 
 // TestExtraSignedFieldsFromTypeMapFn confirms the predicate-driven variant
 // keeps and drops the right type ranges for callers whose signed range is not
-// the BOLT 7 v2 default. It also locks in the round-trip identity with the
+// the BOAT 7 v2 default. It also locks in the round-trip identity with the
 // convenience wrapper.
 func TestExtraSignedFieldsFromTypeMapFn(t *testing.T) {
 	t.Parallel()
 
-	// Bolt12 signature TLVs sit at 240-1000 and are excluded from the
+	// Boat12 signature TLVs sit at 240-1000 and are excluded from the
 	// signed Merkle tree. Everything else is signed.
-	bolt12Unsigned := func(typ tlv.Type) bool {
+	boat12Unsigned := func(typ tlv.Type) bool {
 		return typ >= 240 && typ <= 1000
 	}
 
@@ -444,30 +444,30 @@ func TestExtraSignedFieldsFromTypeMapFn(t *testing.T) {
 		// Handled by a typed record on the receiver.
 		tlv.Type(2): nil,
 
-		// Unknown type in the bolt12 signed range — must survive.
+		// Unknown type in the boat12 signed range — must survive.
 		tlv.Type(99): {
 			0x01,
 		},
 
-		// Bolt12 signature TLV — must be dropped.
+		// Boat12 signature TLV — must be dropped.
 		tlv.Type(240): {
 			0x02,
 		},
 
-		// Bolt12 second-range type — signed for bolt12, signed for the
-		// BOLT 7 v2 default too.
+		// Boat12 second-range type — signed for boat12, signed for the
+		// BOAT 7 v2 default too.
 		tlv.Type(1_500_000_000): {
 			0x03,
 		},
 	}
 
-	gotBolt12 := ExtraSignedFieldsFromTypeMapFn(typeMap, bolt12Unsigned)
-	require.Len(t, gotBolt12, 2)
-	require.Equal(t, []byte{0x01}, gotBolt12[99])
-	require.Equal(t, []byte{0x03}, gotBolt12[1_500_000_000])
+	gotBoat12 := ExtraSignedFieldsFromTypeMapFn(typeMap, boat12Unsigned)
+	require.Len(t, gotBoat12, 2)
+	require.Equal(t, []byte{0x01}, gotBoat12[99])
+	require.Equal(t, []byte{0x03}, gotBoat12[1_500_000_000])
 
 	gotDefault := ExtraSignedFieldsFromTypeMap(typeMap)
-	// In the BOLT 7 v2 range, type 99 is signed but type 240 is unsigned.
+	// In the BOAT 7 v2 range, type 99 is signed but type 240 is unsigned.
 	require.Len(t, gotDefault, 2)
 	require.Equal(t, []byte{0x01}, gotDefault[99])
 	require.Equal(t, []byte{0x03}, gotDefault[1_500_000_000])

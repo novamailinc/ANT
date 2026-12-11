@@ -53,10 +53,10 @@ func Open(dbPath string, modifiers ...OptionModifier) (*DB, error) {
 		modifier(&opts)
 	}
 
-	// Specify bbolt freelist options to reduce heap pressure in case the
+	// Specify bboat freelist options to reduce heap pressure in case the
 	// freelist grows to be very large.
 	bdb, err := kvdb.Open(
-		kvdb.BoltBackendName, path,
+		kvdb.BoatBackendName, path,
 		opts.NoFreelistSync, opts.DBTimeout, false,
 	)
 	if err != nil {
@@ -88,7 +88,7 @@ func createChannelDB(dbPath string) error {
 
 	path := filepath.Join(dbPath, dbName)
 	bdb, err := kvdb.Create(
-		kvdb.BoltBackendName, path, false, kvdb.DefaultDBTimeout,
+		kvdb.BoatBackendName, path, false, kvdb.DefaultDBTimeout,
 		false,
 	)
 	if err != nil {

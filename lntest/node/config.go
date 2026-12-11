@@ -80,7 +80,7 @@ var (
 type DatabaseBackend int
 
 const (
-	BackendBbolt DatabaseBackend = iota
+	BackendBboat DatabaseBackend = iota
 	BackendEtcd
 	BackendPostgres
 	BackendSqlite

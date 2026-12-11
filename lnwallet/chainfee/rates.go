@@ -73,7 +73,7 @@ func NewSatPerKWeight(fee btcutil.Amount, wu lntypes.WeightUnit) SatPerKWeight {
 // FeeForWeight calculates the fee resulting from this fee rate and the given
 // weight in weight units (wu).
 func (s SatPerKWeight) FeeForWeight(wu lntypes.WeightUnit) btcutil.Amount {
-	// The resulting fee is rounded down, as specified in BOLT#03.
+	// The resulting fee is rounded down, as specified in BOAT#03.
 	return btcutil.Amount(s) * btcutil.Amount(wu) / 1000
 }
 

@@ -2140,7 +2140,7 @@ func parseSigFields(msg lnwire.ClosingComplete) SigFieldSet {
 	return fields
 }
 
-// validateSigFields validates that the signature field set conforms to BOLT
+// validateSigFields validates that the signature field set conforms to BOAT
 // spec requirements based on the receiver's (closee's) output dust status.
 func validateSigFields(sigFields SigFieldSet, localIsDust bool) error {
 	// Check if any signature is present at all, if not then this is a
@@ -2149,7 +2149,7 @@ func validateSigFields(sigFields SigFieldSet, localIsDust bool) error {
 		return ErrNoSig
 	}
 
-	// Per BOLT spec for the receiver (closee) of closing_complete:
+	// Per BOAT spec for the receiver (closee) of closing_complete:
 	//
 	// "Select a signature for validation:
 	//   1. If the local output amount is dust: MUST use closer_output_only
@@ -2190,14 +2190,14 @@ const (
 	closeSigCloseeOnly
 )
 
-// selectAndExtractSig selects the appropriate signature field based on BOLT
+// selectAndExtractSig selects the appropriate signature field based on BOAT
 // spec priority and extracts the signature and nonce.
 func selectAndExtractSig(
 	fields SigFieldSet, localIsDust bool,
 ) (lnwire.Sig, fn.Option[lnwire.Musig2Nonce], closeSigVariant,
 	error) {
 
-	// Select which field to use based on BOLT spec priority.
+	// Select which field to use based on BOAT spec priority.
 	var (
 		selectedField fn.Option[SigType]
 		variant       closeSigVariant
@@ -2251,7 +2251,7 @@ func selectAndExtractSig(
 // nonce from ClosingComplete using a three-phase approach: parse,
 // validate, and select.
 //
-// This function implements the BOLT spec requirements for the receiver (closee)
+// This function implements the BOAT spec requirements for the receiver (closee)
 // of a closing_complete message.
 func extractSigAndNonceFromClosingComplete(
 	msg lnwire.ClosingComplete,
@@ -2282,7 +2282,7 @@ func extractSigAndNonceFromClosingComplete(
 			)
 	}
 
-	// Next, validate that the parsed fields conform to BOLT spec
+	// Next, validate that the parsed fields conform to BOAT spec
 	// requirements based on our (closee's) output dust status.
 	if err := validateSigFields(fields, localIsDust); err != nil {
 		return lnwire.Sig{}, fn.None[lnwire.Musig2Nonce](),
@@ -2290,7 +2290,7 @@ func extractSigAndNonceFromClosingComplete(
 	}
 
 	// Finally, select and extract the appropriate signature
-	// based on BOLT spec priority.
+	// based on BOAT spec priority.
 	sig, nonce, variant, err := selectAndExtractSig(
 		fields, localIsDust,
 	)
@@ -2326,7 +2326,7 @@ func (l *RemoteCloseStart) ProcessEvent(event ProtocolEvent, env *Environment,
 
 		// Extract the signature and JIT nonce from the ClosingComplete
 		// message. This function parses, validates, and selects the
-		// appropriate signature per BOLT spec.
+		// appropriate signature per BOAT spec.
 		sig, jitNonce, variant, err :=
 			extractSigAndNonceFromClosingComplete(
 				msg.SigMsg, l.LocalAmtIsDust(), env.IsTaproot(),

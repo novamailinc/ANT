@@ -5,9 +5,9 @@ import (
 	"time"
 )
 
-// BoltBackendConfig is a struct that holds settings specific to the bolt
+// BoatBackendConfig is a struct that holds settings specific to the boat
 // database backend.
-type BoltBackendConfig struct {
+type BoatBackendConfig struct {
 	// DBPath is the directory path in which the database file should be
 	// stored.
 	DBPath string
@@ -20,7 +20,7 @@ type BoltBackendConfig struct {
 	// increased startup time.
 	NoFreelistSync bool
 
-	// AutoCompact specifies if a Bolt based database backend should be
+	// AutoCompact specifies if a Boat based database backend should be
 	// automatically compacted on startup (if the minimum age of the
 	// database file is reached). This will require additional disk space
 	// for the compacted copy of the database but will result in an overall
@@ -28,7 +28,7 @@ type BoltBackendConfig struct {
 	AutoCompact bool
 
 	// AutoCompactMinAge specifies the minimum time that must have passed
-	// since a bolt database file was last compacted for the compaction to
+	// since a boat database file was last compacted for the compaction to
 	// be considered again.
 	AutoCompactMinAge time.Duration
 
@@ -41,12 +41,12 @@ type BoltBackendConfig struct {
 	ReadOnly bool
 }
 
-// GetBoltBackend opens (or creates if doesn't exits) a bbolt backed database
+// GetBoatBackend opens (or creates if doesn't exits) a bboat backed database
 // and returns a kvdb.Backend wrapping it.
-func GetBoltBackend(cfg *BoltBackendConfig) (Backend, error) {
-	return nil, fmt.Errorf("bolt backend not supported in WebAssembly")
+func GetBoatBackend(cfg *BoatBackendConfig) (Backend, error) {
+	return nil, fmt.Errorf("boat backend not supported in WebAssembly")
 }
 
 func GetTestBackend(path, name string) (Backend, func(), error) {
-	return nil, nil, fmt.Errorf("bolt backend not supported in WebAssembly")
+	return nil, nil, fmt.Errorf("boat backend not supported in WebAssembly")
 }

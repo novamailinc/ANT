@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/btcsuite/btcd/btcec/v2"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/lnwire"
 	"github.com/novamailinc/ant/tlv"
 	"github.com/stretchr/testify/require"
@@ -50,7 +50,7 @@ func TestMarshalOfferPaths(t *testing.T) {
 		},
 	}
 
-	offer := &bolt12.Offer{
+	offer := &boat12.Offer{
 		OfferPaths: tlv.SomeRecordT(
 			tlv.NewRecordT[tlv.TlvType16](lnwire.BlindedPaths{
 				Paths: paths,

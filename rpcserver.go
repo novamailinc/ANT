@@ -36,7 +36,7 @@ import (
 	"github.com/btcsuite/btcwallet/wallet/txauthor"
 	proxy "github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"github.com/novamailinc/ant/autopilot"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/build"
 	"github.com/novamailinc/ant/chainreg"
 	"github.com/novamailinc/ant/chanacceptor"
@@ -851,15 +851,15 @@ func (r *rpcServer) addDeps(ctx context.Context, s *server,
 		subServerPerms []lnrpc.MacaroonPerms
 	)
 
-	// The invoices RPC serves the BOLT 12 offer store only when the node
-	// runs with BOLT 12 offers.
+	// The invoices RPC serves the BOAT 12 offer store only when the node
+	// runs with BOAT 12 offers.
 	var offerCreator fn.Option[invoicesrpc.OfferCreator]
 	if s.offerStore != nil {
 		offerCreator = fn.Some[invoicesrpc.OfferCreator](s)
 	}
 
 	// DecodeOffer needs no offer store, so the backend is always set.
-	bolt12Backend := fn.Some[invoicesrpc.Bolt12Backend](r)
+	boat12Backend := fn.Some[invoicesrpc.Boat12Backend](r)
 
 	// Before we create any of the sub-servers, we need to ensure that all
 	// the dependencies they need are properly populated within each sub
@@ -874,7 +874,7 @@ func (r *rpcServer) addDeps(ctx context.Context, s *server,
 		genInvoiceFeatures, genAmpInvoiceFeatures,
 		s.getNodeAnnouncement, s.updateAndBroadcastSelfNode, parseAddr,
 		rpcsLog, s.aliasMgr, r.implCfg.AuxDataParser,
-		invoiceHtlcModifier, offerCreator, bolt12Backend,
+		invoiceHtlcModifier, offerCreator, boat12Backend,
 	)
 	if err != nil {
 		return err
@@ -5926,11 +5926,11 @@ func (r *rpcServer) AddInvoice(ctx context.Context,
 				v.Set(lnwire.PaymentAddrOptional)
 
 				// The invoice payer will also need to
-				// understand the new BOLT 11 tagged field
+				// understand the new BOAT 11 tagged field
 				// containing the blinded path, so we switch
 				// the bit to required.
 				v = feature.SetBit(
-					v, lnwire.Bolt11BlindedPathsRequired,
+					v, lnwire.Boat11BlindedPathsRequired,
 				)
 			}
 
@@ -6355,7 +6355,7 @@ func (r *rpcServer) DescribeGraph(ctx context.Context,
 	}
 
 	// Obtain the pointer to the cross-version channel graph. This will
-	// provide a consistent view of the graph due to bolt db's
+	// provide a consistent view of the graph due to boat db's
 	// transactional model.
 	graph := r.server.graphDB
 
@@ -6560,7 +6560,7 @@ func (r *rpcServer) GetNodeMetrics(ctx context.Context,
 	}
 
 	// Obtain the pointer to the V1 channel graph, this will provide a
-	// consistent view of the graph due to bolt db's transactional model.
+	// consistent view of the graph due to boat db's transactional model.
 	//
 	// TODO(elle): switch to a cross-version graph view when available.
 	graph := r.server.v1Graph
@@ -9077,12 +9077,12 @@ func marshallBlindedPath(p *lnwire.BlindedPath) *lnrpc.BlindedPath {
 // expands to at most two mebibytes in bech32.
 const maxDecodeOfferLen = 2 << 20
 
-// DecodeOffer decodes a bech32-encoded BOLT 12 offer string and returns the
+// DecodeOffer decodes a bech32-encoded BOAT 12 offer string and returns the
 // decoded fields. This is a stateless utility analogous to DecodePayReq for
-// BOLT 11. It returns an error when the string does not decode, when the
+// BOAT 11. It returns an error when the string does not decode, when the
 // offer has expired, or when the offer does not list the node's chain.
 //
-// NOTE: This is part of the invoicesrpc.Bolt12Backend interface.
+// NOTE: This is part of the invoicesrpc.Boat12Backend interface.
 func (r *rpcServer) DecodeOffer(_ context.Context,
 	req *invoicesrpc.DecodeOfferRequest) (*invoicesrpc.DecodeOfferResponse,
 	error) {
@@ -9092,7 +9092,7 @@ func (r *rpcServer) DecodeOffer(_ context.Context,
 			"is too large")
 	}
 
-	offer, err := bolt12.DecodeOfferString(
+	offer, err := boat12.DecodeOfferString(
 		req.Offer, time.Now(),
 		*r.server.cfg.ActiveNetParams.GenesisHash,
 	)
@@ -9105,10 +9105,10 @@ func (r *rpcServer) DecodeOffer(_ context.Context,
 	return invoicesrpc.MarshalOfferResponse(offer, marshalOfferPaths(offer))
 }
 
-// marshalOfferPaths converts the offer paths of a decoded BOLT 12 offer into
+// marshalOfferPaths converts the offer paths of a decoded BOAT 12 offer into
 // their RPC form. The introduction node passes through as bytes, so a public
 // key and a short-channel-id direction both survive.
-func marshalOfferPaths(offer *bolt12.Offer) []*lnrpc.BlindedPath {
+func marshalOfferPaths(offer *boat12.Offer) []*lnrpc.BlindedPath {
 	var paths []*lnrpc.BlindedPath
 
 	offer.OfferPaths.WhenSome(
@@ -9128,12 +9128,12 @@ func marshalOfferPaths(offer *bolt12.Offer) []*lnrpc.BlindedPath {
 // ListOffers returns at most limit offers of this node whose index is greater
 // than afterIndex, in creation order.
 //
-// NOTE: This is part of the invoicesrpc.Bolt12Backend interface.
+// NOTE: This is part of the invoicesrpc.Boat12Backend interface.
 func (r *rpcServer) ListOffers(ctx context.Context, afterIndex uint64,
 	limit uint32) ([]*invoicesrpc.Offer, error) {
 
 	if r.server.offerStore == nil {
-		return nil, invoicesrpc.ErrBolt12Disabled
+		return nil, invoicesrpc.ErrBoat12Disabled
 	}
 
 	// The store indexes offers with a signed ID, so an index past its
@@ -9160,28 +9160,28 @@ func (r *rpcServer) ListOffers(ctx context.Context, afterIndex uint64,
 }
 
 // DisableOffer disables the offer with the given offer hash. It returns
-// invoicesrpc.ErrBolt12Disabled when the node has no offer store.
+// invoicesrpc.ErrBoat12Disabled when the node has no offer store.
 //
-// NOTE: This is part of the invoicesrpc.Bolt12Backend interface.
+// NOTE: This is part of the invoicesrpc.Boat12Backend interface.
 func (r *rpcServer) DisableOffer(ctx context.Context,
 	offerHash [32]byte) error {
 
 	if r.server.offerStore == nil {
-		return invoicesrpc.ErrBolt12Disabled
+		return invoicesrpc.ErrBoat12Disabled
 	}
 
 	return r.server.offerStore.DisableOffer(ctx, offerHash)
 }
 
 // EnableOffer enables the offer with the given offer hash. It returns
-// invoicesrpc.ErrBolt12Disabled when the node has no offer store.
+// invoicesrpc.ErrBoat12Disabled when the node has no offer store.
 //
-// NOTE: This is part of the invoicesrpc.Bolt12Backend interface.
+// NOTE: This is part of the invoicesrpc.Boat12Backend interface.
 func (r *rpcServer) EnableOffer(ctx context.Context,
 	offerHash [32]byte) error {
 
 	if r.server.offerStore == nil {
-		return invoicesrpc.ErrBolt12Disabled
+		return invoicesrpc.ErrBoat12Disabled
 	}
 
 	return r.server.offerStore.EnableOffer(ctx, offerHash)

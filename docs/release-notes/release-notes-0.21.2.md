@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -24,7 +24,7 @@
 
 * [Fixed several bugs](https://github.com/novamailinc/ant/pull/10948)
   in onion message decoding where messages that should have been rejected
-  per BOLT 4 were instead accepted, or a valid TLV was dropped.
+  per BOAT 4 were instead accepted, or a valid TLV was dropped.
 
 * [Fixes a bug](https://github.com/novamailinc/ant/pull/10962) that
   could allow the RBF closer to be used with incompatible aux channels.
@@ -118,7 +118,7 @@
 
 # Technical and Architectural Updates
 
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * [Fixed an issue](https://github.com/novamailinc/ant/pull/10942) where an
   ant node acting as a relaying node (including the introduction node) in a

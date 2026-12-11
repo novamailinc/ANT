@@ -213,7 +213,7 @@ func (m *Manager) addHTLC(incoming models.CircuitKey, incomingChan,
 		return decision{}, fmt.Errorf("duplicate htlc %v", incoming)
 	}
 
-	// BOLT #1280 scores reputation on the fee the node advertised, not the
+	// BOAT #1280 scores reputation on the fee the node advertised, not the
 	// offered fee, so a sender cannot inflate or destroy reputation by
 	// over/under-paying.
 	fee := uint64(advertisedFee)
@@ -221,7 +221,7 @@ func (m *Manager) addHTLC(incoming models.CircuitKey, incomingChan,
 	htlcRisk := satFromUint(risk)
 
 	// The total risk is this HTLC plus the accountable HTLCs already in
-	// flight on the outgoing channel, which is the risk BOLT #1280 uses.
+	// flight on the outgoing channel, which is the risk BOAT #1280 uses.
 	totalRisk := htlcRisk.Add(outChan.inFlightRisk())
 
 	outReputation := outChan.outgoingReputation.valueAt(at)

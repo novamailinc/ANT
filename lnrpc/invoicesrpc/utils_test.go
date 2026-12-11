@@ -22,7 +22,7 @@ var testPreimage = lntypes.Preimage{
 	0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x20,
 }
 
-// TestCreateRPCInvoiceNoPayReq verifies that an invoice without a BOLT 11
+// TestCreateRPCInvoiceNoPayReq verifies that an invoice without a BOAT 11
 // payment request takes its payment hash from the preimage, and has none
 // without a preimage.
 func TestCreateRPCInvoiceNoPayReq(t *testing.T) {
@@ -33,7 +33,7 @@ func TestCreateRPCInvoiceNoPayReq(t *testing.T) {
 
 	tests := []struct {
 		name     string
-		bolt12   bool
+		boat12   bool
 		preimage *lntypes.Preimage
 		wantHash []byte
 	}{
@@ -43,8 +43,8 @@ func TestCreateRPCInvoiceNoPayReq(t *testing.T) {
 			wantHash: hash[:],
 		},
 		{
-			name:   "bolt12 without preimage",
-			bolt12: true,
+			name:   "boat12 without preimage",
+			boat12: true,
 		},
 	}
 
@@ -54,7 +54,7 @@ func TestCreateRPCInvoiceNoPayReq(t *testing.T) {
 
 			features := lnwire.EmptyFeatureVector()
 			inv := &invoices.Invoice{
-				IsBolt12: test.bolt12,
+				IsBoat12: test.boat12,
 				Terms: invoices.ContractTerm{
 					PaymentPreimage: test.preimage,
 					Features:        features,
@@ -70,9 +70,9 @@ func TestCreateRPCInvoiceNoPayReq(t *testing.T) {
 	}
 }
 
-// TestCreateRPCInvoiceBolt12Detail verifies that a BOLT 12 invoice shows its
-// offer hash, payer id and quantity, and that a BOLT 11 invoice shows none.
-func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
+// TestCreateRPCInvoiceBoat12Detail verifies that a BOAT 12 invoice shows its
+// offer hash, payer id and quantity, and that a BOAT 11 invoice shows none.
+func TestCreateRPCInvoiceBoat12Detail(t *testing.T) {
 	t.Parallel()
 
 	offerHash := bytes.Repeat([]byte{0xab}, 32)
@@ -80,13 +80,13 @@ func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
 
 	tests := []struct {
 		name       string
-		bolt12     bool
+		boat12     bool
 		payerNote  []byte
 		wantDetail *lnrpc.OfferInvoiceDetail
 	}{
 		{
-			name:      "bolt12",
-			bolt12:    true,
+			name:      "boat12",
+			boat12:    true,
 			payerNote: []byte("tip"),
 			wantDetail: &lnrpc.OfferInvoiceDetail{
 				OfferHash:     offerHash,
@@ -99,7 +99,7 @@ func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
 			// A proto string must be valid UTF-8, and the codec
 			// does not check the note.
 			name:      "payer note not UTF-8",
-			bolt12:    true,
+			boat12:    true,
 			payerNote: []byte{'a', 0xff},
 			wantDetail: &lnrpc.OfferInvoiceDetail{
 				OfferHash:     offerHash,
@@ -109,7 +109,7 @@ func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
 			},
 		},
 		{
-			name: "bolt11",
+			name: "boat11",
 		},
 	}
 
@@ -120,7 +120,7 @@ func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
 			preimage := testPreimage
 			features := lnwire.EmptyFeatureVector()
 			inv := &invoices.Invoice{
-				IsBolt12:        test.bolt12,
+				IsBoat12:        test.boat12,
 				OfferHash:       offerHash,
 				InvreqPayerID:   payerID,
 				InvreqQuantity:  3,
@@ -137,12 +137,12 @@ func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
 			require.NoError(t, err)
 
 			if test.wantDetail == nil {
-				require.Nil(t, rpcInv.Bolt12Detail)
+				require.Nil(t, rpcInv.Boat12Detail)
 
 				return
 			}
 			require.True(t, proto.Equal(
-				test.wantDetail, rpcInv.Bolt12Detail,
+				test.wantDetail, rpcInv.Boat12Detail,
 			))
 
 			_, err = proto.Marshal(rpcInv)
@@ -151,16 +151,16 @@ func TestCreateRPCInvoiceBolt12Detail(t *testing.T) {
 	}
 }
 
-// TestCreateRPCInvoiceBolt12 verifies that a BOLT 12 invoice converts to an
-// RPC invoice. Its lni1 payment request is not a BOLT 11 string, so the
+// TestCreateRPCInvoiceBoat12 verifies that a BOAT 12 invoice converts to an
+// RPC invoice. Its lni1 payment request is not a BOAT 11 string, so the
 // conversion must take the payment hash from the preimage.
-func TestCreateRPCInvoiceBolt12(t *testing.T) {
+func TestCreateRPCInvoiceBoat12(t *testing.T) {
 	t.Parallel()
 
 	const payReq = "lni1qqgsqvgnwgcg35z6ee2h3yczraddm72xrfua9uve2rlrm9" +
 		"deu7xyfzr"
 
-	// The conversion would fail if it decoded the string as BOLT 11.
+	// The conversion would fail if it decoded the string as BOAT 11.
 	_, err := zpay32.Decode(payReq, &chaincfg.MainNetParams)
 	require.Error(t, err)
 
@@ -169,7 +169,7 @@ func TestCreateRPCInvoiceBolt12(t *testing.T) {
 
 	invoice := &invoices.Invoice{
 		PaymentRequest: []byte(payReq),
-		IsBolt12:       true,
+		IsBoat12:       true,
 		Terms: invoices.ContractTerm{
 			PaymentPreimage: &preimage,
 			Value:           lnwire.MilliSatoshi(10000),

@@ -13,7 +13,7 @@ import (
 
 const (
 	// MinCustomRecordsTlvType is the minimum custom records TLV type as
-	// defined in BOLT 01.
+	// defined in BOAT 01.
 	MinCustomRecordsTlvType = 65536
 )
 
@@ -318,7 +318,7 @@ func SetOptFromMap[T tlv.TlvType, V any](typeMap tlv.TypeMap,
 }
 
 // truncatedUint32Record preserves a typed record's value and type while using
-// BOLT's tu32 encoding, which omits leading zero bytes.
+// BOAT's tu32 encoding, which omits leading zero bytes.
 func truncatedUint32Record[T tlv.TlvType](
 	value *tlv.RecordT[T, uint32]) *tlv.Record {
 
@@ -334,7 +334,7 @@ func truncatedUint32Record[T tlv.TlvType](
 }
 
 // truncatedUint64Record preserves a typed record's value and type while using
-// BOLT's tu64 encoding, which omits leading zero bytes. It accepts any type
+// BOAT's tu64 encoding, which omits leading zero bytes. It accepts any type
 // whose underlying type is uint64, such as MilliSatoshi, because the tlv
 // codecs only take a plain *uint64.
 func truncatedUint64Record[T tlv.TlvType, V ~uint64](

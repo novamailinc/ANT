@@ -19,11 +19,11 @@ import (
 var CreateOfferCommand = cli.Command{
 	Name:     "createoffer",
 	Category: "Offers",
-	Usage:    "Create a new BOLT 12 offer.",
+	Usage:    "Create a new BOAT 12 offer.",
 	Description: `
-	Create a new BOLT 12 offer and persist it in the offer store.
+	Create a new BOAT 12 offer and persist it in the offer store.
 	The encoded offer string (lno1...) is returned for sharing
-	with payers. The node must run with --protocol.bolt12-offers.
+	with payers. The node must run with --protocol.boat12-offers.
 
 	Offers without an amount can be created by omitting the
 	--amt_msat flag. These offers allow the payer to specify the
@@ -101,11 +101,11 @@ var CreateOfferCommand = cli.Command{
 var DecodeOfferCommand = cli.Command{
 	Name:     "decodeoffer",
 	Category: "Offers",
-	Usage:    "Decode a BOLT 12 offer string.",
+	Usage:    "Decode a BOAT 12 offer string.",
 	Description: `
-	Decode a bech32-encoded BOLT 12 offer string (lno1...) and
+	Decode a bech32-encoded BOAT 12 offer string (lno1...) and
 	display its fields. This is a stateless utility analogous to
-	decodepayreq for BOLT 11.`,
+	decodepayreq for BOAT 11.`,
 	ArgsUsage: "offer_string",
 	Flags: []cli.Flag{
 		cli.StringFlag{
@@ -159,9 +159,9 @@ func flagOrArg(ctx *cli.Context, name string) (string, error) {
 var ListOffersCommand = cli.Command{
 	Name:     "listoffers",
 	Category: "Offers",
-	Usage:    "List the BOLT 12 offers of this node.",
+	Usage:    "List the BOAT 12 offers of this node.",
 	Description: `
-	List the BOLT 12 offers of this node in creation order, with
+	List the BOAT 12 offers of this node in creation order, with
 	their offer hash and whether they are disabled. Pass the
 	last_index_offset of a response as --index_offset to get the
 	next page.`,
@@ -202,7 +202,7 @@ func listOffers(ctx *cli.Context) error {
 var DisableOfferCommand = cli.Command{
 	Name:     "disableoffer",
 	Category: "Offers",
-	Usage:    "Disable a BOLT 12 offer of this node.",
+	Usage:    "Disable a BOAT 12 offer of this node.",
 	Description: `
 	Disable the offer with the given hex-encoded offer hash. A
 	disabled offer takes no new invoice requests and no new
@@ -222,7 +222,7 @@ var DisableOfferCommand = cli.Command{
 var EnableOfferCommand = cli.Command{
 	Name:     "enableoffer",
 	Category: "Offers",
-	Usage:    "Enable a BOLT 12 offer of this node.",
+	Usage:    "Enable a BOAT 12 offer of this node.",
 	Description: `
 	Enable the offer with the given hex-encoded offer hash. An
 	enabled offer takes new invoice requests and new payments again.`,

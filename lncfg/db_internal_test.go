@@ -26,7 +26,7 @@ func TestSQLiteWalletProbeIgnoresEmptyStoreSuccess(t *testing.T) {
 	require.NoError(t, err)
 	require.NoError(t, sqlDB.Close())
 
-	// Probe both SQLite KVDB and local bbolt resolution paths without
+	// Probe both SQLite KVDB and local bboat resolution paths without
 	// enabling the native SQL wallet flag.
 	_, err = resolveSqliteWalletConfig(
 		t.Context(), &sqlite.Config{}, tmpDir, false,
@@ -39,7 +39,7 @@ func TestSQLiteWalletProbeIgnoresEmptyStoreSuccess(t *testing.T) {
 
 // TestSQLiteWalletProbeRejectsPopulatedStoreError verifies that a populated
 // wallet.sqlite blocks starting without --db.use-native-sql-wallet across both
-// SQLite and bbolt database resolution paths.
+// SQLite and bboat database resolution paths.
 func TestSQLiteWalletProbeRejectsPopulatedStoreError(t *testing.T) {
 	t.Parallel()
 
@@ -60,22 +60,22 @@ func TestSQLiteWalletProbeRejectsPopulatedStoreError(t *testing.T) {
 	)
 	require.ErrorContains(t, err, "enable --db.use-native-sql-wallet")
 
-	// Attempt local bbolt wallet resolution alongside populated SQLite.
+	// Attempt local bboat wallet resolution alongside populated SQLite.
 	_, _, err = resolveLocalWalletConfig(t.Context(), tmpDir, nil)
 	require.ErrorContains(t, err, "--db.backend=sqlite")
 }
 
-// TestNativeSQLWalletRejectsLegacyBoltError verifies that enabling
+// TestNativeSQLWalletRejectsLegacyBoatError verifies that enabling
 // --db.use-native-sql-wallet on a SQL database backend rejects an existing
-// legacy bbolt wallet with migration guidance.
-func TestNativeSQLWalletRejectsLegacyBoltError(t *testing.T) {
+// legacy bboat wallet with migration guidance.
+func TestNativeSQLWalletRejectsLegacyBoatError(t *testing.T) {
 	t.Parallel()
 
 	// Arrange an isolated directory containing an existing legacy wallet.db
 	// and a SQLite DB config with native SQL wallet opt-in enabled.
 	tmpDir := t.TempDir()
-	boltPath := filepath.Join(tmpDir, WalletDBName)
-	require.NoError(t, os.WriteFile(boltPath, nil, 0600))
+	boatPath := filepath.Join(tmpDir, WalletDBName)
+	require.NoError(t, os.WriteFile(boatPath, nil, 0600))
 
 	sqliteCfg := DefaultDB()
 	sqliteCfg.Backend = SqliteBackend

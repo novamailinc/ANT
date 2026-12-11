@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -68,7 +68,7 @@
   transitions during startup, avoiding lost unlocks during slow database
   initialization.
 
-* [Fixed handling of BOLT 1 pings requesting 65532 or more pong
+* [Fixed handling of BOAT 1 pings requesting 65532 or more pong
   bytes](https://github.com/novamailinc/ant/pull/10674). ANT now ignores
   these valid no-reply pings instead of disconnecting peers, restoring
   compatibility with implementations that pad `channel_reestablish` messages
@@ -258,9 +258,9 @@
   value during channel opening or acceptance.
 
 
-* Rename [experimental endorsement signal](https://github.com/lightning/blips/blob/a833e7b49f224e1240b5d669e78fa950160f5a06/blip-0004.md)
+* Rename [experimental endorsement signal](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
   to [accountable](https://github.com/novamailinc/ant/pull/10367) to match
-  the latest [proposal](https://github.com/lightning/blips/pull/67).
+  the latest [proposal](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md).
 
 * [Added](https://github.com/novamailinc/ant/pull/8754) support for a new
   remote signer type `outbound`, which makes an outbound connection to the
@@ -433,7 +433,7 @@
   state — the chanBucket itself, the revocation log, and the per-channel
   forwarding-package bucket — remains on disk for the channel's lifetime in
   this database and is reclaimed wholesale by the upcoming native-SQL
-  channel-state migration. bbolt and etcd retain the synchronous one-shot
+  channel-state migration. bboat and etcd retain the synchronous one-shot
   close path, where nested-bucket deletion is already cheap.
 
   > ⚠️ **Downgrade warning.** On sqlite/postgres, once a channel is
@@ -445,7 +445,7 @@
   > resurrect those channels as open in `listchannels`,
   > `pendingchannels`, and the chain-watch path. Operators who close
   > channels on sqlite/postgres after upgrading should treat the
-  > upgrade as one-way for that database; bbolt and etcd users are unaffected 
+  > upgrade as one-way for that database; bboat and etcd users are unaffected 
   > because the close path on those backends still deletes the chanBucket.
 
 ## Deprecations
@@ -486,7 +486,7 @@
 | [`walletrpc.BumpFee`](https://aether.engineering/api-docs/api/ant/wallet-kit/bump-fee/) | [`walletrpc.BumpFeeRequest`](walletrpc.BumpFeeRequest) | sat_per_byte
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 ## Testing
 
@@ -524,7 +524,7 @@
   `ChanUpdatesInHorizon`)](https://github.com/novamailinc/ant/pull/10691)
   to support both v1 (time-based) and v2 (block-height-based) gossip ranges.
   The v1 end-time bound is corrected from inclusive to exclusive to match the
-  BOLT 07 `gossip_timestamp_filter` spec. New SQL queries and composite indexes
+  BOAT 07 `gossip_timestamp_filter` spec. New SQL queries and composite indexes
   are added for efficient v2 block-height range scans.
 * [Version `FilterKnownChanIDs` and fix `FetchChannelEdgesByID` zombie
   fallback](https://github.com/novamailinc/ant/pull/10717) so that gossip

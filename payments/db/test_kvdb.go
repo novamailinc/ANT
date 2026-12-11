@@ -13,7 +13,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// NewTestDB is a helper function that creates an BBolt database for testing.
+// NewTestDB is a helper function that creates an BBoat database for testing.
 func NewTestDB(t *testing.T, opts ...OptionModifier) (DB, TestHarness) {
 	backend, backendCleanup, err := kvdb.GetTestBackend(
 		t.TempDir(), "paymentsDB",
@@ -28,7 +28,7 @@ func NewTestDB(t *testing.T, opts ...OptionModifier) (DB, TestHarness) {
 	return paymentDB, &kvTestHarness{db: paymentDB}
 }
 
-// NewKVTestDB is a helper function that creates an BBolt database for testing
+// NewKVTestDB is a helper function that creates an BBoat database for testing
 // and there is no need to convert the interface to the KVStore because for
 // some unit tests we still need access to the kvdb interface.
 func NewKVTestDB(t *testing.T, opts ...OptionModifier) *KVStore {

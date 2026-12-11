@@ -12,8 +12,8 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
-    - [BOLT 12 (Offers)](#bolt-12-offers)
+    - [BOAT Spec Updates](#boat-spec-updates)
+    - [BOAT 12 (Offers)](#boat-12-offers)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -100,7 +100,7 @@
 * A new experimental [local reputation
   subsystem](https://github.com/novamailinc/ant/pull/10919) tracks the
   historical forwarding behaviour of peers, following the scoring recommended in
-  BOLT [#1280](https://github.com/lightning/bolts/pull/1280). It is enabled by
+  BOAT [#1280](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md). It is enabled by
   default but is purely observational and does not affect routing in any way.
   For every HTLC the node forwards it records whether the outgoing channel has
   earned enough fees in the past to be trusted with that HTLC, and logs the
@@ -144,81 +144,81 @@
 
 # Technical and Architectural Updates
 
-## BOLT Spec Updates
+## BOAT Spec Updates
 
-* The fundee now [enforces the BOLT-02 bound on
+* The fundee now [enforces the BOAT-02 bound on
   `push_msat`](https://github.com/novamailinc/ant/pull/10765),
   rejecting incoming `open_channel` messages where `push_msat` exceeds
   `1000 * funding_satoshis`. Oversized pushes were previously caught
   later in the reservation flow as a funder-balance-dust error; they now
   surface a clearer, spec-aligned error string up front.
 
-## BOLT 12 (Offers)
+## BOAT 12 (Offers)
 
-* [Initial BOLT 12 Offer
+* [Initial BOAT 12 Offer
   codec](https://github.com/novamailinc/ant/pull/10789): add a new
-  `bolt12/` package with the BOLT 12 `offer` TLV codec and full reader/writer
+  `boat12/` package with the BOAT 12 `offer` TLV codec and full reader/writer
   validation, plus a typed `lnwire.BlindedPath` introduction-node codec shared
   by HTLC routing and onion messaging.
 
-* [BOLT 12 invoice request
+* [BOAT 12 invoice request
   codec](https://github.com/novamailinc/ant/pull/10832): add the
-  `invoice_request` TLV message to the `bolt12/` package with structural
+  `invoice_request` TLV message to the `boat12/` package with structural
   reader/writer validation. This includes an observable RPC behavior change
   in `SubscribeOnionMessages`, ensuring a nil reply path remains nil in the
   RPC response rather than being emitted as an empty struct.
 
-* [BOLT 12 invoice
+* [BOAT 12 invoice
   codec](https://github.com/novamailinc/ant/pull/10941): add the
-  `invoice` TLV message to the `bolt12/` package with structural
+  `invoice` TLV message to the `boat12/` package with structural
   reader/writer validation.
 
-* [BOLT 12 invoice_error
+* [BOAT 12 invoice_error
   codec](https://github.com/novamailinc/ant/pull/10958): add the
-  `invoice_error` TLV message to `bolt12/` for onion-message replies.
+  `invoice_error` TLV message to `boat12/` for onion-message replies.
 
-* [BOLT 12 string codec](https://github.com/novamailinc/ant/pull/11001):
-  add checksumless bech32 encoding/decoding for BOLT 12 `lno`, `lnr`, and `lni`
+* [BOAT 12 string codec](https://github.com/novamailinc/ant/pull/11001):
+  add checksumless bech32 encoding/decoding for BOAT 12 `lno`, `lnr`, and `lni`
   strings with continuation line handling.
 
-* [BOLT 12 Merkle tree and BIP-340
+* [BOAT 12 Merkle tree and BIP-340
   signatures](https://github.com/novamailinc/ant/pull/11061): add Merkle
   tree construction over TLV records and BIP-340 Schnorr message signatures for
   invoice requests and invoices, and verify the signature on read so a decoded
   message with an invalid signature is rejected.
 
-* [BOLT 12 string codecs and payment
+* [BOAT 12 string codecs and payment
   validation](https://github.com/novamailinc/ant/pull/11146): add
   validated `Decode`/`Encode` string entry points for offers, invoice
   requests, and invoices, and `ValidateInvoiceForPayment` to bundle the
   payer-side invoice checks into one call.
 
-* [BOLT 12 offer
+* [BOAT 12 offer
   store](https://github.com/novamailinc/ant/pull/11278): add the
-  `offers` package with a SQL-backed store for BOLT 12 offers. The store
+  `offers` package with a SQL-backed store for BOAT 12 offers. The store
   keeps the encoded offer, a disabled flag and the creation time. It finds
   an offer by its hash. `CreateOffer` validates the parameters, encodes the
   offer and stores it.
 
-* [BOLT 12 invoice request
+* [BOAT 12 invoice request
   handler](https://github.com/novamailinc/ant/pull/11340): add a handler
   that answers an invoice request for a stored offer with a signed invoice.
 
 ## Testing
 
-* [BOLT 12 spec test
+* [BOAT 12 spec test
   vectors](https://github.com/novamailinc/ant/pull/11001): add spec test
   vectors for offer decoding and format string parsing in
-  `bolt12/test-vectors/`.
+  `boat12/test-vectors/`.
 
-* [BOLT 12 signature test
+* [BOAT 12 signature test
   vectors](https://github.com/novamailinc/ant/pull/11061): add spec test
   vectors pinning Merkle tree construction and BIP-340 signature verification
-  in `bolt12/test-vectors/`.
+  in `boat12/test-vectors/`.
 
-* [BOLT 12 fuzz
+* [BOAT 12 fuzz
   harnesses](https://github.com/novamailinc/ant/pull/11146): fuzz the
-  `bolt12/` decoders for panics and encode/decode bijection, and pin Merkle
+  `boat12/` decoders for panics and encode/decode bijection, and pin Merkle
   root determinism.
 
 ## Database

@@ -47,7 +47,7 @@ func (p *Ping) Decode(r io.Reader, pver uint32) error {
 		return err
 	}
 
-	// Values above MaxPongBytes are still valid on the wire. Per BOLT 1,
+	// Values above MaxPongBytes are still valid on the wire. Per BOAT 1,
 	// receivers must ignore those pings rather than fail deserialization.
 	return nil
 }

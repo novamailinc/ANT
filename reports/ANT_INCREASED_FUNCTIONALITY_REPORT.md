@@ -13,7 +13,7 @@ value, and the test proof for the new value.
 Old value: 16777215 sats, 0.16777215 BTC.
 Location: funding/manager.go, MaxBtcFundingAmount, defined as
 (1<<24) minus 1. The comment in the code says this limit is defined
-in BOLT 0002, and serves as an initial precautionary limit while
+in BOAT 0002, and serves as an initial precautionary limit while
 implementations are battle tested in the real world.
 Meaning: a channel that is not a wumbo channel cannot be larger than
 about 0.16 BTC. A payment cannot be larger than its channel, so
@@ -74,7 +74,7 @@ already scales with channel size. Raising the channel cap to 100 BTC
 raises the payment cap to about 99 BTC automatically.
 
 3 What was not changed
-1 The BOLT 0002 non wumbo limit of 16777215 sats is unchanged.
+1 The BOAT 0002 non wumbo limit of 16777215 sats is unchanged.
 2 The one percent channel reserve in RequiredRemoteMaxValue is
 unchanged.
 3 The maximum number of HTLCs per channel is unchanged. That is a

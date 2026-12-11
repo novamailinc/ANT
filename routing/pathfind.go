@@ -264,7 +264,7 @@ func newRoute(sourceVertex route.Vertex,
 
 		if i == len(pathEdges)-1 {
 			// If this is the last hop, then the hop payload will
-			// contain the exact amount. In BOLT #4: Onion Routing
+			// contain the exact amount. In BOAT #4: Onion Routing
 			// Protocol / "Payload for the Last Node", this is
 			// detailed.
 			amtToForward = finalHop.amt
@@ -451,7 +451,7 @@ type graphParams struct {
 
 	// additionalEdges is an optional set of edges that should be
 	// considered during path finding, that is not already found in the
-	// channel graph. These can either be private edges for bolt 11 invoices
+	// channel graph. These can either be private edges for boat 11 invoices
 	// or blinded edges when a payment to a blinded path is made.
 	additionalEdges map[route.Vertex][]AdditionalEdge
 
@@ -1117,7 +1117,7 @@ func findPath(g *graphParams, r *RestrictParams, cfg *PathFindingConfig,
 		for _, reverseEdge := range additionalEdgesWithSrc[pivot] {
 			// Assume zero inbound fees for route hints. If inbound
 			// fees would apply, they couldn't be communicated in
-			// bolt11 invoices currently.
+			// boat11 invoices currently.
 			inboundFee := models.InboundFee{}
 
 			// Hop hints don't contain a capacity. We set one here,

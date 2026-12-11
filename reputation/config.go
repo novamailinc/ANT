@@ -8,7 +8,7 @@ import (
 const (
 	// defaultResolutionPeriod is the amount of time an HTLC is allowed to
 	// resolve in that classifies as "good" behaviour. The protocol allows
-	// for a 60s MPP timeout, so BOLT #1280 recommends 90s.
+	// for a 60s MPP timeout, so BOAT #1280 recommends 90s.
 	defaultResolutionPeriod = 90 * time.Second
 
 	// defaultRevenueWindow is the largest cltv delta from the current block
@@ -24,7 +24,7 @@ const (
 	defaultReputationMultiplier = 12
 
 	// defaultRevenueWindowCount is the number of rolling windows over which
-	// the incoming-revenue aggregated average is measured; BOLT #1280
+	// the incoming-revenue aggregated average is measured; BOAT #1280
 	// (window_total) recommends at least 6. It is distinct from
 	// defaultReputationMultiplier, which sizes only the outgoing-reputation
 	// window.

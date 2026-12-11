@@ -71,7 +71,7 @@ func (v Vertex) String() string {
 }
 
 // Hop represents an intermediate or final node of the route. This naming
-// is in line with the definition given in BOLT #4: Onion Routing Protocol.
+// is in line with the definition given in BOAT #4: Onion Routing Protocol.
 // The struct houses the channel along which this hop can be reached and
 // the values necessary to create the HTLC that needs to be sent to the
 // next hop. It is also used to encode the per-hop payload included within
@@ -130,7 +130,7 @@ func (h *Hop) PackHopPayload(w io.Writer, nextChanID uint64) error {
 		record.NewLockTimeRecord(&h.OutgoingTimeLock),
 	)
 
-	// BOLT 04 says the next_hop_id should be omitted for the final hop,
+	// BOAT 04 says the next_hop_id should be omitted for the final hop,
 	// but present for all others.
 	//
 	// TODO(conner): test using hop.Exit once available

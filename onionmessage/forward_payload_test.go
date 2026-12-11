@@ -48,7 +48,7 @@ func encodePayload(t *testing.T, payload *lnwire.OnionMessagePayload) []byte {
 	return b
 }
 
-// TestForwardPayloadFields exercises the BOLT 4 payload rules for onion
+// TestForwardPayloadFields exercises the BOAT 4 payload rules for onion
 // messages with blinded onions: a forwarding hop accepts only
 // encrypted_recipient_data in its outer payload and no path_id in its
 // decrypted route data, while the final hop accepts all of these records.

@@ -341,7 +341,7 @@ func (r *RouterBackend) parseQueryRoutesRequest(in *lnrpc.QueryRoutesRequest) (
 		// finalCLTVDelta varies depending on whether we're sending to
 		// a blinded route or an unblinded node. For blinded paths,
 		// our final cltv is already baked into the path so we restrict
-		// this value to zero on the API. Bolt11 invoices have a
+		// this value to zero on the API. Boat11 invoices have a
 		// default, so we'll fill that in for the non-blinded case.
 		finalCLTVDelta uint16
 
@@ -385,7 +385,7 @@ func (r *RouterBackend) parseQueryRoutesRequest(in *lnrpc.QueryRoutesRequest) (
 		}
 
 		// Set a non-zero final CLTV delta for payments that are not
-		// to blinded paths, as bolt11 has a default final cltv delta
+		// to blinded paths, as boat11 has a default final cltv delta
 		// value that is used in the absence of a value.
 		finalCLTVDelta = r.DefaultFinalCltvDelta
 		if in.FinalCltvDelta != 0 {
@@ -862,7 +862,7 @@ func (r *RouterBackend) UnmarshallRoute(rpcroute *lnrpc.Route) (
 		// HTLC set. The final node checks that every part declares the
 		// same total and withholds fulfillment until the received parts
 		// reach that amount. Since only the final node performs
-		// this set-level check, BOLT 4 only permits the field in its
+		// this set-level check, BOAT 4 only permits the field in its
 		// payload.
 		if hop.TotalAmtMsat != 0 && i != len(rpcroute.Hops)-1 {
 			return nil, errors.New("blinded total amount can " +

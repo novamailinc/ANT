@@ -32,7 +32,7 @@ func (m *mockPassphraseWallet) ChangePassphrase(ctx context.Context,
 	return args.Error(0)
 }
 
-// newTestMacaroonBackend creates a bbolt-backed macaroon store unlocked
+// newTestMacaroonBackend creates a bboat-backed macaroon store unlocked
 // under pw in dir and leaves the kvdb backend open until test cleanup.
 func newTestMacaroonBackend(t *testing.T, dir string,
 	pw []byte) kvdb.Backend {
@@ -40,7 +40,7 @@ func newTestMacaroonBackend(t *testing.T, dir string,
 	t.Helper()
 
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, filepath.Join(dir, "macaroons.db"),
+		kvdb.BoatBackendName, filepath.Join(dir, "macaroons.db"),
 		true, kvdb.DefaultDBTimeout, false,
 	)
 	require.NoError(t, err)

@@ -590,7 +590,7 @@ func TestCheckCommitTxSize(t *testing.T) {
 }
 
 // TestCommitHTLCSigTieBreak asserts that HTLC signatures are sent the proper
-// BIP69+CLTV sorting expected by BOLT 3 when multiple HTLCs have identical
+// BIP69+CLTV sorting expected by BOAT 3 when multiple HTLCs have identical
 // payment hashes and amounts, but differing CLTVs. This is exercised by adding
 // the HTLCs in the descending order of their CLTVs, and asserting that their
 // order is reversed when signing.

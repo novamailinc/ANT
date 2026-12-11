@@ -22,7 +22,7 @@ Style rules:
 **PRs:** #XXXX, #YYYY
 **Risk:** headline | high-regression | new-rpc | operator-feature
 **Audience:** node operators | RPC clients | LSPs | wallet integrators
-**Backends affected:** bbolt | sqlite | postgres | all
+**Backends affected:** bboat | sqlite | postgres | all
 **Networks:** regtest | signet | testnet | mainnet
 
 ## What this feature does

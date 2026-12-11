@@ -11,7 +11,7 @@ const (
 	numberOfTypes uint32 = 300
 
 	// customTypeStart defines the beginning of the custom TLV type range as
-	// defined in BOLT-01.
+	// defined in BOAT-01.
 	customTypeStart uint32 = 65536
 
 	// pureTLVSecondSignedTypeRangeStart defines the first TLV type of the

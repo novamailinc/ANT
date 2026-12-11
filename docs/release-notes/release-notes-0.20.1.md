@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -138,10 +138,10 @@
 ## Deprecations
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * [Enforce non-zero timestamps](https://github.com/novamailinc/ant/pull/10469)
-  for `channel_update` (as required by BOLT 7) and `node_announcement` messages.
+  for `channel_update` (as required by BOAT 7) and `node_announcement` messages.
   Gossip messages with zero timestamps are now rejected. For `channel_update`
   messages, remote peers sending such invalid messages will have their ban score
   incremented.

@@ -19,7 +19,7 @@ import (
 	"github.com/btcsuite/btcd/txscript/v2"
 	"github.com/btcsuite/btcd/wire/v2"
 	"github.com/btcsuite/btcwallet/walletdb"
-	_ "github.com/btcsuite/btcwallet/walletdb/bdb" // Required to register the boltdb walletdb implementation.
+	_ "github.com/btcsuite/btcwallet/walletdb/bdb" // Required to register the boatdb walletdb implementation.
 	"github.com/lightninglabs/neutrino"
 	"github.com/novamailinc/ant/blockcache"
 	graphdb "github.com/novamailinc/ant/graph/db"
@@ -764,7 +764,7 @@ var interfaceImpls = []struct {
 
 			dbName := filepath.Join(spvDir, "neutrino.db")
 			spvDatabase, err := walletdb.Create(
-				kvdb.BoltBackendName, dbName, true,
+				kvdb.BoatBackendName, dbName, true,
 				kvdb.DefaultDBTimeout, false,
 			)
 			if err != nil {

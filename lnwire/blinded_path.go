@@ -54,7 +54,7 @@ var (
 	_ tlv.RecordProducer = (*BlindedPaths)(nil)
 )
 
-// Record returns a TLV record for a single BlindedPath at the BOLT 4 reply_path
+// Record returns a TLV record for a single BlindedPath at the BOAT 4 reply_path
 // TLV type. Used directly by OnionMessagePayload's reply_path encoding.
 func (p *BlindedPath) Record() tlv.Record {
 	return tlv.MakeDynamicRecord(

@@ -776,11 +776,11 @@ func TestHtlcIncomingResolverCustomHtlc(t *testing.T) {
 	require.NotZero(t, ctx.registry.notifyCalls.Load())
 }
 
-// TestHtlcIncomingResolverBolt12Envelope verifies that the resolver passes the
+// TestHtlcIncomingResolverBoat12Envelope verifies that the resolver passes the
 // stored blinding point of the HTLC to the onion processor, and passes the
 // decoded payload, with the invoice envelope and the path id, to the registry.
-// The registry rebuilds a BOLT 12 invoice without a row from them.
-func TestHtlcIncomingResolverBolt12Envelope(t *testing.T) {
+// The registry rebuilds a BOAT 12 invoice without a row from them.
+func TestHtlcIncomingResolverBoat12Envelope(t *testing.T) {
 	t.Parallel()
 	defer timeout()()
 

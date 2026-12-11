@@ -13,7 +13,7 @@ import (
 
 const (
 	// MinCustomRecordsTlvType is the minimum custom records TLV type as
-	// defined in BOLT 01.
+	// defined in BOAT 01.
 	MinCustomRecordsTlvType = 65536
 )
 

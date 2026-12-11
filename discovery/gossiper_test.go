@@ -47,7 +47,7 @@ import (
 )
 
 func init() {
-	// BOLT 7 requires node ID 1 to be the lexicographically lesser of the
+	// BOAT 7 requires node ID 1 to be the lexicographically lesser of the
 	// two node keys, and the node ordering fix enforces it during
 	// validation. Sort the shared test node keys once so every test
 	// fixture builds compliant announcements without per-call handling.
@@ -819,7 +819,7 @@ func (ctx *testCtx) createAnnouncementWithoutProof(blockHeight uint32,
 		},
 		Features: testFeatures,
 	}
-	// BOLT 7 requires node ID 1 to be the lexicographically lesser of the
+	// BOAT 7 requires node ID 1 to be the lexicographically lesser of the
 	// two node keys. The caller may pass the keys in either order, so we
 	// sort them before building the announcement.
 	if bytes.Compare(key1.SerializeCompressed(),
@@ -880,7 +880,7 @@ func (ctx *testCtx) createRemoteChannelAnnouncement(blockHeight uint32,
 func (ctx *testCtx) createChannelAnnouncement(blockHeight uint32, key1,
 	key2 *btcec.PrivateKey,
 	opts ...fundingTxOption) (*lnwire.ChannelAnnouncement1, error) {
-	// BOLT 7 requires node ID 1 to be the lexicographically lesser of the
+	// BOAT 7 requires node ID 1 to be the lexicographically lesser of the
 	// two node keys. Sort the keys before building and signing the
 	// announcement so every signature lands in the right position.
 	if bytes.Compare(key1.PubKey().SerializeCompressed(),
@@ -2842,7 +2842,7 @@ func TestExtraDataNodeAnnouncementValidation(t *testing.T) {
 }
 
 // TestZeroTimestampNodeAnnouncementRejection tests that a NodeAnnouncement with
-// a zero timestamp is rejected per BOLT 7.
+// a zero timestamp is rejected per BOAT 7.
 func TestZeroTimestampNodeAnnouncementRejection(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()
@@ -2867,7 +2867,7 @@ func TestZeroTimestampNodeAnnouncementRejection(t *testing.T) {
 }
 
 // TestZeroTimestampChannelUpdateRejection tests that a ChannelUpdate with a
-// zero timestamp is rejected per BOLT 7.
+// zero timestamp is rejected per BOAT 7.
 func TestZeroTimestampChannelUpdateRejection(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()

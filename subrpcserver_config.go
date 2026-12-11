@@ -137,7 +137,7 @@ func (s *subRPCServerConfigs) PopulateDependencies(cfg *Config,
 	auxDataParser fn.Option[AuxDataParser],
 	invoiceHtlcModifier *invoices.HtlcModificationInterceptor,
 	offerCreator fn.Option[invoicesrpc.OfferCreator],
-	bolt12Backend fn.Option[invoicesrpc.Bolt12Backend]) error {
+	boat12Backend fn.Option[invoicesrpc.Boat12Backend]) error {
 
 	// First, we'll use reflect to obtain a version of the config struct
 	// that allows us to programmatically inspect its fields.
@@ -316,12 +316,12 @@ func (s *subRPCServerConfigs) PopulateDependencies(cfg *Config,
 				)
 			})
 
-			setBolt12Backend := func(b invoicesrpc.Bolt12Backend) {
-				subCfgValue.FieldByName("Bolt12Backend").Set(
+			setBoat12Backend := func(b invoicesrpc.Boat12Backend) {
+				subCfgValue.FieldByName("Boat12Backend").Set(
 					reflect.ValueOf(b),
 				)
 			}
-			bolt12Backend.WhenSome(setBolt12Backend)
+			boat12Backend.WhenSome(setBoat12Backend)
 
 		case *neutrinorpc.Config:
 			subCfgValue := extractReflectValue(subCfg)

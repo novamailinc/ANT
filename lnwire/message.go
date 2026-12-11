@@ -239,7 +239,7 @@ type Message interface {
 	MsgType() MessageType
 }
 
-// LinkUpdater is an interface implemented by most messages in BOLT 2 that are
+// LinkUpdater is an interface implemented by most messages in BOAT 2 that are
 // allowed to update the channel state.
 type LinkUpdater interface {
 	// All LinkUpdater messages are messages and so we embed the interface

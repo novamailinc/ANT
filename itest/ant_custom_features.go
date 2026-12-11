@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// testCustomFeatures tests advertisement of custom features in various bolt 9
+// testCustomFeatures tests advertisement of custom features in various boat 9
 // sets. For completeness, it also asserts that features aren't set in places
 // where they aren't intended to be.
 func testCustomFeatures(ht *lntest.HarnessTest) {

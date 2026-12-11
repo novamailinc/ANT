@@ -102,7 +102,7 @@ for private channels or LSPs.
 
 Private channels present unique challenges for fee estimation since they don't
 exist in the public channel graph. `EstimateRouteFee` handles these through hop
-hints provided in BOLT11 invoices.
+hints provided in BOAT11 invoices.
 
 ### Hop Hint Processing
 
@@ -346,7 +346,7 @@ than the single-path probe, potentially resulting in lower actual fees.
 ### LSP Heuristic Accuracy
 
 Can produce false positives (CLN nodes with liquidity hints) and false negatives
-(magic routing hints from services like Boltz). Recent improvements check public
+(magic routing hints from services like Boatz). Recent improvements check public
 graph existence to reduce false positives.
 
 ### Route Hint Validation

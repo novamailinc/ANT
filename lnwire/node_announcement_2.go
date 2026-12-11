@@ -231,7 +231,7 @@ func (n *NodeAnnouncement2) NodeFeatures() *FeatureVector {
 
 // Addresses returns the addresses that the node can be reached at, with every
 // unusable entry left out. An entry with a zero port is unusable, and so is a
-// DNS entry whose hostname fails ValidateDNSAddr. BOLT 7 tells a receiver to
+// DNS entry whose hostname fails ValidateDNSAddr. BOAT 7 tells a receiver to
 // ignore such an address and keep the rest of the announcement, so a
 // consumer uses this method rather than the raw address fields.
 //
@@ -326,7 +326,7 @@ func (n *NodeAlias2) Record() tlv.Record {
 	)
 }
 
-// ValidateNodeAlias2 validates that the node alias contains BOLT text and is
+// ValidateNodeAlias2 validates that the node alias contains BOAT text and is
 // within the 32-byte limit.
 func ValidateNodeAlias2(alias []byte) error {
 	if len(alias) == 0 {
@@ -338,8 +338,8 @@ func ValidateNodeAlias2(alias []byte) error {
 			len(alias))
 	}
 
-	if !ValidBoltText(alias) {
-		return errors.New("node alias contains invalid BOLT text")
+	if !ValidBoatText(alias) {
+		return errors.New("node alias contains invalid BOAT text")
 	}
 
 	return nil

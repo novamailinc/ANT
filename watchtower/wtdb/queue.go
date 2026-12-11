@@ -75,7 +75,7 @@ type Serializable interface {
 	Decode(r io.Reader) error
 }
 
-// DiskQueueDB is a generic Bolt DB implementation of the Queue interface.
+// DiskQueueDB is a generic Boat DB implementation of the Queue interface.
 type DiskQueueDB[T Serializable] struct {
 	db          kvdb.Backend
 	topLevelBkt []byte
@@ -88,7 +88,7 @@ type DiskQueueDB[T Serializable] struct {
 var _ Queue[Serializable] = (*DiskQueueDB[Serializable])(nil)
 
 // NewQueueDB constructs a new DiskQueueDB. A queueBktName must be provided so
-// that the DiskQueueDB can create its own namespace in the bolt db.
+// that the DiskQueueDB can create its own namespace in the boat db.
 func NewQueueDB[T Serializable](db kvdb.Backend, queueBktName []byte,
 	constructor func() T,
 	onItemWrite func(tx kvdb.RwTx, item T) error) Queue[T] {

@@ -147,7 +147,7 @@ var (
 			SchemaVersion: 17,
 		},
 		{
-			Name:          "000018_bolt12_invoices",
+			Name:          "000018_boat12_invoices",
 			Version:       21,
 			SchemaVersion: 18,
 		},

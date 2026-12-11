@@ -3,10 +3,10 @@ package kvdb
 import "time"
 
 const (
-	// BoltBackendName is the name of the backend that should be passed into
+	// BoatBackendName is the name of the backend that should be passed into
 	// kvdb.Create to initialize a new instance of kvdb.Backend backed by a
-	// live instance of bbolt.
-	BoltBackendName = "bdb"
+	// live instance of bboat.
+	BoatBackendName = "bdb"
 
 	// EtcdBackendName is the name of the backend that should be passed into
 	// kvdb.Create to initialize a new instance of kvdb.Backend backed by a
@@ -23,18 +23,18 @@ const (
 	// by a live instance of sqlite.
 	SqliteBackendName = "sqlite"
 
-	// DefaultBoltAutoCompactMinAge is the default minimum time that must
-	// have passed since a bolt database file was last compacted for the
+	// DefaultBoatAutoCompactMinAge is the default minimum time that must
+	// have passed since a boat database file was last compacted for the
 	// compaction to be considered again.
-	DefaultBoltAutoCompactMinAge = time.Hour * 24 * 7
+	DefaultBoatAutoCompactMinAge = time.Hour * 24 * 7
 
 	// DefaultDBTimeout specifies the default timeout value when opening
-	// the bbolt database.
+	// the bboat database.
 	DefaultDBTimeout = time.Second * 60
 )
 
-// BoltConfig holds bolt configuration.
-type BoltConfig struct {
+// BoatConfig holds boat configuration.
+type BoatConfig struct {
 	NoFreelistSync bool `long:"nofreelistsync" description:"Whether the databases used within ant should sync their freelist to disk. This is set to true by default, meaning we don't sync the free-list resulting in improved memory performance during operation, but with an increase in startup time."`
 
 	AutoCompact bool `long:"auto-compact" description:"Whether the databases used within ant should automatically be compacted on every startup (and if the database has the configured minimum age). This is disabled by default because it requires additional disk space to be available during the compaction that is freed afterwards. In general compaction leads to smaller database files."`

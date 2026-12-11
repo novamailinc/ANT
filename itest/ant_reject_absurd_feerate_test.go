@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// testRejectAbsurdCommitFeerate covers the two BOLT-02 checks that bound the
+// testRejectAbsurdCommitFeerate covers the two BOAT-02 checks that bound the
 // commitment feerate a channel initiator can impose on the fundee: a
 // feerate_per_kw the fundee considers unreasonably large, and an initial
 // commitment whose outputs both sit at or below the reserve the initiator

@@ -35,19 +35,19 @@ var (
 	ErrDecayedLogCorrupted = errors.New("decayed log structure corrupted")
 )
 
-// NewBoltBackendCreator returns a function that creates a new bbolt backend for
+// NewBoatBackendCreator returns a function that creates a new bboat backend for
 // the decayed logs database.
-func NewBoltBackendCreator(dbPath,
-	dbFileName string) func(boltCfg *kvdb.BoltConfig) (kvdb.Backend, error) {
+func NewBoatBackendCreator(dbPath,
+	dbFileName string) func(boatCfg *kvdb.BoatConfig) (kvdb.Backend, error) {
 
-	return func(boltCfg *kvdb.BoltConfig) (kvdb.Backend, error) {
-		cfg := &kvdb.BoltBackendConfig{
+	return func(boatCfg *kvdb.BoatConfig) (kvdb.Backend, error) {
+		cfg := &kvdb.BoatBackendConfig{
 			DBPath:            dbPath,
 			DBFileName:        dbFileName,
-			NoFreelistSync:    boltCfg.NoFreelistSync,
-			AutoCompact:       boltCfg.AutoCompact,
-			AutoCompactMinAge: boltCfg.AutoCompactMinAge,
-			DBTimeout:         boltCfg.DBTimeout,
+			NoFreelistSync:    boatCfg.NoFreelistSync,
+			AutoCompact:       boatCfg.AutoCompact,
+			AutoCompactMinAge: boatCfg.AutoCompactMinAge,
+			DBTimeout:         boatCfg.DBTimeout,
 		}
 
 		// Use default path for log database.
@@ -55,9 +55,9 @@ func NewBoltBackendCreator(dbPath,
 			cfg.DBPath = defaultDbDirectory
 		}
 
-		db, err := kvdb.GetBoltBackend(cfg)
+		db, err := kvdb.GetBoatBackend(cfg)
 		if err != nil {
-			return nil, fmt.Errorf("could not open boltdb: %w", err)
+			return nil, fmt.Errorf("could not open boatdb: %w", err)
 		}
 
 		return db, nil
@@ -68,7 +68,7 @@ func NewBoltBackendCreator(dbPath,
 // HashPrefixSize bytes of a sha256-hashed shared secret along with a node's
 // CLTV value. It is a decaying log meaning there will be a garbage collector
 // to collect entries which are expired according to their stored CLTV value
-// and the current block height. DecayedLog wraps boltdb for simplicity and
+// and the current block height. DecayedLog wraps boatdb for simplicity and
 // batches writes to the database to decrease write contention.
 type DecayedLog struct {
 	started int32 // To be used atomically.
@@ -136,7 +136,7 @@ func (d *DecayedLog) initBuckets() error {
 	}, func() {})
 }
 
-// Stop halts the garbage collector and closes boltdb.
+// Stop halts the garbage collector and closes boatdb.
 func (d *DecayedLog) Stop() error {
 	log.Debugf("DecayedLog shutting down...")
 	defer log.Debugf("DecayedLog shutdown complete")
@@ -321,7 +321,7 @@ func (d *DecayedLog) Put(hash *sphinx.HashPrefix, cltv uint32) error {
 //
 // TODO(yy): remove this method and use `Put` instead.
 func (d *DecayedLog) PutBatch(b *sphinx.Batch) (*sphinx.ReplaySet, error) {
-	// Since batched boltdb txns may be executed multiple times before
+	// Since batched boatdb txns may be executed multiple times before
 	// succeeding, we will create a new replay set for each invocation to
 	// avoid any side-effects. If the txn is successful, this replay set
 	// will be merged with the replay set computed during batch construction

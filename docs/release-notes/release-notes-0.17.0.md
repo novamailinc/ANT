@@ -11,7 +11,7 @@
   - [Breaking Changes](#breaking-changes)
   - [Performance Improvements](#performance-improvements)
  - [Technical and Architectural Updates](#technical-and-architectural-updates)
-   - [BOLT Spec Updates](#bolt-spec-updates)
+   - [BOAT Spec Updates](#boat-spec-updates)
    - [Testing](#testing)
    - [Database](#database)
    - [Code Health](#code-health)
@@ -29,7 +29,7 @@
   transaction fails to be broadcasted by the
   bitcoind backend](https://github.com/novamailinc/ant/pull/7746).
 
-* [Updated bbolt to v1.3.7](https://github.com/novamailinc/ant/pull/7796)
+* [Updated bboat to v1.3.7](https://github.com/novamailinc/ant/pull/7796)
   in order to address mmap issues affecting certain older iPhone devices.
 
 * [Stop rejecting payments that overpay or over-timelock the final
@@ -191,7 +191,7 @@ None
   the `dev` build tag and `--protocol.custom-nodeann`, `--protocol.custom-init`
   and `--protocol.custom-invoice` flags to set feature bits for various feature
   "sets", as defined in
-  [BOLT 9](https://github.com/lightning/bolts/blob/master/09-features.md).
+  [BOAT 9](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md).
 
 * `OpenChannel` now accepts an [optional `memo`
   argument](https://github.com/novamailinc/ant/pull/7668) for specifying
@@ -286,13 +286,13 @@ None
 ## Performance Improvements
 None
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 None
 ## Testing
 * [Started](https://github.com/novamailinc/ant/pull/7494) running fuzz
   tests in CI.
 
-* [Derandomized](https://github.com/novamailinc/ant/pull/7618) the BOLT
+* [Derandomized](https://github.com/novamailinc/ant/pull/7618) the BOAT
   8 fuzz tests.
 
 * [Improved](https://github.com/novamailinc/ant/pull/7723) invoice fuzz

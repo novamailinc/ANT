@@ -8,7 +8,7 @@ import (
 )
 
 // CustomTypeStart is the start of the custom type range for peer messages as
-// defined in BOLT 01.
+// defined in BOAT 01.
 const CustomTypeStart MessageType = 32768
 
 var (

@@ -212,7 +212,7 @@ func TestLinkedPRs(t *testing.T) {
 	content := strings.Join([]string{
 		"[a](https://github.com/novamailinc/ant/pull/11327)",
 		"[b](https://github.com/novamailinc/ant/pull/113270)",
-		"[c](https://github.com/lightning/bolts/pull/1059)",
+		"[c](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)",
 	}, "\n")
 
 	require.Equal(t, map[int]bool{11327: true, 113270: true},

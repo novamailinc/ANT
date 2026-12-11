@@ -31,7 +31,7 @@ var (
 // DNSAddress is used to represent a DNS address of a node.
 type DNSAddress struct {
 	// Hostname is the DNS hostname of the address. This MUST only contain
-	// ASCII characters as per Bolt #7. The maximum length that this may
+	// ASCII characters as per Boat #7. The maximum length that this may
 	// be is 255 bytes.
 	Hostname string
 
@@ -55,13 +55,13 @@ func (d *DNSAddress) String() string {
 
 // ValidateDNSAddr validates that the DNS hostname is not empty and contains
 // only ASCII characters and of max length 255 characters and port is non zero
-// according to BOLT #7.
+// according to BOAT #7.
 func ValidateDNSAddr(hostname string, port uint16) error {
 	if hostname == "" {
 		return ErrEmptyDNSHostname
 	}
 
-	// Per BOLT 7, ports must not be zero for type 5 address (DNS address).
+	// Per BOAT 7, ports must not be zero for type 5 address (DNS address).
 	if port == 0 {
 		return ErrZeroPort
 	}

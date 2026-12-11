@@ -44,10 +44,10 @@ func (e ErrInvalidNodeAlias) Error() string {
 // freely chosen by the node operators.
 type NodeAlias [32]byte
 
-// NewNodeAlias creates a locally authored alias using the BOLT 1 writer
+// NewNodeAlias creates a locally authored alias using the BOAT 1 writer
 // rules.
 func NewNodeAlias(s string) (NodeAlias, error) {
-	if err := ValidateBoltTextForWrite([]byte(s)); err != nil {
+	if err := ValidateBoatTextForWrite([]byte(s)); err != nil {
 		return NodeAlias{}, &ErrInvalidNodeAlias{cause: err}
 	}
 
@@ -55,7 +55,7 @@ func NewNodeAlias(s string) (NodeAlias, error) {
 }
 
 // ParseNodeAlias reconstructs an unpadded alias from wire or stored data,
-// applying the BOLT 1 reader rules.
+// applying the BOAT 1 reader rules.
 func ParseNodeAlias(s string) (NodeAlias, error) {
 	var n NodeAlias
 
@@ -64,7 +64,7 @@ func ParseNodeAlias(s string) (NodeAlias, error) {
 			len(s))
 	}
 
-	if err := ValidateBoltText([]byte(s)); err != nil {
+	if err := ValidateBoatText([]byte(s)); err != nil {
 		return n, &ErrInvalidNodeAlias{cause: err}
 	}
 

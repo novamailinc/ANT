@@ -579,17 +579,17 @@ var stateUpdateInvalidBlobSize = stateUpdateTest{
 }
 
 func TestTowerDB(t *testing.T) {
-	dbCfg := &kvdb.BoltConfig{DBTimeout: kvdb.DefaultDBTimeout}
+	dbCfg := &kvdb.BoatConfig{DBTimeout: kvdb.DefaultDBTimeout}
 	dbs := []struct {
 		name string
 		init dbInit
 	}{
 		{
-			name: "fresh boltdb",
+			name: "fresh boatdb",
 			init: func(t *testing.T) watchtower.DB {
 				path := t.TempDir()
 
-				bdb, err := wtdb.NewBoltBackendCreator(
+				bdb, err := wtdb.NewBoatBackendCreator(
 					true, path, "watchtower.db",
 				)(dbCfg)
 				require.NoError(t, err)
@@ -605,11 +605,11 @@ func TestTowerDB(t *testing.T) {
 			},
 		},
 		{
-			name: "reopened boltdb",
+			name: "reopened boatdb",
 			init: func(t *testing.T) watchtower.DB {
 				path := t.TempDir()
 
-				bdb, err := wtdb.NewBoltBackendCreator(
+				bdb, err := wtdb.NewBoatBackendCreator(
 					true, path, "watchtower.db",
 				)(dbCfg)
 				require.NoError(t, err)
@@ -621,7 +621,7 @@ func TestTowerDB(t *testing.T) {
 				// Open the db again, ensuring we test a
 				// different path during open and that all
 				// buckets remain initialized.
-				bdb, err = wtdb.NewBoltBackendCreator(
+				bdb, err = wtdb.NewBoatBackendCreator(
 					true, path, "watchtower.db",
 				)(dbCfg)
 				require.NoError(t, err)

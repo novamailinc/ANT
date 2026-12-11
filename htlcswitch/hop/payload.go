@@ -225,7 +225,7 @@ func ValidateTLVPayload(parsedTypes map[tlv.Type][]byte,
 	finalHop bool, updateAddBlinding bool) error {
 
 	// Validate whether the sender properly included or omitted tlv records
-	// in accordance with BOLT 04.
+	// in accordance with BOAT 04.
 	err := ValidateParsedPayloadTypes(
 		parsedTypes, finalHop, updateAddBlinding,
 	)
@@ -268,7 +268,7 @@ func NewCustomRecords(parsedTypes tlv.TypeMap) record.CustomSet {
 // ValidateParsedPayloadTypes checks the types parsed from a hop payload to
 // ensure that the proper fields are either included or omitted. The finalHop
 // boolean should be true if the payload was parsed for an exit hop. The
-// requirements for this method are described in BOLT 04.
+// requirements for this method are described in BOAT 04.
 func ValidateParsedPayloadTypes(parsedTypes tlv.TypeMap,
 	isFinalHop, updateAddBlinding bool) error {
 
@@ -426,7 +426,7 @@ func (h *Payload) Metadata() []byte {
 }
 
 // InvoiceEnvelope returns the invoice envelope from the final-hop encrypted
-// data of a BOLT 12 blinded path. Returns nil for BOLT 11 blinded paths or
+// data of a BOAT 12 blinded path. Returns nil for BOAT 11 blinded paths or
 // when no envelope is present.
 func (h *Payload) InvoiceEnvelope() []byte {
 	return h.FwdInfo.InvoiceEnvelope
@@ -481,7 +481,7 @@ func getMinRequiredViolation(set tlv.TypeMap) *tlv.Type {
 func ValidateBlindedRouteData(blindedData *record.BlindedRouteData,
 	incomingAmount lnwire.MilliSatoshi, incomingTimelock uint32) error {
 
-	// Bolt 04 notes that we should enforce payment constraints _if_ they
+	// Boat 04 notes that we should enforce payment constraints _if_ they
 	// are present, so we do not fail if not provided.
 	var err error
 	blindedData.Constraints.WhenSome(

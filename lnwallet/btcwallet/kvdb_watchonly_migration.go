@@ -127,7 +127,7 @@ func MigrateKVDBWalletToWatchOnly(ctx context.Context, mgr *base.Manager,
 	chainKeyScope waddrmgr.KeyScope) (*base.Manager, *base.Wallet, error) {
 
 	// An injected wallet may lack the Manager and storage needed to release
-	// its Bolt lock before converting it.
+	// its Boat lock before converting it.
 	if mgr == nil || mgrCfg.OpenKVDB == nil {
 		return nil, nil, errors.New("watch-only migration requires " +
 			"active KVDB manager and storage config")

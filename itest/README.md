@@ -85,8 +85,8 @@ to run each of them.
 For both `make itest` and `make itest-parallel`, the following arguments are
 allowed,
 - `timeout`, specifies the timeout value used in testing.
-- `dbbackend`, specifies the database backend. Must be `bbolt`, `etcd`, or
-  `postgres`, default to `bbolt`.
+- `dbbackend`, specifies the database backend. Must be `bboat`, `etcd`, or
+  `postgres`, default to `bboat`.
 - `backend`, specifies the chain backend to be used. Must be one of,
 	- `btcd`, the default value.
 	- `neutrino`

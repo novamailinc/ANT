@@ -9,9 +9,9 @@ const (
 	// DefaultAssumedFinalCLTVDelta is the default value to be used as the
 	// final CLTV delta for a route if one is unspecified in the payment
 	// request.
-	// We adhere to the recommendation in BOLT 02 for terminal payments.
+	// We adhere to the recommendation in BOAT 02 for terminal payments.
 	// See also:
-	// https://github.com/lightning/bolts/blob/master/02-peer-protocol.md
+	// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 	DefaultAssumedFinalCLTVDelta = 24
 
 	// feeRateParts is the total number of parts used to express fee rates.

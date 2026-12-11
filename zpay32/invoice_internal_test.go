@@ -428,7 +428,7 @@ func TestParseDescription(t *testing.T) {
 
 	for i, test := range tests {
 		description, err := parseDescription(
-			test.data, lnwire.ValidateBoltText,
+			test.data, lnwire.ValidateBoatText,
 		)
 		if test.valid {
 			require.NoError(t, err, "case %d", i)
@@ -906,7 +906,7 @@ func TestParseTaggedFields(t *testing.T) {
 			var invoice Invoice
 			gotErr := parseTaggedFields(
 				&invoice, tc.data, netParams,
-				lnwire.ValidateBoltText,
+				lnwire.ValidateBoatText,
 			)
 			require.ErrorIs(t, gotErr, tc.wantErr)
 		})

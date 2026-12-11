@@ -1917,7 +1917,7 @@ func archiveClosedChannel(tx kvdb.RwTx, chanKey []byte,
 // forwarding-package state, deletes the channel bucket and its nested
 // revocation log entries, updates the outpoint index, and archives the close
 // summary. It is used by backends where nested-bucket deletion is cheap
-// (bbolt, etcd).
+// (bboat, etcd).
 func (c *ChannelStateDB) closeChannelSync(channel *OpenChannel,
 	summary *ChannelCloseSummary, statuses ...ChannelStatus) error {
 

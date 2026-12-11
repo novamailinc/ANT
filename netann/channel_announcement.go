@@ -95,7 +95,7 @@ func ValidateChannelAnn(a lnwire.ChannelAnnouncement,
 // that node signatures covers the announcement message, and that the bitcoin
 // signatures covers the node keys.
 func validateChannelAnn1(a *lnwire.ChannelAnnouncement1) error {
-	// BOLT 7 requires the node IDs to be in lexicographical order. Checking
+	// BOAT 7 requires the node IDs to be in lexicographical order. Checking
 	// this before validating signatures also rejects announcements that
 	// repeat a node ID.
 	if bytes.Compare(a.NodeID1[:], a.NodeID2[:]) >= 0 {

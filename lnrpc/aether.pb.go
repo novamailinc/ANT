@@ -1365,7 +1365,7 @@ type Failure_FailureCode int32
 
 const (
 	// The numbers assigned in this enumeration match the failure codes as
-	// defined in BOLT #4. Because protobuf 3 requires enums to start with 0,
+	// defined in BOAT #4. Because protobuf 3 requires enums to start with 0,
 	// a RESERVED value is added.
 	Failure_RESERVED                             Failure_FailureCode = 0
 	Failure_INCORRECT_OR_UNKNOWN_PAYMENT_DETAILS Failure_FailureCode = 1
@@ -1861,7 +1861,7 @@ type OnionMessageUpdate struct {
 	// between its static node private key and the path_key to derive the
 	// decryption key.
 	PathKey []byte `protobuf:"bytes,2,opt,name=path_key,json=pathKey,proto3" json:"path_key,omitempty"`
-	// Serialized Sphinx onion packet (BOLT 4) containing the layered, per-hop
+	// Serialized Sphinx onion packet (BOAT 4) containing the layered, per-hop
 	// encrypted payloads and routing instructions used to forward this message
 	// along its designated path.
 	Onion []byte `protobuf:"bytes,3,opt,name=onion,proto3" json:"onion,omitempty"`
@@ -1969,7 +1969,7 @@ type SendOnionMessageRequest struct {
 	// between its static node private key and the path_key to derive the
 	// decryption key.
 	PathKey []byte `protobuf:"bytes,2,opt,name=path_key,json=pathKey,proto3" json:"path_key,omitempty"`
-	// Serialized Sphinx onion packet (BOLT 4) containing the layered, per-hop
+	// Serialized Sphinx onion packet (BOAT 4) containing the layered, per-hop
 	// encrypted payloads and routing instructions used to forward this message
 	// along its designated path.
 	Onion         []byte `protobuf:"bytes,3,opt,name=onion,proto3" json:"onion,omitempty"`
@@ -10299,7 +10299,7 @@ type Hop struct {
 	// the receiver will treat all received payments including the same
 	// (payment_addr, set_id) pair  as being part of one logical payment. The
 	// payment will be settled by XORing the root_share's together and deriving the
-	// child hashes and preimages according to BOLT XX. Must be used in conjunction
+	// child hashes and preimages according to BOAT XX. Must be used in conjunction
 	// with mpp_record.
 	AmpRecord *AMPRecord `protobuf:"bytes,12,opt,name=amp_record,json=ampRecord,proto3" json:"amp_record,omitempty"`
 	// An optional set of key-value TLV records. This is useful within the context
@@ -10481,7 +10481,7 @@ type MPPRecord struct {
 	// payer of a multi-path payment. The payment_addr must be the same for all
 	// subpayments, and match the payment_addr provided in the receiver's invoice.
 	// The same payment_addr must be used on all subpayments. This is also called
-	// payment secret in specifications (e.g. BOLT 11).
+	// payment secret in specifications (e.g. BOAT 11).
 	PaymentAddr []byte `protobuf:"bytes,11,opt,name=payment_addr,json=paymentAddr,proto3" json:"payment_addr,omitempty"`
 	// The total amount in milli-satoshis being sent as part of a larger multi-path
 	// payment. The caller is responsible for ensuring subpayments to the same node
@@ -12851,7 +12851,7 @@ type Invoice struct {
 	// Note: Output only, don't specify for creating an invoice.
 	IsKeysend bool `protobuf:"varint,25,opt,name=is_keysend,json=isKeysend,proto3" json:"is_keysend,omitempty"`
 	// The payment address of this invoice. This is also called payment secret in
-	// specifications (e.g. BOLT 11). This value will be used in MPP payments, and
+	// specifications (e.g. BOAT 11). This value will be used in MPP payments, and
 	// also for newer invoices that always require the MPP payload for added
 	// end-to-end security.
 	// Note: Output only, don't specify for creating an invoice.
@@ -12882,20 +12882,20 @@ type Invoice struct {
 	// This field is not supported for AMP invoices and is false for them.
 	// Note: Output only, don't specify for creating an invoice.
 	PreimageReleased bool `protobuf:"varint,31,opt,name=preimage_released,json=preimageReleased,proto3" json:"preimage_released,omitempty"`
-	// BOLT 12-specific invoice context, set only for an invoice that the
-	// node made with the BOLT 12 offer protocol. A client checks that it is
-	// set to find a BOLT 12 invoice. Contains offer identity, payer identity,
-	// and negotiation parameters that have no BOLT 11 equivalent. Old callers
+	// BOAT 12-specific invoice context, set only for an invoice that the
+	// node made with the BOAT 12 offer protocol. A client checks that it is
+	// set to find a BOAT 12 invoice. Contains offer identity, payer identity,
+	// and negotiation parameters that have no BOAT 11 equivalent. Old callers
 	// can safely ignore this field.
 	//
-	// The node stores a received BOLT 12 invoice when its HTLC set completes,
+	// The node stores a received BOAT 12 invoice when its HTLC set completes,
 	// and it does not keep the signed lni1... invoice. So payment_request is
 	// empty, and no RPC returns the lni1... invoice. SubscribeInvoices sends
 	// the Open event when the node stores the invoice, and the Settled event
 	// when its HTLCs are final. The node stores an unpaid invoice only when
 	// CancelInvoice cancels it.
 	// Note: Output only, don't specify for creating an invoice.
-	Bolt12Detail  *OfferInvoiceDetail `protobuf:"bytes,32,opt,name=bolt12_detail,json=bolt12Detail,proto3" json:"bolt12_detail,omitempty"`
+	Boat12Detail  *OfferInvoiceDetail `protobuf:"bytes,32,opt,name=boat12_detail,json=boat12Detail,proto3" json:"boat12_detail,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -13142,9 +13142,9 @@ func (x *Invoice) GetPreimageReleased() bool {
 	return false
 }
 
-func (x *Invoice) GetBolt12Detail() *OfferInvoiceDetail {
+func (x *Invoice) GetBoat12Detail() *OfferInvoiceDetail {
 	if x != nil {
-		return x.Bolt12Detail
+		return x.Boat12Detail
 	}
 	return nil
 }
@@ -13558,7 +13558,7 @@ type AddInvoiceResponse struct {
 	// invoices with an add_index greater than this one.
 	AddIndex uint64 `protobuf:"varint,16,opt,name=add_index,json=addIndex,proto3" json:"add_index,omitempty"`
 	// The payment address of the generated invoice. This is also called
-	// payment secret in specifications (e.g. BOLT 11). This value should be used
+	// payment secret in specifications (e.g. BOAT 11). This value should be used
 	// in all payments for this invoice as we require it for end to end security.
 	PaymentAddr   []byte `protobuf:"bytes,17,opt,name=payment_addr,json=paymentAddr,proto3" json:"payment_addr,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -14948,7 +14948,7 @@ type PayReq struct {
 	// The hex-encoded compressed public key of the payment request signer. For
 	// non-blinded payment requests, this is the payee's node public key.
 	Destination string `protobuf:"bytes,1,opt,name=destination,proto3" json:"destination,omitempty"`
-	// The hex-encoded payment hash (BOLT-11 `p` field).
+	// The hex-encoded payment hash (BOAT-11 `p` field).
 	PaymentHash string `protobuf:"bytes,2,opt,name=payment_hash,json=paymentHash,proto3" json:"payment_hash,omitempty"`
 	// The amount in satoshis. 0 if the payment request does not specify an
 	// amount. Any millisatoshi remainder is truncated; see `num_msat` for the
@@ -14957,26 +14957,26 @@ type PayReq struct {
 	// The creation time of the payment request as a Unix timestamp (seconds).
 	Timestamp int64 `protobuf:"varint,4,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
 	// The expiry duration in seconds relative to the `timestamp` field. If
-	// the payment request omits the BOLT-11 `x` expiry field, the BOLT-11
+	// the payment request omits the BOAT-11 `x` expiry field, the BOAT-11
 	// default of 3600 seconds is returned.
 	Expiry int64 `protobuf:"varint,5,opt,name=expiry,proto3" json:"expiry,omitempty"`
-	// The description (memo) of the payment (BOLT-11 `d` field). Empty if the
+	// The description (memo) of the payment (BOAT-11 `d` field). Empty if the
 	// payment request carries a description hash instead.
 	Description string `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
-	// The hex-encoded SHA-256 hash of the payment description (BOLT-11 `h`
+	// The hex-encoded SHA-256 hash of the payment description (BOAT-11 `h`
 	// field). Empty if not present.
 	DescriptionHash string `protobuf:"bytes,7,opt,name=description_hash,json=descriptionHash,proto3" json:"description_hash,omitempty"`
-	// The on-chain fallback address (BOLT-11 `f` field), encoded for the active
+	// The on-chain fallback address (BOAT-11 `f` field), encoded for the active
 	// network. Empty if not present.
 	FallbackAddr string `protobuf:"bytes,8,opt,name=fallback_addr,json=fallbackAddr,proto3" json:"fallback_addr,omitempty"`
-	// The minimum CLTV expiry delta for the final hop (BOLT-11 `c` field). If
+	// The minimum CLTV expiry delta for the final hop (BOAT-11 `c` field). If
 	// the payment request omits it, `zpay32.DefaultAssumedFinalCLTVDelta` is
 	// returned. This field is ignored for blinded payment paths.
 	CltvExpiry int64 `protobuf:"varint,9,opt,name=cltv_expiry,json=cltvExpiry,proto3" json:"cltv_expiry,omitempty"`
 	// Route hints that can each be individually used to assist in reaching the
-	// payment request's destination (BOLT-11 `r` field).
+	// payment request's destination (BOAT-11 `r` field).
 	RouteHints []*RouteHint `protobuf:"bytes,10,rep,name=route_hints,json=routeHints,proto3" json:"route_hints,omitempty"`
-	// The payment address, also known as the payment secret (BOLT-11 `s`
+	// The payment address, also known as the payment secret (BOAT-11 `s`
 	// field). This value is used in MPP payments and required by newer payment
 	// requests. It is 32 zero bytes if not present. When using REST, this field
 	// is base64 encoded.
@@ -14984,7 +14984,7 @@ type PayReq struct {
 	// The amount in millisatoshis. 0 if the payment request does not specify an
 	// amount.
 	NumMsat int64 `protobuf:"varint,12,opt,name=num_msat,json=numMsat,proto3" json:"num_msat,omitempty"`
-	// The feature bits advertised in the payment request (BOLT-11 `9` field).
+	// The feature bits advertised in the payment request (BOAT-11 `9` field).
 	Features map[uint32]*Feature `protobuf:"bytes,13,rep,name=features,proto3" json:"features,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// The blinded payment paths included in the payment request, if any.
 	BlindedPaths  []*BlindedPaymentPath `protobuf:"bytes,14,rep,name=blinded_paths,json=blindedPaths,proto3" json:"blinded_paths,omitempty"`
@@ -18468,8 +18468,8 @@ type PendingChannelsResponse_PendingOpenChannel struct {
 	// and can immediately start using it. For public channels, this does
 	// not imply a channel_announcement has been gossiped. It only becomes
 	// public on the network after 6 on‐chain confirmations.
-	// See BOLT07 "Routing Gossip":
-	// https://github.com/lightning/bolts/blob/master/07-routing-gossip.md
+	// See BOAT07 "Routing Gossip":
+	// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 	//
 	// ZeroConf channels bypass the pending state entirely: they are marked
 	// active immediately upon creation, so they never show up as "pending".
@@ -19969,7 +19969,7 @@ const file_aether_proto_rawDesc = "" +
 	"is_blinded\x18\x1d \x01(\bR\tisBlinded\x12H\n" +
 	"\x13blinded_path_config\x18\x1e \x01(\v2\x18.lnrpc.BlindedPathConfigR\x11blindedPathConfig\x12+\n" +
 	"\x11preimage_released\x18\x1f \x01(\bR\x10preimageReleased\x12>\n" +
-	"\rbolt12_detail\x18  \x01(\v2\x19.lnrpc.OfferInvoiceDetailR\fbolt12Detail\x1aK\n" +
+	"\rboat12_detail\x18  \x01(\v2\x19.lnrpc.OfferInvoiceDetailR\fboat12Detail\x1aK\n" +
 	"\rFeaturesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\rR\x03key\x12$\n" +
 	"\x05value\x18\x02 \x01(\v2\x0e.lnrpc.FeatureR\x05value:\x028\x01\x1aZ\n" +
@@ -21012,7 +21012,7 @@ var file_aether_proto_depIdxs = []int32{
 	252, // 134: lnrpc.Invoice.features:type_name -> lnrpc.Invoice.FeaturesEntry
 	253, // 135: lnrpc.Invoice.amp_invoice_state:type_name -> lnrpc.Invoice.AmpInvoiceStateEntry
 	162, // 136: lnrpc.Invoice.blinded_path_config:type_name -> lnrpc.BlindedPathConfig
-	161, // 137: lnrpc.Invoice.bolt12_detail:type_name -> lnrpc.OfferInvoiceDetail
+	161, // 137: lnrpc.Invoice.boat12_detail:type_name -> lnrpc.OfferInvoiceDetail
 	9,   // 138: lnrpc.InvoiceHTLC.state:type_name -> lnrpc.InvoiceHTLCState
 	254, // 139: lnrpc.InvoiceHTLC.custom_records:type_name -> lnrpc.InvoiceHTLC.CustomRecordsEntry
 	164, // 140: lnrpc.InvoiceHTLC.amp:type_name -> lnrpc.AMP

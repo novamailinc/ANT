@@ -103,7 +103,7 @@ func ErrNonZeroPushAmount() ReservationError {
 }
 
 // ErrPushAmountTooLarge is returned when the push amount exceeds the channel's
-// funding amount, which violates BOLT-02 (push_msat MUST be <=
+// funding amount, which violates BOAT-02 (push_msat MUST be <=
 // 1000 * funding_satoshis).
 func ErrPushAmountTooLarge(pushAmt lnwire.MilliSatoshi,
 	fundingAmt btcutil.Amount) ReservationError {
@@ -123,7 +123,7 @@ var ErrCommitFeeRateTooLargeBase = errors.New("commitment fee rate " +
 
 // ErrCommitFeeRateTooLarge returns an error indicating that the commitment fee
 // rate proposed by the channel initiator is unreasonably large, as described by
-// BOLT-02.
+// BOAT-02.
 func ErrCommitFeeRateTooLarge(feeRate,
 	maxFeeRate chainfee.SatPerKWeight) ReservationError {
 
@@ -141,7 +141,7 @@ var ErrBalancesBelowReserveBase = errors.New("both initial balances are " +
 
 // ErrBalancesBelowReserve returns an error indicating that a channel could
 // never be used, because neither party would hold more than the reserve it is
-// required to maintain on the initial commitment transaction. BOLT-02 requires
+// required to maintain on the initial commitment transaction. BOAT-02 requires
 // that we fail a channel whose initial outputs are both at or below the
 // reserve the initiator named in open_channel, and a channel where neither
 // side can spend is rejected for the same reason.

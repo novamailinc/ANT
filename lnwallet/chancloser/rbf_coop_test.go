@@ -2913,7 +2913,7 @@ func TestRbfCloseClosingNegotiationRemote(t *testing.T) {
 		})
 		defer closeHarness.stopAndAssert()
 
-		// Per BOLT spec, when closee's output is not dust, sender MUST
+		// Per BOAT spec, when closee's output is not dust, sender MUST
 		// send both CloserNoClosee and CloserAndClosee sigs. The
 		// receiver should select CloserAndClosee.
 		event := &OfferReceivedEvent{

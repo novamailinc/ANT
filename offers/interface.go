@@ -16,7 +16,7 @@ var (
 	ErrOfferExists = errors.New("offer already exists")
 )
 
-// Offer represents a persisted BOLT 12 offer. It keeps the encoded offer and
+// Offer represents a persisted BOAT 12 offer. It keeps the encoded offer and
 // the local state that the offer string does not carry. Code that needs an
 // offer field decodes Encoded.
 type Offer struct {
@@ -37,7 +37,7 @@ type Offer struct {
 	CreatedAt time.Time
 }
 
-// Store defines the interface for persisting and querying BOLT 12 offers.
+// Store defines the interface for persisting and querying BOAT 12 offers.
 type Store interface {
 	// InsertOffer persists a new offer and returns its database ID. The
 	// store sets the creation time, and a new offer is always enabled. On
@@ -46,7 +46,7 @@ type Store interface {
 	// already stored.
 	//
 	// The store does not decode or validate the offer. The caller passes
-	// an offer that the bolt12 reader accepts, and Hash must be the offer
+	// an offer that the boat12 reader accepts, and Hash must be the offer
 	// hash of the TLV records in Encoded. CreateOffer meets both
 	// conditions.
 	InsertOffer(ctx context.Context, offer *Offer) (int64, error)

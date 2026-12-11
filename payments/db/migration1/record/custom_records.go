@@ -6,7 +6,7 @@ import (
 
 const (
 	// CustomTypeStart is the start of the custom tlv type range as defined
-	// in BOLT 01.
+	// in BOAT 01.
 	CustomTypeStart = 65536
 )
 

@@ -1,4 +1,4 @@
--- offers stores long-lived BOLT 12 offer templates. Each offer can generate
+-- offers stores long-lived BOAT 12 offer templates. Each offer can generate
 -- many invoices over its lifetime.
 CREATE TABLE IF NOT EXISTS offers (
     -- Primary key for the offer record.

@@ -39,7 +39,7 @@ func newChannelReputation(cfg Config,
 }
 
 // inFlightRisk returns the total worst-case opportunity cost of the HTLCs
-// already in flight on this channel as an outgoing link. Per BOLT #1280 only
+// already in flight on this channel as an outgoing link. Per BOAT #1280 only
 // accountable HTLCs contribute: an unaccountable HTLC was never told it would
 // be held liable, so it cannot dock reputation.
 func (c *channelReputation) inFlightRisk() saturatedI64 {

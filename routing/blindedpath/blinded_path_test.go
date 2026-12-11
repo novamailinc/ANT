@@ -186,7 +186,7 @@ func TestApplyBlindedPathPolicyBuffer(t *testing.T) {
 // TestBlindedPathAccumulatedPolicyCalc tests the logic for calculating the
 // accumulated routing policies of a blinded route against an example mentioned
 // in the spec document:
-// https://github.com/lightning/bolts/blob/master/proposals/route-blinding.md
+// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 func TestBlindedPathAccumulatedPolicyCalc(t *testing.T) {
 	t.Parallel()
 
@@ -663,7 +663,7 @@ func genBlindedRouteData(rand *rand.Rand) *record.BlindedRouteData {
 
 // TestBuildBlindedPath tests the logic for constructing a blinded path against
 // an example mentioned in this spec document:
-// https://github.com/lightning/bolts/blob/master/proposals/route-blinding.md
+// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 // This example does not use any dummy hops.
 func TestBuildBlindedPath(t *testing.T) {
 	// Alice chooses the following path to herself for blinded path

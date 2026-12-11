@@ -6,23 +6,23 @@ import (
 	"fmt"
 
 	"github.com/btcsuite/btcd/btcec/v2"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/lnrpc"
 	"github.com/novamailinc/ant/lnwire"
 	"github.com/novamailinc/ant/tlv"
 )
 
-// MarshalOfferResponse converts a decoded BOLT 12 offer into its RPC response.
+// MarshalOfferResponse converts a decoded BOAT 12 offer into its RPC response.
 // paths holds the offer paths in RPC form. It returns an error when it cannot
 // compute the offer hash.
-func MarshalOfferResponse(offer *bolt12.Offer,
+func MarshalOfferResponse(offer *boat12.Offer,
 	paths []*lnrpc.BlindedPath) (*DecodeOfferResponse, error) {
 
 	resp := &DecodeOfferResponse{
 		OfferPaths: paths,
 	}
 
-	offerHash, err := bolt12.OfferHash(offer)
+	offerHash, err := boat12.OfferHash(offer)
 	if err != nil {
 		return nil, fmt.Errorf("offer hash: %w", err)
 	}
@@ -35,7 +35,7 @@ func MarshalOfferResponse(offer *bolt12.Offer,
 	)
 
 	offer.OfferAmount.WhenSome(
-		func(r tlv.RecordT[tlv.TlvType8, bolt12.TUint64]) {
+		func(r tlv.RecordT[tlv.TlvType8, boat12.TUint64]) {
 			amount := uint64(r.Val)
 			resp.Amount = &amount
 		},
@@ -48,14 +48,14 @@ func MarshalOfferResponse(offer *bolt12.Offer,
 	)
 
 	offer.OfferAbsoluteExpiry.WhenSome(
-		func(r tlv.RecordT[tlv.TlvType14, bolt12.TUint64]) {
+		func(r tlv.RecordT[tlv.TlvType14, boat12.TUint64]) {
 			expiry := uint64(r.Val)
 			resp.AbsoluteExpiry = &expiry
 		},
 	)
 
 	offer.OfferQuantityMax.WhenSome(
-		func(r tlv.RecordT[tlv.TlvType20, bolt12.TUint64]) {
+		func(r tlv.RecordT[tlv.TlvType20, boat12.TUint64]) {
 			quantity := uint64(r.Val)
 			resp.QuantityMax = &quantity
 		},
@@ -77,7 +77,7 @@ func MarshalOfferResponse(offer *bolt12.Offer,
 	)
 
 	offer.OfferChains.WhenSome(
-		func(r tlv.RecordT[tlv.TlvType2, bolt12.ChainsRecord]) {
+		func(r tlv.RecordT[tlv.TlvType2, boat12.ChainsRecord]) {
 			for _, chain := range r.Val.Chains {
 				resp.Chains = append(
 					resp.Chains,

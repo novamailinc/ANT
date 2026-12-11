@@ -48,7 +48,7 @@ Follow these rules:
 * Start the file with a top-level heading (`# ...`) and use headings exactly as
   written in `release-notes-template.md`, so the fragments can be combined
   without renaming sections. Sections that only exist in the newest
-  version-wide release note document, such as `## BOLT 12 (Offers)` in
+  version-wide release note document, such as `## BOAT 12 (Offers)` in
   `release-notes-0.22.0.md`, may be used as well.
 * Do not add a contributors section. It is generated when the release notes are
   consolidated.

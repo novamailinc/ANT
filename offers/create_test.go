@@ -10,7 +10,7 @@ import (
 
 	"github.com/btcsuite/btcd/btcec/v2"
 	"github.com/btcsuite/btcd/chaincfg/v2"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/fn/v2"
 	"github.com/novamailinc/ant/lnwire"
 	"github.com/novamailinc/ant/tlv"
@@ -49,7 +49,7 @@ func testIssuerKey(t *testing.T) *btcec.PrivateKey {
 // decodeStoredOffer looks up an offer by its offer hash and decodes the stored
 // string.
 func decodeStoredOffer(t *testing.T, store Store,
-	offerHash [32]byte) *bolt12.Offer {
+	offerHash [32]byte) *boat12.Offer {
 
 	t.Helper()
 
@@ -57,7 +57,7 @@ func decodeStoredOffer(t *testing.T, store Store,
 	require.NoError(t, err)
 
 	// The time is before every expiry in these tests.
-	decoded, err := bolt12.DecodeOfferString(
+	decoded, err := boat12.DecodeOfferString(
 		got.Encoded, time.Unix(0, 0),
 		[32]byte(*chaincfg.MainNetParams.GenesisHash),
 	)
@@ -111,7 +111,7 @@ func TestCreateOffer(t *testing.T) {
 		wantErr error
 
 		// check inspects the decoded offer of a successful case.
-		check func(t *testing.T, offer *bolt12.Offer)
+		check func(t *testing.T, offer *boat12.Offer)
 	}{{
 		name: "fixed amount",
 		params: CreateOfferParams{
@@ -119,9 +119,9 @@ func TestCreateOffer(t *testing.T) {
 			Description: "coffee",
 			AmountMsat:  10000,
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			amount := offer.OfferAmount.UnwrapOrFailV(t)
-			require.Equal(t, bolt12.TUint64(10000), amount)
+			require.Equal(t, boat12.TUint64(10000), amount)
 			require.True(t, offer.OfferQuantityMax.IsNone())
 			require.True(t, offer.OfferAbsoluteExpiry.IsNone())
 		},
@@ -131,7 +131,7 @@ func TestCreateOffer(t *testing.T) {
 			Identity:    identity,
 			Description: "tips",
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			require.True(t, offer.OfferAmount.IsNone())
 		},
 	}, {
@@ -140,13 +140,13 @@ func TestCreateOffer(t *testing.T) {
 			Identity:   identity,
 			AmountMsat: 10000,
 		},
-		wantErr: bolt12.ErrMissingDescription,
+		wantErr: boat12.ErrMissingDescription,
 	}, {
 		name: "missing issuer key",
 		params: CreateOfferParams{
 			Description: "test",
 		},
-		wantErr: bolt12.ErrNilPublicKey,
+		wantErr: boat12.ErrNilPublicKey,
 	}, {
 		name: "empty offer paths",
 		params: CreateOfferParams{
@@ -155,7 +155,7 @@ func TestCreateOffer(t *testing.T) {
 			),
 			Description: "test",
 		},
-		wantErr: bolt12.ErrEmptyBlindedPaths,
+		wantErr: boat12.ErrEmptyBlindedPaths,
 	}, {
 		name: "blinded paths",
 		params: CreateOfferParams{
@@ -164,7 +164,7 @@ func TestCreateOffer(t *testing.T) {
 			),
 			Description: "private",
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			require.True(t, offer.OfferPaths.IsSome())
 			require.True(t, offer.OfferIssuerID.IsNone())
 		},
@@ -175,7 +175,7 @@ func TestCreateOffer(t *testing.T) {
 			Description: "multi-chain",
 			Chains:      [][32]byte{mainnet, testnet},
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			require.True(t, offer.OfferChains.IsSome())
 		},
 	}, {
@@ -185,7 +185,7 @@ func TestCreateOffer(t *testing.T) {
 			Description: "many chains",
 			Chains:      manyChains(32),
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			chains := offer.OfferChains.UnwrapOrFailV(t).Chains
 			require.Len(t, chains, 32)
 		},
@@ -196,14 +196,14 @@ func TestCreateOffer(t *testing.T) {
 			Description: "too many chains",
 			Chains:      manyChains(33),
 		},
-		wantErr: bolt12.ErrTooManyChains,
+		wantErr: boat12.ErrTooManyChains,
 	}, {
 		name: "description at the record size limit",
 		params: CreateOfferParams{
 			Identity:    identity,
 			Description: strings.Repeat("a", tlv.MaxRecordSize),
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			desc := offer.OfferDescription.UnwrapOrFailV(t)
 			require.Len(t, desc, tlv.MaxRecordSize)
 		},
@@ -224,9 +224,9 @@ func TestCreateOffer(t *testing.T) {
 			AmountMsat:     5000,
 			AbsoluteExpiry: later,
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			expiry := offer.OfferAbsoluteExpiry.UnwrapOrFailV(t)
-			require.Equal(t, bolt12.TUint64(later), expiry)
+			require.Equal(t, boat12.TUint64(later), expiry)
 		},
 	}, {
 		name: "expiry before now",
@@ -254,9 +254,9 @@ func TestCreateOffer(t *testing.T) {
 			AmountMsat:  1000,
 			QuantityMax: fn.Some[uint64](10),
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			qty := offer.OfferQuantityMax.UnwrapOrFailV(t)
-			require.Equal(t, bolt12.TUint64(10), qty)
+			require.Equal(t, boat12.TUint64(10), qty)
 		},
 	}, {
 		name: "unlimited quantity",
@@ -266,7 +266,7 @@ func TestCreateOffer(t *testing.T) {
 			AmountMsat:  1000,
 			QuantityMax: fn.Some[uint64](0),
 		},
-		check: func(t *testing.T, offer *bolt12.Offer) {
+		check: func(t *testing.T, offer *boat12.Offer) {
 			qty := offer.OfferQuantityMax.UnwrapOrFailV(t)
 			require.Zero(t, qty)
 		},
@@ -368,7 +368,7 @@ func TestCreateOfferBindsPaths(t *testing.T) {
 	require.NoError(t, err)
 
 	offer := decodeStoredOffer(t, store, result.Hash)
-	wantHash, err := bolt12.OfferHashWithoutPaths(offer)
+	wantHash, err := boat12.OfferHashWithoutPaths(offer)
 	require.NoError(t, err)
 	require.Equal(t, wantHash, gotHash)
 }

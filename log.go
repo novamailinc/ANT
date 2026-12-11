@@ -8,7 +8,7 @@ import (
 	"github.com/lightninglabs/neutrino"
 	sphinx "github.com/lightningnetwork/lightning-onion"
 	"github.com/novamailinc/ant/autopilot"
-	"github.com/novamailinc/ant/bolt12handler"
+	"github.com/novamailinc/ant/boat12handler"
 	"github.com/novamailinc/ant/build"
 	"github.com/novamailinc/ant/chainio"
 	"github.com/novamailinc/ant/chainntnfs"
@@ -215,8 +215,8 @@ func SetupLoggers(root *build.SubLoggerManager, interceptor signal.Interceptor) 
 		root, blindedpath.Subsystem, interceptor, blindedpath.UseLogger,
 	)
 	AddSubLogger(
-		root, bolt12handler.Subsystem, interceptor,
-		bolt12handler.UseLogger,
+		root, boat12handler.Subsystem, interceptor,
+		boat12handler.UseLogger,
 	)
 	AddSubLogger(root, graphdb.Subsystem, interceptor, graphdb.UseLogger)
 	AddSubLogger(root, chainio.Subsystem, interceptor, chainio.UseLogger)

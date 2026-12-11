@@ -303,9 +303,9 @@ func TestWriteMessageChunking(t *testing.T) {
 }
 
 // TestAetherHandshakeVectors ensures that the AETHER handshake
-// (BOLT 8 shape, AETHER prologue) produces the exact byte stream
+// (BOAT 8 shape, AETHER prologue) produces the exact byte stream
 // below for the fixed keys and ephemerals. This is the deliberate
-// AETHER break of the BOLT 8 test vectors: the prologue is "aether",
+// AETHER break of the BOAT 8 test vectors: the prologue is "aether",
 // not "lightning", so an ANT node only handshakes with another ANT
 // node. The live proof that two ANT nodes handshake is the combined
 // regtest, where A connects to B and opens a channel.
@@ -313,7 +313,7 @@ func TestAetherHandshakeVectors(t *testing.T) {
 	t.Parallel()
 
 	// First, we'll generate the state of the initiator from the test
-	// vectors at the appendix of BOLT-0008
+	// vectors at the appendix of BOAT-0008
 	initiatorKeyBytes, err := hex.DecodeString("1111111111111111111111" +
 		"111111111111111111111111111111111111111111")
 	require.NoError(t, err, "unable to decode hex")
@@ -468,7 +468,7 @@ func TestAetherHandshakeVectors(t *testing.T) {
 	}
 
 	// Now test as per section "transport-message test" in Test Vectors
-	// (the transportMessageVectors ciphertexts are from this section of BOLT 8);
+	// (the transportMessageVectors ciphertexts are from this section of BOAT 8);
 	// we do slightly greater than 1000 encryption/decryption operations
 	// to ensure that the key rotation algorithm is operating as expected.
 	// The starting point for enc/decr is already guaranteed correct from the

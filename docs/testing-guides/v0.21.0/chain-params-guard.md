@@ -20,7 +20,7 @@ pointing the same DB at a different network would proceed and start
 writing mismatched chain state.
 
 Applies to PostgreSQL and SQLite native-SQL backends when running
-with `--db.use-native-sql=true`. bbolt is unaffected.
+with `--db.use-native-sql=true`. bboat is unaffected.
 
 ## Why it matters / what could break
 
@@ -140,20 +140,20 @@ ant.
 
 ---
 
-### S5: bbolt-backed node is unaffected
+### S5: bboat-backed node is unaffected
 
 **Goal:** Confirm the guard only applies to native-SQL backends.
-bbolt operators get the existing behavior (no guard, no false alarm).
+bboat operators get the existing behavior (no guard, no false alarm).
 
 **Steps:**
-- Spin up Bob on bbolt (no `db.use-native-sql=true`).
+- Spin up Bob on bboat (no `db.use-native-sql=true`).
 - Repeat S1–S3 against him.
 
 **Pass/Fail signal:**
-- **PASS** if all three startups succeed on bbolt, including the
-  network swap. (Operators on bbolt still need to know swapping
+- **PASS** if all three startups succeed on bboat, including the
+  network swap. (Operators on bboat still need to know swapping
   networks corrupts data — but the guard is not their tool.)
-- **FAIL** if the guard fires on bbolt despite the feature being
+- **FAIL** if the guard fires on bboat despite the feature being
   scoped to native-SQL.
 
 ## Failure investigation
@@ -179,7 +179,7 @@ bbolt operators get the existing behavior (no guard, no false alarm).
 
 ## Out of scope
 
-- Re-using a bbolt database across networks (not covered by this
+- Re-using a bboat database across networks (not covered by this
   guard).
 - Postgres-specific schema differences — assume the guard behaves
   identically across sqlite and postgres; spot-check the postgres

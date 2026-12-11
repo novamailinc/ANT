@@ -4524,7 +4524,7 @@ func TestFundingManagerRejectPush(t *testing.T) {
 
 // TestFundingManagerPushAmountExceedsCapacity asserts that the fundee
 // rejects an incoming OpenChannel whose push_msat exceeds
-// 1000 * funding_satoshis, as required by BOLT-02.
+// 1000 * funding_satoshis, as required by BOAT-02.
 func TestFundingManagerPushAmountExceedsCapacity(t *testing.T) {
 	t.Parallel()
 
@@ -4535,7 +4535,7 @@ func TestFundingManagerPushAmountExceedsCapacity(t *testing.T) {
 
 	// Build an OpenChannel directly with a push amount that strictly
 	// exceeds 1000 * funding_satoshis. We only need the fields that
-	// Bob's fundeeProcessOpenChannel inspects before the BOLT-02 bound
+	// Bob's fundeeProcessOpenChannel inspects before the BOAT-02 bound
 	// check, so other fields are left zero.
 	const fundingAmt = btcutil.Amount(500000)
 	openChannelReq := &lnwire.OpenChannel{
@@ -4560,7 +4560,7 @@ func TestFundingManagerPushAmountExceedsCapacity(t *testing.T) {
 }
 
 // TestFundingManagerPushAmountAtCapacity asserts that the fundee does NOT
-// reject an incoming OpenChannel with the BOLT-02 push-bound error when
+// reject an incoming OpenChannel with the BOAT-02 push-bound error when
 // push_msat exactly equals 1000 * funding_satoshis. The spec permits this
 // boundary (push_msat MUST be <= 1000 * funding_satoshis), so the check
 // added in fundeeProcessOpenChannel must not fire on equality. The flow
@@ -4584,7 +4584,7 @@ func TestFundingManagerPushAmountAtCapacity(t *testing.T) {
 
 	bob.fundingMgr.ProcessFundingMsg(openChannelReq, alice)
 
-	// Whatever response Bob produces, it must not be the BOLT-02
+	// Whatever response Bob produces, it must not be the BOAT-02
 	// push-bound error: the boundary is spec-legal.
 	forbidden := lnwallet.ErrPushAmountTooLarge(
 		openChannelReq.PushAmount, openChannelReq.FundingAmount,
@@ -4644,7 +4644,7 @@ func anchorOpenChannel(
 		),
 		ChannelReserve: reserve,
 		CsvDelay:       4,
-		// The BOLT-02 limit on accepted HTLCs.
+		// The BOAT-02 limit on accepted HTLCs.
 		MaxAcceptedHTLCs:     483,
 		FundingKey:           alicePrivKey.PubKey(),
 		RevocationPoint:      alicePrivKey.PubKey(),
@@ -4843,7 +4843,7 @@ func TestFundingManagerCommitFeeRateTooLarge(t *testing.T) {
 			// names, even at the highest bound in the table.
 			const fundingAmt = btcutil.Amount(10000000)
 
-			// The reserve the initiator names, near the 1% BOLT-02
+			// The reserve the initiator names, near the 1% BOAT-02
 			// suggests.
 			const initiatorReserve = fundingAmt / 100
 
@@ -4910,7 +4910,7 @@ func TestFundingManagerCommitFeeRateTooLarge(t *testing.T) {
 
 // TestFundingManagerBalancesBelowReserve asserts that the fundee rejects an
 // incoming OpenChannel when neither party would hold more than the reserve the
-// initiator named in open_channel. That is the BOLT-02 condition that makes a
+// initiator named in open_channel. That is the BOAT-02 condition that makes a
 // channel unusable: neither side could add an HTLC without dipping below its
 // reserve.
 //
@@ -4936,7 +4936,7 @@ func TestFundingManagerBalancesBelowReserve(t *testing.T) {
 	// here instead of silently moving the balances.
 	const commitFeeRate = chainfee.SatPerKWeight(45000)
 
-	// The commitment fee is rounded down, as BOLT#03 specifies.
+	// The commitment fee is rounded down, as BOAT#03 specifies.
 	commitFee := commitFeeRate.FeeForWeight(input.AnchorCommitWeight)
 
 	alice, bob := setupFundingManagers(t, func(cfg *Config) {

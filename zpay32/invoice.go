@@ -118,7 +118,7 @@ var (
 
 	// ErrInvalidFixedFieldLength is returned when one of the fixed length
 	// tagged fields (p, h, s, n) has a data length other than the one
-	// BOLT 11 specifies for it.
+	// BOAT 11 specifies for it.
 	ErrInvalidFixedFieldLength = errors.New(
 		"invalid data length for fixed length field",
 	)
@@ -395,7 +395,7 @@ func (invoice *Invoice) MinFinalCLTVExpiry() uint64 {
 
 func validateInvoiceForWrite(invoice *Invoice) error {
 	if invoice.Description != nil {
-		err := lnwire.ValidateBoltTextForWrite(
+		err := lnwire.ValidateBoatTextForWrite(
 			[]byte(*invoice.Description),
 		)
 		if err != nil {
@@ -406,16 +406,16 @@ func validateInvoiceForWrite(invoice *Invoice) error {
 	return validateInvoice(invoice)
 }
 
-// invoiceDescriptionError adds field context to a BOLT text validation error.
+// invoiceDescriptionError adds field context to a BOAT text validation error.
 func invoiceDescriptionError(err error) error {
-	if errors.Is(err, lnwire.ErrInvalidBoltTextUTF8) {
+	if errors.Is(err, lnwire.ErrInvalidBoatTextUTF8) {
 		return ErrInvalidUTF8Description
 	}
 
 	return fmt.Errorf("description contains a %w", err)
 }
 
-// validateInvoice checks that the invoice has the fields required by BOLT 11.
+// validateInvoice checks that the invoice has the fields required by BOAT 11.
 func validateInvoice(invoice *Invoice) error {
 	// The net must be set.
 	if invoice.Net == nil {

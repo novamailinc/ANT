@@ -385,6 +385,6 @@ Once the process has been initiated, `ant` will proceed to:
      close their channel. Before they do though, they'll send over the channel
      reestablishment handshake message which contains the unrevoked commitment
      point which we need to derive keys (will be fixed in
-     BOLT 1.1 by making the key static) to sweep our funds.
+     BOAT 1.1 by making the key static) to sweep our funds.
   5. Once the commitment transaction confirms, given information within the SCB
      we'll re-derive all keys we need, and then sweep the funds.

@@ -95,7 +95,7 @@ var deps = depDesc{
 	lnwire.RouteBlindingOptional: {
 		lnwire.TLVOnionPayloadOptional: {},
 	},
-	lnwire.Bolt11BlindedPathsOptional: {
+	lnwire.Boat11BlindedPathsOptional: {
 		lnwire.RouteBlindingOptional: {},
 	},
 }

@@ -16,7 +16,7 @@
   - [Breaking Changes](#breaking-changes)
   - [Performance Improvements](#performance-improvements)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-  - [BOLT Spec Updates](#bolt-spec-updates)
+  - [BOAT Spec Updates](#boat-spec-updates)
   - [Testing](#testing)
   - [Database](#database)
   - [Code Health](#code-health-1)
@@ -59,7 +59,7 @@
 * [Fixed](https://github.com/novamailinc/ant/pull/8096) a case where `ant`
   might dip below its channel reserve when HTLCs are added concurrently. A
   fee buffer (additional balance) is now always kept on the local side ONLY
-  if the channel was opened locally. This is in accordance with the BOLT 02
+  if the channel was opened locally. This is in accordance with the BOAT 02
   specification and protects against sharp fee changes because there is always
   this buffer which can be used to increase the commitment fee, and it also
   protects against the case where HTLCs are added asynchronously resulting in
@@ -75,7 +75,7 @@
   in-flight](https://github.com/novamailinc/ant/pull/8167).
   This change fixes an issue where we would force-close channels when receiving
   a `shutdown` message if there were currently HTLCs on the channel. After this
-  change, the shutdown procedure should be compliant with BOLT2 requirements.
+  change, the shutdown procedure should be compliant with BOAT2 requirements.
 
 * If HTLCs are in-flight at the same time that a `shutdown` is sent and then 
   a re-connect happens before the coop-close is completed we now [ensure that 
@@ -462,7 +462,7 @@
   performance](https://github.com/novamailinc/ant/pull/8222) of a client.
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * [Add Dynamic Commitment Wire
   Types](https://github.com/novamailinc/ant/pull/8026).
@@ -485,13 +485,13 @@
 * [Make Legacy Features
   Compulsory](https://github.com/novamailinc/ant/pull/8275).
   This change implements changes codified in
-  [bolts#1092](https://github.com/lightning/bolts/pull/1092)
+  [boats#1092](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
   and makes TLV Onions, Static Remote Keys, Gossip Queries, compulsory features
   for ANT's peers. Data Loss Protection has been compulsory for years.
 
 * [Don't Require Gossip Queries](https://github.com/novamailinc/ant/pull/8615)
   This change undoes a portion of what was introduced in #8275 due to a subsequent
-  [spec change](https://github.com/lightning/bolts/pull/1092/commits/e0ee59f3c92b7c98be8dfc47b7db358b45baf9de)
+  [spec change](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md)
   that meant we shouldn't require it.
 
 ## Testing

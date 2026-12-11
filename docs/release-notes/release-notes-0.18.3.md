@@ -11,7 +11,7 @@
     - [Breaking Changes](#breaking-changes)
     - [Performance Improvements](#performance-improvements)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -225,7 +225,7 @@ that validate `ChannelAnnouncement` messages.
   flushing](https://github.com/novamailinc/ant/pull/8549) stage.
 
 # Technical and Architectural Updates
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * Start assuming that all hops used during path-finding and route construction
   [support the TLV onion 

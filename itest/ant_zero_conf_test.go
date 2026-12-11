@@ -622,7 +622,7 @@ func testPrivateUpdateAlias(ht *lntest.HarnessTest,
 		// Sleep here so that the edge can be deleted and re-inserted.
 		// This is necessary since the edge may have a policy for the
 		// peer that is "correct" but has an invalid signature from the
-		// PoV of BOLT#7.
+		// PoV of BOAT#7.
 		//
 		// TODO(yy): further investigate this sleep.
 		time.Sleep(time.Second * 5)

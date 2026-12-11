@@ -163,12 +163,12 @@ const (
 
 	// AMPRequired is a required feature bit that signals that the receiver
 	// of a payment supports accepts spontaneous payments, i.e.
-	// sender-generated preimages according to BOLT XX.
+	// sender-generated preimages according to BOAT XX.
 	AMPRequired FeatureBit = 30
 
 	// AMPOptional is an optional feature bit that signals that the receiver
 	// of a payment supports accepts spontaneous payments, i.e.
-	// sender-generated preimages according to BOLT XX.
+	// sender-generated preimages according to BOAT XX.
 	AMPOptional FeatureBit = 31
 
 	// QuiescenceRequired is a required feature bit that denotes that a
@@ -303,15 +303,15 @@ const (
 	// signals.
 	ExperimentalAccountabilityOptional FeatureBit = 261
 
-	// Bolt11BlindedPathsRequired is a required feature bit that indicates
+	// Boat11BlindedPathsRequired is a required feature bit that indicates
 	// that the node is able to understand the blinded path tagged field in
-	// a BOLT 11 invoice.
-	Bolt11BlindedPathsRequired = 262
+	// a BOAT 11 invoice.
+	Boat11BlindedPathsRequired = 262
 
-	// Bolt11BlindedPathsOptional is an optional feature bit that indicates
+	// Boat11BlindedPathsOptional is an optional feature bit that indicates
 	// that the node is able to understand the blinded path tagged field in
-	// a BOLT 11 invoice.
-	Bolt11BlindedPathsOptional = 263
+	// a BOAT 11 invoice.
+	Boat11BlindedPathsOptional = 263
 
 	// SimpleTaprootOverlayChansRequired is a required bit that indicates
 	// support for the special custom taproot overlay channel.
@@ -329,18 +329,18 @@ const (
 	// that the node can forward onion messages.
 	OnionMessagesOptional = 39
 
-	// MaxBolt11Feature is the maximum feature bit value allowed in bolt 11
+	// MaxBoat11Feature is the maximum feature bit value allowed in boat 11
 	// invoices.
 	//
 	// The base 32 encoded tagged fields in invoices are limited to 10 bits
 	// to express the length of the field's data.
 	//nolint:ll
-	// See: https://github.com/lightning/bolts/blob/master/11-payment-encoding.md#tagged-fields
+	// See: BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 	//
 	// With a maximum length field of 1023 (2^10 -1) and 5 bit encoding,
 	// the highest feature bit that can be expressed is:
 	// 1023 * 5 - 1 = 5114.
-	MaxBolt11Feature = 5114
+	MaxBoat11Feature = 5114
 )
 
 // IsRequired returns true if the feature bit is even, and false otherwise.
@@ -401,8 +401,8 @@ var Features = map[FeatureBit]string{
 	SimpleTaprootOverlayChansRequired:    "taproot-overlay-chans",
 	ExperimentalAccountabilityRequired:   "accountable-x",
 	ExperimentalAccountabilityOptional:   "accountable-x",
-	Bolt11BlindedPathsOptional:           "bolt-11-blinded-paths",
-	Bolt11BlindedPathsRequired:           "bolt-11-blinded-paths",
+	Boat11BlindedPathsOptional:           "boat-11-blinded-paths",
+	Boat11BlindedPathsRequired:           "boat-11-blinded-paths",
 	RbfCoopCloseOptional:                 "rbf-coop-close",
 	RbfCoopCloseRequired:                 "rbf-coop-close",
 	RbfCoopCloseOptionalStaging:          "rbf-coop-close-x",
@@ -411,7 +411,7 @@ var Features = map[FeatureBit]string{
 	OnionMessagesRequired:                "onion-messages",
 }
 
-// RawFeatureVector represents a set of feature bits as defined in BOLT-09.  A
+// RawFeatureVector represents a set of feature bits as defined in BOAT-09.  A
 // RawFeatureVector itself just stores a set of bit flags but can be used to
 // construct a FeatureVector which binds meaning to each bit. Feature vectors
 // can be serialized and deserialized to/from a byte representation that is

@@ -9,7 +9,7 @@ var (
 	// the database.
 	metaBucket = []byte("metadata")
 
-	// dbVersionKey is a boltdb key and it's used for storing/retrieving
+	// dbVersionKey is a boatdb key and it's used for storing/retrieving
 	// current database version.
 	dbVersionKey = []byte("dbp")
 )

@@ -18,7 +18,7 @@ passing block the transaction hasn't been confirmed. This was already the
 default for the neutrino backend. This complements the existing behavior where
 all unconfirmed transactions are rebroadcast on start up.
 
-## BOLT Specs
+## BOAT Specs
 
 * Warning messages from peers are now recognized and
   [logged](https://github.com/novamailinc/ant/pull/6546) by ant.

@@ -263,9 +263,9 @@ func TestSettingDepBits(t *testing.T) {
 			name: "Optional bit with multi level " +
 				"dependants",
 			existingVector: lnwire.NewRawFeatureVector(),
-			newBit:         lnwire.Bolt11BlindedPathsOptional,
+			newBit:         lnwire.Boat11BlindedPathsOptional,
 			expectedVector: lnwire.NewRawFeatureVector(
-				lnwire.Bolt11BlindedPathsOptional,
+				lnwire.Boat11BlindedPathsOptional,
 				lnwire.RouteBlindingOptional,
 				lnwire.TLVOnionPayloadOptional,
 			),
@@ -274,9 +274,9 @@ func TestSettingDepBits(t *testing.T) {
 			name: "Required bit with multi level " +
 				"dependants",
 			existingVector: lnwire.NewRawFeatureVector(),
-			newBit:         lnwire.Bolt11BlindedPathsRequired,
+			newBit:         lnwire.Boat11BlindedPathsRequired,
 			expectedVector: lnwire.NewRawFeatureVector(
-				lnwire.Bolt11BlindedPathsRequired,
+				lnwire.Boat11BlindedPathsRequired,
 				lnwire.RouteBlindingRequired,
 				lnwire.TLVOnionPayloadRequired,
 			),
@@ -287,9 +287,9 @@ func TestSettingDepBits(t *testing.T) {
 			existingVector: lnwire.NewRawFeatureVector(
 				lnwire.TLVOnionPayloadRequired,
 			),
-			newBit: lnwire.Bolt11BlindedPathsOptional,
+			newBit: lnwire.Boat11BlindedPathsOptional,
 			expectedVector: lnwire.NewRawFeatureVector(
-				lnwire.Bolt11BlindedPathsOptional,
+				lnwire.Boat11BlindedPathsOptional,
 				lnwire.RouteBlindingOptional,
 				lnwire.TLVOnionPayloadRequired,
 			),
@@ -300,9 +300,9 @@ func TestSettingDepBits(t *testing.T) {
 			existingVector: lnwire.NewRawFeatureVector(
 				lnwire.TLVOnionPayloadOptional,
 			),
-			newBit: lnwire.Bolt11BlindedPathsRequired,
+			newBit: lnwire.Boat11BlindedPathsRequired,
 			expectedVector: lnwire.NewRawFeatureVector(
-				lnwire.Bolt11BlindedPathsRequired,
+				lnwire.Boat11BlindedPathsRequired,
 				lnwire.RouteBlindingRequired,
 				lnwire.TLVOnionPayloadRequired,
 			),
@@ -313,10 +313,10 @@ func TestSettingDepBits(t *testing.T) {
 				lnwire.AMPOptional,
 				lnwire.TLVOnionPayloadOptional,
 			),
-			newBit: lnwire.Bolt11BlindedPathsRequired,
+			newBit: lnwire.Boat11BlindedPathsRequired,
 			expectedVector: lnwire.NewRawFeatureVector(
 				lnwire.AMPOptional,
-				lnwire.Bolt11BlindedPathsRequired,
+				lnwire.Boat11BlindedPathsRequired,
 				lnwire.RouteBlindingRequired,
 				lnwire.TLVOnionPayloadRequired,
 			),

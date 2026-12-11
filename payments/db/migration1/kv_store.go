@@ -1146,7 +1146,7 @@ func (p *KVStore) QueryPayments(_ context.Context,
 				return nil
 			}
 
-			// In non-boltdb database backends, there's a faster
+			// In non-boatdb database backends, there's a faster
 			// ForAll query that allows for batch fetching items.
 			fastBucket, ok := indexes.(kvdb.ExtendedRBucket)
 			if ok {

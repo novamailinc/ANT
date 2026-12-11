@@ -54,7 +54,7 @@ func newMCStoreTestHarness(t testing.TB, maxRecords int,
 	})
 
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, dbPath, true, kvdb.DefaultDBTimeout,
+		kvdb.BoatBackendName, dbPath, true, kvdb.DefaultDBTimeout,
 		false,
 	)
 	require.NoError(t, err)

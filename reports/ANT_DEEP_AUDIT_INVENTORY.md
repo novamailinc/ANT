@@ -41,8 +41,8 @@
 1 batch: github.com/novamailinc/ant 7
 1 bitcoin_core: Lightning Network 3, Lightning 4, AETHER 11, ANT_word 4
 1 blockcache: lightning 5, github.com/novamailinc/ant 2
-1 bolt12: Lightning 2, lightning 6, AETHER 3, github.com/novamailinc/ant 43
-1 bolt12handler: lightning 20, lnd 1, github.com/lightningnetwork 10, github.com/novamailinc/ant 107
+1 boat12: Lightning 2, lightning 6, AETHER 3, github.com/novamailinc/ant 43
+1 boat12handler: lightning 20, lnd 1, github.com/lightningnetwork 10, github.com/novamailinc/ant 107
 1 brontide: lightning 5, lnd 1, AETHER 1, github.com/novamailinc/ant 12
 1 buffer: AETHER 1, github.com/novamailinc/ant 3
 1 build: LND 1, lnd 1, AETHER 1, github.com/novamailinc/ant 1

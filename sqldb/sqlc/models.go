@@ -28,7 +28,7 @@ type AmpSubInvoiceHtlc struct {
 	Preimage   []byte
 }
 
-type Bolt12Invoice struct {
+type Boat12Invoice struct {
 	InvoiceID int64
 	OfferID   sql.NullInt64
 	Envelope  []byte

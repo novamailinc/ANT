@@ -1165,7 +1165,7 @@ type DatabaseInstances struct {
 	// This may be nil if the use-native-sql flag was not set.
 	NativeSQLStore sqldb.DB
 
-	// OfferDB is the database that stores BOLT 12 offers.
+	// OfferDB is the database that stores BOAT 12 offers.
 	OfferDB offers.Store
 }
 
@@ -1198,10 +1198,10 @@ func (d *DefaultDatabaseBuilder) BuildDatabase(
 		"minutes...")
 
 	cfg := d.cfg
-	if cfg.DB.Backend == lncfg.BoltBackend {
-		d.logger.Infof("Opening bbolt database, sync_freelist=%v, "+
-			"auto_compact=%v", !cfg.DB.Bolt.NoFreelistSync,
-			cfg.DB.Bolt.AutoCompact)
+	if cfg.DB.Backend == lncfg.BoatBackend {
+		d.logger.Infof("Opening bboat database, sync_freelist=%v, "+
+			"auto_compact=%v", !cfg.DB.Boat.NoFreelistSync,
+			cfg.DB.Boat.AutoCompact)
 	}
 
 	startOpenTime := time.Now()
@@ -1274,7 +1274,7 @@ func (d *DefaultDatabaseBuilder) BuildDatabase(
 	// via tombstone markers because nested-bucket deletes inside a write
 	// transaction translate into a long-running ON DELETE CASCADE on the
 	// kvdb-on-SQL schema, holding the database write-lock for many seconds
-	// on long-lived channels. bbolt and etcd keep the synchronous one-shot
+	// on long-lived channels. bboat and etcd keep the synchronous one-shot
 	// close path, where nested-bucket deletion is already cheap.
 	tombstoneClosedChans := cfg.DB.Backend == lncfg.SqliteBackend ||
 		cfg.DB.Backend == lncfg.PostgresBackend
@@ -1494,7 +1494,7 @@ func (d *DefaultDatabaseBuilder) BuildDatabase(
 			},
 		)
 
-		// A node that turns BOLT 12 offers off still shows its BOLT
+		// A node that turns BOAT 12 offers off still shows its BOAT
 		// 12 invoices.
 		sqlInvoiceDB := invoices.NewSQLStore(
 			invoiceExecutor, clock.NewDefaultClock(),
@@ -1504,7 +1504,7 @@ func (d *DefaultDatabaseBuilder) BuildDatabase(
 
 		// Without an offer store the server answers no invoice
 		// requests.
-		if d.cfg.ProtocolOptions.Bolt12OffersEnabled() {
+		if d.cfg.ProtocolOptions.Boat12OffersEnabled() {
 			offerExecutor := sqldb.NewTransactionExecutor(
 				baseDB,
 				func(tx *sql.Tx) offers.SQLOfferQueries {
@@ -1775,7 +1775,7 @@ func waitForWalletPassword(ctx context.Context, cfg *Config,
 }
 
 // handleNeutrinoPostgresDBMigration handles the migration of the neutrino db
-// to postgres. Initially we kept the neutrino db in the bolt db when running
+// to postgres. Initially we kept the neutrino db in the boat db when running
 // with kvdb postgres backend. Now now move it to postgres as well. However we
 // need to make a distinction whether the user migrated the neutrino db to
 // postgres via lndinit or not. Currently if the db is not migrated we start
@@ -1790,20 +1790,20 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 		return nil
 	}
 
-	// Open bolt db to check if it is tombstoned. If it is we assume that
+	// Open boat db to check if it is tombstoned. If it is we assume that
 	// the neutrino db was successfully migrated to postgres. We open it
 	// in read-only mode to avoid long db open times.
-	boltDB, err := kvdb.Open(
-		kvdb.BoltBackendName, dbName, true,
-		cfg.DB.Bolt.DBTimeout, true,
+	boatDB, err := kvdb.Open(
+		kvdb.BoatBackendName, dbName, true,
+		cfg.DB.Boat.DBTimeout, true,
 	)
 	if err != nil {
-		return fmt.Errorf("failed to open bolt db: %w", err)
+		return fmt.Errorf("failed to open boat db: %w", err)
 	}
-	defer boltDB.Close()
+	defer boatDB.Close()
 
 	isTombstoned := false
-	err = boltDB.View(func(tx kvdb.RTx) error {
+	err = boatDB.View(func(tx kvdb.RTx) error {
 		_, err = channeldb.CheckMarkerPresent(
 			tx, channeldb.TombstoneKey,
 		)
@@ -1815,7 +1815,7 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 	}
 
 	if isTombstoned {
-		antLog.Infof("Neutrino Bolt DB is tombstoned, assuming " +
+		antLog.Infof("Neutrino Boat DB is tombstoned, assuming " +
 			"database was successfully migrated to postgres")
 
 		return nil
@@ -1823,8 +1823,8 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 
 	// If the db is not tombstoned, we remove the files and start fresh with
 	// postgres. This is the case when a user was running ant with the
-	// postgres backend from the beginning without migrating from bolt.
-	antLog.Infof("Neutrino Bolt DB found but NOT tombstoned, removing " +
+	// postgres backend from the beginning without migrating from boat.
+	antLog.Infof("Neutrino Boat DB found but NOT tombstoned, removing " +
 		"it and starting fresh with postgres")
 
 	filesToRemove := []string{
@@ -1894,7 +1894,7 @@ func initNeutrinoBackend(ctx context.Context, cfg *Config, chainDir string,
 		// This code needs to be in place because we did not start
 		// the postgres backend for neutrino at the beginning. Now we
 		// are also moving it into the postgres backend so we can phase
-		// out the bolt backend.
+		// out the boat backend.
 		err = handleNeutrinoPostgresDBMigration(dbName, dbPath, cfg)
 		if err != nil {
 			return nil, nil, err
@@ -1909,8 +1909,8 @@ func initNeutrinoBackend(ctx context.Context, cfg *Config, chainDir string,
 	default:
 		dbName := filepath.Join(dbPath, lncfg.NeutrinoDBName)
 		db, err = walletdb.Create(
-			kvdb.BoltBackendName, dbName, !cfg.SyncFreelist,
-			cfg.DB.Bolt.DBTimeout, false,
+			kvdb.BoatBackendName, dbName, !cfg.SyncFreelist,
+			cfg.DB.Boat.DBTimeout, false,
 		)
 	}
 	if err != nil {

@@ -10,7 +10,7 @@ import "fmt"
 // answers "could this HTLC stand on the outgoing channel's reputation if it
 // were the only one in flight?". withInFlight additionally subtracts the risk
 // of the accountable HTLCs already in flight on that channel, which is the
-// verdict BOLT #1280 defines. Both are log-only: neither affects forwarding.
+// verdict BOAT #1280 defines. Both are log-only: neither affects forwarding.
 type decision struct {
 	// inIsolation reports whether the outgoing channel's reputation covers
 	// this HTLC's risk alone.

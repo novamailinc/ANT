@@ -20,7 +20,7 @@ const (
 	// DefaultIncomingBroadcastDelta defines the number of blocks before the
 	// expiry of an incoming htlc at which we force close the channel. We
 	// only go to chain if we also have the preimage to actually pull in the
-	// htlc. BOLT #2 suggests 7 blocks. We use more for extra safety.
+	// htlc. BOAT #2 suggests 7 blocks. We use more for extra safety.
 	//
 	// The value accounts for:
 	//   - Up to 6 blocks waiting for close tx confirmation (reorg safety)
@@ -36,7 +36,7 @@ const (
 	// immediately. It is an extra safety measure over the final cltv
 	// requirement as it is defined in the invoice. It ensures that we
 	// cancel back htlcs that, when held on to, may cause us to force close
-	// the channel because we enter the incoming broadcast window. Bolt #11
+	// the channel because we enter the incoming broadcast window. Boat #11
 	// suggests 9 blocks here. We use a few more for additional safety.
 	//
 	// There is still a small gap that remains between receiving the
@@ -57,7 +57,7 @@ const (
 	// expiry of an outgoing htlc at which we force close the channel. We
 	// are not in a hurry to force close, because there is nothing to claim
 	// for us. We do need to time the htlc out, because there may be an
-	// incoming htlc that will time out too (albeit later). Bolt #2 suggests
+	// incoming htlc that will time out too (albeit later). Boat #2 suggests
 	// a value of -1 here, but we allow one block less to prevent potential
 	// confusion around the negative value. It means we force close the
 	// channel at exactly the htlc expiry height.
@@ -68,7 +68,7 @@ const (
 	// the next peer anymore. If that happens, we cancel back the incoming
 	// htlc. This is to prevent the situation where we have an outstanding
 	// htlc that brings or will soon bring us inside the outgoing broadcast
-	// window and trigger us to force close the channel. Bolt #2 suggests a
+	// window and trigger us to force close the channel. Boat #2 suggests a
 	// value of 0. We pad it a bit, to prevent a slow round trip to the next
 	// peer and a block arriving during that round trip to trigger force
 	// closure.

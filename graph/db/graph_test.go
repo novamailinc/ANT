@@ -2808,7 +2808,7 @@ func testNodeUpdatesWithBatchSize(t *testing.T, ctx context.Context,
 			end:   startTime.Add(26 * time.Hour),
 			want:  25,
 		},
-		// The end time is exclusive per BOLT 07, so we
+		// The end time is exclusive per BOAT 07, so we
 		// add one extra hour to include the last node in
 		// the desired range.
 		{
@@ -3088,7 +3088,7 @@ func TestChanUpdatesInHorizonBoundaryConditions(t *testing.T) {
 }
 
 // TestNodeUpdatesInHorizonExclusiveEnd verifies that NodeUpdatesInHorizon uses
-// an exclusive end time per BOLT 07: "timestamp is greater or equal to
+// an exclusive end time per BOAT 07: "timestamp is greater or equal to
 // first_timestamp, and less than first_timestamp plus timestamp_range".
 func TestNodeUpdatesInHorizonExclusiveEnd(t *testing.T) {
 	t.Parallel()
@@ -3305,7 +3305,7 @@ func TestNodeUpdatesInHorizonV2(t *testing.T) {
 }
 
 // TestChanUpdatesInHorizonExclusiveEnd verifies that ChanUpdatesInHorizon uses
-// an exclusive end time per BOLT 07: "timestamp is greater or equal to
+// an exclusive end time per BOAT 07: "timestamp is greater or equal to
 // first_timestamp, and less than first_timestamp plus timestamp_range".
 func TestChanUpdatesInHorizonExclusiveEnd(t *testing.T) {
 	t.Parallel()
@@ -4716,10 +4716,10 @@ func TestChannelEdgePruningUpdateIndexDeletion(t *testing.T) {
 
 	graph := MakeTestGraph(t)
 
-	// The update index only applies to the bbolt graph.
-	boltStore, ok := graph.db.(*KVStore)
+	// The update index only applies to the bboat graph.
+	boatStore, ok := graph.db.(*KVStore)
 	if !ok {
-		t.Skipf("skipping test that is aimed at a bbolt graph DB")
+		t.Skipf("skipping test that is aimed at a bboat graph DB")
 	}
 
 	sourceNode := createTestVertex(t, lnwire.GossipVersion1)
@@ -4761,7 +4761,7 @@ func TestChannelEdgePruningUpdateIndexDeletion(t *testing.T) {
 			timestampSet[t] = struct{}{}
 		}
 
-		err := kvdb.View(boltStore.db, func(tx kvdb.RTx) error {
+		err := kvdb.View(boatStore.db, func(tx kvdb.RTx) error {
 			edges := tx.ReadBucket(edgeBucket)
 			if edges == nil {
 				return ErrGraphNoEdgesFound
@@ -5299,10 +5299,10 @@ func TestEdgePolicyMissingMaxHTLC(t *testing.T) {
 
 	graph := MakeTestGraph(t)
 
-	// This test currently directly edits the bytes stored in the bbolt DB.
-	boltStore, ok := graph.db.(*KVStore)
+	// This test currently directly edits the bytes stored in the bboat DB.
+	boatStore, ok := graph.db.(*KVStore)
 	if !ok {
-		t.Skipf("skipping test that is aimed at a bbolt graph DB")
+		t.Skipf("skipping test that is aimed at a bboat graph DB")
 	}
 
 	// We'd like to test the update of edges inserted into the database, so
@@ -5347,7 +5347,7 @@ func TestEdgePolicyMissingMaxHTLC(t *testing.T) {
 	require.ErrorIs(t, err, ErrEdgePolicyOptionalFieldNotFound)
 
 	// Put the stripped bytes in the DB.
-	putSerializedPolicy(t, boltStore.db, from, chanID, stripped)
+	putSerializedPolicy(t, boatStore.db, from, chanID, stripped)
 
 	// And add the second, unmodified edge.
 	require.NoError(t, graph.UpdateEdgePolicy(ctx, edge2))
@@ -5507,7 +5507,7 @@ func TestUnreadablePolicyPruning(t *testing.T) {
 			t.Parallel()
 
 			graph := MakeTestGraph(t)
-			boltStore, ok := graph.db.(*KVStore)
+			boatStore, ok := graph.db.(*KVStore)
 			if !ok {
 				t.Skip("skipping KV graph DB test")
 			}
@@ -5535,7 +5535,7 @@ func TestUnreadablePolicyPruning(t *testing.T) {
 			// Replace one policy with a value that cannot be
 			// decoded.
 			putSerializedPolicy(
-				t, boltStore.db, edge2.ToNode[:],
+				t, boatStore.db, edge2.ToNode[:],
 				edgeInfo.ChannelID, []byte{1},
 			)
 
@@ -5544,7 +5544,7 @@ func TestUnreadablePolicyPruning(t *testing.T) {
 			_, _, err := graph.PruneTip(t.Context())
 			require.ErrorIs(t, err, ErrGraphNeverPruned)
 
-			err = kvdb.View(boltStore.db, func(tx kvdb.RTx) error {
+			err = kvdb.View(boatStore.db, func(tx kvdb.RTx) error {
 				edges := tx.ReadBucket(edgeBucket)
 				require.NotNil(t, edges)
 				edgeIndex := edges.NestedReadBucket(

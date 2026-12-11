@@ -256,8 +256,8 @@ func (svc *Service) CheckMacAuth(ctx context.Context, macBytes []byte,
 // Close closes the database that underlies the RootKeyStore and zeroes the
 // encryption keys.
 func (svc *Service) Close() error {
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.Close()
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.Close()
 	}
 
 	return nil
@@ -266,8 +266,8 @@ func (svc *Service) Close() error {
 // CreateUnlock calls the underlying root key store's CreateUnlock and returns
 // the result.
 func (svc *Service) CreateUnlock(password *[]byte) error {
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.CreateUnlock(password)
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.CreateUnlock(password)
 	}
 
 	return nil
@@ -300,8 +300,8 @@ func (svc *Service) NewMacaroon(
 // ListMacaroonIDs returns all the root key ID values except the value of
 // encryptedKeyID.
 func (svc *Service) ListMacaroonIDs(ctxt context.Context) ([][]byte, error) {
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.ListMacaroonIDs(ctxt)
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.ListMacaroonIDs(ctxt)
 	}
 
 	return nil, nil
@@ -312,8 +312,8 @@ func (svc *Service) ListMacaroonIDs(ctxt context.Context) ([][]byte, error) {
 func (svc *Service) DeleteMacaroonID(ctxt context.Context,
 	rootKeyID []byte) ([]byte, error) {
 
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.DeleteMacaroonID(ctxt, rootKeyID)
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.DeleteMacaroonID(ctxt, rootKeyID)
 	}
 
 	return nil, nil
@@ -322,8 +322,8 @@ func (svc *Service) DeleteMacaroonID(ctxt context.Context,
 // GenerateNewRootKey calls the underlying root key store's GenerateNewRootKey
 // and returns the result.
 func (svc *Service) GenerateNewRootKey() error {
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.GenerateNewRootKey()
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.GenerateNewRootKey()
 	}
 
 	return nil
@@ -332,8 +332,8 @@ func (svc *Service) GenerateNewRootKey() error {
 // SetRootKey calls the underlying root key store's SetRootKey and returns the
 // result.
 func (svc *Service) SetRootKey(rootKey []byte) error {
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.SetRootKey(rootKey)
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.SetRootKey(rootKey)
 	}
 
 	return nil
@@ -342,8 +342,8 @@ func (svc *Service) SetRootKey(rootKey []byte) error {
 // ChangePassword calls the underlying root key store's ChangePassword and
 // returns the result.
 func (svc *Service) ChangePassword(oldPw, newPw []byte) error {
-	if boltRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
-		return boltRKS.ChangePassword(oldPw, newPw)
+	if boatRKS, ok := svc.rks.(ExtendedRootKeyStore); ok {
+		return boatRKS.ChangePassword(oldPw, newPw)
 	}
 
 	return nil

@@ -440,7 +440,7 @@ func buildKeyTweak(basePub *btcec.PublicKey, singleTweak []byte,
 		return base.NewAddTweak(singleScalar.Bytes())
 	}
 
-	// AETHER revocation private keys follow BOLT 3's two-party blinding
+	// AETHER revocation private keys follow BOAT 3's two-party blinding
 	// equation (input.DeriveRevocationPrivKey):
 	//   revocationPriv = basePriv * H(basePub || revokePub) +
 	//                    revokePriv * H(revokePub || basePub)

@@ -27,8 +27,8 @@ copies every payment row, attempt, and route hop from the embedded
 `omit_hops` / cursor-paginated query variants run directly against
 the SQL schema.
 
-Nodes still on `bbolt` are unaffected by this migration (they don't
-have `--db.use-native-sql`). Operators wanting to move from bbolt to
+Nodes still on `bboat` are unaffected by this migration (they don't
+have `--db.use-native-sql`). Operators wanting to move from bboat to
 sqlite or postgres should use
 [`lndinit`](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md)
 *before* upgrading to v0.21.0, so the SQL payment migration sees a
@@ -49,7 +49,7 @@ This is a one-shot migration over potentially very large tables
 - **Performance regression** → `ListPayments` slower than pre-migration
   for users with deep history, or specific filters (date range, by
   payment-hash) regressing.
-- **bbolt user accidentally enables `--db.use-native-sql`** → empty
+- **bboat user accidentally enables `--db.use-native-sql`** → empty
   payment history because the SQL tables are empty and no KV source
   exists to migrate from. (Documentation guards against this; verify
   the failure mode is clean.)
@@ -187,14 +187,14 @@ grpcurl ... -d '{"max_payments": 10, "omit_hops": true}' \
 
 ---
 
-### S5: `bbolt + --db.use-native-sql` user is warned cleanly
+### S5: `bboat + --db.use-native-sql` user is warned cleanly
 
 **Goal:** Confirm that a user who enables `--db.use-native-sql` on a
-bbolt backend either hits a clean refusal at startup, or sees
+bboat backend either hits a clean refusal at startup, or sees
 documented behavior — not silent data loss.
 
 **Steps:**
-- Take a fresh bbolt-backed v0.20 node with some payment history.
+- Take a fresh bboat-backed v0.20 node with some payment history.
 - Edit `ant.conf` to add `db.use-native-sql=true` (without using
   lndinit first).
 - Start v0.21.0-rc1.
@@ -202,7 +202,7 @@ documented behavior — not silent data loss.
 **Pass/Fail signal:**
 - **PASS** if ant either (a) refuses to start with a clear message
   pointing operators at `lndinit`, or (b) starts but logs a clear
-  warning that bbolt history is not migrated by this flag.
+  warning that bboat history is not migrated by this flag.
 - **FAIL** if ant starts, `getinfo` succeeds, and `listpayments`
   returns an empty list with no warning — that's a silent data-loss
   footgun for operators.
@@ -255,7 +255,7 @@ cp $DB.pre-v0.21.bak $DB
 ## Out of scope
 
 - Channel-state SQL migration (separate effort, not in v0.21.0).
-- bbolt → sqlite/postgres backup migration — handled by
+- bboat → sqlite/postgres backup migration — handled by
   [`lndinit`](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md), not this guide.
 - Performance benchmarking — call out qualitative regressions
   (`listpayments` taking many seconds when it was sub-second on

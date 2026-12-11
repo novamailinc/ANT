@@ -15,9 +15,9 @@ const (
 	// maxNumHopsPerPath is the maximum number of blinded path hops that can
 	// be included in a single encoded blinded path. This is calculated
 	// based on the `data_length` limit of 638 bytes for any tagged field in
-	// a BOLT 11 invoice along with the estimated number of bytes required
+	// a BOAT 11 invoice along with the estimated number of bytes required
 	// for encoding the most minimal blinded path hop. See the [bLIP
-	// proposal](https://github.com/lightning/blips/pull/39) for a detailed
+	// proposal](BOAT specification in reports/ANT_BOAT_SPECIFICATION.md) for a detailed
 	// calculation.
 	maxNumHopsPerPath = 7
 

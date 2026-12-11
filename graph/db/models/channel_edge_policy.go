@@ -205,7 +205,7 @@ func (c *ChannelEdgePolicy) IsDisabled() bool {
 
 // ComputeFee computes the fee to forward an HTLC of `amt` milli-satoshis over
 // the passed active payment channel. This value is currently computed as
-// specified in BOLT07, but will likely change in the near future.
+// specified in BOAT07, but will likely change in the near future.
 func (c *ChannelEdgePolicy) ComputeFee(
 	amt lnwire.MilliSatoshi) lnwire.MilliSatoshi {
 

@@ -504,7 +504,7 @@ func (c *cachedReject) Size() (uint64, error) {
 // aether network with newly connected nodes, broadcasting announcements
 // after validation, negotiating the channel announcement proofs exchange and
 // handling the premature announcements. All outgoing announcements are
-// expected to be properly signed as dictated in BOLT#7, additionally, all
+// expected to be properly signed as dictated in BOAT#7, additionally, all
 // incoming message are expected to be well formed and signed. Invalid messages
 // will be rejected by this struct.
 type AuthenticatedGossiper struct {
@@ -2634,7 +2634,7 @@ func (d *AuthenticatedGossiper) handleNodeAnnouncement(ctx context.Context,
 		"node=%x, source=%x", nMsg.peer, timestamp, nodeAnn.NodeID,
 		nMsg.source.SerializeCompressed())
 
-	// Although not explicitly required by BOLT 7 for node announcements
+	// Although not explicitly required by BOAT 7 for node announcements
 	// (unlike channel updates), we still enforce non-zero timestamps as a
 	// sanity check. A timestamp of zero is likely indicative of a bug or
 	// uninitialized message.
@@ -3220,7 +3220,7 @@ func (d *AuthenticatedGossiper) handleChanUpdate(ctx context.Context,
 	// quickly reject it.
 	timestamp := time.Unix(int64(upd.Timestamp), 0)
 
-	// Per BOLT 7, the timestamp MUST be greater than 0.
+	// Per BOAT 7, the timestamp MUST be greater than 0.
 	if upd.Timestamp == 0 {
 		err := fmt.Errorf("rejecting channel update with zero "+
 			"timestamp for short_chan_id(%v)", shortChanID)

@@ -126,9 +126,9 @@ type ProtocolOptions struct {
 	// bucket instead of the full per-peer pipeline.
 	OnionMsgRelayAll bool `long:"onion-msg-relay-all" description:"accept incoming onion messages from peers with no fully open channel; by default only peers with at least one active channel are admitted to the onion message ingress path; mutually exclusive with onion-msg-freebie-kbps"`
 
-	// Bolt12Offers turns on BOLT 12 receive. The node opens the offer store
+	// Boat12Offers turns on BOAT 12 receive. The node opens the offer store
 	// and answers invoice requests for its own offers.
-	Bolt12Offers bool `long:"bolt12-offers" description:"receive BOLT 12 payments to offers of this node. Needs db.use-native-sql, onion messages and route blinding"`
+	Boat12Offers bool `long:"boat12-offers" description:"receive BOAT 12 payments to offers of this node. Needs db.use-native-sql, onion messages and route blinding"`
 
 	// NoExperimentalAccountabilityOption disables experimental accountability.
 	NoExperimentalAccountabilityOption bool `long:"no-experimental-accountability" description:"do not forward experimental accountability signals"`
@@ -145,15 +145,15 @@ type ProtocolOptions struct {
 
 	// CustomInit specifies feature bits to advertise in the node's init
 	// message.
-	CustomInit []uint16 `long:"custom-init" description:"custom feature bits — numbers defined in BOLT 9 — to advertise in the node's init message"`
+	CustomInit []uint16 `long:"custom-init" description:"custom feature bits — numbers defined in BOAT 9 — to advertise in the node's init message"`
 
 	// CustomNodeAnn specifies custom feature bits to advertise in the
 	// node's announcement message.
-	CustomNodeAnn []uint16 `long:"custom-nodeann" description:"custom feature bits — numbers defined in BOLT 9 — to advertise in the node's announcement message"`
+	CustomNodeAnn []uint16 `long:"custom-nodeann" description:"custom feature bits — numbers defined in BOAT 9 — to advertise in the node's announcement message"`
 
 	// CustomInvoice specifies custom feature bits to advertise in the
 	// node's invoices.
-	CustomInvoice []uint16 `long:"custom-invoice" description:"custom feature bits — numbers defined in BOLT 9 — to advertise in the node's invoices"`
+	CustomInvoice []uint16 `long:"custom-invoice" description:"custom feature bits — numbers defined in BOAT 9 — to advertise in the node's invoices"`
 }
 
 // Wumbo returns true if ant should permit the creation and acceptance of wumbo
@@ -210,9 +210,9 @@ func (l *ProtocolOptions) NoOnionMessages() bool {
 	return l.NoOnionMessagesOption
 }
 
-// Bolt12OffersEnabled reports whether BOLT 12 offers are enabled.
-func (l *ProtocolOptions) Bolt12OffersEnabled() bool {
-	return l.Bolt12Offers
+// Boat12OffersEnabled reports whether BOAT 12 offers are enabled.
+func (l *ProtocolOptions) Boat12OffersEnabled() bool {
+	return l.Boat12Offers
 }
 
 // NoExpAccountability returns true if experimental accountability should be

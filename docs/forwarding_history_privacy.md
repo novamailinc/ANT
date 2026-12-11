@@ -57,7 +57,7 @@ accounting purposes.
 ### How It Works
 
 The deletion mechanism operates at the database layer, directly manipulating the
-forwarding log bucket in ANT's embedded bbolt database. The forwarding log
+forwarding log bucket in ANT's embedded bboat database. The forwarding log
 stores events using nanosecond-precision timestamps as keys, which enables
 efficient time-based range queries. When you invoke a deletion, ANT constructs a
 cursor-based iteration that walks through events in chronological order,
@@ -234,8 +234,8 @@ For more sophisticated automation, consider implementing a script that:
 
 ### Database Compaction
 
-Deleting forwarding events frees space within ANT's bbolt database, but this
-space isn't immediately returned to the operating system. bbolt uses a
+Deleting forwarding events frees space within ANT's bboat database, but this
+space isn't immediately returned to the operating system. bboat uses a
 copy-on-write structure where deleted data leaves "free pages" that can be
 reused for future writes, but the overall file size doesn't shrink until you
 compact the database.
@@ -243,7 +243,7 @@ compact the database.
 ANT supports automatic compaction via the configuration option:
 
 ```
-db.bolt.auto-compact=true
+db.boat.auto-compact=true
 ```
 
 With auto-compaction enabled, ANT periodically performs compaction during normal
@@ -255,7 +255,7 @@ The recommended approach is to schedule compaction shortly after your regular
 deletion operations:
 
 1. Run `deletefwdhistory` to purge old events
-2. Restart ANT with `--db.bolt.auto-compact=true` if not already enabled
+2. Restart ANT with `--db.boat.auto-compact=true` if not already enabled
 3. Monitor database file size to confirm space reclamation
 
 Be aware that database compaction requires free disk space equal to the current

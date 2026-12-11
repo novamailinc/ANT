@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/btcsuite/btcd/btcec/v2"
-	"github.com/novamailinc/ant/bolt12"
+	"github.com/novamailinc/ant/boat12"
 	"github.com/novamailinc/ant/lnrpc"
 	"github.com/novamailinc/ant/lnwire"
 	"github.com/novamailinc/ant/tlv"
@@ -21,9 +21,9 @@ func TestMarshalOfferResponse(t *testing.T) {
 	require.NoError(t, err)
 
 	chain := [32]byte{1, 2, 3}
-	offer := &bolt12.Offer{
+	offer := &boat12.Offer{
 		OfferChains: tlv.SomeRecordT(
-			tlv.NewRecordT[tlv.TlvType2](bolt12.ChainsRecord{
+			tlv.NewRecordT[tlv.TlvType2](boat12.ChainsRecord{
 				Chains: [][32]byte{chain},
 			}),
 		),
@@ -31,7 +31,7 @@ func TestMarshalOfferResponse(t *testing.T) {
 			tlv.NewPrimitiveRecord[tlv.TlvType6](tlv.Blob("USD")),
 		),
 		OfferAmount: tlv.SomeRecordT(
-			tlv.NewRecordT[tlv.TlvType8](bolt12.TUint64(1500)),
+			tlv.NewRecordT[tlv.TlvType8](boat12.TUint64(1500)),
 		),
 		OfferDescription: tlv.SomeRecordT(
 			tlv.NewPrimitiveRecord[tlv.TlvType10](
@@ -44,7 +44,7 @@ func TestMarshalOfferResponse(t *testing.T) {
 			),
 		),
 		OfferAbsoluteExpiry: tlv.SomeRecordT(
-			tlv.NewRecordT[tlv.TlvType14](bolt12.TUint64(1 << 32)),
+			tlv.NewRecordT[tlv.TlvType14](boat12.TUint64(1 << 32)),
 		),
 		OfferIssuer: tlv.SomeRecordT(
 			tlv.NewPrimitiveRecord[tlv.TlvType18](
@@ -52,7 +52,7 @@ func TestMarshalOfferResponse(t *testing.T) {
 			),
 		),
 		OfferQuantityMax: tlv.SomeRecordT(
-			tlv.NewRecordT[tlv.TlvType20](bolt12.TUint64(5)),
+			tlv.NewRecordT[tlv.TlvType20](boat12.TUint64(5)),
 		),
 		OfferIssuerID: tlv.SomeRecordT(
 			tlv.NewPrimitiveRecord[tlv.TlvType22](
@@ -73,7 +73,7 @@ func TestMarshalOfferResponse(t *testing.T) {
 	resp, err := MarshalOfferResponse(offer, paths)
 	require.NoError(t, err)
 
-	expectedHash, err := bolt12.OfferHash(offer)
+	expectedHash, err := boat12.OfferHash(offer)
 	require.NoError(t, err)
 
 	require.Equal(t, expectedHash[:], resp.OfferHash)
@@ -98,7 +98,7 @@ func TestMarshalOfferResponse(t *testing.T) {
 func TestMarshalOfferResponseAbsentFields(t *testing.T) {
 	t.Parallel()
 
-	offer := &bolt12.Offer{
+	offer := &boat12.Offer{
 		OfferDescription: tlv.SomeRecordT(
 			tlv.NewPrimitiveRecord[tlv.TlvType10](
 				tlv.Blob("coffee"),

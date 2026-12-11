@@ -11,7 +11,7 @@ import (
 	"pgregory.net/rapid"
 )
 
-// TestValidateDNSAddr tests hostname and port validation per BOLT #7.
+// TestValidateDNSAddr tests hostname and port validation per BOAT #7.
 func TestValidateDNSAddr(t *testing.T) {
 	t.Parallel()
 

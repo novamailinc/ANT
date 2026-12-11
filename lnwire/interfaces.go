@@ -12,13 +12,13 @@ type GossipVersion uint8
 
 const (
 	// GossipVersion1 is the initial version of the gossip protocol as
-	// defined in BOLT 7. This version of the protocol can only gossip P2WSH
+	// defined in BOAT 7. This version of the protocol can only gossip P2WSH
 	// channels and makes use of ECDSA signatures.
 	GossipVersion1 GossipVersion = 1
 
 	// GossipVersion2 is the newest version of the gossip protocol. This
 	// version adds support for P2TR channels and makes use of Schnorr
-	// signatures. The BOLT number is TBD.
+	// signatures. The BOAT number is TBD.
 	GossipVersion2 GossipVersion = 2
 )
 

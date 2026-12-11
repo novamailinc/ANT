@@ -21,8 +21,8 @@ import (
 type PaymentIntentType int16
 
 const (
-	// PaymentIntentTypeBolt11 indicates a BOLT11 invoice payment.
-	PaymentIntentTypeBolt11 PaymentIntentType = 0
+	// PaymentIntentTypeBoat11 indicates a BOAT11 invoice payment.
+	PaymentIntentTypeBoat11 PaymentIntentType = 0
 )
 
 // HTLCAttemptResolutionType represents the type of HTLC attempt resolution.
@@ -576,7 +576,7 @@ func buildPaymentFromBatchData(dbPayment sqlc.PaymentAndIntent,
 	batchData *paymentsDetailsData, includeHops bool) (
 	*MPPayment, error) {
 
-	// The query will only return BOLT 11 payment intents or intents with
+	// The query will only return BOAT 11 payment intents or intents with
 	// no intent type set.
 	paymentIntent := dbPayment.GetPaymentIntent()
 	paymentRequest := paymentIntent.IntentPayload
@@ -794,10 +794,10 @@ func (s *SQLStore) QueryPayments(ctx context.Context, query Query) (Response,
 				NumLimit:      limit,
 				CreatedAfter:  createdAfter,
 				CreatedBefore: createdBefore,
-				// For now there only BOLT 11 payment intents
+				// For now there only BOAT 11 payment intents
 				// exist.
 				IntentType: sqldb.SQLInt16(
-					PaymentIntentTypeBolt11,
+					PaymentIntentTypeBoat11,
 				),
 			}
 
@@ -1269,7 +1269,7 @@ func (s *SQLStore) InitPayment(ctx context.Context, paymentHash lntypes.Hash,
 				ctx, sqlc.InsertPaymentIntentParams{
 					PaymentID: paymentID,
 					IntentType: int16(
-						PaymentIntentTypeBolt11,
+						PaymentIntentTypeBoat11,
 					),
 					IntentPayload: paymentCreationInfo.
 						PaymentRequest,

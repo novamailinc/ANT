@@ -36,23 +36,27 @@ through the network.
 
 ## AETHER NETWORK Specification Compliance
 `ant` _fully_ conforms to the [AETHER NETWORK specification
-(BOLTs)](https://github.com/novamailinc/ant). BOLT stands for:
+(BOATs)](https://github.com/novamailinc/ant). BOAT stands for:
 Basis of AETHER Technology. The specifications are currently being drafted
 by several groups of implementers based around the world including the
 developers of `ant`. The set of specification documents as well as our
 implementation of the specification are still a work-in-progress. With that
-said, the current status of `ant`'s BOLT compliance is:
+said, the current status of `ant`'s BOAT compliance is:
 
-  - [X] BOLT 1: Base Protocol
-  - [X] BOLT 2: Peer Protocol for Channel Management
-  - [X] BOLT 3: Bitcoin Transaction and Script Formats
-  - [X] BOLT 4: Onion Routing Protocol
-  - [X] BOLT 5: Recommendations for On-chain Transaction Handling
-  - [X] BOLT 7: P2P Node and Channel Discovery
-  - [X] BOLT 8: Encrypted and Authenticated Transport
-  - [X] BOLT 9: Assigned Feature Flags
-  - [X] BOLT 10: DNS Bootstrap and Assisted Node Location
-  - [X] BOLT 11: Invoice Protocol for AETHER Payments
+  - [X] BOAT 1: Base Protocol
+  - [X] BOAT 2: Peer Protocol for Channel Management
+  - [X] BOAT 3: Bitcoin Transaction and Script Formats
+  - [X] BOAT 4: Onion Routing Protocol
+  - [X] BOAT 5: Recommendations for On-chain Transaction Handling
+  - [X] BOAT 7: P2P Node and Channel Discovery
+  - [X] BOAT 8: Encrypted and Authenticated Transport
+  - [X] BOAT 9: Assigned Feature Flags
+  - [X] BOAT 10: DNS Bootstrap and Assisted Node Location
+  - [X] BOAT 11: Invoice Protocol for AETHER Payments
+  - [X] BOAT 12: Offer and Invoice Request Protocol
+
+The BOAT specification, with the AETHER change for each number and the code
+and test behind it, is in reports/ANT_BOAT_SPECIFICATION.md.
 
 ## Developer Resources
 

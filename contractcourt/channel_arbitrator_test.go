@@ -479,14 +479,14 @@ func createTestChannelArbitrator(t *testing.T, log ArbitratorLog,
 	if log == nil {
 		dbPath := filepath.Join(t.TempDir(), "testdb")
 		db, err := kvdb.Create(
-			kvdb.BoltBackendName, dbPath, true,
+			kvdb.BoatBackendName, dbPath, true,
 			kvdb.DefaultDBTimeout, false,
 		)
 		if err != nil {
 			return nil, err
 		}
 
-		backingLog, err := newBoltArbitratorLog(
+		backingLog, err := newBoatArbitratorLog(
 			db, *arbCfg, chainhash.Hash{}, chanPoint,
 		)
 		if err != nil {

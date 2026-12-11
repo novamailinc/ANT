@@ -174,7 +174,7 @@ var Features = map[FeatureBit]string{
 	WumboChannelsOptional:         "wumbo-channels",
 }
 
-// RawFeatureVector represents a set of feature bits as defined in BOLT-09.  A
+// RawFeatureVector represents a set of feature bits as defined in BOAT-09.  A
 // RawFeatureVector itself just stores a set of bit flags but can be used to
 // construct a FeatureVector which binds meaning to each bit. Feature vectors
 // can be serialized and deserialized to/from a byte representation that is

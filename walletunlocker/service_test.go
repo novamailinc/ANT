@@ -55,7 +55,7 @@ var (
 )
 
 // testManagerConfig resolves a local wallet.ManagerConfig for testDir through
-// lncfg.ResolveBoltWalletConfig so walletunlocker tests exercise the production
+// lncfg.ResolveBoatWalletConfig so walletunlocker tests exercise the production
 // storage-selection rule.
 //
 // TODO(yy): remove it once kvdb is deprecated.
@@ -67,7 +67,7 @@ func testManagerConfig(t *testing.T, testDir string) (wallet.ManagerConfig,
 	dbDir := btcwallet.NetworkDir(testDir, testNetParams)
 	require.NoError(t, os.MkdirAll(dbDir, 0700))
 
-	mgrCfg, probe := lncfg.ResolveBoltWalletConfig(dbDir, &kvdb.BoltConfig{
+	mgrCfg, probe := lncfg.ResolveBoatWalletConfig(dbDir, &kvdb.BoatConfig{
 		NoFreelistSync: true,
 		DBTimeout:      time.Minute,
 	})
@@ -122,7 +122,7 @@ func createTestWalletWithPw(t *testing.T, pubPw, privPw []byte, dir string,
 	netDir := btcwallet.NetworkDir(dir, netParams)
 	require.NoError(t, os.MkdirAll(netDir, 0700))
 
-	mgrCfg, _ := lncfg.ResolveBoltWalletConfig(netDir, &kvdb.BoltConfig{
+	mgrCfg, _ := lncfg.ResolveBoatWalletConfig(netDir, &kvdb.BoatConfig{
 		NoFreelistSync: true,
 		DBTimeout:      kvdb.DefaultDBTimeout,
 	})
@@ -169,7 +169,7 @@ func createSeedAndMnemonic(t *testing.T,
 	return cipherSeed, mnemonic
 }
 
-// openOrCreateTestMacStore opens or creates a bbolt DB and then initializes a
+// openOrCreateTestMacStore opens or creates a bboat DB and then initializes a
 // root key storage for that DB and then unlocks it, creating a root key in the
 // process.
 func openOrCreateTestMacStore(tempDir string, pw *[]byte,
@@ -181,7 +181,7 @@ func openOrCreateTestMacStore(tempDir string, pw *[]byte,
 		return nil, err
 	}
 	db, err := kvdb.Create(
-		kvdb.BoltBackendName, path.Join(netDir, "macaroons.db"),
+		kvdb.BoatBackendName, path.Join(netDir, "macaroons.db"),
 		true, kvdb.DefaultDBTimeout, false,
 	)
 	if err != nil {
@@ -769,15 +769,15 @@ func assertPasswordChanged(t *testing.T, testDir string, newPassword []byte) {
 	require.NoError(t, store.Backend.Close())
 }
 
-// TestWalletExistsNilProbeDoesNotCreateBoltWallet verifies that configuring a
-// Bolt KVDB UnlockerService with a nil probe makes WalletExists return an error
+// TestWalletExistsNilProbeDoesNotCreateBoatWallet verifies that configuring a
+// Boat KVDB UnlockerService with a nil probe makes WalletExists return an error
 // without implicitly opening or creating a wallet.db file on disk.
 //
 // TODO(yy): remove it once kvdb is deprecated.
-func TestWalletExistsNilProbeDoesNotCreateBoltWallet(t *testing.T) {
+func TestWalletExistsNilProbeDoesNotCreateBoatWallet(t *testing.T) {
 	t.Parallel()
 
-	// Arrange: Resolve a Bolt wallet config inside a fresh directory and
+	// Arrange: Resolve a Boat wallet config inside a fresh directory and
 	// inject it with a nil KVDB probe.
 	testDir := t.TempDir()
 	mgrCfg, _ := testManagerConfig(t, testDir)
@@ -805,7 +805,7 @@ func TestWalletExistsNilProbeDoesNotCreateBoltWallet(t *testing.T) {
 func TestWalletExistsOfflineWithoutChainStarter(t *testing.T) {
 	t.Parallel()
 
-	// Arrange a Bolt wallet config without a pre-started ChainSource and a
+	// Arrange a Boat wallet config without a pre-started ChainSource and a
 	// starter callback that must never execute during WalletExists.
 	testDir := t.TempDir()
 	mgrCfg, probe := testManagerConfig(t, testDir)

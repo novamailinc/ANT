@@ -1725,7 +1725,7 @@ func (b *BreachArbitrator) sweepSpendableOutputsTxn(txWeight lntypes.WeightUnit,
 }
 
 // RetributionStore handles persistence of retribution states to disk and is
-// backed by a boltdb bucket. The primary responsibility of the retribution
+// backed by a boatdb bucket. The primary responsibility of the retribution
 // store is to ensure that we can recover from a restart in the middle of a
 // breached contract retribution.
 type RetributionStore struct {

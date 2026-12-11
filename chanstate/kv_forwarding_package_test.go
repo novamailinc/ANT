@@ -963,9 +963,9 @@ func makeFwdPkgDB(t *testing.T, path string) kvdb.Backend { // nolint:unparam
 	}
 
 	bdb, err := kvdb.Create(
-		kvdb.BoltBackendName, path, true, kvdb.DefaultDBTimeout, false,
+		kvdb.BoatBackendName, path, true, kvdb.DefaultDBTimeout, false,
 	)
-	require.NoError(t, err, "unable to open boltdb")
+	require.NoError(t, err, "unable to open boatdb")
 
 	return bdb
 }

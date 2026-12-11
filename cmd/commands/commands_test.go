@@ -265,7 +265,7 @@ func TestReplaceAndAppendScid(t *testing.T) {
 	}
 }
 
-// TestAppendChanID tests whether chan_id (BOLT02) is appended
+// TestAppendChanID tests whether chan_id (BOAT02) is appended
 // to the JSON console output.
 func TestAppendChanID(t *testing.T) {
 	t.Parallel()

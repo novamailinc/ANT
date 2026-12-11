@@ -217,5 +217,5 @@ state-change cases it covers.
 
 - Payment SQL migration — separate guide
   ([`payment-sql-migration.md`](./payment-sql-migration.md)).
-- BOLT-12 / offers — not in v0.21.0.
+- BOAT-12 / offers — not in v0.21.0.
 - Performance characteristics of `EstimateFee` with many inputs.

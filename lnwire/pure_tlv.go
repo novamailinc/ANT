@@ -44,7 +44,7 @@ func EncodePureTLVMessage(msg PureTLVMessage, buf *bytes.Buffer) error {
 type UnsignedRangeFunc func(tlv.Type) bool
 
 // SerialiseFieldsToSign serialises all the records from the given
-// PureTLVMessage that fall within the BOLT 7 v2 signed TLV range. Use
+// PureTLVMessage that fall within the BOAT 7 v2 signed TLV range. Use
 // SerialiseFieldsToSignFn for a protocol with a different boundary.
 func SerialiseFieldsToSign(msg PureTLVMessage) ([]byte, error) {
 	return SerialiseFieldsToSignFn(msg, InUnsignedRange)
@@ -73,8 +73,8 @@ func SerialiseFieldsToSignFn(msg PureTLVMessage,
 	return buf.Bytes(), nil
 }
 
-// InUnsignedRange is the BOLT 7 v2 UnsignedRangeFunc: it returns true for types
-// in 240-999_999_999 or 3_000_000_000+, which sit outside the BOLT 7 v2 signed
+// InUnsignedRange is the BOAT 7 v2 UnsignedRangeFunc: it returns true for types
+// in 240-999_999_999 or 3_000_000_000+, which sit outside the BOAT 7 v2 signed
 // ranges (0-239 and 1_000_000_000-2_999_999_999).
 func InUnsignedRange(t tlv.Type) bool {
 	return (t >= pureTLVUnsignedRangeOneStart &&
@@ -105,7 +105,7 @@ type ExtraSignedFields map[uint64][]byte
 
 // ExtraSignedFieldsFromTypeMap returns the unhandled signed-range entries from
 // a tlv.TypeMap (as returned by DecodeWithParsedTypes(P2P)) so the caller can
-// re-emit them and keep the message signature valid. It uses the BOLT 7 v2
+// re-emit them and keep the message signature valid. It uses the BOAT 7 v2
 // signed range; use ExtraSignedFieldsFromTypeMapFn for a different boundary.
 func ExtraSignedFieldsFromTypeMap(m tlv.TypeMap) ExtraSignedFields {
 	return ExtraSignedFieldsFromTypeMapFn(m, InUnsignedRange)

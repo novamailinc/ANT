@@ -74,7 +74,7 @@ type BuildBlindedPathCfg struct {
 	// that the path is being used in the correct context.
 	PathID []byte
 
-	// InvoiceEnvelope is an optional envelope for stateless BOLT 12
+	// InvoiceEnvelope is an optional envelope for stateless BOAT 12
 	// invoice settlement. When set, it is embedded alongside PathID in the
 	// final hop's encrypted data.
 	InvoiceEnvelope []byte
@@ -901,10 +901,10 @@ func calcBlindedPathPolicies(relayInfo []*record.PaymentRelayInfo,
 		totalCLTV    = ourMinFinalCLTVDelta
 		err          error
 	)
-	// Use the algorithms defined in BOLT 4 to calculate the accumulated
+	// Use the algorithms defined in BOAT 4 to calculate the accumulated
 	// relay fees for the route:
 	//nolint:ll
-	// https://github.com/lightning/bolts/blob/db278ab9b2baa0b30cfe79fb3de39280595938d3/04-onion-routing.md?plain=1#L255
+	// BOAT specification in reports/ANT_BOAT_SPECIFICATION.md
 	for i := len(relayInfo) - 1; i >= 0; i-- {
 		info := relayInfo[i]
 

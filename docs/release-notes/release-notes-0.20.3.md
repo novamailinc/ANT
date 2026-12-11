@@ -12,7 +12,7 @@
     - [Performance Improvements](#performance-improvements)
     - [Deprecations](#deprecations)
 - [Technical and Architectural Updates](#technical-and-architectural-updates)
-    - [BOLT Spec Updates](#bolt-spec-updates)
+    - [BOAT Spec Updates](#boat-spec-updates)
     - [Testing](#testing)
     - [Database](#database)
     - [Code Health](#code-health)
@@ -92,7 +92,7 @@
 
 # Technical and Architectural Updates
 
-## BOLT Spec Updates
+## BOAT Spec Updates
 
 * [Fixed an issue](https://github.com/novamailinc/ant/pull/10942) where an
   ant node acting as a relaying node (including the introduction node) in a
