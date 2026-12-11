@@ -1,0 +1,25 @@
+=== STEP 27d: go test itest maximum_channel_size subtest only ===
+Started UTC: 2026-12-11 22:00:19
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 25m -count=1 -v ./itest/ -run TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27d_test_itest_maxchansize.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:10699 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size
+    harness_node.go:395: Starting node (name=wumbo) with PID=11265
+    harness_node.go:395: Starting node (name=wumbo2) with PID=11288
+    harness_node.go:395: Starting node (name=wumbo3) with PID=11314
+    harness.go:416: finished test: maximum_channel_size, start height=438, end height=445, mined blocks=7
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (18.09s)
+    --- PASS: TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size (14.86s)
+PASS
+ok  	github.com/novamailinc/ant/itest	18.132s
+
+Finished UTC: 2026-12-11 22:02:07
+Exit code: 0
+Duration seconds: 108

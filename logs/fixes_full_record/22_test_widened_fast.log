@@ -1,0 +1,3224 @@
+=== STEP 22: go test widened fast packages ===
+Started UTC: 2026-12-11 19:16:59
+Command: /home/hatch/workspace/ant_go/go/bin/go test -v -count=1 ./lnwire/ ./macaroons/ ./peer/ ./discovery/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/22_test_widened_fast.log
+
+=== RUN   TestDecodeAcceptChannel
+=== RUN   TestDecodeAcceptChannel/no_upfront_shutdown_script
+=== RUN   TestDecodeAcceptChannel/empty_byte_array
+=== RUN   TestDecodeAcceptChannel/upfront_shutdown_script_set
+--- PASS: TestDecodeAcceptChannel (0.09s)
+    --- PASS: TestDecodeAcceptChannel/no_upfront_shutdown_script (0.09s)
+    --- PASS: TestDecodeAcceptChannel/empty_byte_array (0.00s)
+    --- PASS: TestDecodeAcceptChannel/upfront_shutdown_script_set (0.00s)
+=== RUN   TestAnnSigs2EncodeDecode
+=== PAUSE TestAnnSigs2EncodeDecode
+=== RUN   TestBlindedPathRoundTrip
+=== PAUSE TestBlindedPathRoundTrip
+=== RUN   TestDecodeBlindedPathsRejects
+=== PAUSE TestDecodeBlindedPathsRejects
+=== RUN   TestEncodeBlindedPathsRejects
+=== PAUSE TestEncodeBlindedPathsRejects
+=== RUN   TestBlindedPathSphinxRoundTrip
+=== PAUSE TestBlindedPathSphinxRoundTrip
+=== RUN   TestToSphinxRejects
+=== PAUSE TestToSphinxRejects
+=== RUN   TestBlockHeightRangeRejectsShort
+=== PAUSE TestBlockHeightRangeRejectsShort
+=== RUN   TestChanAnn2EncodeDecode
+=== PAUSE TestChanAnn2EncodeDecode
+=== RUN   TestChannelIDOutPointConversion
+=== PAUSE TestChannelIDOutPointConversion
+=== RUN   TestGenPossibleOutPoints
+=== PAUSE TestGenPossibleOutPoints
+=== RUN   TestChannelTypeEncodeDecode
+=== PAUSE TestChannelTypeEncodeDecode
+=== RUN   TestChanUpdate2FeeEncoding
+=== PAUSE TestChanUpdate2FeeEncoding
+=== RUN   TestChanUpdate2EncodeDecode
+=== PAUSE TestChanUpdate2EncodeDecode
+=== RUN   TestGossipV2ExplicitDefaults
+=== PAUSE TestGossipV2ExplicitDefaults
+=== RUN   TestChanUpdate2MaxHTLCLeavesRecordAbsent
+=== PAUSE TestChanUpdate2MaxHTLCLeavesRecordAbsent
+=== RUN   TestCommitSigEncodeDecode
+=== PAUSE TestCommitSigEncodeDecode
+=== RUN   TestCustomRecords
+=== RUN   TestCustomRecords/empty_custom_records
+=== RUN   TestCustomRecords/custom_record_with_invalid_type
+=== RUN   TestCustomRecords/valid_custom_record
+=== RUN   TestCustomRecords/valid_custom_records,_wrong_order
+--- PASS: TestCustomRecords (0.00s)
+    --- PASS: TestCustomRecords/empty_custom_records (0.00s)
+    --- PASS: TestCustomRecords/custom_record_with_invalid_type (0.00s)
+    --- PASS: TestCustomRecords/valid_custom_record (0.00s)
+    --- PASS: TestCustomRecords/valid_custom_records,_wrong_order (0.00s)
+=== RUN   TestCustomRecordsExtendRecordProducers
+=== RUN   TestCustomRecordsExtendRecordProducers/normal_merge
+=== RUN   TestCustomRecordsExtendRecordProducers/duplicates
+=== RUN   TestCustomRecordsExtendRecordProducers/non_custom_type_in_custom_records
+--- PASS: TestCustomRecordsExtendRecordProducers (0.00s)
+    --- PASS: TestCustomRecordsExtendRecordProducers/normal_merge (0.00s)
+    --- PASS: TestCustomRecordsExtendRecordProducers/duplicates (0.00s)
+    --- PASS: TestCustomRecordsExtendRecordProducers/non_custom_type_in_custom_records (0.00s)
+=== RUN   TestCustomRecordsMergedCopy
+=== RUN   TestCustomRecordsMergedCopy/nil_records
+=== RUN   TestCustomRecordsMergedCopy/empty_records
+=== RUN   TestCustomRecordsMergedCopy/distinct_records
+=== RUN   TestCustomRecordsMergedCopy/same_records,_different_values
+--- PASS: TestCustomRecordsMergedCopy (0.00s)
+    --- PASS: TestCustomRecordsMergedCopy/nil_records (0.00s)
+    --- PASS: TestCustomRecordsMergedCopy/empty_records (0.00s)
+    --- PASS: TestCustomRecordsMergedCopy/distinct_records (0.00s)
+    --- PASS: TestCustomRecordsMergedCopy/same_records,_different_values (0.00s)
+=== RUN   TestAddOptAppendsOnlyWhenSet
+=== PAUSE TestAddOptAppendsOnlyWhenSet
+=== RUN   TestSetOptFromMapUsesTypeMapPresence
+=== PAUSE TestSetOptFromMapUsesTypeMapPresence
+=== RUN   TestValidateDNSAddr
+=== PAUSE TestValidateDNSAddr
+=== RUN   TestDNSAddressTLVEncoding
+=== PAUSE TestDNSAddressTLVEncoding
+=== RUN   TestDNSAddressRecord
+=== PAUSE TestDNSAddressRecord
+=== RUN   TestDNSAddressInvalidDecoding
+=== PAUSE TestDNSAddressInvalidDecoding
+=== RUN   TestDNSAddressProperty
+=== PAUSE TestDNSAddressProperty
+=== RUN   TestDNSAddrsWireFormat
+=== PAUSE TestDNSAddrsWireFormat
+=== RUN   TestDynAckEncodeDecode
+=== PAUSE TestDynAckEncodeDecode
+=== RUN   TestDynCommitEncodeDecode
+=== PAUSE TestDynCommitEncodeDecode
+=== RUN   TestDynProposeEncodeDecode
+=== PAUSE TestDynProposeEncodeDecode
+=== RUN   TestExtraOpaqueDataEncodeDecode
+=== PAUSE TestExtraOpaqueDataEncodeDecode
+=== RUN   TestExtraOpaqueDataPackUnpackRecords
+=== PAUSE TestExtraOpaqueDataPackUnpackRecords
+=== RUN   TestPackRecords
+=== PAUSE TestPackRecords
+=== RUN   TestExtraOpaqueData
+=== PAUSE TestExtraOpaqueData
+=== RUN   TestExtractAndMerge
+=== PAUSE TestExtractAndMerge
+=== RUN   TestFeatureVectorSetUnset
+=== PAUSE TestFeatureVectorSetUnset
+=== RUN   TestFeatureVectorRequiresFeature
+=== PAUSE TestFeatureVectorRequiresFeature
+=== RUN   TestFeatureVectorEncodeDecode
+=== PAUSE TestFeatureVectorEncodeDecode
+=== RUN   TestFeatureVectorUnknownFeatures
+=== PAUSE TestFeatureVectorUnknownFeatures
+=== RUN   TestFeatureNames
+=== PAUSE TestFeatureNames
+=== RUN   TestIsRequired
+--- PASS: TestIsRequired (0.00s)
+=== RUN   TestFeatures
+=== RUN   TestFeatures/empty
+=== RUN   TestFeatures/one
+=== RUN   TestFeatures/several
+--- PASS: TestFeatures (0.00s)
+    --- PASS: TestFeatures/empty (0.00s)
+    --- PASS: TestFeatures/one (0.00s)
+    --- PASS: TestFeatures/several (0.00s)
+=== RUN   TestRawFeatureVectorOnlyContains
+=== PAUSE TestRawFeatureVectorOnlyContains
+=== RUN   TestEqualRawFeatureVectors
+=== PAUSE TestEqualRawFeatureVectors
+=== RUN   TestIsEmptyFeatureVector
+=== PAUSE TestIsEmptyFeatureVector
+=== RUN   TestValidatePairs
+=== PAUSE TestValidatePairs
+=== RUN   TestValidateUpdate
+=== PAUSE TestValidateUpdate
+=== RUN   TestGossipV2CompulsoryFields
+=== PAUSE TestGossipV2CompulsoryFields
+=== RUN   TestAnnouncementSigPairRejectsOverflow
+=== PAUSE TestAnnouncementSigPairRejectsOverflow
+=== RUN   TestInitEncodeDecode
+=== PAUSE TestInitEncodeDecode
+=== RUN   TestSciddirIntroCodec
+=== PAUSE TestSciddirIntroCodec
+=== RUN   TestChannelUpdate2RejectsBadSciddir
+=== PAUSE TestChannelUpdate2RejectsBadSciddir
+=== RUN   TestChanUpdateChanFlags
+=== PAUSE TestChanUpdateChanFlags
+=== RUN   TestDecodeUnknownAddressType
+--- PASS: TestDecodeUnknownAddressType (0.00s)
+=== RUN   TestMaxOutPointIndex
+=== PAUSE TestMaxOutPointIndex
+=== RUN   TestEmptyMessageUnknownType
+=== PAUSE TestEmptyMessageUnknownType
+=== RUN   TestAetherWireProtocol
+=== PAUSE TestAetherWireProtocol
+=== RUN   TestLocalNoncesDataEncodeDecodeValue
+=== PAUSE TestLocalNoncesDataEncodeDecodeValue
+=== RUN   TestLocalNoncesDataDecodeFailuresValue
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue
+=== RUN   TestMilliSatoshiConversion
+=== PAUSE TestMilliSatoshiConversion
+=== RUN   TestMusig2NonceEncodeDecode
+=== PAUSE TestMusig2NonceEncodeDecode
+=== RUN   TestMusig2NonceTypeDecodeInvalidLength
+=== PAUSE TestMusig2NonceTypeDecodeInvalidLength
+=== RUN   TestNetAddressDisplay
+=== PAUSE TestNetAddressDisplay
+=== RUN   TestNodeAnn2AddressPortRange
+=== PAUSE TestNodeAnn2AddressPortRange
+=== RUN   TestNodeAnn2EncodeDecode
+=== PAUSE TestNodeAnn2EncodeDecode
+=== RUN   TestNodeAnn2AddressesIgnorePortZero
+=== PAUSE TestNodeAnn2AddressesIgnorePortZero
+=== RUN   TestNodeAlias2BoatText
+=== PAUSE TestNodeAlias2BoatText
+=== RUN   TestNodeAnn2AddrDecodeTruncated
+=== PAUSE TestNodeAnn2AddrDecodeTruncated
+=== RUN   TestNodeAliasValidation
+=== PAUSE TestNodeAliasValidation
+=== RUN   TestNodeAliasWirePadding
+=== PAUSE TestNodeAliasWirePadding
+=== RUN   TestEncodeDecodeCode
+--- PASS: TestEncodeDecodeCode (0.00s)
+=== RUN   TestEncodeDecodeTlv
+=== PAUSE TestEncodeDecodeTlv
+=== RUN   TestChannelUpdateCompatibilityParsing
+=== PAUSE TestChannelUpdateCompatibilityParsing
+=== RUN   TestWriteOnionErrorChanUpdate
+=== PAUSE TestWriteOnionErrorChanUpdate
+=== RUN   TestFailIncorrectDetailsOptionalAmount
+=== PAUSE TestFailIncorrectDetailsOptionalAmount
+=== RUN   TestFailIncorrectDetailsOptionalHeight
+=== PAUSE TestFailIncorrectDetailsOptionalHeight
+=== RUN   TestOnionMessageWireSizeMatchesEncode
+=== PAUSE TestOnionMessageWireSizeMatchesEncode
+=== RUN   TestOnionMessagePayloadRoundTrip
+=== PAUSE TestOnionMessagePayloadRoundTrip
+=== RUN   TestFinalHopTLVValidate
+=== PAUSE TestFinalHopTLVValidate
+=== RUN   TestOnionMessagePayloadEncodeReplyPathNoHops
+=== PAUSE TestOnionMessagePayloadEncodeReplyPathNoHops
+=== RUN   TestOnionMessagePayloadEmpty
+=== PAUSE TestOnionMessagePayloadEmpty
+=== RUN   TestOnionMessagePayloadRoundTripQuickCheck
+=== PAUSE TestOnionMessagePayloadRoundTripQuickCheck
+=== RUN   TestOutPointTLVEncoding
+=== PAUSE TestOutPointTLVEncoding
+=== RUN   TestOutPointRecord
+=== PAUSE TestOutPointRecord
+=== RUN   TestOutPointProperty
+=== PAUSE TestOutPointProperty
+=== RUN   TestOutPointZeroValues
+=== PAUSE TestOutPointZeroValues
+=== RUN   TestPingDecodeAllowsNoReplyPongSizes
+=== PAUSE TestPingDecodeAllowsNoReplyPongSizes
+=== RUN   TestPureTLVMessage
+=== PAUSE TestPureTLVMessage
+=== RUN   TestSerialiseFieldsToSignFn
+=== PAUSE TestSerialiseFieldsToSignFn
+=== RUN   TestExtraSignedFieldsFromTypeMapFn
+=== PAUSE TestExtraSignedFieldsFromTypeMapFn
+=== RUN   TestQueryChannelRange
+=== PAUSE TestQueryChannelRange
+=== RUN   TestQueryShortChanIDsUnsorted
+=== RUN   TestQueryShortChanIDsUnsorted/plain_unsorted
+=== RUN   TestQueryShortChanIDsUnsorted/plain_duplicate
+=== RUN   TestQueryShortChanIDsUnsorted/zlib_unsorted
+=== RUN   TestQueryShortChanIDsUnsorted/zlib_duplicate
+--- PASS: TestQueryShortChanIDsUnsorted (0.01s)
+    --- PASS: TestQueryShortChanIDsUnsorted/plain_unsorted (0.00s)
+    --- PASS: TestQueryShortChanIDsUnsorted/plain_duplicate (0.00s)
+    --- PASS: TestQueryShortChanIDsUnsorted/zlib_unsorted (0.00s)
+    --- PASS: TestQueryShortChanIDsUnsorted/zlib_duplicate (0.00s)
+=== RUN   TestQueryShortChanIDsZero
+=== RUN   TestQueryShortChanIDsZero/plain
+=== RUN   TestQueryShortChanIDsZero/zlib
+--- PASS: TestQueryShortChanIDsZero (0.00s)
+    --- PASS: TestQueryShortChanIDsZero/plain (0.00s)
+    --- PASS: TestQueryShortChanIDsZero/zlib (0.00s)
+=== RUN   TestQueryShortChanIDsRoundTrip
+=== PAUSE TestQueryShortChanIDsRoundTrip
+=== RUN   TestQueryShortChanIDsDecodeLimit
+=== PAUSE TestQueryShortChanIDsDecodeLimit
+=== RUN   TestQueryShortChanIDsZlibCompatibility
+=== PAUSE TestQueryShortChanIDsZlibCompatibility
+=== RUN   TestQueryShortChanIDsRejectsCorruptZlib
+=== PAUSE TestQueryShortChanIDsRejectsCorruptZlib
+=== RUN   TestChannelRangeLastBlockHeight
+=== PAUSE TestChannelRangeLastBlockHeight
+=== RUN   TestReplyChannelRangeUnsorted
+=== RUN   TestReplyChannelRangeUnsorted/plain_unsorted
+=== RUN   TestReplyChannelRangeUnsorted/plain_duplicate
+=== RUN   TestReplyChannelRangeUnsorted/zlib_unsorted
+=== RUN   TestReplyChannelRangeUnsorted/zlib_duplicate
+--- PASS: TestReplyChannelRangeUnsorted (0.00s)
+    --- PASS: TestReplyChannelRangeUnsorted/plain_unsorted (0.00s)
+    --- PASS: TestReplyChannelRangeUnsorted/plain_duplicate (0.00s)
+    --- PASS: TestReplyChannelRangeUnsorted/zlib_unsorted (0.00s)
+    --- PASS: TestReplyChannelRangeUnsorted/zlib_duplicate (0.00s)
+=== RUN   TestReplyChannelRangeEmpty
+=== PAUSE TestReplyChannelRangeEmpty
+=== RUN   TestReplyChannelRangeEncode
+=== PAUSE TestReplyChannelRangeEncode
+=== RUN   TestReplyChannelRangeDecode
+=== PAUSE TestReplyChannelRangeDecode
+=== RUN   TestSerializedSize
+=== PAUSE TestSerializedSize
+=== RUN   TestShortChannelIDEncoding
+=== PAUSE TestShortChannelIDEncoding
+=== RUN   TestScidTypeEncodeDecode
+=== PAUSE TestScidTypeEncodeDecode
+=== RUN   TestScidTypeDecodeInvalidLength
+=== PAUSE TestScidTypeDecodeInvalidLength
+=== RUN   TestShutdownEncodeDecode
+=== PAUSE TestShutdownEncodeDecode
+=== RUN   TestSignatureSerializeDeserialize
+=== PAUSE TestSignatureSerializeDeserialize
+=== RUN   TestNewSigFromRawSignature
+=== PAUSE TestNewSigFromRawSignature
+=== RUN   TestUnixTimestamp
+=== PAUSE TestUnixTimestamp
+=== RUN   TestBlockHeightTimestamp
+=== PAUSE TestBlockHeightTimestamp
+=== RUN   TestDeliveryAddressEncodeDecode
+=== PAUSE TestDeliveryAddressEncodeDecode
+=== RUN   TestTypedFee
+=== PAUSE TestTypedFee
+=== RUN   TestTypedFeeTypeDecodeInvalidLength
+=== PAUSE TestTypedFeeTypeDecodeInvalidLength
+=== RUN   TestLeaseExpiryEncodeDecode
+=== PAUSE TestLeaseExpiryEncodeDecode
+=== RUN   TestUpdateAddHtlcEncodeDecode
+=== PAUSE TestUpdateAddHtlcEncodeDecode
+=== RUN   TestUpdateFulfillHtlcEncodeDecode
+=== PAUSE TestUpdateFulfillHtlcEncodeDecode
+=== RUN   TestWriteBytes
+--- PASS: TestWriteBytes (0.00s)
+=== RUN   TestWriteUint8
+--- PASS: TestWriteUint8 (0.00s)
+=== RUN   TestWriteUint16
+--- PASS: TestWriteUint16 (0.00s)
+=== RUN   TestWriteUint32
+--- PASS: TestWriteUint32 (0.00s)
+=== RUN   TestWriteUint64
+--- PASS: TestWriteUint64 (0.00s)
+=== RUN   TestWriteSatoshi
+--- PASS: TestWriteSatoshi (0.00s)
+=== RUN   TestWriteMilliSatoshi
+--- PASS: TestWriteMilliSatoshi (0.00s)
+=== RUN   TestWritePublicKey
+--- PASS: TestWritePublicKey (0.00s)
+=== RUN   TestWriteChannelID
+--- PASS: TestWriteChannelID (0.00s)
+=== RUN   TestWriteNodeAlias
+--- PASS: TestWriteNodeAlias (0.00s)
+=== RUN   TestWriteShortChannelID
+--- PASS: TestWriteShortChannelID (0.00s)
+=== RUN   TestWriteSig
+--- PASS: TestWriteSig (0.00s)
+=== RUN   TestWriteSigs
+--- PASS: TestWriteSigs (0.00s)
+=== RUN   TestWriteFailCode
+--- PASS: TestWriteFailCode (0.00s)
+=== RUN   TestWriteRawFeatureVector
+--- PASS: TestWriteRawFeatureVector (0.00s)
+=== RUN   TestWriteColorRGBA
+--- PASS: TestWriteColorRGBA (0.00s)
+=== RUN   TestWriteShortChanIDEncoding
+--- PASS: TestWriteShortChanIDEncoding (0.00s)
+=== RUN   TestWriteFundingFlag
+--- PASS: TestWriteFundingFlag (0.00s)
+=== RUN   TestWriteChanUpdateMsgFlags
+--- PASS: TestWriteChanUpdateMsgFlags (0.00s)
+=== RUN   TestWriteChanUpdateChanFlags
+--- PASS: TestWriteChanUpdateChanFlags (0.00s)
+=== RUN   TestWriteDeliveryAddress
+--- PASS: TestWriteDeliveryAddress (0.00s)
+=== RUN   TestWritePingPayload
+--- PASS: TestWritePingPayload (0.00s)
+=== RUN   TestWritePongPayload
+--- PASS: TestWritePongPayload (0.00s)
+=== RUN   TestWriteErrorData
+--- PASS: TestWriteErrorData (0.00s)
+=== RUN   TestWriteOpaqueReason
+--- PASS: TestWriteOpaqueReason (0.00s)
+=== RUN   TestWriteBool
+--- PASS: TestWriteBool (0.00s)
+=== RUN   TestWritePkScript
+--- PASS: TestWritePkScript (0.00s)
+=== RUN   TestWriteOutPoint
+--- PASS: TestWriteOutPoint (0.00s)
+=== RUN   TestWriteTCPAddr
+=== RUN   TestWriteTCPAddr/nil_address_err
+=== RUN   TestWriteTCPAddr/write_ipv4
+=== RUN   TestWriteTCPAddr/write_ipv6
+--- PASS: TestWriteTCPAddr (0.00s)
+    --- PASS: TestWriteTCPAddr/nil_address_err (0.00s)
+    --- PASS: TestWriteTCPAddr/write_ipv4 (0.00s)
+    --- PASS: TestWriteTCPAddr/write_ipv6 (0.00s)
+=== RUN   TestWriteOnionAddr
+=== RUN   TestWriteOnionAddr/nil_address_err
+=== RUN   TestWriteOnionAddr/wrong_onion_service_length
+=== RUN   TestWriteOnionAddr/invalid_base32_encoding
+=== RUN   TestWriteOnionAddr/onion_address_v2
+=== RUN   TestWriteOnionAddr/onion_address_v3
+--- PASS: TestWriteOnionAddr (0.00s)
+    --- PASS: TestWriteOnionAddr/nil_address_err (0.00s)
+    --- PASS: TestWriteOnionAddr/wrong_onion_service_length (0.00s)
+    --- PASS: TestWriteOnionAddr/invalid_base32_encoding (0.00s)
+    --- PASS: TestWriteOnionAddr/onion_address_v2 (0.00s)
+    --- PASS: TestWriteOnionAddr/onion_address_v3 (0.00s)
+=== RUN   TestWriteNetAddrs
+=== PAUSE TestWriteNetAddrs
+=== RUN   TestWriteMessage
+=== RUN   TestWriteMessage/successful_write
+=== RUN   TestWriteMessage/failed_to_encode_payload
+=== RUN   TestWriteMessage/exceeds_MaxMsgBody
+--- PASS: TestWriteMessage (0.09s)
+    --- PASS: TestWriteMessage/successful_write (0.00s)
+    --- PASS: TestWriteMessage/failed_to_encode_payload (0.00s)
+    --- PASS: TestWriteMessage/exceeds_MaxMsgBody (0.09s)
+=== RUN   TestChannelUpdateEncodePreservesReceiver
+--- PASS: TestChannelUpdateEncodePreservesReceiver (0.00s)
+=== RUN   TestChannelUpdateEncodePreservesUnknownTLV
+--- PASS: TestChannelUpdateEncodePreservesUnknownTLV (0.00s)
+=== RUN   TestChannelUpdateEncodePreservesOpaqueFee
+--- PASS: TestChannelUpdateEncodePreservesOpaqueFee (0.00s)
+=== RUN   TestChannelUpdateEncodeConcurrent
+--- PASS: TestChannelUpdateEncodeConcurrent (0.00s)
+=== CONT  TestAnnSigs2EncodeDecode
+--- PASS: TestAnnSigs2EncodeDecode (0.00s)
+=== CONT  TestWriteNetAddrs
+=== CONT  TestMusig2NonceEncodeDecode
+=== RUN   TestWriteNetAddrs/nil_address_err
+--- PASS: TestMusig2NonceEncodeDecode (0.00s)
+=== CONT  TestLocalNoncesDataEncodeDecodeValue
+=== RUN   TestWriteNetAddrs/empty_address_slice
+=== RUN   TestWriteNetAddrs/multiple_addresses
+--- PASS: TestWriteNetAddrs (0.00s)
+    --- PASS: TestWriteNetAddrs/nil_address_err (0.00s)
+    --- PASS: TestWriteNetAddrs/empty_address_slice (0.00s)
+    --- PASS: TestWriteNetAddrs/multiple_addresses (0.00s)
+=== CONT  TestAetherWireProtocol
+=== RUN   TestAetherWireProtocol/Warning
+=== RUN   TestLocalNoncesDataEncodeDecodeValue/nil_map
+=== PAUSE TestLocalNoncesDataEncodeDecodeValue/nil_map
+=== RUN   TestLocalNoncesDataEncodeDecodeValue/empty_map
+=== PAUSE TestLocalNoncesDataEncodeDecodeValue/empty_map
+=== RUN   TestLocalNoncesDataEncodeDecodeValue/one_entry
+=== PAUSE TestLocalNoncesDataEncodeDecodeValue/one_entry
+=== RUN   TestLocalNoncesDataEncodeDecodeValue/multiple_entries_unsorted
+=== PAUSE TestLocalNoncesDataEncodeDecodeValue/multiple_entries_unsorted
+=== RUN   TestLocalNoncesDataEncodeDecodeValue/multiple_entries_already_sorted_by_key
+=== PAUSE TestLocalNoncesDataEncodeDecodeValue/multiple_entries_already_sorted_by_key
+=== CONT  TestEmptyMessageUnknownType
+--- PASS: TestEmptyMessageUnknownType (0.00s)
+=== CONT  TestMaxOutPointIndex
+--- PASS: TestMaxOutPointIndex (0.00s)
+=== CONT  TestChanUpdateChanFlags
+--- PASS: TestChanUpdateChanFlags (0.00s)
+=== CONT  TestChannelUpdate2RejectsBadSciddir
+=== RUN   TestChannelUpdate2RejectsBadSciddir/direction_out_of_range
+=== PAUSE TestChannelUpdate2RejectsBadSciddir/direction_out_of_range
+=== RUN   TestChannelUpdate2RejectsBadSciddir/pubkey_form
+=== PAUSE TestChannelUpdate2RejectsBadSciddir/pubkey_form
+=== RUN   TestChannelUpdate2RejectsBadSciddir/short
+=== PAUSE TestChannelUpdate2RejectsBadSciddir/short
+=== CONT  TestSciddirIntroCodec
+=== RUN   TestSciddirIntroCodec/round_trip
+=== PAUSE TestSciddirIntroCodec/round_trip
+=== RUN   TestSciddirIntroCodec/encode_rejects_direction
+=== PAUSE TestSciddirIntroCodec/encode_rejects_direction
+=== RUN   TestSciddirIntroCodec/decode_rejects_direction
+=== PAUSE TestSciddirIntroCodec/decode_rejects_direction
+=== RUN   TestSciddirIntroCodec/decode_rejects_pubkey_form
+=== PAUSE TestSciddirIntroCodec/decode_rejects_pubkey_form
+=== RUN   TestSciddirIntroCodec/decode_rejects_wrong_length
+=== PAUSE TestSciddirIntroCodec/decode_rejects_wrong_length
+=== CONT  TestInitEncodeDecode
+--- PASS: TestInitEncodeDecode (0.00s)
+=== CONT  TestAnnouncementSigPairRejectsOverflow
+=== RUN   TestAnnouncementSigPairRejectsOverflow/node_sig_overflows
+=== PAUSE TestAnnouncementSigPairRejectsOverflow/node_sig_overflows
+=== RUN   TestAnnouncementSigPairRejectsOverflow/bitcoin_sig_overflows
+=== PAUSE TestAnnouncementSigPairRejectsOverflow/bitcoin_sig_overflows
+=== CONT  TestGossipV2CompulsoryFields
+=== RUN   TestGossipV2CompulsoryFields/channel_update_2
+=== PAUSE TestGossipV2CompulsoryFields/channel_update_2
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2
+=== RUN   TestGossipV2CompulsoryFields/node_announcement_2
+=== PAUSE TestGossipV2CompulsoryFields/node_announcement_2
+=== RUN   TestGossipV2CompulsoryFields/announcement_signatures_2
+=== PAUSE TestGossipV2CompulsoryFields/announcement_signatures_2
+=== CONT  TestValidateUpdate
+=== RUN   TestValidateUpdate/defined_feature_bit_set,_can_include
+=== PAUSE TestValidateUpdate/defined_feature_bit_set,_can_include
+=== RUN   TestValidateUpdate/defined_feature_bit_not_already_set
+=== PAUSE TestValidateUpdate/defined_feature_bit_not_already_set
+=== RUN   TestValidateUpdate/known_feature_missing
+=== PAUSE TestValidateUpdate/known_feature_missing
+=== RUN   TestValidateUpdate/can_set_unknown_feature
+=== PAUSE TestValidateUpdate/can_set_unknown_feature
+=== RUN   TestValidateUpdate/can_unset_unknown_feature
+=== PAUSE TestValidateUpdate/can_unset_unknown_feature
+=== RUN   TestValidateUpdate/at_allowed_maximum
+=== PAUSE TestValidateUpdate/at_allowed_maximum
+=== RUN   TestValidateUpdate/above_allowed_maximum
+=== PAUSE TestValidateUpdate/above_allowed_maximum
+=== CONT  TestValidatePairs
+--- PASS: TestValidatePairs (0.00s)
+=== CONT  TestIsEmptyFeatureVector
+--- PASS: TestIsEmptyFeatureVector (0.00s)
+=== CONT  TestEqualRawFeatureVectors
+--- PASS: TestEqualRawFeatureVectors (0.00s)
+=== CONT  TestRawFeatureVectorOnlyContains
+--- PASS: TestRawFeatureVectorOnlyContains (0.00s)
+=== CONT  TestFeatureNames
+--- PASS: TestFeatureNames (0.00s)
+=== CONT  TestFeatureVectorUnknownFeatures
+--- PASS: TestFeatureVectorUnknownFeatures (0.00s)
+=== CONT  TestFeatureVectorEncodeDecode
+--- PASS: TestFeatureVectorEncodeDecode (0.00s)
+=== CONT  TestFeatureVectorRequiresFeature
+--- PASS: TestFeatureVectorRequiresFeature (0.00s)
+=== CONT  TestFeatureVectorSetUnset
+--- PASS: TestFeatureVectorSetUnset (0.00s)
+=== CONT  TestExtractAndMerge
+=== RUN   TestExtractAndMerge/invalid_custom_record
+=== RUN   TestExtractAndMerge/empty_everything
+=== RUN   TestExtractAndMerge/just_extra_data
+=== RUN   TestExtractAndMerge/extra_data_with_known_record
+=== RUN   TestExtractAndMerge/extra_data_and_custom_records_with_known_record
+=== NAME  TestAetherWireProtocol/Warning
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (3.317916ms)
+=== RUN   TestAetherWireProtocol/Stfu
+=== RUN   TestExtractAndMerge/duplicate_records
+--- PASS: TestExtractAndMerge (0.00s)
+    --- PASS: TestExtractAndMerge/invalid_custom_record (0.00s)
+    --- PASS: TestExtractAndMerge/empty_everything (0.00s)
+    --- PASS: TestExtractAndMerge/just_extra_data (0.00s)
+    --- PASS: TestExtractAndMerge/extra_data_with_known_record (0.00s)
+    --- PASS: TestExtractAndMerge/extra_data_and_custom_records_with_known_record (0.00s)
+    --- PASS: TestExtractAndMerge/duplicate_records (0.00s)
+=== CONT  TestExtraOpaqueData
+=== RUN   TestExtraOpaqueData/empty_map
+=== RUN   TestExtraOpaqueData/single_record
+=== RUN   TestExtraOpaqueData/multiple_records
+=== CONT  TestMilliSatoshiConversion
+--- PASS: TestMilliSatoshiConversion (0.00s)
+=== CONT  TestPackRecords
+=== CONT  TestLocalNoncesDataDecodeFailuresValue
+--- PASS: TestPackRecords (0.00s)
+=== CONT  TestExtraOpaqueDataPackUnpackRecords
+--- PASS: TestExtraOpaqueDataPackUnpackRecords (0.00s)
+=== CONT  TestExtraOpaqueDataEncodeDecode
+--- PASS: TestExtraOpaqueDataEncodeDecode (0.00s)
+=== CONT  TestDynProposeEncodeDecode
+--- PASS: TestDynProposeEncodeDecode (0.00s)
+=== CONT  TestDynCommitEncodeDecode
+--- PASS: TestExtraOpaqueData (0.01s)
+    --- PASS: TestExtraOpaqueData/empty_map (0.00s)
+    --- PASS: TestExtraOpaqueData/single_record (0.00s)
+    --- PASS: TestExtraOpaqueData/multiple_records (0.01s)
+=== CONT  TestDynAckEncodeDecode
+    dyn_ack_test.go:75: Encoded msg is (*lnwire.DynAck)(0x3398b38b6380)({
+         ChanID: (lnwire.ChannelID) (len=32 cap=32) 4890548d1adbe0f60d8f32792047c19b1115250801d9a7f72cb414f1dffa5b6c,
+         Sig: (lnwire.Sig) {
+          bytes: ([64]uint8) (len=64 cap=64) {
+           00000000  82 50 ce 68 61 7c 66 13  d7 5b 7d 70 d6 e4 6e db  |.P.ha|f..[}p..n.|
+           00000010  69 21 e7 dd 1f 73 f2 21  21 ff ad f8 d9 14 38 3b  |i!...s.!!.....8;|
+           00000020  5c 89 73 73 4d 05 43 ba  c4 9a 3b ce 2b 9b ef e6  |\.ssM.C...;.+...|
+           00000030  2d 56 eb 07 49 1b b7 56  44 e3 b2 50 2a b8 e7 4c  |-V..I..VD..P*..L|
+          },
+          sigType: (lnwire.sigType) 0
+         },
+         LocalNonce: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType14,github.com/novamailinc/ant/lnwire.Musig2Nonce]) {
+          Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType14,github.com/novamailinc/ant/lnwire.Musig2Nonce]]) {
+           isSome: (bool) false,
+           some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType14,github.com/novamailinc/ant/lnwire.Musig2Nonce]) {
+            recordType: (*tlv.tlvType14)(<nil>),
+            Val: (lnwire.Musig2Nonce) (len=66 cap=66) {
+             00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+             00000010  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+             00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+             00000030  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+             00000040  00 00                                             |..|
+            }
+           }
+          }
+         },
+=== RUN   TestLocalNoncesDataDecodeFailuresValue/partial_entry_(1_byte_value)
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue/partial_entry_(1_byte_value)
+=== RUN   TestLocalNoncesDataDecodeFailuresValue/partial_entry_(99_bytes)
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue/partial_entry_(99_bytes)
+=== RUN   TestLocalNoncesDataDecodeFailuresValue/one_complete_entry
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue/one_complete_entry
+=== RUN   TestLocalNoncesDataDecodeFailuresValue/malformed_nonce
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue/malformed_nonce
+=== RUN   TestLocalNoncesDataDecodeFailuresValue/empty_value
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue/empty_value
+=== RUN   TestLocalNoncesDataDecodeFailuresValue/duplicate_txid
+=== PAUSE TestLocalNoncesDataDecodeFailuresValue/duplicate_txid
+=== NAME  TestDynAckEncodeDecode
+         ExtraData: (lnwire.ExtraOpaqueData) (len=76 cap=128) {
+          00000000  01 02 79 79 14 42 2c d4  53 7d aa 7b 7e ae 18 32  |..yy.B,.S}.{~..2|
+          00000010  a6 c4 29 e9 e0 91 32 7a  af d1 1c 2b 04 a0 4d b5  |..)...2z...+..M.|
+          00000020  6a 6f 8b 6c dc d1 80 2d  ff 72 d8 3c fc 01 6e 7c  |jo.l...-.r.<..n||
+          00000030  1a c8 5e 3a 16 98 bc 9b  6e 22 58 96 96 ad 88 bf  |..^:....n"X.....|
+          00000040  ff 59 90 bd 36 0b 0b 4d  6f 02 79 79              |.Y..6..Mo.yy|
+         }
+        })
+--- PASS: TestDynAckEncodeDecode (0.00s)
+=== CONT  TestDNSAddressProperty
+=== NAME  TestAetherWireProtocol/Stfu
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (11.677997ms)
+=== RUN   TestAetherWireProtocol/Init
+=== NAME  TestDynCommitEncodeDecode
+    dyn_commit_test.go:107: Encoded msg is (*lnwire.DynCommit)(0x3398b34674a0)({
+         DynPropose: (lnwire.DynPropose) {
+          ChanID: (lnwire.ChannelID) (len=32 cap=32) c3a042213045f9391bd00740bbf4d590c21eed80821a13ca835f93587a8353f6,
+          DustLimit: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType0,github.com/novamailinc/ant/tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType0,github.com/novamailinc/ant/tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]]]) {
+            isSome: (bool) true,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType0,github.com/novamailinc/ant/tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]]) {
+             recordType: (*tlv.tlvType0)(<nil>),
+             Val: (tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]) {
+              v: (uint64) 1000000
+             }
+            }
+           }
+          },
+          MaxValueInFlight: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType2,github.com/novamailinc/ant/lnwire.MilliSatoshi]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType2,github.com/novamailinc/ant/lnwire.MilliSatoshi]]) {
+            isSome: (bool) true,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType2,github.com/novamailinc/ant/lnwire.MilliSatoshi]) {
+             recordType: (*tlv.tlvType2)(<nil>),
+             Val: (lnwire.MilliSatoshi) 1000000 mSAT
+            }
+           }
+          },
+          HtlcMinimum: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType4,github.com/novamailinc/ant/lnwire.MilliSatoshi]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType4,github.com/novamailinc/ant/lnwire.MilliSatoshi]]) {
+            isSome: (bool) true,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType4,github.com/novamailinc/ant/lnwire.MilliSatoshi]) {
+             recordType: (*tlv.tlvType4)(<nil>),
+             Val: (lnwire.MilliSatoshi) 1000000 mSAT
+            }
+           }
+          },
+          ChannelReserve: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType6,github.com/novamailinc/ant/tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType6,github.com/novamailinc/ant/tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]]]) {
+            isSome: (bool) true,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType6,github.com/novamailinc/ant/tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]]) {
+             recordType: (*tlv.tlvType6)(<nil>),
+             Val: (tlv.BigSizeT[github.com/btcsuite/btcd/btcutil/v2.Amount]) {
+              v: (uint64) 1000000
+             }
+            }
+           }
+          },
+          CsvDelay: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType8,uint16]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType8,uint16]]) {
+            isSome: (bool) true,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType8,uint16]) {
+             recordType: (*tlv.tlvType8)(<nil>),
+             Val: (uint16) 8
+            }
+           }
+          },
+          MaxAcceptedHTLCs: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType10,uint16]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType10,uint16]]) {
+            isSome: (bool) true,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType10,uint16]) {
+             recordType: (*tlv.tlvType10)(<nil>),
+             Val: (uint16) 8
+            }
+           }
+          },
+          ChannelType: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType12,github.com/novamailinc/ant/lnwire.ChannelType]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType12,github.com/novamailinc/ant/lnwire.ChannelType]]) {
+            isSome: (bool) false,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType12,github.com/novamailinc/ant/lnwire.ChannelType]) {
+             recordType: (*tlv.tlvType12)(<nil>),
+             Val: (lnwire.ChannelType) {
+              features: (map[lnwire.FeatureBit]struct {}) <nil>
+             }
+            }
+           }
+          },
+          ExtraData: (lnwire.ExtraOpaqueData) <nil>
+         },
+         DynAck: (lnwire.DynAck) {
+          ChanID: (lnwire.ChannelID) (len=32 cap=32) c3a042213045f9391bd00740bbf4d590c21eed80821a13ca835f93587a8353f6,
+          Sig: (lnwire.Sig) {
+           bytes: ([64]uint8) (len=64 cap=64) {
+            00000000  25 5b 0f 45 44 76 88 e8  10 e0 4d b2 39 b9 1e 7a  |%[.EDv....M.9..z|
+            00000010  fa 18 8c 17 90 02 3c ae  4b cf 0f 79 61 76 df 34  |......<.K..yav.4|
+            00000020  c7 ca 6c ff 1d 24 cd 25  e1 fc 9b 4e 88 d8 84 67  |..l..$.%...N...g|
+            00000030  4d 9a fe 98 7d 89 4f 68  a2 f3 cc e5 fb fd 69 ea  |M...}.Oh......i.|
+           },
+           sigType: (lnwire.sigType) 0
+          },
+          LocalNonce: (tlv.OptionalRecordT[*github.com/novamailinc/ant/tlv.tlvType14,github.com/novamailinc/ant/lnwire.Musig2Nonce]) {
+           Option: (fn.Option[github.com/novamailinc/ant/tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType14,github.com/novamailinc/ant/lnwire.Musig2Nonce]]) {
+            isSome: (bool) false,
+            some: (tlv.RecordT[*github.com/novamailinc/ant/tlv.tlvType14,github.com/novamailinc/ant/lnwire.Musig2Nonce]) {
+             recordType: (*tlv.tlvType14)(<nil>),
+             Val: (lnwire.Musig2Nonce) (len=66 cap=66) {
+              00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+              00000010  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+              00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+              00000030  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+              00000040  00 00                                             |..|
+             }
+            }
+           }
+          },
+          ExtraData: (lnwire.ExtraOpaqueData) <nil>
+         },
+         ExtraData: (lnwire.ExtraOpaqueData) (len=76 cap=128) {
+          00000000  01 02 79 79 14 42 2c d4  53 7d aa 7b 7e ae 18 32  |..yy.B,.S}.{~..2|
+          00000010  a6 c4 29 e9 e0 91 32 7a  af d1 1c 2b 04 a0 4d b5  |..)...2z...+..M.|
+          00000020  6a 6f 8b 6c dc d1 80 2d  ff 72 d8 3c fc 01 6e 7c  |jo.l...-.r.<..n||
+          00000030  1a c8 5e 3a 16 98 bc 9b  6e 22 58 96 96 ad 88 bf  |..^:....n"X.....|
+          00000040  ff 59 90 bd 36 0b 0b 4d  6f 02 79 79              |.Y..6..Mo.yy|
+         }
+        })
+--- PASS: TestDynCommitEncodeDecode (0.01s)
+=== CONT  TestDNSAddressInvalidDecoding
+=== RUN   TestDNSAddressInvalidDecoding/too_short_(only_1_byte)
+=== RUN   TestDNSAddressInvalidDecoding/empty_data
+--- PASS: TestDNSAddressInvalidDecoding (0.00s)
+    --- PASS: TestDNSAddressInvalidDecoding/too_short_(only_1_byte) (0.00s)
+    --- PASS: TestDNSAddressInvalidDecoding/empty_data (0.00s)
+=== CONT  TestDNSAddressRecord
+--- PASS: TestDNSAddressRecord (0.00s)
+=== CONT  TestDNSAddressTLVEncoding
+--- PASS: TestDNSAddressTLVEncoding (0.00s)
+=== CONT  TestValidateDNSAddr
+=== RUN   TestValidateDNSAddr/empty_hostname
+=== RUN   TestValidateDNSAddr/zero_port
+=== RUN   TestValidateDNSAddr/hostname_too_long
+=== RUN   TestValidateDNSAddr/hostname_with_invalid_ASCII_space
+=== RUN   TestValidateDNSAddr/hostname_with_invalid_ASCII_underscore
+=== RUN   TestValidateDNSAddr/hostname_with_non-ASCII_character
+=== RUN   TestValidateDNSAddr/valid_hostname
+=== RUN   TestValidateDNSAddr/valid_hostname_with_numbers
+=== RUN   TestValidateDNSAddr/valid_hostname_with_hyphens
+--- PASS: TestValidateDNSAddr (0.01s)
+    --- PASS: TestValidateDNSAddr/empty_hostname (0.00s)
+    --- PASS: TestValidateDNSAddr/zero_port (0.00s)
+    --- PASS: TestValidateDNSAddr/hostname_too_long (0.00s)
+    --- PASS: TestValidateDNSAddr/hostname_with_invalid_ASCII_space (0.00s)
+    --- PASS: TestValidateDNSAddr/hostname_with_invalid_ASCII_underscore (0.00s)
+    --- PASS: TestValidateDNSAddr/hostname_with_non-ASCII_character (0.00s)
+    --- PASS: TestValidateDNSAddr/valid_hostname (0.00s)
+    --- PASS: TestValidateDNSAddr/valid_hostname_with_numbers (0.00s)
+    --- PASS: TestValidateDNSAddr/valid_hostname_with_hyphens (0.00s)
+=== CONT  TestSetOptFromMapUsesTypeMapPresence
+--- PASS: TestSetOptFromMapUsesTypeMapPresence (0.00s)
+=== CONT  TestAddOptAppendsOnlyWhenSet
+--- PASS: TestAddOptAppendsOnlyWhenSet (0.00s)
+=== CONT  TestCommitSigEncodeDecode
+=== RUN   TestCommitSigEncodeDecode/testcase-0
+=== RUN   TestCommitSigEncodeDecode/testcase-1
+=== RUN   TestCommitSigEncodeDecode/testcase-2
+=== RUN   TestCommitSigEncodeDecode/testcase-3
+--- PASS: TestCommitSigEncodeDecode (0.00s)
+    --- PASS: TestCommitSigEncodeDecode/testcase-0 (0.00s)
+    --- PASS: TestCommitSigEncodeDecode/testcase-1 (0.00s)
+    --- PASS: TestCommitSigEncodeDecode/testcase-2 (0.00s)
+    --- PASS: TestCommitSigEncodeDecode/testcase-3 (0.00s)
+=== CONT  TestChanUpdate2MaxHTLCLeavesRecordAbsent
+--- PASS: TestChanUpdate2MaxHTLCLeavesRecordAbsent (0.00s)
+=== CONT  TestGossipV2ExplicitDefaults
+=== RUN   TestGossipV2ExplicitDefaults/update/all_absent
+=== PAUSE TestGossipV2ExplicitDefaults/update/all_absent
+=== RUN   TestGossipV2ExplicitDefaults/update/chain_hash
+=== PAUSE TestGossipV2ExplicitDefaults/update/chain_hash
+=== RUN   TestGossipV2ExplicitDefaults/update/disable_flags
+=== PAUSE TestGossipV2ExplicitDefaults/update/disable_flags
+=== RUN   TestGossipV2ExplicitDefaults/update/cltv_expiry_delta
+=== PAUSE TestGossipV2ExplicitDefaults/update/cltv_expiry_delta
+=== RUN   TestGossipV2ExplicitDefaults/update/htlc_minimum_msat
+=== PAUSE TestGossipV2ExplicitDefaults/update/htlc_minimum_msat
+=== RUN   TestGossipV2ExplicitDefaults/update/fee_base_msat
+=== PAUSE TestGossipV2ExplicitDefaults/update/fee_base_msat
+=== RUN   TestGossipV2ExplicitDefaults/update/fee_proportional
+=== PAUSE TestGossipV2ExplicitDefaults/update/fee_proportional
+=== RUN   TestGossipV2ExplicitDefaults/announcement/all_absent
+=== PAUSE TestGossipV2ExplicitDefaults/announcement/all_absent
+=== RUN   TestGossipV2ExplicitDefaults/announcement/chain_hash
+=== PAUSE TestGossipV2ExplicitDefaults/announcement/chain_hash
+=== CONT  TestDNSAddrsWireFormat
+=== RUN   TestDNSAddrsWireFormat/single_entry
+=== PAUSE TestDNSAddrsWireFormat/single_entry
+=== RUN   TestDNSAddrsWireFormat/two_entries
+=== PAUSE TestDNSAddrsWireFormat/two_entries
+=== RUN   TestDNSAddrsWireFormat/zero_port_round-trips
+=== PAUSE TestDNSAddrsWireFormat/zero_port_round-trips
+=== RUN   TestDNSAddrsWireFormat/entry_shorter_than_its_overhead
+=== PAUSE TestDNSAddrsWireFormat/entry_shorter_than_its_overhead
+=== RUN   TestDNSAddrsWireFormat/hostname_length_overruns_the_value
+=== PAUSE TestDNSAddrsWireFormat/hostname_length_overruns_the_value
+=== CONT  TestChanUpdate2EncodeDecode
+--- PASS: TestChanUpdate2EncodeDecode (0.00s)
+=== CONT  TestChannelTypeEncodeDecode
+--- PASS: TestChannelTypeEncodeDecode (0.00s)
+=== CONT  TestGenPossibleOutPoints
+=== CONT  TestChanUpdate2FeeEncoding
+=== RUN   TestChanUpdate2FeeEncoding/16/zero
+=== PAUSE TestChanUpdate2FeeEncoding/16/zero
+=== RUN   TestChanUpdate2FeeEncoding/16/one_byte
+=== PAUSE TestChanUpdate2FeeEncoding/16/one_byte
+=== RUN   TestChanUpdate2FeeEncoding/16/two_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/16/two_bytes
+=== RUN   TestChanUpdate2FeeEncoding/16/three_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/16/three_bytes
+=== RUN   TestChanUpdate2FeeEncoding/16/four_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/16/four_bytes
+=== RUN   TestChanUpdate2FeeEncoding/16/non-minimal_zero
+=== PAUSE TestChanUpdate2FeeEncoding/16/non-minimal_zero
+=== RUN   TestChanUpdate2FeeEncoding/16/leading_zero
+=== PAUSE TestChanUpdate2FeeEncoding/16/leading_zero
+=== RUN   TestChanUpdate2FeeEncoding/16/oversized
+=== PAUSE TestChanUpdate2FeeEncoding/16/oversized
+=== RUN   TestChanUpdate2FeeEncoding/18/zero
+=== PAUSE TestChanUpdate2FeeEncoding/18/zero
+=== RUN   TestChanUpdate2FeeEncoding/18/one_byte
+=== PAUSE TestChanUpdate2FeeEncoding/18/one_byte
+=== RUN   TestChanUpdate2FeeEncoding/18/two_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/18/two_bytes
+=== RUN   TestChanUpdate2FeeEncoding/18/three_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/18/three_bytes
+=== RUN   TestChanUpdate2FeeEncoding/18/four_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/18/four_bytes
+=== RUN   TestChanUpdate2FeeEncoding/18/non-minimal_zero
+=== PAUSE TestChanUpdate2FeeEncoding/18/non-minimal_zero
+=== RUN   TestChanUpdate2FeeEncoding/18/leading_zero
+=== PAUSE TestChanUpdate2FeeEncoding/18/leading_zero
+=== RUN   TestChanUpdate2FeeEncoding/18/oversized
+=== PAUSE TestChanUpdate2FeeEncoding/18/oversized
+=== RUN   TestChanUpdate2FeeEncoding/20/zero
+=== PAUSE TestChanUpdate2FeeEncoding/20/zero
+=== RUN   TestChanUpdate2FeeEncoding/20/one_byte
+=== PAUSE TestChanUpdate2FeeEncoding/20/one_byte
+=== RUN   TestChanUpdate2FeeEncoding/20/two_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/20/two_bytes
+=== RUN   TestChanUpdate2FeeEncoding/20/three_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/20/three_bytes
+=== RUN   TestChanUpdate2FeeEncoding/20/four_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/20/four_bytes
+=== RUN   TestChanUpdate2FeeEncoding/20/non-minimal_zero
+=== PAUSE TestChanUpdate2FeeEncoding/20/non-minimal_zero
+=== RUN   TestChanUpdate2FeeEncoding/20/leading_zero
+=== PAUSE TestChanUpdate2FeeEncoding/20/leading_zero
+=== RUN   TestChanUpdate2FeeEncoding/20/oversized
+=== PAUSE TestChanUpdate2FeeEncoding/20/oversized
+=== RUN   TestChanUpdate2FeeEncoding/22/zero
+=== PAUSE TestChanUpdate2FeeEncoding/22/zero
+=== RUN   TestChanUpdate2FeeEncoding/22/one_byte
+=== PAUSE TestChanUpdate2FeeEncoding/22/one_byte
+=== RUN   TestChanUpdate2FeeEncoding/22/two_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/22/two_bytes
+=== RUN   TestChanUpdate2FeeEncoding/22/three_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/22/three_bytes
+=== RUN   TestChanUpdate2FeeEncoding/22/four_bytes
+=== PAUSE TestChanUpdate2FeeEncoding/22/four_bytes
+=== RUN   TestChanUpdate2FeeEncoding/22/non-minimal_zero
+=== PAUSE TestChanUpdate2FeeEncoding/22/non-minimal_zero
+=== RUN   TestChanUpdate2FeeEncoding/22/leading_zero
+=== PAUSE TestChanUpdate2FeeEncoding/22/leading_zero
+=== RUN   TestChanUpdate2FeeEncoding/22/oversized
+=== PAUSE TestChanUpdate2FeeEncoding/22/oversized
+=== CONT  TestChannelIDOutPointConversion
+=== NAME  TestAetherWireProtocol/Init
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (71.758717ms)
+=== RUN   TestAetherWireProtocol/Error
+--- PASS: TestChannelIDOutPointConversion (0.01s)
+=== CONT  TestChanAnn2EncodeDecode
+--- PASS: TestChanAnn2EncodeDecode (0.00s)
+=== CONT  TestBlockHeightRangeRejectsShort
+--- PASS: TestBlockHeightRangeRejectsShort (0.00s)
+=== CONT  TestToSphinxRejects
+=== RUN   TestToSphinxRejects/sciddir_intro
+=== PAUSE TestToSphinxRejects/sciddir_intro
+=== RUN   TestToSphinxRejects/nil_intro
+=== PAUSE TestToSphinxRejects/nil_intro
+=== RUN   TestToSphinxRejects/nil_intro_pubkey
+=== PAUSE TestToSphinxRejects/nil_intro_pubkey
+=== RUN   TestToSphinxRejects/nil_blinding_point
+=== PAUSE TestToSphinxRejects/nil_blinding_point
+=== RUN   TestToSphinxRejects/nil_blinded_hop
+=== PAUSE TestToSphinxRejects/nil_blinded_hop
+=== CONT  TestBlindedPathSphinxRoundTrip
+=== NAME  TestAetherWireProtocol/Error
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (5.793931ms)
+=== RUN   TestAetherWireProtocol/Ping
+=== NAME  TestDNSAddressProperty
+    dns_addr_test.go:198: [rapid] OK, passed 100 tests (86.864476ms)
+--- PASS: TestDNSAddressProperty (0.09s)
+=== CONT  TestEncodeBlindedPathsRejects
+=== RUN   TestEncodeBlindedPathsRejects/nil_intro
+=== PAUSE TestEncodeBlindedPathsRejects/nil_intro
+=== RUN   TestEncodeBlindedPathsRejects/nil_pubkey_in_PubkeyIntro
+=== PAUSE TestEncodeBlindedPathsRejects/nil_pubkey_in_PubkeyIntro
+=== RUN   TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0x02
+=== PAUSE TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0x02
+=== RUN   TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0xff
+=== PAUSE TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0xff
+=== RUN   TestEncodeBlindedPathsRejects/nil_blinding_point
+=== PAUSE TestEncodeBlindedPathsRejects/nil_blinding_point
+=== RUN   TestEncodeBlindedPathsRejects/zero_hops
+=== PAUSE TestEncodeBlindedPathsRejects/zero_hops
+=== RUN   TestEncodeBlindedPathsRejects/hop_overflow
+=== PAUSE TestEncodeBlindedPathsRejects/hop_overflow
+=== RUN   TestEncodeBlindedPathsRejects/oversize_encrypted_data
+=== PAUSE TestEncodeBlindedPathsRejects/oversize_encrypted_data
+=== CONT  TestDecodeBlindedPathsRejects
+=== RUN   TestDecodeBlindedPathsRejects/invalid_discriminator_0x04
+=== PAUSE TestDecodeBlindedPathsRejects/invalid_discriminator_0x04
+=== RUN   TestDecodeBlindedPathsRejects/invalid_discriminator_0x05
+=== PAUSE TestDecodeBlindedPathsRejects/invalid_discriminator_0x05
+=== RUN   TestDecodeBlindedPathsRejects/invalid_discriminator_0xff
+=== PAUSE TestDecodeBlindedPathsRejects/invalid_discriminator_0xff
+=== RUN   TestDecodeBlindedPathsRejects/hop_alloc_overflow
+=== PAUSE TestDecodeBlindedPathsRejects/hop_alloc_overflow
+=== RUN   TestDecodeBlindedPathsRejects/enclen_alloc_overflow
+=== PAUSE TestDecodeBlindedPathsRejects/enclen_alloc_overflow
+=== RUN   TestDecodeBlindedPathsRejects/short_intro_pubkey
+=== PAUSE TestDecodeBlindedPathsRejects/short_intro_pubkey
+=== RUN   TestDecodeBlindedPathsRejects/short_blinding_point
+=== PAUSE TestDecodeBlindedPathsRejects/short_blinding_point
+=== CONT  TestBlindedPathRoundTrip
+=== RUN   TestBlindedPathRoundTrip/single_pubkey_path
+=== PAUSE TestBlindedPathRoundTrip/single_pubkey_path
+=== RUN   TestBlindedPathRoundTrip/single_sciddir_path
+=== PAUSE TestBlindedPathRoundTrip/single_sciddir_path
+=== RUN   TestBlindedPathRoundTrip/mixed_multi-path
+=== PAUSE TestBlindedPathRoundTrip/mixed_multi-path
+=== CONT  TestSerialiseFieldsToSignFn
+--- PASS: TestSerialiseFieldsToSignFn (0.00s)
+=== CONT  TestUpdateFulfillHtlcEncodeDecode
+=== RUN   TestUpdateFulfillHtlcEncodeDecode/testcase-0
+=== RUN   TestUpdateFulfillHtlcEncodeDecode/testcase-1
+--- PASS: TestUpdateFulfillHtlcEncodeDecode (0.00s)
+    --- PASS: TestUpdateFulfillHtlcEncodeDecode/testcase-0 (0.00s)
+    --- PASS: TestUpdateFulfillHtlcEncodeDecode/testcase-1 (0.00s)
+=== CONT  TestUpdateAddHtlcEncodeDecode
+=== RUN   TestUpdateAddHtlcEncodeDecode/testcase-0
+=== RUN   TestUpdateAddHtlcEncodeDecode/testcase-1
+=== RUN   TestUpdateAddHtlcEncodeDecode/testcase-2
+=== RUN   TestUpdateAddHtlcEncodeDecode/testcase-3
+--- PASS: TestUpdateAddHtlcEncodeDecode (0.00s)
+    --- PASS: TestUpdateAddHtlcEncodeDecode/testcase-0 (0.00s)
+    --- PASS: TestUpdateAddHtlcEncodeDecode/testcase-1 (0.00s)
+    --- PASS: TestUpdateAddHtlcEncodeDecode/testcase-2 (0.00s)
+    --- PASS: TestUpdateAddHtlcEncodeDecode/testcase-3 (0.00s)
+=== CONT  TestLeaseExpiryEncodeDecode
+--- PASS: TestLeaseExpiryEncodeDecode (0.00s)
+=== CONT  TestTypedFeeTypeDecodeInvalidLength
+--- PASS: TestTypedFeeTypeDecodeInvalidLength (0.00s)
+=== CONT  TestTypedFee
+=== RUN   TestTypedFee/positive
+=== PAUSE TestTypedFee/positive
+=== RUN   TestTypedFee/negative
+=== PAUSE TestTypedFee/negative
+=== CONT  TestDeliveryAddressEncodeDecode
+--- PASS: TestDeliveryAddressEncodeDecode (0.00s)
+=== CONT  TestBlockHeightTimestamp
+=== RUN   TestBlockHeightTimestamp/IsZero
+=== PAUSE TestBlockHeightTimestamp/IsZero
+=== RUN   TestBlockHeightTimestamp/Cmp
+=== PAUSE TestBlockHeightTimestamp/Cmp
+=== RUN   TestBlockHeightTimestamp/Cmp_wrong_type
+=== PAUSE TestBlockHeightTimestamp/Cmp_wrong_type
+=== CONT  TestUnixTimestamp
+=== RUN   TestUnixTimestamp/IsZero
+=== PAUSE TestUnixTimestamp/IsZero
+=== RUN   TestUnixTimestamp/Cmp
+=== PAUSE TestUnixTimestamp/Cmp
+=== RUN   TestUnixTimestamp/Cmp_wrong_type
+=== PAUSE TestUnixTimestamp/Cmp_wrong_type
+=== CONT  TestNewSigFromRawSignature
+=== RUN   TestNewSigFromRawSignature/valid_signature
+=== RUN   TestNewSigFromRawSignature/minimal_length_signature
+=== RUN   TestNewSigFromRawSignature/signature_length_too_short
+=== RUN   TestNewSigFromRawSignature/sig_length_too_large
+=== RUN   TestNewSigFromRawSignature/sig_length_too_small
+=== RUN   TestNewSigFromRawSignature/r_length_too_large
+=== RUN   TestNewSigFromRawSignature/r_length_too_small
+=== RUN   TestNewSigFromRawSignature/s_length_too_large
+=== RUN   TestNewSigFromRawSignature/s_length_too_small
+=== RUN   TestNewSigFromRawSignature/missing_padding_in_r
+=== RUN   TestNewSigFromRawSignature/missing_padding_in_s
+--- PASS: TestNewSigFromRawSignature (0.00s)
+    --- PASS: TestNewSigFromRawSignature/valid_signature (0.00s)
+    --- PASS: TestNewSigFromRawSignature/minimal_length_signature (0.00s)
+    --- PASS: TestNewSigFromRawSignature/signature_length_too_short (0.00s)
+    --- PASS: TestNewSigFromRawSignature/sig_length_too_large (0.00s)
+    --- PASS: TestNewSigFromRawSignature/sig_length_too_small (0.00s)
+    --- PASS: TestNewSigFromRawSignature/r_length_too_large (0.00s)
+    --- PASS: TestNewSigFromRawSignature/r_length_too_small (0.00s)
+    --- PASS: TestNewSigFromRawSignature/s_length_too_large (0.00s)
+    --- PASS: TestNewSigFromRawSignature/s_length_too_small (0.00s)
+    --- PASS: TestNewSigFromRawSignature/missing_padding_in_r (0.00s)
+    --- PASS: TestNewSigFromRawSignature/missing_padding_in_s (0.00s)
+=== CONT  TestSignatureSerializeDeserialize
+--- PASS: TestSignatureSerializeDeserialize (0.00s)
+=== CONT  TestShutdownEncodeDecode
+=== RUN   TestShutdownEncodeDecode/testcase-0
+=== RUN   TestShutdownEncodeDecode/testcase-1
+--- PASS: TestShutdownEncodeDecode (0.00s)
+    --- PASS: TestShutdownEncodeDecode/testcase-0 (0.00s)
+    --- PASS: TestShutdownEncodeDecode/testcase-1 (0.00s)
+=== CONT  TestScidTypeDecodeInvalidLength
+--- PASS: TestScidTypeDecodeInvalidLength (0.00s)
+=== CONT  TestScidTypeEncodeDecode
+--- PASS: TestScidTypeEncodeDecode (0.00s)
+=== CONT  TestShortChannelIDEncoding
+--- PASS: TestShortChannelIDEncoding (0.00s)
+=== CONT  TestSerializedSize
+--- PASS: TestGenPossibleOutPoints (0.09s)
+=== CONT  TestReplyChannelRangeDecode
+=== RUN   TestReplyChannelRangeDecode/plain_encoding
+=== PAUSE TestReplyChannelRangeDecode/plain_encoding
+=== RUN   TestReplyChannelRangeDecode/zlib_encoding
+=== PAUSE TestReplyChannelRangeDecode/zlib_encoding
+=== RUN   TestReplyChannelRangeDecode/plain_encoding_including_timestamps
+=== PAUSE TestReplyChannelRangeDecode/plain_encoding_including_timestamps
+=== RUN   TestReplyChannelRangeDecode/unsupported_encoding
+=== PAUSE TestReplyChannelRangeDecode/unsupported_encoding
+=== CONT  TestReplyChannelRangeEncode
+=== RUN   TestReplyChannelRangeEncode/scids_only,_sorted
+=== PAUSE TestReplyChannelRangeEncode/scids_only,_sorted
+=== RUN   TestReplyChannelRangeEncode/scids_only,_unsorted
+=== PAUSE TestReplyChannelRangeEncode/scids_only,_unsorted
+=== RUN   TestReplyChannelRangeEncode/scids_and_timestamps,_sorted
+=== PAUSE TestReplyChannelRangeEncode/scids_and_timestamps,_sorted
+=== RUN   TestReplyChannelRangeEncode/scids_and_timestamps,_unsorted
+=== PAUSE TestReplyChannelRangeEncode/scids_and_timestamps,_unsorted
+=== RUN   TestReplyChannelRangeEncode/scid_and_timestamp_count_does_not_match
+=== PAUSE TestReplyChannelRangeEncode/scid_and_timestamp_count_does_not_match
+=== RUN   TestReplyChannelRangeEncode/duplicate_scids
+=== PAUSE TestReplyChannelRangeEncode/duplicate_scids
+=== CONT  TestReplyChannelRangeEmpty
+=== RUN   TestReplyChannelRangeEmpty/empty_plain_encoding
+=== RUN   TestReplyChannelRangeEmpty/empty_zlib_encoding
+--- PASS: TestReplyChannelRangeEmpty (0.00s)
+    --- PASS: TestReplyChannelRangeEmpty/empty_plain_encoding (0.00s)
+    --- PASS: TestReplyChannelRangeEmpty/empty_zlib_encoding (0.00s)
+=== CONT  TestChannelRangeLastBlockHeight
+=== RUN   TestChannelRangeLastBlockHeight/empty_at_genesis
+=== PAUSE TestChannelRangeLastBlockHeight/empty_at_genesis
+=== RUN   TestChannelRangeLastBlockHeight/empty_after_genesis
+=== PAUSE TestChannelRangeLastBlockHeight/empty_after_genesis
+=== RUN   TestChannelRangeLastBlockHeight/single_block
+=== PAUSE TestChannelRangeLastBlockHeight/single_block
+=== RUN   TestChannelRangeLastBlockHeight/multiple_blocks
+=== PAUSE TestChannelRangeLastBlockHeight/multiple_blocks
+=== RUN   TestChannelRangeLastBlockHeight/overflow
+=== PAUSE TestChannelRangeLastBlockHeight/overflow
+=== CONT  TestQueryShortChanIDsRejectsCorruptZlib
+=== RUN   TestQueryShortChanIDsRejectsCorruptZlib/truncated_header
+=== PAUSE TestQueryShortChanIDsRejectsCorruptZlib/truncated_header
+=== RUN   TestQueryShortChanIDsRejectsCorruptZlib/truncated_checksum
+=== PAUSE TestQueryShortChanIDsRejectsCorruptZlib/truncated_checksum
+=== RUN   TestQueryShortChanIDsRejectsCorruptZlib/corrupt_checksum
+=== PAUSE TestQueryShortChanIDsRejectsCorruptZlib/corrupt_checksum
+=== CONT  TestQueryShortChanIDsZlibCompatibility
+=== NAME  TestSerializedSize
+    serialized_size_test.go:17: [rapid] OK, passed 100 tests (5.990866ms)
+--- PASS: TestSerializedSize (0.01s)
+=== CONT  TestQueryShortChanIDsDecodeLimit
+--- PASS: TestQueryShortChanIDsZlibCompatibility (0.31s)
+=== CONT  TestQueryShortChanIDsRoundTrip
+=== NAME  TestBlindedPathSphinxRoundTrip
+    blinded_path_test.go:422: [rapid] OK, passed 100 tests (425.797223ms)
+--- PASS: TestBlindedPathSphinxRoundTrip (0.43s)
+=== CONT  TestQueryChannelRange
+=== RUN   TestQueryChannelRange/without_timestamps_query_option
+=== PAUSE TestQueryChannelRange/without_timestamps_query_option
+=== RUN   TestQueryChannelRange/with_timestamps_query_option
+=== PAUSE TestQueryChannelRange/with_timestamps_query_option
+=== CONT  TestExtraSignedFieldsFromTypeMapFn
+--- PASS: TestExtraSignedFieldsFromTypeMapFn (0.00s)
+=== CONT  TestFailIncorrectDetailsOptionalHeight
+--- PASS: TestFailIncorrectDetailsOptionalHeight (0.00s)
+=== CONT  TestPureTLVMessage
+=== RUN   TestPureTLVMessage/Encode_and_Decode_of_MsgV1
+=== PAUSE TestPureTLVMessage/Encode_and_Decode_of_MsgV1
+=== RUN   TestPureTLVMessage/Encode_and_Decode_of_MsgV2
+=== PAUSE TestPureTLVMessage/Encode_and_Decode_of_MsgV2
+=== RUN   TestPureTLVMessage/Encode_MsgV2_and_decode_via_MsgV1
+=== PAUSE TestPureTLVMessage/Encode_MsgV2_and_decode_via_MsgV1
+=== CONT  TestPingDecodeAllowsNoReplyPongSizes
+=== RUN   TestPingDecodeAllowsNoReplyPongSizes/65532
+=== RUN   TestPingDecodeAllowsNoReplyPongSizes/65535
+--- PASS: TestPingDecodeAllowsNoReplyPongSizes (0.00s)
+    --- PASS: TestPingDecodeAllowsNoReplyPongSizes/65532 (0.00s)
+    --- PASS: TestPingDecodeAllowsNoReplyPongSizes/65535 (0.00s)
+=== CONT  TestOutPointZeroValues
+--- PASS: TestOutPointZeroValues (0.00s)
+=== CONT  TestOutPointProperty
+    outpoint_test.go:89: [rapid] OK, passed 100 tests (59.761902ms)
+--- PASS: TestOutPointProperty (0.06s)
+=== CONT  TestOutPointRecord
+--- PASS: TestOutPointRecord (0.00s)
+=== CONT  TestOutPointTLVEncoding
+--- PASS: TestOutPointTLVEncoding (0.00s)
+=== CONT  TestOnionMessagePayloadRoundTripQuickCheck
+    onion_msg_payload_test.go:456: [rapid] OK, passed 100 tests (210.357505ms)
+--- PASS: TestOnionMessagePayloadRoundTripQuickCheck (0.21s)
+=== CONT  TestOnionMessagePayloadEmpty
+--- PASS: TestOnionMessagePayloadEmpty (0.00s)
+=== CONT  TestOnionMessagePayloadEncodeReplyPathNoHops
+--- PASS: TestOnionMessagePayloadEncodeReplyPathNoHops (0.00s)
+=== CONT  TestFinalHopTLVValidate
+=== RUN   TestFinalHopTLVValidate/type_0_rejected
+=== PAUSE TestFinalHopTLVValidate/type_0_rejected
+=== RUN   TestFinalHopTLVValidate/type_2_rejected
+=== PAUSE TestFinalHopTLVValidate/type_2_rejected
+=== RUN   TestFinalHopTLVValidate/type_63_rejected
+=== PAUSE TestFinalHopTLVValidate/type_63_rejected
+=== RUN   TestFinalHopTLVValidate/type_64_accepted
+=== PAUSE TestFinalHopTLVValidate/type_64_accepted
+=== RUN   TestFinalHopTLVValidate/type_65_accepted
+=== PAUSE TestFinalHopTLVValidate/type_65_accepted
+=== RUN   TestFinalHopTLVValidate/type_255_accepted
+=== PAUSE TestFinalHopTLVValidate/type_255_accepted
+=== CONT  TestOnionMessagePayloadRoundTrip
+=== RUN   TestOnionMessagePayloadRoundTrip/only_reply_path
+=== PAUSE TestOnionMessagePayloadRoundTrip/only_reply_path
+=== RUN   TestOnionMessagePayloadRoundTrip/sciddir_intro_reply_path
+=== PAUSE TestOnionMessagePayloadRoundTrip/sciddir_intro_reply_path
+=== RUN   TestOnionMessagePayloadRoundTrip/only_encrypted_data
+=== PAUSE TestOnionMessagePayloadRoundTrip/only_encrypted_data
+=== RUN   TestOnionMessagePayloadRoundTrip/reply_path_and_encrypted_data
+=== PAUSE TestOnionMessagePayloadRoundTrip/reply_path_and_encrypted_data
+=== RUN   TestOnionMessagePayloadRoundTrip/single_hop_reply_path
+=== PAUSE TestOnionMessagePayloadRoundTrip/single_hop_reply_path
+=== RUN   TestOnionMessagePayloadRoundTrip/final_hop_TLVs
+=== PAUSE TestOnionMessagePayloadRoundTrip/final_hop_TLVs
+=== RUN   TestOnionMessagePayloadRoundTrip/multiple_final_hop_payloads_rejected
+=== PAUSE TestOnionMessagePayloadRoundTrip/multiple_final_hop_payloads_rejected
+=== RUN   TestOnionMessagePayloadRoundTrip/all_fields_populated
+=== PAUSE TestOnionMessagePayloadRoundTrip/all_fields_populated
+=== RUN   TestOnionMessagePayloadRoundTrip/odd_unknown_final_hop_TLV
+=== PAUSE TestOnionMessagePayloadRoundTrip/odd_unknown_final_hop_TLV
+=== RUN   TestOnionMessagePayloadRoundTrip/odd_unknown_zero-length_final_hop_TLV
+=== PAUSE TestOnionMessagePayloadRoundTrip/odd_unknown_zero-length_final_hop_TLV
+=== RUN   TestOnionMessagePayloadRoundTrip/unknown_even_final_hop_type_rejected
+=== PAUSE TestOnionMessagePayloadRoundTrip/unknown_even_final_hop_type_rejected
+=== RUN   TestOnionMessagePayloadRoundTrip/unknown_even_type_below_range_rejected
+=== PAUSE TestOnionMessagePayloadRoundTrip/unknown_even_type_below_range_rejected
+=== CONT  TestOnionMessageWireSizeMatchesEncode
+=== NAME  TestQueryShortChanIDsRoundTrip
+    query_short_chan_ids_test.go:128: [rapid] OK, passed 100 tests (396.316382ms)
+--- PASS: TestQueryShortChanIDsRoundTrip (0.40s)
+=== CONT  TestNodeAnn2AddrDecodeTruncated
+=== RUN   TestNodeAnn2AddrDecodeTruncated/ipv4/short_address
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/ipv4/short_address
+=== RUN   TestNodeAnn2AddrDecodeTruncated/ipv4/short_port
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/ipv4/short_port
+=== RUN   TestNodeAnn2AddrDecodeTruncated/ipv4/address_boundary
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/ipv4/address_boundary
+=== RUN   TestNodeAnn2AddrDecodeTruncated/ipv6/short_address
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/ipv6/short_address
+=== RUN   TestNodeAnn2AddrDecodeTruncated/ipv6/short_port
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/ipv6/short_port
+=== RUN   TestNodeAnn2AddrDecodeTruncated/ipv6/address_boundary
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/ipv6/address_boundary
+=== RUN   TestNodeAnn2AddrDecodeTruncated/tor_v3/short_address
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/tor_v3/short_address
+=== RUN   TestNodeAnn2AddrDecodeTruncated/tor_v3/short_port
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/tor_v3/short_port
+=== RUN   TestNodeAnn2AddrDecodeTruncated/tor_v3/address_boundary
+=== PAUSE TestNodeAnn2AddrDecodeTruncated/tor_v3/address_boundary
+=== CONT  TestFailIncorrectDetailsOptionalAmount
+--- PASS: TestFailIncorrectDetailsOptionalAmount (0.00s)
+=== CONT  TestWriteOnionErrorChanUpdate
+--- PASS: TestWriteOnionErrorChanUpdate (0.00s)
+=== CONT  TestChannelUpdateCompatibilityParsing
+--- PASS: TestChannelUpdateCompatibilityParsing (0.00s)
+=== CONT  TestEncodeDecodeTlv
+=== RUN   TestEncodeDecodeTlv/InvalidRealm
+=== PAUSE TestEncodeDecodeTlv/InvalidRealm
+=== RUN   TestEncodeDecodeTlv/TemporaryNodeFailure
+=== PAUSE TestEncodeDecodeTlv/TemporaryNodeFailure
+=== RUN   TestEncodeDecodeTlv/PermanentNodeFailure
+=== PAUSE TestEncodeDecodeTlv/PermanentNodeFailure
+=== RUN   TestEncodeDecodeTlv/RequiredNodeFeatureMissing
+=== PAUSE TestEncodeDecodeTlv/RequiredNodeFeatureMissing
+=== RUN   TestEncodeDecodeTlv/PermanentChannelFailure
+=== PAUSE TestEncodeDecodeTlv/PermanentChannelFailure
+=== RUN   TestEncodeDecodeTlv/RequiredChannelFeatureMissing
+=== PAUSE TestEncodeDecodeTlv/RequiredChannelFeatureMissing
+=== RUN   TestEncodeDecodeTlv/UnknownNextPeer
+=== PAUSE TestEncodeDecodeTlv/UnknownNextPeer
+=== RUN   TestEncodeDecodeTlv/IncorrectPaymentAmount
+=== PAUSE TestEncodeDecodeTlv/IncorrectPaymentAmount
+=== RUN   TestEncodeDecodeTlv/FinalExpiryTooSoon
+=== PAUSE TestEncodeDecodeTlv/FinalExpiryTooSoon
+=== RUN   TestEncodeDecodeTlv/MPPTimeout
+=== PAUSE TestEncodeDecodeTlv/MPPTimeout
+=== RUN   TestEncodeDecodeTlv/IncorrectOrUnknownPaymentDetails
+=== PAUSE TestEncodeDecodeTlv/IncorrectOrUnknownPaymentDetails
+=== RUN   TestEncodeDecodeTlv/InvalidOnionVersion
+=== PAUSE TestEncodeDecodeTlv/InvalidOnionVersion
+=== RUN   TestEncodeDecodeTlv/InvalidOnionHmac
+=== PAUSE TestEncodeDecodeTlv/InvalidOnionHmac
+=== RUN   TestEncodeDecodeTlv/InvalidOnionKey
+=== PAUSE TestEncodeDecodeTlv/InvalidOnionKey
+=== RUN   TestEncodeDecodeTlv/TemporaryChannelFailure
+=== PAUSE TestEncodeDecodeTlv/TemporaryChannelFailure
+=== RUN   TestEncodeDecodeTlv/TemporaryChannelFailure#01
+=== PAUSE TestEncodeDecodeTlv/TemporaryChannelFailure#01
+=== RUN   TestEncodeDecodeTlv/AmountBelowMinimum
+=== PAUSE TestEncodeDecodeTlv/AmountBelowMinimum
+=== RUN   TestEncodeDecodeTlv/FeeInsufficient
+=== PAUSE TestEncodeDecodeTlv/FeeInsufficient
+=== RUN   TestEncodeDecodeTlv/IncorrectCltvExpiry
+=== PAUSE TestEncodeDecodeTlv/IncorrectCltvExpiry
+=== RUN   TestEncodeDecodeTlv/ExpiryTooSoon
+=== PAUSE TestEncodeDecodeTlv/ExpiryTooSoon
+=== RUN   TestEncodeDecodeTlv/ChannelDisabled
+=== PAUSE TestEncodeDecodeTlv/ChannelDisabled
+=== RUN   TestEncodeDecodeTlv/FinalIncorrectCltvExpiry
+=== PAUSE TestEncodeDecodeTlv/FinalIncorrectCltvExpiry
+=== RUN   TestEncodeDecodeTlv/FinalIncorrectHtlcAmount
+=== PAUSE TestEncodeDecodeTlv/FinalIncorrectHtlcAmount
+=== RUN   TestEncodeDecodeTlv/InvalidOnionPayload
+=== PAUSE TestEncodeDecodeTlv/InvalidOnionPayload
+=== RUN   TestEncodeDecodeTlv/InvalidBlinding
+=== PAUSE TestEncodeDecodeTlv/InvalidBlinding
+=== CONT  TestNodeAliasWirePadding
+--- PASS: TestNodeAliasWirePadding (0.00s)
+=== CONT  TestNodeAliasValidation
+--- PASS: TestNodeAliasValidation (0.00s)
+=== CONT  TestNodeAnn2EncodeDecode
+--- PASS: TestNodeAnn2EncodeDecode (0.00s)
+=== CONT  TestNodeAlias2BoatText
+=== RUN   TestNodeAlias2BoatText/Cc_control
+=== PAUSE TestNodeAlias2BoatText/Cc_control
+=== RUN   TestNodeAlias2BoatText/Cf_format
+=== PAUSE TestNodeAlias2BoatText/Cf_format
+=== RUN   TestNodeAlias2BoatText/Co_private_use
+=== PAUSE TestNodeAlias2BoatText/Co_private_use
+=== RUN   TestNodeAlias2BoatText/Zl_line_separator
+=== PAUSE TestNodeAlias2BoatText/Zl_line_separator
+=== RUN   TestNodeAlias2BoatText/Zp_paragraph_separator
+=== PAUSE TestNodeAlias2BoatText/Zp_paragraph_separator
+=== RUN   TestNodeAlias2BoatText/embedded_NUL
+=== PAUSE TestNodeAlias2BoatText/embedded_NUL
+=== RUN   TestNodeAlias2BoatText/malformed_UTF-8
+=== PAUSE TestNodeAlias2BoatText/malformed_UTF-8
+=== RUN   TestNodeAlias2BoatText/Japanese
+=== PAUSE TestNodeAlias2BoatText/Japanese
+=== RUN   TestNodeAlias2BoatText/emoji
+=== PAUSE TestNodeAlias2BoatText/emoji
+=== RUN   TestNodeAlias2BoatText/combining_mark
+=== PAUSE TestNodeAlias2BoatText/combining_mark
+=== CONT  TestNodeAnn2AddressesIgnorePortZero
+--- PASS: TestNodeAnn2AddressesIgnorePortZero (0.00s)
+=== CONT  TestNetAddressDisplay
+--- PASS: TestNetAddressDisplay (0.00s)
+=== CONT  TestNodeAnn2AddressPortRange
+=== RUN   TestNodeAnn2AddressPortRange/ipv4
+=== PAUSE TestNodeAnn2AddressPortRange/ipv4
+=== RUN   TestNodeAnn2AddressPortRange/ipv6
+=== PAUSE TestNodeAnn2AddressPortRange/ipv6
+=== RUN   TestNodeAnn2AddressPortRange/tor_v3
+=== PAUSE TestNodeAnn2AddressPortRange/tor_v3
+=== CONT  TestMusig2NonceTypeDecodeInvalidLength
+--- PASS: TestMusig2NonceTypeDecodeInvalidLength (0.00s)
+=== CONT  TestLocalNoncesDataEncodeDecodeValue/nil_map
+=== CONT  TestChannelUpdate2RejectsBadSciddir/direction_out_of_range
+=== CONT  TestLocalNoncesDataEncodeDecodeValue/multiple_entries_already_sorted_by_key
+=== CONT  TestLocalNoncesDataEncodeDecodeValue/multiple_entries_unsorted
+=== CONT  TestLocalNoncesDataEncodeDecodeValue/one_entry
+=== CONT  TestLocalNoncesDataEncodeDecodeValue/empty_map
+--- PASS: TestLocalNoncesDataEncodeDecodeValue (0.00s)
+    --- PASS: TestLocalNoncesDataEncodeDecodeValue/nil_map (0.00s)
+    --- PASS: TestLocalNoncesDataEncodeDecodeValue/multiple_entries_already_sorted_by_key (0.00s)
+    --- PASS: TestLocalNoncesDataEncodeDecodeValue/multiple_entries_unsorted (0.00s)
+    --- PASS: TestLocalNoncesDataEncodeDecodeValue/one_entry (0.00s)
+    --- PASS: TestLocalNoncesDataEncodeDecodeValue/empty_map (0.00s)
+=== CONT  TestSciddirIntroCodec/round_trip
+=== CONT  TestChannelUpdate2RejectsBadSciddir/short
+=== CONT  TestChannelUpdate2RejectsBadSciddir/pubkey_form
+--- PASS: TestChannelUpdate2RejectsBadSciddir (0.00s)
+    --- PASS: TestChannelUpdate2RejectsBadSciddir/direction_out_of_range (0.00s)
+    --- PASS: TestChannelUpdate2RejectsBadSciddir/short (0.00s)
+    --- PASS: TestChannelUpdate2RejectsBadSciddir/pubkey_form (0.00s)
+=== CONT  TestAnnouncementSigPairRejectsOverflow/node_sig_overflows
+=== CONT  TestSciddirIntroCodec/decode_rejects_wrong_length
+=== CONT  TestSciddirIntroCodec/decode_rejects_pubkey_form
+=== CONT  TestSciddirIntroCodec/decode_rejects_direction
+=== CONT  TestSciddirIntroCodec/encode_rejects_direction
+--- PASS: TestSciddirIntroCodec (0.00s)
+    --- PASS: TestSciddirIntroCodec/round_trip (0.00s)
+    --- PASS: TestSciddirIntroCodec/decode_rejects_wrong_length (0.00s)
+    --- PASS: TestSciddirIntroCodec/decode_rejects_pubkey_form (0.00s)
+    --- PASS: TestSciddirIntroCodec/decode_rejects_direction (0.00s)
+    --- PASS: TestSciddirIntroCodec/encode_rejects_direction (0.00s)
+=== CONT  TestGossipV2CompulsoryFields/channel_update_2
+=== RUN   TestGossipV2CompulsoryFields/channel_update_2/without_2
+=== PAUSE TestGossipV2CompulsoryFields/channel_update_2/without_2
+=== RUN   TestGossipV2CompulsoryFields/channel_update_2/without_4
+=== PAUSE TestGossipV2CompulsoryFields/channel_update_2/without_4
+=== RUN   TestGossipV2CompulsoryFields/channel_update_2/without_240
+=== PAUSE TestGossipV2CompulsoryFields/channel_update_2/without_240
+=== CONT  TestAnnouncementSigPairRejectsOverflow/bitcoin_sig_overflows
+--- PASS: TestAnnouncementSigPairRejectsOverflow (0.00s)
+    --- PASS: TestAnnouncementSigPairRejectsOverflow/node_sig_overflows (0.00s)
+    --- PASS: TestAnnouncementSigPairRejectsOverflow/bitcoin_sig_overflows (0.00s)
+=== CONT  TestValidateUpdate/defined_feature_bit_set,_can_include
+=== CONT  TestGossipV2CompulsoryFields/announcement_signatures_2
+=== RUN   TestGossipV2CompulsoryFields/announcement_signatures_2/without_0
+=== PAUSE TestGossipV2CompulsoryFields/announcement_signatures_2/without_0
+=== RUN   TestGossipV2CompulsoryFields/announcement_signatures_2/without_2
+=== PAUSE TestGossipV2CompulsoryFields/announcement_signatures_2/without_2
+=== RUN   TestGossipV2CompulsoryFields/announcement_signatures_2/without_4
+=== PAUSE TestGossipV2CompulsoryFields/announcement_signatures_2/without_4
+=== RUN   TestGossipV2CompulsoryFields/announcement_signatures_2/without_6
+=== PAUSE TestGossipV2CompulsoryFields/announcement_signatures_2/without_6
+=== CONT  TestGossipV2CompulsoryFields/node_announcement_2
+=== NAME  TestOnionMessageWireSizeMatchesEncode
+    onion_message_test.go:22: [rapid] OK, passed 100 tests (32.699339ms)
+--- PASS: TestOnionMessageWireSizeMatchesEncode (0.09s)
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2/without_4
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2/without_4
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2/without_6
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2/without_6
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2/without_8
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2/without_8
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2/without_10
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2/without_10
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2/without_18
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2/without_18
+=== RUN   TestGossipV2CompulsoryFields/channel_announcement_2/without_240
+=== PAUSE TestGossipV2CompulsoryFields/channel_announcement_2/without_240
+=== CONT  TestValidateUpdate/can_unset_unknown_feature
+=== CONT  TestValidateUpdate/above_allowed_maximum
+=== CONT  TestValidateUpdate/at_allowed_maximum
+=== CONT  TestValidateUpdate/known_feature_missing
+=== CONT  TestValidateUpdate/can_set_unknown_feature
+=== CONT  TestValidateUpdate/defined_feature_bit_not_already_set
+--- PASS: TestValidateUpdate (0.00s)
+    --- PASS: TestValidateUpdate/defined_feature_bit_set,_can_include (0.00s)
+    --- PASS: TestValidateUpdate/can_unset_unknown_feature (0.00s)
+    --- PASS: TestValidateUpdate/above_allowed_maximum (0.00s)
+    --- PASS: TestValidateUpdate/at_allowed_maximum (0.00s)
+    --- PASS: TestValidateUpdate/known_feature_missing (0.00s)
+    --- PASS: TestValidateUpdate/can_set_unknown_feature (0.00s)
+    --- PASS: TestValidateUpdate/defined_feature_bit_not_already_set (0.00s)
+=== CONT  TestLocalNoncesDataDecodeFailuresValue/partial_entry_(1_byte_value)
+=== CONT  TestLocalNoncesDataDecodeFailuresValue/empty_value
+=== CONT  TestLocalNoncesDataDecodeFailuresValue/duplicate_txid
+=== CONT  TestLocalNoncesDataDecodeFailuresValue/one_complete_entry
+=== CONT  TestLocalNoncesDataDecodeFailuresValue/malformed_nonce
+=== CONT  TestLocalNoncesDataDecodeFailuresValue/partial_entry_(99_bytes)
+--- PASS: TestLocalNoncesDataDecodeFailuresValue (0.00s)
+    --- PASS: TestLocalNoncesDataDecodeFailuresValue/partial_entry_(1_byte_value) (0.00s)
+    --- PASS: TestLocalNoncesDataDecodeFailuresValue/empty_value (0.00s)
+    --- PASS: TestLocalNoncesDataDecodeFailuresValue/duplicate_txid (0.00s)
+    --- PASS: TestLocalNoncesDataDecodeFailuresValue/one_complete_entry (0.00s)
+    --- PASS: TestLocalNoncesDataDecodeFailuresValue/malformed_nonce (0.00s)
+    --- PASS: TestLocalNoncesDataDecodeFailuresValue/partial_entry_(99_bytes) (0.00s)
+=== CONT  TestGossipV2ExplicitDefaults/update/all_absent
+=== CONT  TestDNSAddrsWireFormat/single_entry
+=== CONT  TestGossipV2ExplicitDefaults/update/disable_flags
+=== CONT  TestGossipV2ExplicitDefaults/announcement/chain_hash
+=== CONT  TestGossipV2ExplicitDefaults/announcement/all_absent
+=== CONT  TestGossipV2ExplicitDefaults/update/fee_proportional
+=== CONT  TestGossipV2ExplicitDefaults/update/fee_base_msat
+=== CONT  TestGossipV2ExplicitDefaults/update/htlc_minimum_msat
+=== CONT  TestGossipV2ExplicitDefaults/update/cltv_expiry_delta
+=== CONT  TestDNSAddrsWireFormat/hostname_length_overruns_the_value
+=== CONT  TestGossipV2ExplicitDefaults/update/chain_hash
+--- PASS: TestGossipV2ExplicitDefaults (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/all_absent (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/disable_flags (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/announcement/chain_hash (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/announcement/all_absent (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/fee_proportional (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/fee_base_msat (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/htlc_minimum_msat (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/cltv_expiry_delta (0.00s)
+    --- PASS: TestGossipV2ExplicitDefaults/update/chain_hash (0.00s)
+=== CONT  TestDNSAddrsWireFormat/zero_port_round-trips
+=== CONT  TestDNSAddrsWireFormat/entry_shorter_than_its_overhead
+=== CONT  TestDNSAddrsWireFormat/two_entries
+--- PASS: TestDNSAddrsWireFormat (0.00s)
+    --- PASS: TestDNSAddrsWireFormat/single_entry (0.00s)
+    --- PASS: TestDNSAddrsWireFormat/hostname_length_overruns_the_value (0.00s)
+    --- PASS: TestDNSAddrsWireFormat/zero_port_round-trips (0.00s)
+    --- PASS: TestDNSAddrsWireFormat/entry_shorter_than_its_overhead (0.00s)
+    --- PASS: TestDNSAddrsWireFormat/two_entries (0.00s)
+=== CONT  TestChanUpdate2FeeEncoding/16/zero
+=== CONT  TestChanUpdate2FeeEncoding/22/oversized
+=== CONT  TestChanUpdate2FeeEncoding/22/leading_zero
+=== CONT  TestChanUpdate2FeeEncoding/22/non-minimal_zero
+=== CONT  TestChanUpdate2FeeEncoding/22/four_bytes
+=== CONT  TestChanUpdate2FeeEncoding/22/three_bytes
+=== CONT  TestChanUpdate2FeeEncoding/22/two_bytes
+=== CONT  TestChanUpdate2FeeEncoding/22/one_byte
+=== CONT  TestChanUpdate2FeeEncoding/22/zero
+=== CONT  TestChanUpdate2FeeEncoding/20/oversized
+=== CONT  TestChanUpdate2FeeEncoding/20/leading_zero
+=== CONT  TestChanUpdate2FeeEncoding/20/non-minimal_zero
+=== CONT  TestChanUpdate2FeeEncoding/20/four_bytes
+=== CONT  TestChanUpdate2FeeEncoding/20/three_bytes
+=== CONT  TestChanUpdate2FeeEncoding/20/two_bytes
+=== CONT  TestChanUpdate2FeeEncoding/20/one_byte
+=== CONT  TestChanUpdate2FeeEncoding/20/zero
+=== CONT  TestChanUpdate2FeeEncoding/18/oversized
+=== CONT  TestChanUpdate2FeeEncoding/18/leading_zero
+=== CONT  TestChanUpdate2FeeEncoding/18/non-minimal_zero
+=== CONT  TestChanUpdate2FeeEncoding/18/four_bytes
+=== CONT  TestChanUpdate2FeeEncoding/18/three_bytes
+=== CONT  TestChanUpdate2FeeEncoding/18/two_bytes
+=== CONT  TestChanUpdate2FeeEncoding/18/one_byte
+=== CONT  TestChanUpdate2FeeEncoding/18/zero
+=== CONT  TestChanUpdate2FeeEncoding/16/oversized
+=== CONT  TestChanUpdate2FeeEncoding/16/leading_zero
+=== CONT  TestChanUpdate2FeeEncoding/16/non-minimal_zero
+=== CONT  TestChanUpdate2FeeEncoding/16/four_bytes
+=== CONT  TestChanUpdate2FeeEncoding/16/three_bytes
+=== CONT  TestChanUpdate2FeeEncoding/16/two_bytes
+=== CONT  TestChanUpdate2FeeEncoding/16/one_byte
+--- PASS: TestChanUpdate2FeeEncoding (0.01s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/oversized (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/leading_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/non-minimal_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/four_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/three_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/two_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/one_byte (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/22/zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/oversized (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/leading_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/non-minimal_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/four_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/three_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/two_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/one_byte (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/20/zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/oversized (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/leading_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/non-minimal_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/four_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/three_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/two_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/one_byte (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/18/zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/oversized (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/leading_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/non-minimal_zero (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/four_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/three_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/two_bytes (0.00s)
+    --- PASS: TestChanUpdate2FeeEncoding/16/one_byte (0.00s)
+=== CONT  TestToSphinxRejects/sciddir_intro
+=== CONT  TestToSphinxRejects/nil_blinded_hop
+=== CONT  TestToSphinxRejects/nil_blinding_point
+=== CONT  TestToSphinxRejects/nil_intro_pubkey
+=== CONT  TestToSphinxRejects/nil_intro
+--- PASS: TestToSphinxRejects (0.00s)
+    --- PASS: TestToSphinxRejects/sciddir_intro (0.00s)
+    --- PASS: TestToSphinxRejects/nil_blinded_hop (0.00s)
+    --- PASS: TestToSphinxRejects/nil_blinding_point (0.00s)
+    --- PASS: TestToSphinxRejects/nil_intro_pubkey (0.00s)
+    --- PASS: TestToSphinxRejects/nil_intro (0.00s)
+=== CONT  TestEncodeBlindedPathsRejects/nil_intro
+=== CONT  TestDecodeBlindedPathsRejects/invalid_discriminator_0x04
+=== CONT  TestEncodeBlindedPathsRejects/oversize_encrypted_data
+=== CONT  TestEncodeBlindedPathsRejects/hop_overflow
+=== CONT  TestEncodeBlindedPathsRejects/zero_hops
+=== CONT  TestEncodeBlindedPathsRejects/nil_blinding_point
+=== CONT  TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0xff
+=== CONT  TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0x02
+=== CONT  TestEncodeBlindedPathsRejects/nil_pubkey_in_PubkeyIntro
+--- PASS: TestEncodeBlindedPathsRejects (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/nil_intro (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/oversize_encrypted_data (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/hop_overflow (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/zero_hops (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/nil_blinding_point (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0xff (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/invalid_sciddir_direction_0x02 (0.00s)
+    --- PASS: TestEncodeBlindedPathsRejects/nil_pubkey_in_PubkeyIntro (0.00s)
+=== CONT  TestBlindedPathRoundTrip/single_pubkey_path
+=== CONT  TestDecodeBlindedPathsRejects/short_blinding_point
+=== CONT  TestDecodeBlindedPathsRejects/short_intro_pubkey
+=== CONT  TestDecodeBlindedPathsRejects/enclen_alloc_overflow
+=== CONT  TestDecodeBlindedPathsRejects/hop_alloc_overflow
+=== CONT  TestDecodeBlindedPathsRejects/invalid_discriminator_0xff
+=== CONT  TestDecodeBlindedPathsRejects/invalid_discriminator_0x05
+--- PASS: TestDecodeBlindedPathsRejects (0.01s)
+    --- PASS: TestDecodeBlindedPathsRejects/invalid_discriminator_0x04 (0.00s)
+    --- PASS: TestDecodeBlindedPathsRejects/short_blinding_point (0.00s)
+    --- PASS: TestDecodeBlindedPathsRejects/short_intro_pubkey (0.00s)
+    --- PASS: TestDecodeBlindedPathsRejects/enclen_alloc_overflow (0.00s)
+    --- PASS: TestDecodeBlindedPathsRejects/hop_alloc_overflow (0.00s)
+    --- PASS: TestDecodeBlindedPathsRejects/invalid_discriminator_0xff (0.00s)
+    --- PASS: TestDecodeBlindedPathsRejects/invalid_discriminator_0x05 (0.00s)
+=== CONT  TestTypedFee/positive
+=== CONT  TestBlindedPathRoundTrip/mixed_multi-path
+=== CONT  TestBlindedPathRoundTrip/single_sciddir_path
+--- PASS: TestBlindedPathRoundTrip (0.01s)
+    --- PASS: TestBlindedPathRoundTrip/single_pubkey_path (0.00s)
+    --- PASS: TestBlindedPathRoundTrip/mixed_multi-path (0.00s)
+    --- PASS: TestBlindedPathRoundTrip/single_sciddir_path (0.00s)
+=== CONT  TestBlockHeightTimestamp/IsZero
+=== CONT  TestTypedFee/negative
+--- PASS: TestTypedFee (0.00s)
+    --- PASS: TestTypedFee/positive (0.00s)
+    --- PASS: TestTypedFee/negative (0.00s)
+=== CONT  TestUnixTimestamp/IsZero
+=== CONT  TestBlockHeightTimestamp/Cmp_wrong_type
+=== CONT  TestBlockHeightTimestamp/Cmp
+--- PASS: TestBlockHeightTimestamp (0.00s)
+    --- PASS: TestBlockHeightTimestamp/IsZero (0.00s)
+    --- PASS: TestBlockHeightTimestamp/Cmp_wrong_type (0.00s)
+    --- PASS: TestBlockHeightTimestamp/Cmp (0.00s)
+=== CONT  TestReplyChannelRangeDecode/plain_encoding
+=== CONT  TestReplyChannelRangeEncode/scids_only,_sorted
+=== CONT  TestReplyChannelRangeDecode/unsupported_encoding
+=== CONT  TestReplyChannelRangeDecode/plain_encoding_including_timestamps
+=== CONT  TestReplyChannelRangeDecode/zlib_encoding
+--- PASS: TestReplyChannelRangeDecode (0.00s)
+    --- PASS: TestReplyChannelRangeDecode/plain_encoding (0.00s)
+    --- PASS: TestReplyChannelRangeDecode/unsupported_encoding (0.00s)
+    --- PASS: TestReplyChannelRangeDecode/plain_encoding_including_timestamps (0.00s)
+    --- PASS: TestReplyChannelRangeDecode/zlib_encoding (0.00s)
+=== CONT  TestChannelRangeLastBlockHeight/empty_at_genesis
+=== CONT  TestReplyChannelRangeEncode/duplicate_scids
+=== CONT  TestReplyChannelRangeEncode/scid_and_timestamp_count_does_not_match
+=== CONT  TestReplyChannelRangeEncode/scids_and_timestamps,_unsorted
+=== CONT  TestReplyChannelRangeEncode/scids_and_timestamps,_sorted
+=== CONT  TestReplyChannelRangeEncode/scids_only,_unsorted
+--- PASS: TestReplyChannelRangeEncode (0.00s)
+    --- PASS: TestReplyChannelRangeEncode/scids_only,_sorted (0.00s)
+    --- PASS: TestReplyChannelRangeEncode/duplicate_scids (0.00s)
+    --- PASS: TestReplyChannelRangeEncode/scid_and_timestamp_count_does_not_match (0.00s)
+    --- PASS: TestReplyChannelRangeEncode/scids_and_timestamps,_unsorted (0.00s)
+    --- PASS: TestReplyChannelRangeEncode/scids_and_timestamps,_sorted (0.00s)
+    --- PASS: TestReplyChannelRangeEncode/scids_only,_unsorted (0.00s)
+=== CONT  TestQueryShortChanIDsRejectsCorruptZlib/truncated_header
+=== CONT  TestChannelRangeLastBlockHeight/overflow
+=== CONT  TestChannelRangeLastBlockHeight/multiple_blocks
+=== CONT  TestChannelRangeLastBlockHeight/single_block
+=== CONT  TestChannelRangeLastBlockHeight/empty_after_genesis
+--- PASS: TestChannelRangeLastBlockHeight (0.00s)
+    --- PASS: TestChannelRangeLastBlockHeight/empty_at_genesis (0.00s)
+    --- PASS: TestChannelRangeLastBlockHeight/overflow (0.00s)
+    --- PASS: TestChannelRangeLastBlockHeight/multiple_blocks (0.00s)
+    --- PASS: TestChannelRangeLastBlockHeight/single_block (0.00s)
+    --- PASS: TestChannelRangeLastBlockHeight/empty_after_genesis (0.00s)
+=== CONT  TestQueryShortChanIDsRejectsCorruptZlib/corrupt_checksum
+=== CONT  TestQueryShortChanIDsRejectsCorruptZlib/truncated_checksum
+--- PASS: TestQueryShortChanIDsRejectsCorruptZlib (0.00s)
+    --- PASS: TestQueryShortChanIDsRejectsCorruptZlib/truncated_header (0.00s)
+    --- PASS: TestQueryShortChanIDsRejectsCorruptZlib/corrupt_checksum (0.00s)
+    --- PASS: TestQueryShortChanIDsRejectsCorruptZlib/truncated_checksum (0.00s)
+=== CONT  TestUnixTimestamp/Cmp_wrong_type
+=== CONT  TestUnixTimestamp/Cmp
+--- PASS: TestUnixTimestamp (0.00s)
+    --- PASS: TestUnixTimestamp/IsZero (0.00s)
+    --- PASS: TestUnixTimestamp/Cmp_wrong_type (0.00s)
+    --- PASS: TestUnixTimestamp/Cmp (0.00s)
+=== CONT  TestQueryChannelRange/without_timestamps_query_option
+=== CONT  TestQueryChannelRange/with_timestamps_query_option
+--- PASS: TestQueryChannelRange (0.00s)
+    --- PASS: TestQueryChannelRange/without_timestamps_query_option (0.00s)
+    --- PASS: TestQueryChannelRange/with_timestamps_query_option (0.00s)
+=== CONT  TestPureTLVMessage/Encode_and_Decode_of_MsgV1
+=== CONT  TestPureTLVMessage/Encode_MsgV2_and_decode_via_MsgV1
+=== CONT  TestPureTLVMessage/Encode_and_Decode_of_MsgV2
+--- PASS: TestPureTLVMessage (0.00s)
+    --- PASS: TestPureTLVMessage/Encode_and_Decode_of_MsgV1 (0.00s)
+    --- PASS: TestPureTLVMessage/Encode_MsgV2_and_decode_via_MsgV1 (0.00s)
+    --- PASS: TestPureTLVMessage/Encode_and_Decode_of_MsgV2 (0.00s)
+=== CONT  TestFinalHopTLVValidate/type_0_rejected
+=== CONT  TestFinalHopTLVValidate/type_255_accepted
+=== CONT  TestFinalHopTLVValidate/type_65_accepted
+=== CONT  TestFinalHopTLVValidate/type_64_accepted
+=== CONT  TestFinalHopTLVValidate/type_63_rejected
+=== CONT  TestFinalHopTLVValidate/type_2_rejected
+--- PASS: TestFinalHopTLVValidate (0.00s)
+    --- PASS: TestFinalHopTLVValidate/type_0_rejected (0.00s)
+    --- PASS: TestFinalHopTLVValidate/type_255_accepted (0.00s)
+    --- PASS: TestFinalHopTLVValidate/type_65_accepted (0.00s)
+    --- PASS: TestFinalHopTLVValidate/type_64_accepted (0.00s)
+    --- PASS: TestFinalHopTLVValidate/type_63_rejected (0.00s)
+    --- PASS: TestFinalHopTLVValidate/type_2_rejected (0.00s)
+=== CONT  TestOnionMessagePayloadRoundTrip/only_reply_path
+=== CONT  TestOnionMessagePayloadRoundTrip/unknown_even_type_below_range_rejected
+=== CONT  TestOnionMessagePayloadRoundTrip/unknown_even_final_hop_type_rejected
+=== CONT  TestOnionMessagePayloadRoundTrip/odd_unknown_zero-length_final_hop_TLV
+=== CONT  TestOnionMessagePayloadRoundTrip/odd_unknown_final_hop_TLV
+=== CONT  TestOnionMessagePayloadRoundTrip/all_fields_populated
+=== CONT  TestOnionMessagePayloadRoundTrip/multiple_final_hop_payloads_rejected
+=== CONT  TestOnionMessagePayloadRoundTrip/final_hop_TLVs
+=== CONT  TestOnionMessagePayloadRoundTrip/single_hop_reply_path
+=== CONT  TestOnionMessagePayloadRoundTrip/reply_path_and_encrypted_data
+=== CONT  TestOnionMessagePayloadRoundTrip/only_encrypted_data
+=== CONT  TestOnionMessagePayloadRoundTrip/sciddir_intro_reply_path
+=== RUN   TestGossipV2CompulsoryFields/node_announcement_2/without_0
+=== PAUSE TestGossipV2CompulsoryFields/node_announcement_2/without_0
+=== RUN   TestGossipV2CompulsoryFields/node_announcement_2/without_2
+=== PAUSE TestGossipV2CompulsoryFields/node_announcement_2/without_2
+=== RUN   TestGossipV2CompulsoryFields/node_announcement_2/without_4
+=== PAUSE TestGossipV2CompulsoryFields/node_announcement_2/without_4
+=== RUN   TestGossipV2CompulsoryFields/node_announcement_2/without_240
+=== PAUSE TestGossipV2CompulsoryFields/node_announcement_2/without_240
+=== CONT  TestNodeAnn2AddrDecodeTruncated/ipv4/short_address
+=== CONT  TestNodeAnn2AddrDecodeTruncated/tor_v3/address_boundary
+=== CONT  TestNodeAnn2AddrDecodeTruncated/tor_v3/short_port
+=== CONT  TestNodeAnn2AddrDecodeTruncated/tor_v3/short_address
+=== CONT  TestNodeAnn2AddrDecodeTruncated/ipv6/address_boundary
+=== CONT  TestNodeAnn2AddrDecodeTruncated/ipv6/short_port
+=== CONT  TestNodeAnn2AddrDecodeTruncated/ipv6/short_address
+=== CONT  TestNodeAnn2AddrDecodeTruncated/ipv4/address_boundary
+=== CONT  TestNodeAnn2AddrDecodeTruncated/ipv4/short_port
+--- PASS: TestNodeAnn2AddrDecodeTruncated (0.06s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/ipv4/short_address (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/tor_v3/address_boundary (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/tor_v3/short_port (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/tor_v3/short_address (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/ipv6/address_boundary (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/ipv6/short_port (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/ipv6/short_address (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/ipv4/address_boundary (0.00s)
+    --- PASS: TestNodeAnn2AddrDecodeTruncated/ipv4/short_port (0.00s)
+=== CONT  TestEncodeDecodeTlv/InvalidRealm
+=== CONT  TestEncodeDecodeTlv/InvalidOnionKey
+=== CONT  TestNodeAlias2BoatText/Cc_control
+=== CONT  TestEncodeDecodeTlv/InvalidBlinding
+=== CONT  TestEncodeDecodeTlv/InvalidOnionPayload
+=== CONT  TestEncodeDecodeTlv/FinalIncorrectHtlcAmount
+=== CONT  TestEncodeDecodeTlv/FinalIncorrectCltvExpiry
+=== CONT  TestEncodeDecodeTlv/ChannelDisabled
+--- PASS: TestOnionMessagePayloadRoundTrip (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/only_reply_path (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/unknown_even_type_below_range_rejected (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/unknown_even_final_hop_type_rejected (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/odd_unknown_zero-length_final_hop_TLV (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/odd_unknown_final_hop_TLV (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/all_fields_populated (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/multiple_final_hop_payloads_rejected (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/final_hop_TLVs (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/single_hop_reply_path (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/reply_path_and_encrypted_data (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/only_encrypted_data (0.00s)
+    --- PASS: TestOnionMessagePayloadRoundTrip/sciddir_intro_reply_path (0.06s)
+=== CONT  TestEncodeDecodeTlv/ExpiryTooSoon
+=== CONT  TestEncodeDecodeTlv/IncorrectCltvExpiry
+=== CONT  TestEncodeDecodeTlv/FeeInsufficient
+=== CONT  TestEncodeDecodeTlv/AmountBelowMinimum
+=== CONT  TestEncodeDecodeTlv/TemporaryChannelFailure#01
+=== CONT  TestEncodeDecodeTlv/TemporaryChannelFailure
+=== CONT  TestNodeAnn2AddressPortRange/ipv4
+=== CONT  TestNodeAlias2BoatText/combining_mark
+=== CONT  TestNodeAlias2BoatText/emoji
+=== CONT  TestNodeAlias2BoatText/Japanese
+=== CONT  TestNodeAlias2BoatText/malformed_UTF-8
+=== CONT  TestNodeAlias2BoatText/embedded_NUL
+=== CONT  TestNodeAlias2BoatText/Zp_paragraph_separator
+=== CONT  TestNodeAlias2BoatText/Zl_line_separator
+=== CONT  TestNodeAlias2BoatText/Cf_format
+=== CONT  TestNodeAlias2BoatText/Co_private_use
+=== CONT  TestNodeAnn2AddressPortRange/tor_v3
+--- PASS: TestNodeAlias2BoatText (0.00s)
+    --- PASS: TestNodeAlias2BoatText/Cc_control (0.00s)
+    --- PASS: TestNodeAlias2BoatText/combining_mark (0.00s)
+    --- PASS: TestNodeAlias2BoatText/emoji (0.00s)
+    --- PASS: TestNodeAlias2BoatText/Japanese (0.00s)
+    --- PASS: TestNodeAlias2BoatText/malformed_UTF-8 (0.00s)
+    --- PASS: TestNodeAlias2BoatText/embedded_NUL (0.00s)
+    --- PASS: TestNodeAlias2BoatText/Zl_line_separator (0.00s)
+    --- PASS: TestNodeAlias2BoatText/Zp_paragraph_separator (0.00s)
+    --- PASS: TestNodeAlias2BoatText/Cf_format (0.00s)
+    --- PASS: TestNodeAlias2BoatText/Co_private_use (0.00s)
+=== CONT  TestNodeAnn2AddressPortRange/ipv6
+=== CONT  TestGossipV2CompulsoryFields/channel_update_2/without_2
+--- PASS: TestNodeAnn2AddressPortRange (0.00s)
+    --- PASS: TestNodeAnn2AddressPortRange/ipv4 (0.00s)
+    --- PASS: TestNodeAnn2AddressPortRange/tor_v3 (0.00s)
+    --- PASS: TestNodeAnn2AddressPortRange/ipv6 (0.00s)
+=== CONT  TestGossipV2CompulsoryFields/channel_update_2/without_240
+=== CONT  TestGossipV2CompulsoryFields/channel_update_2/without_4
+=== CONT  TestEncodeDecodeTlv/InvalidOnionHmac
+=== CONT  TestEncodeDecodeTlv/IncorrectOrUnknownPaymentDetails
+=== CONT  TestEncodeDecodeTlv/InvalidOnionVersion
+=== CONT  TestEncodeDecodeTlv/MPPTimeout
+=== CONT  TestEncodeDecodeTlv/FinalExpiryTooSoon
+=== CONT  TestEncodeDecodeTlv/IncorrectPaymentAmount
+=== CONT  TestEncodeDecodeTlv/UnknownNextPeer
+=== CONT  TestEncodeDecodeTlv/RequiredChannelFeatureMissing
+=== CONT  TestEncodeDecodeTlv/PermanentChannelFailure
+=== CONT  TestEncodeDecodeTlv/RequiredNodeFeatureMissing
+=== CONT  TestEncodeDecodeTlv/PermanentNodeFailure
+=== CONT  TestEncodeDecodeTlv/TemporaryNodeFailure
+=== CONT  TestGossipV2CompulsoryFields/announcement_signatures_2/without_0
+--- PASS: TestEncodeDecodeTlv (0.00s)
+    --- PASS: TestEncodeDecodeTlv/InvalidRealm (0.00s)
+    --- PASS: TestEncodeDecodeTlv/InvalidOnionKey (0.00s)
+    --- PASS: TestEncodeDecodeTlv/InvalidBlinding (0.00s)
+    --- PASS: TestEncodeDecodeTlv/InvalidOnionPayload (0.00s)
+    --- PASS: TestEncodeDecodeTlv/FinalIncorrectHtlcAmount (0.00s)
+    --- PASS: TestEncodeDecodeTlv/FinalIncorrectCltvExpiry (0.00s)
+    --- PASS: TestEncodeDecodeTlv/ExpiryTooSoon (0.00s)
+    --- PASS: TestEncodeDecodeTlv/IncorrectCltvExpiry (0.00s)
+    --- PASS: TestEncodeDecodeTlv/FeeInsufficient (0.00s)
+    --- PASS: TestEncodeDecodeTlv/ChannelDisabled (0.00s)
+    --- PASS: TestEncodeDecodeTlv/AmountBelowMinimum (0.00s)
+    --- PASS: TestEncodeDecodeTlv/TemporaryChannelFailure#01 (0.00s)
+    --- PASS: TestEncodeDecodeTlv/TemporaryChannelFailure (0.00s)
+    --- PASS: TestEncodeDecodeTlv/InvalidOnionHmac (0.00s)
+    --- PASS: TestEncodeDecodeTlv/IncorrectOrUnknownPaymentDetails (0.00s)
+    --- PASS: TestEncodeDecodeTlv/InvalidOnionVersion (0.00s)
+    --- PASS: TestEncodeDecodeTlv/MPPTimeout (0.00s)
+    --- PASS: TestEncodeDecodeTlv/FinalExpiryTooSoon (0.00s)
+    --- PASS: TestEncodeDecodeTlv/IncorrectPaymentAmount (0.00s)
+    --- PASS: TestEncodeDecodeTlv/UnknownNextPeer (0.00s)
+    --- PASS: TestEncodeDecodeTlv/RequiredChannelFeatureMissing (0.00s)
+    --- PASS: TestEncodeDecodeTlv/PermanentChannelFailure (0.00s)
+    --- PASS: TestEncodeDecodeTlv/RequiredNodeFeatureMissing (0.00s)
+    --- PASS: TestEncodeDecodeTlv/PermanentNodeFailure (0.00s)
+    --- PASS: TestEncodeDecodeTlv/TemporaryNodeFailure (0.00s)
+=== CONT  TestGossipV2CompulsoryFields/announcement_signatures_2/without_6
+=== CONT  TestGossipV2CompulsoryFields/announcement_signatures_2/without_4
+=== CONT  TestGossipV2CompulsoryFields/announcement_signatures_2/without_2
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2/without_4
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2/without_18
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2/without_240
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2/without_8
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2/without_10
+=== CONT  TestGossipV2CompulsoryFields/channel_announcement_2/without_6
+=== CONT  TestGossipV2CompulsoryFields/node_announcement_2/without_0
+=== CONT  TestGossipV2CompulsoryFields/node_announcement_2/without_240
+=== CONT  TestGossipV2CompulsoryFields/node_announcement_2/without_4
+=== CONT  TestGossipV2CompulsoryFields/node_announcement_2/without_2
+--- PASS: TestGossipV2CompulsoryFields (0.00s)
+    --- PASS: TestGossipV2CompulsoryFields/channel_update_2 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_update_2/without_2 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_update_2/without_240 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_update_2/without_4 (0.00s)
+    --- PASS: TestGossipV2CompulsoryFields/announcement_signatures_2 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/announcement_signatures_2/without_0 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/announcement_signatures_2/without_6 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/announcement_signatures_2/without_4 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/announcement_signatures_2/without_2 (0.00s)
+    --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2/without_4 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2/without_18 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2/without_240 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2/without_8 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2/without_10 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/channel_announcement_2/without_6 (0.00s)
+    --- PASS: TestGossipV2CompulsoryFields/node_announcement_2 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/node_announcement_2/without_0 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/node_announcement_2/without_240 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/node_announcement_2/without_4 (0.00s)
+        --- PASS: TestGossipV2CompulsoryFields/node_announcement_2/without_2 (0.00s)
+--- PASS: TestQueryShortChanIDsDecodeLimit (0.86s)
+=== NAME  TestAetherWireProtocol/Ping
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (2.11915075s)
+=== RUN   TestAetherWireProtocol/Pong
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (3.992989ms)
+=== RUN   TestAetherWireProtocol/MsgOpenChannel
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (273.847569ms)
+=== RUN   TestAetherWireProtocol/MsgAcceptChannel
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (298.403172ms)
+=== RUN   TestAetherWireProtocol/MsgFundingCreated
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (13.933661ms)
+=== RUN   TestAetherWireProtocol/MsgFundingSigned
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (14.482353ms)
+=== RUN   TestAetherWireProtocol/ChannelReady
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (157.680299ms)
+=== RUN   TestAetherWireProtocol/Shutdown
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (18.392549ms)
+=== RUN   TestAetherWireProtocol/ClosingSigned
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (5.238878ms)
+=== RUN   TestAetherWireProtocol/ClosingComplete
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (89.183695ms)
+=== RUN   TestAetherWireProtocol/ClosingSig
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (5.619469ms)
+=== RUN   TestAetherWireProtocol/DynPropose
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (6.114351ms)
+=== RUN   TestAetherWireProtocol/DynAck
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (89.718447ms)
+=== RUN   TestAetherWireProtocol/DynReject
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (7.229454ms)
+=== RUN   TestAetherWireProtocol/DynCommit
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (16.368883ms)
+=== RUN   TestAetherWireProtocol/UpdateAddHTLC
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (159.383424ms)
+=== RUN   TestAetherWireProtocol/UpdateFulfillHTLC
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (15.060661ms)
+=== RUN   TestAetherWireProtocol/UpdateFailHTLC
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (13.019679ms)
+=== RUN   TestAetherWireProtocol/CommitSig
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (101.852037ms)
+=== RUN   TestAetherWireProtocol/RevokeAndAck
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (191.268892ms)
+=== RUN   TestAetherWireProtocol/UpdateFee
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (5.974301ms)
+=== RUN   TestAetherWireProtocol/UpdateFailMalformedHTLC
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (5.132539ms)
+=== RUN   TestAetherWireProtocol/ChannelReestablish
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (103.765929ms)
+=== RUN   TestAetherWireProtocol/ChannelAnnouncement
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (179.56816ms)
+=== RUN   TestAetherWireProtocol/NodeAnnouncement1
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (96.808262ms)
+=== RUN   TestAetherWireProtocol/ChannelUpdate
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (12.021432ms)
+=== RUN   TestAetherWireProtocol/AnnounceSignatures
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (75.156093ms)
+=== RUN   TestAetherWireProtocol/MsgAnnounceSignatures2
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (37.081362ms)
+=== RUN   TestAetherWireProtocol/QueryShortChanIDs
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (271.569872ms)
+=== RUN   TestAetherWireProtocol/ReplyShortChanIDsEnd
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (6.039048ms)
+=== RUN   TestAetherWireProtocol/QueryChannelRange
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (8.06686ms)
+=== RUN   TestAetherWireProtocol/ReplyChannelRange
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (178.08074ms)
+=== RUN   TestAetherWireProtocol/GossipTimestampRange
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (4.988102ms)
+=== RUN   TestAetherWireProtocol/ChannelAnnouncement2
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (98.613149ms)
+=== RUN   TestAetherWireProtocol/NodeAnnouncement2
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (24.067741ms)
+=== RUN   TestAetherWireProtocol/ChannelUpdate2
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (3.717457ms)
+=== RUN   TestAetherWireProtocol/OnionMessage
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (73.419549ms)
+=== RUN   TestAetherWireProtocol/KickoffSig
+    lnwire_test.go:203: [rapid] OK, passed 100 tests (6.441402ms)
+--- PASS: TestAetherWireProtocol (4.90s)
+    --- PASS: TestAetherWireProtocol/Warning (0.00s)
+    --- PASS: TestAetherWireProtocol/Stfu (0.01s)
+    --- PASS: TestAetherWireProtocol/Init (0.07s)
+    --- PASS: TestAetherWireProtocol/Error (0.01s)
+    --- PASS: TestAetherWireProtocol/Ping (2.12s)
+    --- PASS: TestAetherWireProtocol/Pong (0.00s)
+    --- PASS: TestAetherWireProtocol/MsgOpenChannel (0.27s)
+    --- PASS: TestAetherWireProtocol/MsgAcceptChannel (0.30s)
+    --- PASS: TestAetherWireProtocol/MsgFundingCreated (0.01s)
+    --- PASS: TestAetherWireProtocol/MsgFundingSigned (0.01s)
+    --- PASS: TestAetherWireProtocol/ChannelReady (0.16s)
+    --- PASS: TestAetherWireProtocol/Shutdown (0.02s)
+    --- PASS: TestAetherWireProtocol/ClosingSigned (0.01s)
+    --- PASS: TestAetherWireProtocol/ClosingComplete (0.09s)
+    --- PASS: TestAetherWireProtocol/ClosingSig (0.01s)
+    --- PASS: TestAetherWireProtocol/DynPropose (0.01s)
+    --- PASS: TestAetherWireProtocol/DynAck (0.09s)
+    --- PASS: TestAetherWireProtocol/DynReject (0.01s)
+    --- PASS: TestAetherWireProtocol/DynCommit (0.02s)
+    --- PASS: TestAetherWireProtocol/UpdateAddHTLC (0.16s)
+    --- PASS: TestAetherWireProtocol/UpdateFulfillHTLC (0.02s)
+    --- PASS: TestAetherWireProtocol/UpdateFailHTLC (0.01s)
+    --- PASS: TestAetherWireProtocol/CommitSig (0.10s)
+    --- PASS: TestAetherWireProtocol/RevokeAndAck (0.19s)
+    --- PASS: TestAetherWireProtocol/UpdateFee (0.01s)
+    --- PASS: TestAetherWireProtocol/UpdateFailMalformedHTLC (0.01s)
+    --- PASS: TestAetherWireProtocol/ChannelReestablish (0.10s)
+    --- PASS: TestAetherWireProtocol/ChannelAnnouncement (0.18s)
+    --- PASS: TestAetherWireProtocol/NodeAnnouncement1 (0.10s)
+    --- PASS: TestAetherWireProtocol/ChannelUpdate (0.01s)
+    --- PASS: TestAetherWireProtocol/AnnounceSignatures (0.08s)
+    --- PASS: TestAetherWireProtocol/MsgAnnounceSignatures2 (0.04s)
+    --- PASS: TestAetherWireProtocol/QueryShortChanIDs (0.27s)
+    --- PASS: TestAetherWireProtocol/ReplyShortChanIDsEnd (0.01s)
+    --- PASS: TestAetherWireProtocol/QueryChannelRange (0.01s)
+    --- PASS: TestAetherWireProtocol/ReplyChannelRange (0.18s)
+    --- PASS: TestAetherWireProtocol/GossipTimestampRange (0.01s)
+    --- PASS: TestAetherWireProtocol/ChannelAnnouncement2 (0.10s)
+    --- PASS: TestAetherWireProtocol/NodeAnnouncement2 (0.02s)
+    --- PASS: TestAetherWireProtocol/ChannelUpdate2 (0.00s)
+    --- PASS: TestAetherWireProtocol/OnionMessage (0.07s)
+    --- PASS: TestAetherWireProtocol/KickoffSig (0.01s)
+=== RUN   FuzzAcceptChannel
+--- PASS: FuzzAcceptChannel (0.00s)
+=== RUN   FuzzAnnounceSignatures
+--- PASS: FuzzAnnounceSignatures (0.00s)
+=== RUN   FuzzAnnounceSignatures2
+--- PASS: FuzzAnnounceSignatures2 (0.00s)
+=== RUN   FuzzChannelAnnouncement
+--- PASS: FuzzChannelAnnouncement (0.00s)
+=== RUN   FuzzChannelAnnouncement2
+--- PASS: FuzzChannelAnnouncement2 (0.00s)
+=== RUN   FuzzChannelReestablish
+--- PASS: FuzzChannelReestablish (0.00s)
+=== RUN   FuzzChannelUpdate
+--- PASS: FuzzChannelUpdate (0.00s)
+=== RUN   FuzzChannelUpdate2
+--- PASS: FuzzChannelUpdate2 (0.00s)
+=== RUN   FuzzClosingSigned
+--- PASS: FuzzClosingSigned (0.00s)
+=== RUN   FuzzCommitSig
+--- PASS: FuzzCommitSig (0.00s)
+=== RUN   FuzzError
+--- PASS: FuzzError (0.00s)
+=== RUN   FuzzWarning
+--- PASS: FuzzWarning (0.00s)
+=== RUN   FuzzStfu
+--- PASS: FuzzStfu (0.00s)
+=== RUN   FuzzFundingCreated
+--- PASS: FuzzFundingCreated (0.00s)
+=== RUN   FuzzChannelReady
+--- PASS: FuzzChannelReady (0.00s)
+=== RUN   FuzzFundingSigned
+--- PASS: FuzzFundingSigned (0.00s)
+=== RUN   FuzzGossipTimestampRange
+--- PASS: FuzzGossipTimestampRange (0.00s)
+=== RUN   FuzzInit
+--- PASS: FuzzInit (0.00s)
+=== RUN   FuzzNodeAnnouncement
+--- PASS: FuzzNodeAnnouncement (0.00s)
+=== RUN   FuzzNodeAnnouncement2
+--- PASS: FuzzNodeAnnouncement2 (0.00s)
+=== RUN   FuzzOpenChannel
+--- PASS: FuzzOpenChannel (0.00s)
+=== RUN   FuzzPing
+--- PASS: FuzzPing (0.00s)
+=== RUN   FuzzPong
+--- PASS: FuzzPong (0.00s)
+=== RUN   FuzzQueryChannelRange
+--- PASS: FuzzQueryChannelRange (0.00s)
+=== RUN   FuzzZlibQueryShortChanIDs
+--- PASS: FuzzZlibQueryShortChanIDs (0.00s)
+=== RUN   FuzzQueryShortChanIDs
+--- PASS: FuzzQueryShortChanIDs (0.00s)
+=== RUN   FuzzZlibReplyChannelRange
+--- PASS: FuzzZlibReplyChannelRange (0.00s)
+=== RUN   FuzzReplyChannelRange
+--- PASS: FuzzReplyChannelRange (0.00s)
+=== RUN   FuzzReplyShortChanIDsEnd
+--- PASS: FuzzReplyShortChanIDsEnd (0.00s)
+=== RUN   FuzzRevokeAndAck
+--- PASS: FuzzRevokeAndAck (0.00s)
+=== RUN   FuzzShutdown
+--- PASS: FuzzShutdown (0.00s)
+=== RUN   FuzzUpdateAddHTLC
+--- PASS: FuzzUpdateAddHTLC (0.00s)
+=== RUN   FuzzUpdateFailHTLC
+--- PASS: FuzzUpdateFailHTLC (0.00s)
+=== RUN   FuzzUpdateFailMalformedHTLC
+--- PASS: FuzzUpdateFailMalformedHTLC (0.00s)
+=== RUN   FuzzUpdateFee
+--- PASS: FuzzUpdateFee (0.00s)
+=== RUN   FuzzUpdateFulfillHTLC
+--- PASS: FuzzUpdateFulfillHTLC (0.00s)
+=== RUN   FuzzDynPropose
+--- PASS: FuzzDynPropose (0.00s)
+=== RUN   FuzzDynReject
+--- PASS: FuzzDynReject (0.00s)
+=== RUN   FuzzDynAck
+--- PASS: FuzzDynAck (0.00s)
+=== RUN   FuzzDynCommit
+--- PASS: FuzzDynCommit (0.00s)
+=== RUN   FuzzKickoffSig
+--- PASS: FuzzKickoffSig (0.00s)
+=== RUN   FuzzCustomMessage
+--- PASS: FuzzCustomMessage (0.00s)
+=== RUN   FuzzOnionMessage
+--- PASS: FuzzOnionMessage (0.00s)
+=== RUN   FuzzParseRawSignature
+--- PASS: FuzzParseRawSignature (0.00s)
+=== RUN   FuzzConvertFixedSignature
+--- PASS: FuzzConvertFixedSignature (0.00s)
+=== RUN   FuzzConvertFixedSchnorrSignature
+--- PASS: FuzzConvertFixedSchnorrSignature (0.00s)
+=== RUN   FuzzFailIncorrectDetails
+--- PASS: FuzzFailIncorrectDetails (0.00s)
+=== RUN   FuzzFailInvalidOnionVersion
+--- PASS: FuzzFailInvalidOnionVersion (0.00s)
+=== RUN   FuzzFailInvalidOnionHmac
+--- PASS: FuzzFailInvalidOnionHmac (0.00s)
+=== RUN   FuzzFailInvalidOnionKey
+--- PASS: FuzzFailInvalidOnionKey (0.00s)
+=== RUN   FuzzFailTemporaryChannelFailure
+--- PASS: FuzzFailTemporaryChannelFailure (0.00s)
+=== RUN   FuzzFailAmountBelowMinimum
+--- PASS: FuzzFailAmountBelowMinimum (0.00s)
+=== RUN   FuzzFailFeeInsufficient
+--- PASS: FuzzFailFeeInsufficient (0.00s)
+=== RUN   FuzzFailIncorrectCltvExpiry
+--- PASS: FuzzFailIncorrectCltvExpiry (0.00s)
+=== RUN   FuzzFailExpiryTooSoon
+--- PASS: FuzzFailExpiryTooSoon (0.00s)
+=== RUN   FuzzFailChannelDisabled
+--- PASS: FuzzFailChannelDisabled (0.00s)
+=== RUN   FuzzFailFinalIncorrectCltvExpiry
+--- PASS: FuzzFailFinalIncorrectCltvExpiry (0.00s)
+=== RUN   FuzzFailFinalIncorrectHtlcAmount
+--- PASS: FuzzFailFinalIncorrectHtlcAmount (0.00s)
+=== RUN   FuzzInvalidOnionPayload
+--- PASS: FuzzInvalidOnionPayload (0.00s)
+=== RUN   FuzzFailInvalidBlinding
+--- PASS: FuzzFailInvalidBlinding (0.00s)
+=== RUN   FuzzClosingSig
+--- PASS: FuzzClosingSig (0.00s)
+=== RUN   FuzzClosingComplete
+--- PASS: FuzzClosingComplete (0.00s)
+=== RUN   FuzzFee
+--- PASS: FuzzFee (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/lnwire	5.193s
+=== RUN   TestBakeFromRootKey
+--- PASS: TestBakeFromRootKey (0.50s)
+=== RUN   TestAddConstraints
+=== PAUSE TestAddConstraints
+=== RUN   TestTimeoutConstraint
+=== PAUSE TestTimeoutConstraint
+=== RUN   TestIpLockConstraint
+=== PAUSE TestIpLockConstraint
+=== RUN   TestIPLockBadIP
+=== PAUSE TestIPLockBadIP
+=== RUN   TestCustomConstraint
+=== PAUSE TestCustomConstraint
+=== RUN   TestNewService
+=== PAUSE TestNewService
+=== RUN   TestValidateMacaroon
+=== PAUSE TestValidateMacaroon
+=== RUN   TestListMacaroonIDs
+=== PAUSE TestListMacaroonIDs
+=== RUN   TestDeleteMacaroonID
+=== PAUSE TestDeleteMacaroonID
+=== RUN   TestCloneMacaroons
+=== PAUSE TestCloneMacaroons
+=== RUN   TestMacaroonVersionDecode
+=== PAUSE TestMacaroonVersionDecode
+=== RUN   TestStore
+=== PAUSE TestStore
+=== RUN   TestStoreGenerateNewRootKey
+--- PASS: TestStoreGenerateNewRootKey (0.60s)
+=== RUN   TestStoreSetRootKey
+--- PASS: TestStoreSetRootKey (0.58s)
+=== RUN   TestStoreChangePassword
+--- PASS: TestStoreChangePassword (1.10s)
+=== CONT  TestAddConstraints
+=== CONT  TestValidateMacaroon
+--- PASS: TestAddConstraints (0.00s)
+=== CONT  TestNewService
+=== CONT  TestCustomConstraint
+=== CONT  TestIPLockBadIP
+--- PASS: TestIPLockBadIP (0.00s)
+=== CONT  TestIpLockConstraint
+--- PASS: TestIpLockConstraint (0.00s)
+=== CONT  TestTimeoutConstraint
+--- PASS: TestTimeoutConstraint (0.00s)
+=== CONT  TestCloneMacaroons
+--- PASS: TestCloneMacaroons (0.00s)
+=== CONT  TestStore
+--- PASS: TestCustomConstraint (0.00s)
+=== CONT  TestMacaroonVersionDecode
+=== RUN   TestMacaroonVersionDecode/invalid_version
+=== RUN   TestMacaroonVersionDecode/invalid_id
+--- PASS: TestMacaroonVersionDecode (0.50s)
+    --- PASS: TestMacaroonVersionDecode/invalid_version (0.00s)
+    --- PASS: TestMacaroonVersionDecode/invalid_id (0.00s)
+=== CONT  TestDeleteMacaroonID
+--- PASS: TestNewService (0.70s)
+=== CONT  TestListMacaroonIDs
+--- PASS: TestValidateMacaroon (0.80s)
+--- PASS: TestStore (1.00s)
+--- PASS: TestListMacaroonIDs (1.00s)
+--- PASS: TestDeleteMacaroonID (1.30s)
+=== RUN   FuzzUnmarshalMacaroon
+--- PASS: FuzzUnmarshalMacaroon (0.00s)
+=== RUN   FuzzAuthChecker
+--- PASS: FuzzAuthChecker (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/macaroons	4.665s
+=== RUN   TestPeerChannelClosureShutdownResponseLinkRemoved
+=== PAUSE TestPeerChannelClosureShutdownResponseLinkRemoved
+=== RUN   TestPeerChannelClosureRejectsDirtyChannelWithoutLink
+--- PASS: TestPeerChannelClosureRejectsDirtyChannelWithoutLink (1.70s)
+=== RUN   TestPeerChannelClosureAcceptFeeResponder
+=== PAUSE TestPeerChannelClosureAcceptFeeResponder
+=== RUN   TestPeerChannelClosureFlushDrivesNegotiation
+=== PAUSE TestPeerChannelClosureFlushDrivesNegotiation
+=== RUN   TestCloseHookRegistrationDoesNotBlockLinkFailure
+=== RUN   TestCloseHookRegistrationDoesNotBlockLinkFailure/commit_hook
+=== RUN   TestCloseHookRegistrationDoesNotBlockLinkFailure/flush_hook
+--- PASS: TestCloseHookRegistrationDoesNotBlockLinkFailure (6.40s)
+    --- PASS: TestCloseHookRegistrationDoesNotBlockLinkFailure/commit_hook (2.56s)
+    --- PASS: TestCloseHookRegistrationDoesNotBlockLinkFailure/flush_hook (3.84s)
+=== RUN   TestLinkFailureRetiresRestoredLegacyCloser
+--- PASS: TestLinkFailureRetiresRestoredLegacyCloser (1.64s)
+=== RUN   TestLinkFailureNotifiesLocalCloseRequest
+=== PAUSE TestLinkFailureNotifiesLocalCloseRequest
+=== RUN   TestRetireChanCloserReleasesRbfResources
+=== PAUSE TestRetireChanCloserReleasesRbfResources
+=== RUN   TestDisconnectAnswersCloseCallers
+=== PAUSE TestDisconnectAnswersCloseCallers
+=== RUN   TestDisconnectReleasesRbfCloserResources
+=== PAUSE TestDisconnectReleasesRbfCloserResources
+=== RUN   TestPeerChannelClosureAcceptFeeInitiator
+=== PAUSE TestPeerChannelClosureAcceptFeeInitiator
+=== RUN   TestPeerChannelClosureFeeNegotiationsResponder
+=== PAUSE TestPeerChannelClosureFeeNegotiationsResponder
+=== RUN   TestPeerChannelClosureFeeNegotiationsInitiator
+=== PAUSE TestPeerChannelClosureFeeNegotiationsInitiator
+=== RUN   TestChooseDeliveryScript
+=== RUN   TestChooseDeliveryScript/Both_set_and_equal
+=== RUN   TestChooseDeliveryScript/Both_set_and_not_equal
+=== RUN   TestChooseDeliveryScript/Only_upfront_script
+=== RUN   TestChooseDeliveryScript/Only_user_script
+=== RUN   TestChooseDeliveryScript/no_script_generate_new_one
+--- PASS: TestChooseDeliveryScript (0.00s)
+    --- PASS: TestChooseDeliveryScript/Both_set_and_equal (0.00s)
+    --- PASS: TestChooseDeliveryScript/Both_set_and_not_equal (0.00s)
+    --- PASS: TestChooseDeliveryScript/Only_upfront_script (0.00s)
+    --- PASS: TestChooseDeliveryScript/Only_user_script (0.00s)
+    --- PASS: TestChooseDeliveryScript/no_script_generate_new_one (0.00s)
+=== RUN   TestCustomShutdownScript
+=== RUN   TestCustomShutdownScript/User_set_script
+=== RUN   TestCustomShutdownScript/No_user_set_script
+=== RUN   TestCustomShutdownScript/Shutdown_set,_no_user_script
+=== RUN   TestCustomShutdownScript/Shutdown_set,_user_script_matches
+=== RUN   TestCustomShutdownScript/Shutdown_set,_user_script_different
+--- PASS: TestCustomShutdownScript (4.57s)
+    --- PASS: TestCustomShutdownScript/User_set_script (0.71s)
+    --- PASS: TestCustomShutdownScript/No_user_set_script (1.22s)
+    --- PASS: TestCustomShutdownScript/Shutdown_set,_no_user_script (1.01s)
+    --- PASS: TestCustomShutdownScript/Shutdown_set,_user_script_matches (0.84s)
+    --- PASS: TestCustomShutdownScript/Shutdown_set,_user_script_different (0.79s)
+=== RUN   TestStaticRemoteDowngrade
+=== PAUSE TestStaticRemoteDowngrade
+=== RUN   TestPeerCustomMessage
+=== PAUSE TestPeerCustomMessage
+=== RUN   TestPeerIgnoresPingWithoutPongReply
+=== PAUSE TestPeerIgnoresPingWithoutPongReply
+=== RUN   TestPeerPingLimitsProductionBoundaries
+=== PAUSE TestPeerPingLimitsProductionBoundaries
+=== RUN   TestPeerPingLimitsAllowHonestCadence
+=== PAUSE TestPeerPingLimitsAllowHonestCadence
+=== RUN   TestPeerValidPingsReceivePongs
+=== PAUSE TestPeerValidPingsReceivePongs
+=== RUN   TestPeerPongReplyUsesPriorityQueue
+=== PAUSE TestPeerPongReplyUsesPriorityQueue
+=== RUN   TestPeerPingFloodDisconnects
+=== PAUSE TestPeerPingFloodDisconnects
+=== RUN   TestPeerMaxPongBurstDisconnects
+=== PAUSE TestPeerMaxPongBurstDisconnects
+=== RUN   TestMsgQueueRejectsOverflowWithoutRetention
+--- PASS: TestMsgQueueRejectsOverflowWithoutRetention (0.00s)
+=== RUN   TestMsgQueueOrdersAndReleasesCapacity
+--- PASS: TestMsgQueueOrdersAndReleasesCapacity (0.00s)
+=== RUN   TestPeerSendMessageQueueBounds
+=== PAUSE TestPeerSendMessageQueueBounds
+=== RUN   TestPeerSendMessageMixedWriteAndOverflow
+--- PASS: TestPeerSendMessageMixedWriteAndOverflow (0.43s)
+=== RUN   TestPeerConcurrentSenders
+--- PASS: TestPeerConcurrentSenders (0.40s)
+=== RUN   TestPeerSendMessageBatchReturnsQueueOverflow
+=== PAUSE TestPeerSendMessageBatchReturnsQueueOverflow
+=== RUN   TestPeerMessageQueueCost
+=== PAUSE TestPeerMessageQueueCost
+=== RUN   TestPeerQueueHandlerDrainsBacklog
+=== PAUSE TestPeerQueueHandlerDrainsBacklog
+=== RUN   TestPeerQueueHandlerServicesQueueDuringTeardown
+=== PAUSE TestPeerQueueHandlerServicesQueueDuringTeardown
+=== RUN   TestPeerPriorityMessageSharesQueueBudget
+=== PAUSE TestPeerPriorityMessageSharesQueueBudget
+=== RUN   TestMessageSummaryPingIncludesNumPongBytes
+=== PAUSE TestMessageSummaryPingIncludesNumPongBytes
+=== RUN   TestUpdateNextRevocation
+=== PAUSE TestUpdateNextRevocation
+=== RUN   TestAlwaysSendChannelUpdate
+--- PASS: TestAlwaysSendChannelUpdate (1.32s)
+=== RUN   TestLogForceCloseResultWithoutTx
+=== PAUSE TestLogForceCloseResultWithoutTx
+=== RUN   TestHandleNewPendingChannel
+=== PAUSE TestHandleNewPendingChannel
+=== RUN   TestHandleRemovePendingChannel
+=== PAUSE TestHandleRemovePendingChannel
+=== RUN   TestStartupWriteMessageRace
+=== PAUSE TestStartupWriteMessageRace
+=== RUN   TestRemovePendingChannel
+=== PAUSE TestRemovePendingChannel
+=== RUN   TestCreateHtlcValidator
+=== PAUSE TestCreateHtlcValidator
+=== RUN   TestHasActiveChannels
+=== PAUSE TestHasActiveChannels
+=== RUN   TestRbfCoopCloseAllowed
+=== PAUSE TestRbfCoopCloseAllowed
+=== RUN   TestRestartLegacyOverlayClose
+=== PAUSE TestRestartLegacyOverlayClose
+=== RUN   TestReconnectSkipsUnsupportedOverlayClose
+=== PAUSE TestReconnectSkipsUnsupportedOverlayClose
+=== RUN   TestObserveRbfCloseOrdering
+=== PAUSE TestObserveRbfCloseOrdering
+=== RUN   TestCloseReqRegistryOverlappingCallers
+=== PAUSE TestCloseReqRegistryOverlappingCallers
+=== RUN   TestCloseBreachAnswersCloseCaller
+=== PAUSE TestCloseBreachAnswersCloseCaller
+=== RUN   TestCloseBreachAnswersWaitingCaller
+=== PAUSE TestCloseBreachAnswersWaitingCaller
+=== RUN   TestRbfCloseSuccessThenRetireAnswersOnce
+=== PAUSE TestRbfCloseSuccessThenRetireAnswersOnce
+=== RUN   TestRbfCloseErrThenSuccess
+=== PAUSE TestRbfCloseErrThenSuccess
+=== RUN   TestLegacyCloseAbortBeatsConfirmingClose
+=== PAUSE TestLegacyCloseAbortBeatsConfirmingClose
+=== RUN   TestRbfCloseSuccessSurvivesShutdown
+=== PAUSE TestRbfCloseSuccessSurvivesShutdown
+=== RUN   TestRbfCloseSuccessHeadOfLineBlocking
+=== PAUSE TestRbfCloseSuccessHeadOfLineBlocking
+=== RUN   TestRbfCloseCancelReleasesOnlyItsCaller
+=== PAUSE TestRbfCloseCancelReleasesOnlyItsCaller
+=== RUN   TestPendingChannelReestablishOnReconnect
+=== PAUSE TestPendingChannelReestablishOnReconnect
+=== RUN   TestRbfBumpDuringRestoredShutdown
+=== PAUSE TestRbfBumpDuringRestoredShutdown
+=== RUN   TestRbfBumpWaitKeepsChannelManagerFree
+=== PAUSE TestRbfBumpWaitKeepsChannelManagerFree
+=== RUN   TestRbfBumpWaitEndsOnCallerCancel
+=== PAUSE TestRbfBumpWaitEndsOnCallerCancel
+=== RUN   TestRbfBumpWithoutClosePending
+=== PAUSE TestRbfBumpWithoutClosePending
+=== RUN   TestRbfCloseFinWipesChannelAndLink
+=== PAUSE TestRbfCloseFinWipesChannelAndLink
+=== RUN   TestRbfCloseErrDoesNotLeakOnRetry
+=== PAUSE TestRbfCloseErrDoesNotLeakOnRetry
+=== RUN   TestRbfReportErrorAnswersCallersAndRetiresCloser
+=== PAUSE TestRbfReportErrorAnswersCallersAndRetiresCloser
+=== RUN   TestRbfIsSameLiveCloserRejectsReplacedOrStopped
+=== PAUSE TestRbfIsSameLiveCloserRejectsReplacedOrStopped
+=== RUN   TestBrontideRecordOnionDrop
+=== PAUSE TestBrontideRecordOnionDrop
+=== RUN   TestBrontideOnionStatsSnapshot
+=== PAUSE TestBrontideOnionStatsSnapshot
+=== RUN   TestBrontideOnionBytesSent
+=== PAUSE TestBrontideOnionBytesSent
+=== RUN   TestBrontideOnionBytesRecv
+=== PAUSE TestBrontideOnionBytesRecv
+=== RUN   TestMusigChanCloserCompletedRoundCleanup
+=== PAUSE TestMusigChanCloserCompletedRoundCleanup
+=== RUN   TestRemoteCloseStartTaprootIntegration
+=== PAUSE TestRemoteCloseStartTaprootIntegration
+=== RUN   TestLogFirstOnionDropGlobalOneShot
+=== PAUSE TestLogFirstOnionDropGlobalOneShot
+=== RUN   TestLogFirstOnionDropPeerOneShot
+=== PAUSE TestLogFirstOnionDropPeerOneShot
+=== RUN   TestLogFirstOnionDropFreebieOneShot
+=== PAUSE TestLogFirstOnionDropFreebieOneShot
+=== RUN   TestLogFirstOnionDropUnknownReason
+=== PAUSE TestLogFirstOnionDropUnknownReason
+=== RUN   TestAllowOnionMessageNilLimiter
+=== PAUSE TestAllowOnionMessageNilLimiter
+=== RUN   TestAllowOnionMessageNoChannel
+=== PAUSE TestAllowOnionMessageNoChannel
+=== RUN   TestAllowOnionMessageRelayAll
+=== PAUSE TestAllowOnionMessageRelayAll
+=== RUN   TestAllowOnionMessagePeerRejectsFirst
+=== PAUSE TestAllowOnionMessagePeerRejectsFirst
+=== RUN   TestAllowOnionMessageGlobalRejects
+=== PAUSE TestAllowOnionMessageGlobalRejects
+=== RUN   TestAllowOnionMessageHappyPath
+=== PAUSE TestAllowOnionMessageHappyPath
+=== RUN   TestAllowOnionMessagePeerIsolation
+=== PAUSE TestAllowOnionMessagePeerIsolation
+=== RUN   TestAllowOnionMessageConcurrent
+=== PAUSE TestAllowOnionMessageConcurrent
+=== RUN   TestAllowOnionMessageFreebieAccepts
+=== PAUSE TestAllowOnionMessageFreebieAccepts
+=== RUN   TestAllowOnionMessageFreebieRejects
+=== PAUSE TestAllowOnionMessageFreebieRejects
+=== RUN   TestAllowOnionMessageFreebieGlobalRejects
+=== PAUSE TestAllowOnionMessageFreebieGlobalRejects
+=== RUN   TestAllowOnionMessageFreebieChannelPeer
+=== PAUSE TestAllowOnionMessageFreebieChannelPeer
+=== RUN   TestAllowOnionMessageFreebieDisabled
+=== PAUSE TestAllowOnionMessageFreebieDisabled
+=== RUN   TestAllowOnionMessageFreebieNilLimiter
+=== PAUSE TestAllowOnionMessageFreebieNilLimiter
+=== RUN   TestAllowOnionMessageRelayAllOverFreebie
+=== PAUSE TestAllowOnionMessageRelayAllOverFreebie
+=== RUN   TestPingManager
+=== PAUSE TestPingManager
+=== RUN   TestRbfCloseActorSingleton
+=== PAUSE TestRbfCloseActorSingleton
+=== CONT  TestPeerChannelClosureShutdownResponseLinkRemoved
+=== CONT  TestRbfCloseErrThenSuccess
+=== CONT  TestPeerMessageQueueCost
+=== CONT  TestLogFirstOnionDropPeerOneShot
+--- PASS: TestLogFirstOnionDropPeerOneShot (0.00s)
+=== CONT  TestRbfCloseActorSingleton
+--- PASS: TestRbfCloseActorSingleton (0.00s)
+=== CONT  TestPingManager
+=== RUN   TestPingManager/happy_Path
+=== RUN   TestPeerMessageQueueCost/fixed_message
+=== RUN   TestPeerMessageQueueCost/shared_Pong_payload
+=== RUN   TestPeerMessageQueueCost/failure_reason
+=== RUN   TestPeerMessageQueueCost/add_onion_and_extra_data
+=== RUN   TestPeerMessageQueueCost/error_data
+=== RUN   TestPeerMessageQueueCost/warning_data
+=== RUN   TestPeerMessageQueueCost/onion_message_blob
+=== RUN   TestPeerMessageQueueCost/channel_announcement_retained_data
+=== RUN   TestPeerMessageQueueCost/node_announcement_retained_data
+=== RUN   TestPeerMessageQueueCost/sparse_high_feature
+=== RUN   TestPeerMessageQueueCost/dense_feature_entries
+=== RUN   TestPeerMessageQueueCost/channel_update_opaque_data
+=== RUN   TestPeerMessageQueueCost/channel_range_query_retained_data
+=== RUN   TestPeerMessageQueueCost/short_channel_ID_query_retained_data
+=== RUN   TestPeerMessageQueueCost/channel_range_reply_retained_data
+--- PASS: TestPeerMessageQueueCost (0.01s)
+    --- PASS: TestPeerMessageQueueCost/fixed_message (0.00s)
+    --- PASS: TestPeerMessageQueueCost/shared_Pong_payload (0.00s)
+    --- PASS: TestPeerMessageQueueCost/failure_reason (0.00s)
+    --- PASS: TestPeerMessageQueueCost/add_onion_and_extra_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/error_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/warning_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/onion_message_blob (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_announcement_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/node_announcement_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/sparse_high_feature (0.00s)
+    --- PASS: TestPeerMessageQueueCost/dense_feature_entries (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_update_opaque_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_range_query_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/short_channel_ID_query_retained_data (0.00s)
+    --- PASS: TestPeerMessageQueueCost/channel_range_reply_retained_data (0.00s)
+=== CONT  TestAllowOnionMessageRelayAllOverFreebie
+--- PASS: TestAllowOnionMessageRelayAllOverFreebie (0.00s)
+=== CONT  TestAllowOnionMessageFreebieNilLimiter
+--- PASS: TestAllowOnionMessageFreebieNilLimiter (0.00s)
+=== CONT  TestAllowOnionMessageFreebieDisabled
+--- PASS: TestAllowOnionMessageFreebieDisabled (0.00s)
+=== CONT  TestAllowOnionMessageFreebieChannelPeer
+--- PASS: TestAllowOnionMessageFreebieChannelPeer (0.00s)
+=== CONT  TestAllowOnionMessageFreebieGlobalRejects
+--- PASS: TestAllowOnionMessageFreebieGlobalRejects (0.00s)
+=== CONT  TestAllowOnionMessageFreebieRejects
+--- PASS: TestAllowOnionMessageFreebieRejects (0.00s)
+=== CONT  TestAllowOnionMessageFreebieAccepts
+--- PASS: TestAllowOnionMessageFreebieAccepts (0.00s)
+=== CONT  TestAllowOnionMessageConcurrent
+--- PASS: TestAllowOnionMessageConcurrent (0.00s)
+=== CONT  TestAllowOnionMessagePeerIsolation
+--- PASS: TestAllowOnionMessagePeerIsolation (0.00s)
+=== CONT  TestAllowOnionMessageHappyPath
+--- PASS: TestAllowOnionMessageHappyPath (0.00s)
+=== CONT  TestAllowOnionMessageGlobalRejects
+--- PASS: TestAllowOnionMessageGlobalRejects (0.00s)
+=== CONT  TestAllowOnionMessagePeerRejectsFirst
+--- PASS: TestAllowOnionMessagePeerRejectsFirst (0.00s)
+=== CONT  TestAllowOnionMessageRelayAll
+--- PASS: TestAllowOnionMessageRelayAll (0.00s)
+=== CONT  TestAllowOnionMessageNoChannel
+--- PASS: TestAllowOnionMessageNoChannel (0.00s)
+=== CONT  TestAllowOnionMessageNilLimiter
+--- PASS: TestAllowOnionMessageNilLimiter (0.00s)
+=== CONT  TestLogFirstOnionDropUnknownReason
+--- PASS: TestLogFirstOnionDropUnknownReason (0.00s)
+=== CONT  TestLogFirstOnionDropFreebieOneShot
+--- PASS: TestLogFirstOnionDropFreebieOneShot (0.00s)
+=== CONT  TestRbfCloseErrDoesNotLeakOnRetry
+--- PASS: TestPeerChannelClosureShutdownResponseLinkRemoved (1.32s)
+=== CONT  TestLogFirstOnionDropGlobalOneShot
+--- PASS: TestLogFirstOnionDropGlobalOneShot (0.00s)
+=== CONT  TestRemoteCloseStartTaprootIntegration
+--- PASS: TestRbfCloseErrDoesNotLeakOnRetry (1.47s)
+=== CONT  TestMusigChanCloserCompletedRoundCleanup
+--- PASS: TestRbfCloseErrThenSuccess (1.55s)
+=== CONT  TestBrontideOnionBytesRecv
+=== RUN   TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats
+=== PAUSE TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats
+=== RUN   TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected
+=== PAUSE TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected
+=== CONT  TestBrontideOnionBytesSent
+=== RUN   TestBrontideOnionBytesSent/success_retry_and_non-onion
+=== PAUSE TestBrontideOnionBytesSent/success_retry_and_non-onion
+=== RUN   TestBrontideOnionBytesSent/write_failure_does_not_increment
+=== PAUSE TestBrontideOnionBytesSent/write_failure_does_not_increment
+=== CONT  TestBrontideOnionStatsSnapshot
+--- PASS: TestBrontideOnionStatsSnapshot (0.00s)
+=== CONT  TestBrontideRecordOnionDrop
+=== RUN   TestBrontideRecordOnionDrop/no-channel
+=== PAUSE TestBrontideRecordOnionDrop/no-channel
+=== RUN   TestBrontideRecordOnionDrop/per-peer
+=== PAUSE TestBrontideRecordOnionDrop/per-peer
+=== RUN   TestBrontideRecordOnionDrop/freebie
+=== PAUSE TestBrontideRecordOnionDrop/freebie
+=== RUN   TestBrontideRecordOnionDrop/global
+=== PAUSE TestBrontideRecordOnionDrop/global
+=== RUN   TestBrontideRecordOnionDrop/unknown
+=== PAUSE TestBrontideRecordOnionDrop/unknown
+=== CONT  TestRbfIsSameLiveCloserRejectsReplacedOrStopped
+=== RUN   TestPingManager/bad_Pong
+--- PASS: TestRemoteCloseStartTaprootIntegration (1.53s)
+=== CONT  TestRbfReportErrorAnswersCallersAndRetiresCloser
+=== RUN   TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers
+=== PAUSE TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers
+=== RUN   TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer
+=== PAUSE TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer
+=== CONT  TestCreateHtlcValidator
+=== RUN   TestCreateHtlcValidator/non-custom_channel_skips_check
+=== RUN   TestCreateHtlcValidator/sufficient_bandwidth
+=== RUN   TestCreateHtlcValidator/insufficient_bandwidth
+=== RUN   TestCreateHtlcValidator/ShouldHandleTraffic_error
+=== RUN   TestCreateHtlcValidator/PaymentBandwidth_error
+--- PASS: TestCreateHtlcValidator (0.00s)
+    --- PASS: TestCreateHtlcValidator/non-custom_channel_skips_check (0.00s)
+    --- PASS: TestCreateHtlcValidator/sufficient_bandwidth (0.00s)
+    --- PASS: TestCreateHtlcValidator/insufficient_bandwidth (0.00s)
+    --- PASS: TestCreateHtlcValidator/ShouldHandleTraffic_error (0.00s)
+    --- PASS: TestCreateHtlcValidator/PaymentBandwidth_error (0.00s)
+=== CONT  TestRbfCloseSuccessThenRetireAnswersOnce
+--- PASS: TestRbfIsSameLiveCloserRejectsReplacedOrStopped (1.44s)
+=== CONT  TestCloseBreachAnswersWaitingCaller
+--- PASS: TestMusigChanCloserCompletedRoundCleanup (1.70s)
+=== CONT  TestCloseBreachAnswersCloseCaller
+--- PASS: TestCloseBreachAnswersWaitingCaller (1.13s)
+=== CONT  TestCloseReqRegistryOverlappingCallers
+--- PASS: TestCloseBreachAnswersCloseCaller (1.01s)
+=== CONT  TestObserveRbfCloseOrdering
+=== RUN   TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice
+=== PAUSE TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice
+=== CONT  TestReconnectSkipsUnsupportedOverlayClose
+--- PASS: TestRbfCloseSuccessThenRetireAnswersOnce (1.43s)
+=== CONT  TestRestartLegacyOverlayClose
+=== RUN   TestPingManager/timeout
+--- PASS: TestRestartLegacyOverlayClose (1.37s)
+=== CONT  TestRbfCoopCloseAllowed
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf
+=== RUN   TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf
+=== PAUSE TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf
+=== RUN   TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf
+=== PAUSE TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf
+=== RUN   TestRbfCoopCloseAllowed/only_local_signals,_plain_channel
+=== PAUSE TestRbfCoopCloseAllowed/only_local_signals,_plain_channel
+=== RUN   TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf
+=== PAUSE TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf
+=== RUN   TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf
+=== PAUSE TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf
+=== CONT  TestHasActiveChannels
+--- PASS: TestHasActiveChannels (0.00s)
+=== CONT  TestPeerCustomMessage
+--- PASS: TestCloseReqRegistryOverlappingCallers (1.91s)
+=== CONT  TestPeerSendMessageBatchReturnsQueueOverflow
+--- PASS: TestPeerCustomMessage (0.56s)
+=== CONT  TestPeerSendMessageQueueBounds
+=== RUN   TestPeerSendMessageQueueBounds/message_count
+--- PASS: TestPeerSendMessageBatchReturnsQueueOverflow (0.46s)
+=== CONT  TestPeerMaxPongBurstDisconnects
+=== RUN   TestPeerSendMessageQueueBounds/message_bytes
+--- PASS: TestPeerMaxPongBurstDisconnects (0.79s)
+=== CONT  TestPeerPingFloodDisconnects
+--- PASS: TestReconnectSkipsUnsupportedOverlayClose (3.11s)
+=== CONT  TestPeerPongReplyUsesPriorityQueue
+--- PASS: TestPeerSendMessageQueueBounds (1.41s)
+    --- PASS: TestPeerSendMessageQueueBounds/message_count (0.79s)
+    --- PASS: TestPeerSendMessageQueueBounds/message_bytes (0.62s)
+=== CONT  TestPeerValidPingsReceivePongs
+--- PASS: TestPeerPongReplyUsesPriorityQueue (0.70s)
+=== CONT  TestPeerPingLimitsAllowHonestCadence
+--- PASS: TestPeerPingFloodDisconnects (0.72s)
+=== RUN   TestPeerPingLimitsAllowHonestCadence/ant_cadence
+=== CONT  TestPeerPingLimitsProductionBoundaries
+--- PASS: TestPeerPingLimitsProductionBoundaries (0.00s)
+=== CONT  TestPeerIgnoresPingWithoutPongReply
+=== RUN   TestPeerPingLimitsAllowHonestCadence/aggressive_cadence
+=== RUN   TestPeerPingLimitsAllowHonestCadence/five_second_cadence
+=== RUN   TestPeerPingLimitsAllowHonestCadence/pathological_cadence
+--- PASS: TestPeerPingLimitsAllowHonestCadence (0.01s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/ant_cadence (0.00s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/aggressive_cadence (0.00s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/five_second_cadence (0.00s)
+    --- PASS: TestPeerPingLimitsAllowHonestCadence/pathological_cadence (0.00s)
+=== CONT  TestDisconnectReleasesRbfCloserResources
+--- PASS: TestPeerValidPingsReceivePongs (0.61s)
+=== CONT  TestStaticRemoteDowngrade
+=== RUN   TestStaticRemoteDowngrade/no_legacy_channel,_static_optional
+--- PASS: TestPingManager (8.50s)
+    --- PASS: TestPingManager/happy_Path (2.50s)
+    --- PASS: TestPingManager/bad_Pong (2.00s)
+    --- PASS: TestPingManager/timeout (4.00s)
+=== CONT  TestPeerChannelClosureFeeNegotiationsInitiator
+=== CONT  TestPeerChannelClosureFeeNegotiationsResponder
+--- PASS: TestPeerIgnoresPingWithoutPongReply (0.58s)
+=== RUN   TestStaticRemoteDowngrade/legacy_channel,_static_optional
+=== RUN   TestStaticRemoteDowngrade/no_legacy_channel,_static_required
+--- PASS: TestDisconnectReleasesRbfCloserResources (1.62s)
+=== CONT  TestPeerChannelClosureAcceptFeeInitiator
+=== RUN   TestStaticRemoteDowngrade/legacy_channel,_static_required
+--- PASS: TestPeerChannelClosureFeeNegotiationsInitiator (1.98s)
+=== CONT  TestRbfBumpDuringRestoredShutdown
+=== CONT  TestRbfCloseFinWipesChannelAndLink
+=== RUN   TestRbfCloseFinWipesChannelAndLink/local_initiated
+=== PAUSE TestRbfCloseFinWipesChannelAndLink/local_initiated
+=== RUN   TestRbfCloseFinWipesChannelAndLink/remote_initiated
+=== PAUSE TestRbfCloseFinWipesChannelAndLink/remote_initiated
+=== RUN   TestRbfCloseFinWipesChannelAndLink/restored_no_link
+=== PAUSE TestRbfCloseFinWipesChannelAndLink/restored_no_link
+=== CONT  TestRbfBumpWithoutClosePending
+=== RUN   TestRbfBumpWithoutClosePending/CloseErr
+=== PAUSE TestRbfBumpWithoutClosePending/CloseErr
+=== RUN   TestRbfBumpWithoutClosePending/LocalCloseStart
+=== PAUSE TestRbfBumpWithoutClosePending/LocalCloseStart
+=== CONT  TestRbfBumpWaitEndsOnCallerCancel
+--- PASS: TestPeerChannelClosureFeeNegotiationsResponder (2.02s)
+--- PASS: TestStaticRemoteDowngrade (2.81s)
+    --- PASS: TestStaticRemoteDowngrade/no_legacy_channel,_static_optional (0.46s)
+    --- PASS: TestStaticRemoteDowngrade/legacy_channel,_static_optional (0.68s)
+    --- PASS: TestStaticRemoteDowngrade/no_legacy_channel,_static_required (0.72s)
+    --- PASS: TestStaticRemoteDowngrade/legacy_channel,_static_required (0.94s)
+=== CONT  TestRbfBumpWaitKeepsChannelManagerFree
+--- PASS: TestPeerChannelClosureAcceptFeeInitiator (2.47s)
+=== CONT  TestLogForceCloseResultWithoutTx
+--- PASS: TestLogForceCloseResultWithoutTx (0.00s)
+=== CONT  TestRemovePendingChannel
+--- PASS: TestRbfBumpDuringRestoredShutdown (1.71s)
+=== CONT  TestStartupWriteMessageRace
+--- PASS: TestRbfBumpWaitKeepsChannelManagerFree (1.56s)
+=== CONT  TestHandleRemovePendingChannel
+=== RUN   TestHandleRemovePendingChannel/noop_on_active_channel
+=== PAUSE TestHandleRemovePendingChannel/noop_on_active_channel
+=== RUN   TestHandleRemovePendingChannel/pending_channel_should_be_removed
+=== PAUSE TestHandleRemovePendingChannel/pending_channel_should_be_removed
+=== RUN   TestHandleRemovePendingChannel/noop_on_non-exist_channel
+=== PAUSE TestHandleRemovePendingChannel/noop_on_non-exist_channel
+=== CONT  TestHandleNewPendingChannel
+=== RUN   TestHandleNewPendingChannel/noop_on_active_channel
+=== PAUSE TestHandleNewPendingChannel/noop_on_active_channel
+=== RUN   TestHandleNewPendingChannel/noop_on_pending_channel
+=== PAUSE TestHandleNewPendingChannel/noop_on_pending_channel
+=== RUN   TestHandleNewPendingChannel/new_channel_should_be_added
+=== PAUSE TestHandleNewPendingChannel/new_channel_should_be_added
+=== CONT  TestPeerPriorityMessageSharesQueueBudget
+--- PASS: TestRbfBumpWaitEndsOnCallerCancel (2.08s)
+=== CONT  TestUpdateNextRevocation
+--- PASS: TestPeerPriorityMessageSharesQueueBudget (0.73s)
+=== CONT  TestMessageSummaryPingIncludesNumPongBytes
+--- PASS: TestMessageSummaryPingIncludesNumPongBytes (0.00s)
+=== CONT  TestPeerQueueHandlerServicesQueueDuringTeardown
+--- PASS: TestStartupWriteMessageRace (1.70s)
+=== CONT  TestPeerQueueHandlerDrainsBacklog
+--- PASS: TestRemovePendingChannel (1.99s)
+=== CONT  TestRbfCloseSuccessHeadOfLineBlocking
+--- PASS: TestPeerQueueHandlerServicesQueueDuringTeardown (0.80s)
+=== CONT  TestPendingChannelReestablishOnReconnect
+--- PASS: TestUpdateNextRevocation (1.71s)
+=== CONT  TestRbfCloseCancelReleasesOnlyItsCaller
+--- PASS: TestPeerQueueHandlerDrainsBacklog (0.79s)
+=== CONT  TestRbfCloseSuccessSurvivesShutdown
+--- PASS: TestRbfCloseSuccessHeadOfLineBlocking (1.81s)
+=== CONT  TestLegacyCloseAbortBeatsConfirmingClose
+--- PASS: TestPendingChannelReestablishOnReconnect (2.09s)
+=== CONT  TestLinkFailureNotifiesLocalCloseRequest
+--- PASS: TestRbfCloseCancelReleasesOnlyItsCaller (2.09s)
+=== CONT  TestDisconnectAnswersCloseCallers
+--- PASS: TestRbfCloseSuccessSurvivesShutdown (2.20s)
+=== CONT  TestRetireChanCloserReleasesRbfResources
+--- PASS: TestDisconnectAnswersCloseCallers (1.57s)
+=== CONT  TestPeerChannelClosureFlushDrivesNegotiation
+--- PASS: TestLegacyCloseAbortBeatsConfirmingClose (2.36s)
+=== CONT  TestPeerChannelClosureAcceptFeeResponder
+--- PASS: TestLinkFailureNotifiesLocalCloseRequest (2.07s)
+=== CONT  TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats
+--- PASS: TestRetireChanCloserReleasesRbfResources (1.70s)
+=== CONT  TestBrontideOnionBytesSent/success_retry_and_non-onion
+=== CONT  TestBrontideOnionBytesSent/write_failure_does_not_increment
+=== CONT  TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected
+--- PASS: TestBrontideOnionBytesSent (0.00s)
+    --- PASS: TestBrontideOnionBytesSent/success_retry_and_non-onion (1.47s)
+    --- PASS: TestBrontideOnionBytesSent/write_failure_does_not_increment (0.72s)
+=== CONT  TestBrontideRecordOnionDrop/no-channel
+=== CONT  TestBrontideRecordOnionDrop/global
+=== CONT  TestBrontideRecordOnionDrop/unknown
+=== CONT  TestBrontideRecordOnionDrop/freebie
+=== CONT  TestBrontideRecordOnionDrop/per-peer
+--- PASS: TestBrontideRecordOnionDrop (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/no-channel (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/global (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/unknown (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/freebie (0.00s)
+    --- PASS: TestBrontideRecordOnionDrop/per-peer (0.00s)
+=== CONT  TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers
+--- PASS: TestPeerChannelClosureFlushDrivesNegotiation (2.49s)
+=== CONT  TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer
+--- PASS: TestPeerChannelClosureAcceptFeeResponder (2.45s)
+=== CONT  TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice
+--- PASS: TestBrontideOnionBytesRecv (0.00s)
+    --- PASS: TestBrontideOnionBytesRecv/no_actor_drops_without_limiter_or_stats (1.35s)
+    --- PASS: TestBrontideOnionBytesRecv/actor_present_admitted_and_rejected (0.67s)
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_plain_channel
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf
+=== CONT  TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf
+=== CONT  TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf
+=== CONT  TestRbfCoopCloseAllowed/only_local_signals,_plain_channel
+=== CONT  TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf
+=== CONT  TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer
+=== CONT  TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel
+=== CONT  TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel
+--- PASS: TestRbfCoopCloseAllowed (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_plain_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_aux_channel,_aux_closer_w/_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/neither_signals,_aux_channel,_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/only_local_signals,_aux_channel,_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/only_local_signals,_plain_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/plain_channel,_aux_closer_w/o_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_simple_taproot_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_aux_channel,_closer_w/o_rbf (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal,_aux_channel,_no_aux_closer (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/local_staging,_remote_final,_plain_channel (0.00s)
+    --- PASS: TestRbfCoopCloseAllowed/both_signal_staging,_plain_channel (0.00s)
+=== CONT  TestRbfCloseFinWipesChannelAndLink/local_initiated
+=== CONT  TestRbfBumpWithoutClosePending/CloseErr
+--- PASS: TestRbfReportErrorAnswersCallersAndRetiresCloser (0.00s)
+    --- PASS: TestRbfReportErrorAnswersCallersAndRetiresCloser/active_channel_replaces_and_answers (1.40s)
+    --- PASS: TestRbfReportErrorAnswersCallersAndRetiresCloser/missing_channel_retires_closer (1.36s)
+=== CONT  TestRbfCloseFinWipesChannelAndLink/restored_no_link
+=== CONT  TestRbfCloseFinWipesChannelAndLink/remote_initiated
+--- PASS: TestObserveRbfCloseOrdering (0.00s)
+    --- PASS: TestObserveRbfCloseOrdering/a_claimed_caller_is_not_told_twice (1.58s)
+=== CONT  TestRbfBumpWithoutClosePending/LocalCloseStart
+=== CONT  TestHandleRemovePendingChannel/noop_on_active_channel
+=== CONT  TestHandleRemovePendingChannel/pending_channel_should_be_removed
+=== CONT  TestHandleRemovePendingChannel/noop_on_non-exist_channel
+--- PASS: TestHandleRemovePendingChannel (0.00s)
+    --- PASS: TestHandleRemovePendingChannel/noop_on_active_channel (0.00s)
+    --- PASS: TestHandleRemovePendingChannel/pending_channel_should_be_removed (0.00s)
+    --- PASS: TestHandleRemovePendingChannel/noop_on_non-exist_channel (0.00s)
+=== CONT  TestHandleNewPendingChannel/noop_on_active_channel
+=== CONT  TestHandleNewPendingChannel/noop_on_pending_channel
+=== CONT  TestHandleNewPendingChannel/new_channel_should_be_added
+--- PASS: TestHandleNewPendingChannel (0.00s)
+    --- PASS: TestHandleNewPendingChannel/noop_on_active_channel (0.00s)
+    --- PASS: TestHandleNewPendingChannel/noop_on_pending_channel (0.00s)
+    --- PASS: TestHandleNewPendingChannel/new_channel_should_be_added (0.00s)
+--- PASS: TestRbfBumpWithoutClosePending (0.00s)
+    --- PASS: TestRbfBumpWithoutClosePending/CloseErr (1.08s)
+    --- PASS: TestRbfBumpWithoutClosePending/LocalCloseStart (1.02s)
+--- PASS: TestRbfCloseFinWipesChannelAndLink (0.00s)
+    --- PASS: TestRbfCloseFinWipesChannelAndLink/local_initiated (1.27s)
+    --- PASS: TestRbfCloseFinWipesChannelAndLink/restored_no_link (1.41s)
+    --- PASS: TestRbfCloseFinWipesChannelAndLink/remote_initiated (1.32s)
+PASS
+ok  	github.com/novamailinc/ant/peer	39.997s
+=== RUN   TestPurgeBanEntries
+=== PAUSE TestPurgeBanEntries
+=== RUN   TestGraphBootstrapperSkipsV2Onion
+=== PAUSE TestGraphBootstrapperSkipsV2Onion
+=== RUN   TestFallBackSRVLookupSkipsNonSRV
+=== PAUSE TestFallBackSRVLookupSkipsNonSRV
+=== RUN   TestFallBackSRVLookupNoSRVRecords
+=== PAUSE TestFallBackSRVLookupNoSRVRecords
+=== RUN   TestFallBackSRVLookupEmptyAnswer
+=== PAUSE TestFallBackSRVLookupEmptyAnswer
+=== RUN   TestFallBackSRVLookupNoShimAddrs
+=== PAUSE TestFallBackSRVLookupNoShimAddrs
+=== RUN   TestReplyShortChanIDsWithLegacyAlias
+=== PAUSE TestReplyShortChanIDsWithLegacyAlias
+=== RUN   TestFutureMsgCacheRetainedMemory
+=== PAUSE TestFutureMsgCacheRetainedMemory
+=== RUN   TestFutureMsgCacheWeightedEviction
+=== PAUSE TestFutureMsgCacheWeightedEviction
+=== RUN   TestAwaitGossipResultSuccess
+=== PAUSE TestAwaitGossipResultSuccess
+=== RUN   TestAwaitGossipResultError
+=== PAUSE TestAwaitGossipResultError
+=== RUN   TestAwaitGossipResultContextCancelled
+=== PAUSE TestAwaitGossipResultContextCancelled
+=== RUN   TestCompleteGossipResultIdempotent
+=== PAUSE TestCompleteGossipResultIdempotent
+=== RUN   TestProcessAnnouncement
+=== PAUSE TestProcessAnnouncement
+=== RUN   TestPrematureAnnouncement
+=== PAUSE TestPrematureAnnouncement
+=== RUN   TestSignatureAnnouncementLocalFirst
+=== PAUSE TestSignatureAnnouncementLocalFirst
+=== RUN   TestOrphanSignatureAnnouncement
+=== PAUSE TestOrphanSignatureAnnouncement
+=== RUN   TestSignatureAnnouncementRetryAtStartup
+=== PAUSE TestSignatureAnnouncementRetryAtStartup
+=== RUN   TestSignatureAnnouncementFullProofWhenRemoteProof
+=== PAUSE TestSignatureAnnouncementFullProofWhenRemoteProof
+=== RUN   TestDeDuplicatedAnnouncements
+=== PAUSE TestDeDuplicatedAnnouncements
+=== RUN   TestForwardPrivateNodeAnnouncement
+=== PAUSE TestForwardPrivateNodeAnnouncement
+=== RUN   TestRejectZombieEdge
+=== PAUSE TestRejectZombieEdge
+=== RUN   TestProcessZombieEdgeNowLive
+=== PAUSE TestProcessZombieEdgeNowLive
+=== RUN   TestReceiveRemoteChannelUpdateFirst
+=== PAUSE TestReceiveRemoteChannelUpdateFirst
+=== RUN   TestExtraDataChannelAnnouncementValidation
+=== PAUSE TestExtraDataChannelAnnouncementValidation
+=== RUN   TestExtraDataChannelUpdateValidation
+=== PAUSE TestExtraDataChannelUpdateValidation
+=== RUN   TestExtraDataNodeAnnouncementValidation
+=== PAUSE TestExtraDataNodeAnnouncementValidation
+=== RUN   TestZeroTimestampNodeAnnouncementRejection
+=== PAUSE TestZeroTimestampNodeAnnouncementRejection
+=== RUN   TestZeroTimestampChannelUpdateRejection
+=== PAUSE TestZeroTimestampChannelUpdateRejection
+=== RUN   TestRetransmit
+=== PAUSE TestRetransmit
+=== RUN   TestNodeAnnouncementNoChannels
+=== PAUSE TestNodeAnnouncementNoChannels
+=== RUN   TestOptionalFieldsChannelUpdateValidation
+=== PAUSE TestOptionalFieldsChannelUpdateValidation
+=== RUN   TestSendChannelUpdateReliably
+=== PAUSE TestSendChannelUpdateReliably
+=== RUN   TestPropagateChanPolicyUpdate
+=== PAUSE TestPropagateChanPolicyUpdate
+=== RUN   TestPeerAliasCollisionValidation
+=== PAUSE TestPeerAliasCollisionValidation
+=== RUN   TestProcessChannelAnnouncementOptionalMsgFields
+=== PAUSE TestProcessChannelAnnouncementOptionalMsgFields
+=== RUN   TestSplitAnnouncementsCorrectSubBatches
+--- PASS: TestSplitAnnouncementsCorrectSubBatches (0.27s)
+=== RUN   TestCalculateCorrectSubBatchSizes
+=== PAUSE TestCalculateCorrectSubBatchSizes
+=== RUN   TestCalculateCorrectSubBatchSizesDifferentDelay
+=== PAUSE TestCalculateCorrectSubBatchSizesDifferentDelay
+=== RUN   TestBroadcastAnnsAfterGraphSynced
+=== PAUSE TestBroadcastAnnsAfterGraphSynced
+=== RUN   TestRateLimitDeDup
+=== PAUSE TestRateLimitDeDup
+=== RUN   TestRateLimitChannelUpdates
+=== PAUSE TestRateLimitChannelUpdates
+=== RUN   TestIgnoreOwnAnnouncement
+=== PAUSE TestIgnoreOwnAnnouncement
+=== RUN   TestRejectCacheChannelAnn
+=== PAUSE TestRejectCacheChannelAnn
+=== RUN   TestFutureMsgCacheEviction
+=== PAUSE TestFutureMsgCacheEviction
+=== RUN   TestChanAnnBanningNonChanPeer
+=== PAUSE TestChanAnnBanningNonChanPeer
+=== RUN   TestChanAnnBanningChanPeer
+=== PAUSE TestChanAnnBanningChanPeer
+=== RUN   TestChannelOnChainRejectionZombie
+=== PAUSE TestChannelOnChainRejectionZombie
+=== RUN   TestRecoverGossipPanic
+=== PAUSE TestRecoverGossipPanic
+=== RUN   TestRecoverGossipPanicBlockedErrorChannel
+=== PAUSE TestRecoverGossipPanicBlockedErrorChannel
+=== RUN   TestRecoverGossipPanicSignalsDependents
+=== PAUSE TestRecoverGossipPanicSignalsDependents
+=== RUN   TestRecoverGossipPanicNilJobID
+=== PAUSE TestRecoverGossipPanicNilJobID
+=== RUN   TestGossiperShutdownWrongChainAnnouncement
+=== PAUSE TestGossiperShutdownWrongChainAnnouncement
+=== RUN   TestGossipSyncerRace
+=== PAUSE TestGossipSyncerRace
+=== RUN   TestPrematureAnnouncementProcessing
+=== PAUSE TestPrematureAnnouncementProcessing
+=== RUN   TestProcessRemoteAnnouncementPeerQuit
+=== PAUSE TestProcessRemoteAnnouncementPeerQuit
+=== RUN   TestProcessRemoteAnnouncementCtxCancel
+=== PAUSE TestProcessRemoteAnnouncementCtxCancel
+=== RUN   TestProcessRemoteAnnouncementGossiperQuit
+=== PAUSE TestProcessRemoteAnnouncementGossiperQuit
+=== RUN   TestMessageStoreMessages
+=== PAUSE TestMessageStoreMessages
+=== RUN   TestMessageStoreUnsupportedMessage
+=== PAUSE TestMessageStoreUnsupportedMessage
+=== RUN   TestMessageStoreDeleteMessage
+=== PAUSE TestMessageStoreDeleteMessage
+=== RUN   TestPrematureLocalProofKept
+=== PAUSE TestPrematureLocalProofKept
+=== RUN   TestLocalProofSkipsFutureCache
+=== PAUSE TestLocalProofSkipsFutureCache
+=== RUN   TestReliableSenderFlow
+=== PAUSE TestReliableSenderFlow
+=== RUN   TestReliableSenderStaleMessages
+=== PAUSE TestReliableSenderStaleMessages
+=== RUN   TestSyncManagerNumActiveSyncers
+=== PAUSE TestSyncManagerNumActiveSyncers
+=== RUN   TestSyncManagerNewActiveSyncerAfterDisconnect
+=== PAUSE TestSyncManagerNewActiveSyncerAfterDisconnect
+=== RUN   TestSyncManagerReplacesOversizedHistoricalSyncer
+=== PAUSE TestSyncManagerReplacesOversizedHistoricalSyncer
+=== RUN   TestSyncManagerAcksFailureBeforeReplacement
+=== PAUSE TestSyncManagerAcksFailureBeforeReplacement
+=== RUN   TestSyncManagerCompletesInitialSyncBeforeReusingPeer
+=== PAUSE TestSyncManagerCompletesInitialSyncBeforeReusingPeer
+=== RUN   TestSyncManagerRetainsFailureAcrossReconnect
+=== PAUSE TestSyncManagerRetainsFailureAcrossReconnect
+=== RUN   TestSyncManagerStartsLateHistoricalReplacement
+=== PAUSE TestSyncManagerStartsLateHistoricalReplacement
+=== RUN   TestSyncManagerIgnoresStaleHistoricalSyncFailure
+=== PAUSE TestSyncManagerIgnoresStaleHistoricalSyncFailure
+=== RUN   TestSyncManagerRotateActiveSyncerCandidate
+=== PAUSE TestSyncManagerRotateActiveSyncerCandidate
+=== RUN   TestSyncManagerNoInitialHistoricalSync
+=== PAUSE TestSyncManagerNoInitialHistoricalSync
+=== RUN   TestSyncManagerInitialHistoricalSync
+=== PAUSE TestSyncManagerInitialHistoricalSync
+=== RUN   TestSyncManagerHistoricalSyncOnReconnect
+=== PAUSE TestSyncManagerHistoricalSyncOnReconnect
+=== RUN   TestSyncManagerForceHistoricalSync
+=== PAUSE TestSyncManagerForceHistoricalSync
+=== RUN   TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement
+=== PAUSE TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement
+=== RUN   TestSyncManagerWaitUntilInitialHistoricalSync
+=== PAUSE TestSyncManagerWaitUntilInitialHistoricalSync
+=== RUN   TestDeriveRateLimitReservation
+=== RUN   TestDeriveRateLimitReservation/sequential_messages_have_increasing_delays
+    sync_manager_test.go:1120: Delay sequence: 0s → 99.946079ms → 199.945958ms (expected theoretical: 100ms)
+=== RUN   TestDeriveRateLimitReservation/propagates_serialization_errors
+=== RUN   TestDeriveRateLimitReservation/larger_messages_have_longer_delays
+--- PASS: TestDeriveRateLimitReservation (0.00s)
+    --- PASS: TestDeriveRateLimitReservation/sequential_messages_have_increasing_delays (0.00s)
+    --- PASS: TestDeriveRateLimitReservation/propagates_serialization_errors (0.00s)
+    --- PASS: TestDeriveRateLimitReservation/larger_messages_have_longer_delays (0.00s)
+=== RUN   TestGossipSyncerSingleBacklogSend
+=== PAUSE TestGossipSyncerSingleBacklogSend
+=== RUN   TestGossipSyncerQueueTimestampRange
+=== PAUSE TestGossipSyncerQueueTimestampRange
+=== RUN   TestGossipSyncerQueueTimestampRangeFull
+=== PAUSE TestGossipSyncerQueueTimestampRangeFull
+=== RUN   TestGossipSyncerQueueTimestampRangeConcurrent
+=== PAUSE TestGossipSyncerQueueTimestampRangeConcurrent
+=== RUN   TestGossipSyncerQueueShutdown
+=== PAUSE TestGossipSyncerQueueShutdown
+=== RUN   TestGossipSyncerQueueInvariants
+=== PAUSE TestGossipSyncerQueueInvariants
+=== RUN   TestGossipSyncerQueueOrder
+=== PAUSE TestGossipSyncerQueueOrder
+=== RUN   TestGossipSyncerFilterGossipMsgsNoHorizon
+=== PAUSE TestGossipSyncerFilterGossipMsgsNoHorizon
+=== RUN   TestGossipSyncerFilterGossipMsgsAllInMemory
+=== PAUSE TestGossipSyncerFilterGossipMsgsAllInMemory
+=== RUN   TestGossipSyncerLiveHorizonCoversInFlightUpdates
+=== PAUSE TestGossipSyncerLiveHorizonCoversInFlightUpdates
+=== RUN   TestGossipSyncerApplyNoHistoricalGossipFilter
+=== PAUSE TestGossipSyncerApplyNoHistoricalGossipFilter
+=== RUN   TestGossipSyncerApplyGossipFilter
+=== PAUSE TestGossipSyncerApplyGossipFilter
+=== RUN   TestGossipSyncerQueryChannelRangeWrongChainHash
+=== PAUSE TestGossipSyncerQueryChannelRangeWrongChainHash
+=== RUN   TestGossipSyncerReplyShortChanIDsWrongChainHash
+=== PAUSE TestGossipSyncerReplyShortChanIDsWrongChainHash
+=== RUN   TestGossipSyncerReplyShortChanIDs
+=== PAUSE TestGossipSyncerReplyShortChanIDs
+=== RUN   TestGossipSyncerReplyChanRangeQuery
+=== PAUSE TestGossipSyncerReplyChanRangeQuery
+=== RUN   TestGossipSyncerReplyChanRangeQueryDenseFirstBlock
+=== PAUSE TestGossipSyncerReplyChanRangeQueryDenseFirstBlock
+=== RUN   TestGossipSyncerReplyChanRangeQueryBlockRange
+=== PAUSE TestGossipSyncerReplyChanRangeQueryBlockRange
+=== RUN   TestGossipSyncerReplyChanRangeQueryNoNewChans
+=== PAUSE TestGossipSyncerReplyChanRangeQueryNoNewChans
+=== RUN   TestGossipSyncerGenChanRangeQuery
+=== PAUSE TestGossipSyncerGenChanRangeQuery
+=== RUN   TestGossipSyncerHistoricalChanRangePages
+=== PAUSE TestGossipSyncerHistoricalChanRangePages
+=== RUN   TestGossipSyncerHistoricalPageQueriesChannels
+=== PAUSE TestGossipSyncerHistoricalPageQueriesChannels
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights
+=== RUN   TestGossipSyncerMaxRepliesCutoff
+=== PAUSE TestGossipSyncerMaxRepliesCutoff
+=== RUN   TestGossipSyncerHistoricalMultiPageStaleAndFailure
+=== PAUSE TestGossipSyncerHistoricalMultiPageStaleAndFailure
+=== RUN   TestGossipSyncerProcessChanRangeReply
+=== PAUSE TestGossipSyncerProcessChanRangeReply
+=== RUN   TestGossipSyncerSynchronizeChanIDs
+=== PAUSE TestGossipSyncerSynchronizeChanIDs
+=== RUN   TestGossipSyncerRoutineSync
+=== PAUSE TestGossipSyncerRoutineSync
+=== RUN   TestGossipSyncerAlreadySynced
+=== PAUSE TestGossipSyncerAlreadySynced
+=== RUN   TestGossipSyncerSyncTransitions
+=== PAUSE TestGossipSyncerSyncTransitions
+=== RUN   TestProcessSyncTransitionShutdown
+=== PAUSE TestProcessSyncTransitionShutdown
+=== RUN   TestGossipSyncerHistoricalSync
+=== PAUSE TestGossipSyncerHistoricalSync
+=== RUN   TestGossipSyncerSyncedSignal
+=== PAUSE TestGossipSyncerSyncedSignal
+=== RUN   TestGossipSyncerMaxChannelRangeReplies
+=== PAUSE TestGossipSyncerMaxChannelRangeReplies
+=== RUN   TestGossipSyncerMaxChannelRangeSCIDs
+=== PAUSE TestGossipSyncerMaxChannelRangeSCIDs
+=== RUN   TestGossipSyncerRotatesOnRejectedChannelRange
+=== PAUSE TestGossipSyncerRotatesOnRejectedChannelRange
+=== RUN   TestGossipSyncerDoesNotReuseQueuedRangeReply
+=== PAUSE TestGossipSyncerDoesNotReuseQueuedRangeReply
+=== RUN   TestGossipSyncerChanRangeReplyNoQuery
+=== PAUSE TestGossipSyncerChanRangeReplyNoQuery
+=== RUN   TestGossipSyncerCountsReceivedEncoding
+=== PAUSE TestGossipSyncerCountsReceivedEncoding
+=== RUN   TestGossipSyncerStateHandlerErrors
+=== PAUSE TestGossipSyncerStateHandlerErrors
+=== RUN   TestValidationBarrierSemaphore
+=== PAUSE TestValidationBarrierSemaphore
+=== RUN   TestValidationBarrierQuit
+=== PAUSE TestValidationBarrierQuit
+=== RUN   TestValidationBarrierParentJobsClear
+=== PAUSE TestValidationBarrierParentJobsClear
+=== CONT  TestPurgeBanEntries
+--- PASS: TestPurgeBanEntries (0.00s)
+=== CONT  TestValidationBarrierParentJobsClear
+=== CONT  TestPrematureLocalProofKept
+=== RUN   TestPrematureLocalProofKept/control
+=== PAUSE TestPrematureLocalProofKept/control
+=== RUN   TestPrematureLocalProofKept/restart
+=== PAUSE TestPrematureLocalProofKept/restart
+=== RUN   TestPrematureLocalProofKept/eviction
+=== PAUSE TestPrematureLocalProofKept/eviction
+=== CONT  TestPrematureLocalProofKept/control
+=== CONT  TestMessageStoreDeleteMessage
+=== CONT  TestGossipSyncerApplyNoHistoricalGossipFilter
+--- PASS: TestValidationBarrierParentJobsClear (0.00s)
+=== CONT  TestValidationBarrierQuit
+--- PASS: TestValidationBarrierQuit (0.05s)
+=== CONT  TestValidationBarrierSemaphore
+=== CONT  TestGossipSyncerStateHandlerErrors
+=== RUN   TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans
+=== PAUSE TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans
+=== RUN   TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans
+--- PASS: TestValidationBarrierSemaphore (0.05s)
+=== PAUSE TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans
+=== RUN   TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels
+=== PAUSE TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels
+=== RUN   TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels
+=== PAUSE TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels
+=== RUN   TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting
+=== PAUSE TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting
+=== CONT  TestGossipSyncerCountsReceivedEncoding
+=== CONT  TestGossipSyncerChanRangeReplyNoQuery
+--- PASS: TestGossipSyncerChanRangeReplyNoQuery (0.00s)
+=== CONT  TestGossipSyncerDoesNotReuseQueuedRangeReply
+--- PASS: TestGossipSyncerCountsReceivedEncoding (0.00s)
+--- PASS: TestGossipSyncerDoesNotReuseQueuedRangeReply (0.20s)
+=== CONT  TestGossipSyncerRotatesOnRejectedChannelRange
+=== RUN   TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit
+=== PAUSE TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit
+=== RUN   TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query
+=== PAUSE TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query
+=== CONT  TestGossipSyncerMaxChannelRangeSCIDs
+--- PASS: TestGossipSyncerMaxChannelRangeSCIDs (0.04s)
+=== CONT  TestGossipSyncerMaxChannelRangeReplies
+--- PASS: TestGossipSyncerMaxChannelRangeReplies (0.22s)
+=== CONT  TestGossipSyncerSyncedSignal
+--- PASS: TestGossipSyncerSyncedSignal (0.00s)
+=== CONT  TestGossipSyncerHistoricalSync
+--- PASS: TestGossipSyncerHistoricalSync (0.00s)
+=== CONT  TestProcessSyncTransitionShutdown
+=== CONT  TestGossipSyncerSyncTransitions
+=== RUN   TestGossipSyncerSyncTransitions/active_to_passive
+=== PAUSE TestGossipSyncerSyncTransitions/active_to_passive
+=== RUN   TestGossipSyncerSyncTransitions/passive_to_active
+=== PAUSE TestGossipSyncerSyncTransitions/passive_to_active
+=== CONT  TestGossipSyncerAlreadySynced
+--- PASS: TestGossipSyncerAlreadySynced (0.00s)
+=== CONT  TestGossipSyncerRoutineSync
+--- PASS: TestGossipSyncerRoutineSync (0.00s)
+=== CONT  TestGossipSyncerSynchronizeChanIDs
+--- PASS: TestGossipSyncerSynchronizeChanIDs (0.00s)
+=== CONT  TestGossipSyncerProcessChanRangeReply
+=== RUN   TestGossipSyncerProcessChanRangeReply/legacy
+=== PAUSE TestGossipSyncerProcessChanRangeReply/legacy
+=== RUN   TestGossipSyncerProcessChanRangeReply/block_ranges
+=== PAUSE TestGossipSyncerProcessChanRangeReply/block_ranges
+=== CONT  TestGossipSyncerHistoricalMultiPageStaleAndFailure
+=== CONT  TestGossipSyncerMaxRepliesCutoff
+=== RUN   TestGossipSyncerMaxRepliesCutoff/non-legacy
+=== PAUSE TestGossipSyncerMaxRepliesCutoff/non-legacy
+=== RUN   TestGossipSyncerMaxRepliesCutoff/legacy
+=== PAUSE TestGossipSyncerMaxRepliesCutoff/legacy
+=== RUN   TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit
+=== PAUSE TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit
+--- PASS: TestGossipSyncerHistoricalMultiPageStaleAndFailure (0.21s)
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size
+=== RUN   TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp
+=== PAUSE TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp
+=== CONT  TestGossipSyncerHistoricalPageQueriesChannels
+--- PASS: TestGossipSyncerHistoricalPageQueriesChannels (0.00s)
+=== CONT  TestGossipSyncerHistoricalChanRangePages
+--- PASS: TestGossipSyncerHistoricalChanRangePages (0.00s)
+=== CONT  TestGossipSyncerGenChanRangeQuery
+--- PASS: TestGossipSyncerGenChanRangeQuery (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQueryNoNewChans
+--- PASS: TestGossipSyncerReplyChanRangeQueryNoNewChans (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQueryBlockRange
+--- PASS: TestGossipSyncerReplyChanRangeQueryBlockRange (0.00s)
+=== CONT  TestGossipSyncerReplyChanRangeQuery
+--- PASS: TestGossipSyncerReplyChanRangeQuery (0.00s)
+=== CONT  TestGossipSyncerReplyShortChanIDs
+--- PASS: TestGossipSyncerReplyShortChanIDs (0.00s)
+=== CONT  TestGossipSyncerReplyShortChanIDsWrongChainHash
+--- PASS: TestGossipSyncerReplyShortChanIDsWrongChainHash (0.00s)
+=== CONT  TestGossipSyncerQueryChannelRangeWrongChainHash
+--- PASS: TestGossipSyncerQueryChannelRangeWrongChainHash (0.00s)
+=== CONT  TestGossipSyncerApplyGossipFilter
+--- PASS: TestGossipSyncerApplyGossipFilter (0.00s)
+=== CONT  TestRetransmit
+--- PASS: TestMessageStoreDeleteMessage (1.38s)
+=== CONT  TestMessageStoreUnsupportedMessage
+--- PASS: TestMessageStoreUnsupportedMessage (0.57s)
+=== CONT  TestMessageStoreMessages
+--- PASS: TestGossipSyncerApplyNoHistoricalGossipFilter (3.00s)
+=== CONT  TestProcessRemoteAnnouncementGossiperQuit
+--- PASS: TestProcessRemoteAnnouncementGossiperQuit (0.00s)
+=== CONT  TestProcessRemoteAnnouncementCtxCancel
+--- PASS: TestProcessRemoteAnnouncementCtxCancel (0.00s)
+=== CONT  TestProcessRemoteAnnouncementPeerQuit
+--- PASS: TestProcessRemoteAnnouncementPeerQuit (0.00s)
+=== CONT  TestPrematureAnnouncementProcessing
+--- PASS: TestRetransmit (2.39s)
+=== CONT  TestGossipSyncerRace
+--- PASS: TestPrematureAnnouncementProcessing (0.70s)
+=== CONT  TestGossiperShutdownWrongChainAnnouncement
+--- PASS: TestMessageStoreMessages (1.94s)
+=== CONT  TestRecoverGossipPanicNilJobID
+--- PASS: TestGossipSyncerRace (0.70s)
+=== CONT  TestRecoverGossipPanicSignalsDependents
+--- PASS: TestRecoverGossipPanicNilJobID (0.49s)
+=== CONT  TestRecoverGossipPanicBlockedErrorChannel
+--- PASS: TestGossiperShutdownWrongChainAnnouncement (0.77s)
+=== CONT  TestRecoverGossipPanic
+=== RUN   TestRecoverGossipPanic/panic_with_full_message_context
+=== PAUSE TestRecoverGossipPanic/panic_with_full_message_context
+=== RUN   TestRecoverGossipPanic/panic_with_nil_message
+=== PAUSE TestRecoverGossipPanic/panic_with_nil_message
+=== RUN   TestRecoverGossipPanic/panic_with_nil_error_promise
+=== PAUSE TestRecoverGossipPanic/panic_with_nil_error_promise
+=== CONT  TestChannelOnChainRejectionZombie
+=== CONT  TestChanAnnBanningChanPeer
+--- PASS: TestRecoverGossipPanicSignalsDependents (0.55s)
+--- PASS: TestRecoverGossipPanicBlockedErrorChannel (0.50s)
+=== CONT  TestChanAnnBanningNonChanPeer
+--- PASS: TestChannelOnChainRejectionZombie (0.47s)
+=== CONT  TestFutureMsgCacheEviction
+--- PASS: TestFutureMsgCacheEviction (0.00s)
+=== CONT  TestRejectCacheChannelAnn
+--- PASS: TestRejectCacheChannelAnn (0.38s)
+=== CONT  TestIgnoreOwnAnnouncement
+--- PASS: TestProcessSyncTransitionShutdown (5.10s)
+=== CONT  TestRateLimitChannelUpdates
+--- PASS: TestChanAnnBanningNonChanPeer (2.72s)
+=== CONT  TestRateLimitDeDup
+--- PASS: TestChanAnnBanningChanPeer (2.97s)
+=== CONT  TestBroadcastAnnsAfterGraphSynced
+--- PASS: TestIgnoreOwnAnnouncement (2.75s)
+=== CONT  TestCalculateCorrectSubBatchSizesDifferentDelay
+--- PASS: TestCalculateCorrectSubBatchSizesDifferentDelay (0.00s)
+=== CONT  TestCalculateCorrectSubBatchSizes
+--- PASS: TestCalculateCorrectSubBatchSizes (0.00s)
+=== CONT  TestProcessChannelAnnouncementOptionalMsgFields
+--- PASS: TestBroadcastAnnsAfterGraphSynced (0.60s)
+=== CONT  TestPeerAliasCollisionValidation
+--- PASS: TestProcessChannelAnnouncementOptionalMsgFields (0.14s)
+=== CONT  TestPropagateChanPolicyUpdate
+--- PASS: TestPeerAliasCollisionValidation (0.20s)
+=== CONT  TestSendChannelUpdateReliably
+--- PASS: TestRateLimitDeDup (1.03s)
+=== CONT  TestOptionalFieldsChannelUpdateValidation
+--- PASS: TestOptionalFieldsChannelUpdateValidation (0.20s)
+=== CONT  TestNodeAnnouncementNoChannels
+--- PASS: TestNodeAnnouncementNoChannels (0.64s)
+=== CONT  TestSyncManagerInitialHistoricalSync
+--- PASS: TestSyncManagerInitialHistoricalSync (2.20s)
+=== CONT  TestGossipSyncerLiveHorizonCoversInFlightUpdates
+--- PASS: TestGossipSyncerLiveHorizonCoversInFlightUpdates (0.00s)
+=== CONT  TestGossipSyncerFilterGossipMsgsAllInMemory
+--- PASS: TestGossipSyncerFilterGossipMsgsAllInMemory (0.00s)
+=== CONT  TestGossipSyncerFilterGossipMsgsNoHorizon
+--- PASS: TestGossipSyncerFilterGossipMsgsNoHorizon (0.01s)
+=== CONT  TestGossipSyncerQueueOrder
+--- PASS: TestGossipSyncerQueueOrder (0.00s)
+=== CONT  TestGossipSyncerQueueInvariants
+--- PASS: TestSendChannelUpdateReliably (3.59s)
+=== CONT  TestGossipSyncerQueueShutdown
+--- PASS: TestGossipSyncerQueueShutdown (0.20s)
+=== CONT  TestGossipSyncerQueueTimestampRangeConcurrent
+--- PASS: TestGossipSyncerQueueTimestampRangeConcurrent (0.60s)
+=== CONT  TestGossipSyncerQueueTimestampRangeFull
+--- PASS: TestGossipSyncerQueueTimestampRangeFull (0.00s)
+=== CONT  TestGossipSyncerQueueTimestampRange
+--- PASS: TestGossipSyncerQueueTimestampRange (0.00s)
+=== CONT  TestGossipSyncerSingleBacklogSend
+--- PASS: TestGossipSyncerSingleBacklogSend (0.40s)
+=== CONT  TestSyncManagerWaitUntilInitialHistoricalSync
+--- PASS: TestPropagateChanPolicyUpdate (6.02s)
+=== CONT  TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement
+--- PASS: TestRateLimitChannelUpdates (9.21s)
+=== CONT  TestSyncManagerForceHistoricalSync
+--- PASS: TestSyncManagerGraphSyncedAfterHistoricalSyncReplacement (1.20s)
+=== CONT  TestSyncManagerHistoricalSyncOnReconnect
+--- PASS: TestSyncManagerForceHistoricalSync (1.00s)
+=== CONT  TestPrematureAnnouncement
+--- PASS: TestSyncManagerWaitUntilInitialHistoricalSync (2.80s)
+=== CONT  TestZeroTimestampChannelUpdateRejection
+--- PASS: TestPrematureAnnouncement (0.29s)
+=== CONT  TestZeroTimestampNodeAnnouncementRejection
+--- PASS: TestSyncManagerHistoricalSyncOnReconnect (0.84s)
+=== CONT  TestExtraDataNodeAnnouncementValidation
+--- PASS: TestZeroTimestampChannelUpdateRejection (0.31s)
+=== CONT  TestExtraDataChannelUpdateValidation
+--- PASS: TestZeroTimestampNodeAnnouncementRejection (0.22s)
+=== CONT  TestExtraDataChannelAnnouncementValidation
+--- PASS: TestExtraDataNodeAnnouncementValidation (0.30s)
+=== CONT  TestReceiveRemoteChannelUpdateFirst
+--- PASS: TestExtraDataChannelUpdateValidation (0.27s)
+=== CONT  TestProcessZombieEdgeNowLive
+--- PASS: TestExtraDataChannelAnnouncementValidation (0.31s)
+=== CONT  TestRejectZombieEdge
+--- PASS: TestRejectZombieEdge (0.88s)
+=== CONT  TestForwardPrivateNodeAnnouncement
+=== CONT  TestDeDuplicatedAnnouncements
+--- PASS: TestProcessZombieEdgeNowLive (1.26s)
+--- PASS: TestDeDuplicatedAnnouncements (0.34s)
+=== CONT  TestSignatureAnnouncementFullProofWhenRemoteProof
+--- PASS: TestForwardPrivateNodeAnnouncement (0.93s)
+=== CONT  TestSignatureAnnouncementRetryAtStartup
+--- PASS: TestReceiveRemoteChannelUpdateFirst (1.95s)
+=== CONT  TestOrphanSignatureAnnouncement
+--- PASS: TestSignatureAnnouncementFullProofWhenRemoteProof (1.62s)
+=== CONT  TestSignatureAnnouncementLocalFirst
+--- PASS: TestOrphanSignatureAnnouncement (1.58s)
+=== CONT  TestSyncManagerReplacesOversizedHistoricalSyncer
+--- PASS: TestSignatureAnnouncementRetryAtStartup (2.08s)
+=== CONT  TestSyncManagerNoInitialHistoricalSync
+--- PASS: TestSignatureAnnouncementLocalFirst (1.78s)
+=== CONT  TestSyncManagerRotateActiveSyncerCandidate
+--- PASS: TestSyncManagerReplacesOversizedHistoricalSyncer (2.01s)
+=== CONT  TestSyncManagerIgnoresStaleHistoricalSyncFailure
+--- PASS: TestSyncManagerIgnoresStaleHistoricalSyncFailure (0.00s)
+=== CONT  TestSyncManagerStartsLateHistoricalReplacement
+=== NAME  TestGossipSyncerQueueInvariants
+    syncer_queue_test.go:255: [rapid] OK, passed 100 tests (10.733750503s)
+--- PASS: TestGossipSyncerQueueInvariants (10.73s)
+=== CONT  TestSyncManagerRetainsFailureAcrossReconnect
+--- PASS: TestSyncManagerNoInitialHistoricalSync (2.20s)
+=== CONT  TestSyncManagerCompletesInitialSyncBeforeReusingPeer
+--- PASS: TestSyncManagerStartsLateHistoricalReplacement (1.01s)
+=== CONT  TestSyncManagerAcksFailureBeforeReplacement
+--- PASS: TestSyncManagerRotateActiveSyncerCandidate (2.21s)
+=== CONT  TestReliableSenderFlow
+--- PASS: TestSyncManagerAcksFailureBeforeReplacement (1.00s)
+=== CONT  TestSyncManagerNewActiveSyncerAfterDisconnect
+--- PASS: TestSyncManagerCompletesInitialSyncBeforeReusingPeer (1.60s)
+=== CONT  TestSyncManagerNumActiveSyncers
+--- PASS: TestSyncManagerRetainsFailureAcrossReconnect (2.00s)
+=== CONT  TestReliableSenderStaleMessages
+--- PASS: TestReliableSenderStaleMessages (0.20s)
+=== CONT  TestFutureMsgCacheRetainedMemory
+--- PASS: TestFutureMsgCacheRetainedMemory (0.04s)
+=== CONT  TestProcessAnnouncement
+--- PASS: TestSyncManagerNewActiveSyncerAfterDisconnect (1.21s)
+=== CONT  TestCompleteGossipResultIdempotent
+--- PASS: TestCompleteGossipResultIdempotent (0.00s)
+=== CONT  TestAwaitGossipResultContextCancelled
+--- PASS: TestAwaitGossipResultContextCancelled (0.00s)
+=== CONT  TestAwaitGossipResultError
+--- PASS: TestAwaitGossipResultError (0.00s)
+=== CONT  TestAwaitGossipResultSuccess
+--- PASS: TestAwaitGossipResultSuccess (0.00s)
+=== CONT  TestFutureMsgCacheWeightedEviction
+--- PASS: TestFutureMsgCacheWeightedEviction (0.03s)
+=== CONT  TestFallBackSRVLookupNoSRVRecords
+--- PASS: TestFallBackSRVLookupNoSRVRecords (0.00s)
+=== CONT  TestReplyShortChanIDsWithLegacyAlias
+--- PASS: TestProcessAnnouncement (0.78s)
+=== CONT  TestFallBackSRVLookupNoShimAddrs
+--- PASS: TestFallBackSRVLookupNoShimAddrs (0.00s)
+=== CONT  TestFallBackSRVLookupEmptyAnswer
+--- PASS: TestFallBackSRVLookupEmptyAnswer (0.00s)
+=== CONT  TestGraphBootstrapperSkipsV2Onion
+--- PASS: TestGraphBootstrapperSkipsV2Onion (0.00s)
+=== CONT  TestFallBackSRVLookupSkipsNonSRV
+--- PASS: TestFallBackSRVLookupSkipsNonSRV (0.00s)
+=== CONT  TestPrematureLocalProofKept/eviction
+--- PASS: TestReliableSenderFlow (2.00s)
+=== CONT  TestLocalProofSkipsFutureCache
+=== CONT  TestPrematureLocalProofKept/restart
+--- PASS: TestLocalProofSkipsFutureCache (0.73s)
+=== CONT  TestGossipSyncerReplyChanRangeQueryDenseFirstBlock
+--- PASS: TestGossipSyncerReplyChanRangeQueryDenseFirstBlock (0.00s)
+=== CONT  TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans
+--- PASS: TestSyncManagerNumActiveSyncers (2.22s)
+=== CONT  TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels
+=== CONT  TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting
+=== CONT  TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels
+--- PASS: TestPrematureLocalProofKept (0.00s)
+    --- PASS: TestPrematureLocalProofKept/control (0.78s)
+    --- PASS: TestPrematureLocalProofKept/eviction (0.73s)
+    --- PASS: TestPrematureLocalProofKept/restart (1.00s)
+=== CONT  TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans
+=== CONT  TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit
+=== CONT  TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query
+--- PASS: TestGossipSyncerRotatesOnRejectedChannelRange (0.00s)
+    --- PASS: TestGossipSyncerRotatesOnRejectedChannelRange/SCID_limit (0.00s)
+    --- PASS: TestGossipSyncerRotatesOnRejectedChannelRange/range_before_query (0.00s)
+=== CONT  TestGossipSyncerSyncTransitions/active_to_passive
+=== CONT  TestGossipSyncerSyncTransitions/passive_to_active
+--- PASS: TestGossipSyncerSyncTransitions (0.00s)
+    --- PASS: TestGossipSyncerSyncTransitions/active_to_passive (0.00s)
+    --- PASS: TestGossipSyncerSyncTransitions/passive_to_active (0.00s)
+=== CONT  TestGossipSyncerProcessChanRangeReply/legacy
+=== CONT  TestGossipSyncerProcessChanRangeReply/block_ranges
+--- PASS: TestGossipSyncerProcessChanRangeReply (0.00s)
+    --- PASS: TestGossipSyncerProcessChanRangeReply/legacy (0.00s)
+    --- PASS: TestGossipSyncerProcessChanRangeReply/block_ranges (0.00s)
+=== CONT  TestGossipSyncerMaxRepliesCutoff/non-legacy
+=== CONT  TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit
+=== CONT  TestGossipSyncerMaxRepliesCutoff/legacy
+--- PASS: TestGossipSyncerMaxRepliesCutoff (0.00s)
+    --- PASS: TestGossipSyncerMaxRepliesCutoff/non-legacy (0.00s)
+    --- PASS: TestGossipSyncerMaxRepliesCutoff/complete_on_exact_limit (0.00s)
+    --- PASS: TestGossipSyncerMaxRepliesCutoff/legacy (0.00s)
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp
+=== CONT  TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size
+--- PASS: TestGossipSyncerHistoricalBoundaryHeights (0.00s)
+    --- PASS: TestGossipSyncerHistoricalBoundaryHeights/bestHeight_zero (0.00s)
+    --- PASS: TestGossipSyncerHistoricalBoundaryHeights/advanceHistoricalSync_uint32_clamp (0.00s)
+    --- PASS: TestGossipSyncerHistoricalBoundaryHeights/bestHeight_equals_page_size (0.00s)
+=== CONT  TestRecoverGossipPanic/panic_with_full_message_context
+--- PASS: TestReplyShortChanIDsWithLegacyAlias (2.21s)
+=== CONT  TestRecoverGossipPanic/panic_with_nil_error_promise
+=== CONT  TestRecoverGossipPanic/panic_with_nil_message
+--- PASS: TestGossipSyncerStateHandlerErrors (0.00s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/context_cancel_during_syncingChans (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/network_error_during_queryNewChannels (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/SCID_budget_exceeded_while_waiting (0.55s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/context_cancel_during_queryNewChannels (0.50s)
+    --- PASS: TestGossipSyncerStateHandlerErrors/peer_exit_during_syncingChans (0.50s)
+--- PASS: TestRecoverGossipPanic (0.00s)
+    --- PASS: TestRecoverGossipPanic/panic_with_nil_error_promise (0.39s)
+    --- PASS: TestRecoverGossipPanic/panic_with_full_message_context (0.40s)
+    --- PASS: TestRecoverGossipPanic/panic_with_nil_message (0.46s)
+PASS
+ok  	github.com/novamailinc/ant/discovery	28.508s
+
+Finished UTC: 2026-12-11 19:19:42
+Exit code: 0
+Duration seconds: 163

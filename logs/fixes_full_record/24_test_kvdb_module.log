@@ -1,0 +1,187 @@
+=== STEP 24: go test kvdb module ===
+Started UTC: 2026-12-11 19:32:09
+Command: bash -c cd "$HOME/workspace/ant/kvdb" && "$HOME/workspace/ant_go/go/bin/go" test -v -count=1 ./...
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/24_test_kvdb_module.log
+
+=== RUN   TestBolt
+=== RUN   TestBolt/read_cursor_empty_interval
+=== PAUSE TestBolt/read_cursor_empty_interval
+=== RUN   TestBolt/read_cursor_non_empty_interval
+=== PAUSE TestBolt/read_cursor_non_empty_interval
+=== RUN   TestBolt/read_write_cursor
+=== PAUSE TestBolt/read_write_cursor
+=== RUN   TestBolt/read_write_cursor_with_bucket_and_value
+=== PAUSE TestBolt/read_write_cursor_with_bucket_and_value
+=== RUN   TestBolt/read_write_cursor_prev_after_missed_seek
+=== PAUSE TestBolt/read_write_cursor_prev_after_missed_seek
+=== RUN   TestBolt/bucket_creation
+=== PAUSE TestBolt/bucket_creation
+=== RUN   TestBolt/bucket_deletion
+=== PAUSE TestBolt/bucket_deletion
+=== RUN   TestBolt/bucket_for_each
+=== PAUSE TestBolt/bucket_for_each
+=== RUN   TestBolt/bucket_for_each_with_error
+=== PAUSE TestBolt/bucket_for_each_with_error
+=== RUN   TestBolt/bucket_sequence
+=== PAUSE TestBolt/bucket_sequence
+=== RUN   TestBolt/key_clash
+=== PAUSE TestBolt/key_clash
+=== RUN   TestBolt/bucket_create_delete
+=== PAUSE TestBolt/bucket_create_delete
+=== RUN   TestBolt/bucket_lookup_after_delete
+=== PAUSE TestBolt/bucket_lookup_after_delete
+=== RUN   TestBolt/bucket_lookup_after_create
+=== PAUSE TestBolt/bucket_lookup_after_create
+=== RUN   TestBolt/bucket_lookup_across_txns
+=== PAUSE TestBolt/bucket_lookup_across_txns
+=== RUN   TestBolt/tx_manual_commit
+=== PAUSE TestBolt/tx_manual_commit
+=== RUN   TestBolt/tx_rollback
+=== PAUSE TestBolt/tx_rollback
+=== RUN   TestBolt/prefetch
+=== PAUSE TestBolt/prefetch
+=== CONT  TestBolt/read_cursor_empty_interval
+=== CONT  TestBolt/bucket_sequence
+=== CONT  TestBolt/bucket_lookup_across_txns
+=== CONT  TestBolt/bucket_lookup_after_delete
+=== CONT  TestBolt/bucket_create_delete
+=== CONT  TestBolt/key_clash
+=== CONT  TestBolt/bucket_for_each_with_error
+=== CONT  TestBolt/bucket_for_each
+=== CONT  TestBolt/bucket_deletion
+=== CONT  TestBolt/bucket_creation
+=== CONT  TestBolt/read_write_cursor_prev_after_missed_seek
+=== CONT  TestBolt/read_write_cursor_with_bucket_and_value
+=== CONT  TestBolt/read_write_cursor
+=== CONT  TestBolt/read_cursor_non_empty_interval
+=== CONT  TestBolt/bucket_lookup_after_create
+=== CONT  TestBolt/tx_rollback
+=== CONT  TestBolt/prefetch
+=== CONT  TestBolt/tx_manual_commit
+=== RUN   TestBolt/prefetch/prefetch_0_0
+=== RUN   TestBolt/prefetch/prefetch_0_1
+=== RUN   TestBolt/prefetch/prefetch_0_2
+=== RUN   TestBolt/prefetch/prefetch_0_3
+=== RUN   TestBolt/prefetch/prefetch_0_4
+=== RUN   TestBolt/prefetch/prefetch_0_5
+=== RUN   TestBolt/prefetch/prefetch_0_6
+=== RUN   TestBolt/prefetch/prefetch_0_7
+=== RUN   TestBolt/prefetch/prefetch_0_8
+=== RUN   TestBolt/prefetch/prefetch_0_9
+=== RUN   TestBolt/prefetch/prefetch_0_10
+=== RUN   TestBolt/prefetch/prefetch_1_0
+=== RUN   TestBolt/prefetch/prefetch_1_1
+=== RUN   TestBolt/prefetch/prefetch_1_2
+=== RUN   TestBolt/prefetch/prefetch_1_3
+=== RUN   TestBolt/prefetch/prefetch_1_4
+=== RUN   TestBolt/prefetch/prefetch_1_5
+=== RUN   TestBolt/prefetch/prefetch_1_6
+=== RUN   TestBolt/prefetch/prefetch_1_7
+=== RUN   TestBolt/prefetch/prefetch_1_8
+=== RUN   TestBolt/prefetch/prefetch_1_9
+=== RUN   TestBolt/prefetch/prefetch_1_10
+=== RUN   TestBolt/prefetch/prefetch_2_0
+=== RUN   TestBolt/prefetch/prefetch_2_1
+=== RUN   TestBolt/prefetch/prefetch_2_2
+=== RUN   TestBolt/prefetch/prefetch_2_3
+=== RUN   TestBolt/prefetch/prefetch_2_4
+=== RUN   TestBolt/prefetch/prefetch_2_5
+=== RUN   TestBolt/prefetch/prefetch_2_6
+=== RUN   TestBolt/prefetch/prefetch_2_7
+=== RUN   TestBolt/prefetch/prefetch_2_8
+=== RUN   TestBolt/prefetch/prefetch_2_9
+=== RUN   TestBolt/prefetch/prefetch_2_10
+=== RUN   TestBolt/prefetch/prefetch_3_0
+=== RUN   TestBolt/prefetch/prefetch_3_1
+=== RUN   TestBolt/prefetch/prefetch_3_2
+=== RUN   TestBolt/prefetch/prefetch_3_3
+=== RUN   TestBolt/prefetch/prefetch_3_4
+=== RUN   TestBolt/prefetch/prefetch_3_5
+=== RUN   TestBolt/prefetch/prefetch_3_6
+=== RUN   TestBolt/prefetch/prefetch_3_7
+=== RUN   TestBolt/prefetch/prefetch_3_8
+=== RUN   TestBolt/prefetch/prefetch_3_9
+=== RUN   TestBolt/prefetch/prefetch_3_10
+--- PASS: TestBolt (0.00s)
+    --- PASS: TestBolt/read_cursor_empty_interval (0.18s)
+    --- PASS: TestBolt/bucket_lookup_after_delete (0.20s)
+    --- PASS: TestBolt/bucket_sequence (0.20s)
+    --- PASS: TestBolt/bucket_lookup_across_txns (0.31s)
+    --- PASS: TestBolt/bucket_for_each_with_error (0.20s)
+    --- PASS: TestBolt/bucket_for_each (0.16s)
+    --- PASS: TestBolt/key_clash (0.27s)
+    --- PASS: TestBolt/bucket_create_delete (0.38s)
+    --- PASS: TestBolt/bucket_deletion (0.17s)
+    --- PASS: TestBolt/bucket_creation (0.15s)
+    --- PASS: TestBolt/read_write_cursor_prev_after_missed_seek (0.27s)
+    --- PASS: TestBolt/read_write_cursor_with_bucket_and_value (0.20s)
+    --- PASS: TestBolt/read_cursor_non_empty_interval (0.18s)
+    --- PASS: TestBolt/tx_rollback (0.03s)
+    --- PASS: TestBolt/read_write_cursor (0.25s)
+    --- PASS: TestBolt/bucket_lookup_after_create (0.10s)
+    --- PASS: TestBolt/tx_manual_commit (0.17s)
+    --- PASS: TestBolt/prefetch (9.44s)
+        --- PASS: TestBolt/prefetch/prefetch_0_0 (0.20s)
+        --- PASS: TestBolt/prefetch/prefetch_0_1 (0.13s)
+        --- PASS: TestBolt/prefetch/prefetch_0_2 (0.15s)
+        --- PASS: TestBolt/prefetch/prefetch_0_3 (0.13s)
+        --- PASS: TestBolt/prefetch/prefetch_0_4 (0.13s)
+        --- PASS: TestBolt/prefetch/prefetch_0_5 (0.12s)
+        --- PASS: TestBolt/prefetch/prefetch_0_6 (0.10s)
+        --- PASS: TestBolt/prefetch/prefetch_0_7 (0.14s)
+        --- PASS: TestBolt/prefetch/prefetch_0_8 (0.14s)
+        --- PASS: TestBolt/prefetch/prefetch_0_9 (0.12s)
+        --- PASS: TestBolt/prefetch/prefetch_0_10 (0.12s)
+        --- PASS: TestBolt/prefetch/prefetch_1_0 (0.18s)
+        --- PASS: TestBolt/prefetch/prefetch_1_1 (0.18s)
+        --- PASS: TestBolt/prefetch/prefetch_1_2 (0.15s)
+        --- PASS: TestBolt/prefetch/prefetch_1_3 (0.29s)
+        --- PASS: TestBolt/prefetch/prefetch_1_4 (0.16s)
+        --- PASS: TestBolt/prefetch/prefetch_1_5 (0.45s)
+        --- PASS: TestBolt/prefetch/prefetch_1_6 (0.31s)
+        --- PASS: TestBolt/prefetch/prefetch_1_7 (0.19s)
+        --- PASS: TestBolt/prefetch/prefetch_1_8 (0.21s)
+        --- PASS: TestBolt/prefetch/prefetch_1_9 (0.34s)
+        --- PASS: TestBolt/prefetch/prefetch_1_10 (0.14s)
+        --- PASS: TestBolt/prefetch/prefetch_2_0 (0.20s)
+        --- PASS: TestBolt/prefetch/prefetch_2_1 (0.18s)
+        --- PASS: TestBolt/prefetch/prefetch_2_2 (0.16s)
+        --- PASS: TestBolt/prefetch/prefetch_2_3 (0.21s)
+        --- PASS: TestBolt/prefetch/prefetch_2_4 (0.18s)
+        --- PASS: TestBolt/prefetch/prefetch_2_5 (0.14s)
+        --- PASS: TestBolt/prefetch/prefetch_2_6 (0.13s)
+        --- PASS: TestBolt/prefetch/prefetch_2_7 (0.16s)
+        --- PASS: TestBolt/prefetch/prefetch_2_8 (0.14s)
+        --- PASS: TestBolt/prefetch/prefetch_2_9 (0.37s)
+        --- PASS: TestBolt/prefetch/prefetch_2_10 (0.23s)
+        --- PASS: TestBolt/prefetch/prefetch_3_0 (0.15s)
+        --- PASS: TestBolt/prefetch/prefetch_3_1 (0.16s)
+        --- PASS: TestBolt/prefetch/prefetch_3_2 (0.19s)
+        --- PASS: TestBolt/prefetch/prefetch_3_3 (0.18s)
+        --- PASS: TestBolt/prefetch/prefetch_3_4 (0.37s)
+        --- PASS: TestBolt/prefetch/prefetch_3_5 (0.30s)
+        --- PASS: TestBolt/prefetch/prefetch_3_6 (0.32s)
+        --- PASS: TestBolt/prefetch/prefetch_3_7 (0.35s)
+        --- PASS: TestBolt/prefetch/prefetch_3_8 (0.27s)
+        --- PASS: TestBolt/prefetch/prefetch_3_9 (0.39s)
+        --- PASS: TestBolt/prefetch/prefetch_3_10 (0.53s)
+PASS
+ok  	github.com/novamailinc/ant/kvdb	10.291s
+?   	github.com/novamailinc/ant/kvdb/etcd	[no test files]
+?   	github.com/novamailinc/ant/kvdb/postgres	[no test files]
+=== RUN   TestDbConnSetBudget
+=== RUN   TestDbConnSetBudget/pgx
+=== RUN   TestDbConnSetBudget/no_shared_server
+=== RUN   TestDbConnSetBudget/mixed
+--- PASS: TestDbConnSetBudget (0.00s)
+    --- PASS: TestDbConnSetBudget/pgx (0.00s)
+    --- PASS: TestDbConnSetBudget/no_shared_server (0.00s)
+    --- PASS: TestDbConnSetBudget/mixed (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/kvdb/sqlbase	0.008s
+?   	github.com/novamailinc/ant/kvdb/sqlite	[no test files]
+
+Finished UTC: 2026-12-11 19:32:35
+Exit code: 0
+Duration seconds: 26

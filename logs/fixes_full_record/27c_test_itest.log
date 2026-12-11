@@ -1,0 +1,34 @@
+=== STEP 27c: go test itest bounded attempt 3 with antexec btcdexec ===
+Started UTC: 2026-12-11 21:33:54
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 25m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27c_test_itest.log
+
+=========> tranche 0 finished, tested 392 cases, mined blocks: 709
+--- FAIL: TestAetherNetworkDaemon (1497.72s)
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:10002 with the chain backend...
+    --- FAIL: TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size (7.13s)
+        harness_node.go:395: Starting node (name=wumbo) with PID=10543
+        harness_node.go:395: Starting node (name=wumbo2) with PID=10558
+        harness.go:1268: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness.go:1268
+            	            				/home/hatch/workspace/ant/itest/ant_max_channel_size_test.go:40
+            	            				/home/hatch/workspace/ant/lntest/harness.go:338
+            	            				/home/hatch/workspace/ant/itest/ant_test.go:147
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	"rpc error: code = Unknown desc = not enough witness outputs to create funding transaction, need 100.00000001 BTC only have 11 BTC available" does not contain "chan size of 100.00000001 BTC exceeds maximum chan size of 100 BTC"
+            	Test:       	TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size
+            	Messages:   	unexpected error returned, want chan size of 100.00000001 BTC exceeds maximum chan size of 100 BTC, got rpc error: code = Unknown desc = not enough witness outputs to create funding transaction, need 100.00000001 BTC only have 11 BTC available
+        harness.go:416: finished test: maximum_channel_size, start height=1147, end height=1148, mined blocks=1
+        harness.go:375: test failed, skipped cleanup
+    ant_test.go:155: Failure time: 2026-12-11 21:59:32.428
+FAIL
+FAIL	github.com/novamailinc/ant/itest	1497.929s
+FAIL
+
+Finished UTC: 2026-12-11 21:59:32
+Exit code: 1
+Duration seconds: 1538

@@ -1,0 +1,10 @@
+=== STEP 19: go vet ./... after fixes ===
+Started UTC: 2026-12-11 19:02:50
+Command: /home/hatch/workspace/ant_go/go/bin/go vet ./...
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/19_vet_all_after_fixes.log
+
+
+Finished UTC: 2026-12-11 19:10:32
+Exit code: 0
+Duration seconds: 462

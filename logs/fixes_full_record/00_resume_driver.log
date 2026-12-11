@@ -1,0 +1,13 @@
+RESUMED after reboot
+Commit hash for stamp: d2756b013074bc556af014c9aa5c8ac79db1b5e3
+STEP 25 done exit 1: go test invoices
+STEP 26 done exit 0: go test migrations
+STEP 27 done exit 1: go test itest bounded attempt
+STEP 28 done exit 0: build stamped ant antcli
+STEP 29 done exit 0: combined regtest two operators
+STEP 30 done exit 1: three operator regtest
+STEP 31 done exit 0: overcap 101 BTC refused
+STEP 32 done exit 0: fresh node default regtest and mainnet refused
+STEP 33 done exit 0: live negative handshake
+STEP 34 done exit 0: bitcoin core wiring proof with guard
+RERUN_RESUME_DONE

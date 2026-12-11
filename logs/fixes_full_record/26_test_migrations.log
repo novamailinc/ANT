@@ -1,0 +1,55 @@
+=== STEP 26: go test migrations ===
+Started UTC: 2026-12-11 20:12:38
+Command: /home/hatch/workspace/ant_go/go/bin/go test -v -count=1 ./channeldb/migration13/ ./channeldb/migration23/ ./channeldb/migration_01_to_11/ ./graph/db/migration1/ ./payments/db/migration1/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/26_test_migrations.log
+
+=== RUN   TestMigrateMpp
+--- PASS: TestMigrateMpp (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration13	0.011s
+=== RUN   TestMigrateHtlcAttempts
+    migration_test.go:159: migration error: key must be a bucket: 'payments-root-bucket'
+    migration_test.go:159: migration error: key must be a bucket: 'payment-htlcs-bucket'
+    migration_test.go:159: migration error: non bucket element '[0 0 0 0 0 0 0 2]' in 'payment-htlcs-bucket' bucket
+--- PASS: TestMigrateHtlcAttempts (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration23	0.010s
+=== RUN   TestMigrateInvoices
+=== PAUSE TestMigrateInvoices
+=== RUN   TestMigrateInvoicesHodl
+=== PAUSE TestMigrateInvoicesHodl
+=== RUN   TestPaymentStatusesMigration
+=== PAUSE TestPaymentStatusesMigration
+=== RUN   TestMigrateOptionalChannelCloseSummaryFields
+=== PAUSE TestMigrateOptionalChannelCloseSummaryFields
+=== RUN   TestMigrateGossipMessageStoreKeys
+=== PAUSE TestMigrateGossipMessageStoreKeys
+=== RUN   TestOutgoingPaymentsMigration
+=== PAUSE TestOutgoingPaymentsMigration
+=== RUN   TestPaymentRouteSerialization
+=== PAUSE TestPaymentRouteSerialization
+=== RUN   TestNotCoveredMigrations
+--- PASS: TestNotCoveredMigrations (0.00s)
+=== CONT  TestMigrateInvoices
+=== CONT  TestMigrateGossipMessageStoreKeys
+=== CONT  TestMigrateOptionalChannelCloseSummaryFields
+=== CONT  TestPaymentStatusesMigration
+--- PASS: TestMigrateInvoices (0.36s)
+=== CONT  TestMigrateInvoicesHodl
+--- PASS: TestMigrateGossipMessageStoreKeys (0.41s)
+=== CONT  TestOutgoingPaymentsMigration
+--- PASS: TestPaymentStatusesMigration (0.48s)
+=== CONT  TestPaymentRouteSerialization
+--- PASS: TestMigrateInvoicesHodl (0.30s)
+--- PASS: TestPaymentRouteSerialization (0.31s)
+--- PASS: TestOutgoingPaymentsMigration (0.53s)
+--- PASS: TestMigrateOptionalChannelCloseSummaryFields (1.07s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration_01_to_11	1.167s
+?   	github.com/novamailinc/ant/graph/db/migration1	[no test files]
+?   	github.com/novamailinc/ant/payments/db/migration1	[no test files]
+
+Finished UTC: 2026-12-11 20:12:59
+Exit code: 0
+Duration seconds: 21

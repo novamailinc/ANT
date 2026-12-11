@@ -1,0 +1,228 @@
+=== STEP 32b: fresh node regtest bbolt proof ===
+Started UTC: 2026-12-11 20:59:46
+Command: bash -c 
+set -x
+BITCOIND="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind"
+BITCOIN_CLI="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli"
+ANT="$HOME/workspace/ant_build/ant"
+ANTCLI="$HOME/workspace/ant_build/antcli"
+GUARD="$HOME/workspace/ant/scripts/regtest_guard.sh"
+WORK="$HOME/workspace/ant_regtest_fresh_fixes"
+rm -rf "$WORK"
+mkdir -p "$WORK/core" "$WORK/ant"
+cat > "$WORK/core/bitcoin.conf" <<EOF
+regtest=1
+server=1
+listen=1
+discover=0
+dnsseed=0
+rpcuser=ant
+rpcpassword=antpass
+[regtest]
+rpcport=18563
+port=18564
+zmqpubrawblock=tcp://127.0.0.1:29006
+zmqpubrawtx=tcp://127.0.0.1:29007
+fallbackfee=0.00001
+EOF
+"$BITCOIND" -datadir="$WORK/core" -daemon
+sleep 6
+"$GUARD" "$BITCOIN_CLI" "$WORK/core" ant antpass
+ADDR=$("$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress)
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 101 "$ADDR"
+"$ANT" --antdir="$WORK/ant" --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18563 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29006 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29007 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --debuglevel=debug --noseedbackup > "$WORK/ant_stdout.log" 2>&1 &
+ANT_PID=$!
+echo "ANT pid $ANT_PID"
+sleep 25
+"$ANTCLI" --antdir="$WORK/ant" --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+echo "--- bbolt restored log message in the fresh node log ---"
+grep -i "Opening bbolt database" "$WORK/ant/logs/bitcoin/regtest/ant.log"
+echo "--- network regtest line ---"
+grep -i "network=regtest" "$WORK/ant/logs/bitcoin/regtest/ant.log"
+echo "--- stop ---"
+kill $ANT_PID
+sleep 3
+kill -9 $ANT_PID 2>/dev/null || true
+"$BITCOIN_CLI" -datadir="$WORK/core" -regtest -rpcuser=ant -rpcpassword=antpass stop
+sleep 4
+ps aux | grep -E "bitcoind|ant_build/ant" | grep -v grep || echo "no bitcoind or ant processes running"
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/32b_fresh_node_bbolt.log
+
++ BITCOIND=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind
++ BITCOIN_CLI=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli
++ ANT=/home/hatch/workspace/ant_build/ant
++ ANTCLI=/home/hatch/workspace/ant_build/antcli
++ GUARD=/home/hatch/workspace/ant/scripts/regtest_guard.sh
++ WORK=/home/hatch/workspace/ant_regtest_fresh_fixes
++ rm -rf /home/hatch/workspace/ant_regtest_fresh_fixes
++ mkdir -p /home/hatch/workspace/ant_regtest_fresh_fixes/core /home/hatch/workspace/ant_regtest_fresh_fixes/ant
++ cat
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_fresh_fixes/core -daemon
+Bitcoin Core starting
++ sleep 6
++ /home/hatch/workspace/ant/scripts/regtest_guard.sh /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli /home/hatch/workspace/ant_regtest_fresh_fixes/core ant antpass
+REGTEST GUARD: chain reported is regtest
+REGTEST GUARD PASS: chain is regtest.
+++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_fresh_fixes/core -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress
+error code: -18
+error message:
+No wallet is loaded. Load a wallet using loadwallet or create a new one with createwallet. (Note: A default wallet is no longer automatically created)
++ ADDR=
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_fresh_fixes/core -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 101 ''
+error code: -5
+error message:
+Error: Invalid address
++ ANT_PID=30529
++ echo 'ANT pid 30529'
+ANT pid 30529
++ sleep 25
++ /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest_fresh_fixes/ant --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18563 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29006 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29007 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --debuglevel=debug --noseedbackup
++ /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest_fresh_fixes/ant --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+{
+    "version": "0.21.99-beta commit=d2756b013074bc556af014c9aa5c8ac79db1b5e3",
+    "commit_hash": "d2756b013074bc556af014c9aa5c8ac79db1b5e3",
+    "identity_pubkey": "03a26925a5602439cafa204f42a1e1ef11392dd6c95428bb987c0dd68e82054ad6",
+    "alias": "03a26925a5602439cafa",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 0,
+    "block_hash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+    "best_header_timestamp": "1296688602",
+    "synced_to_chain": false,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-blinding",
+            "is_required": false,
+            "is_known": true
+        },
+        "27": {
+            "name": "shutdown-any-segwit",
+            "is_required": false,
+            "is_known": true
+        },
+        "30": {
+            "name": "amp",
+            "is_required": true,
+            "is_known": true
+        },
+        "31": {
+            "name": "amp",
+            "is_required": false,
+            "is_known": true
+        },
+        "35": {
+            "name": "quiescence",
+            "is_required": false,
+            "is_known": true
+        },
+        "39": {
+            "name": "onion-messages",
+            "is_required": false,
+            "is_known": true
+        },
+        "44": {
+            "name": "explicit-commitment-type",
+            "is_required": true,
+            "is_known": true
+        },
+        "261": {
+            "name": "accountable-x",
+            "is_required": false,
+            "is_known": true
+        },
+        "2023": {
+            "name": "script-enforced-lease",
+            "is_required": false,
+            "is_known": true
+        }
+    },
+    "require_htlc_interceptor": false,
+    "store_final_htlc_resolutions": false,
+    "wallet_synced": false,
+    "graph_cache_status": "GRAPH_CACHE_STATUS_LOADING"
+}
++ echo '--- bbolt restored log message in the fresh node log ---'
+--- bbolt restored log message in the fresh node log ---
++ grep -i 'Opening bbolt database' /home/hatch/workspace/ant_regtest_fresh_fixes/ant/logs/bitcoin/regtest/ant.log
+2026-12-11 20:59:52.447 [INF] ANT: Opening bbolt database, sync_freelist=false, auto_compact=false
++ echo '--- network regtest line ---'
+--- network regtest line ---
++ grep -i network=regtest /home/hatch/workspace/ant_regtest_fresh_fixes/ant/logs/bitcoin/regtest/ant.log
+2026-12-11 20:59:52.442 [INF] ANT: Network Info rev=d2756b active_chain=Bitcoin network=regtest
++ echo '--- stop ---'
+--- stop ---
++ kill 30529
++ sleep 3
++ kill -9 30529
++ true
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_fresh_fixes/core -regtest -rpcuser=ant -rpcpassword=antpass stop
+Bitcoin Core stopping
++ sleep 4
++ ps aux
++ grep -v grep
++ grep -E 'bitcoind|ant_build/ant'
++ echo 'no bitcoind or ant processes running'
+no bitcoind or ant processes running
+
+Finished UTC: 2026-12-11 21:00:24
+Exit code: 0
+Duration seconds: 38

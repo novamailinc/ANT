@@ -1,0 +1,31 @@
+
+Fixes Phase 1 and Phase 2 rerun started UTC: 2026-12-11 19:02:49
+Commit hash for stamp: d2756b013074bc556af014c9aa5c8ac79db1b5e3
+STEP 19: go vet ./... after fixes | Started 2026-12-11 19:10:32 | Exit code: 0 | Duration seconds: 462 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/19_vet_all_after_fixes.log
+STEP 20: go build ./... after fixes | Started 2026-12-11 19:12:05 | Exit code: 0 | Duration seconds: 93 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/20_build_all_after_fixes.log
+STEP 21: go test original packages | Started 2026-12-11 19:16:59 | Exit code: 0 | Duration seconds: 294 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/21_test_original_packages.log
+STEP 22: go test widened fast packages | Started 2026-12-11 19:19:42 | Exit code: 0 | Duration seconds: 163 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/22_test_widened_fast.log
+STEP 23: go test htlcswitch dev tags | Started 2026-12-11 19:32:09 | Exit code: 0 | Duration seconds: 747 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/23_test_htlcswitch_dev.log
+STEP 24: go test kvdb module | Started 2026-12-11 19:32:35 | Exit code: 0 | Duration seconds: 26 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/24_test_kvdb_module.log
+
+RESUME after host reboot at about 19:39 UTC Dec 11 2026, which killed the driver during step 25. Steps 19 to 24 already passed and are logged. Resuming at step 25, UTC: 2026-12-11 20:04:52
+STEP 25: go test invoices | Started 2026-12-11 20:12:38 | Exit code: 1 | Duration seconds: 466 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/25_test_invoices.log
+STEP 26: go test migrations | Started 2026-12-11 20:12:59 | Exit code: 0 | Duration seconds: 21 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/26_test_migrations.log
+STEP 27: go test itest bounded attempt | Started 2026-12-11 20:23:06 | Exit code: 1 | Duration seconds: 607 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27_test_itest.log
+STEP 28: build stamped ant antcli | Started 2026-12-11 20:43:35 | Exit code: 0 | Duration seconds: 1229 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/28_build_stamped_binaries.log
+STEP 29: combined regtest two operators | Started 2026-12-11 20:45:17 | Exit code: 0 | Duration seconds: 102 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/29_regtest_combined.log
+STEP 30: three operator regtest | Started 2026-12-11 20:49:58 | Exit code: 1 | Duration seconds: 281 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/30_regtest_three_operator.log
+STEP 31: overcap 101 BTC refused | Started 2026-12-11 20:51:16 | Exit code: 0 | Duration seconds: 77 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/31_regtest_overcap.log
+STEP 32: fresh node default regtest and mainnet refused | Started 2026-12-11 20:51:17 | Exit code: 0 | Duration seconds: 1 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/32_default_network.log
+STEP 33: live negative handshake | Started 2026-12-11 20:52:10 | Exit code: 0 | Duration seconds: 53 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/33_live_negative_handshake.log
+STEP 34: bitcoin core wiring proof with guard | Started 2026-12-11 20:52:18 | Exit code: 0 | Duration seconds: 8 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/34_core_wiring.log
+Fixes Phase 1 and Phase 2 rerun finished UTC: 2026-12-11 20:52:18
+
+FOLLOW UP after resumed rerun, UTC: 2026-12-11 20:56:19
+STEP 30b: three operator regtest rerun attempt 2 | Started 2026-12-11 20:59:46 | Exit code: 0 | Duration seconds: 207 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/30b_regtest_three_operator_rerun.log
+STEP 32b: fresh node regtest bbolt proof | Started 2026-12-11 21:00:24 | Exit code: 0 | Duration seconds: 38 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/32b_fresh_node_bbolt.log
+STEP 27a: build itest binaries ant-itest btcd-itest | Started 2026-12-11 21:18:12 | Exit code: 0 | Duration seconds: 1068 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27a_build_itest_binaries.log
+STEP 27b: go test itest bounded attempt 2 with binaries | Started 2026-12-11 21:18:54 | Exit code: 1 | Duration seconds: 42 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27b_test_itest.log
+Follow up driver finished UTC: 2026-12-11 21:18:54
+STEP 27c: go test itest bounded attempt 3 with antexec btcdexec | Started 2026-12-11 21:59:32 | Exit code: 1 | Duration seconds: 1538 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27c_test_itest.log
+STEP 27d: go test itest maximum_channel_size subtest only | Started 2026-12-11 22:02:07 | Exit code: 0 | Duration seconds: 108 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27d_test_itest_maxchansize.log

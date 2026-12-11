@@ -1,0 +1,109 @@
+=== STEP 34: bitcoin core wiring proof with guard ===
+Started UTC: 2026-12-11 20:52:10
+Command: bash -c 
+set -x
+BITCOIND="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind"
+BITCOIN_CLI="$HOME/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli"
+GUARD="$HOME/workspace/ant/scripts/regtest_guard.sh"
+WORK="$HOME/workspace/ant_regtest_corewire_fixes"
+rm -rf "$WORK"
+mkdir -p "$WORK"
+cat > "$WORK/bitcoin.conf" <<EOF
+regtest=1
+server=1
+listen=1
+discover=0
+dnsseed=0
+rpcuser=ant
+rpcpassword=antpass
+rpcport=18561
+port=18562
+zmqpubrawblock=tcp://127.0.0.1:29004
+zmqpubrawtx=tcp://127.0.0.1:29005
+fallbackfee=0.00001
+EOF
+"$BITCOIND" --version | head -3
+"$BITCOIND" -datadir="$WORK" -daemon
+sleep 5
+"$GUARD" "$BITCOIN_CLI" "$WORK" ant antpass
+"$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+"$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass getzmqnotifications
+ADDR=$("$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress)
+"$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 "$ADDR"
+"$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+"$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass getbalance
+"$BITCOIN_CLI" -datadir="$WORK" -regtest -rpcuser=ant -rpcpassword=antpass stop
+sleep 3
+ps aux | grep bitcoind | grep -v grep || echo "no bitcoind processes running"
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/34_core_wiring.log
+
++ BITCOIND=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind
++ BITCOIN_CLI=/home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli
++ GUARD=/home/hatch/workspace/ant/scripts/regtest_guard.sh
++ WORK=/home/hatch/workspace/ant_regtest_corewire_fixes
++ rm -rf /home/hatch/workspace/ant_regtest_corewire_fixes
++ mkdir -p /home/hatch/workspace/ant_regtest_corewire_fixes
++ cat
++ head -3
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind --version
+Bitcoin Core daemon version v31.1.0 bitcoind
+Copyright (C) 2009-2026 The Bitcoin Core developers
+
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -daemon
+Error: Config setting for -port only applied on regtest network when in [regtest] section.
+Config setting for -rpcport only applied on regtest network when in [regtest] section.
+
++ sleep 5
++ /home/hatch/workspace/ant/scripts/regtest_guard.sh /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli /home/hatch/workspace/ant_regtest_corewire_fixes ant antpass
+REGTEST GUARD FAIL: getblockchaininfo failed, exit 1: error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass getzmqnotifications
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
+++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ ADDR=
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 1 ''
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass getbalance
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest_corewire_fixes -regtest -rpcuser=ant -rpcpassword=antpass stop
+error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
++ sleep 3
++ ps aux
++ grep bitcoind
++ grep -v grep
++ echo 'no bitcoind processes running'
+no bitcoind processes running
+
+Finished UTC: 2026-12-11 20:52:18
+Exit code: 0
+Duration seconds: 8

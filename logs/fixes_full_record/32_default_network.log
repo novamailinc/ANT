@@ -1,0 +1,68 @@
+=== STEP 32: fresh node default regtest and mainnet refused ===
+Started UTC: 2026-12-11 20:51:16
+Command: bash -c 
+set -x
+WORK="$HOME/workspace/ant_regtest_default_fixes"
+rm -rf "$WORK"
+mkdir -p "$WORK"
+echo "--- binary used ---"
+ls -l "$HOME/workspace/ant_build/ant"
+"$HOME/workspace/ant_build/ant" --version
+echo "--- run 1: no network flag, timeout 25 seconds ---"
+timeout 25 "$HOME/workspace/ant_build/ant" --antdir="$WORK/ant" > "$WORK/run1_stdout.log" 2>&1
+echo "run 1 exit code: $? (124 means timeout killed it while still running, which is expected for a started node)"
+echo "--- run 1 stdout ---"
+cat "$WORK/run1_stdout.log"
+echo "--- run 1 grep bbolt restored log message ---"
+grep -r -i "Opening bbolt database" "$WORK" 2>/dev/null | head -5
+echo "--- run 1 grep regtest in logs ---"
+grep -r -i "network=regtest" "$WORK" 2>/dev/null | head -5
+echo "--- run 2: --bitcoin.mainnet, must be refused ---"
+timeout 25 "$HOME/workspace/ant_build/ant" --antdir="$WORK/ant2" --bitcoin.mainnet > "$WORK/run2_stdout.log" 2>&1
+echo "run 2 exit code: $? (non zero expected, mainnet refused)"
+echo "--- run 2 stdout ---"
+cat "$WORK/run2_stdout.log"
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/32_default_network.log
+
++ WORK=/home/hatch/workspace/ant_regtest_default_fixes
++ rm -rf /home/hatch/workspace/ant_regtest_default_fixes
++ mkdir -p /home/hatch/workspace/ant_regtest_default_fixes
++ echo '--- binary used ---'
+--- binary used ---
++ ls -l /home/hatch/workspace/ant_build/ant
+-rwxrwx--- 1 root nogroup 117360285 Dec 11 20:42 /home/hatch/workspace/ant_build/ant
++ /home/hatch/workspace/ant_build/ant --version
+ant version 0.21.99-beta commit=d2756b013074bc556af014c9aa5c8ac79db1b5e3
++ echo '--- run 1: no network flag, timeout 25 seconds ---'
+--- run 1: no network flag, timeout 25 seconds ---
++ timeout 25 /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest_default_fixes/ant
++ echo 'run 1 exit code: 1 (124 means timeout killed it while still running, which is expected for a started node)'
+run 1 exit code: 1 (124 means timeout killed it while still running, which is expected for a started node)
++ echo '--- run 1 stdout ---'
+--- run 1 stdout ---
++ cat /home/hatch/workspace/ant_regtest_default_fixes/run1_stdout.log
+Attempting automatic RPC configuration to btcd
+failed to load config: ValidateConfig: unable to load RPC credentials for btcd: unable to extract RPC credentials: open /root/.btcd/btcd.conf: no such file or directory, cannot start w/o RPC connection
++ echo '--- run 1 grep bbolt restored log message ---'
+--- run 1 grep bbolt restored log message ---
++ grep -r -i 'Opening bbolt database' /home/hatch/workspace/ant_regtest_default_fixes
++ head -5
++ echo '--- run 1 grep regtest in logs ---'
+--- run 1 grep regtest in logs ---
++ grep -r -i network=regtest /home/hatch/workspace/ant_regtest_default_fixes
++ head -5
++ echo '--- run 2: --bitcoin.mainnet, must be refused ---'
+--- run 2: --bitcoin.mainnet, must be refused ---
++ timeout 25 /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest_default_fixes/ant2 --bitcoin.mainnet
++ echo 'run 2 exit code: 1 (non zero expected, mainnet refused)'
+run 2 exit code: 1 (non zero expected, mainnet refused)
++ echo '--- run 2 stdout ---'
+--- run 2 stdout ---
++ cat /home/hatch/workspace/ant_regtest_default_fixes/run2_stdout.log
+failed to load config: ValidateConfig: ANT is regtest only: mainnet is refused, use --bitcoin.regtest
+
+Finished UTC: 2026-12-11 20:51:17
+Exit code: 0
+Duration seconds: 1

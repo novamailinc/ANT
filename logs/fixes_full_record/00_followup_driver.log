@@ -1,0 +1,5 @@
+STEP 30b done exit 0: three operator regtest rerun attempt 2
+STEP 32b done exit 0: fresh node regtest bbolt proof
+STEP 27a done exit 0: build itest binaries ant-itest btcd-itest
+STEP 27b done exit 1: go test itest bounded attempt 2 with binaries
+FOLLOWUP_DONE

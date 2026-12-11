@@ -10,7 +10,7 @@ import (
 )
 
 // testMaxChannelSize tests that ant handles --maxchansize parameter correctly.
-// Wumbo nodes should enforce a default soft limit of 10 BTC by default. This
+// Wumbo nodes should enforce a default soft limit of 100 BTC by default. This
 // limit can be adjusted with --maxchansize config option.
 func testMaxChannelSize(ht *lntest.HarnessTest) {
 	// We'll make two new nodes, both wumbo but with the default limit on
@@ -22,13 +22,15 @@ func testMaxChannelSize(ht *lntest.HarnessTest) {
 		"wumbo2", []string{"--protocol.wumbo-channels"},
 	)
 
-	// We'll send 11 BTC to the wumbo node so it can test the wumbo soft
-	// limit.
-	ht.FundCoins(11*btcutil.SatoshiPerBitcoin, wumboNode)
+	// We'll send 102 BTC to the wumbo node so it can test the wumbo soft
+	// limit. The limit is 100 BTC, so the node needs more than 100 BTC
+	// in its wallet, otherwise the funding step fails on insufficient
+	// funds before the size check is ever reached.
+	ht.FundCoins(102*btcutil.SatoshiPerBitcoin, wumboNode)
 
 	// Next we'll connect both nodes, then attempt to make a wumbo channel
 	// funding request, which should fail as it exceeds the default wumbo
-	// soft limit of 10 BTC.
+	// soft limit of 100 BTC.
 	ht.EnsureConnected(wumboNode, wumboNode2)
 
 	chanAmt := funding.MaxBtcFundingAmountWumbo + 1

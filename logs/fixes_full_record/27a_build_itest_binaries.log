@@ -1,0 +1,33 @@
+=== STEP 27a: build itest binaries ant-itest btcd-itest ===
+Started UTC: 2026-12-11 21:00:24
+Command: bash -c 
+set -x
+cd "$HOME/workspace/ant"
+export CGO_ENABLED=0
+TAGS="dev autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc signrpc switchrpc walletrpc watchtowerrpc integration btcd"
+"$HOME/workspace/ant_go/go/bin/go" build -tags="$TAGS" -o itest/btcd-itest github.com/btcsuite/btcd
+echo "btcd-itest build exit: $?"
+"$HOME/workspace/ant_go/go/bin/go" build -tags="$TAGS" -o itest/ant-itest github.com/novamailinc/ant/cmd/ant
+echo "ant-itest build exit: $?"
+ls -l itest/ant-itest itest/btcd-itest
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27a_build_itest_binaries.log
+
++ cd /home/hatch/workspace/ant
++ export CGO_ENABLED=0
++ CGO_ENABLED=0
++ TAGS='dev autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc signrpc switchrpc walletrpc watchtowerrpc integration btcd'
++ /home/hatch/workspace/ant_go/go/bin/go build '-tags=dev autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc signrpc switchrpc walletrpc watchtowerrpc integration btcd' -o itest/btcd-itest github.com/btcsuite/btcd
++ echo 'btcd-itest build exit: 0'
+btcd-itest build exit: 0
++ /home/hatch/workspace/ant_go/go/bin/go build '-tags=dev autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc signrpc switchrpc walletrpc watchtowerrpc integration btcd' -o itest/ant-itest github.com/novamailinc/ant/cmd/ant
++ echo 'ant-itest build exit: 0'
+ant-itest build exit: 0
++ ls -l itest/ant-itest itest/btcd-itest
+-rwxrwx--- 1 root nogroup 118993238 Dec 11 21:18 itest/ant-itest
+-rwxrwx--- 1 root nogroup  19393824 Dec 11 21:01 itest/btcd-itest
+
+Finished UTC: 2026-12-11 21:18:12
+Exit code: 0
+Duration seconds: 1068

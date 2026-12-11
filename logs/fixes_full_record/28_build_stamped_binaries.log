@@ -1,0 +1,44 @@
+=== STEP 28: build stamped ant antcli ===
+Started UTC: 2026-12-11 20:23:06
+Command: bash -c 
+set -x
+cd "$HOME/workspace/ant"
+PKG="github.com/novamailinc/ant"
+COMMIT="d2756b013074bc556af014c9aa5c8ac79db1b5e3"
+"$HOME/workspace/ant_go/go/bin/go" build -trimpath -ldflags "-X $PKG/build.Commit=$COMMIT -X $PKG/build.CommitHash=$COMMIT" -o "$HOME/workspace/ant_build/ant" ./cmd/ant
+echo "ant build exit: $?"
+"$HOME/workspace/ant_go/go/bin/go" build -trimpath -ldflags "-X $PKG/build.Commit=$COMMIT -X $PKG/build.CommitHash=$COMMIT" -o "$HOME/workspace/ant_build/antcli" ./cmd/antcli
+echo "antcli build exit: $?"
+ls -l "$HOME/workspace/ant_build/ant" "$HOME/workspace/ant_build/antcli"
+echo "--- ant --version ---"
+"$HOME/workspace/ant_build/ant" --version
+echo "--- antcli --version ---"
+"$HOME/workspace/ant_build/antcli" --version
+
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/28_build_stamped_binaries.log
+
++ cd /home/hatch/workspace/ant
++ PKG=github.com/novamailinc/ant
++ COMMIT=d2756b013074bc556af014c9aa5c8ac79db1b5e3
++ /home/hatch/workspace/ant_go/go/bin/go build -trimpath -ldflags '-X github.com/novamailinc/ant/build.Commit=d2756b013074bc556af014c9aa5c8ac79db1b5e3 -X github.com/novamailinc/ant/build.CommitHash=d2756b013074bc556af014c9aa5c8ac79db1b5e3' -o /home/hatch/workspace/ant_build/ant ./cmd/ant
++ echo 'ant build exit: 0'
+ant build exit: 0
++ /home/hatch/workspace/ant_go/go/bin/go build -trimpath -ldflags '-X github.com/novamailinc/ant/build.Commit=d2756b013074bc556af014c9aa5c8ac79db1b5e3 -X github.com/novamailinc/ant/build.CommitHash=d2756b013074bc556af014c9aa5c8ac79db1b5e3' -o /home/hatch/workspace/ant_build/antcli ./cmd/antcli
++ echo 'antcli build exit: 0'
+antcli build exit: 0
++ ls -l /home/hatch/workspace/ant_build/ant /home/hatch/workspace/ant_build/antcli
+-rwxrwx--- 1 root nogroup 117360285 Dec 11 20:42 /home/hatch/workspace/ant_build/ant
+-rwxrwx--- 1 root nogroup  98777832 Dec 11 20:43 /home/hatch/workspace/ant_build/antcli
++ echo '--- ant --version ---'
+--- ant --version ---
++ /home/hatch/workspace/ant_build/ant --version
+ant version 0.21.99-beta commit=d2756b013074bc556af014c9aa5c8ac79db1b5e3
++ echo '--- antcli --version ---'
+--- antcli --version ---
++ /home/hatch/workspace/ant_build/antcli --version
+antcli version 0.21.99-beta commit=d2756b013074bc556af014c9aa5c8ac79db1b5e3
+
+Finished UTC: 2026-12-11 20:43:35
+Exit code: 0
+Duration seconds: 1229

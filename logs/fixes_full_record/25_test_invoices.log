@@ -1,0 +1,2037 @@
+=== STEP 25: go test invoices ===
+Started UTC: 2026-12-11 20:04:52
+Command: /home/hatch/workspace/ant_go/go/bin/go test -v -timeout 30m -count=1 ./invoices/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/25_test_invoices.log
+
+=== RUN   TestFinalHtlcSourceLookup
+=== PAUSE TestFinalHtlcSourceLookup
+=== RUN   TestInvoiceExpiryWatcherStartStop
+--- PASS: TestInvoiceExpiryWatcherStartStop (0.00s)
+=== RUN   TestInvoiceExpiryWithNoInvoices
+=== PAUSE TestInvoiceExpiryWithNoInvoices
+=== RUN   TestInvoiceExpiryWithOnlyExpiredInvoices
+=== PAUSE TestInvoiceExpiryWithOnlyExpiredInvoices
+=== RUN   TestInvoiceExpiryWithPendingAndExpiredInvoices
+=== PAUSE TestInvoiceExpiryWithPendingAndExpiredInvoices
+=== RUN   TestInvoiceExpiryWhenAddingMultipleInvoices
+=== PAUSE TestInvoiceExpiryWhenAddingMultipleInvoices
+=== RUN   TestExpiredHodlInv
+=== PAUSE TestExpiredHodlInv
+=== RUN   TestAcceptedHodlNotExpired
+=== PAUSE TestAcceptedHodlNotExpired
+=== RUN   TestHeightAlreadyExpired
+=== PAUSE TestHeightAlreadyExpired
+=== RUN   TestExpiryHeightArrives
+--- PASS: TestExpiryHeightArrives (0.00s)
+=== RUN   TestHtlcModificationInterceptor
+--- PASS: TestHtlcModificationInterceptor (0.05s)
+=== RUN   TestInvoiceProcessingFailResolutionResults
+=== PAUSE TestInvoiceProcessingFailResolutionResults
+=== RUN   TestMigrateLegacyAMPInvoice
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:271
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrateLegacyAMPInvoice
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrateLegacyAMPInvoice (0.00s)
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/accepted_and_canceled
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/settled_and_canceled
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/all_canceled
+--- PASS: TestReconstructLegacyAMPStateMixedHTLCStates (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/accepted_and_canceled (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/settled_and_canceled (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/all_canceled (0.00s)
+=== RUN   TestMigrateSingleInvoiceRapid
+=== RUN   TestMigrateSingleInvoiceRapid/SQLite
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:582: [rapid] OK, passed 100 tests (2m53.496825516s)
+=== RUN   TestMigrateSingleInvoiceRapid/Postgres
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/sql_migration_test.go:572
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrateSingleInvoiceRapid/Postgres
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrateSingleInvoiceRapid (173.64s)
+    --- PASS: TestMigrateSingleInvoiceRapid/SQLite (173.60s)
+    --- FAIL: TestMigrateSingleInvoiceRapid/Postgres (0.05s)
+=== RUN   TestInvoicesSettledSinceSingleConnection
+    sql_store_tx_test.go:17: Creating new SQLite DB for testing
+--- PASS: TestInvoicesSettledSinceSingleConnection (1.28s)
+=== RUN   TestUpdateHTLC
+=== PAUSE TestUpdateHTLC
+=== RUN   TestResolveReplayedHtlcSettled
+=== PAUSE TestResolveReplayedHtlcSettled
+=== RUN   TestUpdateInvoiceRejectsAmpWithoutMPP
+=== PAUSE TestUpdateInvoiceRejectsAmpWithoutMPP
+=== RUN   TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+=== PAUSE TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+=== RUN   TestUpdateMppRejectsStaleShard
+=== PAUSE TestUpdateMppRejectsStaleShard
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle
+=== RUN   TestUpdateLegacyValidatesKeysendRecord
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord
+=== RUN   TestUpdateMppRejectsSettledAmpSet
+=== PAUSE TestUpdateMppRejectsSettledAmpSet
+=== RUN   TestBoat12SQLStore
+=== RUN   TestBoat12SQLStore/SQLite
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip
+=== RUN   TestBoat12SQLStore/SQLite/Boat11Invoice
+=== PAUSE TestBoat12SQLStore/SQLite/Boat11Invoice
+=== RUN   TestBoat12SQLStore/SQLite/DeleteCascades
+=== PAUSE TestBoat12SQLStore/SQLite/DeleteCascades
+=== RUN   TestBoat12SQLStore/SQLite/RejectsAMP
+=== PAUSE TestBoat12SQLStore/SQLite/RejectsAMP
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/SQLite/ListPaths
+=== PAUSE TestBoat12SQLStore/SQLite/ListPaths
+=== RUN   TestBoat12SQLStore/SQLite/AddWithHtlcs
+=== PAUSE TestBoat12SQLStore/SQLite/AddWithHtlcs
+=== RUN   TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== PAUSE TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== RUN   TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+=== PAUSE TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/Boat11Invoice
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RejectsAMP
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/DeleteCascades
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/AddHtlcRollback
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/ListPaths
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/AddWithHtlcs
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== RUN   TestBoat12SQLStore/Postgres
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/boat12_invoice_test.go:106
+        	            				/home/hatch/workspace/ant/invoices/boat12_invoice_test.go:87
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestBoat12SQLStore/Postgres
+        	Messages:   	Could not start resource
+--- FAIL: TestBoat12SQLStore (7.26s)
+    --- PASS: TestBoat12SQLStore/SQLite (0.00s)
+        --- PASS: TestBoat12SQLStore/SQLite/Boat11Invoice (2.12s)
+        --- PASS: TestBoat12SQLStore/SQLite/RejectsAMP (3.04s)
+        --- PASS: TestBoat12SQLStore/SQLite/RoundTrip (0.00s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note (2.16s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/with_offer (2.22s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/without_offer (3.06s)
+        --- PASS: TestBoat12SQLStore/SQLite/DeleteCascades (3.16s)
+        --- PASS: TestBoat12SQLStore/SQLite/AddHtlcRollback (3.12s)
+        --- PASS: TestBoat12SQLStore/SQLite/AddWithHtlcs (1.90s)
+        --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks (0.00s)
+            --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope (2.16s)
+            --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode (1.90s)
+        --- PASS: TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12 (2.09s)
+        --- PASS: TestBoat12SQLStore/SQLite/ListPaths (2.04s)
+    --- FAIL: TestBoat12SQLStore/Postgres (0.00s)
+=== RUN   TestBoat12SettlesWhileOfferActive
+=== PAUSE TestBoat12SettlesWhileOfferActive
+=== RUN   TestBoat12RefusesShardAfterOfferDisabled
+=== PAUSE TestBoat12RefusesShardAfterOfferDisabled
+=== RUN   TestBoat12SettlesInvoiceWithoutOffer
+=== PAUSE TestBoat12SettlesInvoiceWithoutOffer
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID
+=== RUN   TestBoat12SendsOpenAtWrite
+=== PAUSE TestBoat12SendsOpenAtWrite
+=== RUN   TestBoat12FailedFirstShardLeavesNoRow
+=== PAUSE TestBoat12FailedFirstShardLeavesNoRow
+=== RUN   TestBoat12MppTimeoutFreesSet
+=== PAUSE TestBoat12MppTimeoutFreesSet
+=== RUN   TestBoat12CancelSetFreesSet
+=== PAUSE TestBoat12CancelSetFreesSet
+=== RUN   TestBoat12PartSettlesOnchain
+=== PAUSE TestBoat12PartSettlesOnchain
+=== RUN   TestBoat12ReleasedPartLostOnchain
+=== PAUSE TestBoat12ReleasedPartLostOnchain
+=== RUN   TestBoat12InterceptorSeesMemorySet
+=== PAUSE TestBoat12InterceptorSeesMemorySet
+=== RUN   TestBoat12WriteFailKeepsPreimage
+=== PAUSE TestBoat12WriteFailKeepsPreimage
+=== RUN   TestBoat12LostWriteAckUsesRow
+=== PAUSE TestBoat12LostWriteAckUsesRow
+=== RUN   TestBoat12RefusesHtlcWithoutPathID
+=== PAUSE TestBoat12RefusesHtlcWithoutPathID
+=== RUN   TestBoat12RestartDuringAccumulation
+=== PAUSE TestBoat12RestartDuringAccumulation
+=== RUN   TestBoat12ReplayAfterWrite
+=== PAUSE TestBoat12ReplayAfterWrite
+=== RUN   TestBoat12ReplayRefusedAfterRestart
+=== PAUSE TestBoat12ReplayRefusedAfterRestart
+=== RUN   TestBoat12ReplayAfterExpiry
+=== PAUSE TestBoat12ReplayAfterExpiry
+=== RUN   TestBoat12CancelWritesCanceledRow
+=== PAUSE TestBoat12CancelWritesCanceledRow
+=== RUN   TestBoat12CancelUnknownHash
+=== PAUSE TestBoat12CancelUnknownHash
+=== RUN   TestInvoiceRegistry
+=== RUN   TestInvoiceRegistry/SettleInvoice_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoice_KV
+=== RUN   TestInvoiceRegistry/SettleInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoice_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_KV
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_KV
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_SQLite
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_Postgres
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_KV
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_Postgres
+=== RUN   TestInvoiceRegistry/UnknownInvoice_KV
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_KV
+=== RUN   TestInvoiceRegistry/UnknownInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_SQLite
+=== RUN   TestInvoiceRegistry/UnknownInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_Postgres
+=== RUN   TestInvoiceRegistry/KeySend_KV
+=== PAUSE TestInvoiceRegistry/KeySend_KV
+=== RUN   TestInvoiceRegistry/KeySend_SQLite
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite
+=== RUN   TestInvoiceRegistry/KeySend_Postgres
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres
+=== RUN   TestInvoiceRegistry/MppPayment_KV
+=== PAUSE TestInvoiceRegistry/MppPayment_KV
+=== RUN   TestInvoiceRegistry/MppPayment_SQLite
+=== PAUSE TestInvoiceRegistry/MppPayment_SQLite
+=== RUN   TestInvoiceRegistry/MppPayment_Postgres
+=== PAUSE TestInvoiceRegistry/MppPayment_Postgres
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/ordinary_payment_uses_one_lookup
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/lookup_error_is_retryable
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_survives_lookup_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_survives_lookup_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/new_htlc_interceptor_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/canceled_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_AMP_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/ordinary_payment_uses_one_lookup
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/lookup_error_is_retryable
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_survives_lookup_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_survives_lookup_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/new_htlc_interceptor_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/canceled_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_AMP_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:659
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/sync/once.go:78
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/sync/once.go:69
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:654
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:127
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup
+        	Messages:   	Could not start resource
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:146
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:160
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:203
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:257
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:319
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:359
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:404
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:447
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor
+        	Messages:   	Postgres fixture setup failed
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimage_KV
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimage_KV
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+=== RUN   TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV
+=== PAUSE TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV
+=== RUN   TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite
+=== RUN   TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+=== RUN   TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV
+=== PAUSE TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV
+=== RUN   TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite
+=== RUN   TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+=== CONT  TestInvoiceRegistry/SettleInvoice_KV
+=== CONT  TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2374
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1172
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3766
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV
+=== CONT  TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1077
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:915
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:827
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimage_KV
+=== CONT  TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3894
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== CONT  TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== CONT  TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3560
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== CONT  TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3445
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/CancelInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect
+=== CONT  TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== CONT  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2278
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/reflect/value.go:586
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/reflect/value.go:369
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/quick/quick.go:290
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2363
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== CONT  TestInvoiceRegistry/MppPayment_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2161
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/MppPayment_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/MppPayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MppPayment_KV
+=== CONT  TestInvoiceRegistry/HoldKeysend_Postgres
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres/settle
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres/settle
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+=== CONT  TestInvoiceRegistry/HoldKeysend_SQLite
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite/settle
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite/settle
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite/timeout
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite/timeout
+=== CONT  TestInvoiceRegistry/HoldKeysend_KV
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV/settle
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV/settle
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV/timeout
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV/timeout
+=== CONT  TestInvoiceRegistry/KeySend_Postgres
+=== RUN   TestInvoiceRegistry/KeySend_Postgres/enabled
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres/enabled
+=== RUN   TestInvoiceRegistry/KeySend_Postgres/disabled
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres/disabled
+=== CONT  TestInvoiceRegistry/KeySend_SQLite
+=== RUN   TestInvoiceRegistry/KeySend_SQLite/enabled
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite/enabled
+=== RUN   TestInvoiceRegistry/KeySend_SQLite/disabled
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite/disabled
+=== CONT  TestInvoiceRegistry/KeySend_KV
+=== RUN   TestInvoiceRegistry/KeySend_KV/enabled
+=== PAUSE TestInvoiceRegistry/KeySend_KV/enabled
+=== RUN   TestInvoiceRegistry/KeySend_KV/disabled
+=== PAUSE TestInvoiceRegistry/KeySend_KV/disabled
+=== CONT  TestInvoiceRegistry/UnknownInvoice_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1869
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/UnknownInvoice_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/UnknownInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/UnknownInvoice_KV
+=== CONT  TestInvoiceRegistry/CancelHoldInvoice_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1789
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/CancelHoldInvoice_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/CancelHoldInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelHoldInvoice_KV
+=== CONT  TestInvoiceRegistry/SettleHoldInvoice_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1589
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SettleHoldInvoice_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SettleHoldInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleHoldInvoice_KV
+=== CONT  TestInvoiceRegistry/CancelInvoice_Postgres
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3167
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3132
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2999
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2904
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV/garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV/garbage_collect
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4191
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4189
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== CONT  TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4088
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== CONT  TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/settle_collection_registry_test.go:22
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== CONT  TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4015
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== CONT  TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2808
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+=== CONT  TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires
+=== CONT  TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2488
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== CONT  TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:111
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:107
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:728
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== CONT  TestInvoiceRegistry/SettleInvoice_Postgres
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1205
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:709
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SettleInvoice_Postgres
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== CONT  TestInvoiceRegistry/SettleInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_Postgres/settle
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2061
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2039
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/HoldKeysend_Postgres/settle
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HoldKeysend_SQLite/settle
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2061
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2042
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HoldKeysend_KV/settle
+=== CONT  TestInvoiceRegistry/HoldKeysend_SQLite/timeout
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_Postgres/enabled
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1914
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1894
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/KeySend_Postgres/enabled
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HoldKeysend_KV/timeout
+=== CONT  TestInvoiceRegistry/KeySend_SQLite/enabled
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_Postgres/disabled
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1914
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1897
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/KeySend_Postgres/disabled
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/KeySend_KV/enabled
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_SQLite/disabled
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_KV/disabled
+=== CONT  TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1441
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1573
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1441
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:1577
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3262
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:3244
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/CancelInvoice_KV/garbage_collect
+=== CONT  TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4389
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4389
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4389
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4266
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:4266
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2646
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2654
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2658
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+    invoiceregistry_test.go:679: 
+        	Error Trace:	/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:667
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:679
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:713
+        	            				/home/hatch/workspace/ant/invoices/test_utils_test.go:244
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2671
+        	            				/home/hatch/workspace/ant/invoices/invoiceregistry_test.go:2650
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+        	Messages:   	Postgres fixture setup failed
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+--- FAIL: TestInvoiceRegistry (17.78s)
+    --- PASS: TestInvoiceRegistry/ProcessingErrors_KV (1.14s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/ordinary_payment_uses_one_lookup (0.10s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/lookup_error_is_retryable (0.05s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_survives_lookup_error (0.11s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_survives_lookup_error (0.15s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/new_htlc_interceptor_error (0.11s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_bypasses_interceptor (0.11s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_bypasses_interceptor (0.12s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/canceled_replay_bypasses_interceptor (0.22s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/settled_AMP_replay_bypasses_interceptor (0.15s)
+    --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite (16.64s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/ordinary_payment_uses_one_lookup (2.07s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/lookup_error_is_retryable (1.66s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_survives_lookup_error (1.52s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_survives_lookup_error (2.00s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/new_htlc_interceptor_error (1.72s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_bypasses_interceptor (2.07s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_bypasses_interceptor (1.32s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/canceled_replay_bypasses_interceptor (2.36s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/settled_AMP_replay_bypasses_interceptor (1.90s)
+    --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor (0.00s)
+        --- FAIL: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor (0.00s)
+    --- FAIL: TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres (0.00s)
+    --- FAIL: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/SettleInvoice_KV (0.68s)
+    --- FAIL: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV (0.39s)
+    --- FAIL: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite (2.51s)
+    --- FAIL: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV (0.25s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV (0.33s)
+    --- FAIL: TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite (2.11s)
+    --- PASS: TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite (3.28s)
+    --- FAIL: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimage_KV (0.30s)
+    --- PASS: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV (0.35s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite (2.70s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite (2.95s)
+    --- PASS: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite (2.99s)
+    --- FAIL: TestInvoiceRegistry/FailPartialAMPPayment_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV (0.59s)
+    --- PASS: TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite (3.19s)
+    --- FAIL: TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/FailPartialAMPPayment_KV (0.67s)
+    --- FAIL: TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite (3.00s)
+    --- PASS: TestInvoiceRegistry/FailPartialAMPPayment_SQLite (2.40s)
+    --- FAIL: TestInvoiceRegistry/MppPayment_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV (1.77s)
+    --- PASS: TestInvoiceRegistry/MppPayment_KV (0.36s)
+    --- FAIL: TestInvoiceRegistry/UnknownInvoice_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/MppPayment_SQLite (2.70s)
+    --- FAIL: TestInvoiceRegistry/CancelHoldInvoice_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/UnknownInvoice_KV (0.10s)
+    --- PASS: TestInvoiceRegistry/UnknownInvoice_SQLite (2.52s)
+    --- PASS: TestInvoiceRegistry/CancelHoldInvoice_KV (0.35s)
+    --- FAIL: TestInvoiceRegistry/SettleHoldInvoice_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/CancelHoldInvoice_SQLite (2.76s)
+    --- PASS: TestInvoiceRegistry/SettleHoldInvoice_KV (0.39s)
+    --- PASS: TestInvoiceRegistry/SettleHoldInvoice_SQLite (2.61s)
+    --- PASS: TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV (0.35s)
+    --- FAIL: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite (2.23s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV (0.30s)
+    --- FAIL: TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite (2.84s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPPayload_KV (0.10s)
+    --- FAIL: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite (2.67s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV (0.26s)
+    --- FAIL: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite (2.34s)
+    --- FAIL: TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite (2.73s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV (1.30s)
+    --- FAIL: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite (3.69s)
+    --- PASS: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV (0.35s)
+    --- FAIL: TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite (2.50s)
+    --- PASS: TestInvoiceRegistry/PendingSettleMixedRecovery_KV (0.45s)
+    --- FAIL: TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV (0.21s)
+    --- FAIL: TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite (2.68s)
+    --- PASS: TestInvoiceRegistry/MultipleSetHeightExpiry_KV (0.60s)
+    --- PASS: TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite (2.84s)
+    --- FAIL: TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite (2.79s)
+    --- PASS: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite (2.88s)
+    --- PASS: TestInvoiceRegistry/PendingSettleOnChainLoss_KV (0.41s)
+    --- FAIL: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard (2.52s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards (2.01s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards (4.17s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards (2.73s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard (4.34s)
+    --- FAIL: TestInvoiceRegistry/SettleInvoice_Postgres (0.00s)
+    --- PASS: TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV (0.94s)
+    --- PASS: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV (0.96s)
+    --- PASS: TestInvoiceRegistry/SettleInvoice_SQLite (2.49s)
+    --- PASS: TestInvoiceRegistry/CancelInvoice_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect (2.31s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect (2.76s)
+    --- FAIL: TestInvoiceRegistry/HoldKeysend_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/HoldKeysend_Postgres/settle (0.00s)
+        --- FAIL: TestInvoiceRegistry/HoldKeysend_Postgres/timeout (0.00s)
+    --- PASS: TestInvoiceRegistry/MppPaymentWithOverpayment_KV (36.36s)
+    --- PASS: TestInvoiceRegistry/HoldKeysend_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_KV/settle (0.56s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_KV/timeout (0.43s)
+    --- FAIL: TestInvoiceRegistry/KeySend_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/KeySend_Postgres/enabled (0.00s)
+        --- FAIL: TestInvoiceRegistry/KeySend_Postgres/disabled (0.00s)
+    --- PASS: TestInvoiceRegistry/HoldKeysend_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_SQLite/settle (3.05s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_SQLite/timeout (2.73s)
+    --- PASS: TestInvoiceRegistry/KeySend_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/KeySend_KV/enabled (1.39s)
+        --- PASS: TestInvoiceRegistry/KeySend_KV/disabled (0.07s)
+    --- FAIL: TestInvoiceRegistry/CancelInvoice_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect (0.00s)
+        --- FAIL: TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect (0.00s)
+    --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard (0.00s)
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard (0.00s)
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards (0.00s)
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards (0.00s)
+        --- FAIL: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards (0.00s)
+    --- PASS: TestInvoiceRegistry/KeySend_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/KeySend_SQLite/enabled (3.48s)
+        --- PASS: TestInvoiceRegistry/KeySend_SQLite/disabled (1.97s)
+    --- PASS: TestInvoiceRegistry/CancelInvoice_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_KV/garbage_collect (0.23s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect (0.27s)
+    --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails (0.00s)
+    --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard (0.16s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards (0.08s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards (0.27s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards (2.24s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard (2.16s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan (0.17s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome (0.22s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails (0.16s)
+    --- FAIL: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence (0.00s)
+        --- FAIL: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence (0.00s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan (2.43s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome (2.35s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails (2.41s)
+    --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence (0.24s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence (0.23s)
+    --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence (2.16s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence (2.21s)
+    --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres (0.00s)
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry (0.00s)
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry (0.00s)
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires (0.00s)
+        --- FAIL: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires (0.00s)
+    --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry (0.37s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires (0.32s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry (0.45s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires (0.33s)
+    --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry (2.10s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry (2.14s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires (2.10s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires (2.14s)
+    --- PASS: TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite (205.00s)
+=== RUN   TestInvoices
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/invoices_test.go:240
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestInvoices
+        	Messages:   	Could not start resource
+--- FAIL: TestInvoices (0.00s)
+=== RUN   TestInvoiceIsPending
+=== PAUSE TestInvoiceIsPending
+=== RUN   TestInvoiceRef
+=== PAUSE TestInvoiceRef
+=== RUN   TestHTLCSet
+=== PAUSE TestHTLCSet
+=== RUN   TestInvoiceIsKeysend
+=== PAUSE TestInvoiceIsKeysend
+=== RUN   TestCopyInvoiceBoat12
+=== PAUSE TestCopyInvoiceBoat12
+=== RUN   TestMigrationWithChannelDB
+    postgres_fixture.go:70: 
+        	Error Trace:	/home/hatch/workspace/ant/sqldb/postgres_fixture.go:70
+        	            				/home/hatch/workspace/ant/invoices/kv_sql_migration_test.go:30
+        	Error:      	Received unexpected error:
+        	            	dial unix /var/run/docker.sock: connect: no such file or directory
+        	Test:       	TestMigrationWithChannelDB
+        	Messages:   	Could not start resource
+--- FAIL: TestMigrationWithChannelDB (0.00s)
+=== CONT  TestFinalHtlcSourceLookup
+=== CONT  TestBoat12SendsOpenAtWrite
+=== CONT  TestBoat12ReplayAfterWrite
+    boat12_registry_test.go:965: Creating new SQLite DB for testing
+=== CONT  TestCopyInvoiceBoat12
+--- PASS: TestCopyInvoiceBoat12 (0.00s)
+=== CONT  TestInvoiceIsKeysend
+=== RUN   TestInvoiceIsKeysend/no_payment_request
+=== PAUSE TestInvoiceIsKeysend/no_payment_request
+=== RUN   TestInvoiceIsKeysend/payment_request
+=== PAUSE TestInvoiceIsKeysend/payment_request
+=== RUN   TestInvoiceIsKeysend/AMP
+=== PAUSE TestInvoiceIsKeysend/AMP
+=== RUN   TestInvoiceIsKeysend/BOAT_12
+=== PAUSE TestInvoiceIsKeysend/BOAT_12
+=== CONT  TestUpdateInvoiceRejectsAmpWithoutMPP
+--- PASS: TestUpdateInvoiceRejectsAmpWithoutMPP (0.00s)
+=== CONT  TestBoat12RebuildNeedsEnvelopeAndPathID
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id
+=== CONT  TestBoat12SettlesInvoiceWithoutOffer
+    boat12_registry_test.go:386: Creating new SQLite DB for testing
+=== NAME  TestBoat12SendsOpenAtWrite
+    boat12_registry_test.go:467: Creating new SQLite DB for testing
+--- PASS: TestFinalHtlcSourceLookup (0.09s)
+=== CONT  TestBoat12RefusesShardAfterOfferDisabled
+    boat12_registry_test.go:359: Creating new SQLite DB for testing
+--- PASS: TestBoat12SendsOpenAtWrite (2.77s)
+=== CONT  TestBoat12SettlesWhileOfferActive
+    boat12_registry_test.go:335: Creating new SQLite DB for testing
+--- PASS: TestBoat12RefusesShardAfterOfferDisabled (2.74s)
+=== CONT  TestUpdateMppRejectsSettledAmpSet
+--- PASS: TestUpdateMppRejectsSettledAmpSet (0.00s)
+=== CONT  TestUpdateLegacyValidatesKeysendRecord
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/missing_keysend
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/missing_keysend
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/valid_keysend
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/valid_keysend
+=== CONT  TestUpdateLegacyRejectsNilPreimageSettle
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle/new_settle
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle/new_settle
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled
+=== CONT  TestUpdateMppRejectsStaleShard
+=== RUN   TestUpdateMppRejectsStaleShard/mpp_invoice_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/mpp_invoice_delta
+=== RUN   TestUpdateMppRejectsStaleShard/amp_invoice_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/amp_invoice_delta
+=== RUN   TestUpdateMppRejectsStaleShard/mpp_reject_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/mpp_reject_delta
+=== RUN   TestUpdateMppRejectsStaleShard/amp_reject_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/amp_reject_delta
+=== CONT  TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+--- PASS: TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath (0.00s)
+=== CONT  TestAcceptedHodlNotExpired
+--- PASS: TestAcceptedHodlNotExpired (0.00s)
+=== CONT  TestResolveReplayedHtlcSettled
+=== RUN   TestResolveReplayedHtlcSettled/regular_invoice
+=== PAUSE TestResolveReplayedHtlcSettled/regular_invoice
+=== RUN   TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage
+=== PAUSE TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage
+=== RUN   TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch
+=== PAUSE TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch
+=== CONT  TestUpdateHTLC
+=== RUN   TestUpdateHTLC/MPP_accept
+=== RUN   TestUpdateHTLC/MPP_accept,_copy_custom_records
+=== RUN   TestUpdateHTLC/MPP_settle
+=== RUN   TestUpdateHTLC/MPP_cancel
+=== RUN   TestUpdateHTLC/AMP_accept_missing_preimage
+=== RUN   TestUpdateHTLC/AMP_accept_invalid_preimage
+=== RUN   TestUpdateHTLC/AMP_accept_valid_preimage
+=== RUN   TestUpdateHTLC/AMP_accept_valid_preimage_different_htlc_set
+=== RUN   TestUpdateHTLC/AMP_settle_missing_preimage
+=== RUN   TestUpdateHTLC/AMP_settle_invalid_preimage
+=== RUN   TestUpdateHTLC/AMP_settle_valid_preimage
+=== RUN   TestUpdateHTLC/AMP_settle_valid_preimage_different_htlc_set
+=== RUN   TestUpdateHTLC/accept_invoice_htlc_already_settled
+=== RUN   TestUpdateHTLC/cancel_invoice_htlc_already_settled
+=== RUN   TestUpdateHTLC/settle_invoice_htlc_already_settled
+=== RUN   TestUpdateHTLC/cancel_invoice
+=== RUN   TestUpdateHTLC/accept_invoice_htlc_already_canceled
+=== RUN   TestUpdateHTLC/cancel_invoice_htlc_already_canceled
+=== RUN   TestUpdateHTLC/settle_invoice_htlc_already_canceled
+--- PASS: TestUpdateHTLC (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_accept (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_accept,_copy_custom_records (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_settle (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_cancel (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_missing_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_invalid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_valid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_valid_preimage_different_htlc_set (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_missing_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_invalid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_valid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_valid_preimage_different_htlc_set (0.00s)
+    --- PASS: TestUpdateHTLC/accept_invoice_htlc_already_settled (0.00s)
+    --- PASS: TestUpdateHTLC/cancel_invoice_htlc_already_settled (0.00s)
+    --- PASS: TestUpdateHTLC/settle_invoice_htlc_already_settled (0.00s)
+    --- PASS: TestUpdateHTLC/cancel_invoice (0.00s)
+    --- PASS: TestUpdateHTLC/accept_invoice_htlc_already_canceled (0.00s)
+    --- PASS: TestUpdateHTLC/cancel_invoice_htlc_already_canceled (0.00s)
+    --- PASS: TestUpdateHTLC/settle_invoice_htlc_already_canceled (0.00s)
+=== CONT  TestInvoiceProcessingFailResolutionResults
+--- PASS: TestInvoiceProcessingFailResolutionResults (0.00s)
+=== CONT  TestHeightAlreadyExpired
+--- PASS: TestHeightAlreadyExpired (0.00s)
+=== CONT  TestInvoiceExpiryWithPendingAndExpiredInvoices
+--- PASS: TestInvoiceExpiryWithPendingAndExpiredInvoices (0.05s)
+=== CONT  TestExpiredHodlInv
+--- PASS: TestExpiredHodlInv (0.00s)
+=== CONT  TestInvoiceExpiryWhenAddingMultipleInvoices
+--- PASS: TestInvoiceExpiryWhenAddingMultipleInvoices (0.01s)
+=== CONT  TestBoat12InterceptorSeesMemorySet
+    boat12_registry_test.go:742: Creating new SQLite DB for testing
+--- PASS: TestBoat12SettlesInvoiceWithoutOffer (2.97s)
+=== CONT  TestBoat12RestartDuringAccumulation
+    boat12_registry_test.go:934: Creating new SQLite DB for testing
+--- PASS: TestBoat12ReplayAfterWrite (3.02s)
+=== CONT  TestBoat12RefusesHtlcWithoutPathID
+    boat12_registry_test.go:907: Creating new SQLite DB for testing
+--- PASS: TestBoat12SettlesWhileOfferActive (2.40s)
+=== CONT  TestBoat12LostWriteAckUsesRow
+    boat12_registry_test.go:856: Creating new SQLite DB for testing
+--- PASS: TestBoat12InterceptorSeesMemorySet (2.38s)
+=== CONT  TestBoat12WriteFailKeepsPreimage
+    boat12_registry_test.go:797: Creating new SQLite DB for testing
+--- PASS: TestBoat12RestartDuringAccumulation (2.32s)
+=== CONT  TestBoat12CancelUnknownHash
+    boat12_registry_test.go:1193: Creating new SQLite DB for testing
+--- PASS: TestBoat12RefusesHtlcWithoutPathID (2.37s)
+=== CONT  TestHTLCSet
+--- PASS: TestHTLCSet (0.00s)
+=== CONT  TestInvoiceRef
+--- PASS: TestInvoiceRef (0.00s)
+=== CONT  TestInvoiceIsPending
+--- PASS: TestInvoiceIsPending (0.00s)
+=== CONT  TestInvoiceExpiryWithOnlyExpiredInvoices
+=== CONT  TestInvoiceExpiryWithNoInvoices
+--- PASS: TestInvoiceExpiryWithNoInvoices (0.00s)
+=== CONT  TestBoat12ReplayAfterExpiry
+=== RUN   TestBoat12ReplayAfterExpiry/expired_invoice
+=== PAUSE TestBoat12ReplayAfterExpiry/expired_invoice
+=== RUN   TestBoat12ReplayAfterExpiry/disabled_offer
+=== PAUSE TestBoat12ReplayAfterExpiry/disabled_offer
+=== CONT  TestBoat12CancelWritesCanceledRow
+=== RUN   TestBoat12CancelWritesCanceledRow/gc=false
+--- PASS: TestInvoiceExpiryWithOnlyExpiredInvoices (0.00s)
+=== PAUSE TestBoat12CancelWritesCanceledRow/gc=false
+=== RUN   TestBoat12CancelWritesCanceledRow/gc=true
+=== PAUSE TestBoat12CancelWritesCanceledRow/gc=true
+=== CONT  TestBoat12CancelSetFreesSet
+    boat12_registry_test.go:596: Creating new SQLite DB for testing
+--- PASS: TestBoat12LostWriteAckUsesRow (3.14s)
+=== CONT  TestBoat12ReleasedPartLostOnchain
+    boat12_registry_test.go:700: Creating new SQLite DB for testing
+=== CONT  TestBoat12PartSettlesOnchain
+    boat12_registry_test.go:669: Creating new SQLite DB for testing
+--- PASS: TestBoat12WriteFailKeepsPreimage (3.17s)
+--- PASS: TestBoat12CancelUnknownHash (3.54s)
+=== CONT  TestBoat12MppTimeoutFreesSet
+    boat12_registry_test.go:551: Creating new SQLite DB for testing
+--- PASS: TestBoat12CancelSetFreesSet (3.48s)
+=== CONT  TestBoat12ReplayRefusedAfterRestart
+=== RUN   TestBoat12ReplayRefusedAfterRestart/disabled_offer
+=== PAUSE TestBoat12ReplayRefusedAfterRestart/disabled_offer
+=== RUN   TestBoat12ReplayRefusedAfterRestart/expired_invoice
+=== PAUSE TestBoat12ReplayRefusedAfterRestart/expired_invoice
+=== CONT  TestBoat12FailedFirstShardLeavesNoRow
+    boat12_registry_test.go:531: Creating new SQLite DB for testing
+--- PASS: TestBoat12ReleasedPartLostOnchain (4.30s)
+=== CONT  TestInvoiceIsKeysend/no_payment_request
+=== CONT  TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope
+    boat12_registry_test.go:438: Creating new SQLite DB for testing
+--- PASS: TestBoat12PartSettlesOnchain (4.41s)
+=== CONT  TestInvoiceIsKeysend/BOAT_12
+=== CONT  TestInvoiceIsKeysend/AMP
+=== CONT  TestInvoiceIsKeysend/payment_request
+--- PASS: TestInvoiceIsKeysend (0.00s)
+    --- PASS: TestInvoiceIsKeysend/no_payment_request (0.00s)
+    --- PASS: TestInvoiceIsKeysend/BOAT_12 (0.00s)
+    --- PASS: TestInvoiceIsKeysend/AMP (0.00s)
+    --- PASS: TestInvoiceIsKeysend/payment_request (0.00s)
+=== CONT  TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id
+    boat12_registry_test.go:438: Creating new SQLite DB for testing
+--- PASS: TestBoat12MppTimeoutFreesSet (4.06s)
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/missing_keysend
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/valid_keysend
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length
+--- PASS: TestUpdateLegacyValidatesKeysendRecord (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/missing_keysend (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/valid_keysend (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length (0.00s)
+=== CONT  TestUpdateLegacyRejectsNilPreimageSettle/new_settle
+=== CONT  TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled
+--- PASS: TestUpdateLegacyRejectsNilPreimageSettle (0.00s)
+    --- PASS: TestUpdateLegacyRejectsNilPreimageSettle/new_settle (0.00s)
+    --- PASS: TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled (0.00s)
+=== CONT  TestUpdateMppRejectsStaleShard/mpp_invoice_delta
+=== CONT  TestUpdateMppRejectsStaleShard/mpp_reject_delta
+=== CONT  TestUpdateMppRejectsStaleShard/amp_reject_delta
+=== CONT  TestUpdateMppRejectsStaleShard/amp_invoice_delta
+--- PASS: TestUpdateMppRejectsStaleShard (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/mpp_invoice_delta (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/mpp_reject_delta (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/amp_reject_delta (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/amp_invoice_delta (0.00s)
+=== CONT  TestResolveReplayedHtlcSettled/regular_invoice
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage
+=== CONT  TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice
+=== CONT  TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage
+--- PASS: TestResolveReplayedHtlcSettled (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/regular_invoice (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage (0.00s)
+=== CONT  TestBoat12ReplayAfterExpiry/expired_invoice
+    boat12_registry_test.go:1077: Creating new SQLite DB for testing
+--- PASS: TestBoat12FailedFirstShardLeavesNoRow (4.17s)
+=== CONT  TestBoat12ReplayAfterExpiry/disabled_offer
+    boat12_registry_test.go:1077: Creating new SQLite DB for testing
+=== CONT  TestBoat12CancelWritesCanceledRow/gc=false
+    boat12_registry_test.go:1123: Creating new SQLite DB for testing
+--- PASS: TestBoat12RebuildNeedsEnvelopeAndPathID (0.00s)
+    --- PASS: TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope (3.11s)
+    --- PASS: TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id (3.10s)
+=== CONT  TestBoat12CancelWritesCanceledRow/gc=true
+    boat12_registry_test.go:1123: Creating new SQLite DB for testing
+=== CONT  TestBoat12ReplayRefusedAfterRestart/disabled_offer
+    boat12_registry_test.go:1025: Creating new SQLite DB for testing
+--- PASS: TestBoat12ReplayAfterExpiry (0.00s)
+    --- PASS: TestBoat12ReplayAfterExpiry/disabled_offer (3.04s)
+    --- PASS: TestBoat12ReplayAfterExpiry/expired_invoice (3.22s)
+=== CONT  TestBoat12ReplayRefusedAfterRestart/expired_invoice
+    boat12_registry_test.go:1025: Creating new SQLite DB for testing
+--- PASS: TestBoat12CancelWritesCanceledRow (0.00s)
+    --- PASS: TestBoat12CancelWritesCanceledRow/gc=true (3.90s)
+    --- PASS: TestBoat12CancelWritesCanceledRow/gc=false (4.12s)
+--- PASS: TestBoat12ReplayRefusedAfterRestart (0.00s)
+    --- PASS: TestBoat12ReplayRefusedAfterRestart/expired_invoice (3.91s)
+    --- PASS: TestBoat12ReplayRefusedAfterRestart/disabled_offer (3.99s)
+FAIL
+FAIL	github.com/novamailinc/ant/invoices	432.521s
+FAIL
+
+Finished UTC: 2026-12-11 20:12:38
+Exit code: 1
+Duration seconds: 466
