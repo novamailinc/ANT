@@ -189,7 +189,7 @@ func newNetworkResultStore(db kvdb.Backend,
 				"by a switchrpc build, but this binary is " +
 				"in local management mode. Halting to " +
 				"prevent data loss. To use this database, " +
-				"restart with an lnd build that includes " +
+				"restart with an ant build that includes " +
 				"the `switchrpc` build tag")
 		}
 	}

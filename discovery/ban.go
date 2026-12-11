@@ -134,7 +134,7 @@ func (c *cachedBanInfo) isBanned(banThreshold uint64) bool {
 }
 
 // banman is responsible for banning peers that are misbehaving. The banman is
-// in-memory and will be reset upon restart of LND. If a node's pubkey is in
+// in-memory and will be reset upon restart of ANT. If a node's pubkey is in
 // the peerBanIndex, it has a ban score. Ban scores start at 1 and are
 // incremented by 1 for each instance of misbehavior. It uses an LRU cache to
 // cut down on memory usage in case there are many banned peers and to protect

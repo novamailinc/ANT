@@ -385,7 +385,7 @@ func testAnchorThirdPartySpend(ht *lntest.HarnessTest) {
 	// channels.
 	//
 	// NOTE: The itests differ here as anchors is default off vs the normal
-	// lnd binary.
+	// ant binary.
 	args := lntest.NodeArgsForCommitType(lnrpc.CommitmentType_ANCHORS)
 	alice := ht.NewNode("Alice", args)
 	bob := ht.NewNode("Bob", args)
@@ -420,7 +420,7 @@ func testAnchorThirdPartySpend(ht *lntest.HarnessTest) {
 	// On the other hand, when creating the sweep txes, the anchor itself
 	// is not able to cover the fee, so another wallet UTXO is needed. In
 	// our test case, there's a change output that can be used from the
-	// above funding process. And it's used by both sweep txes - when `lnd`
+	// above funding process. And it's used by both sweep txes - when `ant`
 	// happens to create the `remote_sweep_tx` first, it will receive an
 	// error since its parent tx, the remote commitment, is not known,
 	// hence freeing the change output to be used by `local_sweep_tx`.
@@ -526,7 +526,7 @@ func testAnchorThirdPartySpend(ht *lntest.HarnessTest) {
 
 	// Assert that the channel is now in PendingForceClose.
 	//
-	// NOTE: We must do this check to make sure `lnd` node has updated its
+	// NOTE: We must do this check to make sure `ant` node has updated its
 	// internal state regarding the closing transaction, otherwise the
 	// `SendCoins` below might fail since it involves a reserved value
 	// check, which requires a certain amount of coins to be reserved based

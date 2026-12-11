@@ -1,6 +1,6 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
-// Copyright (C) 2015-2024 The AETHER NETWORK Developers
+// Copyright (C) 2015-2024 The Lightning Network Developers
 
 package commands
 
@@ -88,14 +88,14 @@ func getStateServiceClient(ctx *cli.Context) (lnrpc.StateClient, func()) {
 	return lnrpc.NewStateClient(conn), cleanUp
 }
 
-func getClient(ctx *cli.Context) (lnrpc.LightningClient, func()) {
+func getClient(ctx *cli.Context) (lnrpc.AetherClient, func()) {
 	conn := getClientConn(ctx, false)
 
 	cleanUp := func() {
 		conn.Close()
 	}
 
-	return lnrpc.NewLightningClient(conn), cleanUp
+	return lnrpc.NewAetherClient(conn), cleanUp
 }
 
 func getClientConn(ctx *cli.Context, skipMacaroons bool) *grpc.ClientConn {
@@ -295,7 +295,7 @@ func extractPathArgs(ctx *cli.Context) (string, string, error) {
 	// properly read the macaroons (if needed) and also the cert. This will
 	// either be the default, or will have been overwritten by the end
 	// user.
-	lndDir := lncfg.CleanAndExpandPath(ctx.GlobalString("antdir"))
+	antDir := lncfg.CleanAndExpandPath(ctx.GlobalString("antdir"))
 
 	// If the macaroon path as been manually provided, then we'll only
 	// target the specified file.
@@ -309,20 +309,20 @@ func extractPathArgs(ctx *cli.Context) (string, string, error) {
 		// antdir/data/chain/<chain>/<network> in order to fetch the
 		// macaroon that we need.
 		macPath = filepath.Join(
-			lndDir, defaultDataDir, defaultChainSubDir,
+			antDir, defaultDataDir, defaultChainSubDir,
 			ant.BitcoinChainName, network, defaultMacaroonFilename,
 		)
 	}
 
 	tlsCertPath := lncfg.CleanAndExpandPath(ctx.GlobalString("tlscertpath"))
 
-	// If a custom lnd directory was set, we'll also check if custom paths
+	// If a custom ant directory was set, we'll also check if custom paths
 	// for the TLS cert and macaroon file were set as well. If not, we'll
-	// override their paths so they can be found within the custom lnd
-	// directory set. This allows us to set a custom lnd directory, along
+	// override their paths so they can be found within the custom ant
+	// directory set. This allows us to set a custom ant directory, along
 	// with custom paths to the TLS cert and macaroon file.
-	if lndDir != DefaultLndDir {
-		tlsCertPath = filepath.Join(lndDir, defaultTLSCertFilename)
+	if antDir != DefaultLndDir {
+		tlsCertPath = filepath.Join(antDir, defaultTLSCertFilename)
 	}
 
 	return tlsCertPath, macPath, nil
@@ -360,7 +360,7 @@ func Main() {
 		cli.StringFlag{
 			Name:      "antdir",
 			Value:     DefaultLndDir,
-			Usage:     "The path to lnd's base directory.",
+			Usage:     "The path to ant's base directory.",
 			TakesFile: true,
 			EnvVar:    envVarLNDDir,
 		},
@@ -374,19 +374,19 @@ func Main() {
 		cli.StringFlag{
 			Name:      "tlscertpath",
 			Value:     defaultTLSCertPath,
-			Usage:     "The path to lnd's TLS certificate.",
+			Usage:     "The path to ant's TLS certificate.",
 			TakesFile: true,
 			EnvVar:    envVarTLSCertPath,
 		},
 		cli.StringFlag{
 			Name:   "chain, c",
-			Usage:  "The chain lnd is running on, e.g. bitcoin.",
+			Usage:  "The chain ant is running on, e.g. bitcoin.",
 			Value:  "bitcoin",
 			EnvVar: envVarChain,
 		},
 		cli.StringFlag{
 			Name: "network, n",
-			Usage: "The network lnd is running on; valid values " +
+			Usage: "The network ant is running on; valid values " +
 				"are: mainnet, testnet, testnet4, regtest, " +
 				"signet and simnet.",
 			Value:  "mainnet",
@@ -436,7 +436,7 @@ func Main() {
 			Usage: "This flag can be used to specify a key-value " +
 				"pair that should be appended to the " +
 				"outgoing context before the request is sent " +
-				"to lnd. This flag may be specified multiple " +
+				"to ant. This flag may be specified multiple " +
 				"times. The format is: \"key:value\".",
 		},
 		cli.BoolFlag{

@@ -158,7 +158,7 @@ func TestPrepareKeyParam(t *testing.T) {
 	require.ErrorIs(t, dummyErr, err)
 	store.AssertExpectations(t)
 
-	// A restored legacy v2 (RSA1024) onion key must be rejected; lnd no
+	// A restored legacy v2 (RSA1024) onion key must be rejected; ant no
 	// longer creates or recovers v2 services, and silently regenerating
 	// a fresh v3 service would change the advertised onion identity.
 	store = &mockStore{}

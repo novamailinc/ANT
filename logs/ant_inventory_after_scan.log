@@ -1,0 +1,139 @@
+files scanned 5767 files with hits 1823
+TOTAL incl bitcoin_core: {'lightning': 2163, 'github.com/lightningnetwork': 429, 'lnd': 616, 'lncli': 724, 'AETHER': 863, 'github.com/novamailinc/ant': 8889, 'Lightning Network': 109, 'Lightning': 1261, 'LND': 201, 'ANT_word': 513, 'Bitcoin Lightning': 26}
+TOTAL excl bitcoin_core: {'lightning': 2163, 'github.com/lightningnetwork': 429, 'lnd': 616, 'lncli': 724, 'AETHER': 851, 'github.com/novamailinc/ant': 8889, 'Lightning Network': 106, 'Lightning': 1258, 'LND': 201, 'ANT_word': 509, 'Bitcoin Lightning': 26}
+PER FOLDER:
+.gemini {'ANT_word': 1}
+.github {'Lightning': 2, 'github.com/novamailinc/ant': 5, 'lightning': 28, 'github.com/lightningnetwork': 9, 'ANT_word': 6}
+.golangci.yml {'lightning': 3, 'github.com/lightningnetwork': 2}
+ANT_FULL_TREE_LIST.txt {'lightning': 7, 'lnd': 3, 'lncli': 5, 'AETHER': 1}
+Dockerfile {'github.com/novamailinc/ant': 5}
+LICENSE {'Lightning Network': 1, 'Lightning': 2}
+Makefile {'github.com/novamailinc/ant': 1}
+README.md {'Lightning Network': 2, 'Lightning': 5, 'lightning': 2, 'LND': 3, 'lnd': 1, 'github.com/lightningnetwork': 1, 'AETHER': 20, 'ANT_word': 6, 'github.com/novamailinc/ant': 13}
+SECURITY.md {'ANT_word': 1}
+accessman.go {'github.com/novamailinc/ant': 2}
+accessman_test.go {'github.com/novamailinc/ant': 1}
+actor {'github.com/novamailinc/ant': 37}
+aether {'Lightning Network': 2, 'Lightning': 2, 'LND': 1, 'AETHER': 68, 'ANT_word': 23, 'github.com/novamailinc/ant': 3}
+aether_docs {'AETHER': 31, 'ANT_word': 5}
+aezeed {'github.com/novamailinc/ant': 3}
+aliasmgr {'ANT_word': 1, 'github.com/novamailinc/ant': 6}
+amp {'github.com/novamailinc/ant': 9}
+ant.go {'Lightning Network': 1, 'Lightning': 2, 'ANT_word': 2, 'github.com/novamailinc/ant': 20}
+anttest {'Lightning': 4, 'AETHER': 2, 'ANT_word': 35}
+autopilot {'AETHER': 5, 'github.com/novamailinc/ant': 23}
+batch {'github.com/novamailinc/ant': 7}
+bitcoin_core {'Lightning Network': 3, 'Lightning': 3, 'AETHER': 12, 'ANT_word': 4}
+blockcache {'lightning': 5, 'github.com/novamailinc/ant': 2}
+bolt12 {'github.com/novamailinc/ant': 43, 'lightning': 4, 'AETHER': 5}
+bolt12handler {'github.com/novamailinc/ant': 107, 'lightning': 20, 'github.com/lightningnetwork': 10}
+brontide {'AETHER': 1, 'github.com/novamailinc/ant': 13, 'lightning': 5, 'lnd': 1}
+buffer {'github.com/novamailinc/ant': 3, 'AETHER': 1}
+build {'ANT_word': 1, 'github.com/novamailinc/ant': 1, 'Lightning Network': 1, 'Lightning': 1}
+cert {'github.com/novamailinc/ant': 2}
+chainio {'github.com/novamailinc/ant': 9}
+chainntnfs {'github.com/novamailinc/ant': 60, 'lightning': 9, 'ANT_word': 1}
+chainparams {'github.com/novamailinc/ant': 5}
+chainreg {'github.com/novamailinc/ant': 23, 'lightning': 10, 'lnd': 5}
+chanacceptor {'github.com/novamailinc/ant': 17}
+chanbackup {'github.com/novamailinc/ant': 33}
+chanfitness {'github.com/novamailinc/ant': 24}
+channel_notifier.go {'github.com/novamailinc/ant': 4}
+channeldb {'AETHER': 2, 'github.com/novamailinc/ant': 361, 'ANT_word': 1, 'Lightning': 56, 'Lightning Network': 2, 'lightning': 6, 'lnd': 6, 'github.com/lightningnetwork': 1}
+channelnotifier {'github.com/novamailinc/ant': 4}
+chanrestore.go {'github.com/novamailinc/ant': 7}
+chanstate {'github.com/novamailinc/ant': 75, 'AETHER': 1}
+clock {'github.com/novamailinc/ant': 1, 'ANT_word': 1}
+cluster {'github.com/novamailinc/ant': 4, 'ANT_word': 1}
+cmd {'github.com/novamailinc/ant': 78, 'Lightning Network': 2, 'Lightning': 3, 'lightning': 6, 'ANT_word': 7, 'AETHER': 9}
+config.go {'Lightning Network': 1, 'Lightning': 1, 'lightning': 1, 'AETHER': 5, 'ANT_word': 4, 'github.com/novamailinc/ant': 23}
+config_builder.go {'lightning': 4, 'github.com/novamailinc/ant': 36}
+config_native_sql_test.go {'github.com/novamailinc/ant': 2}
+config_onion_ratelimit_test.go {'github.com/novamailinc/ant': 2}
+config_prod.go {'github.com/novamailinc/ant': 2}
+config_test.go {'github.com/novamailinc/ant': 7}
+config_test_native_sql.go {'github.com/novamailinc/ant': 2}
+contractcourt {'github.com/novamailinc/ant': 288, 'ANT_word': 2, 'lightning': 5, 'github.com/lightningnetwork': 1}
+contrib {'lncli': 2, 'AETHER': 1}
+dev.Dockerfile {'lightning': 1, 'github.com/novamailinc/ant': 2}
+discovery {'lightning': 8, 'ANT_word': 1, 'github.com/novamailinc/ant': 108, 'github.com/lightningnetwork': 1, 'AETHER': 6}
+docker {'AETHER': 4, 'lightning': 3}
+docs {'AETHER': 87, 'ANT_word': 198, 'github.com/novamailinc/ant': 1476, 'lightning': 21, 'Lightning': 1, 'github.com/lightningnetwork': 1}
+feature {'github.com/novamailinc/ant': 7, 'ANT_word': 2}
+final_htlc_source_test.go {'github.com/novamailinc/ant': 5}
+fn {'github.com/novamailinc/ant': 1, 'Lightning Network': 1, 'Lightning': 2}
+funding {'github.com/novamailinc/ant': 72, 'Lightning Network': 2, 'Lightning': 3, 'AETHER': 10, 'ANT_word': 1}
+go.mod {'lightning': 15, 'lnd': 7, 'github.com/lightningnetwork': 8, 'github.com/novamailinc/ant': 24}
+go.sum {'lightning': 28, 'lnd': 14, 'github.com/lightningnetwork': 16}
+graph {'AETHER': 4, 'github.com/novamailinc/ant': 188, 'ANT_word': 7}
+healthcheck {'github.com/novamailinc/ant': 10}
+htlcswitch {'github.com/novamailinc/ant': 258, 'lightning': 28, 'github.com/lightningnetwork': 14, 'AETHER': 1}
+input {'github.com/novamailinc/ant': 32, 'lightning': 2, 'AETHER': 2}
+intercepted_forward.go {'github.com/novamailinc/ant': 4}
+invoices {'github.com/novamailinc/ant': 134, 'ANT_word': 1, 'AETHER': 1}
+itest {'github.com/novamailinc/ant': 558, 'lightning': 17, 'github.com/lightningnetwork': 7, 'ANT_word': 20, 'Lightning': 17}
+keychain {'lightning': 8, 'AETHER': 6}
+kvdb {'github.com/novamailinc/ant': 32, 'ANT_word': 2}
+labels {'github.com/novamailinc/ant': 1}
+lncfg {'github.com/novamailinc/ant': 35, 'ANT_word': 3, 'lightning': 1}
+lnencrypt {'github.com/novamailinc/ant': 2}
+lnmock {'github.com/novamailinc/ant': 2}
+lnpeer {'github.com/novamailinc/ant': 4}
+lnrpc {'lightning': 988, 'AETHER': 104, 'github.com/novamailinc/ant': 295, 'Lightning': 711, 'lnd': 236, 'github.com/lightningnetwork': 40, 'ANT_word': 15, 'LND': 23, 'lncli': 598}
+lntest {'AETHER': 2, 'ANT_word': 6, 'github.com/novamailinc/ant': 124, 'Lightning': 11, 'lightning': 2}
+lnutils {'github.com/novamailinc/ant': 2}
+lnwallet {'AETHER': 23, 'github.com/novamailinc/ant': 417, 'lightning': 11, 'github.com/lightningnetwork': 1, 'ANT_word': 1, 'LND': 2}
+lnwire {'AETHER': 13, 'github.com/novamailinc/ant': 95, 'lightning': 3, 'github.com/lightningnetwork': 1, 'ANT_word': 5, 'Lightning Network': 1, 'Lightning': 1}
+log.go {'lightning': 3, 'github.com/lightningnetwork': 1, 'github.com/novamailinc/ant': 58}
+log_test.go {'github.com/novamailinc/ant': 2}
+logs {'AETHER': 282, 'github.com/novamailinc/ant': 1981, 'ANT_word': 18, 'lnd': 215, 'Lightning': 217, 'lightning': 638, 'Lightning Network': 58, 'Bitcoin Lightning': 15, 'LND': 77, 'lncli': 75, 'github.com/lightningnetwork': 241}
+macaroons {'AETHER': 1, 'github.com/novamailinc/ant': 7, 'Lightning': 1}
+make {'lightning': 1, 'lnd': 5, 'Lightning': 1}
+mobile {'ANT_word': 3, 'github.com/novamailinc/ant': 6, 'lightning': 19, 'github.com/lightningnetwork': 1}
+monitoring {'github.com/novamailinc/ant': 3}
+msgmux {'github.com/novamailinc/ant': 4}
+multimutex {'github.com/novamailinc/ant': 1}
+netann {'github.com/novamailinc/ant': 50, 'AETHER': 1, 'lightning': 3}
+offer_decode_test.go {'github.com/novamailinc/ant': 3}
+offers {'github.com/novamailinc/ant': 18}
+onionmessage {'github.com/novamailinc/ant': 48, 'lightning': 17, 'github.com/lightningnetwork': 8}
+payments {'github.com/novamailinc/ant': 134, 'lightning': 5, 'github.com/lightningnetwork': 2, 'ANT_word': 7, 'AETHER': 7, 'Lightning Network': 1, 'Lightning': 1}
+peer {'AETHER': 2, 'github.com/novamailinc/ant': 132}
+peernotifier {'github.com/novamailinc/ant': 2}
+pilot.go {'github.com/novamailinc/ant': 7}
+pool {'github.com/novamailinc/ant': 9}
+protofsm {'github.com/novamailinc/ant': 16}
+queue {'github.com/novamailinc/ant': 11}
+record {'github.com/novamailinc/ant': 11}
+reports {'Lightning Network': 30, 'Lightning': 130, 'lightning': 136, 'LND': 94, 'lnd': 121, 'github.com/lightningnetwork': 39, 'AETHER': 123, 'ANT_word': 80, 'Bitcoin Lightning': 11, 'lncli': 42, 'github.com/novamailinc/ant': 130}
+reputation {'github.com/novamailinc/ant': 14}
+routing {'github.com/novamailinc/ant': 272, 'lightning': 31, 'github.com/lightningnetwork': 12, 'AETHER': 8, 'ANT_word': 8}
+rpcperms {'Lightning': 1, 'ANT_word': 2, 'github.com/novamailinc/ant': 8}
+rpcserver.go {'Lightning': 79, 'AETHER': 1, 'ANT_word': 2, 'github.com/novamailinc/ant': 52}
+rpcserver_offer_size_test.go {'github.com/novamailinc/ant': 2}
+rpcserver_offer_test.go {'github.com/novamailinc/ant': 4}
+rpcserver_test.go {'github.com/novamailinc/ant': 15}
+sample-ant.conf {'AETHER': 1, 'ANT_word': 8}
+scripts {'lightning': 36, 'github.com/lightningnetwork': 4, 'Lightning': 3, 'lncli': 2, 'AETHER': 1, 'ANT_word': 7, 'lnd': 1, 'github.com/novamailinc/ant': 2}
+server.go {'lightning': 2, 'github.com/lightningnetwork': 1, 'AETHER': 3, 'ANT_word': 1, 'github.com/novamailinc/ant': 68}
+server_closed_chan_test.go {'github.com/novamailinc/ant': 2}
+server_test.go {'github.com/novamailinc/ant': 16}
+shachain {'lightning': 4, 'github.com/lightningnetwork': 2, 'AETHER': 1}
+signal {'Lightning Network': 1, 'Lightning': 1, 'ANT_word': 4}
+sqldb {'ANT_word': 3, 'github.com/novamailinc/ant': 17, 'lightning': 4, 'LND': 1, 'lnd': 1}
+subrpcserver_config.go {'AETHER': 1, 'ANT_word': 1, 'github.com/novamailinc/ant': 28}
+subscribe {'github.com/novamailinc/ant': 2}
+sweep {'lightning': 1, 'github.com/novamailinc/ant': 110, 'ANT_word': 1}
+sweeper_wallet.go {'github.com/novamailinc/ant': 1}
+ticker {'github.com/novamailinc/ant': 2}
+tls_manager.go {'ANT_word': 1, 'github.com/novamailinc/ant': 5}
+tls_manager_test.go {'lightning': 1, 'github.com/novamailinc/ant': 5}
+tlv {'github.com/novamailinc/ant': 11}
+tools {'lightning': 1, 'github.com/lightningnetwork': 1, 'github.com/novamailinc/ant': 4}
+tor {'github.com/novamailinc/ant': 2, 'ANT_word': 1}
+types.go {'github.com/novamailinc/ant': 1}
+walletunlocker {'github.com/novamailinc/ant': 21}
+watchtower {'github.com/novamailinc/ant': 299}
+witness_beacon.go {'github.com/novamailinc/ant': 9}
+witness_beacon_test.go {'github.com/novamailinc/ant': 7}
+zpay32 {'AETHER': 4, 'github.com/novamailinc/ant': 16, 'lightning': 10, 'github.com/lightningnetwork': 4, 'ANT_word': 2}

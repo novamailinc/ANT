@@ -16,7 +16,7 @@ import (
 
 // SetupHarness creates a new HarnessTest with a series of setups such that the
 // instance is ready for usage. The setups are,
-// 1. create the directories to hold lnd files.
+// 1. create the directories to hold ant files.
 // 2. start a btcd miner.
 // 3. start a chain backend(btcd, bitcoind, or neutrino).
 // 4. connect the miner and the chain backend.
@@ -68,7 +68,7 @@ func SetupHarnessWithMinerConfig(t *testing.T, binaryPath,
 	require.NoError(t, err, "connect miner")
 
 	// A backend can connect while still downloading the prepared chain.
-	// Finish that download before starting lnd nodes so initial history
+	// Finish that download before starting ant nodes so initial history
 	// cannot overflow live block-event buffers.
 	tip, _ := miner.GetBestBlock()
 	require.NotNil(t, tip, "miner best block")

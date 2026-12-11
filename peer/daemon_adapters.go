@@ -88,12 +88,12 @@ type LndAdapterCfg struct {
 }
 
 // LndDaemonAdapters is a struct that implements the protofsm.DaemonAdapters
-// interface using common lnd abstractions.
+// interface using common ant abstractions.
 type LndDaemonAdapters struct {
 	cfg LndAdapterCfg
 }
 
-// NewLndDaemonAdapters creates a new instance of the lndDaemonAdapters struct.
+// NewLndDaemonAdapters creates a new instance of the antDaemonAdapters struct.
 func NewLndDaemonAdapters(cfg LndAdapterCfg) *LndDaemonAdapters {
 	return &LndDaemonAdapters{
 		cfg: cfg,
@@ -136,6 +136,6 @@ func (l *LndDaemonAdapters) RegisterSpendNtfn(outpoint *wire.OutPoint,
 	)
 }
 
-// A compile time check to ensure that lndDaemonAdapters fully implements the
+// A compile time check to ensure that antDaemonAdapters fully implements the
 // DaemonAdapters interface.
 var _ protofsm.DaemonAdapters = (*LndDaemonAdapters)(nil)

@@ -57,7 +57,7 @@ func createHTLC(id int, amount lnwire.MilliSatoshi) (*lnwire.UpdateAddHTLC, [32]
 
 // addAndReceiveHTLC adds an HTLC as local to the first channel, and as remote
 // to a second channel. The HTLC ID is not modified.
-func addAndReceiveHTLC(t *testing.T, channel1, channel2 *LightningChannel,
+func addAndReceiveHTLC(t *testing.T, channel1, channel2 *AetherChannel,
 	htlc *lnwire.UpdateAddHTLC, openKey *models.CircuitKey) {
 
 	_, err := channel1.AddHTLC(htlc, openKey)
@@ -490,7 +490,7 @@ func TestChannelZeroAddLocalHeight(t *testing.T) {
 	// We now restore Alice's channel as this was the point at which
 	// the addCommitHeightLocal field wouldn't be set, causing a force
 	// close.
-	newAliceChannel, err := NewLightningChannel(
+	newAliceChannel, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.channelState,
 		aliceChannel.sigPool,
 	)
@@ -518,7 +518,7 @@ func TestChannelZeroAddLocalHeight(t *testing.T) {
 func TestCheckCommitTxSize(t *testing.T) {
 	t.Parallel()
 
-	checkSize := func(channel *LightningChannel, count int) {
+	checkSize := func(channel *AetherChannel, count int) {
 		// Due to variable size of the signatures (70-73) in
 		// witness script actual size of commitment transaction might
 		// be lower on 6 weight.
@@ -688,7 +688,7 @@ func testCommitHTLCSigTieBreak(t *testing.T, restart bool) {
 			t.Fatalf("unable to fetch channel: %v", err)
 		}
 
-		aliceChannelNew, err := NewLightningChannel(
+		aliceChannelNew, err := NewAetherChannel(
 			aliceChannel.Signer, aliceChannels[0],
 			aliceChannel.sigPool,
 		)
@@ -1627,7 +1627,7 @@ func TestHTLCSigNumber(t *testing.T) {
 	// createChanWithHTLC is a helper method that sets ut two channels, and
 	// adds HTLCs with the passed values to the channels.
 	createChanWithHTLC := func(htlcValues ...btcutil.Amount) (
-		*LightningChannel, *LightningChannel) {
+		*AetherChannel, *AetherChannel) {
 
 		// Create a test channel funded evenly with Alice having 5 BTC,
 		// and Bob having 5 BTC. Alice's dustlimit is 200 sat, while
@@ -1985,12 +1985,12 @@ func TestStateUpdatePersistence(t *testing.T) {
 	bobChannels, err := bobChannel.channelState.Db.FetchOpenChannels(bobPub)
 	require.NoError(t, err, "unable to fetch channel")
 
-	aliceChannelNew, err := NewLightningChannel(
+	aliceChannelNew, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannels[0], aliceChannel.sigPool,
 	)
 	require.NoError(t, err, "unable to create new channel")
 
-	bobChannelNew, err := NewLightningChannel(
+	bobChannelNew, err := NewAetherChannel(
 		bobChannel.Signer, bobChannels[0], bobChannel.sigPool,
 	)
 	require.NoError(t, err, "unable to create new channel")
@@ -3096,8 +3096,8 @@ func extractCommitmentNonce(t *testing.T,
 // assertNoChanSyncNeeded is a helper function that asserts that upon restart,
 // two channels conclude that they're fully synchronized and don't need to
 // retransmit any new messages.
-func assertNoChanSyncNeeded(t *testing.T, aliceChannel *LightningChannel,
-	bobChannel *LightningChannel) {
+func assertNoChanSyncNeeded(t *testing.T, aliceChannel *AetherChannel,
+	bobChannel *AetherChannel) {
 
 	_, _, line, _ := runtime.Caller(1)
 
@@ -3222,11 +3222,11 @@ func TestChanSyncFullySynced(t *testing.T) {
 	bobChannels, err := bobChannel.channelState.Db.FetchOpenChannels(bobPub)
 	require.NoError(t, err, "unable to fetch channel")
 
-	aliceChannelNew, err := NewLightningChannel(
+	aliceChannelNew, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannels[0], aliceChannel.sigPool,
 	)
 	require.NoError(t, err, "unable to create new channel")
-	bobChannelNew, err := NewLightningChannel(
+	bobChannelNew, err := NewAetherChannel(
 		bobChannel.Signer, bobChannels[0], bobChannel.sigPool,
 	)
 	require.NoError(t, err, "unable to create new channel")
@@ -3237,7 +3237,7 @@ func TestChanSyncFullySynced(t *testing.T) {
 // restartChannel reads the passed channel from disk, and returns a newly
 // initialized instance. This simulates one party restarting and losing their
 // in memory state.
-func restartChannel(channelOld *LightningChannel) (*LightningChannel, error) {
+func restartChannel(channelOld *AetherChannel) (*AetherChannel, error) {
 	nodePub := channelOld.channelState.IdentityPub
 	nodeChannels, err := channelOld.channelState.Db.FetchOpenChannels(
 		nodePub,
@@ -3258,7 +3258,7 @@ func restartChannel(channelOld *LightningChannel) (*LightningChannel, error) {
 		chanOpts = append(chanOpts, WithAuxSigner(s))
 	})
 
-	channelNew, err := NewLightningChannel(
+	channelNew, err := NewAetherChannel(
 		channelOld.Signer, nodeChannels[0],
 		channelOld.sigPool, chanOpts...,
 	)
@@ -4976,7 +4976,7 @@ func TestChanSyncFailure(t *testing.T) {
 
 	// assertLocalDataLoss checks that aliceOld and bobChannel detects that
 	// Alice has lost state during sync.
-	assertLocalDataLoss := func(aliceOld *LightningChannel) {
+	assertLocalDataLoss := func(aliceOld *AetherChannel) {
 		t.Helper()
 
 		aliceSyncMsg, err := aliceOld.channelState.ChanSyncMsg()
@@ -6023,7 +6023,7 @@ func TestChanCommitWeightDustHtlcs(t *testing.T) {
 	// fromt the given channel's POV.
 	// When sending htlcs we enforce the feebuffer on the commitment
 	// transaction.
-	remoteCommitWeight := func(lc *LightningChannel) lntypes.WeightUnit {
+	remoteCommitWeight := func(lc *AetherChannel) lntypes.WeightUnit {
 		remoteACKedIndex :=
 			lc.commitChains.Local.tip().messageIndices.Remote
 
@@ -7281,7 +7281,7 @@ func TestMaxPendingAmount(t *testing.T) {
 	}
 }
 
-func assertChannelBalances(t *testing.T, alice, bob *LightningChannel,
+func assertChannelBalances(t *testing.T, alice, bob *AetherChannel,
 	aliceBalance, bobBalance btcutil.Amount) {
 
 	_, _, line, _ := runtime.Caller(1)
@@ -7315,7 +7315,7 @@ func assertChannelBalances(t *testing.T, alice, bob *LightningChannel,
 func TestChanReserve(t *testing.T) {
 	t.Parallel()
 
-	setupChannels := func() (*LightningChannel, *LightningChannel) {
+	setupChannels := func() (*AetherChannel, *AetherChannel) {
 		// We'll kick off the test by creating our channels which both
 		// are loaded with 5 BTC each.
 		aliceChannel, bobChannel, err := CreateTestChannels(
@@ -7888,13 +7888,13 @@ func TestChannelRestoreUpdateLogs(t *testing.T) {
 
 	// We now re-create the channels, mimicking a restart. This should sync
 	// the update logs up to the correct state set up above.
-	newAliceChannel, err := NewLightningChannel(
+	newAliceChannel, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.channelState,
 		aliceChannel.sigPool,
 	)
 	require.NoError(t, err, "unable to create new channel")
 
-	newBobChannel, err := NewLightningChannel(
+	newBobChannel, err := NewAetherChannel(
 		bobChannel.Signer, bobChannel.channelState,
 		bobChannel.sigPool,
 	)
@@ -7946,20 +7946,20 @@ func assertInLog(t *testing.T, log *updateLog, numAdds, numFails int) {
 
 // assertInLogs asserts that the expected number of Adds and Fails occurs in
 // the local and remote update log of the given channel.
-func assertInLogs(t *testing.T, channel *LightningChannel, numAddsLocal,
+func assertInLogs(t *testing.T, channel *AetherChannel, numAddsLocal,
 	numFailsLocal, numAddsRemote, numFailsRemote int) {
 
 	assertInLog(t, channel.updateLogs.Local, numAddsLocal, numFailsLocal)
 	assertInLog(t, channel.updateLogs.Remote, numAddsRemote, numFailsRemote)
 }
 
-// restoreAndAssert creates a new LightningChannel from the given channel's
+// restoreAndAssert creates a new AetherChannel from the given channel's
 // state, and asserts that the new channel has had its logs restored to the
 // expected state.
-func restoreAndAssert(t *testing.T, channel *LightningChannel, numAddsLocal,
+func restoreAndAssert(t *testing.T, channel *AetherChannel, numAddsLocal,
 	numFailsLocal, numAddsRemote, numFailsRemote int) {
 
-	newChannel, err := NewLightningChannel(
+	newChannel, err := NewAetherChannel(
 		channel.Signer, channel.channelState,
 		channel.sigPool,
 	)
@@ -8212,10 +8212,10 @@ func TestChannelRestoreCommitHeight(t *testing.T) {
 	// helper method to check add heights of the htlcs found in the given
 	// log after a restore.
 	restoreAndAssertCommitHeights := func(t *testing.T,
-		channel *LightningChannel, remoteLog bool, htlcIndex uint64,
-		expLocal, expRemote uint64) *LightningChannel {
+		channel *AetherChannel, remoteLog bool, htlcIndex uint64,
+		expLocal, expRemote uint64) *AetherChannel {
 
-		newChannel, err := NewLightningChannel(
+		newChannel, err := NewAetherChannel(
 			channel.Signer, channel.channelState, channel.sigPool,
 		)
 		if err != nil {
@@ -8536,7 +8536,7 @@ func TestChannelMaxFeeRate(t *testing.T) {
 	// propertyTest tests that the validateFeeRate function always passes
 	// for the output returned by MaxFeeRate for any valid random inputs
 	// fed to MaxFeeRate.
-	propertyTest := func(c *LightningChannel) func(alloc maxAlloc) bool {
+	propertyTest := func(c *AetherChannel) func(alloc maxAlloc) bool {
 		return func(ma maxAlloc) bool {
 			maxFeeRate, _ := c.MaxFeeRate(float64(ma))
 			return c.validateFeeRate(maxFeeRate) == nil
@@ -8564,7 +8564,7 @@ func TestChannelMaxFeeRate(t *testing.T) {
 
 	testCases := []struct {
 		name               string
-		channel            *LightningChannel
+		channel            *AetherChannel
 		maxFeeAlloc        float64
 		expectedFeeAlloc   float64
 		expectedMinFeeRate bool
@@ -8678,7 +8678,7 @@ func TestIdealCommitFeeRate(t *testing.T) {
 	// propertyTest checks that validateFeeRate passes for the output of
 	// IdealCommitFeeRate. The minimum relay fee is floored to match the
 	// value passed by the link.
-	propertyTest := func(c *LightningChannel) func(ma maxAlloc,
+	propertyTest := func(c *AetherChannel) func(ma maxAlloc,
 		netFee, minRelayFee, maxAnchorFee fee) bool {
 
 		return func(ma maxAlloc, netFee, minRelayFee,
@@ -8731,7 +8731,7 @@ func TestIdealCommitFeeRate(t *testing.T) {
 	// maxFeeRate is a helper function which calculates the maximum fee rate
 	// a channel is allowed to allocate to fees. It does not take a minimum
 	// fee rate into account.
-	maxFeeRate := func(c *LightningChannel,
+	maxFeeRate := func(c *AetherChannel,
 		maxFeeAlloc float64) chainfee.SatPerKWeight {
 
 		balance, weight := c.availableBalance(AdditionalHtlc)
@@ -8751,7 +8751,7 @@ func TestIdealCommitFeeRate(t *testing.T) {
 
 	// currentFeeRate calculates the current fee rate of the channel. The
 	// ideal fee rate is floored at the current fee rate of the channel.
-	currentFeeRate := func(c *LightningChannel) chainfee.SatPerKWeight {
+	currentFeeRate := func(c *AetherChannel) chainfee.SatPerKWeight {
 		return c.commitChains.Local.tip().feePerKw
 	}
 
@@ -8759,7 +8759,7 @@ func TestIdealCommitFeeRate(t *testing.T) {
 	// for both channel types (non-anchor and anchor channel).
 	type testCase struct {
 		name               string
-		channel            *LightningChannel
+		channel            *AetherChannel
 		maxFeeAlloc        float64
 		networkFeeRate     chainfee.SatPerKWeight
 		minRelayFee        chainfee.SatPerKWeight
@@ -8900,7 +8900,7 @@ func TestIdealCommitFeeRate(t *testing.T) {
 		},
 	}
 
-	assertIdealFeeRate := func(c *LightningChannel, netFee, minRelay,
+	assertIdealFeeRate := func(c *AetherChannel, netFee, minRelay,
 		maxAnchorCommit chainfee.SatPerKWeight,
 		maxFeeAlloc float64, expectedFeeRate chainfee.SatPerKWeight) {
 
@@ -9270,9 +9270,9 @@ func TestFetchParent(t *testing.T) {
 	for _, test := range tests {
 
 		t.Run(test.name, func(t *testing.T) {
-			// Create a lightning channel with newly initialized
+			// Create a aether channel with newly initialized
 			// local and remote logs.
-			lc := LightningChannel{
+			lc := AetherChannel{
 				updateLogs: lntypes.Dual[*updateLog]{
 					Local:  newUpdateLog(0, 0),
 					Remote: newUpdateLog(0, 0),
@@ -9617,7 +9617,7 @@ func TestEvaluateView(t *testing.T) {
 
 		t.Run(test.name, func(t *testing.T) {
 			isInitiator := test.channelInitiator == lntypes.Local
-			lc := LightningChannel{
+			lc := AetherChannel{
 				channelState: &chanstate.OpenChannel{
 					IsInitiator:       isInitiator,
 					TotalMSatSent:     0,
@@ -9826,7 +9826,7 @@ func TestChannelUnsignedAckedFailure(t *testing.T) {
 	aliceNewCommit, err := aliceChannel.SignNextCommitment(ctxb)
 	require.NoError(t, err)
 
-	newAliceChannel, err := NewLightningChannel(
+	newAliceChannel, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.channelState,
 		aliceChannel.sigPool,
 	)
@@ -9928,7 +9928,7 @@ func TestChannelLocalUnsignedUpdatesFailure(t *testing.T) {
 	// Restart Alice and assert that she can receive Bob's next commitment
 	// signature.
 	// *reconnect*
-	newAliceChannel, err := NewLightningChannel(
+	newAliceChannel, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.channelState,
 		aliceChannel.sigPool,
 	)
@@ -10031,7 +10031,7 @@ func TestChannelSignedAckRegression(t *testing.T) {
 	require.NoError(t, err)
 
 	// Restart Bob's channel state here.
-	newBobChannel, err := NewLightningChannel(
+	newBobChannel, err := NewAetherChannel(
 		bobChannel.Signer, bobChannel.channelState,
 		bobChannel.sigPool,
 	)
@@ -10224,7 +10224,7 @@ func TestIsChannelClean(t *testing.T) {
 
 // assertCleanOrDirty is a helper function that asserts that both channels are
 // clean if clean is true, and dirty if clean is false.
-func assertCleanOrDirty(clean bool, alice, bob *LightningChannel,
+func assertCleanOrDirty(clean bool, alice, bob *AetherChannel,
 	t *testing.T) {
 
 	t.Helper()
@@ -10263,7 +10263,7 @@ func testGetDustSum(t *testing.T, chantype channeldb.ChannelType) {
 
 	// Use a function closure to assert the dust sum for a passed channel's
 	// local and remote commitments match the expected values.
-	checkDust := func(c *LightningChannel, expLocal,
+	checkDust := func(c *AetherChannel, expLocal,
 		expRemote lnwire.MilliSatoshi) {
 
 		localDustSum := c.GetDustSum(
@@ -10965,7 +10965,7 @@ func testNewBreachRetribution(t *testing.T, chanType channeldb.ChannelType) {
 func TestExtractPayDescs(t *testing.T) {
 	t.Parallel()
 
-	// Create a testing LightningChannel.
+	// Create a testing AetherChannel.
 	lnChan, _, err := CreateTestChannels(
 		t, channeldb.SingleFunderTweaklessBit,
 	)
@@ -11109,7 +11109,7 @@ func TestApplyCommitmentFee(t *testing.T) {
 
 	testCases := []struct {
 		name              string
-		channel           *LightningChannel
+		channel           *AetherChannel
 		buffer            BufferType
 		balance           lnwire.MilliSatoshi
 		expectedBalance   lnwire.MilliSatoshi
@@ -12417,7 +12417,7 @@ const auxDustHtlcAmt = btcutil.Amount(1000)
 // addAuxHtlc adds a single HTLC of the given amount, offered by Alice and
 // received by Bob. The index seeds the payment preimage, so callers must pass a
 // distinct index for each HTLC added to the same pair of channels.
-func addAuxHtlc(t *testing.T, aliceChannel, bobChannel *LightningChannel,
+func addAuxHtlc(t *testing.T, aliceChannel, bobChannel *AetherChannel,
 	idx int, amt btcutil.Amount) {
 
 	var fakeOnionBlob [lnwire.OnionPacketSize]byte
@@ -12449,7 +12449,7 @@ func addAuxHtlc(t *testing.T, aliceChannel, bobChannel *LightningChannel,
 // well above the dust limit, so each of them gets its own commitment output
 // and therefore its own signature.
 func createAuxHtlcChannels(t *testing.T, chanType channeldb.ChannelType,
-	numHtlcs int) (*LightningChannel, *LightningChannel) {
+	numHtlcs int) (*AetherChannel, *AetherChannel) {
 
 	aliceChannel, bobChannel, err := CreateTestChannels(t, chanType)
 	require.NoError(t, err, "unable to create test channels")
@@ -12465,7 +12465,7 @@ func createAuxHtlcChannels(t *testing.T, chanType channeldb.ChannelType,
 // reports the given number of unpacked signature slots, regardless of what the
 // remote party actually sent. That stands in for a peer whose commit_sig
 // carried that many aux signatures.
-func mockAuxSignerWithSigs(channel *LightningChannel,
+func mockAuxSignerWithSigs(channel *AetherChannel,
 	numSigs int) *MockAuxSigner {
 
 	auxSigner := NewAuxSignerMock(EmptyMockJobHandler)
@@ -12616,7 +12616,7 @@ func TestAuxSigBlobOmittedFailsCommitment(t *testing.T) {
 	err = bobChannel.ReceiveNewCommitment(aliceNewCommit.CommitSigs)
 	require.ErrorContains(t, err, "number of aux htlc sig mismatch")
 
-	// The blob really was absent by the time lnd asked the aux signer to
+	// The blob really was absent by the time ant asked the aux signer to
 	// unpack it, so this was the wire level case.
 	require.True(t, unpackedBlob.IsNone())
 }
@@ -12989,7 +12989,7 @@ func (l *liveAuxSigner) HtlcSigHashType(
 
 // newLiveAuxSignerChannel creates a custom (tapscript root) channel instance
 // driven by a liveAuxSigner.
-func newLiveAuxSignerChannel(t *testing.T) (*LightningChannel,
+func newLiveAuxSignerChannel(t *testing.T) (*AetherChannel,
 	*liveAuxSigner) {
 
 	t.Helper()
@@ -13007,7 +13007,7 @@ func newLiveAuxSignerChannel(t *testing.T) (*LightningChannel,
 		MockAuxSigner: NewDefaultAuxSignerMock(t),
 	}
 	sigPool := NewSigPool(1, aliceChannel.Signer)
-	channel, err := NewLightningChannel(
+	channel, err := NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.channelState, sigPool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(signer),

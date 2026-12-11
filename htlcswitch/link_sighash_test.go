@@ -73,7 +73,7 @@ func TestLinkRefreshHtlcSigHashTypeMailboxDust(t *testing.T) {
 		MockAuxSigner: lnwallet.NewAuxSignerMock(nil),
 		sigHash:       fn.None[txscript.SigHashType](),
 	}
-	channel, err := lnwallet.NewLightningChannel(
+	channel, err := lnwallet.NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.State(),
 		lnwallet.NewSigPool(1, aliceChannel.Signer),
 		lnwallet.WithAuxSigner(signer),
@@ -198,7 +198,7 @@ func TestLinkDustClosureIgnoresSigHashOnVanillaChannel(t *testing.T) {
 		MockAuxSigner: lnwallet.NewAuxSignerMock(nil),
 		sigHash:       fn.Some(txscript.SigHashDefault),
 	}
-	channel, err := lnwallet.NewLightningChannel(
+	channel, err := lnwallet.NewAetherChannel(
 		aliceChannel.Signer, aliceChannel.State(),
 		lnwallet.NewSigPool(1, aliceChannel.Signer),
 		lnwallet.WithAuxSigner(signer),

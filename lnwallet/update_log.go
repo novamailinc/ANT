@@ -10,7 +10,7 @@ import (
 // been committed in both the local and remote commitment chain, then it can be
 // removed from this log.
 //
-// TODO(roasbeef): create lightning package, move commitment and update to
+// TODO(roasbeef): create aether package, move commitment and update to
 // package?
 //   - also move state machine, separate from lnwallet package
 //   - possible embed updateLog within commitmentChain.

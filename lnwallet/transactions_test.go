@@ -34,7 +34,7 @@ import (
 
 /**
 * This file implements that different types of transactions used in the
-* lightning protocol are created correctly. To do so, the tests use the test
+* aether protocol are created correctly. To do so, the tests use the test
 * vectors defined in Appendix B & C of BOLT 03.
  */
 
@@ -252,7 +252,7 @@ func TestCommitmentAndHTLCTransactions(t *testing.T) {
 
 // addTestHtlcs adds the test vector htlcs to the update logs of the local and
 // remote node.
-func addTestHtlcs(t *testing.T, remote, local *LightningChannel,
+func addTestHtlcs(t *testing.T, remote, local *AetherChannel,
 	htlcSet []htlc) map[[20]byte]lntypes.Preimage {
 
 	hash160map := make(map[[20]byte]lntypes.Preimage)
@@ -805,11 +805,11 @@ func (p *mockProducer) Encode(w io.Writer) error {
 	return err
 }
 
-// createTestChannelsForVectors creates two LightningChannel instances for the
+// createTestChannelsForVectors creates two AetherChannel instances for the
 // test channel that is used to verify the test vectors.
 func createTestChannelsForVectors(tc *testContext, chanType channeldb.ChannelType,
 	feeRate btcutil.Amount, remoteBalance, localBalance btcutil.Amount) (
-	*LightningChannel, *LightningChannel) {
+	*AetherChannel, *AetherChannel) {
 
 	t := tc.t
 
@@ -1016,7 +1016,7 @@ func createTestChannelsForVectors(tc *testContext, chanType channeldb.ChannelTyp
 
 	auxSigner := NewDefaultAuxSignerMock(t)
 	remotePool := NewSigPool(1, remoteSigner)
-	channelRemote, err := NewLightningChannel(
+	channelRemote, err := NewAetherChannel(
 		remoteSigner, remoteChannelState, remotePool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(auxSigner),
@@ -1025,7 +1025,7 @@ func createTestChannelsForVectors(tc *testContext, chanType channeldb.ChannelTyp
 	require.NoError(t, remotePool.Start())
 
 	localPool := NewSigPool(1, localSigner)
-	channelLocal, err := NewLightningChannel(
+	channelLocal, err := NewAetherChannel(
 		localSigner, localChannelState, localPool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(auxSigner),

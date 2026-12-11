@@ -37,7 +37,7 @@ const (
 
 	// DefaultFirstTimePruneDelay is the time we'll wait after startup
 	// before attempting to prune the graph for zombie channels. We don't
-	// do it immediately after startup to allow lnd to start up without
+	// do it immediately after startup to allow ant to start up without
 	// getting blocked by this job.
 	DefaultFirstTimePruneDelay = 30 * time.Second
 
@@ -89,7 +89,7 @@ type Config struct {
 
 	// FirstTimePruneDelay is the time we'll wait after startup before
 	// attempting to prune the graph for zombie channels. We don't do it
-	// immediately after startup to allow lnd to start up without getting
+	// immediately after startup to allow ant to start up without getting
 	// blocked by this job.
 	FirstTimePruneDelay time.Duration
 
@@ -217,7 +217,7 @@ func (b *Builder) Start() error {
 	// If AssumeChannelValid is present, then we won't rely on pruning
 	// channels from the graph based on their spentness, but whether they
 	// are considered zombies or not. We will start zombie pruning after a
-	// small delay, to avoid slowing down startup of lnd.
+	// small delay, to avoid slowing down startup of ant.
 	if b.cfg.AssumeChannelValid { //nolint:nestif
 		time.AfterFunc(b.cfg.FirstTimePruneDelay, func() {
 			select {
@@ -1372,7 +1372,7 @@ func (b *Builder) SyncedHeight() uint32 {
 // gossiper among them, build v1 channel updates from the returned policies, so
 // the lookup stays on v1 rather than returning the preferred version.
 //
-// TODO(gossip-v2): once lnd can build and sign v2 channel updates, take the
+// TODO(gossip-v2): once ant can build and sign v2 channel updates, take the
 // gossip version as an argument instead of hardcoding v1, and don't switch to
 // the preferred version: when a channel exists on both versions, each caller
 // needs a specific one. The gossiper should validate a received update against

@@ -76,7 +76,7 @@ func TestProcessRemoteUpdateFeeRoleValidation(t *testing.T) {
 	)
 	require.NoError(t, err)
 
-	newLink := func(channel *lnwallet.LightningChannel) *channelLink {
+	newLink := func(channel *lnwallet.AetherChannel) *channelLink {
 		link, ok := NewChannelLink(ChannelLinkConfig{
 			DisallowQuiescence: true,
 			OnChannelFailure: func(lnwire.ChannelID,

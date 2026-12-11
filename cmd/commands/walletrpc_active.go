@@ -188,10 +188,10 @@ func estimateFeeRate(ctx *cli.Context) error {
 
 var pendingSweepsCommand = cli.Command{
 	Name:      "pendingsweeps",
-	Usage:     "List all outputs that are pending to be swept within lnd.",
+	Usage:     "List all outputs that are pending to be swept within ant.",
 	ArgsUsage: "",
 	Description: `
-	List all on-chain outputs that lnd is currently attempting to sweep
+	List all on-chain outputs that ant is currently attempting to sweep
 	within its central batching engine. Outputs with similar fee rates are
 	batched together in order to sweep them within a single transaction.
 	`,
@@ -239,14 +239,14 @@ var bumpFeeCommand = cli.Command{
 	Usage:     "Bumps the fee of an arbitrary input/transaction.",
 	ArgsUsage: "outpoint",
 	Description: `
-	BumpFee is an endpoint that allows users to interact with lnd's sweeper
+	BumpFee is an endpoint that allows users to interact with ant's sweeper
 	directly. It takes an outpoint from an unconfirmed transaction and
 	sends it to the sweeper for potential fee bumping. Depending on whether
 	the outpoint has been registered in the sweeper (an existing input,
 	e.g., an anchor output) or not (a new input, e.g., an unconfirmed
 	wallet utxo), this will either be an RBF or CPFP attempt.
 
-	When receiving an input, lnd’s sweeper needs to understand its time
+	When receiving an input, ant’s sweeper needs to understand its time
 	sensitivity to make economical fee bumps - internally a fee function is
 	created using the deadline and budget to guide the process. When the
 	deadline is approaching, the fee function will increase the fee rate
@@ -275,7 +275,7 @@ var bumpFeeCommand = cli.Command{
 			Usage: `
 	The conf target is the starting fee rate of the fee function expressed
 	in number of blocks. So instead of using sat_per_vbyte the conf target
-	can be specified and LND will query its fee estimator for the current
+	can be specified and ANT will query its fee estimator for the current
 	fee rate for the given target.`,
 		},
 		cli.Uint64Flag{
@@ -394,7 +394,7 @@ var bumpCloseFeeCommand = cli.Command{
 			Usage: `
 	The conf target is the starting fee rate of the fee function expressed
 	in number of blocks. So instead of using sat_per_vbyte the conf target
-	can be specified and LND will query its fee estimator for the current
+	can be specified and ANT will query its fee estimator for the current
 	fee rate for the given target.`,
 		},
 		cli.Uint64Flag{
@@ -453,7 +453,7 @@ var bumpForceCloseFeeCommand = cli.Command{
 			Usage: `
 	The conf target is the starting fee rate of the fee function expressed
 	in number of blocks. So instead of using sat_per_vbyte the conf target
-	can be specified and LND will query its fee estimator for the current
+	can be specified and ANT will query its fee estimator for the current
 	fee rate for the given target.`,
 		},
 		cli.Uint64Flag{
@@ -935,7 +935,7 @@ var fundTemplatePsbtCommand = cli.Command{
 
 	    --inputs='["<txid1>:<output-index1>","<txid2>:<output-index2>",...]
 
-	Any inputs specified that belong to this lnd node MUST be locked/leased
+	Any inputs specified that belong to this ant node MUST be locked/leased
 	(by using 'antcli wallet leaseoutput') manually to make sure they aren't
 	selected again by the coin selection algorithm.
 
@@ -1552,7 +1552,7 @@ var finalizePsbtCommand = cli.Command{
 	Lnd must be the last signer of the transaction. That means,
 	if there are any unsigned non-witness inputs or inputs without UTXO
 	information attached or inputs without witness data that do not belong
-	to lnd's wallet, this method will fail. If no error is returned, the
+	to ant's wallet, this method will fail. If no error is returned, the
 	PSBT is ready to be extracted and the final TX within to be broadcast.
 
 	This method does NOT publish the transaction after it's been finalized
@@ -1638,7 +1638,7 @@ var signPsbtCommand = cli.Command{
 	must be set to be able to sign the transaction.
 
 	This method does NOT finalize or publish the transaction after it's been
-	signed. If lnd was the last signer and all required signatures are
+	signed. If ant was the last signer and all required signatures are
 	present, use the finalize command to finalize the transaction.
 	`,
 	Flags: []cli.Flag{
@@ -1775,13 +1775,13 @@ func leaseOutput(ctx *cli.Context) error {
 
 var releaseOutputCommand = cli.Command{
 	Name:      "releaseoutput",
-	Usage:     "Release an output previously locked by lnd.",
+	Usage:     "Release an output previously locked by ant.",
 	ArgsUsage: "outpoint",
 	Description: `
 	The releaseoutput command unlocks an output, allowing it to be available
 	for coin selection if it remains unspent.
 
-	If no lock ID is specified, the internal lnd app lock ID is used when
+	If no lock ID is specified, the internal ant app lock ID is used when
 	releasing the output. With the internal ID, only UTXOs locked by the
 	fundpsbt command can be released.
 	`,
@@ -2088,7 +2088,7 @@ var listAddressesCommand = cli.Command{
 		},
 		cli.BoolFlag{
 			Name: "show_custom_accounts",
-			Usage: "(optional) set this to true to show lnd's " +
+			Usage: "(optional) set this to true to show ant's " +
 				"custom accounts",
 		},
 	},
@@ -2132,7 +2132,7 @@ var signMessageWithAddrCommand = cli.Command{
 	signature format. This is also done when signing with a P2TR address
 	meaning that the private key of the P2TR address (internal key) is used
 	to sign the provided message with the ECDSA format. Only addresses are
-	accepted which are owned by the internal lnd wallet.
+	accepted which are owned by the internal ant wallet.
 	`,
 	Flags: []cli.Flag{
 		cli.StringFlag{
@@ -2343,7 +2343,7 @@ var importAccountCommand = cli.Command{
 	pubkeys externally, witness pubkeys internally).
 
 	NOTE: Events (deposits/spends) for keys derived from an account will
-	only be detected by lnd if they happen after the import. Rescans to
+	only be detected by ant if they happen after the import. Rescans to
 	detect past events will be supported later on.
 	`,
 	Flags: []cli.Flag{
@@ -2419,7 +2419,7 @@ var importPubKeyCommand = cli.Command{
 	Imports a public key represented in hex as watch-only into the wallet.
 	The address type must be one of the following: np2wkh, p2wkh.
 
-	NOTE: Events (deposits/spends) for a key will only be detected by lnd if
+	NOTE: Events (deposits/spends) for a key will only be detected by ant if
 	they happen after the import. Rescans to detect past events will be
 	supported later on.
 	`,

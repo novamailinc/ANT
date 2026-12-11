@@ -11,7 +11,7 @@ import (
 )
 
 // ChannelGraphSource represents the source of information about the topology
-// of the lightning network. It's responsible for the addition of nodes, edges,
+// of the aether network. It's responsible for the addition of nodes, edges,
 // applying edge updates, and returning the current block height with which the
 // topology is synchronized.
 //

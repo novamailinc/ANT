@@ -100,9 +100,9 @@ type ServerShell struct {
 
 // Server is a sub-server of the main RPC server. It serves the chainkit RPC
 // and chain notifier RPC. This RPC sub-server allows external callers to access
-// the full chainkit and chain notifier capabilities of lnd. This allows callers
-// to create custom protocols, external to lnd, even backed by multiple distinct
-// lnd across independent failure domains.
+// the full chainkit and chain notifier capabilities of ant. This allows callers
+// to create custom protocols, external to ant, even backed by multiple distinct
+// ant across independent failure domains.
 type Server struct {
 	// Required by the grpc-gateway/v2 library for forward compatibility.
 	UnimplementedChainNotifierServer

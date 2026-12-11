@@ -3,7 +3,7 @@ package lnrpc
 import "regexp"
 
 var (
-	// LndClientStreamingURIs is a list of all lnd RPCs that use a request-
+	// LndClientStreamingURIs is a list of all ant RPCs that use a request-
 	// streaming interface. Those request-streaming RPCs need to be handled
 	// differently in the WebsocketProxy because of how the request body
 	// parsing is implemented in the grpc-gateway library. Unfortunately

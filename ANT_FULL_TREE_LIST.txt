@@ -69,8 +69,6 @@
 ./aether/identity_test.go
 ./aether/limits_test.go
 ./aether_docs/README.md
-./aether_docs/__pycache__/custody.cpython-312.pyc
-./aether_docs/__pycache__/recovery.cpython-312.pyc
 ./aether_docs/custody.py
 ./aether_docs/pay014_015_completion_report.md
 ./aether_docs/recovery.py
@@ -5025,6 +5023,7 @@
 ./logs/ant_bitcoin_core_unshallow.log
 ./logs/ant_build.log
 ./logs/ant_build_attempt1.log
+./logs/ant_build_evidence.log
 ./logs/ant_build_full.log
 ./logs/ant_combined_regtest.log
 ./logs/ant_confscale_test.log

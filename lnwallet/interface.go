@@ -34,7 +34,7 @@ const (
 	// on-chain funds within the wallet.
 	DefaultAccountName = "default"
 
-	// DefaultWalletName is the durable wallet name used by lnd for its
+	// DefaultWalletName is the durable wallet name used by ant for its
 	// managed btcwallet instance.
 	DefaultWalletName = "default"
 )
@@ -261,7 +261,7 @@ type WalletControllerWrapper interface {
 // WalletController defines an abstract interface for controlling a local Pure
 // Go wallet, a local or remote wallet via an RPC mechanism, or possibly even
 // a daemon assisted hardware wallet. This interface serves the purpose of
-// allowing LightningWallet to be seamlessly compatible with several wallets
+// allowing AetherWallet to be seamlessly compatible with several wallets
 // such as: uspv, btcwallet, Bitcoin Core, Electrum, etc. This interface then
 // serves as a "base wallet", with AETHER NETWORK awareness taking place at
 // a "higher" level of abstraction. Essentially, an overlay wallet.
@@ -568,7 +568,7 @@ type WalletController interface {
 	// required fields (UTXO information, BIP32 derivation information,
 	// witness or sig scripts) set.
 	// If no error is returned, the PSBT is ready to be given to the next
-	// signer or to be finalized if lnd was the last signer.
+	// signer or to be finalized if ant was the last signer.
 	//
 	// NOTE: This method only signs inputs (and only those it can sign), it
 	// does not perform any other tasks (such as coin selection, UTXO
@@ -581,7 +581,7 @@ type WalletController interface {
 	// the specified account. Lnd must be the last signer of the
 	// transaction. That means, if there are any unsigned non-witness inputs
 	// or inputs without UTXO information attached or inputs without witness
-	// data that do not belong to lnd's wallet, this method will fail. If no
+	// data that do not belong to ant's wallet, this method will fail. If no
 	// error is returned, the PSBT is ready to be extracted and the final TX
 	// within to be broadcast.
 	//
@@ -950,7 +950,7 @@ func FetchPKScriptWithQuit(chain BlockChainIO, chanID lnwire.ShortChannelID,
 	return output.PkScript, nil
 }
 
-// SelectDefaultWallet selects lnd's default wallet from mgr.Start's loaded
+// SelectDefaultWallet selects ant's default wallet from mgr.Start's loaded
 // wallets by matching Info.Name against DefaultWalletName.
 func SelectDefaultWallet(ctx context.Context,
 	wallets []*base.Wallet) (*base.Wallet, error) {

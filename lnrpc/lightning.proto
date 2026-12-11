@@ -22,7 +22,7 @@ option go_package = "github.com/lightningnetwork/lnd/lnrpc";
  * https://github.com/lightninglabs/lightning-api
  */
 
-// Lightning is the main RPC server of the daemon.
+// AETHER is the main RPC server of the daemon.
 service Lightning {
     /* lncli: `walletbalance`
     WalletBalance returns total unspent outputs(confirmed and unconfirmed), all
@@ -103,7 +103,7 @@ service Lightning {
     /* lncli: `verifymessage`
     VerifyMessage verifies a signature over a message and recovers the signer's
     public key. The signature is only deemed valid if the recovered public key
-    corresponds to a node key in the public Lightning network. The signature
+    corresponds to a node key in the public AETHER network. The signature
     must be zbase32 encoded and signed by an active node in the resident node's
     channel database. In addition to returning the validity of the signature,
     VerifyMessage also returns the recovered pubkey from the signature.
@@ -1060,10 +1060,10 @@ message PreviousOutPoint {
 }
 
 message LightningAddress {
-    // The identity pubkey of the Lightning node.
+    // The identity pubkey of the AETHER node.
     string pubkey = 1;
 
-    // The network location of the lightning node, e.g. `69.69.69.69:1337` or
+    // The network location of the aether node, e.g. `69.69.69.69:1337` or
     // `localhost:10011`.
     string host = 2;
 }
@@ -1283,7 +1283,7 @@ message VerifyMessageResponse {
 
 message ConnectPeerRequest {
     /*
-    Lightning address of the peer to connect to.
+    AETHER address of the peer to connect to.
     */
     LightningAddress addr = 1;
 
@@ -2909,7 +2909,7 @@ message PendingChannelsResponse {
         // not imply a channel_announcement has been gossiped. It only becomes
         // public on the network after 6 on‐chain confirmations.
         // See BOLT07 "Routing Gossip":
-        // https://github.com/lightning/bolts/blob/master/07-routing-gossip.md
+        // https://github.com/aether/bolts/blob/master/07-routing-gossip.md
         //
         // ZeroConf channels bypass the pending state entirely: they are marked
         // active immediately upon creation, so they never show up as "pending".
@@ -5266,7 +5266,7 @@ message Failure {
         UNREADABLE_FAILURE = 999;
     }
 
-    // Failure code as defined in the Lightning spec
+    // Failure code as defined in the AETHER spec
     FailureCode code = 1;
 
     reserved 2;

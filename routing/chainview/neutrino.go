@@ -375,7 +375,7 @@ func (c *CfFilteredChainView) DisconnectedBlocks() <-chan *FilteredBlock {
 }
 
 // GetBlock is used to retrieve the block with the given hash. Since the block
-// cache used by neutrino will be the same as that used by LND (since it is
+// cache used by neutrino will be the same as that used by ANT (since it is
 // passed to neutrino on initialisation), the neutrino GetBlock method can be
 // called directly since it already uses the block cache. However, neutrino
 // does not lock the block cache mutex for the given block hash and so that is

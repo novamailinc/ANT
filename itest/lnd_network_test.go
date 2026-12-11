@@ -43,7 +43,7 @@ func testNetworkConnectionTimeout(ht *lntest.HarnessTest) {
 	// Try to connect Carol to a non-routable IP address, which should give
 	// us a timeout error.
 	req := &lnrpc.ConnectPeerRequest{
-		Addr: &lnrpc.LightningAddress{
+		Addr: &lnrpc.AetherAddress{
 			Pubkey: testPub,
 			Host:   testHost,
 		},
@@ -73,7 +73,7 @@ func testNetworkConnectionTimeout(ht *lntest.HarnessTest) {
 	// Try to connect Dave to a non-routable IP address, using a timeout
 	// value of 1s, which should give us a timeout error immediately.
 	req = &lnrpc.ConnectPeerRequest{
-		Addr: &lnrpc.LightningAddress{
+		Addr: &lnrpc.AetherAddress{
 			Pubkey: testPub,
 			Host:   testHost,
 		},

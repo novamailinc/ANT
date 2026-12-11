@@ -1,7 +1,7 @@
 //go:build mobile
 // +build mobile
 
-package lndmobile
+package antmobile
 
 import (
 	"errors"
@@ -17,34 +17,34 @@ import (
 	"google.golang.org/grpc"
 )
 
-// lndStarted will be used atomically to ensure only a single lnd instance is
+// antStarted will be used atomically to ensure only a single ant instance is
 // attempted to be started at once.
-var lndStarted int32
+var antStarted int32
 
-// Start starts lnd in a new goroutine.
+// Start starts ant in a new goroutine.
 //
-// extraArgs can be used to pass command line arguments to lnd that will
+// extraArgs can be used to pass command line arguments to ant that will
 // override what is found in the config file. Example:
 //
 //	extraArgs = "--bitcoin.testnet --antdir=\"/tmp/folder name/\" --profile=5050"
 //
-// The rpcReady is called lnd is ready to accept RPC calls.
+// The rpcReady is called ant is ready to accept RPC calls.
 //
 // NOTE: On mobile platforms the '--antdir` argument should be set to the
-// current app directory in order to ensure lnd has the permissions needed to
+// current app directory in order to ensure ant has the permissions needed to
 // write to it.
 func Start(extraArgs string, rpcReady Callback) {
-	// We only support a single lnd instance at a time (singleton) for now,
+	// We only support a single ant instance at a time (singleton) for now,
 	// so we make sure to return immediately if it has already been
 	// started.
-	if !atomic.CompareAndSwapInt32(&lndStarted, 0, 1) {
-		err := errors.New("lnd already started")
+	if !atomic.CompareAndSwapInt32(&antStarted, 0, 1) {
+		err := errors.New("ant already started")
 		rpcReady.OnError(err)
 		return
 	}
 
-	// (Re-)initialize the in-mem gRPC listeners we're going to give to lnd.
-	// This is required each time lnd is started, because when lnd shuts
+	// (Re-)initialize the in-mem gRPC listeners we're going to give to ant.
+	// This is required each time ant is started, because when ant shuts
 	// down, the in-mem listeners are closed.
 	RecreateListeners()
 
@@ -70,7 +70,7 @@ func Start(extraArgs string, rpcReady Callback) {
 	// Hook interceptor for os signals.
 	shutdownInterceptor, err := signal.Intercept()
 	if err != nil {
-		atomic.StoreInt32(&lndStarted, 0)
+		atomic.StoreInt32(&antStarted, 0)
 		_, _ = fmt.Fprintln(os.Stderr, err)
 		rpcReady.OnError(err)
 		return
@@ -80,7 +80,7 @@ func Start(extraArgs string, rpcReady Callback) {
 	// line options. This function will also set up logging properly.
 	loadedConfig, err := ant.LoadConfig(shutdownInterceptor)
 	if err != nil {
-		atomic.StoreInt32(&lndStarted, 0)
+		atomic.StoreInt32(&antStarted, 0)
 		_, _ = fmt.Fprintln(os.Stderr, err)
 		rpcReady.OnError(err)
 		return
@@ -106,7 +106,7 @@ func Start(extraArgs string, rpcReady Callback) {
 	// Call the "real" main in a nested manner so the defers will properly
 	// be executed in the case of a graceful shutdown.
 	go func() {
-		defer atomic.StoreInt32(&lndStarted, 0)
+		defer atomic.StoreInt32(&antStarted, 0)
 		defer close(quit)
 
 		if err := ant.Main(

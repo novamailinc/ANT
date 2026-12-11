@@ -9,7 +9,7 @@ var (
 	// MaxMailboxDeliveryTimeout specifies the max allowed timeout value.
 	// This value is derived from the itest `async_bidirectional_payments`,
 	// where both side send 483 payments at the same time to stress test
-	// lnd.
+	// ant.
 	MaxMailboxDeliveryTimeout = 2 * time.Minute
 
 	// minQuiescenceTimeout specifies the minimal timeout value that can be

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Upgrade the OpenTimestamps proofs attached to lnd GitHub releases.
+"""Upgrade the OpenTimestamps proofs attached to ant GitHub releases.
 
 The proofs (*.ots) are uploaded right after stamping, when they only hold
 pending attestations: promises by the calendar servers to commit the stamp to
@@ -36,7 +36,7 @@ A calendar server or Bitcoin node that doesn't answer stops the run, as it
 would hold up every other proof as well. The proofs upgraded until then are
 still written to the directory.
 
-The version check follows lnd's naming: release tags like v0.21.2-beta or
+The version check follows ant's naming: release tags like v0.21.2-beta or
 v0.21.2-beta.rc1, and the tag in the name of every file of the release.
 
 Requires Python 3.9 or later, and the ots client (opentimestamps-client) in
@@ -72,7 +72,7 @@ import urllib.request
 from pathlib import Path
 
 GITHUB_API = "https://api.github.com"
-USER_AGENT = "lnd-upgrade-ots"
+USER_AGENT = "ant-upgrade-ots"
 
 # Timeout in seconds for requests to GitHub.
 HTTP_TIMEOUT = 60
@@ -85,7 +85,7 @@ OTS_TIMEOUT = 300
 # Tags and asset names end up in upload.sh, so only plain ones are accepted.
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]*")
 
-# An lnd version, as in release tags and the names of release files.
+# An ant version, as in release tags and the names of release files.
 VERSION = re.compile(r"v\d+\.\d+\.\d+-beta(?:\.rc\d+)?")
 
 # What ots verify prints when it can't use the Bitcoin node at all. That would
@@ -557,8 +557,8 @@ def parse_args():
         "tags", nargs="*",
         help="the releases to look at (default: all published releases)")
     parser.add_argument(
-        "--repo", default="lightningnetwork/lnd",
-        help="GitHub repository, with lnd's release naming "
+        "--repo", default="lightningnetwork/ant",
+        help="GitHub repository, with ant's release naming "
              "(default: %(default)s)")
     parser.add_argument(
         "--out", type=Path, metavar="DIR",

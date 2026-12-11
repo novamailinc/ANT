@@ -158,7 +158,7 @@ func (b *BtcWallet) resolveBIP32Path(path []uint32) (base.BIP32Path, error) {
 	account := path[2] - hdkeychain.HardenedKeyStart
 	change, index := path[3], path[4]
 
-	// Is this a custom lnd internal purpose key?
+	// Is this a custom ant internal purpose key?
 	switch purpose {
 	case keychain.BIP0043Purpose:
 		// Make sure it's for the same coin type as our wallet's
@@ -170,7 +170,7 @@ func (b *BtcWallet) resolveBIP32Path(path []uint32) (base.BIP32Path, error) {
 				coinType)
 		}
 
-		return keychain.LightningBIP32Path(
+		return keychain.AetherBIP32Path(
 			b.chainKeyScope, keychain.KeyLocator{
 				Family: keychain.KeyFamily(account),
 				Index:  index,
@@ -187,7 +187,7 @@ func (b *BtcWallet) resolveBIP32Path(path []uint32) (base.BIP32Path, error) {
 		// unnecessary indentation for this default case.
 
 	// Currently, there is no way to import any other key scopes than the
-	// one custom purpose or standard ones into lnd's wallet. So we
+	// one custom purpose or standard ones into ant's wallet. So we
 	// shouldn't accept any other scopes to sign for.
 	default:
 		return base.BIP32Path{}, fmt.Errorf("invalid BIP32 "+
@@ -320,7 +320,7 @@ func (b *BtcWallet) deriveKeyByLocator(
 
 	return b.wallet.DerivePrivKey(
 		context.Background(),
-		keychain.LightningBIP32Path(b.chainKeyScope, keyLoc),
+		keychain.AetherBIP32Path(b.chainKeyScope, keyLoc),
 	)
 }
 
@@ -332,7 +332,7 @@ func (b *BtcWallet) resolveSigningKey(ctx context.Context,
 	*btcec.PublicKey, error) {
 
 	if !keyDesc.KeyLocator.IsEmpty() || keyDesc.PubKey == nil {
-		path := keychain.LightningBIP32Path(
+		path := keychain.AetherBIP32Path(
 			b.chainKeyScope, keyDesc.KeyLocator,
 		)
 
@@ -362,7 +362,7 @@ func (b *BtcWallet) resolveSigningKey(ctx context.Context,
 	})
 	switch {
 	case errors.Is(err, base.ErrAddressNotFound):
-		path := keychain.LightningBIP32Path(
+		path := keychain.AetherBIP32Path(
 			b.chainKeyScope, keyDesc.KeyLocator,
 		)
 
@@ -763,7 +763,7 @@ func (b *BtcWallet) SignMessage(keyLoc keychain.KeyLocator,
 	msg []byte, doubleHash bool) (*ecdsa.Signature, error) {
 
 	ctx := context.Background()
-	path := keychain.LightningBIP32Path(b.chainKeyScope, keyLoc)
+	path := keychain.AetherBIP32Path(b.chainKeyScope, keyLoc)
 
 	var msgDigest []byte
 	if doubleHash {

@@ -107,12 +107,12 @@ var coopCloseWithExternalTestCases = []*lntest.TestCase{
 }
 
 // testCoopCloseWithExternalDelivery ensures that we have a valid settled
-// balance irrespective of whether the delivery address is in LND's wallet or
+// balance irrespective of whether the delivery address is in ANT's wallet or
 // not. Some users set this value to be an address in a different wallet and
 // this should not affect our ability to accurately report the settled balance.
 //
 // If importTapscript is set, it imports a Taproot script and internal key to
-// Alice's LND using ImportTapscript to make sure it doesn't interfere with
+// Alice's ANT using ImportTapscript to make sure it doesn't interfere with
 // delivery address. If importPubkey is set, the address is imported using
 // ImportPublicKey.
 func testCoopCloseWithExternalDelivery(ht *lntest.HarnessTest,
@@ -146,7 +146,7 @@ func testCoopCloseWithExternalDelivery(ht *lntest.HarnessTest,
 	case importTapscript:
 		addr = taprootAddress.String()
 
-		// Import the taproot address to LND.
+		// Import the taproot address to ANT.
 		req := &walletrpc.ImportTapscriptRequest{
 			InternalPublicKey: taprootPubkey[:],
 			Script: &walletrpc.ImportTapscriptRequest_FullKeyOnly{
@@ -190,16 +190,16 @@ func testCoopCloseWithExternalDelivery(ht *lntest.HarnessTest,
 
 		addr = deliveryAddr.String()
 
-		// Import the address to LND.
+		// Import the address to ANT.
 		alice.RPC.ImportPublicKey(&walletrpc.ImportPublicKeyRequest{
 			PublicKey:   pubKey,
 			AddressType: addressType,
 		})
 
 	// Here we generate a final delivery address in bob's wallet but set by
-	// alice. We do this to ensure that the address is not in alice's LND
+	// alice. We do this to ensure that the address is not in alice's ANT
 	// wallet. We already correctly track settled balances when the address
-	// is in the LND wallet.
+	// is in the ANT wallet.
 	default:
 		res := bob.RPC.NewAddress(&lnrpc.NewAddressRequest{
 			Type: deliveryAddressType,

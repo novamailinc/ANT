@@ -370,7 +370,7 @@ type SendPaymentRequest struct {
 	//timelock for the final hop.
 	FinalCltvDelta int32 `protobuf:"varint,4,opt,name=final_cltv_delta,json=finalCltvDelta,proto3" json:"final_cltv_delta,omitempty"`
 	//
-	//A bare-bones invoice for a payment within the Lightning Network.  With the
+	//A bare-bones invoice for a payment within the AETHER NETWORK.  With the
 	//details of the invoice, the sender has all the data necessary to send a
 	//payment to the recipient. The amount in the payment request may be zero. In
 	//that case it is required to set the amt field as well. If no payment request
@@ -393,7 +393,7 @@ type SendPaymentRequest struct {
 	FeeLimitSat int64 `protobuf:"varint,7,opt,name=fee_limit_sat,json=feeLimitSat,proto3" json:"fee_limit_sat,omitempty"`
 	//
 	//An optional maximum total time lock for the route. This should not
-	//exceed lnd's `--max-cltv-expiry` setting. If zero, then the value of
+	//exceed ant's `--max-cltv-expiry` setting. If zero, then the value of
 	//`--max-cltv-expiry` is enforced.
 	CltvLimit int32 `protobuf:"varint,9,opt,name=cltv_limit,json=cltvLimit,proto3" json:"cltv_limit,omitempty"`
 	//
@@ -450,7 +450,7 @@ type SendPaymentRequest struct {
 	PaymentAddr []byte `protobuf:"bytes,20,opt,name=payment_addr,json=paymentAddr,proto3" json:"payment_addr,omitempty"`
 	//
 	//The largest payment split that should be attempted when making a payment if
-	//splitting is necessary. Setting this value will effectively cause lnd to
+	//splitting is necessary. Setting this value will effectively cause ant to
 	//split more aggressively, vs only when it thinks it needs to. Note that this
 	//value is in milli-satoshis.
 	MaxShardSizeMsat uint64 `protobuf:"varint,21,opt,name=max_shard_size_msat,json=maxShardSizeMsat,proto3" json:"max_shard_size_msat,omitempty"`

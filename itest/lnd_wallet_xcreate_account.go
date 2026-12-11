@@ -58,7 +58,7 @@ func testXCreateAccount(ht *lntest.HarnessTest) {
 		listed[0].GetExtendedPublicKey())
 
 	// Fund an address belonging to the new account. The address type has
-	// to match the one the account was created with: lnd resolves a custom
+	// to match the one the account was created with: ant resolves a custom
 	// account name inside the key scope the requested type implies.
 	addr := alice.RPC.NewAddress(&lnrpc.NewAddressRequest{
 		Type:    lnrpc.AddressType_TAPROOT_PUBKEY,
@@ -137,7 +137,7 @@ func testXCreateAccount(ht *lntest.HarnessTest) {
 	)
 }
 
-// testXCreateAccountRejections asserts the requests lnd refuses, each of which
+// testXCreateAccountRejections asserts the requests ant refuses, each of which
 // would otherwise leave the caller with an account that does not behave the
 // way it asked for.
 func testXCreateAccountRejections(ht *lntest.HarnessTest) {

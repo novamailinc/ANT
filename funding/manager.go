@@ -390,7 +390,7 @@ type Config struct {
 
 	// Wallet handles the parts of the funding process that involves moving
 	// funds from on-chain transaction outputs into AETHER channels.
-	Wallet *lnwallet.LightningWallet
+	Wallet *lnwallet.AetherWallet
 
 	// PublishTransaction facilitates the process of broadcasting a
 	// transaction to the network.
@@ -1182,11 +1182,11 @@ func (f *Manager) advanceFundingState(channel *chanstate.OpenChannel,
 	})
 
 	// We create the state-machine object which wraps the database state.
-	lnChannel, err := lnwallet.NewLightningChannel(
+	lnChannel, err := lnwallet.NewAetherChannel(
 		nil, channel, nil, chanOpts...,
 	)
 	if err != nil {
-		log.Errorf("Unable to create LightningChannel(%v): %v",
+		log.Errorf("Unable to create AetherChannel(%v): %v",
 			channel.FundingOutpoint, err)
 		return
 	}
@@ -1234,7 +1234,7 @@ func (f *Manager) advanceFundingState(channel *chanstate.OpenChannel,
 // have been written to the database when it successfully returns. The
 // updateChan can be set non-nil to get OpenStatusUpdates.
 func (f *Manager) stateStep(channel *chanstate.OpenChannel,
-	lnChannel *lnwallet.LightningChannel,
+	lnChannel *lnwallet.AetherChannel,
 	shortChanID *lnwire.ShortChannelID, pendingChanID PendingChanID,
 	channelState channelOpeningState,
 	updateChan chan<- *lnrpc.OpenStatusUpdate) error {
@@ -3269,7 +3269,7 @@ func MakeFundingScript(channel *chanstate.OpenChannel) ([]byte, error) {
 // process once the funding transaction has been broadcast. The primary
 // function of waitForFundingConfirmation is to wait for blockchain
 // confirmation, and then to notify the other systems that must be notified
-// when a channel has become active for lightning transactions. It also updates
+// when a channel has become active for aether transactions. It also updates
 // the channel’s opening transaction block height in the database.
 // The wait can be canceled by closing the cancelChan. In case of success,
 // a *lnwire.ShortChannelID will be passed to confChan.
@@ -3543,7 +3543,7 @@ func (f *Manager) waitForTimeout(completeChan *chanstate.OpenChannel,
 }
 
 // makeLabelForTx updates the label for the confirmed funding transaction. If
-// we opened the channel, and lnd's wallet published our funding tx (which is
+// we opened the channel, and ant's wallet published our funding tx (which is
 // not the case for some channels) then we update our transaction label with
 // our short channel ID, which is known now that our funding transaction has
 // confirmed. We do not label transactions we did not publish, because our
@@ -3691,7 +3691,7 @@ func (f *Manager) handleFundingConfirmation(
 // This should be called after the funding transaction has been confirmed,
 // and the channelState is 'markedOpen'.
 func (f *Manager) sendChannelReady(completeChan *chanstate.OpenChannel,
-	channel *lnwallet.LightningChannel) error {
+	channel *lnwallet.AetherChannel) error {
 
 	chanID := lnwire.NewChanIDFromOutPoint(completeChan.FundingOutpoint)
 
@@ -3764,7 +3764,7 @@ func (f *Manager) sendChannelReady(completeChan *chanstate.OpenChannel,
 	// of the previous messages in the funding flow just cancels the flow.
 	// But now the funding transaction is confirmed, the channel is open
 	// and we have to make sure the peer gets the channelReady message when
-	// it comes back online. This is also crucial during restart of lnd,
+	// it comes back online. This is also crucial during restart of ant,
 	// where we might try to resend the channelReady message before the
 	// server has had the time to connect to the peer. We keep trying to
 	// send channelReady until we succeed, or the fundingManager is shut
@@ -4779,7 +4779,7 @@ func (f *Manager) ensureInitialForwardingPolicy(chanID lnwire.ChannelID,
 
 	// Before we can add the channel to the peer, we'll need to ensure that
 	// we have an initial forwarding policy set. This should always be the
-	// case except for a channel that was created with lnd <= 0.15.5 and
+	// case except for a channel that was created with ant <= 0.15.5 and
 	// is still pending while updating to this version.
 	var needDBUpdate bool
 	forwardingPolicy, err := f.getInitialForwardingPolicy(chanID)

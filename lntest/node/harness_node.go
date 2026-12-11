@@ -48,8 +48,8 @@ const (
 	commitInterval = 10 * time.Millisecond
 )
 
-// HarnessNode represents an instance of lnd running within our test network
-// harness. It's responsible for managing the lnd process, grpc connection, and
+// HarnessNode represents an instance of ant running within our test network
+// harness. It's responsible for managing the ant process, grpc connection, and
 // wallet auth. A HarnessNode is built upon its rpc clients, represented in
 // `HarnessRPC`. It also has a `State` which holds its internal state, and a
 // `Watcher` that keeps track of its topology updates.
@@ -90,7 +90,7 @@ type HarnessNode struct {
 	logFile *os.File
 }
 
-// NewHarnessNode creates a new test lightning node instance from the passed
+// NewHarnessNode creates a new test aether node instance from the passed
 // config.
 func NewHarnessNode(t *testing.T, cfg *BaseNodeConfig) (*HarnessNode, error) {
 	if err := cfg.GenBaseDir(); err != nil {
@@ -215,7 +215,7 @@ func (hn *HarnessNode) WaitUntilStarted() error {
 	})
 }
 
-// WaitUntilServerActive waits until the lnd daemon is fully started.
+// WaitUntilServerActive waits until the ant daemon is fully started.
 func (hn *HarnessNode) WaitUntilServerActive() error {
 	return hn.waitTillServerState(func(s lnrpc.WalletState) bool {
 		return s == lnrpc.WalletState_SERVER_ACTIVE
@@ -346,7 +346,7 @@ func (hn *HarnessNode) ConnectRPCWithMacaroon(mac *macaroon.Macaroon) (
 }
 
 // ConnectRPC uses the TLS certificate and admin macaroon files written by the
-// lnd node to create a gRPC client connection.
+// ant node to create a gRPC client connection.
 func (hn *HarnessNode) ConnectRPC() (*grpc.ClientConn, error) {
 	// If we should use a macaroon, always take the admin macaroon as a
 	// default.
@@ -364,7 +364,7 @@ func (hn *HarnessNode) SetExtraArgs(extraArgs []string) {
 	hn.Cfg.ExtraArgs = extraArgs
 }
 
-// StartLndCmd handles the startup of lnd, creating log files, and possibly
+// StartLndCmd handles the startup of ant, creating log files, and possibly
 // kills the process when needed.
 func (hn *HarnessNode) StartLndCmd(ctxb context.Context) error {
 	// Init the run context.
@@ -397,15 +397,15 @@ func (hn *HarnessNode) StartLndCmd(ctxb context.Context) error {
 	return nil
 }
 
-// StartWithNoAuth will start the lnd process, creates the grpc connection
+// StartWithNoAuth will start the ant process, creates the grpc connection
 // without macaroon auth, and waits until the server is reported as waiting to
 // start.
 //
 // NOTE: caller needs to take extra step to create and unlock the wallet.
 func (hn *HarnessNode) StartWithNoAuth(ctxt context.Context) error {
-	// Start lnd process and prepare logs.
+	// Start ant process and prepare logs.
 	if err := hn.StartLndCmd(ctxt); err != nil {
-		return fmt.Errorf("start lnd error: %w", err)
+		return fmt.Errorf("start ant error: %w", err)
 	}
 
 	// Create an unauthed connection.
@@ -423,15 +423,15 @@ func (hn *HarnessNode) StartWithNoAuth(ctxt context.Context) error {
 	return hn.WaitUntilStarted()
 }
 
-// Start will start the lnd process, creates the grpc connection, and waits
+// Start will start the ant process, creates the grpc connection, and waits
 // until the server is fully started.
 func (hn *HarnessNode) Start(ctxt context.Context) error {
-	// Start lnd process and prepare logs.
+	// Start ant process and prepare logs.
 	if err := hn.StartLndCmd(ctxt); err != nil {
-		return fmt.Errorf("start lnd error: %w", err)
+		return fmt.Errorf("start ant error: %w", err)
 	}
 
-	// Since Stop uses the LightningClient to stop the node, if we fail to
+	// Since Stop uses the AetherClient to stop the node, if we fail to
 	// get a connected client, we have to kill the process.
 	conn, err := hn.ConnectRPC()
 	if err != nil {
@@ -454,7 +454,7 @@ func (hn *HarnessNode) Start(ctxt context.Context) error {
 	}
 
 	// Subscribe for topology updates.
-	return hn.initLightningClient()
+	return hn.initAetherClient()
 }
 
 // InitNode waits until the main gRPC server is detected as active, then
@@ -497,7 +497,7 @@ func (hn *HarnessNode) InitNode(macBytes []byte) error {
 		return fmt.Errorf("waiting for start got: %w", err)
 	}
 
-	return hn.initLightningClient()
+	return hn.initAetherClient()
 }
 
 // InitChangePassword initializes a harness node by passing the change password
@@ -550,11 +550,11 @@ func (hn *HarnessNode) waitTillServerState(
 	}
 }
 
-// initLightningClient blocks until the lnd server is fully started and
+// initAetherClient blocks until the ant server is fully started and
 // subscribes the harness node to graph topology updates. This method also
-// spawns a lightning network watcher for this node, which watches for topology
+// spawns a aether network watcher for this node, which watches for topology
 // changes.
-func (hn *HarnessNode) initLightningClient() error {
+func (hn *HarnessNode) initAetherClient() error {
 	// Wait until the server is fully started.
 	if err := hn.WaitUntilServerActive(); err != nil {
 		return fmt.Errorf("waiting for server active: %w", err)
@@ -683,7 +683,7 @@ func (hn *HarnessNode) WaitForProcessExit() error {
 	return errReturned
 }
 
-// Stop attempts to stop the active lnd process.
+// Stop attempts to stop the active ant process.
 func (hn *HarnessNode) Stop() error {
 	// Do nothing if the process is not running.
 	if hn.runCtx == nil {
@@ -767,7 +767,7 @@ func (hn *HarnessNode) Stop() error {
 		}
 	}
 
-	// Wait for lnd process to exit in the end.
+	// Wait for ant process to exit in the end.
 	return hn.WaitForProcessExit()
 }
 
@@ -793,7 +793,7 @@ func (hn *HarnessNode) CloseConn() error {
 	}
 }
 
-// Shutdown stops the active lnd process and cleans up any temporary
+// Shutdown stops the active ant process and cleans up any temporary
 // directories created along the way.
 func (hn *HarnessNode) Shutdown() error {
 	if err := hn.Stop(); err != nil {
@@ -812,12 +812,12 @@ func (hn *HarnessNode) Shutdown() error {
 	return nil
 }
 
-// Kill kills the lnd process.
+// Kill kills the ant process.
 func (hn *HarnessNode) Kill() error {
 	return hn.cmd.Process.Kill()
 }
 
-// KillAndWait kills the lnd process and waits for it to finish.
+// KillAndWait kills the ant process and waits for it to finish.
 func (hn *HarnessNode) KillAndWait() error {
 	err := hn.cmd.Process.Kill()
 	if err != nil {
@@ -1014,14 +1014,14 @@ func assertNodeShutdown(filename string) error {
 	//
 	// NOTE: Reading 200 bytes of lines should be more than enough to find
 	// the `Shutdown complete` message. However, this is only true if the
-	// message is printed the last, which means `lnd` will properly wait
+	// message is printed the last, which means `ant` will properly wait
 	// for all its subsystems to shut down before exiting. Unfortunately
 	// there is at least one bug in the shutdown process where we don't
 	// wait for the chain backend to fully quit first, which can be easily
 	// reproduced by turning on `RPCC=trace` and use a linesSize of 200.
 	//
 	// TODO(yy): fix the shutdown process and remove this workaround by
-	// refactoring the lnd to use only one rpcclient, which requires quite
+	// refactoring the ant to use only one rpcclient, which requires quite
 	// some work on the btcwallet front.
 	const linesSize = 1000
 

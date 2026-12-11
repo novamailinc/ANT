@@ -22,10 +22,10 @@ type bolt11Vector struct {
 }
 
 // paymentLayerVectors lists the invalid vectors that Decode accepts on
-// purpose, as lnd enforces the rule they exercise when the invoice is paid
+// purpose, as ant enforces the rule they exercise when the invoice is paid
 // rather than when it's decoded. Each value is the reason.
 var paymentLayerVectors = map[string]string{
-	// The `s` field is optional at the decoding layer, since lnd creates
+	// The `s` field is optional at the decoding layer, since ant creates
 	// invoices with blinded paths and no payment address, and older
 	// stored invoices may predate payment addresses. The router rejects
 	// a payment request with neither a payment address nor blinded paths.

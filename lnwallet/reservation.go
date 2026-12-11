@@ -198,7 +198,7 @@ func (c *ChannelContribution) toChanConfig() channeldb.ChannelConfig {
 	return *c.ChannelConfig
 }
 
-// ChannelReservation represents an intent to open a lightning payment channel
+// ChannelReservation represents an intent to open a AETHER payment channel
 // with a counterparty. The funding processes from reservation to channel opening
 // is a 3-step process. In order to allow for full concurrency during the
 // reservation workflow, resources consumed by a contribution are "locked"
@@ -265,7 +265,7 @@ type ChannelReservation struct {
 	// commitment state.
 	pushMSat lnwire.MilliSatoshi
 
-	wallet     *LightningWallet
+	wallet     *AetherWallet
 	chanFunder chanfunding.Assembler
 
 	fundingIntent chanfunding.Intent
@@ -284,7 +284,7 @@ type ChannelReservation struct {
 // creation of all channel reservations should be carried out via the
 // lnwallet.InitChannelReservation interface.
 func NewChannelReservation(capacity, localFundingAmt btcutil.Amount,
-	wallet *LightningWallet, id uint64, chainHash *chainhash.Hash,
+	wallet *AetherWallet, id uint64, chainHash *chainhash.Hash,
 	thawHeight uint32, req *InitFundingReserveMsg) (*ChannelReservation,
 	error) {
 
@@ -836,7 +836,7 @@ func (r *ChannelReservation) OurSignatures() ([]*input.Script,
 // transaction.  Once this method returns, callers should broadcast the
 // created funding transaction, then call .WaitForChannelOpen() which will
 // block until the funding transaction obtains the configured number of
-// confirmations. Once the method unblocks, a LightningChannel instance is
+// confirmations. Once the method unblocks, a AetherChannel instance is
 // returned, marking the channel available for updates.
 func (r *ChannelReservation) CompleteReservation(fundingInputScripts []*input.Script,
 	commitmentSig input.Signature) (*chanstate.OpenChannel, error) {
@@ -1116,7 +1116,7 @@ func VerifyConstraints(bounds *channeldb.ChannelStateBounds,
 type OpenChannelDetails struct {
 	// Channel is the active channel created by an instance of a
 	// ChannelReservation and the required funding workflow.
-	Channel *LightningChannel
+	Channel *AetherChannel
 
 	// ConfirmationHeight is the block height within the chain that
 	// included the channel.

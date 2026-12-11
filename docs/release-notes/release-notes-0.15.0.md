@@ -3,7 +3,7 @@
 ## Payments
 
 Support according to the
-[spec](https://github.com/aethernetwork/aether-rfc/pull/912) has been
+[spec](https://github.com/novamailinc/ant/pull/912) has been
 added for [payment metadata in
 invoices](https://github.com/novamailinc/ant/pull/5810). If metadata is
 present in the invoice, it is encoded as a tlv record for the receiver.

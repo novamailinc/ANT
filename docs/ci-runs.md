@@ -23,7 +23,7 @@ instructions](release-notes/README.md).
 | Skip the release-note fragment requirement | Add the `no-changelog` label. |
 | Re-run CI after changing a label | Push a commit, or let `ci-hold.yml` re-run it (see [Releasing a held PR](#releasing-a-held-pr)). |
 | See why the merge queue rejected a PR | Open the `CI result` job of the queue run; it names each failed or unexpectedly skipped job. |
-| Run the nightly job set now | `gh workflow run nightly.yml -R aethernetwork/ant --ref master` |
+| Run the nightly job set now | `gh workflow run nightly.yml -R novamailinc/ant --ref master` |
 | Find out why nightly is red | Read the open issue labeled `nightly-failure`. |
 
 ## Tiers

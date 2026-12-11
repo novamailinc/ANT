@@ -259,7 +259,7 @@ type server struct {
 	identityKeyLoc keychain.KeyLocator
 
 	// nodeSigner is an implementation of the MessageSigner implementation
-	// that's backed by the identity private key of the running lnd node.
+	// that's backed by the identity private key of the running ant node.
 	nodeSigner *netann.NodeSigner
 
 	chanStatusMgr *netann.ChanStatusManager
@@ -449,7 +449,7 @@ type server struct {
 
 	hostAnn *netann.HostAnnouncer
 
-	// livenessMonitor monitors that lnd has access to critical resources.
+	// livenessMonitor monitors that ant has access to critical resources.
 	livenessMonitor *healthcheck.Monitor
 
 	customMessageServer *subscribe.Server
@@ -823,7 +823,7 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 
 		return nil, fmt.Errorf("taproot overlay flag set, but " +
 			"overlay channels are not supported " +
-			"in a standalone lnd build")
+			"in a standalone ant build")
 	}
 
 	// If taproot channels are enabled, we also enable the RBF cooperative
@@ -1145,7 +1145,7 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 		// The manager signs v1 channel updates from the stored
 		// policies, so it reads the v1 graph.
 		//
-		// TODO(gossip-v2): once lnd can build and sign v2 channel
+		// TODO(gossip-v2): once ant can build and sign v2 channel
 		// updates, enable and disable a channel on every version it is
 		// announced on, rather than on the preferred version only.
 		// Otherwise nodes on the other version keep seeing the old
@@ -1750,7 +1750,7 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 		)
 		if errors.Is(err, graphdb.ErrEdgeNotFound) {
 			// This is unlikely but there is a slim chance of this
-			// being hit if lnd was killed via SIGKILL and the
+			// being hit if ant was killed via SIGKILL and the
 			// funding manager was stepping through the delete
 			// alias edge logic.
 			return nil, nil
@@ -2169,7 +2169,7 @@ func newServer(ctx context.Context, cfg *Config, listenAddrs []net.Addr,
 	listeners := make([]net.Listener, len(listenAddrs))
 	for i, listenAddr := range listenAddrs {
 		// Note: though brontide.NewListener uses ResolveTCPAddr, it
-		// doesn't need to call the general lndResolveTCP function
+		// doesn't need to call the general antResolveTCP function
 		// since we are resolving a local address.
 
 		// RESOLVE: We are actually partially accepting inbound
@@ -3853,7 +3853,7 @@ func (s *server) createNewHiddenService(ctx context.Context) error {
 
 	// Once the port mapping has been set, we can go ahead and automatically
 	// create our onion service. The service's private key will be saved to
-	// disk in order to regain access to this service when restarting `lnd`.
+	// disk in order to regain access to this service when restarting `ant`.
 	onionCfg := tor.AddOnionConfig{
 		VirtualPort: defaultPeerPort,
 		TargetPorts: listenPorts,
@@ -5456,7 +5456,7 @@ func (s *server) peerTerminationWatcher(p *peer.Brontide, ready chan struct{}) {
 		// If we are, the peer's address won't be known
 		// to us (we'll see a private address, which is
 		// the address used by our onion service to dial
-		// to lnd), so we don't have enough information
+		// to ant), so we don't have enough information
 		// to attempt a reconnect.
 		srvrLog.DebugS(ctx, "Ignoring reconnection attempt "+
 			"to inbound peer without advertised address")
@@ -6355,7 +6355,7 @@ func (s *server) getStartingBeat() (*chainio.Beat, error) {
 		beat = chainio.NewBeat(*bestBlock)
 
 	case <-s.quit:
-		srvrLog.Debug("LND shutting down")
+		srvrLog.Debug("ANT shutting down")
 	}
 
 	return beat, nil

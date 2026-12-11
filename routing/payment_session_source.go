@@ -55,7 +55,7 @@ type SessionSource struct {
 // view from Mission Control. An optional set of routing hints can be provided
 // in order to populate additional edges to explore when finding a path to the
 // payment's destination.
-func (m *SessionSource) NewPaymentSession(p *LightningPayment,
+func (m *SessionSource) NewPaymentSession(p *AetherPayment,
 	firstHopBlob fn.Option[tlv.Blob],
 	trafficShaper fn.Option[htlcswitch.AuxTrafficShaper]) (PaymentSession,
 	error) {

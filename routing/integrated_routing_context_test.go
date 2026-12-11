@@ -70,7 +70,7 @@ func newIntegratedRoutingContext(t *testing.T) *integratedRoutingContext {
 	graph.source = source
 
 	// Initiate the test context with a set of default configuration values.
-	// We don't use the lnd defaults here, because otherwise changing the
+	// We don't use the ant defaults here, because otherwise changing the
 	// defaults would break the unit tests. The actual values picked aren't
 	// critical to excite certain behavior, but do need to be aligned with
 	// the test case assertions.
@@ -185,7 +185,7 @@ func (c *integratedRoutingContext) testPayment(maxParts uint32,
 	}
 
 	var paymentAddr [32]byte
-	payment := LightningPayment{
+	payment := AetherPayment{
 		FinalCLTVDelta: uint16(c.finalExpiry),
 		FeeLimit:       lnwire.MaxMilliSatoshi,
 		Target:         c.target.pubkey,

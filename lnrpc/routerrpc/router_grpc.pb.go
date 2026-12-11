@@ -80,7 +80,7 @@ type RouterClient interface {
 	//BuildRoute builds a fully specified route based on a list of hop public
 	//keys. It retrieves the relevant channel policies from the graph in order to
 	//calculate the correct fees and time locks.
-	//Note that LND will use its default final_cltv_delta if no value is supplied.
+	//Note that ANT will use its default final_cltv_delta if no value is supplied.
 	//Make sure to add the correct final_cltv_delta depending on the invoice
 	//restriction. Moreover the caller has to make sure to provide the
 	//payment_addr if the route is paying an invoice which signaled it.
@@ -92,7 +92,7 @@ type RouterClient interface {
 	//*
 	//HtlcInterceptor dispatches a bi-directional streaming RPC in which
 	//Forwarded HTLC requests are sent to the client and the client responds with
-	//a boolean that tells LND if this htlc should be intercepted.
+	//a boolean that tells ANT if this htlc should be intercepted.
 	//In case of interception, the htlc can be either settled, cancelled or
 	//resumed later by using the ResolveHoldForward endpoint.
 	HtlcInterceptor(ctx context.Context, opts ...grpc.CallOption) (Router_HtlcInterceptorClient, error)
@@ -489,7 +489,7 @@ type RouterServer interface {
 	//BuildRoute builds a fully specified route based on a list of hop public
 	//keys. It retrieves the relevant channel policies from the graph in order to
 	//calculate the correct fees and time locks.
-	//Note that LND will use its default final_cltv_delta if no value is supplied.
+	//Note that ANT will use its default final_cltv_delta if no value is supplied.
 	//Make sure to add the correct final_cltv_delta depending on the invoice
 	//restriction. Moreover the caller has to make sure to provide the
 	//payment_addr if the route is paying an invoice which signaled it.
@@ -501,7 +501,7 @@ type RouterServer interface {
 	//*
 	//HtlcInterceptor dispatches a bi-directional streaming RPC in which
 	//Forwarded HTLC requests are sent to the client and the client responds with
-	//a boolean that tells LND if this htlc should be intercepted.
+	//a boolean that tells ANT if this htlc should be intercepted.
 	//In case of interception, the htlc can be either settled, cancelled or
 	//resumed later by using the ResolveHoldForward endpoint.
 	HtlcInterceptor(Router_HtlcInterceptorServer) error

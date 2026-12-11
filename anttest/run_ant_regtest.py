@@ -247,9 +247,9 @@ def main():
         btc_cli(os.path.join(WORK, "bitcoind_a"),
                 "generatetoaddress", 6, addr)
         chans = wait_for(
-            lambda: [c for c in antcli(ant_a_dir, 11009,
+            lambda: ([c for c in antcli(ant_a_dir, 11009,
                                        "listchannels")["channels"]
-                     if c["active"]],
+                     if c["active"]] or None),
             "ANT A active channel", timeout=180)
         note("ANT A active channels %s" % len(chans))
         chan = chans[0]

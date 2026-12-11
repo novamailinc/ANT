@@ -12,7 +12,7 @@ import (
 // nextRevocationProducer creates a new revocation producer, deriving the
 // revocation root by applying ECDH to a new key from our revocation root family
 // and the multisig key we use for the channel.
-func (l *LightningWallet) nextRevocationProducer(res *ChannelReservation,
+func (l *AetherWallet) nextRevocationProducer(res *ChannelReservation,
 	keyRing keychain.KeyRing,
 ) (shachain.Producer, shachain.Producer, error) {
 

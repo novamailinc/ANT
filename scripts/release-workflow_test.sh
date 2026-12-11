@@ -38,13 +38,13 @@ end
 File.write(ARGV.fetch(1), version.fetch('run'))
 RUBY
 
-# Supply only the established lnd version output; Git operations remain real.
+# Supply only the established ant version output; Git operations remain real.
 mkdir "$WORK/bin"
 cat > "$WORK/bin/go" <<'SH'
 #!/bin/bash
 # Reject other calls so the fixture cannot hide a different build operation.
-[[ "$*" == 'run ./cmd/lnd --version' ]] || exit 1
-printf 'lnd version %s commit=fixture\n' "$TEST_VERSION"
+[[ "$*" == 'run ./cmd/ant --version' ]] || exit 1
+printf 'ant version %s commit=fixture\n' "$TEST_VERSION"
 SH
 chmod +x "$WORK/bin/go"
 

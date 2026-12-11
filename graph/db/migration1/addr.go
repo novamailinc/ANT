@@ -28,8 +28,8 @@ const (
 	// v3OnionAddr denotes a version 3 Tor (prop224) onion service address.
 	v3OnionAddr addressType = 3
 
-	// opaqueAddrs denotes an address (or a set of addresses) that LND was
-	// not able to parse since LND is not yet aware of the address type.
+	// opaqueAddrs denotes an address (or a set of addresses) that ANT was
+	// not able to parse since ANT is not yet aware of the address type.
 	opaqueAddrs addressType = 4
 
 	// dnsAddr denotes a DNS address type.

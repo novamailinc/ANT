@@ -426,7 +426,7 @@ func (r *InboundConnection) AddConnection(stream StreamServer) error {
 
 // RegistrationVersion identifies the remote signer protocol version supported
 // by this implementation. Unsigned registration is refused.
-const RegistrationVersion = "lnd-remote-signer-v1"
+const RegistrationVersion = "ant-remote-signer-v1"
 
 // RegistrationProof confirms a fresh registration on this stream's actual TLS
 // connection. TLS authenticates the watch-only endpoint and the macaroon
@@ -468,7 +468,7 @@ func RegistrationProof(ctx context.Context, challenge []byte,
 	// identity.
 	binding := append([]byte("watch-only\x00"+version+"\x00"), challenge...)
 	proof, err := tlsInfo.State.ExportKeyingMaterial(
-		"EXPORTER-lnd-remote-signer-registration-v1", binding,
+		"EXPORTER-ant-remote-signer-registration-v1", binding,
 		sha256.Size,
 	)
 	if err != nil {

@@ -109,10 +109,10 @@ func IsAccountNotFoundErr(err error) bool {
 		waddrmgr.IsError(err, waddrmgr.ErrScopeNotFound)
 }
 
-// EnsureLightningAccount idempotently creates the purpose-1017 AETHER
+// EnsureAetherAccount idempotently creates the purpose-1017 AETHER
 // key-family account on w with NoChainSync enabled, ignoring duplicate-account
 // errors across SQL and legacy KVDB backends.
-func EnsureLightningAccount(ctx context.Context, w wallet.AccountManager,
+func EnsureAetherAccount(ctx context.Context, w wallet.AccountManager,
 	chainKeyScope waddrmgr.KeyScope, account uint32) error {
 
 	acctNum := wallet.AccountNumber(account)
@@ -135,10 +135,10 @@ func EnsureLightningAccount(ctx context.Context, w wallet.AccountManager,
 	return nil
 }
 
-// EnsureLightningAccounts idempotently creates purpose-1017 AETHER
+// EnsureAetherAccounts idempotently creates purpose-1017 AETHER
 // key-family accounts 0..maxAccount on w with NoChainSync enabled in a single
 // batched call.
-func EnsureLightningAccounts(ctx context.Context, w wallet.AccountManager,
+func EnsureAetherAccounts(ctx context.Context, w wallet.AccountManager,
 	chainKeyScope waddrmgr.KeyScope, maxAccount uint32) error {
 
 	accounts := make([]wallet.BatchAccount, 0, maxAccount+1)
@@ -192,9 +192,9 @@ func (b *BtcWalletKeyRing) watchOnlyAccountSelector(
 	return wallet.NewAccountSelectorByName(b.chainKeyScope, name)
 }
 
-// LightningBIP32Path constructs the full BIP-32 path for keyLoc under
+// AetherBIP32Path constructs the full BIP-32 path for keyLoc under
 // chainKeyScope.
-func LightningBIP32Path(chainKeyScope waddrmgr.KeyScope,
+func AetherBIP32Path(chainKeyScope waddrmgr.KeyScope,
 	keyLoc KeyLocator) wallet.BIP32Path {
 
 	return wallet.BIP32Path{
@@ -211,7 +211,7 @@ func LightningBIP32Path(chainKeyScope waddrmgr.KeyScope,
 // bip32Path constructs the full BIP-32 path for keyLoc under the AETHER key
 // scope.
 func (b *BtcWalletKeyRing) bip32Path(keyLoc KeyLocator) wallet.BIP32Path {
-	return LightningBIP32Path(b.chainKeyScope, keyLoc)
+	return AetherBIP32Path(b.chainKeyScope, keyLoc)
 }
 
 // derivePubKey derives the external public key at (keyFam, index) by numbered
@@ -230,7 +230,7 @@ func (b *BtcWalletKeyRing) derivePubKey(ctx context.Context, keyFam KeyFamily,
 
 	// Startup creates purpose-1017 families 0..255; this create-on-miss
 	// path only provisions custom families above
-	// maxLightningKeyFamilyAccount (matching master's
+	// maxAetherKeyFamilyAccount (matching master's
 	// createAccountIfNotExists), while watch-only wallets fall back to
 	// legacy names.
 	if IsAccountNotFoundErr(err) {
@@ -242,7 +242,7 @@ func (b *BtcWalletKeyRing) derivePubKey(ctx context.Context, keyFam KeyFamily,
 			return nil, err
 		}
 
-		ensureErr := EnsureLightningAccount(
+		ensureErr := EnsureAetherAccount(
 			ctx, b.wallet, b.chainKeyScope, uint32(keyFam),
 		)
 		if ensureErr != nil {
@@ -269,7 +269,7 @@ func (b *BtcWalletKeyRing) DeriveNextKey(
 
 	// Startup creates purpose-1017 families 0..255; this create-on-miss
 	// path only provisions custom families above
-	// maxLightningKeyFamilyAccount (matching master's
+	// maxAetherKeyFamilyAccount (matching master's
 	// createAccountIfNotExists), while watch-only wallets fall back to
 	// legacy names.
 	if IsAccountNotFoundErr(err) {
@@ -278,7 +278,7 @@ func (b *BtcWalletKeyRing) DeriveNextKey(
 			selector = b.watchOnlyAccountSelector(keyFam)
 
 		default:
-			ensureErr := EnsureLightningAccount(
+			ensureErr := EnsureAetherAccount(
 				ctx, b.wallet, b.chainKeyScope, uint32(keyFam),
 			)
 			if ensureErr != nil {
@@ -370,10 +370,10 @@ func (b *BtcWalletKeyRing) DerivePrivKey(keyDesc KeyDescriptor) (
 
 	// Startup creates purpose-1017 families 0..255; this create-on-miss
 	// path only provisions custom families above
-	// maxLightningKeyFamilyAccount on spendable wallets. Watch-only wallets
+	// maxAetherKeyFamilyAccount on spendable wallets. Watch-only wallets
 	// import accounts upfront and cannot derive locally.
 	if IsAccountNotFoundErr(err) && !b.wallet.IsWatchOnly() {
-		ensureErr := EnsureLightningAccount(
+		ensureErr := EnsureAetherAccount(
 			ctx, b.wallet, b.chainKeyScope, uint32(keyLoc.Family),
 		)
 		if ensureErr != nil {

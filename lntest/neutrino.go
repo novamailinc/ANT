@@ -21,7 +21,7 @@ type NeutrinoBackendConfig struct {
 // BackendConfig interface.
 var _ node.BackendConfig = (*NeutrinoBackendConfig)(nil)
 
-// GenArgs returns the arguments needed to be passed to LND at startup for
+// GenArgs returns the arguments needed to be passed to ANT at startup for
 // using this node as a chain backend.
 func (b NeutrinoBackendConfig) GenArgs() []string {
 	var args []string
@@ -40,7 +40,7 @@ func (b NeutrinoBackendConfig) ConnectMiner() error {
 }
 
 // WaitForMinerTip returns nil because Neutrino syncs block headers directly
-// inside each lnd node after startup.
+// inside each ant node after startup.
 func (b NeutrinoBackendConfig) WaitForMinerTip(chainhash.Hash) error {
 	return nil
 }

@@ -138,7 +138,7 @@ type InboundWatchOnlyCfg struct {
 	// allowinboundconnection is enabled.
 	// If a listener omits a port, the default remote signer RPC port is
 	// used.
-	RPCListeners []string `long:"rpclisten" description:"Dedicated RPC listen address(es) on which this node accepts the connection dialled by a remote signer. When allowinboundconnection is enabled, lnd starts a separate gRPC server on these listeners that serves only the SignCoordinatorStreams RPC. If no port is specified, the default remote signer RPC port 10019 is used."`
+	RPCListeners []string `long:"rpclisten" description:"Dedicated RPC listen address(es) on which this node accepts the connection dialled by a remote signer. When allowinboundconnection is enabled, ant starts a separate gRPC server on these listeners that serves only the SignCoordinatorStreams RPC. If no port is specified, the default remote signer RPC port 10019 is used."`
 }
 
 // WatchOnlyNode holds the configuration options for how to connect to a watch

@@ -12,7 +12,7 @@ import (
 )
 
 // Config is a struct which houses configuration parameters which modify the
-// behaviour of LightningWallet.
+// behaviour of AetherWallet.
 //
 // NOTE: The passed channeldb, and ChainNotifier should already be fully
 // initialized/started before being passed as a function argument.

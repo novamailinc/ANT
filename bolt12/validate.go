@@ -1206,7 +1206,7 @@ func validateOfferWrite(o *Offer) error {
 	//   - if the currency for offer_amount is that of all entries in
 	//     chains:
 	//     - MUST specify offer_amount in multiples of the minimum
-	//       lightning-payable unit.
+	//       aether-payable unit.
 	//   - otherwise:
 	//     - MUST specify offer_currency iso4217 as an ISO 4217
 	//       three-letter code.
@@ -1460,7 +1460,7 @@ func validateInvoiceWrite(inv *Invoice) error {
 	}
 
 	// - MUST set invoice_amount to the minimum amount it will accept, in
-	//   units of the minimal lightning-payable unit (e.g. milli-satoshis
+	//   units of the minimal aether-payable unit (e.g. milli-satoshis
 	//   for bitcoin) for invreq_chain.
 	if !inv.InvoiceAmount.IsSome() {
 		return ErrMissingAmount

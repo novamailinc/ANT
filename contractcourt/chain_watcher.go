@@ -1334,7 +1334,7 @@ func (c *chainWatcher) toSelfAmount(tx *wire.MsgTx) btcutil.Amount {
 	}
 
 	// Here we define a function capable of identifying whether an output
-	// belongs to the LND wallet. We use this as a heuristic in the case
+	// belongs to the ANT wallet. We use this as a heuristic in the case
 	// where we might be looking for spendable force closure outputs.
 	//
 	// isWalletOutput :: *TxOut -> bool

@@ -468,7 +468,7 @@ search:
 	for _, dnsSeedTuple := range d.dnsSeeds {
 		// We'll first query the seed with an SRV record so we can
 		// obtain a random sample of the encoded public keys of nodes.
-		// We use the lndLookupSRV function for this task.
+		// We use the antLookupSRV function for this task.
 		primarySeed := dnsSeedTuple[0]
 		_, addrs, err := d.net.LookupSRV(
 			"nodes", "tcp", primarySeed, d.timeout,
@@ -582,7 +582,7 @@ search:
 
 			// Finally we'll convert the host:port peer to a proper
 			// TCP address to use within the lnwire.NetAddress. We
-			// don't need to use the lndResolveTCP function here
+			// don't need to use the antResolveTCP function here
 			// because we already have the host:port peer.
 			addr := net.JoinHostPort(
 				addrs[0],

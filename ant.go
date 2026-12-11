@@ -1,6 +1,6 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
-// Copyright (C) 2015-2022 The AETHER NETWORK Developers
+// Copyright (C) 2015-2022 The Lightning Network Developers
 
 package ant
 
@@ -56,8 +56,8 @@ const (
 	//
 	// Why 640 is safe:
 	// Assuming a reasonably secure Linux system, it will have a
-	// separate group for each user. E.g. a new user lnd gets assigned group
-	// lnd which nothing else belongs to. A system that does not do this is
+	// separate group for each user. E.g. a new user ant gets assigned group
+	// ant which nothing else belongs to. A system that does not do this is
 	// inherently broken already.
 	//
 	// Since there is no other user in the group, no other user can read
@@ -66,7 +66,7 @@ const (
 	adminMacaroonFilePermissions = 0640
 
 	// leaderResignTimeout is the timeout used when resigning from the
-	// leader role. This is kept short so LND can shut down quickly in case
+	// leader role. This is kept short so ANT can shut down quickly in case
 	// of a system failure or network partition making the cluster
 	// unresponsive. The cluster itself should ensure that the leader is not
 	// elected again until the previous leader has resigned or the leader
@@ -130,12 +130,12 @@ type ListenerWithSignal struct {
 	Ready chan struct{}
 
 	// MacChan is an optional way to pass the admin macaroon to the program
-	// that started lnd. The channel should be buffered to avoid lnd being
+	// that started ant. The channel should be buffered to avoid ant being
 	// blocked on sending to the channel.
 	MacChan chan []byte
 }
 
-// ListenerCfg is a wrapper around custom listeners that can be passed to lnd
+// ListenerCfg is a wrapper around custom listeners that can be passed to ant
 // when calling its main method.
 type ListenerCfg struct {
 	// RPCListeners can be set to the listeners to use for the RPC server.
@@ -147,7 +147,7 @@ var errStreamIsolationWithProxySkip = errors.New(
 	"while stream isolation is enabled, the TOR proxy may not be skipped",
 )
 
-// Main is the true entry point for lnd. It accepts a fully populated and
+// Main is the true entry point for ant. It accepts a fully populated and
 // validated main configuration struct and an optional listener config struct.
 // This function starts all main system components then blocks until a signal
 // is received on the shutdownChan at which point everything is shut down again.
@@ -409,7 +409,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 	}
 
 	// Now start the REST proxy for our gRPC server above. We'll ensure
-	// we direct LND to connect to its loopback address rather than a
+	// we direct ANT to connect to its loopback address rather than a
 	// wildcard to prevent certificate issues when accessing the proxy
 	// externally.
 	stopProxy, err := startRestProxy(
@@ -617,7 +617,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 
 	// If tor is active and a v3 onion service has been specified, make a
 	// tor controller and pass it into both the watchtower server and the
-	// regular lnd server.
+	// regular ant server.
 	var torController *tor.Controller
 	if cfg.Tor.Active && cfg.Tor.V3 {
 		torController = tor.NewController(
@@ -691,7 +691,7 @@ func Main(cfg *Config, lisCfg ListenerCfg, implCfg *ImplementationCfg,
 		}
 	}
 
-	// Initialize the MultiplexAcceptor. If lnd was started with the
+	// Initialize the MultiplexAcceptor. If ant was started with the
 	// zero-conf feature bit, then this will be a ZeroConfAcceptor.
 	// Otherwise, this will be a ChainedAcceptor.
 	var multiAcceptor chanacceptor.MultiplexAcceptor

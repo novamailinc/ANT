@@ -11,7 +11,7 @@ import (
 )
 
 // =====================
-// LightningClient related RPCs.
+// AetherClient related RPCs.
 // =====================
 
 // NewAddress makes a RPC call to NewAddress and asserts.
@@ -236,7 +236,7 @@ func (h *HarnessRPC) ChannelBalance() *lnrpc.ChannelBalanceResponse {
 
 type OpenChanClient lnrpc.Lightning_OpenChannelClient
 
-// OpenChannel makes a rpc call to LightningClient and returns the open channel
+// OpenChannel makes a rpc call to AetherClient and returns the open channel
 // client.
 func (h *HarnessRPC) OpenChannel(req *lnrpc.OpenChannelRequest) OpenChanClient {
 	stream, err := h.LN.OpenChannel(h.runCtx, req)
@@ -247,7 +247,7 @@ func (h *HarnessRPC) OpenChannel(req *lnrpc.OpenChannelRequest) OpenChanClient {
 
 type CloseChanClient lnrpc.Lightning_CloseChannelClient
 
-// CloseChannel makes a rpc call to LightningClient and returns the close
+// CloseChannel makes a rpc call to AetherClient and returns the close
 // channel client.
 func (h *HarnessRPC) CloseChannel(
 	req *lnrpc.CloseChannelRequest) CloseChanClient {
@@ -580,7 +580,7 @@ type InvoiceUpdateClient lnrpc.Lightning_SubscribeInvoicesClient
 // asserts its creation.
 //
 // NOTE: make sure to subscribe an invoice as early as possible as it takes
-// some time for the lnd to create the subscription client. If an invoice is
+// some time for the ant to create the subscription client. If an invoice is
 // added right after the subscription, it may be missed. However, if AddIndex
 // or SettleIndex is used in the request, it will be fine as a backlog will
 // always be sent.

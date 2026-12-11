@@ -118,7 +118,7 @@ func TestChainWatcherRemoteUnilateralClose(t *testing.T) {
 }
 
 func addFakeHTLC(t *testing.T, htlcAmount lnwire.MilliSatoshi, id uint64,
-	aliceChannel, bobChannel *lnwallet.LightningChannel) {
+	aliceChannel, bobChannel *lnwallet.AetherChannel) {
 
 	preimage := bytes.Repeat([]byte{byte(id)}, 32)
 	paymentHash := sha256.Sum256(preimage)
@@ -266,7 +266,7 @@ type dlpTestCase struct {
 // Copies of Alice's channel state before each transition (including initial
 // state) are returned.
 func executeStateTransitions(t *testing.T, htlcAmount lnwire.MilliSatoshi,
-	aliceChannel, bobChannel *lnwallet.LightningChannel,
+	aliceChannel, bobChannel *lnwallet.AetherChannel,
 	numUpdates uint8) ([]*chanstate.OpenChannel, error) {
 
 	// We'll make a copy of the channel state before each transition.

@@ -23,7 +23,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// testGetRecoveryInfo checks whether lnd gives the right information about
+// testGetRecoveryInfo checks whether ant gives the right information about
 // the wallet recovery process.
 func testGetRecoveryInfo(ht *lntest.HarnessTest) {
 	// First, create a new node with strong passphrase and grab the mnemonic
@@ -91,7 +91,7 @@ func testGetRecoveryInfo(ht *lntest.HarnessTest) {
 	checkInfo(true, true, 1, 1)
 }
 
-// testOnchainFundRecovery checks lnd's ability to rescan for onchain outputs
+// testOnchainFundRecovery checks ant's ability to rescan for onchain outputs
 // when providing a valid aezeed that owns outputs on the chain. This test
 // performs multiple restorations using the same seed and various recovery
 // windows to ensure we detect funds properly.

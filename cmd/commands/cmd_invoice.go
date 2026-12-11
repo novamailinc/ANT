@@ -54,7 +54,7 @@ var AddInvoiceCommand = cli.Command{
 		cli.StringFlag{
 			Name: "fallback_addr",
 			Usage: "fallback on-chain address that can be used in " +
-				"case the lightning payment fails",
+				"case the AETHER payment fails",
 		},
 		cli.Int64Flag{
 			Name: "expiry",

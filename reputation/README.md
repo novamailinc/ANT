@@ -1,7 +1,7 @@
 reputation
 ==========
 
-[![Build Status](http://img.shields.io/travis/aethernetwork/ant.svg)](https://travis-ci.org/aethernetwork/ant)
+[![Build Status](http://img.shields.io/travis/novamailinc/ant.svg)](https://travis-ci.org/novamailinc/ant)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/novamailinc/ant/blob/master/LICENSE)
 [![GoDoc](https://img.shields.io/badge/godoc-reference-blue.svg)](http://godoc.org/github.com/novamailinc/ant/reputation)
 

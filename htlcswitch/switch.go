@@ -2377,9 +2377,9 @@ func (s *Switch) Stop() error {
 }
 
 // CreateAndAddLink will create a link and then add it to the internal maps
-// when given a ChannelLinkConfig and LightningChannel.
+// when given a ChannelLinkConfig and AetherChannel.
 func (s *Switch) CreateAndAddLink(linkCfg ChannelLinkConfig,
-	lnChan *lnwallet.LightningChannel) error {
+	lnChan *lnwallet.AetherChannel) error {
 
 	link := NewChannelLink(linkCfg, lnChan)
 	return s.AddLink(link)

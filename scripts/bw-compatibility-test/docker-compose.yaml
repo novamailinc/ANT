@@ -33,7 +33,7 @@ services:
       - bitcoind:/home/bitcoin/.bitcoin
 
   alice:
-    image: lightninglabs/lnd:${LND_LATEST_VERSION}
+    image: lightninglabs/ant:${LND_LATEST_VERSION}
     container_name: alice
     restart: unless-stopped
     ports:
@@ -45,11 +45,11 @@ services:
         aliases:
           - alice
     volumes:
-      - "alice:/root/.lnd"
+      - "alice:/root/.ant"
     depends_on:
       - bitcoind
     command:
-      - "--logdir=/root/.lnd"
+      - "--logdir=/root/.ant"
       - "--alias=alice"
       - "--rpclisten=0.0.0.0:10009"
       - "--restlisten=0.0.0.0:8080"
@@ -74,7 +74,7 @@ services:
       - "--historicalsyncinterval=10s"
 
   bob:
-    image: lightninglabs/lnd:${LND_LATEST_VERSION}
+    image: lightninglabs/ant:${LND_LATEST_VERSION}
     container_name: bob
     restart: unless-stopped
     ports:
@@ -86,11 +86,11 @@ services:
         aliases:
           - bob
     volumes:
-      - "bob:/root/.lnd"
+      - "bob:/root/.ant"
     depends_on:
       - bitcoind
     command:
-      - "--logdir=/root/.lnd"
+      - "--logdir=/root/.ant"
       - "--alias=bob"
       - "--rpclisten=0.0.0.0:10009"
       - "--restlisten=0.0.0.0:8080"
@@ -115,7 +115,7 @@ services:
       - "--historicalsyncinterval=10s"
 
   charlie:
-    image: lightninglabs/lnd:${LND_LATEST_VERSION}
+    image: lightninglabs/ant:${LND_LATEST_VERSION}
     container_name: charlie
     restart: unless-stopped
     ports:
@@ -127,11 +127,11 @@ services:
         aliases:
           - charlie
     volumes:
-      - "charlie:/root/.lnd"
+      - "charlie:/root/.ant"
     depends_on:
       - bitcoind
     command:
-      - "--logdir=/root/.lnd"
+      - "--logdir=/root/.ant"
       - "--alias=charlie"
       - "--rpclisten=0.0.0.0:10009"
       - "--restlisten=0.0.0.0:8080"
@@ -153,7 +153,7 @@ services:
       - "--historicalsyncinterval=10s"
 
   dave:
-    image: lightninglabs/lnd:${LND_LATEST_VERSION}
+    image: lightninglabs/ant:${LND_LATEST_VERSION}
     container_name: dave
     restart: unless-stopped
     ports:
@@ -165,11 +165,11 @@ services:
         aliases:
           - dave
     volumes:
-      - "dave:/root/.lnd"
+      - "dave:/root/.ant"
     depends_on:
       - bitcoind
     command:
-      - "--logdir=/root/.lnd"
+      - "--logdir=/root/.ant"
       - "--alias=dave"
       - "--rpclisten=0.0.0.0:10009"
       - "--restlisten=0.0.0.0:8080"

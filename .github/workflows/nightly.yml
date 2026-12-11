@@ -21,7 +21,7 @@ jobs:
   ci:
     name: CI
     # Don't run on a schedule in forks, they can still dispatch it manually.
-    if: github.event_name == 'workflow_dispatch' || github.repository == 'lightningnetwork/lnd'
+    if: github.event_name == 'workflow_dispatch' || github.repository == 'lightningnetwork/ant'
     uses: ./.github/workflows/main.yml
     with:
       tier: nightly
@@ -34,7 +34,7 @@ jobs:
   report:
     name: Report nightly result
     needs: ci
-    if: ${{ !cancelled() && github.event_name == 'schedule' && github.repository == 'lightningnetwork/lnd' }}
+    if: ${{ !cancelled() && github.event_name == 'schedule' && github.repository == 'lightningnetwork/ant' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

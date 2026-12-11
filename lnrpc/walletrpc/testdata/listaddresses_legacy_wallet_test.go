@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// openListAddressesWallet loads the saved wallet through lnd's legacy API.
+// openListAddressesWallet loads the saved wallet through ant's legacy API.
 // Each adapter receives the contents of the same private bbolt snapshot.
 //
 // TODO(yy): remove it once kvdb is deprecated.
@@ -65,7 +65,7 @@ func openListAddressesWallet(b *testing.B,
 }
 
 // openLegacyListAddressesSQL opens the same KVDB adapter and wallet namespace
-// that the baseline lnd uses for the selected SQL engine.
+// that the baseline ant uses for the selected SQL engine.
 //
 // TODO(yy): remove it once kvdb is deprecated.
 func openLegacyListAddressesSQL(b *testing.B, backend string) kvdb.Backend {
@@ -76,7 +76,7 @@ func openLegacyListAddressesSQL(b *testing.B, backend string) kvdb.Backend {
 	ctx := b.Context()
 
 	// Use SQLite's temporary file or the runner's private PostgreSQL
-	// database. Keep each engine's normal lnd wallet configuration.
+	// database. Keep each engine's normal ant wallet configuration.
 	var openArgs []any
 	if backend == "sqlite" {
 		openArgs = []any{

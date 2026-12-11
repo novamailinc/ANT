@@ -691,7 +691,7 @@ func TestParsePolicyUpdateRequest(t *testing.T) {
 	}
 }
 
-// TestSupportsPartialPolicyUpdate checks the lnd version gate for partial
+// TestSupportsPartialPolicyUpdate checks the ant version gate for partial
 // channel policy updates.
 func TestSupportsPartialPolicyUpdate(t *testing.T) {
 	t.Parallel()
@@ -722,9 +722,9 @@ func TestSupportsPartialPolicyUpdate(t *testing.T) {
 	}
 }
 
-// getInfoClient is a LightningClient whose GetInfo returns a fixed result.
+// getInfoClient is a AetherClient whose GetInfo returns a fixed result.
 type getInfoClient struct {
-	lnrpc.LightningClient
+	lnrpc.AetherClient
 
 	info  *lnrpc.GetInfoResponse
 	err   error
@@ -739,7 +739,7 @@ func (c *getInfoClient) GetInfo(context.Context, *lnrpc.GetInfoRequest,
 }
 
 // TestCheckPartialPolicyUpdate checks when antcli refuses a partial policy
-// update because lnd may not support it.
+// update because ant may not support it.
 func TestCheckPartialPolicyUpdate(t *testing.T) {
 	t.Parallel()
 
@@ -797,13 +797,13 @@ func TestCheckPartialPolicyUpdate(t *testing.T) {
 			client: &getInfoClient{err: denied},
 		},
 		{
-			name:      "new lnd",
+			name:      "new ant",
 			req:       partial,
 			client:    &getInfoClient{info: newLnd},
 			wantCalls: 1,
 		},
 		{
-			name:      "old lnd",
+			name:      "old ant",
 			req:       partial,
 			client:    &getInfoClient{info: oldLnd},
 			wantCalls: 1,

@@ -23,7 +23,7 @@ type SignerClient interface {
 	//set of inputs/outputs to a transaction. Each request specifies details
 	//concerning how the outputs should be signed, which keys they should be
 	//signed with, and also any optional tweaks. The return value is a fixed
-	//64-byte signature (the same format as we use on the wire in Lightning).
+	//64-byte signature (the same format as we use on the wire in AETHER).
 	//
 	//If we are  unable to sign using the specified keys, then an error will be
 	//returned.
@@ -287,7 +287,7 @@ type SignerServer interface {
 	//set of inputs/outputs to a transaction. Each request specifies details
 	//concerning how the outputs should be signed, which keys they should be
 	//signed with, and also any optional tweaks. The return value is a fixed
-	//64-byte signature (the same format as we use on the wire in Lightning).
+	//64-byte signature (the same format as we use on the wire in AETHER).
 	//
 	//If we are  unable to sign using the specified keys, then an error will be
 	//returned.

@@ -9,7 +9,7 @@ import (
 // PreimageSize of array used to store preimagees.
 const PreimageSize = 32
 
-// Preimage is used in several of the lightning messages and common structures.
+// Preimage is used in several of the aether messages and common structures.
 // It represents a payment preimage.
 type Preimage [PreimageSize]byte
 

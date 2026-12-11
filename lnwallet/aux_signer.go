@@ -75,7 +75,7 @@ func newAuxHtlcView(v *HtlcView) AuxHtlcView {
 // AuxHtlcDescriptor is a struct that contains the information needed to sign or
 // verify an HTLC for custom channels.
 type AuxHtlcDescriptor struct {
-	// ChanID is the ChannelID of the LightningChannel that this
+	// ChanID is the ChannelID of the AetherChannel that this
 	// paymentDescriptor belongs to. We track this here so we can
 	// reconstruct the Messages that this paymentDescriptor is built from.
 	ChanID lnwire.ChannelID

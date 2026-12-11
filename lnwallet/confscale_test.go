@@ -228,14 +228,16 @@ func TestScaleNumConfsKnownValues(t *testing.T) {
 			expected: minRequiredConfs,
 		},
 		{
-			// AETHER: with the 100 BTC scale, half the maximum is
-			// exactly 50 BTC, so 6 * 50 / 100 = 3 confirmations.
-			// With the old 0.16777215 BTC scale the same case
-			// computed to 2.999 and rounded down to 2.
+			// AETHER, corrected deep audit Dec 11 2026: half the
+			// 100 BTC maximum is a 50 BTC channel, far above the
+			// 0.16777215 BTC scaling range, so it waits the
+			// maximum 6 confirmations. The old value of 3 came
+			// from scaling over the 100 BTC cap, which weakened
+			// settlement safety for large channels.
 			name:     "half max channel no push",
 			chanAmt:  maxChannelSize / 2,
 			pushAmt:  0,
-			expected: 3,
+			expected: maxRequiredConfs,
 		},
 		{
 			name:     "max channel no push",
@@ -256,17 +258,17 @@ func TestScaleNumConfsKnownValues(t *testing.T) {
 			expected: minRequiredConfs,
 		},
 		{
-			// AETHER: with the 100 BTC scale, a 25 BTC channel
-			// plus a 25 BTC push is a 50 BTC stake, half the
-			// scale, so 6 * 50 / 100 = 3 confirmations. With
-			// the old 0.16777215 BTC scale the same case computed
-			// to 2.999 and rounded down to 2.
+			// AETHER, corrected deep audit Dec 11 2026: a 25 BTC
+			// channel is above the 0.16777215 BTC scaling range,
+			// so it waits the maximum 6 confirmations, whatever
+			// the push amount is. The old value of 3 came from
+			// scaling over the 100 BTC cap.
 			name:    "medium channel with significant push",
 			chanAmt: maxChannelSize / 4,
 			pushAmt: lnwire.NewMSatFromSatoshis(
 				maxChannelSize / 4,
 			),
-			expected: 3,
+			expected: maxRequiredConfs,
 		},
 	}
 

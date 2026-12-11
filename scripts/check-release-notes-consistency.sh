@@ -58,7 +58,7 @@ check_released_fragments() {
             continue
         fi
 
-        announced=$(grep -l -E "lightningnetwork/lnd/pull/${pr}([^0-9]|$)" \
+        announced=$(grep -l -E "lightningnetwork/ant/pull/${pr}([^0-9]|$)" \
             "$NOTES_DIR"/release-notes-[0-9]*.md || true)
         if [[ -n "$announced" ]]; then
             error "$fragment: PR $pr is already announced in" \

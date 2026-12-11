@@ -11,9 +11,9 @@ import (
 	"github.com/novamailinc/ant/lnwallet"
 )
 
-// maxLightningKeyFamilyAccount is the highest purpose-1017 account index
+// maxAetherKeyFamilyAccount is the highest purpose-1017 account index
 // initialized for AETHER key families.
-const maxLightningKeyFamilyAccount = uint32(255)
+const maxAetherKeyFamilyAccount = uint32(255)
 
 // ensureKVDBScope fetches or initializes a waddrmgr scoped key manager within
 // an open read-write KVDB tx.
@@ -67,7 +67,7 @@ func ensureKVDBScopesAndAccounts(ns walletdb.ReadWriteBucket,
 			lnStore)
 	}
 
-	for acct := uint32(1); acct <= maxLightningKeyFamilyAccount; acct++ {
+	for acct := uint32(1); acct <= maxAetherKeyFamilyAccount; acct++ {
 		_, err := lnScopedMgr.AccountName(ns, acct)
 		if err == nil {
 			continue

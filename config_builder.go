@@ -88,10 +88,10 @@ const (
 )
 
 // GrpcRegistrar is an interface that must be satisfied by an external subserver
-// that wants to be able to register its own gRPC server onto lnd's main
+// that wants to be able to register its own gRPC server onto ant's main
 // grpc.Server instance.
 type GrpcRegistrar interface {
-	// RegisterGrpcSubserver is called for each net.Listener on which lnd
+	// RegisterGrpcSubserver is called for each net.Listener on which ant
 	// creates a grpc.Server instance. External subservers implementing this
 	// method can then register their own gRPC server structs to the main
 	// server instance.
@@ -99,10 +99,10 @@ type GrpcRegistrar interface {
 }
 
 // RestRegistrar is an interface that must be satisfied by an external subserver
-// that wants to be able to register its own REST mux onto lnd's main
+// that wants to be able to register its own REST mux onto ant's main
 // proxy.ServeMux instance.
 type RestRegistrar interface {
-	// RegisterRestSubserver is called after lnd creates the main
+	// RegisterRestSubserver is called after ant creates the main
 	// proxy.ServeMux instance. External subservers implementing this method
 	// can then register their own REST proxy stubs to the main server
 	// instance.
@@ -124,7 +124,7 @@ type ExternalValidator interface {
 }
 
 // DatabaseBuilder is an interface that must be satisfied by the implementation
-// that provides lnd's main database backend instances.
+// that provides ant's main database backend instances.
 type DatabaseBuilder interface {
 	// BuildDatabase extracts the current databases that we'll use for
 	// normal operation in the daemon. A function closure that closes all
@@ -170,7 +170,7 @@ type ChainControlResult struct {
 }
 
 // ImplementationCfg is a struct that holds all configuration items for
-// components that can be implemented outside lnd itself.
+// components that can be implemented outside ant itself.
 type ImplementationCfg struct {
 	// GrpcRegistrar is a type that can register additional gRPC subservers
 	// before the main gRPC server is started.
@@ -184,7 +184,7 @@ type ImplementationCfg struct {
 	// validation.
 	ExternalValidator
 
-	// DatabaseBuilder is a type that can provide lnd's main database
+	// DatabaseBuilder is a type that can provide ant's main database
 	// backend instances.
 	DatabaseBuilder
 
@@ -197,11 +197,11 @@ type ImplementationCfg struct {
 	ChainControlBuilder
 
 	// AuxComponents is a set of auxiliary components that can be used by
-	// lnd for certain custom channel types.
+	// ant for certain custom channel types.
 	AuxComponents
 }
 
-// AuxComponents is a set of auxiliary components that can be used by lnd for
+// AuxComponents is a set of auxiliary components that can be used by ant for
 // certain custom channel types.
 type AuxComponents struct {
 	// AuxLeafStore is an optional data source that can be used by custom
@@ -273,7 +273,7 @@ func NewDefaultWalletImpl(cfg *Config, logger btclog.Logger,
 	}
 }
 
-// RegisterRestSubserver is called after lnd creates the main proxy.ServeMux
+// RegisterRestSubserver is called after ant creates the main proxy.ServeMux
 // instance. External subservers implementing this method can then register
 // their own REST proxy stubs to the main server instance.
 //
@@ -287,7 +287,7 @@ func (d *DefaultWalletImpl) RegisterRestSubserver(ctx context.Context,
 	)
 }
 
-// RegisterGrpcSubserver is called for each net.Listener on which lnd creates a
+// RegisterGrpcSubserver is called for each net.Listener on which ant creates a
 // grpc.Server instance. External subservers implementing this method can then
 // register their own gRPC server structs to the main server instance.
 //
@@ -714,7 +714,7 @@ func (d *DefaultWalletImpl) BuildWalletConfig(ctx context.Context,
 	// --no-macaroons is used.
 	close(walletInitParams.MacResponseChan)
 
-	// We'll also close all the macaroon channels since lnd is done sending
+	// We'll also close all the macaroon channels since ant is done sending
 	// macaroon data over it.
 	for _, lis := range grpcListeners {
 		if lis.MacChan != nil {
@@ -1115,7 +1115,7 @@ func (d *RPCSignerWalletImpl) BuildChainControl(
 }
 
 // DatabaseInstances is a struct that holds all instances to the actual
-// databases that are used in lnd.
+// databases that are used in ant.
 type DatabaseInstances struct {
 	// GraphDB is the database that stores the channel graph used for path
 	// finding.
@@ -1170,7 +1170,7 @@ type DatabaseInstances struct {
 }
 
 // DefaultDatabaseBuilder is a type that builds the default database backends
-// for lnd, using the given configuration to decide what actual implementation
+// for ant, using the given configuration to decide what actual implementation
 // to use.
 type DefaultDatabaseBuilder struct {
 	cfg    *Config
@@ -1822,7 +1822,7 @@ func handleNeutrinoPostgresDBMigration(dbName, dbPath string,
 	}
 
 	// If the db is not tombstoned, we remove the files and start fresh with
-	// postgres. This is the case when a user was running lnd with the
+	// postgres. This is the case when a user was running ant with the
 	// postgres backend from the beginning without migrating from bolt.
 	ltndLog.Infof("Neutrino Bolt DB found but NOT tombstoned, removing " +
 		"it and starting fresh with postgres")

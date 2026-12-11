@@ -230,7 +230,7 @@ var (
 		macaroons.PermissionEntityCustomURI,
 	}
 
-	// If the --no-macaroons flag is used to start lnd, the macaroon service
+	// If the --no-macaroons flag is used to start ant, the macaroon service
 	// is not initialized. errMacaroonDisabled is then returned when
 	// macaroon related services are used.
 	errMacaroonDisabled = fmt.Errorf("macaroon authentication disabled, " +
@@ -247,7 +247,7 @@ func stringInSlice(a string, slice []string) bool {
 	return false
 }
 
-// GetAllPermissions returns all the permissions required to interact with lnd.
+// GetAllPermissions returns all the permissions required to interact with ant.
 func GetAllPermissions() []bakery.Op {
 	allPerms := make([]bakery.Op, 0)
 
@@ -595,7 +595,7 @@ type AuxDataParser interface {
 	InlineParseCustomData(msg proto.Message) error
 }
 
-// rpcServer is a gRPC, RPC front end to the lnd daemon.
+// rpcServer is a gRPC, RPC front end to the ant daemon.
 // TODO(roasbeef): pagination support for the list-style calls
 type rpcServer struct {
 	started  int32 // To be used atomically.
@@ -604,7 +604,7 @@ type rpcServer struct {
 	// Required by the grpc-gateway/v2 library for forward compatibility.
 	// Must be after the atomically used variables to not break struct
 	// alignment.
-	lnrpc.UnimplementedLightningServer
+	lnrpc.UnimplementedAetherServer
 
 	server *server
 
@@ -659,8 +659,8 @@ type rpcServer struct {
 }
 
 // A compile time check to ensure that rpcServer fully implements the
-// LightningServer gRPC service.
-var _ lnrpc.LightningServer = (*rpcServer)(nil)
+// AetherServer gRPC service.
+var _ lnrpc.AetherServer = (*rpcServer)(nil)
 
 // newRPCServer creates and returns a new instance of the rpcServer. Before
 // dependencies are added, this will be an non-functioning RPC server only to
@@ -955,7 +955,7 @@ func (r *rpcServer) addDeps(ctx context.Context, s *server,
 // root gRPC server.
 func (r *rpcServer) RegisterWithGrpcServer(grpcServer *grpc.Server) error {
 	// Register the main RPC server.
-	lnrpc.RegisterLightningServer(grpcServer, r)
+	lnrpc.RegisterAetherServer(grpcServer, r)
 
 	// Now the main RPC server has been registered, we'll iterate through
 	// all the sub-RPC servers and register them to ensure that requests
@@ -1013,7 +1013,7 @@ func (r *rpcServer) RegisterWithRestProxy(restCtx context.Context,
 
 	// With our custom REST proxy mux created, register our main RPC and
 	// give all subservers a chance to register as well.
-	err := lnrpc.RegisterLightningHandlerFromEndpoint(
+	err := lnrpc.RegisterAetherHandlerFromEndpoint(
 		restCtx, restMux, restProxyDest, restDialOpts,
 	)
 	if err != nil {
@@ -2713,7 +2713,7 @@ func (r *rpcServer) BatchOpenChannel(ctx context.Context,
 
 	// We need the wallet kit server to do the heavy lifting on the PSBT
 	// part. If we didn't rely on re-using the wallet kit server's logic we
-	// would need to re-implement everything here. Since we deliver lnd with
+	// would need to re-implement everything here. Since we deliver ant with
 	// the wallet kit server enabled by default we can assume it's okay to
 	// make this functionality dependent on that server being active.
 	var walletKitServer walletrpc.WalletKitServer
@@ -3346,7 +3346,7 @@ func (r *rpcServer) abandonChan(chanPoint *wire.OutPoint,
 
 // AbandonChannel removes all channel state from the database except for a
 // close summary. This method can be used to get rid of permanently unusable
-// channels due to bugs fixed in newer versions of lnd.
+// channels due to bugs fixed in newer versions of ant.
 func (r *rpcServer) AbandonChannel(_ context.Context,
 	in *lnrpc.AbandonChannelRequest) (*lnrpc.AbandonChannelResponse, error) {
 
@@ -3432,7 +3432,7 @@ func (r *rpcServer) AbandonChannel(_ context.Context,
 	}, nil
 }
 
-// GetInfo returns general information concerning the lightning node including
+// GetInfo returns general information concerning the aether node including
 // its identity pubkey, alias, the chains it is connected to, and information
 // concerning the number of open+pending channels.
 func (r *rpcServer) GetInfo(_ context.Context,
@@ -3479,7 +3479,7 @@ func (r *rpcServer) GetInfo(_ context.Context,
 		},
 	}
 
-	// Check if external IP addresses were provided to lnd and use them
+	// Check if external IP addresses were provided to ant and use them
 	// to set the URIs.
 	nodeAnn := r.server.getNodeAnnouncement()
 
@@ -4344,7 +4344,7 @@ func (r *rpcServer) fetchPendingForceCloseChannels() (pendingForceClose,
 			channel.Private = isPrivate(historical)
 			channel.Memo = string(historical.Memo)
 
-		// If the error is non-nil, and not due to older versions of lnd
+		// If the error is non-nil, and not due to older versions of ant
 		// not persisting historical channels, return it.
 		default:
 			return nil, 0, err
@@ -4355,7 +4355,7 @@ func (r *rpcServer) fetchPendingForceCloseChannels() (pendingForceClose,
 		switch pendingClose.CloseType {
 
 		// A coop closed channel should never be in the "pending close"
-		// state. If a node upgraded from an older lnd version in the
+		// state. If a node upgraded from an older ant version in the
 		// middle of a their channel confirming, it will be in this
 		// state. We log a warning that the channel will not be included
 		// in the now deprecated pending close channels field.
@@ -5455,7 +5455,7 @@ func (r *rpcServer) createRPCClosedChannel(
 		&dbChannel.ChanPoint,
 	)
 	switch err {
-	// The channel was closed in a pre-historic version of lnd. Ignore the
+	// The channel was closed in a pre-historic version of ant. Ignore the
 	// error.
 	case channeldb.ErrNoHistoricalBucket:
 	case channeldb.ErrChannelNotFound:
@@ -5476,7 +5476,7 @@ func (r *rpcServer) createRPCClosedChannel(
 				"data: %w", err)
 		}
 
-	// Non-nil error not due to older versions of lnd.
+	// Non-nil error not due to older versions of ant.
 	default:
 		return nil, err
 	}
@@ -6730,7 +6730,7 @@ func (r *rpcServer) GetNodeInfo(ctx context.Context,
 	}, nil
 }
 
-func marshalNode(node *models.Node) *lnrpc.LightningNode {
+func marshalNode(node *models.Node) *lnrpc.AetherNode {
 	nodeAddrs := make([]*lnrpc.NodeAddress, len(node.Addresses))
 	for i, addr := range node.Addresses {
 		nodeAddr := &lnrpc.NodeAddress{
@@ -6744,7 +6744,7 @@ func marshalNode(node *models.Node) *lnrpc.LightningNode {
 
 	customRecords := marshalExtraOpaqueData(node.ExtraOpaqueData)
 
-	return &lnrpc.LightningNode{
+	return &lnrpc.AetherNode{
 		LastUpdate: uint32(node.LastUpdate.Unix()),
 		PubKey:     hex.EncodeToString(node.PubKeyBytes[:]),
 		Addresses:  nodeAddrs,
@@ -7323,7 +7323,7 @@ func (r *rpcServer) DeleteAllPayments(ctx context.Context,
 }
 
 // DebugLevel allows a caller to programmatically set the logging verbosity of
-// lnd. The logging can be targeted according to a coarse daemon-wide logging
+// ant. The logging can be targeted according to a coarse daemon-wide logging
 // level, or in a granular fashion to specify the logging for a target
 // sub-system.
 func (r *rpcServer) DebugLevel(ctx context.Context,
@@ -7976,7 +7976,7 @@ func (r *rpcServer) ForwardingHistory(ctx context.Context,
 // for the target channel identified by it channel point. The backup is
 // encrypted with a key generated from the aezeed seed of the user. The
 // returned backup can either be restored using the RestoreChannelBackup method
-// once lnd is running, or via the InitWallet and UnlockWallet methods from the
+// once ant is running, or via the InitWallet and UnlockWallet methods from the
 // WalletUnlocker service.
 func (r *rpcServer) ExportChannelBackup(ctx context.Context,
 	in *lnrpc.ExportChannelBackupRequest) (*lnrpc.ChannelBackup, error) {
@@ -8166,7 +8166,7 @@ func (r *rpcServer) createBackupSnapshot(backups []chanbackup.Single) (
 }
 
 // ExportAllChannelBackups returns static channel backups for all existing
-// channels known to lnd. A set of regular singular static channel backups for
+// channels known to ant. A set of regular singular static channel backups for
 // each channel are returned. Additionally, a multi-channel backup is returned
 // as well, which contains a single encrypted blob containing the backups of
 // each channel.
@@ -8359,7 +8359,7 @@ func (r *rpcServer) SubscribeChannelBackups(req *lnrpc.ChannelBackupSubscription
 
 // ChannelAcceptor dispatches a bi-directional streaming RPC in which
 // OpenChannel requests are sent to the client and the client responds with
-// a boolean that tells LND whether or not to accept the channel. This allows
+// a boolean that tells ANT whether or not to accept the channel. This allows
 // node operators to specify their own criteria for accepting inbound channels
 // through a single persistent connection.
 func (r *rpcServer) ChannelAcceptor(stream lnrpc.Lightning_ChannelAcceptorServer) error {
@@ -8387,11 +8387,11 @@ func (r *rpcServer) ChannelAcceptor(stream lnrpc.Lightning_ChannelAcceptorServer
 // BakeMacaroon allows the creation of a new macaroon with custom read and write
 // permissions. No first-party caveats are added since this can be done offline.
 // If the --allow-external-permissions flag is set, the RPC will allow
-// external permissions that LND is not aware of.
+// external permissions that ANT is not aware of.
 func (r *rpcServer) BakeMacaroon(ctx context.Context,
 	req *lnrpc.BakeMacaroonRequest) (*lnrpc.BakeMacaroonResponse, error) {
 
-	// If the --no-macaroons flag is used to start lnd, the macaroon service
+	// If the --no-macaroons flag is used to start ant, the macaroon service
 	// is not initialized. Therefore we can't bake new macaroons.
 	if r.macService == nil {
 		return nil, errMacaroonDisabled
@@ -8477,7 +8477,7 @@ func (r *rpcServer) ListMacaroonIDs(ctx context.Context,
 	req *lnrpc.ListMacaroonIDsRequest) (
 	*lnrpc.ListMacaroonIDsResponse, error) {
 
-	// If the --no-macaroons flag is used to start lnd, the macaroon service
+	// If the --no-macaroons flag is used to start ant, the macaroon service
 	// is not initialized. Therefore we can't show any IDs.
 	if r.macService == nil {
 		return nil, errMacaroonDisabled
@@ -8507,7 +8507,7 @@ func (r *rpcServer) DeleteMacaroonID(ctx context.Context,
 	req *lnrpc.DeleteMacaroonIDRequest) (
 	*lnrpc.DeleteMacaroonIDResponse, error) {
 
-	// If the --no-macaroons flag is used to start lnd, the macaroon service
+	// If the --no-macaroons flag is used to start ant, the macaroon service
 	// is not initialized. Therefore we can't delete any IDs.
 	if r.macService == nil {
 		return nil, errMacaroonDisabled
@@ -8772,8 +8772,8 @@ func (r *rpcServer) FundingStateStep(ctx context.Context,
 }
 
 // RegisterRPCMiddleware adds a new gRPC middleware to the interceptor chain. A
-// gRPC middleware is software component external to lnd that aims to add
-// additional business logic to lnd by observing/intercepting/validating
+// gRPC middleware is software component external to ant that aims to add
+// additional business logic to ant by observing/intercepting/validating
 // incoming gRPC client requests and (if needed) replacing/overwriting outgoing
 // messages before they're sent to the client. When registering the middleware
 // must identify itself and indicate what custom macaroon caveats it wants to

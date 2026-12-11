@@ -31,7 +31,7 @@ import (
 )
 
 const (
-	// paymentTimeout is the default timeout for the payment loop in lnd.
+	// paymentTimeout is the default timeout for the payment loop in ant.
 	// No new attempts will be started after the timeout.
 	paymentTimeout = time.Second * 60
 )
@@ -208,7 +208,7 @@ func PaymentFlags() []cli.Flag {
 var SendPaymentCommand = cli.Command{
 	Name:     "sendpayment",
 	Category: "Payments",
-	Usage:    "Send a payment over lightning.",
+	Usage:    "Send a payment over AETHER.",
 	Description: `
 	Send a payment over AETHER. One can either specify the full
 	parameters of the payment, or just use a payment request which encodes
@@ -269,7 +269,7 @@ var SendPaymentCommand = cli.Command{
 }
 
 // retrieveFeeLimit retrieves the fee limit based on the different fee limit
-// flags passed. It always returns a value and doesn't rely on lnd applying a
+// flags passed. It always returns a value and doesn't rely on ant applying a
 // default.
 func retrieveFeeLimit(ctx *cli.Context, amt int64) (int64, error) {
 	switch {
@@ -506,7 +506,7 @@ type SendPaymentFn func(ctx context.Context, payConn grpc.ClientConnInterface,
 	req *routerrpc.SendPaymentRequest) (PaymentResultStream, error)
 
 // routerRPCSendPayment is the default implementation of the SendPaymentFn type
-// that uses the lnd routerrpc.SendPaymentV2 call.
+// that uses the ant routerrpc.SendPaymentV2 call.
 func routerRPCSendPayment(ctx context.Context, payConn grpc.ClientConnInterface,
 	req *routerrpc.SendPaymentRequest) (PaymentResultStream, error) {
 
@@ -519,7 +519,7 @@ func SendPaymentRequest(ctx *cli.Context, req *routerrpc.SendPaymentRequest,
 
 	ctxc := getContext()
 
-	lnClient := lnrpc.NewLightningClient(lnConn)
+	lnClient := lnrpc.NewAetherClient(lnConn)
 
 	var err error
 	outChan := ctx.StringSlice("outgoing_chan_id")
@@ -704,7 +704,7 @@ func trackPayment(ctx *cli.Context) error {
 		return err
 	}
 
-	client := lnrpc.NewLightningClient(conn)
+	client := lnrpc.NewAetherClient(conn)
 	_, err = PrintLivePayment(ctxc, stream, client, ctx.Bool(jsonFlag.Name))
 	return err
 }
@@ -720,7 +720,7 @@ type PaymentResultStream interface {
 // option uses terminal control codes to rewrite the output. This call
 // terminates when the payment reaches a final state.
 func PrintLivePayment(ctxc context.Context, stream PaymentResultStream,
-	lnClient lnrpc.LightningClient, json bool) (*lnrpc.Payment, error) {
+	lnClient lnrpc.AetherClient, json bool) (*lnrpc.Payment, error) {
 
 	// Terminal escape codes aren't supported on Windows, fall back to json.
 	if !json && runtime.GOOS == "windows" {
@@ -778,17 +778,17 @@ func PrintLivePayment(ctxc context.Context, stream PaymentResultStream,
 // aliasCache allows cached retrieval of node aliases.
 type aliasCache struct {
 	cache  map[string]string
-	client lnrpc.LightningClient
+	client lnrpc.AetherClient
 }
 
-func newAliasCache(client lnrpc.LightningClient) *aliasCache {
+func newAliasCache(client lnrpc.AetherClient) *aliasCache {
 	return &aliasCache{
 		client: client,
 		cache:  make(map[string]string),
 	}
 }
 
-// get returns a node alias either from cache or freshly requested from lnd.
+// get returns a node alias either from cache or freshly requested from ant.
 func (a *aliasCache) get(ctxc context.Context, pubkey string) string {
 	alias, ok := a.cache[pubkey]
 	if ok {
@@ -912,7 +912,7 @@ func formatPayment(ctxc context.Context, payment *lnrpc.Payment,
 var payInvoiceCommand = cli.Command{
 	Name:     "payinvoice",
 	Category: "Payments",
-	Usage:    "Pay an invoice over lightning.",
+	Usage:    "Pay an invoice over AETHER.",
 	Description: `
 	This command is a shortcut for 'sendpayment --pay_req='.
 	`,
@@ -1703,7 +1703,7 @@ var buildRouteCommand = cli.Command{
 	Description: `
 	Builds a sphinx route for the supplied hops (public keys). Make sure to
 	use a custom final_cltv_delta to create the route depending on the
-	restrictions in the invoice otherwise LND will use its default specified
+	restrictions in the invoice otherwise ANT will use its default specified
 	via the bitcoin.timelockdelta setting (default 80).
 	If the final_cltv_delta mismatch you will likely see the error
 	INCORRECT_OR_UNKNOWN_PAYMENT_DETAILS returned by the receiving node.
@@ -1721,7 +1721,7 @@ var buildRouteCommand = cli.Command{
 		cli.Int64Flag{
 			Name: "final_cltv_delta",
 			Usage: "number of blocks the last hop has to reveal " +
-				"the preimage; if not set the default lnd " +
+				"the preimage; if not set the default ant " +
 				"final_cltv_delta is used",
 		},
 		cli.StringFlag{
@@ -1829,7 +1829,7 @@ var deletePaymentsCommand = cli.Command{
 	the internal bbolt database. But that disk space is only reclaimed after
 	compacting the database. Users might want to turn on auto compaction
 	(db.bolt.auto-compact=true in the config file or --db.bolt.auto-compact
-	as a command line flag) and restart lnd after deleting a large number of
+	as a command line flag) and restart ant after deleting a large number of
 	payments to see a reduction in the file size of the channel.db file.
 	`,
 	Action: actionDecorator(deletePayments),

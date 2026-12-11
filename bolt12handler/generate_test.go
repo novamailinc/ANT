@@ -393,7 +393,7 @@ func TestGenerateInvoiceIssuerID(t *testing.T) {
 		wantNode  *btcec.PublicKey
 		wantErr   error
 	}{
-		// lnd never creates an offer with both fields, but another
+		// ant never creates an offer with both fields, but another
 		// implementation can. The issuer id then binds the invoice to
 		// the node key, and the paths only route the request.
 		{

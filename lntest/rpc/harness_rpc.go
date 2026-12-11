@@ -26,12 +26,12 @@ const (
 	DefaultTimeout = wait.DefaultTimeout
 )
 
-// HarnessRPC wraps all lnd's RPC clients into a single struct for easier
+// HarnessRPC wraps all ant's RPC clients into a single struct for easier
 // access.
 type HarnessRPC struct {
 	*testing.T
 
-	LN               lnrpc.LightningClient
+	LN               lnrpc.AetherClient
 	WalletUnlocker   lnrpc.WalletUnlockerClient
 	Invoice          invoicesrpc.InvoicesClient
 	Signer           signrpc.SignerClient
@@ -64,7 +64,7 @@ func NewHarnessRPC(ctxt context.Context, t *testing.T, c *grpc.ClientConn,
 
 	h := &HarnessRPC{
 		T:                t,
-		LN:               lnrpc.NewLightningClient(c),
+		LN:               lnrpc.NewAetherClient(c),
 		Invoice:          invoicesrpc.NewInvoicesClient(c),
 		Router:           routerrpc.NewRouterClient(c),
 		WalletKit:        walletrpc.NewWalletKitClient(c),

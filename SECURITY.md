@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-AETHER Labs maintains the <ins>**two most recent ant release lines**</ins>: the current major line and the one immediately before it. Both maintained lines receive security fixes. When a fix lands on the current line and applies to the previous line, it is normally backported and shipped in a minor release on that line.
+The ANT maintainers maintain the <ins>**two most recent ant release lines**</ins>: the current major line and the one immediately before it. Both maintained lines receive security fixes. When a fix lands on the current line and applies to the previous line, it is normally backported and shipped in a minor release on that line.
 
 ant releases are tagged `v0.MAJOR.MINOR-beta` — the middle component is the major version, so `v0.21` and `v0.20` are different release lines.
 

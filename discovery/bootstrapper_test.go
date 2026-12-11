@@ -210,7 +210,7 @@ func TestGraphBootstrapperSkipsV2Onion(t *testing.T) {
 func TestFallBackSRVLookupSkipsNonSRV(t *testing.T) {
 	t.Parallel()
 
-	const target = "nodes.lightning.directory"
+	const target = "nodes.aether.directory"
 
 	srvTarget := "ln1qexample._nodes._tcp." + target + "."
 
@@ -253,7 +253,7 @@ func TestFallBackSRVLookupSkipsNonSRV(t *testing.T) {
 	}
 
 	bs := NewDNSSeedBootstrapper(
-		[][2]string{{target, "soa.lightning.directory"}},
+		[][2]string{{target, "soa.aether.directory"}},
 		netStub, time.Second,
 	)
 	d, ok := bs.(*DNSSeedBootstrapper)
@@ -261,7 +261,7 @@ func TestFallBackSRVLookupSkipsNonSRV(t *testing.T) {
 
 	// The non-SRV records must be skipped, leaving only the valid SRV
 	// record. Crucially, this must not panic.
-	srvs, err := d.fallBackSRVLookup("soa.lightning.directory", target)
+	srvs, err := d.fallBackSRVLookup("soa.aether.directory", target)
 	require.NoError(t, err)
 	require.Len(t, srvs, 1)
 	require.Equal(t, srvTarget, srvs[0].Target)
@@ -274,7 +274,7 @@ func TestFallBackSRVLookupSkipsNonSRV(t *testing.T) {
 func TestFallBackSRVLookupNoSRVRecords(t *testing.T) {
 	t.Parallel()
 
-	const target = "nodes.lightning.directory"
+	const target = "nodes.aether.directory"
 
 	netStub := &fallbackNet{
 		shimAddrs: []string{"127.0.0.1"},
@@ -300,13 +300,13 @@ func TestFallBackSRVLookupNoSRVRecords(t *testing.T) {
 	}
 
 	bs := NewDNSSeedBootstrapper(
-		[][2]string{{target, "soa.lightning.directory"}},
+		[][2]string{{target, "soa.aether.directory"}},
 		netStub, time.Second,
 	)
 	d, ok := bs.(*DNSSeedBootstrapper)
 	require.True(t, ok)
 
-	srvs, err := d.fallBackSRVLookup("soa.lightning.directory", target)
+	srvs, err := d.fallBackSRVLookup("soa.aether.directory", target)
 	require.Error(t, err)
 	require.Empty(t, srvs)
 }
@@ -317,7 +317,7 @@ func TestFallBackSRVLookupNoSRVRecords(t *testing.T) {
 func TestFallBackSRVLookupEmptyAnswer(t *testing.T) {
 	t.Parallel()
 
-	const target = "nodes.lightning.directory"
+	const target = "nodes.aether.directory"
 
 	netStub := &fallbackNet{
 		shimAddrs: []string{"127.0.0.1"},
@@ -334,13 +334,13 @@ func TestFallBackSRVLookupEmptyAnswer(t *testing.T) {
 	}
 
 	bs := NewDNSSeedBootstrapper(
-		[][2]string{{target, "soa.lightning.directory"}},
+		[][2]string{{target, "soa.aether.directory"}},
 		netStub, time.Second,
 	)
 	d, ok := bs.(*DNSSeedBootstrapper)
 	require.True(t, ok)
 
-	srvs, err := d.fallBackSRVLookup("soa.lightning.directory", target)
+	srvs, err := d.fallBackSRVLookup("soa.aether.directory", target)
 	require.Error(t, err)
 	require.Empty(t, srvs)
 }
@@ -358,7 +358,7 @@ func TestFallBackSRVLookupNoShimAddrs(t *testing.T) {
 	require.True(t, ok)
 
 	_, err := d.fallBackSRVLookup(
-		"soa.lightning.directory", "nodes.lightning.directory",
+		"soa.aether.directory", "nodes.aether.directory",
 	)
 	require.Error(t, err)
 }

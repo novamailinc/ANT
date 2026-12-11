@@ -239,7 +239,7 @@ func (n *NodeAnnouncement2) NodeFeatures() *FeatureVector {
 // range, and the signature digest is rebuilt by re-encoding the decoded
 // records, so the codec has to round-trip every entry. For the same reason
 // the codec does not enforce the sender rule that a node must not announce a
-// zero port. That rule belongs where lnd builds its own announcement.
+// zero port. That rule belongs where ant builds its own announcement.
 func (n *NodeAnnouncement2) Addresses() []net.Addr {
 	var addrs []net.Addr
 

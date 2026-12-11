@@ -145,7 +145,7 @@ func testRestAPI(ht *lntest.HarnessTest) {
 			err = invokeGET(a, "/v2/versioner/version", res2)
 			require.Nil(t, err, "version")
 			require.Greater(
-				t, res2.AppMinor, uint32(0), "lnd minor version",
+				t, res2.AppMinor, uint32(0), "ant minor version",
 			)
 
 			// Request a new external address from the wallet kit.
@@ -639,7 +639,7 @@ func wsTestPingPongTimeout(ht *lntest.HarnessTest) {
 
 	// The SubscribeInvoices call returns immediately after the gRPC/REST
 	// connection is established. But it can happen that the goroutine in
-	// lnd that actually registers the subscriber in the invoice backend
+	// ant that actually registers the subscriber in the invoice backend
 	// didn't get any CPU time just yet. So we can run into the situation
 	// where we add our first invoice _before_ the subscription client is
 	// registered. If that happens, we'll never get notified about the

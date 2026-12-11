@@ -763,7 +763,7 @@ func TestDecodeEncode(t *testing.T) {
 					PaymentAddr: fn.Some(specPaymentAddr),
 				}
 			},
-			// Skip encoding since LND encode the tagged fields
+			// Skip encoding since ANT encode the tagged fields
 			// in a different order.
 			skipEncoding: true,
 		},

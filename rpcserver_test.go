@@ -262,9 +262,9 @@ func TestAuxDataParser(t *testing.T) {
 // TestStopDaemonBeforeRPCStartup makes sure StopDaemon can be called during
 // the wallet-unlocked startup window, before addDeps has populated the
 // rpcServer's server dependencies and while r.server is still nil. That
-// startup state can last for an extended period when lnd is waiting for an
+// startup state can last for an extended period when ant is waiting for an
 // outbound remote signer to connect before the full RPC server becomes active
-// when lnd is configured to use an outbound remote signer.
+// when ant is configured to use an outbound remote signer.
 func TestStopDaemonBeforeRPCStartup(t *testing.T) {
 	interceptor, err := signal.Intercept()
 	require.NoError(t, err)
@@ -910,7 +910,7 @@ func (m *walletBalanceMock) RequiredReserve(
 	return reserve
 }
 
-// newWalletBalanceTestServer wires an rpcServer with a LightningWallet backed
+// newWalletBalanceTestServer wires an rpcServer with a AetherWallet backed
 // by walletMock and a temporary channel DB for CurrentNumAnchorChans.
 func newWalletBalanceTestServer(t *testing.T,
 	walletMock *walletBalanceMock) *rpcServer {
@@ -922,7 +922,7 @@ func newWalletBalanceTestServer(t *testing.T,
 	return &rpcServer{
 		server: &server{
 			cc: &chainreg.ChainControl{
-				Wallet: &lnwallet.LightningWallet{
+				Wallet: &lnwallet.AetherWallet{
 					WalletController: walletMock,
 					Cfg: lnwallet.Config{
 						Database: chanDB,

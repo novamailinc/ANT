@@ -684,7 +684,7 @@ func (s *SignCoordinator) handshake(stream StreamServer) error {
 		return ErrUnexpectedResponse
 	}
 
-	log.Infof("Remote signer connected and ready (lnd_version=%s)",
+	log.Infof("Remote signer connected and ready (ant_version=%s)",
 		regReq.SignerRegistration.GetLndVersion())
 
 	return nil

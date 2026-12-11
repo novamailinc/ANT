@@ -1,7 +1,7 @@
 #!/bin/bash
 #
-# tag-release.sh creates a signed annotated git tag for an lnd release after
-# verifying (a) HEAD is in sync with the upstream lightningnetwork/lnd
+# tag-release.sh creates a signed annotated git tag for an ant release after
+# verifying (a) HEAD is in sync with the upstream lightningnetwork/ant
 # branch, (b) build/version.go at HEAD matches the requested tag, and (c) all
 # release note fragments have been folded. Guards against tagging a commit
 # that has not been merged upstream yet, whose embedded version disagrees with
@@ -16,8 +16,8 @@ VERSION_FILE="build/version.go"
 # conventionally the fork in a `gh repo fork` setup. The URL is lower-cased
 # before matching (see below), so this pattern stays lower-case: GitHub treats
 # the org/repo as case-insensitive, and `origin` is often the mixed-case
-# `LightningNetwork/lnd`.
-UPSTREAM_URL_REGEX='[:/]lightningnetwork/lnd(\.git)?$'
+# `LightningNetwork/ant`.
+UPSTREAM_URL_REGEX='[:/]lightningnetwork/ant(\.git)?$'
 
 usage() {
   cat >&2 <<EOF
@@ -66,12 +66,12 @@ done < <(git remote -v | awk -v re="${UPSTREAM_URL_REGEX}" \
   '$3 == "(fetch)" && tolower($2) ~ re { print $1 }' | sort -u)
 
 case "${#UPSTREAM_REMOTES[@]}" in
-  0) echo "Error: no git remote points at lightningnetwork/lnd. Add one with" \
+  0) echo "Error: no git remote points at lightningnetwork/ant. Add one with" \
           "'git remote add upstream" \
-          "https://github.com/lightningnetwork/lnd.git'." >&2
+          "https://github.com/novamailinc/ant.git'." >&2
      exit 1 ;;
   1) UPSTREAM_REMOTE="${UPSTREAM_REMOTES[0]}" ;;
-  *) echo "Error: multiple remotes match lightningnetwork/lnd:" >&2
+  *) echo "Error: multiple remotes match lightningnetwork/ant:" >&2
      printf '  %s\n' "${UPSTREAM_REMOTES[@]}" >&2
      exit 1 ;;
 esac

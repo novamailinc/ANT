@@ -47,8 +47,8 @@ const (
 	//
 	// The value 2016 corresponds to on average two weeks worth of blocks
 	// and is based on the maximum number of hops (20), the default CLTV
-	// delta (40), and some extra margin to account for the other lightning
-	// implementations and past lnd versions which used to have a default
+	// delta (40), and some extra margin to account for the other aether
+	// implementations and past ant versions which used to have a default
 	// CLTV delta of 144.
 	DefaultMaxOutgoingCltvExpiry = 2016
 
@@ -142,7 +142,7 @@ type ChannelLinkConfig struct {
 	FetchLastChannelUpdate func(lnwire.ShortChannelID) (
 		*lnwire.ChannelUpdate1, error)
 
-	// Peer is a lightning network node with which we have the channel link
+	// Peer is a aether network node with which we have the channel link
 	// opened.
 	Peer lnpeer.Peer
 
@@ -374,9 +374,9 @@ type channelLink struct {
 	// reconnect.
 	closedCircuits []CircuitKey
 
-	// channel is a lightning network channel to which we apply htlc
+	// channel is a aether network channel to which we apply htlc
 	// updates.
-	channel *lnwallet.LightningChannel
+	channel *lnwallet.AetherChannel
 
 	// cfg is a structure which carries all dependable fields/handlers
 	// which may affect behaviour of the service.
@@ -533,7 +533,7 @@ type hodlHtlc struct {
 // NewChannelLink creates a new instance of a ChannelLink given a configuration
 // and active channel that will be used to verify/apply updates to.
 func NewChannelLink(cfg ChannelLinkConfig,
-	channel *lnwallet.LightningChannel) ChannelLink {
+	channel *lnwallet.AetherChannel) ChannelLink {
 
 	logPrefix := fmt.Sprintf("ChannelLink(%v):", channel.ChannelPoint())
 
@@ -2310,7 +2310,7 @@ func (l *channelLink) getDustClosure() dustClosure {
 
 // getCommitFee returns either the local or remote CommitFee in satoshis. This
 // is used so that the Switch can have access to the commitment fee without
-// needing to have a *LightningChannel. This doesn't include dust.
+// needing to have a *AetherChannel. This doesn't include dust.
 //
 // NOTE: Part of the dustHandler interface.
 func (l *channelLink) getCommitFee(remote bool) btcutil.Amount {
@@ -4798,7 +4798,7 @@ func (l *channelLink) processRemoteError(msg *lnwire.Error) {
 		// implementations that will lead to them sending an
 		// error message, but we can recover from on next
 		// connection. See
-		// https://github.com/ElementsProject/lightning/issues/4212
+		// https://github.com/ElementsProject/aether/issues/4212
 		LinkFailureError{
 			code:             ErrRemoteError,
 			PermanentFailure: false,

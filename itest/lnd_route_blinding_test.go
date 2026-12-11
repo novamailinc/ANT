@@ -636,7 +636,7 @@ func (b *blindedForwardTest) drainCarolLiquidity(incoming bool) {
 	b.ht.AssertPaymentStatusFromStream(pmtClient, lnrpc.Payment_SUCCEEDED)
 }
 
-// testBlindedRouteInvoices tests lnd's ability to create a blinded payment path
+// testBlindedRouteInvoices tests ant's ability to create a blinded payment path
 // which it then inserts into an invoice, sending to an invoice with a blinded
 // path and forward payments in a blinded route and finally, receiving the
 // payment.
@@ -1509,7 +1509,7 @@ func testBlindedPaymentHTLCReForward(ht *lntest.HarnessTest) {
 
 // nextNodeIDRouteData builds the recipient data for a non-final blinded hop
 // that identifies the next hop by its node ID (next_node_id) rather than a
-// short channel ID. This is the form of recipient data that a non-lnd
+// short channel ID. This is the form of recipient data that a non-ant
 // implementation may produce and that the forwarding node must resolve to one
 // of its active channels.
 func nextNodeIDRouteData(nextNode *btcec.PublicKey,
@@ -1532,7 +1532,7 @@ func nextNodeIDRouteData(nextNode *btcec.PublicKey,
 // buildBlindedPathWithNextNodeID constructs a Bob -> Carol -> Dave blinded path
 // in which the non-final hops (Bob and Carol) identify their next hop by node
 // ID instead of a short channel ID. Bob is the introduction node. The returned
-// path can be used to exercise an lnd forwarding node's ability to resolve a
+// path can be used to exercise an ant forwarding node's ability to resolve a
 // next_node_id to one of its active channels.
 func (b *blindedForwardTest) buildBlindedPathWithNextNodeID(
 	paymentAmt int64) *lnrpc.BlindedPaymentPath {
@@ -1644,7 +1644,7 @@ func (b *blindedForwardTest) buildBlindedPathWithNextNodeID(
 	}
 }
 
-// testBlindedRouteNextNodeID tests that an lnd node acting as the introduction
+// testBlindedRouteNextNodeID tests that an ant node acting as the introduction
 // node of a blinded path can forward a payment when the recipient identifies
 // the next hop by its node ID (next_node_id) rather than a short channel ID.
 // The introduction node must resolve the node ID to one of its active channels
@@ -1759,7 +1759,7 @@ func channelHasHTLC(ht *lntest.HarnessTest, hn *node.HarnessNode,
 }
 
 // runNextNodeIDForward drives a payment along a blinded path whose non-final
-// hops identify the next hop by node ID, asserting that the lnd introduction
+// hops identify the next hop by node ID, asserting that the ant introduction
 // node (Bob) resolves the node ID to one of its channels and forwards the HTLC
 // to Carol, who settles it via her interceptor. If midFlight is non-nil it is
 // invoked while the HTLC is held at Carol's interceptor, before it is settled,
@@ -1809,7 +1809,7 @@ func (b *blindedForwardTest) runNextNodeIDForward(ctx context.Context,
 	}()
 
 	// Bob holding two active HTLCs (one incoming from Alice, one outgoing
-	// to Carol) demonstrates that Bob (the lnd introduction node) resolved
+	// to Carol) demonstrates that Bob (the ant introduction node) resolved
 	// Carol's node ID and forwarded the HTLC onwards. We assert on the
 	// count rather than a specific Bob -> Carol channel because non-strict
 	// forwarding may pick any of Bob's channels to Carol.
@@ -1851,7 +1851,7 @@ func (b *blindedForwardTest) runNextNodeIDForward(ctx context.Context,
 	}
 }
 
-// testPartiallySpecifiedBlindedPath tests lnd's ability to:
+// testPartiallySpecifiedBlindedPath tests ant's ability to:
 //   - Assert the error when attempting to create a blinded payment with an
 //     invalid partially specified path.
 //   - Create a blinded payment path when the blinded path is partially

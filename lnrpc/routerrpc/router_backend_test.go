@@ -598,7 +598,7 @@ type extractIntentTestCase struct {
 
 // TestExtractIntentFromSendRequest verifies that extractIntentFromSendRequest
 // correctly translates a SendPaymentRequest from an RPC client into a
-// LightningPayment intent.
+// AetherPayment intent.
 func TestExtractIntentFromSendRequest(t *testing.T) {
 	const paymentAmount = btcutil.Amount(300_000)
 

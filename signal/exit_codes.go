@@ -2,10 +2,10 @@ package signal
 
 import "fmt"
 
-// The exit codes below are reported to the parent process when lnd stops. They
+// The exit codes below are reported to the parent process when ant stops. They
 // let process managers such as systemd tell a deliberate stop apart from one
 // forced by a failure, and identify which failure it was, without parsing the
-// logs. A unit configured with Restart=on-failure only restarts lnd for a
+// logs. A unit configured with Restart=on-failure only restarts ant for a
 // non-zero code, and RestartPreventExitStatus can exclude specific codes.
 //
 // Health check codes start at 10 to stay clear of the codes used by the Go
@@ -15,18 +15,18 @@ import "fmt"
 // names the real cause. The reverse does not hold: the failure a check exists
 // to catch can surface elsewhere first, for instance when the chain backend
 // goes away between two check intervals and a component that depends on it
-// raises a critical error. lnd then exits with ExitCodeCriticalError, so that
+// raises a critical error. ant then exits with ExitCodeCriticalError, so that
 // code does not rule out a cause that has its own code.
 
-// ExitCode is the status lnd reports to the parent process when it stops.
+// ExitCode is the status ant reports to the parent process when it stops.
 type ExitCode int
 
 const (
-	// ExitCodeSuccess is used when lnd was stopped deliberately, either by
+	// ExitCodeSuccess is used when ant was stopped deliberately, either by
 	// an OS signal or by a StopDaemon RPC call (antcli stop).
 	ExitCodeSuccess ExitCode = 0
 
-	// ExitCodeCriticalError is used when lnd stopped because of a critical
+	// ExitCodeCriticalError is used when ant stopped because of a critical
 	// error that is not covered by a more specific code below. Startup and
 	// configuration failures also exit with this code.
 	ExitCodeCriticalError ExitCode = 1

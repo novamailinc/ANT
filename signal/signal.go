@@ -1,7 +1,7 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
 // Heavily inspired by https://github.com/btcsuite/btcd/blob/master/signal.go
-// Copyright (C) 2015-2022 The AETHER NETWORK Developers
+// Copyright (C) 2015-2022 The Lightning Network Developers
 
 package signal
 
@@ -22,7 +22,7 @@ var (
 	started int32
 )
 
-// systemdNotifyReady notifies systemd about LND being ready, logs the result of
+// systemdNotifyReady notifies systemd about ANT being ready, logs the result of
 // the operation or possible error. Besides logging, systemd being unavailable
 // is ignored.
 func systemdNotifyReady() error {
@@ -48,7 +48,7 @@ func systemdNotifyReady() error {
 	return nil
 }
 
-// systemdNotifyStop notifies systemd that LND is stopping and logs error if
+// systemdNotifyStop notifies systemd that ANT is stopping and logs error if
 // the notification failed. It also logs if the notification was actually sent.
 // Systemd being unavailable is intentionally ignored.
 func systemdNotifyStop() {
@@ -63,7 +63,7 @@ func systemdNotifyStop() {
 	}
 }
 
-// Notifier handles notifications about status of LND.
+// Notifier handles notifications about status of ANT.
 type Notifier struct {
 	// notifiedReady remembers whether Ready was sent to avoid sending it
 	// multiple times.
@@ -88,7 +88,7 @@ func (notifier *Notifier) NotifyReady(walletUnlocked bool) error {
 	return nil
 }
 
-// notifyStop notifies other applications that LND is stopping.
+// notifyStop notifies other applications that ANT is stopping.
 func (notifier *Notifier) notifyStop() {
 	systemdNotifyStop()
 }

@@ -16,9 +16,9 @@ services:
         - BITCOIND_DEBUG
       entrypoint: ["./start-bitcoind.sh"]
 
-    lnd:
-      image: lnd
-      container_name: lnd
+    ant:
+      image: ant
+      container_name: ant
       build:
         context: ../
         dockerfile: dev.Dockerfile
@@ -27,11 +27,11 @@ services:
         - RPCPASS
         - NETWORK
         - CHAIN
-        - LND_DEBUG
+        - ANT_DEBUG
         - BACKEND=bitcoind
       volumes:
-        - lnd:/root/.lnd
-      entrypoint: ["./start-lnd.sh"]
+        - ant:/root/.ant
+      entrypoint: ["./start-ant.sh"]
       links:
         - "bitcoind:blockchain"
 
@@ -41,7 +41,7 @@ volumes:
   bitcoin:
     driver: local
 
-  # lnd volume is used for persisting lnd application data and chain state
+  # ant volume is used for persisting ant application data and chain state
   # during container lifecycle.
-  lnd:
+  ant:
     driver: local

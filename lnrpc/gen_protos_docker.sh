@@ -8,13 +8,13 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # golang docker image version used in this script.
 GO_IMAGE=docker.io/library/golang:1.27.5-alpine
 
-PROTOBUF_VERSION=$(docker run --rm -v $DIR/../:/lnd -w /lnd $GO_IMAGE \
+PROTOBUF_VERSION=$(docker run --rm -v $DIR/../:/ant -w /ant $GO_IMAGE \
 	go list -f '{{.Version}}' -m google.golang.org/protobuf)
-GRPC_GATEWAY_VERSION=$(docker run --rm -v $DIR/../:/lnd -w /lnd $GO_IMAGE \
+GRPC_GATEWAY_VERSION=$(docker run --rm -v $DIR/../:/ant -w /ant $GO_IMAGE \
 	go list -f '{{.Version}}' -m github.com/grpc-ecosystem/grpc-gateway/v2)
 
 echo "Building protobuf compiler docker image..."
-docker build -t lnd-protobuf-builder \
+docker build -t ant-protobuf-builder \
 	--build-arg PROTOBUF_VERSION="$PROTOBUF_VERSION" \
 	--build-arg GRPC_GATEWAY_VERSION="$GRPC_GATEWAY_VERSION" \
 	.
@@ -27,4 +27,4 @@ docker run \
 	-e COMPILE_MOBILE \
 	-e SUBSERVER_PREFIX \
 	-v "$DIR/../:/build" \
-	lnd-protobuf-builder
+	ant-protobuf-builder

@@ -21,7 +21,7 @@ const (
 	// time for etcd to respond. If any operations would take longer than 30
 	// seconds that generally means there's a problem with the etcd server
 	// or the network resulting in degraded performance in which case we
-	// want LND to fail fast. Due to the underlying gRPC implementation in
+	// want ANT to fail fast. Due to the underlying gRPC implementation in
 	// etcd calls without a timeout can hang indefinitely even in the case
 	// of network partitions or other critical failures.
 	rpcTimeout = time.Second * 30

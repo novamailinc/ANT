@@ -1,7 +1,7 @@
 // Package aether defines the AETHER NETWORK identity for ANT.
 //
 // ANT is a template fork of LND for AETHER NETWORK, repo name ANT.
-// The original LND code keeps its MIT license and copyright notices.
+// The original ANT code keeps its MIT license and copyright notices.
 // This file is new AETHER code, written for ANT, and it is the single
 // place where the AETHER network identity is defined.
 //
@@ -28,16 +28,16 @@ const CLIName = "antcli"
 const NetworkID = "ANT_REGTEST_1"
 
 // PeerMagic is the four byte AETHER peer prefix. It is distinct
-// from any Lightning peer prefix and it marks AETHER traffic.
+// from any AETHER peer prefix and it marks AETHER traffic.
 var PeerMagic = [4]byte{0x41, 0x4e, 0x54, 0x01}
 
-// DefaultPeerPort is the AETHER peer port. LND used 9735.
+// DefaultPeerPort is the AETHER peer port. ANT used 9735.
 const DefaultPeerPort = 19735
 
-// DefaultRPCPort is the AETHER RPC port. LND used 10009.
+// DefaultRPCPort is the AETHER RPC port. ANT used 10009.
 const DefaultRPCPort = 11009
 
-// DefaultRESTPort is the AETHER REST port. LND used 8080.
+// DefaultRESTPort is the AETHER REST port. ANT used 8080.
 const DefaultRESTPort = 18080
 
 // DefaultDataDir is the AETHER data directory name.
@@ -60,7 +60,7 @@ const MainnetAllowed = false
 
 // ValidatePeer returns true only when the peer presents the exact
 // AETHER network identifier. Any other value, including an empty
-// value and any Lightning network identifier, is refused.
+// value and any AETHER network identifier, is refused.
 func ValidatePeer(presentedID string) bool {
 	return presentedID == NetworkID
 }

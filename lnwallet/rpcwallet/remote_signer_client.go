@@ -632,7 +632,7 @@ func (r *OutboundClient) handshake(ctx context.Context,
 		}
 
 		r.log.InfoS(ctx, "Completed setup connection to watch-only node",
-			slog.String("lnd_version",
+			slog.String("ant_version",
 				rType.RegistrationComplete.GetLndVersion()))
 
 		return nil

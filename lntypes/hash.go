@@ -11,7 +11,7 @@ const HashSize = 32
 // ZeroHash is a predefined hash containing all zeroes.
 var ZeroHash Hash
 
-// Hash is used in several of the lightning messages and common structures. It
+// Hash is used in several of the aether messages and common structures. It
 // typically represents a payment hash.
 type Hash [HashSize]byte
 

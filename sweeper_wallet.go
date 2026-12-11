@@ -5,17 +5,17 @@ import (
 	"github.com/novamailinc/ant/lnwallet"
 )
 
-// sweeperWallet is a wrapper around the LightningWallet that implements the
+// sweeperWallet is a wrapper around the AetherWallet that implements the
 // sweeper's Wallet interface.
 type sweeperWallet struct {
-	*lnwallet.LightningWallet
+	*lnwallet.AetherWallet
 }
 
 // newSweeperWallet creates a new sweeper wallet from the given
-// LightningWallet.
-func newSweeperWallet(w *lnwallet.LightningWallet) *sweeperWallet {
+// AetherWallet.
+func newSweeperWallet(w *lnwallet.AetherWallet) *sweeperWallet {
 	return &sweeperWallet{
-		LightningWallet: w,
+		AetherWallet: w,
 	}
 }
 

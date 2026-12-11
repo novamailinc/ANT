@@ -404,7 +404,7 @@ func testEstimateRouteFee(ht *lntest.HarnessTest) {
 			expectedCltvDelta:       locktime + deltaACBP,
 			expectedFailureReason:   failureReasonNone,
 		},
-		// Test lnd native hop processing with non lsp probing. Paula is
+		// Test ant native hop processing with non lsp probing. Paula is
 		// lacking liqudity in the channel to Bob, so Eve is used, but
 		// it has higher fees.
 		{

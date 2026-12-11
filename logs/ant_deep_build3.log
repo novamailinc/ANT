@@ -1,0 +1,15 @@
+=== build ant ===
+build ant exit:0
+=== build antcli ===
+github.com/novamailinc/ant/cmd/antcli: go build github.com/novamailinc/ant/cmd/antcli: copying /home/hatch/workspace/ant/.gotmp/go-build977875089/b001/exe/a.out to /tmp/antcli_deep_build: write /tmp/antcli_deep_build: no space left on device
+build antcli exit:1
+-rwxrwx--- 1 root root 112M Dec 11 10:16 /tmp/ant_deep_build
+ant_deep_build version 0.21.99-beta commit=
+version exit:0
+      --antdir=                                              The base directory
+                                                             /root/.ant)
+                                                             /root/.ant/ant.con-
+                                                             /root/.ant/data)
+                                                             /root/.ant/tls.cer-
+=== test lnwallet full ===
+ok  	github.com/novamailinc/ant/lnwallet	95.292s

@@ -76,7 +76,7 @@ type ServerShell struct {
 
 // Server is a sub-server of the main RPC server: the neutrino RPC. This sub
 // RPC server allows external callers to access the status of the neutrino
-// currently active within lnd, as well as configuring it at runtime.
+// currently active within ant, as well as configuring it at runtime.
 type Server struct {
 	// Required by the grpc-gateway/v2 library for forward compatibility.
 	// Must be after the atomically used variables to not break struct

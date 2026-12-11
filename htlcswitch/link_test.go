@@ -269,11 +269,11 @@ func TestChannelLinkRevThenSig(t *testing.T) {
 	ctx.aliceLink = alice.link
 	ctx.aliceMsgs = alice.msgs
 
-	// Restart Bob as well by calling NewLightningChannel.
+	// Restart Bob as well by calling NewAetherChannel.
 	bobSigner := harness.bobChannel.Signer
 	signerMock := lnwallet.NewDefaultAuxSignerMock(t)
 	bobPool := lnwallet.NewSigPool(runtime.NumCPU(), bobSigner)
-	bobChannel, err := lnwallet.NewLightningChannel(
+	bobChannel, err := lnwallet.NewAetherChannel(
 		bobSigner, harness.bobChannel.State(), bobPool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(signerMock),
@@ -407,11 +407,11 @@ func TestChannelLinkSigThenRev(t *testing.T) {
 	ctx.aliceLink = alice.link
 	ctx.aliceMsgs = alice.msgs
 
-	// Restart Bob as well by calling NewLightningChannel.
+	// Restart Bob as well by calling NewAetherChannel.
 	bobSigner := harness.bobChannel.Signer
 	signerMock := lnwallet.NewDefaultAuxSignerMock(t)
 	bobPool := lnwallet.NewSigPool(runtime.NumCPU(), bobSigner)
-	bobChannel, err := lnwallet.NewLightningChannel(
+	bobChannel, err := lnwallet.NewAetherChannel(
 		bobSigner, harness.bobChannel.State(), bobPool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(signerMock),
@@ -526,7 +526,7 @@ func TestChannelLinkSingleHopPayment(t *testing.T) {
 //
 // The test is executed with two different OutgoingCltvRejectDelta values for
 // bob. In addition to a normal positive value, we also test the zero case
-// because this is currently the configured value in lnd
+// because this is currently the configured value in ant
 // (defaultOutgoingCltvRejectDelta).
 func TestChannelLinkMultiHopPayment(t *testing.T) {
 	t.Run(
@@ -2134,10 +2134,10 @@ func (m *mockPeer) RemovePendingChannel(_ lnwire.ChannelID) error {
 type singleLinkTestHarness struct {
 	aliceSwitch      *Switch
 	aliceLink        ChannelLink
-	bobChannel       *lnwallet.LightningChannel
+	bobChannel       *lnwallet.AetherChannel
 	aliceBatchTicker chan time.Time
 	start            func() error
-	aliceRestore     func() (*lnwallet.LightningChannel, error)
+	aliceRestore     func() (*lnwallet.AetherChannel, error)
 }
 
 func newSingleLinkTestHarness(t *testing.T, chanAmt,
@@ -2301,7 +2301,7 @@ func assertLinkBandwidth(t *testing.T, link ChannelLink,
 // handleStateUpdate handles the messages sent from the link after
 // the batch ticker has triggered a state update.
 func handleStateUpdate(link *channelLink,
-	remoteChannel *lnwallet.LightningChannel) error {
+	remoteChannel *lnwallet.AetherChannel) error {
 	sentMsgs := link.cfg.Peer.(*mockPeer).sentMsgs
 	var msg lnwire.Message
 	select {
@@ -2370,7 +2370,7 @@ func handleStateUpdate(link *channelLink,
 // trigger an update by sending on the batchTick channel, if not, it will
 // make the remoteChannel initiate the state update.
 func updateState(batchTick chan time.Time, link *channelLink,
-	remoteChannel *lnwallet.LightningChannel,
+	remoteChannel *lnwallet.AetherChannel,
 	initiateUpdate bool) error {
 	sentMsgs := link.cfg.Peer.(*mockPeer).sentMsgs
 
@@ -4726,19 +4726,19 @@ type persistentLinkHarness struct {
 	hSwitch  *Switch
 	link     ChannelLink
 	coreLink *channelLink
-	channel  *lnwallet.LightningChannel
+	channel  *lnwallet.AetherChannel
 
 	batchTicker chan time.Time
 	msgs        chan lnwire.Message
 
-	restoreChan func() (*lnwallet.LightningChannel, error)
+	restoreChan func() (*lnwallet.AetherChannel, error)
 }
 
 // newPersistentLinkHarness initializes a new persistentLinkHarness and derives
 // the supporting references from the active link.
 func newPersistentLinkHarness(t *testing.T, hSwitch *Switch, link ChannelLink,
 	batchTicker chan time.Time,
-	restore func() (*lnwallet.LightningChannel,
+	restore func() (*lnwallet.AetherChannel,
 		error)) *persistentLinkHarness {
 
 	coreLink := link.(*channelLink)
@@ -4868,7 +4868,7 @@ func (h *persistentLinkHarness) trySignNextCommitment() {
 // to an htlcswitch. If none is provided by the caller, a new one will be
 // created using Alice's database.
 func (h *persistentLinkHarness) restartLink(
-	t *testing.T, aliceChannel *lnwallet.LightningChannel, restartSwitch,
+	t *testing.T, aliceChannel *lnwallet.AetherChannel, restartSwitch,
 	syncStates bool, hodlFlags []hodl.Flag) (
 	ChannelLink, chan time.Time, error) {
 
@@ -5838,7 +5838,7 @@ func TestChannelLinkFail(t *testing.T) {
 		// link test is used to execute the given test on the channel
 		// link after it is started.
 		linkTest func(*testing.T, *Switch, *channelLink,
-			*lnwallet.LightningChannel)
+			*lnwallet.AetherChannel)
 
 		// shouldFail indicates whether or not the link should fail
 		// during this test case.
@@ -5864,7 +5864,7 @@ func TestChannelLinkFail(t *testing.T) {
 			func(c *channelLink) {
 			},
 			func(_ *testing.T, _ *Switch, c *channelLink,
-				_ *lnwallet.LightningChannel) {
+				_ *lnwallet.AetherChannel) {
 
 				warningMsg := &lnwire.Warning{
 					Data: []byte("random warning"),
@@ -5886,7 +5886,7 @@ func TestChannelLinkFail(t *testing.T) {
 				c.cfg.Peer.(*mockPeer).disconnected = true
 			},
 			func(*testing.T, *Switch, *channelLink,
-				*lnwallet.LightningChannel) {
+				*lnwallet.AetherChannel) {
 
 				// Should fail at startup.
 			},
@@ -5907,7 +5907,7 @@ func TestChannelLinkFail(t *testing.T) {
 				}
 			},
 			func(*testing.T, *Switch, *channelLink,
-				*lnwallet.LightningChannel) {
+				*lnwallet.AetherChannel) {
 
 				// Should fail at startup.
 			},
@@ -5922,7 +5922,7 @@ func TestChannelLinkFail(t *testing.T) {
 			func(c *channelLink) {
 			},
 			func(_ *testing.T, s *Switch, c *channelLink,
-				_ *lnwallet.LightningChannel) {
+				_ *lnwallet.AetherChannel) {
 
 				// Recevive an htlc settle for an htlc that was
 				// never added.
@@ -5943,7 +5943,7 @@ func TestChannelLinkFail(t *testing.T) {
 			func(c *channelLink) {
 			},
 			func(t *testing.T, s *Switch, c *channelLink,
-				remoteChannel *lnwallet.LightningChannel) {
+				remoteChannel *lnwallet.AetherChannel) {
 
 				t.Helper()
 
@@ -5992,7 +5992,7 @@ func TestChannelLinkFail(t *testing.T) {
 			func(c *channelLink) {
 			},
 			func(t *testing.T, s *Switch, c *channelLink,
-				remoteChannel *lnwallet.LightningChannel) {
+				remoteChannel *lnwallet.AetherChannel) {
 
 				t.Helper()
 
@@ -6053,7 +6053,7 @@ func TestChannelLinkFail(t *testing.T) {
 					fn.None[btcec.PublicKey]()
 			},
 			func(t *testing.T, _ *Switch, c *channelLink,
-				remoteChannel *lnwallet.LightningChannel) {
+				remoteChannel *lnwallet.AetherChannel) {
 
 				// Construct a well-formed revocation
 				// message that the current channel state must
@@ -6097,7 +6097,7 @@ func TestChannelLinkFail(t *testing.T) {
 			func(c *channelLink) {
 			},
 			func(_ *testing.T, _ *Switch, c *channelLink,
-				remoteChannel *lnwallet.LightningChannel) {
+				remoteChannel *lnwallet.AetherChannel) {
 
 				err := &lnwire.Error{}
 				c.HandleChannelUpdate(err)
@@ -6692,7 +6692,7 @@ type hodlInvoiceTestCtx struct {
 	amount              lnwire.MilliSatoshi
 	errChan             chan error
 
-	restoreBob func() (*lnwallet.LightningChannel, error)
+	restoreBob func() (*lnwallet.AetherChannel, error)
 }
 
 func newHodlInvoiceTestCtx(t *testing.T) (*hodlInvoiceTestCtx, error) {

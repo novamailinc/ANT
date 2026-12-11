@@ -40,12 +40,12 @@ func version(ctx *cli.Context) error {
 
 	client := verrpc.NewVersionerClient(conn)
 
-	lndVersion, err := client.GetVersion(ctxc, &verrpc.VersionRequest{})
+	antVersion, err := client.GetVersion(ctxc, &verrpc.VersionRequest{})
 	if err != nil {
 		printRespJSON(versions)
-		return fmt.Errorf("unable fetch version from lnd: %w", err)
+		return fmt.Errorf("unable fetch version from ant: %w", err)
 	}
-	versions.Lnd = lndVersion
+	versions.Lnd = antVersion
 
 	printRespJSON(versions)
 

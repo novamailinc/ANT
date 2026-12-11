@@ -6,8 +6,8 @@ import (
 	lnwallettest "github.com/novamailinc/ant/lnwallet/test"
 )
 
-// TestLightningWallet tests LightningWallet powered by neutrino against our
+// TestAetherWallet tests AetherWallet powered by neutrino against our
 // suite of interface tests.
-func TestLightningWallet(t *testing.T) {
-	lnwallettest.TestLightningWallet(t, "neutrino")
+func TestAetherWallet(t *testing.T) {
+	lnwallettest.TestAetherWallet(t, "neutrino")
 }

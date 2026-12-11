@@ -1046,7 +1046,7 @@ func migrateSingleDuplicatePayment(ctx context.Context, dupBucket kvdb.RBucket,
 	default:
 		// If the duplicate payment has no settle or fail info,
 		// we mark it as failed during the migration. Duplicate
-		// payments were a bug in older versions of LND, so we can be
+		// payments were a bug in older versions of ANT, so we can be
 		// sure if a duplicate payment has no failure reason or
 		// settlement data, the corresponding HTLC for this payment
 		// has been failed (resolved).
@@ -1147,7 +1147,7 @@ func printMigrationSummary(stats *MigrationStats) {
 			stats.DuplicatePayments)
 		log.Warnf("  Total duplicate entries migrated:      %d",
 			stats.DuplicateEntries)
-		log.Warnf("  These were caused by an old LND bug.")
+		log.Warnf("  These were caused by an old ANT bug.")
 	}
 
 	log.Infof("")

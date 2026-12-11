@@ -178,7 +178,7 @@ func (h *HarnessTest) ConnectNodes(a, b *node.HarnessNode) {
 	bobInfo := b.RPC.GetInfo()
 
 	req := &lnrpc.ConnectPeerRequest{
-		Addr: &lnrpc.LightningAddress{
+		Addr: &lnrpc.AetherAddress{
 			Pubkey: bobInfo.IdentityPubkey,
 			Host:   b.Cfg.P2PAddr(),
 		},
@@ -193,7 +193,7 @@ func (h *HarnessTest) ConnectNodesPerm(a, b *node.HarnessNode) {
 	bobInfo := b.RPC.GetInfo()
 
 	req := &lnrpc.ConnectPeerRequest{
-		Addr: &lnrpc.LightningAddress{
+		Addr: &lnrpc.AetherAddress{
 			Pubkey: bobInfo.IdentityPubkey,
 			Host:   b.Cfg.P2PAddr(),
 		},
@@ -235,7 +235,7 @@ func (h *HarnessTest) EnsureConnected(a, b *node.HarnessNode) {
 		bInfo := b.RPC.GetInfo()
 
 		req := &lnrpc.ConnectPeerRequest{
-			Addr: &lnrpc.LightningAddress{
+			Addr: &lnrpc.AetherAddress{
 				Pubkey: bInfo.IdentityPubkey,
 				Host:   b.Cfg.P2PAddr(),
 			},
@@ -312,7 +312,7 @@ func (h *HarnessTest) ConnectNodesNoAssert(a, b *node.HarnessNode) (
 	bobInfo := b.RPC.GetInfo()
 
 	req := &lnrpc.ConnectPeerRequest{
-		Addr: &lnrpc.LightningAddress{
+		Addr: &lnrpc.AetherAddress{
 			Pubkey: bobInfo.IdentityPubkey,
 			Host:   b.Cfg.P2PAddr(),
 		},

@@ -612,13 +612,13 @@ func (c *ChanCloser) CloseRequest() *htlcswitch.ChanClose {
 }
 
 // Channel returns the channel stored in the config as a
-// *lnwallet.LightningChannel.
+// *lnwallet.AetherChannel.
 //
 // NOTE: This method will PANIC if the underlying channel implementation isn't
 // the desired type.
-func (c *ChanCloser) Channel() *lnwallet.LightningChannel {
+func (c *ChanCloser) Channel() *lnwallet.AetherChannel {
 	// TODO(roasbeef): remove this
-	return c.cfg.Channel.(*lnwallet.LightningChannel)
+	return c.cfg.Channel.(*lnwallet.AetherChannel)
 }
 
 // NegotiationHeight returns the negotiation height.

@@ -1256,7 +1256,7 @@ func TestSignatureAnnouncementLocalFirst(t *testing.T) {
 		remoteKey, sentMsgs, tCtx.gossiper.quit, atomic.Bool{},
 	}
 
-	// Recreate lightning network topology. Initialize router with channel
+	// Recreate aether network topology. Initialize router with channel
 	// between two nodes.
 	err = mustProcess(t, tCtx.gossiper.ProcessLocalAnnouncement(
 		batch.chanAnn,
@@ -1439,7 +1439,7 @@ func TestOrphanSignatureAnnouncement(t *testing.T) {
 		t.Fatal("wrong number of objects in storage")
 	}
 
-	// Recreate lightning network topology. Initialize router with channel
+	// Recreate aether network topology. Initialize router with channel
 	// between two nodes.
 	err = mustProcess(t, tCtx.gossiper.ProcessLocalAnnouncement(
 		batch.chanAnn,
@@ -1580,7 +1580,7 @@ func TestSignatureAnnouncementRetryAtStartup(t *testing.T) {
 		notifyPeers <- connectedChan
 	}
 
-	// Recreate lightning network topology. Initialize router with channel
+	// Recreate aether network topology. Initialize router with channel
 	// between two nodes.
 	err = mustProcess(t, tCtx.gossiper.ProcessLocalAnnouncement(
 		batch.chanAnn,
@@ -1806,7 +1806,7 @@ func TestSignatureAnnouncementFullProofWhenRemoteProof(t *testing.T) {
 		peerChan <- remotePeer
 	}
 
-	// Recreate lightning network topology. Initialize router with channel
+	// Recreate aether network topology. Initialize router with channel
 	// between two nodes.
 	err = mustProcess(t, tCtx.gossiper.ProcessLocalAnnouncement(
 		batch.chanAnn,
@@ -2595,7 +2595,7 @@ func TestReceiveRemoteChannelUpdateFirst(t *testing.T) {
 		t.Fatalf("e2 was not nil")
 	}
 
-	// Recreate lightning network topology. Initialize router with channel
+	// Recreate aether network topology. Initialize router with channel
 	// between two nodes.
 	err = mustProcess(t, tCtx.gossiper.ProcessLocalAnnouncement(
 		batch.chanAnn,

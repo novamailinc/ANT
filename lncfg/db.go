@@ -76,7 +76,7 @@ const (
 	NSNeutrinoDB = "neutrinodb"
 )
 
-// DB holds database configuration for LND.
+// DB holds database configuration for ANT.
 //
 //nolint:ll
 type DB struct {
@@ -361,7 +361,7 @@ func (db *DB) GetBackends(ctx context.Context, chanDBPath,
 		// replicate the same behavior here and use the same etcd
 		// backend for those three sub DBs. But we namespace it properly
 		// to make such a split even easier in the future. This will
-		// break lnd for users that ran on etcd with 0.13.x since that
+		// break ant for users that ran on etcd with 0.13.x since that
 		// code used the root namespace. We assume that nobody used etcd
 		// for mainnet just yet since that feature was clearly marked as
 		// experimental in 0.13.x.

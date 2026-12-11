@@ -518,13 +518,13 @@ func (c *commitment) toDiskCommit(
 // commitSigHashType. The mode of the commitment that is being signed or
 // verified is not this value either, see nextSigHashDefault and
 // receivedSigHashDefault.
-func (lc *LightningChannel) IsChanSigHashDefault() bool {
+func (lc *AetherChannel) IsChanSigHashDefault() bool {
 	return lc.nextHtlcSigHashType() == txscript.SigHashDefault
 }
 
 // nextHtlcSigHashType returns the HTLC sighash type the live feature
 // negotiation asks for.
-func (lc *LightningChannel) nextHtlcSigHashType() txscript.SigHashType {
+func (lc *AetherChannel) nextHtlcSigHashType() txscript.SigHashType {
 	return txscript.SigHashType(lc.htlcSigHashType.Load())
 }
 
@@ -535,7 +535,7 @@ func (lc *LightningChannel) nextHtlcSigHashType() txscript.SigHashType {
 // is created, so the link calls this right after that point and before any
 // new commitment is created. Commitments that already exist are unaffected:
 // they keep the sighash recorded in their own custom blob.
-func (lc *LightningChannel) RefreshHtlcSigHashType() {
+func (lc *AetherChannel) RefreshHtlcSigHashType() {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -561,7 +561,7 @@ func (lc *LightningChannel) RefreshHtlcSigHashType() {
 // already exists, as recorded in that commitment's custom blob. Unlike
 // nextHtlcSigHashType this never consults live feature negotiation, so the
 // answer for a given commitment stays the same for as long as it exists.
-func (lc *LightningChannel) commitSigHashType(
+func (lc *AetherChannel) commitSigHashType(
 	commitBlob fn.Option[tlv.Blob]) txscript.SigHashType {
 
 	return ResolveHtlcSigHashType(
@@ -573,7 +573,7 @@ func (lc *LightningChannel) commitSigHashType(
 
 // commitSigHashDefault returns true if the given existing commitment was
 // built with SigHashDefault second-level HTLC transactions.
-func (lc *LightningChannel) commitSigHashDefault(
+func (lc *AetherChannel) commitSigHashDefault(
 	commitBlob fn.Option[tlv.Blob]) bool {
 
 	return lc.commitSigHashType(commitBlob) == txscript.SigHashDefault
@@ -591,7 +591,7 @@ func (lc *LightningChannel) commitSigHashDefault(
 // receivedSigHashDefault.
 //
 // NOTE: The channel lock must be held.
-func (lc *LightningChannel) nextSigHashDefault(
+func (lc *AetherChannel) nextSigHashDefault(
 	whoseCommitChain lntypes.ChannelParty) bool {
 
 	if lc.IsChanSigHashDefault() {
@@ -608,7 +608,7 @@ func (lc *LightningChannel) nextSigHashDefault(
 
 // htlcSigHashTypeOf maps the sighash mode of a commitment to the sighash type
 // its second-level HTLC transactions are signed with.
-func (lc *LightningChannel) htlcSigHashTypeOf(
+func (lc *AetherChannel) htlcSigHashTypeOf(
 	sigHashDefault bool) txscript.SigHashType {
 
 	if sigHashDefault {
@@ -623,7 +623,7 @@ func (lc *LightningChannel) htlcSigHashTypeOf(
 // a custom channel driven by an aux signer can ever use anything but the
 // standard sighash flags of its channel type, so the messages of every other
 // channel are left exactly as they are.
-func (lc *LightningChannel) statesHtlcSigHashType() bool {
+func (lc *AetherChannel) statesHtlcSigHashType() bool {
 	return lc.channelState.ChanType.HasTapscriptRoot() &&
 		lc.auxSigner.IsSome()
 }
@@ -646,7 +646,7 @@ func (lc *LightningChannel) statesHtlcSigHashType() bool {
 // legacy sighash after our latest commitment used SigHashDefault.
 //
 // NOTE: The channel lock must be held.
-func (lc *LightningChannel) receivedSigHashDefault(
+func (lc *AetherChannel) receivedSigHashDefault(
 	auxSigBlob tlv.Blob) (bool, tlv.Blob, error) {
 
 	// The messages of any other channel carry no such record, and their
@@ -704,7 +704,7 @@ func (lc *LightningChannel) receivedSigHashDefault(
 // commitment struct and updateLog. This function is used when we need to
 // restore commitment state written to disk back into memory once we need to
 // restart a channel session.
-func (lc *LightningChannel) diskHtlcToPayDesc(feeRate chainfee.SatPerKWeight,
+func (lc *AetherChannel) diskHtlcToPayDesc(feeRate chainfee.SatPerKWeight,
 	htlc *channeldb.HTLC, commitKeys lntypes.Dual[*CommitmentKeyRing],
 	whoseCommit lntypes.ChannelParty, auxLeaf input.AuxTapLeaf,
 	sigHashDefault bool) (paymentDescriptor, error) {
@@ -807,7 +807,7 @@ func (lc *LightningChannel) diskHtlcToPayDesc(feeRate chainfee.SatPerKWeight,
 // to a set of incoming and outgoing payment descriptors. Once reconstructed,
 // these payment descriptors can be re-inserted into the in-memory updateLog
 // for each side.
-func (lc *LightningChannel) extractPayDescs(feeRate chainfee.SatPerKWeight,
+func (lc *AetherChannel) extractPayDescs(feeRate chainfee.SatPerKWeight,
 	htlcs []channeldb.HTLC, commitKeys lntypes.Dual[*CommitmentKeyRing],
 	whoseCommit lntypes.ChannelParty, auxLeaves fn.Option[CommitAuxLeaves],
 	sigHashDefault bool) ([]paymentDescriptor, []paymentDescriptor, error) {
@@ -857,7 +857,7 @@ func (lc *LightningChannel) extractPayDescs(feeRate chainfee.SatPerKWeight,
 // diskCommitToMemCommit converts the on-disk commitment format to our
 // in-memory commitment format which is needed in order to properly resume
 // channel operations after a restart.
-func (lc *LightningChannel) diskCommitToMemCommit(
+func (lc *AetherChannel) diskCommitToMemCommit(
 	whoseCommit lntypes.ChannelParty,
 	diskCommit *channeldb.ChannelCommitment, localCommitPoint,
 	remoteCommitPoint *btcec.PublicKey) (*commitment, error) {
@@ -945,7 +945,7 @@ func (lc *LightningChannel) diskCommitToMemCommit(
 	return commit, nil
 }
 
-// LightningChannel implements the state machine which corresponds to the
+// AetherChannel implements the state machine which corresponds to the
 // current commitment protocol wire spec. The state machine implemented allows
 // for asynchronous fully desynchronized, batched+pipelined updates to
 // commitment transactions allowing for a high degree of non-blocking
@@ -973,7 +973,7 @@ func (lc *LightningChannel) diskCommitToMemCommit(
 //     new defacto broadcastable state.
 //
 // See the individual comments within the above methods for further details.
-type LightningChannel struct {
+type AetherChannel struct {
 	// Signer is the main signer instances that will be responsible for
 	// signing any HTLC and commitment transaction generated by the state
 	// machine.
@@ -1183,14 +1183,14 @@ func defaultChannelOpts() *channelOpts {
 	return &channelOpts{}
 }
 
-// NewLightningChannel creates a new, active payment channel given an
+// NewAetherChannel creates a new, active payment channel given an
 // implementation of the chain notifier, channel database, and the current
 // settled channel state. Throughout state transitions, then channel will
 // automatically persist pertinent state to the database in an efficient
 // manner.
-func NewLightningChannel(signer input.Signer,
+func NewAetherChannel(signer input.Signer,
 	state *chanstate.OpenChannel,
-	sigPool *SigPool, chanOpts ...ChannelOpt) (*LightningChannel, error) {
+	sigPool *SigPool, chanOpts ...ChannelOpt) (*AetherChannel, error) {
 
 	opts := defaultChannelOpts()
 	for _, optFunc := range chanOpts {
@@ -1243,7 +1243,7 @@ func NewLightningChannel(signer input.Signer,
 		},
 	)
 
-	lc := &LightningChannel{
+	lc := &AetherChannel{
 		Signer:        signer,
 		leafStore:     opts.leafStore,
 		auxSigner:     opts.auxSigner,
@@ -1303,8 +1303,8 @@ func NewLightningChannel(signer input.Signer,
 }
 
 // createSignDesc derives the SignDescriptor for commitment transactions from
-// other fields on the LightningChannel.
-func (lc *LightningChannel) createSignDesc() error {
+// other fields on the AetherChannel.
+func (lc *AetherChannel) createSignDesc() error {
 
 	var (
 		fundingPkScript, multiSigScript []byte
@@ -1356,7 +1356,7 @@ func (lc *LightningChannel) createSignDesc() error {
 // ResetState resets the state of the channel back to the default state. This
 // ensures that any active goroutines which need to act based on on-chain
 // events do so properly.
-func (lc *LightningChannel) ResetState() {
+func (lc *AetherChannel) ResetState() {
 	lc.Lock()
 	lc.isClosed = false
 	lc.Unlock()
@@ -1368,7 +1368,7 @@ func (lc *LightningChannel) ResetState() {
 // before we could finish the commitment dance. In this case, we need to
 // re-insert the original entries back into the update log so we can resume as
 // if nothing happened.
-func (lc *LightningChannel) logUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
+func (lc *AetherChannel) logUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
 	remoteUpdateLog *updateLog, commitHeight uint64,
 	feeRate chainfee.SatPerKWeight, remoteCommitKeys *CommitmentKeyRing,
 	remoteDustLimit btcutil.Amount, auxLeaves fn.Option[CommitAuxLeaves],
@@ -1530,7 +1530,7 @@ func (lc *LightningChannel) logUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
 // commitment is expected to be provided and we restore all log update entries
 // with this height, even though the real height may be lower. In the way these
 // fields are used elsewhere, this doesn't change anything.
-func (lc *LightningChannel) localLogUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
+func (lc *AetherChannel) localLogUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
 	remoteUpdateLog *updateLog, commitHeight uint64) (*paymentDescriptor,
 	error) {
 
@@ -1625,7 +1625,7 @@ func (lc *LightningChannel) localLogUpdateToPayDesc(logUpdate *channeldb.LogUpda
 // log update entries with this height, even though the real commitment height
 // may be lower. In the way these fields are used elsewhere, this doesn't change
 // anything.
-func (lc *LightningChannel) remoteLogUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
+func (lc *AetherChannel) remoteLogUpdateToPayDesc(logUpdate *channeldb.LogUpdate,
 	localUpdateLog *updateLog, commitHeight uint64) (*paymentDescriptor,
 	error) {
 
@@ -1746,7 +1746,7 @@ func (lc *LightningChannel) remoteLogUpdateToPayDesc(logUpdate *channeldb.LogUpd
 // Once the connection has been established, we'll prepare our in memory state
 // to re-sync states with the remote party, and also verify/extend new proposed
 // commitment states.
-func (lc *LightningChannel) restoreCommitState(
+func (lc *AetherChannel) restoreCommitState(
 	localCommitState, remoteCommitState *channeldb.ChannelCommitment) error {
 
 	// In order to reconstruct the pkScripts on each of the pending HTLC
@@ -1867,7 +1867,7 @@ func (lc *LightningChannel) restoreCommitState(
 // view of the channel and insert corresponding log entries (both local and
 // remote) for each HTLC read from disk. This method is required to sync the
 // in-memory state of the state machine with that read from persistent storage.
-func (lc *LightningChannel) restoreStateLogs(
+func (lc *AetherChannel) restoreStateLogs(
 	localCommitment, remoteCommitment, pendingRemoteCommit *commitment,
 	pendingRemoteCommitDiff *channeldb.CommitDiff,
 	pendingRemoteKeys *CommitmentKeyRing,
@@ -2023,7 +2023,7 @@ func (lc *LightningChannel) restoreStateLogs(
 
 // restorePendingRemoteUpdates restores the acked remote log updates that we
 // haven't yet signed for.
-func (lc *LightningChannel) restorePendingRemoteUpdates(
+func (lc *AetherChannel) restorePendingRemoteUpdates(
 	unsignedAckedUpdates []channeldb.LogUpdate,
 	localCommitmentHeight uint64,
 	pendingRemoteCommit *commitment) error {
@@ -2104,7 +2104,7 @@ func (lc *LightningChannel) restorePendingRemoteUpdates(
 
 // restorePeerLocalUpdates restores the acked local log updates the peer still
 // needs to sign for.
-func (lc *LightningChannel) restorePeerLocalUpdates(updates []channeldb.LogUpdate,
+func (lc *AetherChannel) restorePeerLocalUpdates(updates []channeldb.LogUpdate,
 	remoteCommitmentHeight uint64) error {
 
 	lc.log.Debugf("Restoring %v local updates that the peer should sign",
@@ -2138,7 +2138,7 @@ func (lc *LightningChannel) restorePeerLocalUpdates(updates []channeldb.LogUpdat
 
 // restorePendingLocalUpdates restores the local log updates leading up to the
 // given pending remote commitment.
-func (lc *LightningChannel) restorePendingLocalUpdates(
+func (lc *AetherChannel) restorePendingLocalUpdates(
 	pendingRemoteCommitDiff *channeldb.CommitDiff,
 	pendingRemoteKeys *CommitmentKeyRing) error {
 
@@ -3087,9 +3087,9 @@ func (v *HtlcView) AuxTheirUpdates() []AuxHtlcDescriptor {
 	return fn.Map(v.Updates.Remote, newAuxHtlcDescriptor)
 }
 
-// FetchLatestAuxHTLCView returns the latest HTLC view of the lightning channel
+// FetchLatestAuxHTLCView returns the latest HTLC view of the aether channel
 // as a safe copy that can be used outside the wallet code in concurrent access.
-func (lc *LightningChannel) FetchLatestAuxHTLCView() AuxHtlcView {
+func (lc *AetherChannel) FetchLatestAuxHTLCView() AuxHtlcView {
 	// This read lock is important, because we access both the local and
 	// remote log indexes as well as the underlying payment descriptors of
 	// the HTLCs when creating the view.
@@ -3116,7 +3116,7 @@ func (lc *LightningChannel) FetchLatestAuxHTLCView() AuxHtlcView {
 // fetchHTLCView returns all the candidate HTLC updates which should be
 // considered for inclusion within a commitment based on the passed HTLC log
 // indexes.
-func (lc *LightningChannel) fetchHTLCView(theirLogIndex,
+func (lc *AetherChannel) fetchHTLCView(theirLogIndex,
 	ourLogIndex uint64) *HtlcView {
 
 	var ourHTLCs []*paymentDescriptor
@@ -3160,7 +3160,7 @@ func (lc *LightningChannel) fetchHTLCView(theirLogIndex,
 // The sigHashDefault flag is the sighash mode of the commitment being built:
 // the one we decided on for a commitment we sign, the one the remote party
 // stated for a commitment we verify.
-func (lc *LightningChannel) fetchCommitmentView(
+func (lc *AetherChannel) fetchCommitmentView(
 	whoseCommitChain lntypes.ChannelParty,
 	ourLogIndex, ourHtlcIndex, theirLogIndex, theirHtlcIndex uint64,
 	keyRing *CommitmentKeyRing,
@@ -3318,7 +3318,7 @@ func fundingTxIn(chanState *chanstate.OpenChannel) wire.TxIn {
 // 1. The new htlcView reflecting the current channel state.
 // 2. A Dual of the updates which have not yet been committed in
 // 'whoseCommitChain's commitment chain.
-func (lc *LightningChannel) evaluateHTLCView(view *HtlcView,
+func (lc *AetherChannel) evaluateHTLCView(view *HtlcView,
 	whoseCommitChain lntypes.ChannelParty, nextHeight uint64) (*HtlcView,
 	lntypes.Dual[[]*paymentDescriptor], lntypes.Dual[int64], error) {
 
@@ -3514,7 +3514,7 @@ func (lc *LightningChannel) evaluateHTLCView(view *HtlcView,
 
 // fetchParent is a helper that looks up update log parent entries in the
 // appropriate log.
-func (lc *LightningChannel) fetchParent(entry *paymentDescriptor,
+func (lc *AetherChannel) fetchParent(entry *paymentDescriptor,
 	whoseCommitChain, whoseUpdateLog lntypes.ChannelParty,
 ) (*paymentDescriptor, error) {
 
@@ -3535,7 +3535,7 @@ func (lc *LightningChannel) fetchParent(entry *paymentDescriptor,
 
 	switch {
 	// We check if the parent entry is not found at this point.
-	// This could happen for old versions of lnd, and we return an
+	// This could happen for old versions of ant, and we return an
 	// error to gracefully shut down the state machine if such an
 	// entry is still in the logs.
 	case addEntry == nil:
@@ -3614,7 +3614,7 @@ func balanceAboveReserve(party lntypes.ChannelParty, delta int64,
 // evaluateNoOpHtlc applies the balance delta based on whether the NoOp HTLC is
 // considered effective. This depends on whether the receiver is already above
 // the channel reserve.
-func (lc *LightningChannel) evaluateNoOpHtlc(entry *paymentDescriptor,
+func (lc *AetherChannel) evaluateNoOpHtlc(entry *paymentDescriptor,
 	party lntypes.ChannelParty, balanceDeltas *lntypes.Dual[int64]) {
 
 	channel := lc.channelState
@@ -3877,7 +3877,7 @@ func genRemoteHtlcSigJobs(keyRing *CommitmentKeyRing,
 // information necessary for retransmission. That includes the sighash mode of
 // the commitment, which is stated on the commitment_signed and so travels
 // with every retransmission of it.
-func (lc *LightningChannel) createCommitDiff(newCommit *commitment,
+func (lc *AetherChannel) createCommitDiff(newCommit *commitment,
 	commitSig lnwire.Sig, htlcSigs []lnwire.Sig,
 	auxSigs []fn.Option[tlv.Blob],
 	sigHashDefault bool) (*channeldb.CommitDiff, error) {
@@ -4042,7 +4042,7 @@ func (lc *LightningChannel) createCommitDiff(newCommit *commitment,
 
 // getUnsignedAckedUpdates returns all remote log updates that we haven't
 // signed for yet ourselves.
-func (lc *LightningChannel) getUnsignedAckedUpdates(
+func (lc *AetherChannel) getUnsignedAckedUpdates(
 	lastLocalCommitted uint64) []channeldb.LogUpdate {
 
 	// Fetch the last remote update that we have signed for.
@@ -4156,7 +4156,7 @@ func (b BufferType) String() string {
 // and verifies that it does not become negative. This function returns the new
 // balance, the exact buffer amount (excluding the commitment fee) and the
 // commitment fee.
-func (lc *LightningChannel) applyCommitFee(
+func (lc *AetherChannel) applyCommitFee(
 	balance lnwire.MilliSatoshi, commitWeight lntypes.WeightUnit,
 	feePerKw chainfee.SatPerKWeight,
 	buffer BufferType) (lnwire.MilliSatoshi, lnwire.MilliSatoshi,
@@ -4221,7 +4221,7 @@ func (lc *LightningChannel) applyCommitFee(
 // predict[Our|Their]Add should parameters should be set to a valid
 // paymentDescriptor if we are validating in the state when adding a new HTLC,
 // or nil otherwise.
-func (lc *LightningChannel) validateCommitmentSanity(theirLogCounter,
+func (lc *AetherChannel) validateCommitmentSanity(theirLogCounter,
 	ourLogCounter uint64, whoseCommitChain lntypes.ChannelParty,
 	buffer BufferType, predictOurAdd, predictTheirAdd *paymentDescriptor,
 	sigHashDefault bool) error {
@@ -4292,7 +4292,7 @@ func (lc *LightningChannel) validateCommitmentSanity(theirLogCounter,
 	} else {
 		// No FeeBuffer is enforced when we are not the initiator of
 		// the channel. We cannot do this, because if our peer does not
-		// enforce the FeeBuffer (older LND software) the peer might
+		// enforce the FeeBuffer (older ANT software) the peer might
 		// bring his balance below the FeeBuffer making the channel
 		// stuck because locally we will never put another outgoing HTLC
 		// on the channel state. The FeeBuffer should ONLY be enforced
@@ -4463,7 +4463,7 @@ type NewCommitState struct {
 // for the remote party's commitment are also returned.
 //
 //nolint:funlen
-func (lc *LightningChannel) SignNextCommitment(
+func (lc *AetherChannel) SignNextCommitment(
 	ctx context.Context) (*NewCommitState, error) {
 
 	lc.Lock()
@@ -4725,7 +4725,7 @@ func (lc *LightningChannel) SignNextCommitment(
 // each time. After we receive the channel reestablish message, we learn the
 // nonce we need to use for the remote party. As a result, we need to generate
 // the partial signature again with the new nonce.
-func (lc *LightningChannel) resignMusigCommit(
+func (lc *AetherChannel) resignMusigCommit(
 	commitTx *wire.MsgTx) (lnwire.OptPartialSigWithNonceTLV, error) {
 
 	remoteSession := lc.musigSessions.RemoteSession
@@ -4763,7 +4763,7 @@ func (lc *LightningChannel) resignMusigCommit(
 // map has been updated by deleting the closed circuits.
 //
 //nolint:funlen
-func (lc *LightningChannel) ProcessChanSyncMsg(ctx context.Context,
+func (lc *AetherChannel) ProcessChanSyncMsg(ctx context.Context,
 	msg *lnwire.ChannelReestablish) ([]lnwire.Message, []models.CircuitKey,
 	[]models.CircuitKey, error) {
 
@@ -5169,7 +5169,7 @@ func (lc *LightningChannel) ProcessChanSyncMsg(ctx context.Context,
 //
 // The sigHashDefault flag is the sighash mode of the commitment the view is
 // evaluated for, which decides which of its HTLCs are dust.
-func (lc *LightningChannel) computeView(view *HtlcView,
+func (lc *AetherChannel) computeView(view *HtlcView,
 	whoseCommitChain lntypes.ChannelParty, updateState bool,
 	dryRunFee fn.Option[chainfee.SatPerKWeight],
 	sigHashDefault bool) (lnwire.MilliSatoshi, lnwire.MilliSatoshi,
@@ -5311,8 +5311,8 @@ func (lc *LightningChannel) computeView(view *HtlcView,
 }
 
 // recordSettlement updates the lifetime payment flow values in persistent state
-// of the LightningChannel, adding amt to the total received by the redeemer.
-func (lc *LightningChannel) recordSettlement(
+// of the AetherChannel, adding amt to the total received by the redeemer.
+func (lc *AetherChannel) recordSettlement(
 	redeemer lntypes.ChannelParty, amt lnwire.MilliSatoshi) {
 
 	if redeemer == lntypes.Local {
@@ -5757,7 +5757,7 @@ var _ error = (*InvalidCommitSigError)(nil)
 // state.
 //
 //nolint:funlen
-func (lc *LightningChannel) ReceiveNewCommitment(commitSigs *CommitSigs) error {
+func (lc *AetherChannel) ReceiveNewCommitment(commitSigs *CommitSigs) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -6058,7 +6058,7 @@ func (lc *LightningChannel) ReceiveNewCommitment(commitSigs *CommitSigs) error {
 // the rpcserver), and the ReceiveNewCommitment & RevokeCurrentCommitment calls
 // are not atomic, even though link processing ensures no updates can happen in
 // between.
-func (lc *LightningChannel) IsChannelClean() bool {
+func (lc *AetherChannel) IsChannelClean() bool {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -6098,7 +6098,7 @@ func (lc *LightningChannel) IsChannelClean() bool {
 // out a commitment signature because there are outstanding local updates and/or
 // updates in the local commit tx that aren't reflected in the remote commit tx
 // yet.
-func (lc *LightningChannel) OweCommitment() bool {
+func (lc *AetherChannel) OweCommitment() bool {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -6109,7 +6109,7 @@ func (lc *LightningChannel) OweCommitment() bool {
 // a commitment signature because there are outstanding remote updates and/or
 // updates in the remote commit tx that aren't reflected in the local commit tx
 // yet.
-func (lc *LightningChannel) NeedCommitment() bool {
+func (lc *AetherChannel) NeedCommitment() bool {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -6118,7 +6118,7 @@ func (lc *LightningChannel) NeedCommitment() bool {
 
 // oweCommitment is the internal version of OweCommitment. This function expects
 // to be executed with a lock held.
-func (lc *LightningChannel) oweCommitment(issuer lntypes.ChannelParty) bool {
+func (lc *AetherChannel) oweCommitment(issuer lntypes.ChannelParty) bool {
 	var (
 		remoteUpdatesPending, localUpdatesPending bool
 
@@ -6171,7 +6171,7 @@ func (lc *LightningChannel) oweCommitment(issuer lntypes.ChannelParty) bool {
 
 // NumPendingUpdates returns the number of updates originated by whoseUpdates
 // that have not been committed to the *tip* of whoseCommit's commitment chain.
-func (lc *LightningChannel) NumPendingUpdates(whoseUpdates lntypes.ChannelParty,
+func (lc *AetherChannel) NumPendingUpdates(whoseUpdates lntypes.ChannelParty,
 	whoseCommit lntypes.ChannelParty) uint64 {
 
 	lc.RLock()
@@ -6191,7 +6191,7 @@ func (lc *LightningChannel) NumPendingUpdates(whoseUpdates lntypes.ChannelParty,
 // method also returns the set of HTLC's currently active within the commitment
 // transaction and the htlcs the were resolved. This return value allows callers
 // to act once an HTLC has been locked into our commitment transaction.
-func (lc *LightningChannel) RevokeCurrentCommitment() (*lnwire.RevokeAndAck,
+func (lc *AetherChannel) RevokeCurrentCommitment() (*lnwire.RevokeAndAck,
 	[]channeldb.HTLC, map[uint64]bool, error) {
 
 	lc.Lock()
@@ -6299,7 +6299,7 @@ func extractRevokeAndAckNonce(revMsg *lnwire.RevokeAndAck,
 //     that was revoked.
 //  2. The set of HTLCs present on the current valid commitment transaction
 //     for the remote party.
-func (lc *LightningChannel) ReceiveRevocation(revMsg *lnwire.RevokeAndAck) (
+func (lc *AetherChannel) ReceiveRevocation(revMsg *lnwire.RevokeAndAck) (
 	*channeldb.FwdPkg, []channeldb.HTLC, error) {
 
 	lc.Lock()
@@ -6540,21 +6540,21 @@ func (lc *LightningChannel) ReceiveRevocation(revMsg *lnwire.RevokeAndAck) (
 
 // LoadFwdPkgs loads any pending log updates from disk and returns the payment
 // descriptors to be processed by the link.
-func (lc *LightningChannel) LoadFwdPkgs() ([]*channeldb.FwdPkg, error) {
+func (lc *AetherChannel) LoadFwdPkgs() ([]*channeldb.FwdPkg, error) {
 	return lc.channelState.LoadFwdPkgs()
 }
 
 // AckAddHtlcs sets a bit in the FwdFilter of a forwarding package belonging to
 // this channel, that corresponds to the given AddRef. This method also succeeds
 // if no forwarding package is found.
-func (lc *LightningChannel) AckAddHtlcs(addRef channeldb.AddRef) error {
+func (lc *AetherChannel) AckAddHtlcs(addRef channeldb.AddRef) error {
 	return lc.channelState.AckAddHtlcs(addRef)
 }
 
 // AckSettleFails sets a bit in the SettleFailFilter of a forwarding package
 // belonging to this channel, that corresponds to the given SettleFailRef. This
 // method also succeeds if no forwarding package is found.
-func (lc *LightningChannel) AckSettleFails(
+func (lc *AetherChannel) AckSettleFails(
 	settleFailRefs ...channeldb.SettleFailRef) error {
 
 	return lc.channelState.AckSettleFails(settleFailRefs...)
@@ -6562,14 +6562,14 @@ func (lc *LightningChannel) AckSettleFails(
 
 // SetFwdFilter writes the forwarding decision for a given remote commitment
 // height.
-func (lc *LightningChannel) SetFwdFilter(height uint64,
+func (lc *AetherChannel) SetFwdFilter(height uint64,
 	fwdFilter *channeldb.PkgFilter) error {
 
 	return lc.channelState.SetFwdFilter(height, fwdFilter)
 }
 
 // RemoveFwdPkgs permanently deletes the forwarding package at the given heights.
-func (lc *LightningChannel) RemoveFwdPkgs(heights ...uint64) error {
+func (lc *AetherChannel) RemoveFwdPkgs(heights ...uint64) error {
 	return lc.channelState.RemoveFwdPkgs(heights...)
 }
 
@@ -6577,7 +6577,7 @@ func (lc *LightningChannel) RemoveFwdPkgs(heights ...uint64) error {
 // height. The pubkey returned by this function is required by the remote party
 // along with their revocation base to extend our commitment chain with a
 // new commitment.
-func (lc *LightningChannel) NextRevocationKey() (*btcec.PublicKey, error) {
+func (lc *AetherChannel) NextRevocationKey() (*btcec.PublicKey, error) {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -6594,7 +6594,7 @@ func (lc *LightningChannel) NextRevocationKey() (*btcec.PublicKey, error) {
 // revocation to be used when creating a new commitment state for the remote
 // party. This function MUST be called before the channel can accept or propose
 // any new states.
-func (lc *LightningChannel) InitNextRevocation(revKey btcec.PublicKey) error {
+func (lc *AetherChannel) InitNextRevocation(revKey btcec.PublicKey) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -6609,7 +6609,7 @@ func (lc *LightningChannel) InitNextRevocation(revKey btcec.PublicKey) error {
 // committed circuit for this HTLC. This value should never be nil.
 //
 // NOTE: It is okay for sourceRef to be nil when unit testing the wallet.
-func (lc *LightningChannel) AddHTLC(htlc *lnwire.UpdateAddHTLC,
+func (lc *AetherChannel) AddHTLC(htlc *lnwire.UpdateAddHTLC,
 	openKey *models.CircuitKey) (uint64, error) {
 
 	return lc.addHTLC(htlc, openKey, FeeBuffer)
@@ -6624,7 +6624,7 @@ func (lc *LightningChannel) AddHTLC(htlc *lnwire.UpdateAddHTLC,
 // committed circuit for this HTLC. This value should never be nil.
 //
 // NOTE: It is okay for sourceRef to be nil when unit testing the wallet.
-func (lc *LightningChannel) addHTLC(htlc *lnwire.UpdateAddHTLC,
+func (lc *AetherChannel) addHTLC(htlc *lnwire.UpdateAddHTLC,
 	openKey *models.CircuitKey, buffer BufferType) (uint64, error) {
 
 	lc.Lock()
@@ -6691,7 +6691,7 @@ func (lc *LightningChannel) addHTLC(htlc *lnwire.UpdateAddHTLC,
 // commitment tx.
 //
 // NOTE: This over-estimates the dust exposure.
-func (lc *LightningChannel) GetDustSum(whoseCommit lntypes.ChannelParty,
+func (lc *AetherChannel) GetDustSum(whoseCommit lntypes.ChannelParty,
 	dryRunFee fn.Option[chainfee.SatPerKWeight]) lnwire.MilliSatoshi {
 
 	lc.RLock()
@@ -6763,7 +6763,7 @@ func (lc *LightningChannel) GetDustSum(whoseCommit lntypes.ChannelParty,
 // a potential commitment state with one more outgoing htlc. If a zero htlc
 // amount is provided, we'll attempt to add the smallest possible htlc to the
 // channel (either the minimum htlc, or 1 sat).
-func (lc *LightningChannel) MayAddOutgoingHtlc(amt lnwire.MilliSatoshi) error {
+func (lc *AetherChannel) MayAddOutgoingHtlc(amt lnwire.MilliSatoshi) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -6807,7 +6807,7 @@ func (lc *LightningChannel) MayAddOutgoingHtlc(amt lnwire.MilliSatoshi) error {
 
 // htlcAddDescriptor returns a payment descriptor for the htlc and open key
 // provided to add to our local update log.
-func (lc *LightningChannel) htlcAddDescriptor(htlc *lnwire.UpdateAddHTLC,
+func (lc *AetherChannel) htlcAddDescriptor(htlc *lnwire.UpdateAddHTLC,
 	openKey *models.CircuitKey) *paymentDescriptor {
 
 	customRecords := htlc.CustomRecords.Copy()
@@ -6832,7 +6832,7 @@ func (lc *LightningChannel) htlcAddDescriptor(htlc *lnwire.UpdateAddHTLC,
 
 // validateAddHtlc validates the addition of an outgoing htlc to our local and
 // remote commitments.
-func (lc *LightningChannel) validateAddHtlc(pd *paymentDescriptor,
+func (lc *AetherChannel) validateAddHtlc(pd *paymentDescriptor,
 	buffer BufferType) error {
 
 	// Make sure adding this HTLC won't violate any of the constraints we
@@ -6869,7 +6869,7 @@ func (lc *LightningChannel) validateAddHtlc(pd *paymentDescriptor,
 // ReceiveHTLC adds an HTLC to the state machine's remote update log. This
 // method should be called in response to receiving a new HTLC from the remote
 // party.
-func (lc *LightningChannel) ReceiveHTLC(htlc *lnwire.UpdateAddHTLC) (uint64,
+func (lc *AetherChannel) ReceiveHTLC(htlc *lnwire.UpdateAddHTLC) (uint64,
 	error) {
 
 	lc.Lock()
@@ -6905,7 +6905,7 @@ func (lc *LightningChannel) ReceiveHTLC(htlc *lnwire.UpdateAddHTLC) (uint64,
 	// commitment sanity.
 	// We do not enforce the FeeBuffer here because one of the reasons it
 	// was introduced is to protect against asynchronous sending of htlcs so
-	// we use it here. The current lightning protocol does not allow to
+	// we use it here. The current aether protocol does not allow to
 	// reject ADDs already sent by the peer.
 	err := lc.validateCommitmentSanity(
 		lc.updateLogs.Remote.logIndex, localACKedIndex, lntypes.Local,
@@ -6944,7 +6944,7 @@ func (lc *LightningChannel) ReceiveHTLC(htlc *lnwire.UpdateAddHTLC) (uint64,
 //
 // NOTE: It is okay for sourceRef, destRef, and closeKey to be nil when unit
 // testing the wallet.
-func (lc *LightningChannel) SettleHTLC(preimage [32]byte,
+func (lc *AetherChannel) SettleHTLC(preimage [32]byte,
 	htlcIndex uint64, sourceRef *channeldb.AddRef,
 	destRef *channeldb.SettleFailRef, closeKey *models.CircuitKey) error {
 
@@ -6993,7 +6993,7 @@ func (lc *LightningChannel) SettleHTLC(preimage [32]byte,
 // index into the local log. If the specified index doesn't exist within the
 // log, and error is returned. Similarly if the preimage is invalid w.r.t to
 // the referenced of then a distinct error is returned.
-func (lc *LightningChannel) ReceiveHTLCSettle(preimage [32]byte, htlcIndex uint64) error {
+func (lc *AetherChannel) ReceiveHTLCSettle(preimage [32]byte, htlcIndex uint64) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -7057,7 +7057,7 @@ func (lc *LightningChannel) ReceiveHTLCSettle(preimage [32]byte, htlcIndex uint6
 //
 // NOTE: It is okay for sourceRef, destRef, and closeKey to be nil when unit
 // testing the wallet.
-func (lc *LightningChannel) FailHTLC(htlcIndex uint64, reason []byte,
+func (lc *AetherChannel) FailHTLC(htlcIndex uint64, reason []byte,
 	sourceRef *channeldb.AddRef, destRef *channeldb.SettleFailRef,
 	closeKey *models.CircuitKey) error {
 
@@ -7108,7 +7108,7 @@ func (lc *LightningChannel) FailHTLC(htlcIndex uint64, reason []byte,
 // empty.
 //
 // NOTE: It is okay for sourceRef to be nil when unit testing the wallet.
-func (lc *LightningChannel) MalformedFailHTLC(htlcIndex uint64,
+func (lc *AetherChannel) MalformedFailHTLC(htlcIndex uint64,
 	failCode lnwire.FailCode, shaOnionBlob [sha256.Size]byte,
 	sourceRef *channeldb.AddRef) error {
 
@@ -7152,7 +7152,7 @@ func (lc *LightningChannel) MalformedFailHTLC(htlcIndex uint64,
 // inserting an entry which will remove the target log entry within the next
 // commitment update. This method should be called in response to the upstream
 // party cancelling an outgoing HTLC.
-func (lc *LightningChannel) ReceiveFailHTLC(htlcIndex uint64, reason []byte,
+func (lc *AetherChannel) ReceiveFailHTLC(htlcIndex uint64, reason []byte,
 ) error {
 
 	lc.Lock()
@@ -7192,39 +7192,39 @@ func (lc *LightningChannel) ReceiveFailHTLC(htlcIndex uint64, reason []byte,
 // ChannelPoint returns the outpoint of the original funding transaction which
 // created this active channel. This outpoint is used throughout various
 // subsystems to uniquely identify an open channel.
-func (lc *LightningChannel) ChannelPoint() wire.OutPoint {
+func (lc *AetherChannel) ChannelPoint() wire.OutPoint {
 	return lc.channelState.FundingOutpoint
 }
 
 // ChannelState returns a copy of the internal chanstate.OpenChannel state
 // struct. Modifications to the returned struct will not be reflected within
-// the LightningChannel.
-func (lc *LightningChannel) ChannelState() *chanstate.OpenChannel {
+// the AetherChannel.
+func (lc *AetherChannel) ChannelState() *chanstate.OpenChannel {
 	return lc.channelState.Copy()
 }
 
-// ChannelID returns the ChannelID of this LightningChannel. This is the same
+// ChannelID returns the ChannelID of this AetherChannel. This is the same
 // ChannelID that is used in update messages for this channel.
-func (lc *LightningChannel) ChannelID() lnwire.ChannelID {
+func (lc *AetherChannel) ChannelID() lnwire.ChannelID {
 	return lnwire.NewChanIDFromOutPoint(lc.ChannelPoint())
 }
 
 // ShortChanID returns the short channel ID for the channel. The short channel
 // ID encodes the exact location in the main chain that the original
 // funding output can be found.
-func (lc *LightningChannel) ShortChanID() lnwire.ShortChannelID {
+func (lc *AetherChannel) ShortChanID() lnwire.ShortChannelID {
 	return lc.channelState.ShortChanID()
 }
 
 // LocalUpfrontShutdownScript returns the local upfront shutdown script for the
 // channel. If it was not set, an empty byte array is returned.
-func (lc *LightningChannel) LocalUpfrontShutdownScript() lnwire.DeliveryAddress {
+func (lc *AetherChannel) LocalUpfrontShutdownScript() lnwire.DeliveryAddress {
 	return lc.channelState.LocalShutdownScript
 }
 
 // RemoteUpfrontShutdownScript returns the remote upfront shutdown script for the
 // channel. If it was not set, an empty byte array is returned.
-func (lc *LightningChannel) RemoteUpfrontShutdownScript() lnwire.DeliveryAddress {
+func (lc *AetherChannel) RemoteUpfrontShutdownScript() lnwire.DeliveryAddress {
 	return lc.channelState.RemoteShutdownScript
 }
 
@@ -7233,7 +7233,7 @@ func (lc *LightningChannel) RemoteUpfrontShutdownScript() lnwire.DeliveryAddress
 //
 // An error is returned if the channel is pending, or is an unconfirmed zero
 // conf channel.
-func (lc *LightningChannel) AbsoluteThawHeight() (uint32, error) {
+func (lc *AetherChannel) AbsoluteThawHeight() (uint32, error) {
 	return lc.channelState.AbsoluteThawHeight()
 }
 
@@ -7410,7 +7410,7 @@ func GetSignedCommitTx(inputs SignedCommitTxInputs,
 
 // getSignedCommitTx method takes the latest commitment transaction and
 // populates it with witness data.
-func (lc *LightningChannel) getSignedCommitTx() (*wire.MsgTx, error) {
+func (lc *AetherChannel) getSignedCommitTx() (*wire.MsgTx, error) {
 	// Fetch the current commitment transaction, along with their signature
 	// for the transaction.
 	localCommit := lc.channelState.LocalCommitment
@@ -8810,7 +8810,7 @@ func WithSkipContractResolutions() ForceCloseOpt {
 // outputs within the commitment transaction.
 //
 // TODO(roasbeef): all methods need to abort if in dispute state
-func (lc *LightningChannel) ForceClose(opts ...ForceCloseOpt) (
+func (lc *AetherChannel) ForceClose(opts ...ForceCloseOpt) (
 	*LocalForceCloseSummary, error) {
 
 	lc.Lock()
@@ -9177,7 +9177,7 @@ func WithCustomPayer(payer lntypes.ChannelParty) ChanCloseOpt {
 // the "closing" state, which indicates that all incoming/outgoing HTLC
 // requests should be rejected. A signature for the closing transaction is
 // returned.
-func (lc *LightningChannel) CreateCloseProposal(proposedFee btcutil.Amount,
+func (lc *AetherChannel) CreateCloseProposal(proposedFee btcutil.Amount,
 	localDeliveryScript []byte, remoteDeliveryScript []byte,
 	closeOpts ...ChanCloseOpt) (input.Signature, *wire.MsgTx,
 	btcutil.Amount, error) {
@@ -9289,13 +9289,13 @@ func (lc *LightningChannel) CreateCloseProposal(proposedFee btcutil.Amount,
 }
 
 // CompleteCooperativeClose completes the cooperative closure of the target
-// active lightning channel. A fully signed closure transaction as well as the
+// active aether channel. A fully signed closure transaction as well as the
 // signature itself are returned. Additionally, we also return our final
 // settled balance, which reflects any fees we may have paid.
 //
 // NOTE: The passed local and remote sigs are expected to be fully complete
 // signatures including the proper sighash byte.
-func (lc *LightningChannel) CompleteCooperativeClose(
+func (lc *AetherChannel) CompleteCooperativeClose(
 	localSig, remoteSig input.Signature,
 	localDeliveryScript, remoteDeliveryScript []byte,
 	proposedFee btcutil.Amount,
@@ -9469,7 +9469,7 @@ type AnchorResolutions struct {
 // only blindly anchor all of these txes down. The caller needs to check the
 // returned values against nil to decide whether there exists an anchor
 // resolution for local/remote/pending remote commitment txes.
-func (lc *LightningChannel) NewAnchorResolutions() (*AnchorResolutions,
+func (lc *AetherChannel) NewAnchorResolutions() (*AnchorResolutions,
 	error) {
 
 	lc.Lock()
@@ -9677,7 +9677,7 @@ func NewAnchorResolution(chanState *chanstate.OpenChannel,
 // from the channel reserve and moreover the FeeBuffer when we are the
 // initiator of the channel. This method is useful when deciding if a given
 // channel can accept an HTLC in the multi-hop forwarding scenario.
-func (lc *LightningChannel) AvailableBalance() lnwire.MilliSatoshi {
+func (lc *AetherChannel) AvailableBalance() lnwire.MilliSatoshi {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -9689,7 +9689,7 @@ func (lc *LightningChannel) AvailableBalance() lnwire.MilliSatoshi {
 // This method is provided so methods that already hold the lock can access
 // this method. Additionally, the total weight of the next to be created
 // commitment is returned for accounting purposes.
-func (lc *LightningChannel) availableBalance(
+func (lc *AetherChannel) availableBalance(
 	buffer BufferType) (lnwire.MilliSatoshi, lntypes.WeightUnit) {
 
 	// We'll grab the current set of log updates that the remote has
@@ -9729,7 +9729,7 @@ func (lc *LightningChannel) availableBalance(
 // commitment, increasing the commitment fee we must pay as an initiator,
 // eating into our balance. It will make sure we won't violate the channel
 // reserve constraints for this amount.
-func (lc *LightningChannel) availableCommitmentBalance(view *HtlcView,
+func (lc *AetherChannel) availableCommitmentBalance(view *HtlcView,
 	whoseCommitChain lntypes.ChannelParty, buffer BufferType) (
 	lnwire.MilliSatoshi, lntypes.WeightUnit) {
 
@@ -9871,7 +9871,7 @@ func (lc *LightningChannel) availableCommitmentBalance(view *HtlcView,
 
 // StateSnapshot returns a snapshot of the current fully committed state within
 // the channel.
-func (lc *LightningChannel) StateSnapshot() *channeldb.ChannelSnapshot {
+func (lc *AetherChannel) StateSnapshot() *channeldb.ChannelSnapshot {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -9893,7 +9893,7 @@ func validateFeeRateFloor(feePerKw chainfee.SatPerKWeight) error {
 // validateFeeRate ensures that the passed fee meets the commitment fee floor
 // and that applying it to a new commitment does not make the initiator dip
 // below their reserve.
-func (lc *LightningChannel) validateFeeRate(feePerKw chainfee.SatPerKWeight) error {
+func (lc *AetherChannel) validateFeeRate(feePerKw chainfee.SatPerKWeight) error {
 	if err := validateFeeRateFloor(feePerKw); err != nil {
 		return err
 	}
@@ -9939,7 +9939,7 @@ func (lc *LightningChannel) validateFeeRate(feePerKw chainfee.SatPerKWeight) err
 // UpdateFee initiates a fee update for this channel. Must only be called by
 // the channel initiator, and must be called before sending update_fee to
 // the remote.
-func (lc *LightningChannel) UpdateFee(feePerKw chainfee.SatPerKWeight) error {
+func (lc *AetherChannel) UpdateFee(feePerKw chainfee.SatPerKWeight) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -9968,8 +9968,8 @@ func (lc *LightningChannel) UpdateFee(feePerKw chainfee.SatPerKWeight) error {
 
 // CommitFeeTotalAt applies a proposed feerate to the channel and returns the
 // commitment fee with this new feerate. It does not modify the underlying
-// LightningChannel.
-func (lc *LightningChannel) CommitFeeTotalAt(
+// AetherChannel.
+func (lc *AetherChannel) CommitFeeTotalAt(
 	feePerKw chainfee.SatPerKWeight) (btcutil.Amount, btcutil.Amount,
 	error) {
 
@@ -10018,7 +10018,7 @@ func (lc *LightningChannel) CommitFeeTotalAt(
 
 // ReceiveUpdateFee handles an updated fee sent from remote. This method will
 // return an error if called as channel initiator.
-func (lc *LightningChannel) ReceiveUpdateFee(feePerKw chainfee.SatPerKWeight) error {
+func (lc *AetherChannel) ReceiveUpdateFee(feePerKw chainfee.SatPerKWeight) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -10046,7 +10046,7 @@ func (lc *LightningChannel) ReceiveUpdateFee(feePerKw chainfee.SatPerKWeight) er
 }
 
 // generateRevocation generates the revocation message for a given height.
-func (lc *LightningChannel) generateRevocation(height uint64) (*lnwire.RevokeAndAck,
+func (lc *AetherChannel) generateRevocation(height uint64) (*lnwire.RevokeAndAck,
 	error) {
 
 	// Now that we've accept a new state transition, we send the remote
@@ -10379,7 +10379,7 @@ func CreateCooperativeCloseTx(fundingTxIn wire.TxIn,
 // LocalBalanceDust returns true if when creating a co-op close transaction,
 // the balance of the local party will be dust after accounting for any anchor
 // outputs.
-func (lc *LightningChannel) LocalBalanceDust() (bool, btcutil.Amount) {
+func (lc *AetherChannel) LocalBalanceDust() (bool, btcutil.Amount) {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10401,7 +10401,7 @@ func (lc *LightningChannel) LocalBalanceDust() (bool, btcutil.Amount) {
 // RemoteBalanceDust returns true if when creating a co-op close transaction,
 // the balance of the remote party will be dust after accounting for any anchor
 // outputs.
-func (lc *LightningChannel) RemoteBalanceDust() (bool, btcutil.Amount) {
+func (lc *AetherChannel) RemoteBalanceDust() (bool, btcutil.Amount) {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10422,7 +10422,7 @@ func (lc *LightningChannel) RemoteBalanceDust() (bool, btcutil.Amount) {
 
 // CommitBalances returns the local and remote balances in the current
 // commitment state.
-func (lc *LightningChannel) CommitBalances() (btcutil.Amount, btcutil.Amount) {
+func (lc *AetherChannel) CommitBalances() (btcutil.Amount, btcutil.Amount) {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10444,7 +10444,7 @@ func (lc *LightningChannel) CommitBalances() (btcutil.Amount, btcutil.Amount) {
 }
 
 // CommitFee returns the commitment fee for the current commitment state.
-func (lc *LightningChannel) CommitFee() btcutil.Amount {
+func (lc *AetherChannel) CommitFee() btcutil.Amount {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10453,7 +10453,7 @@ func (lc *LightningChannel) CommitFee() btcutil.Amount {
 
 // CalcFee returns the commitment fee to use for the given fee rate
 // (fee-per-kw).
-func (lc *LightningChannel) CalcFee(feeRate chainfee.SatPerKWeight) btcutil.Amount {
+func (lc *AetherChannel) CalcFee(feeRate chainfee.SatPerKWeight) btcutil.Amount {
 	return feeRate.FeeForWeight(CommitWeight(lc.channelState.ChanType))
 }
 
@@ -10469,7 +10469,7 @@ func (lc *LightningChannel) CalcFee(feeRate chainfee.SatPerKWeight) btcutil.Amou
 //
 // NOTE: This should only be used for channels in which the local commitment is
 // the initiator.
-func (lc *LightningChannel) MaxFeeRate(
+func (lc *AetherChannel) MaxFeeRate(
 	maxAllocation float64) (chainfee.SatPerKWeight, float64) {
 
 	lc.RLock()
@@ -10505,7 +10505,7 @@ func (lc *LightningChannel) MaxFeeRate(
 // IdealCommitFeeRate uses the current network fee, the minimum relay fee,
 // maximum fee allocation and anchor channel commitment fee rate to determine
 // the ideal fee to be used for the commitments of the channel.
-func (lc *LightningChannel) IdealCommitFeeRate(netFeeRate, minRelayFeeRate,
+func (lc *AetherChannel) IdealCommitFeeRate(netFeeRate, minRelayFeeRate,
 	maxAnchorCommitFeeRate chainfee.SatPerKWeight,
 	maxFeeAlloc float64) chainfee.SatPerKWeight {
 
@@ -10568,7 +10568,7 @@ func (lc *LightningChannel) IdealCommitFeeRate(netFeeRate, minRelayFeeRate,
 // is returned.
 //
 // TODO(roasbeef): revisit, maybe just make a more general method instead?
-func (lc *LightningChannel) RemoteNextRevocation() fn.Option[btcec.PublicKey] {
+func (lc *AetherChannel) RemoteNextRevocation() fn.Option[btcec.PublicKey] {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10582,7 +10582,7 @@ func (lc *LightningChannel) RemoteNextRevocation() fn.Option[btcec.PublicKey] {
 // IsInitiator returns true if we were the ones that initiated the funding
 // workflow which led to the creation of this channel. Otherwise, it returns
 // false.
-func (lc *LightningChannel) IsInitiator() bool {
+func (lc *AetherChannel) IsInitiator() bool {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10591,7 +10591,7 @@ func (lc *LightningChannel) IsInitiator() bool {
 
 // CommitFeeRate returns the current fee rate of the commitment transaction in
 // units of sat-per-kw.
-func (lc *LightningChannel) CommitFeeRate() chainfee.SatPerKWeight {
+func (lc *AetherChannel) CommitFeeRate() chainfee.SatPerKWeight {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10600,7 +10600,7 @@ func (lc *LightningChannel) CommitFeeRate() chainfee.SatPerKWeight {
 
 // WorstCaseFeeRate returns the higher feerate from either the local commitment
 // or the remote commitment.
-func (lc *LightningChannel) WorstCaseFeeRate() chainfee.SatPerKWeight {
+func (lc *AetherChannel) WorstCaseFeeRate() chainfee.SatPerKWeight {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10616,7 +10616,7 @@ func (lc *LightningChannel) WorstCaseFeeRate() chainfee.SatPerKWeight {
 
 // IsPending returns true if the channel's funding transaction has been fully
 // confirmed, and false otherwise.
-func (lc *LightningChannel) IsPending() bool {
+func (lc *AetherChannel) IsPending() bool {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10624,14 +10624,14 @@ func (lc *LightningChannel) IsPending() bool {
 }
 
 // State provides access to the channel's internal state.
-func (lc *LightningChannel) State() *chanstate.OpenChannel {
+func (lc *AetherChannel) State() *chanstate.OpenChannel {
 	return lc.channelState
 }
 
 // MarkBorked marks the event when the channel as reached an irreconcilable
 // state, such as a channel breach or state desynchronization. Borked channels
 // should never be added to the switch.
-func (lc *LightningChannel) MarkBorked() error {
+func (lc *AetherChannel) MarkBorked() error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -10642,7 +10642,7 @@ func (lc *LightningChannel) MarkBorked() error {
 // been broadcast, either our own or the remote, and we should watch the chain
 // for it to confirm before taking any further action. It takes a boolean which
 // indicates whether we initiated the close.
-func (lc *LightningChannel) MarkCommitmentBroadcasted(tx *wire.MsgTx,
+func (lc *AetherChannel) MarkCommitmentBroadcasted(tx *wire.MsgTx,
 	closer lntypes.ChannelParty) error {
 
 	lc.Lock()
@@ -10655,7 +10655,7 @@ func (lc *LightningChannel) MarkCommitmentBroadcasted(tx *wire.MsgTx,
 // been broadcast, and that we should watch the chain for it to confirm before
 // taking any further action. It takes a locally initiated bool which is true
 // if we initiated the cooperative close.
-func (lc *LightningChannel) MarkCoopBroadcasted(tx *wire.MsgTx,
+func (lc *AetherChannel) MarkCoopBroadcasted(tx *wire.MsgTx,
 	closer lntypes.ChannelParty) error {
 
 	lc.Lock()
@@ -10667,7 +10667,7 @@ func (lc *LightningChannel) MarkCoopBroadcasted(tx *wire.MsgTx,
 // MarkShutdownSent persists the given ShutdownInfo. The existence of the
 // ShutdownInfo represents the fact that the Shutdown message has been sent by
 // us and so should be re-sent on re-establish.
-func (lc *LightningChannel) MarkShutdownSent(
+func (lc *AetherChannel) MarkShutdownSent(
 	info *channeldb.ShutdownInfo) error {
 
 	lc.Lock()
@@ -10679,7 +10679,7 @@ func (lc *LightningChannel) MarkShutdownSent(
 // MarkDataLoss marks sets the channel status to LocalDataLoss and stores the
 // passed commitPoint for use to retrieve funds in case the remote force closes
 // the channel.
-func (lc *LightningChannel) MarkDataLoss(commitPoint *btcec.PublicKey) error {
+func (lc *AetherChannel) MarkDataLoss(commitPoint *btcec.PublicKey) error {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -10688,7 +10688,7 @@ func (lc *LightningChannel) MarkDataLoss(commitPoint *btcec.PublicKey) error {
 
 // ActiveHtlcs returns a slice of HTLC's which are currently active on *both*
 // commitment transactions.
-func (lc *LightningChannel) ActiveHtlcs() []channeldb.HTLC {
+func (lc *AetherChannel) ActiveHtlcs() []channeldb.HTLC {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10696,7 +10696,7 @@ func (lc *LightningChannel) ActiveHtlcs() []channeldb.HTLC {
 }
 
 // LocalChanReserve returns our local ChanReserve requirement for the remote party.
-func (lc *LightningChannel) LocalChanReserve() btcutil.Amount {
+func (lc *AetherChannel) LocalChanReserve() btcutil.Amount {
 	return lc.channelState.LocalChanCfg.ChanReserve
 }
 
@@ -10704,7 +10704,7 @@ func (lc *LightningChannel) LocalChanReserve() btcutil.Amount {
 // this always returns the next index that has been not been allocated, this
 // will first try to examine any pending commitments, before falling back to the
 // last locked-in local commitment.
-func (lc *LightningChannel) NextLocalHtlcIndex() (uint64, error) {
+func (lc *AetherChannel) NextLocalHtlcIndex() (uint64, error) {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10713,7 +10713,7 @@ func (lc *LightningChannel) NextLocalHtlcIndex() (uint64, error) {
 
 // FwdMinHtlc returns the minimum HTLC value required by the remote node, i.e.
 // the minimum value HTLC we can forward on this channel.
-func (lc *LightningChannel) FwdMinHtlc() lnwire.MilliSatoshi {
+func (lc *AetherChannel) FwdMinHtlc() lnwire.MilliSatoshi {
 	return lc.channelState.LocalChanCfg.MinHTLC
 }
 
@@ -10728,7 +10728,7 @@ func (lc *LightningChannel) FwdMinHtlc() lnwire.MilliSatoshi {
 //
 // NOTE: remoteMessageIndex is the height on the tip because this is called
 // before the tail is advanced to the tip during ReceiveRevocation.
-func (lc *LightningChannel) unsignedLocalUpdates(remoteMessageIndex,
+func (lc *AetherChannel) unsignedLocalUpdates(remoteMessageIndex,
 	localMessageIndex uint64) []channeldb.LogUpdate {
 
 	var localPeerUpdates []channeldb.LogUpdate
@@ -10757,7 +10757,7 @@ func (lc *LightningChannel) unsignedLocalUpdates(remoteMessageIndex,
 
 // GenMusigNonces generates the verification nonce to start off a new musig2
 // channel session.
-func (lc *LightningChannel) GenMusigNonces() (*musig2.Nonces, error) {
+func (lc *AetherChannel) GenMusigNonces() (*musig2.Nonces, error) {
 	lc.Lock()
 	defer lc.Unlock()
 
@@ -10778,7 +10778,7 @@ func (lc *LightningChannel) GenMusigNonces() (*musig2.Nonces, error) {
 }
 
 // HasRemoteNonces returns true if the channel has a remote nonce pair.
-func (lc *LightningChannel) HasRemoteNonces() bool {
+func (lc *AetherChannel) HasRemoteNonces() bool {
 	return lc.musigSessions != nil
 }
 
@@ -10786,7 +10786,7 @@ func (lc *LightningChannel) HasRemoteNonces() bool {
 // party. This should be called upon connection re-establishment, after we've
 // generated our own nonces. Once this method returns a nil error, then the
 // channel can be used to sign commitment states.
-func (lc *LightningChannel) InitRemoteMusigNonces(remoteNonce *musig2.Nonces,
+func (lc *AetherChannel) InitRemoteMusigNonces(remoteNonce *musig2.Nonces,
 ) error {
 
 	lc.Lock()
@@ -10829,7 +10829,7 @@ func (lc *LightningChannel) InitRemoteMusigNonces(remoteNonce *musig2.Nonces,
 }
 
 // ChanType returns the channel type.
-func (lc *LightningChannel) ChanType() channeldb.ChannelType {
+func (lc *AetherChannel) ChanType() channeldb.ChannelType {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10837,7 +10837,7 @@ func (lc *LightningChannel) ChanType() channeldb.ChannelType {
 }
 
 // Initiator returns the ChannelParty that originally opened this channel.
-func (lc *LightningChannel) Initiator() lntypes.ChannelParty {
+func (lc *AetherChannel) Initiator() lntypes.ChannelParty {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10845,7 +10845,7 @@ func (lc *LightningChannel) Initiator() lntypes.ChannelParty {
 }
 
 // FundingTxOut returns the funding output of the channel.
-func (lc *LightningChannel) FundingTxOut() *wire.TxOut {
+func (lc *AetherChannel) FundingTxOut() *wire.TxOut {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10853,7 +10853,7 @@ func (lc *LightningChannel) FundingTxOut() *wire.TxOut {
 }
 
 // DeriveHeightHint derives the block height for the channel opening.
-func (lc *LightningChannel) DeriveHeightHint() uint32 {
+func (lc *AetherChannel) DeriveHeightHint() uint32 {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10861,7 +10861,7 @@ func (lc *LightningChannel) DeriveHeightHint() uint32 {
 }
 
 // MultiSigKeys returns the set of multi-sig keys for an channel.
-func (lc *LightningChannel) MultiSigKeys() (keychain.KeyDescriptor,
+func (lc *AetherChannel) MultiSigKeys() (keychain.KeyDescriptor,
 	keychain.KeyDescriptor) {
 
 	lc.RLock()
@@ -10872,7 +10872,7 @@ func (lc *LightningChannel) MultiSigKeys() (keychain.KeyDescriptor,
 }
 
 // LocalCommitmentBlob returns the custom blob of the local commitment.
-func (lc *LightningChannel) LocalCommitmentBlob() fn.Option[tlv.Blob] {
+func (lc *AetherChannel) LocalCommitmentBlob() fn.Option[tlv.Blob] {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10888,7 +10888,7 @@ func (lc *LightningChannel) LocalCommitmentBlob() fn.Option[tlv.Blob] {
 }
 
 // FundingBlob returns the funding custom blob.
-func (lc *LightningChannel) FundingBlob() fn.Option[tlv.Blob] {
+func (lc *AetherChannel) FundingBlob() fn.Option[tlv.Blob] {
 	lc.RLock()
 	defer lc.RUnlock()
 
@@ -10905,7 +10905,7 @@ func (lc *LightningChannel) FundingBlob() fn.Option[tlv.Blob] {
 // value will be returned.
 //
 //nolint:ll
-func (lc *LightningChannel) ZeroConfRealScid() fn.Option[lnwire.ShortChannelID] {
+func (lc *AetherChannel) ZeroConfRealScid() fn.Option[lnwire.ShortChannelID] {
 	if lc.channelState.IsZeroConf() {
 		return fn.Some(lc.channelState.ZeroConfRealScid())
 	}
@@ -10916,7 +10916,7 @@ func (lc *LightningChannel) ZeroConfRealScid() fn.Option[lnwire.ShortChannelID] 
 // entryTypeForHtlc returns the add type that should be used for adding this
 // HTLC to the channel. If the channel has a tapscript root and the HTLC carries
 // the NoOp bit in the custom records then we'll convert this to a NoOp add.
-func (lc *LightningChannel) entryTypeForHtlc(records lnwire.CustomRecords,
+func (lc *AetherChannel) entryTypeForHtlc(records lnwire.CustomRecords,
 	chanType channeldb.ChannelType) updateType {
 
 	noopTLV := uint64(NoOpHtlcTLVEntry.TypeVal())

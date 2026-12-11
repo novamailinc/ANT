@@ -193,7 +193,7 @@ func TestLeaseOutputNoExpiry(t *testing.T) {
 	).Return(time.Unix(123, 0), nil).Once()
 	server := &WalletKit{cfg: &Config{
 		Wallet:              controller,
-		CoinSelectionLocker: &lnwallet.LightningWallet{},
+		CoinSelectionLocker: &lnwallet.AetherWallet{},
 	}}
 
 	// Act with no duration: the flag alone chooses the
@@ -293,8 +293,8 @@ func TestLeaseOutputRejectsUnsupportedOptions(t *testing.T) {
 	// Arrange a concrete wallet with no underlying optional leaser. The
 	// existing resolver must reject it without invoking a wallet method.
 	rpcServer := &WalletKit{cfg: &Config{
-		Wallet:              &lnwallet.LightningWallet{},
-		CoinSelectionLocker: &lnwallet.LightningWallet{},
+		Wallet:              &lnwallet.AetherWallet{},
+		CoinSelectionLocker: &lnwallet.AetherWallet{},
 	}}
 
 	// Act with only the no-expiry flag so a competing duration cannot
@@ -358,7 +358,7 @@ func TestLeaseOutputReturnsEffectiveRenewalDepth(t *testing.T) {
 			controller.On("ListLeasedOutputs").Return(
 				leases, nil,
 			).Once()
-			locker := &lnwallet.LightningWallet{}
+			locker := &lnwallet.AetherWallet{}
 			server := &WalletKit{cfg: &Config{
 				Wallet:              controller,
 				CoinSelectionLocker: locker,
@@ -406,7 +406,7 @@ func TestLeaseOutputIgnoresRenewalDepthReadError(t *testing.T) {
 	).Once()
 	rpcServer := &WalletKit{cfg: &Config{
 		Wallet:              controller,
-		CoinSelectionLocker: &lnwallet.LightningWallet{},
+		CoinSelectionLocker: &lnwallet.AetherWallet{},
 	}}
 
 	// Act through the timed renewal path, which reads the retained policy
@@ -1547,14 +1547,14 @@ func TestSignMessageWithAddrSuccess(t *testing.T) {
 
 	// Arrange: Construct a valid mainnet P2WKH address, message payload,
 	// expected Bitcoin Signed Message digest, deterministic signature
-	// bytes, and a LightningWallet adapter wrapping the compact signer mock
+	// bytes, and a AetherWallet adapter wrapping the compact signer mock
 	// so ResolveWalletCapability must unwrap WalletControllerWrapper.
 	addr, err := address.NewAddressWitnessPubKeyHash(
 		bytes.Repeat([]byte{0x11}, 20), &chaincfg.MainNetParams,
 	)
 	require.NoError(t, err)
 
-	msg := []byte("hello lightning")
+	msg := []byte("hello aether")
 	expDigest, err := doubleHashMessage(msgSignaturePrefix, string(msg))
 	require.NoError(t, err)
 
@@ -1568,7 +1568,7 @@ func TestSignMessageWithAddrSuccess(t *testing.T) {
 		"SignCompactWithAddr", addr, expDigest,
 	).Return(rawSig, nil).Once()
 
-	wrapped := &lnwallet.LightningWallet{
+	wrapped := &lnwallet.AetherWallet{
 		WalletController: signerMock,
 	}
 	server := &WalletKit{
@@ -1682,7 +1682,7 @@ func TestSignMessageWithAddrError(t *testing.T) {
 // wallet's master key. The exported accounts are extended public keys, which
 // carry no creation time of their own, so this timestamp is the only thing that
 // lets an importing watch-only wallet start its rescan at the right height
-// instead of at lnd's default birthday.
+// instead of at ant's default birthday.
 func TestListAccountsBirthday(t *testing.T) {
 	t.Parallel()
 

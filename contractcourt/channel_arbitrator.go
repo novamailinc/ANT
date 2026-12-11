@@ -687,7 +687,7 @@ func (c *ChannelArbitrator) relaunchResolvers(commitSet *CommitSet,
 	}
 	commitHash := contractResolutions.CommitHash
 
-	// In prior versions of lnd, the information needed to supplement the
+	// In prior versions of ant, the information needed to supplement the
 	// resolvers (in most cases, the full amount of the HTLC) was found in
 	// the chain action map, which is now deprecated.  As a result, if the
 	// commitSet is nil (an older node with unresolved HTLCs at time of
@@ -2955,7 +2955,7 @@ func (c *ChannelArbitrator) channelAttendant(bestHeight int32,
 	err := c.progressStateMachineAfterRestart(bestHeight, commitSet)
 	if err != nil {
 		// In case of an error, we return early but we do not shutdown
-		// LND, because there might be other channels that still can be
+		// ANT, because there might be other channels that still can be
 		// resolved and we don't want to interfere with that.
 		// We continue to run the channel attendant in case the channel
 		// closes via other means for example the remote pary force

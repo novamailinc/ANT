@@ -785,7 +785,7 @@ func testUpdateChannelPolicyFeeRateAccuracy(ht *lntest.HarnessTest) {
 	maxHtlc := uint64(500000)
 	defaultMinHtlc := int64(1000)
 
-	// Originally LND did not properly round up fee rates which caused
+	// Originally ANT did not properly round up fee rates which caused
 	// inaccuracy where fee rates were simply rounded down due to the
 	// integer conversion.
 	//

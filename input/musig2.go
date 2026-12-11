@@ -19,7 +19,7 @@ type MuSig2Version uint8
 
 const (
 	// MuSig2Version040 is version 0.4.0 of the MuSig2 BIP draft. This will
-	// use the lnd internal/musig2v040 package.
+	// use the ant internal/musig2v040 package.
 	MuSig2Version040 MuSig2Version = 0
 
 	// MuSig2Version100RC2 is version 1.0.0rc2 of the MuSig2 BIP draft. This

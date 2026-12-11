@@ -77,7 +77,7 @@ func (d *dbConnSet) Open(driver, dsn string) (*sql.DB, error) {
 // server from running out of connections and returning an error: because the
 // per-pool limits add up to at most the shared limit, the pools together never
 // open more connections than that, no matter how many distinct DSNs are in
-// use. With this client-side limit in place, lnd will wait for a connection to
+// use. With this client-side limit in place, ant will wait for a connection to
 // become available. Every pool keeps a limit of at least one connection, so
 // the shared limit is only exceeded if there are more pools than connections.
 // The caller must hold d.mu. Both callers, Open and Close, do. The method only

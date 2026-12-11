@@ -17,9 +17,9 @@ func GetPromInterceptors() ([]grpc.UnaryServerInterceptor, []grpc.StreamServerIn
 	return []grpc.UnaryServerInterceptor{}, []grpc.StreamServerInterceptor{}
 }
 
-// ExportPrometheusMetrics is required for lnd to compile so that Prometheus
+// ExportPrometheusMetrics is required for ant to compile so that Prometheus
 // metric exporting can be hidden behind a build tag.
 func ExportPrometheusMetrics(_ *grpc.Server, _ lncfg.Prometheus) error {
-	return fmt.Errorf("lnd must be built with the monitoring tag to " +
+	return fmt.Errorf("ant must be built with the monitoring tag to " +
 		"enable exporting Prometheus metrics")
 }

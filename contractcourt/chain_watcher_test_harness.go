@@ -29,8 +29,8 @@ type chainWatcherTestHarness struct {
 	t testReporter
 
 	// aliceChannel and bobChannel are the test channels.
-	aliceChannel *lnwallet.LightningChannel
-	bobChannel   *lnwallet.LightningChannel
+	aliceChannel *lnwallet.AetherChannel
+	bobChannel   *lnwallet.AetherChannel
 
 	// chainWatcher is the chain watcher under test.
 	chainWatcher *chainWatcher

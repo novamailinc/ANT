@@ -26,7 +26,7 @@ import (
 // backend.
 //
 // NOTE: this is currently not called from any code path. It is called via tests
-// only for now and will be called from the main lnd binary once the
+// only for now and will be called from the main ant binary once the
 // migration is fully implemented and tested.
 func MigrateGraphToSQL(ctx context.Context, cfg *SQLStoreConfig,
 	kvBackend kvdb.Backend, sqlDB SQLQueries) error {
@@ -554,8 +554,8 @@ func migrateChannelsAndPolicies(ctx context.Context, cfg *SQLStoreConfig,
 		// the channel returned by the KV store matches the expected
 		// chain hash. This is important since in the SQL store, we will
 		// no longer explicitly store the chain hash in the channel
-		// info, but rather rely on the chain hash LND is running with.
-		// So this is our way of ensuring that LND is running on the
+		// info, but rather rely on the chain hash ANT is running with.
+		// So this is our way of ensuring that ANT is running on the
 		// correct network at migration time.
 		if channel.ChainHash != cfg.ChainHash {
 			return fmt.Errorf("channel %d has chain hash %s, "+

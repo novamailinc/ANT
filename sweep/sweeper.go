@@ -2105,7 +2105,7 @@ func (s *UtxoSweeper) handleBumpEvent(r *bumpResp) error {
 // IsSweeperOutpoint determines whether the outpoint was created by the sweeper.
 //
 // NOTE: It is enough to check the txid because the sweeper will create
-// outpoints which solely belong to the internal LND wallet.
+// outpoints which solely belong to the internal ANT wallet.
 func (s *UtxoSweeper) IsSweeperOutpoint(op wire.OutPoint) bool {
 	return s.cfg.Store.IsOurTx(op.Hash)
 }

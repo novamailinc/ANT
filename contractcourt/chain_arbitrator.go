@@ -145,7 +145,7 @@ type ChainArbitratorConfig struct {
 	// happened in mempool.
 	Mempool chainntnfs.MempoolWatcher
 
-	// Signer is a signer backed by the active lnd node. This should be
+	// Signer is a signer backed by the active ant node. This should be
 	// capable of producing a signature as specified by a valid
 	// SignDescriptor.
 	Signer input.Signer
@@ -367,7 +367,7 @@ func (a *arbChannel) NewAnchorResolutions() (*lnwallet.AnchorResolutions,
 		chanOpts = append(chanOpts, lnwallet.WithAuxResolver(s))
 	})
 
-	chanMachine, err := lnwallet.NewLightningChannel(
+	chanMachine, err := lnwallet.NewAetherChannel(
 		a.c.cfg.Signer, channel, nil, chanOpts...,
 	)
 	if err != nil {
@@ -422,7 +422,7 @@ func (a *arbChannel) ForceCloseChan() (*wire.MsgTx, error) {
 
 	// Finally, we'll force close the channel completing
 	// the force close workflow.
-	chanMachine, err := lnwallet.NewLightningChannel(
+	chanMachine, err := lnwallet.NewAetherChannel(
 		a.c.cfg.Signer, channel, nil, chanOpts...,
 	)
 	if err != nil {
@@ -1527,7 +1527,7 @@ func (c *ChainArbitrator) RedispatchBlockbeat(chanPoints []wire.OutPoint) {
 	// Iterate all the copied channels and send the blockbeat to them.
 	err = chainio.DispatchConcurrent(beat, channels)
 	if err != nil {
-		// Shutdown lnd if there's an error processing the block.
+		// Shutdown ant if there's an error processing the block.
 		log.Errorf("Notify blockbeat for ChannelArbitrator failed: %v",
 			err)
 	}

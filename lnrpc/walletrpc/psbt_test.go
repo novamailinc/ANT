@@ -153,7 +153,7 @@ func TestLockInputsRejectsUnsupportedLeaseOptions(t *testing.T) {
 	controller := &legacyLeaseWallet{
 		WalletController: &mock.WalletController{},
 	}
-	wallet := &lnwallet.LightningWallet{
+	wallet := &lnwallet.AetherWallet{
 		WalletController: controller,
 	}
 
@@ -173,7 +173,7 @@ func TestLockInputsRejectsUnsupportedOptionsWithoutInputs(t *testing.T) {
 	controller := &legacyLeaseWallet{
 		WalletController: &mock.WalletController{},
 	}
-	wallet := &lnwallet.LightningWallet{
+	wallet := &lnwallet.AetherWallet{
 		WalletController: controller,
 	}
 

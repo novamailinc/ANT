@@ -61,7 +61,7 @@ var (
 		OutgoingTimeLock: 111,
 		AmtToForward:     555,
 
-		// Only tlv payloads are now supported in LND therefore we set
+		// Only tlv payloads are now supported in ANT therefore we set
 		// LegacyPayload to false.
 		LegacyPayload: false,
 	}

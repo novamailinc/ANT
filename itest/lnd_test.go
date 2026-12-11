@@ -34,7 +34,7 @@ const (
 	defaultRunTranche uint = 0
 
 	defaultTimeout = wait.DefaultTimeout
-	itestLndBinary = "../lnd-itest"
+	itestLndBinary = "../ant-itest"
 
 	// TODO(yy): remove the following defined constants and put them in the
 	// specific tests where they are used?
@@ -86,9 +86,9 @@ var (
 	nativeSQLWalletFlag = flag.Bool("nativesqlwallet", false, "Enable "+
 		"native SQL wallet storage on sqlite and postgres")
 
-	// lndExecutable is the full path to the lnd binary.
-	lndExecutable = flag.String(
-		"lndexec", itestLndBinary, "full path to lnd binary",
+	// antExecutable is the full path to the ant binary.
+	antExecutable = flag.String(
+		"antexec", itestLndBinary, "full path to ant binary",
 	)
 
 	// minerBackendFlag selects which miner backend to use. If not set, the
@@ -98,9 +98,9 @@ var (
 	)
 )
 
-// TestLightningNetworkDaemon performs a series of integration tests amongst a
-// programmatically driven network of lnd nodes.
-func TestLightningNetworkDaemon(t *testing.T) {
+// TestAetherNetworkDaemon performs a series of integration tests amongst a
+// programmatically driven network of ant nodes.
+func TestAetherNetworkDaemon(t *testing.T) {
 	// If no tests are registered, then we can exit early.
 	if len(allTestCases) == 0 {
 		t.Skip("integration tests not selected with flag 'integration'")
@@ -150,7 +150,7 @@ func TestLightningNetworkDaemon(t *testing.T) {
 		// Stop at the first failure. Mimic behavior of original test
 		// framework.
 		if !success {
-			// Log failure time to help relate the lnd logs to the
+			// Log failure time to help relate the ant logs to the
 			// failure.
 			t.Logf("Failure time: %v", time.Now().Format(
 				"2006-01-02 15:04:05.000",
@@ -251,21 +251,21 @@ func getTestCaseSplitTranche() ([]*lntest.TestCase, uint, uint) {
 
 func getLndBinary(t *testing.T) string {
 	binary := itestLndBinary
-	lndExec := ""
-	if lndExecutable != nil && *lndExecutable != "" {
-		lndExec = *lndExecutable
+	antExec := ""
+	if antExecutable != nil && *antExecutable != "" {
+		antExec = *antExecutable
 	}
-	if lndExec == "" && runtime.GOOS == "windows" {
+	if antExec == "" && runtime.GOOS == "windows" {
 		// Windows (even in a bash like environment like git bash as on
 		// Travis) doesn't seem to like relative paths to exe files...
 		currentDir, err := os.Getwd()
 		require.NoError(t, err, "unable to get working directory")
 
-		targetPath := filepath.Join(currentDir, "../../lnd-itest.exe")
+		targetPath := filepath.Join(currentDir, "../../ant-itest.exe")
 		binary, err = filepath.Abs(targetPath)
 		require.NoError(t, err, "unable to get absolute path")
-	} else if lndExec != "" {
-		binary = lndExec
+	} else if antExec != "" {
+		binary = antExec
 	}
 
 	return binary

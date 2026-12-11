@@ -6,14 +6,14 @@ import (
 	lnwallettest "github.com/novamailinc/ant/lnwallet/test"
 )
 
-// TestLightningWalletBitcoindZMQ tests LightningWallet powered by bitcoind,
+// TestAetherWalletBitcoindZMQ tests AetherWallet powered by bitcoind,
 // using its ZMQ interface, against our suite of interface tests.
-func TestLightningWalletBitcoindZMQ(t *testing.T) {
-	lnwallettest.TestLightningWallet(t, "bitcoind")
+func TestAetherWalletBitcoindZMQ(t *testing.T) {
+	lnwallettest.TestAetherWallet(t, "bitcoind")
 }
 
-// TestLightningWalletBitcoindRPCPolling tests LightningWallet powered by
+// TestAetherWalletBitcoindRPCPolling tests AetherWallet powered by
 // bitcoind, using its RPC interface, against our suite of interface tests.
-func TestLightningWalletBitcoindRPCPolling(t *testing.T) {
-	lnwallettest.TestLightningWallet(t, "bitcoind-rpc-polling")
+func TestAetherWalletBitcoindRPCPolling(t *testing.T) {
+	lnwallettest.TestAetherWallet(t, "bitcoind-rpc-polling")
 }

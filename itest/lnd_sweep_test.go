@@ -675,8 +675,8 @@ func testSweepCPFPAnchorIncomingTimeout(ht *lntest.HarnessTest) {
 	// There's the possible race that,
 	// - btcwallet is processing this block, and marking the change output
 	//   as confirmed.
-	// - btcwallet notifies LND about the new block.
-	// If the block notification comes first, LND's sweeper will not be
+	// - btcwallet notifies ANT about the new block.
+	// If the block notification comes first, ANT's sweeper will not be
 	// able to sweep this HTLC as it thinks the wallet UTXO is still
 	// unconfirmed.
 	// TODO(yy): To fix the above issue, we need to make sure btcwallet

@@ -13,7 +13,7 @@ var (
 	// encrypted, but the user requested an unencrypted key.
 	ErrEncryptedTorPrivateKey = errors.New("it appears the Tor private key " +
 		"is encrypted but you didn't pass the --tor.encryptkey flag. " +
-		"Please restart lnd with the --tor.encryptkey flag or delete " +
+		"Please restart ant with the --tor.encryptkey flag or delete " +
 		"the Tor key file for regeneration")
 
 	// ErrNoPrivateKey is an error returned by the OnionStore.PrivateKey
@@ -21,7 +21,7 @@ var (
 	ErrNoPrivateKey = errors.New("private key not found")
 
 	// ErrNonV3OnionKey is returned when a restored onion private key is
-	// not a v3 (ED25519-V3) key. lnd no longer creates or recovers v2
+	// not a v3 (ED25519-V3) key. ant no longer creates or recovers v2
 	// onion services; users with an old v2 key file must remove it so
 	// a fresh v3 service can be generated.
 	ErrNonV3OnionKey = errors.New("restored onion private key is not a " +
@@ -31,7 +31,7 @@ var (
 
 const (
 	// v2KeyParam is the parameter Tor used for legacy v2 onion service
-	// private keys. lnd no longer generates or restores v2 services, but
+	// private keys. ant no longer generates or restores v2 services, but
 	// the prefix is still used to detect stale on-disk keys and surface a
 	// clear error.
 	v2KeyParam = "RSA1024"

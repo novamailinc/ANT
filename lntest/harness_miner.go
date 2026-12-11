@@ -200,7 +200,7 @@ func (h *HarnessTest) DisconnectMiner() {
 func (h *HarnessTest) cleanMempool() {
 	_, startHeight := h.GetBestBlock()
 
-	// Mining the blocks slow to give `lnd` more time to sync.
+	// Mining the blocks slow to give `ant` more time to sync.
 	var bestBlock *wire.MsgBlock
 	err := wait.NoError(func() error {
 		// If mempool is empty, exit.

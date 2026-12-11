@@ -65,7 +65,7 @@ func openListAddressesWallet(b *testing.B,
 	// Start the idle chain source before opening the prepared fixture
 	// manager so cleanup stops the wallet, manager, and chain in LIFO
 	// order. Saved btcwallet SQL fixtures carry their own benchmark wallet
-	// name rather than lnd's default name, so select the sole loaded
+	// name rather than ant's default name, so select the sole loaded
 	// wallet directly.
 	ctx := b.Context()
 	require.NoError(b, chain.Start(ctx))

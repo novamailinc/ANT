@@ -1915,7 +1915,7 @@ type OnionMessageUpdate struct {
 	// the path_id for the final node.
 	EncryptedRecipientData []byte `protobuf:"bytes,5,opt,name=encrypted_recipient_data,json=encryptedRecipientData,proto3" json:"encrypted_recipient_data,omitempty"`
 	// Custom onion message tlv records. These are customized fields that are
-	// not defined by LND and cannot be extracted.
+	// not defined by ANT and cannot be extracted.
 	CustomRecords map[uint64][]byte `protobuf:"bytes,6,rep,name=custom_records,json=customRecords,proto3" json:"custom_records,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3299,9 +3299,9 @@ func (x *PreviousOutPoint) GetIsOurOutput() bool {
 	return false
 }
 
-type LightningAddress struct {
+type AetherAddress struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The identity pubkey of the Lightning node.
+	// The identity pubkey of the AETHER node.
 	Pubkey string `protobuf:"bytes,1,opt,name=pubkey,proto3" json:"pubkey,omitempty"`
 	// The network location of the lightning node, e.g. `69.69.69.69:1337` or
 	// `localhost:10011`.
@@ -3310,20 +3310,20 @@ type LightningAddress struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *LightningAddress) Reset() {
-	*x = LightningAddress{}
+func (x *AetherAddress) Reset() {
+	*x = AetherAddress{}
 	mi := &file_lightning_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *LightningAddress) String() string {
+func (x *AetherAddress) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LightningAddress) ProtoMessage() {}
+func (*AetherAddress) ProtoMessage() {}
 
-func (x *LightningAddress) ProtoReflect() protoreflect.Message {
+func (x *AetherAddress) ProtoReflect() protoreflect.Message {
 	mi := &file_lightning_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3335,19 +3335,19 @@ func (x *LightningAddress) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LightningAddress.ProtoReflect.Descriptor instead.
-func (*LightningAddress) Descriptor() ([]byte, []int) {
+// Deprecated: Use AetherAddress.ProtoReflect.Descriptor instead.
+func (*AetherAddress) Descriptor() ([]byte, []int) {
 	return file_lightning_proto_rawDescGZIP(), []int{21}
 }
 
-func (x *LightningAddress) GetPubkey() string {
+func (x *AetherAddress) GetPubkey() string {
 	if x != nil {
 		return x.Pubkey
 	}
 	return ""
 }
 
-func (x *LightningAddress) GetHost() string {
+func (x *AetherAddress) GetHost() string {
 	if x != nil {
 		return x.Host
 	}
@@ -4298,8 +4298,8 @@ func (x *VerifyMessageResponse) GetPubkey() string {
 type ConnectPeerRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//
-	//Lightning address of the peer to connect to.
-	Addr *LightningAddress `protobuf:"bytes,1,opt,name=addr,proto3" json:"addr,omitempty"`
+	//AETHER address of the peer to connect to.
+	Addr *AetherAddress `protobuf:"bytes,1,opt,name=addr,proto3" json:"addr,omitempty"`
 	//
 	//If set, the daemon will attempt to persistently connect to the target
 	//peer. Otherwise, the call will be synchronous.
@@ -4342,7 +4342,7 @@ func (*ConnectPeerRequest) Descriptor() ([]byte, []int) {
 	return file_lightning_proto_rawDescGZIP(), []int{36}
 }
 
-func (x *ConnectPeerRequest) GetAddr() *LightningAddress {
+func (x *ConnectPeerRequest) GetAddr() *AetherAddress {
 	if x != nil {
 		return x.Addr
 	}
@@ -6376,7 +6376,7 @@ func (*GetInfoRequest) Descriptor() ([]byte, []int) {
 
 type GetInfoResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The version of the LND software that the node is running.
+	// The version of the ANT software that the node is running.
 	Version string `protobuf:"bytes,14,opt,name=version,proto3" json:"version,omitempty"`
 	// The SHA1 commit hash that the daemon is compiled with.
 	CommitHash string `protobuf:"bytes,20,opt,name=commit_hash,json=commitHash,proto3" json:"commit_hash,omitempty"`
@@ -6412,7 +6412,7 @@ type GetInfoResponse struct {
 	Testnet bool `protobuf:"varint,10,opt,name=testnet,proto3" json:"testnet,omitempty"`
 	//
 	//A list of active chains the node is connected to. This will only
-	//ever contain a single entry since LND will only ever have a single
+	//ever contain a single entry since ANT will only ever have a single
 	//chain backend during its lifetime.
 	Chains []*Chain `protobuf:"bytes,16,rep,name=chains,proto3" json:"chains,omitempty"`
 	// The URIs of the current node.
@@ -11020,7 +11020,7 @@ type NodeInfo struct {
 	//connected to other nodes by one or more channel edges emanating from it. As
 	//the graph is directed, a node will also have an incoming edge attached to
 	//it for each outgoing edge.
-	Node *LightningNode `protobuf:"bytes,1,opt,name=node,proto3" json:"node,omitempty"`
+	Node *AetherNode `protobuf:"bytes,1,opt,name=node,proto3" json:"node,omitempty"`
 	// The total number of channels for the node.
 	NumChannels uint32 `protobuf:"varint,2,opt,name=num_channels,json=numChannels,proto3" json:"num_channels,omitempty"`
 	// The sum of all channels capacity for the node, denominated in satoshis.
@@ -11061,7 +11061,7 @@ func (*NodeInfo) Descriptor() ([]byte, []int) {
 	return file_lightning_proto_rawDescGZIP(), []int{110}
 }
 
-func (x *NodeInfo) GetNode() *LightningNode {
+func (x *NodeInfo) GetNode() *AetherNode {
 	if x != nil {
 		return x.Node
 	}
@@ -11093,7 +11093,7 @@ func (x *NodeInfo) GetChannels() []*ChannelEdge {
 // connected to other nodes by one or more channel edges emanating from it. As the
 // graph is directed, a node will also have an incoming edge attached to it for
 // each outgoing edge.
-type LightningNode struct {
+type AetherNode struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	LastUpdate uint32                 `protobuf:"varint,1,opt,name=last_update,json=lastUpdate,proto3" json:"last_update,omitempty"`
 	PubKey     string                 `protobuf:"bytes,2,opt,name=pub_key,json=pubKey,proto3" json:"pub_key,omitempty"`
@@ -11107,20 +11107,20 @@ type LightningNode struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *LightningNode) Reset() {
-	*x = LightningNode{}
+func (x *AetherNode) Reset() {
+	*x = AetherNode{}
 	mi := &file_lightning_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *LightningNode) String() string {
+func (x *AetherNode) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*LightningNode) ProtoMessage() {}
+func (*AetherNode) ProtoMessage() {}
 
-func (x *LightningNode) ProtoReflect() protoreflect.Message {
+func (x *AetherNode) ProtoReflect() protoreflect.Message {
 	mi := &file_lightning_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -11132,54 +11132,54 @@ func (x *LightningNode) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use LightningNode.ProtoReflect.Descriptor instead.
-func (*LightningNode) Descriptor() ([]byte, []int) {
+// Deprecated: Use AetherNode.ProtoReflect.Descriptor instead.
+func (*AetherNode) Descriptor() ([]byte, []int) {
 	return file_lightning_proto_rawDescGZIP(), []int{111}
 }
 
-func (x *LightningNode) GetLastUpdate() uint32 {
+func (x *AetherNode) GetLastUpdate() uint32 {
 	if x != nil {
 		return x.LastUpdate
 	}
 	return 0
 }
 
-func (x *LightningNode) GetPubKey() string {
+func (x *AetherNode) GetPubKey() string {
 	if x != nil {
 		return x.PubKey
 	}
 	return ""
 }
 
-func (x *LightningNode) GetAlias() string {
+func (x *AetherNode) GetAlias() string {
 	if x != nil {
 		return x.Alias
 	}
 	return ""
 }
 
-func (x *LightningNode) GetAddresses() []*NodeAddress {
+func (x *AetherNode) GetAddresses() []*NodeAddress {
 	if x != nil {
 		return x.Addresses
 	}
 	return nil
 }
 
-func (x *LightningNode) GetColor() string {
+func (x *AetherNode) GetColor() string {
 	if x != nil {
 		return x.Color
 	}
 	return ""
 }
 
-func (x *LightningNode) GetFeatures() map[uint32]*Feature {
+func (x *AetherNode) GetFeatures() map[uint32]*Feature {
 	if x != nil {
 		return x.Features
 	}
 	return nil
 }
 
-func (x *LightningNode) GetCustomRecords() map[uint64][]byte {
+func (x *AetherNode) GetCustomRecords() map[uint64][]byte {
 	if x != nil {
 		return x.CustomRecords
 	}
@@ -11248,7 +11248,7 @@ type RoutingPolicy struct {
 	MaxHtlcMsat      uint64                 `protobuf:"varint,6,opt,name=max_htlc_msat,json=maxHtlcMsat,proto3" json:"max_htlc_msat,omitempty"`
 	LastUpdate       uint32                 `protobuf:"varint,7,opt,name=last_update,json=lastUpdate,proto3" json:"last_update,omitempty"`
 	// Custom channel update tlv records. These are customized fields that are
-	// not defined by LND and cannot be extracted.
+	// not defined by ANT and cannot be extracted.
 	CustomRecords           map[uint64][]byte `protobuf:"bytes,8,rep,name=custom_records,json=customRecords,proto3" json:"custom_records,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	InboundFeeBaseMsat      int32             `protobuf:"varint,9,opt,name=inbound_fee_base_msat,json=inboundFeeBaseMsat,proto3" json:"inbound_fee_base_msat,omitempty"`
 	InboundFeeRateMilliMsat int32             `protobuf:"varint,10,opt,name=inbound_fee_rate_milli_msat,json=inboundFeeRateMilliMsat,proto3" json:"inbound_fee_rate_milli_msat,omitempty"`
@@ -11630,8 +11630,8 @@ func (x *ChannelGraphRequest) GetIncludeAuthProof() bool {
 // Returns a new instance of the directed channel graph.
 type ChannelGraph struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The list of `LightningNode`s in this channel graph
-	Nodes []*LightningNode `protobuf:"bytes,1,rep,name=nodes,proto3" json:"nodes,omitempty"`
+	// The list of `AetherNode`s in this channel graph
+	Nodes []*AetherNode `protobuf:"bytes,1,rep,name=nodes,proto3" json:"nodes,omitempty"`
 	// The list of `ChannelEdge`s in this channel graph
 	Edges         []*ChannelEdge `protobuf:"bytes,2,rep,name=edges,proto3" json:"edges,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -11668,7 +11668,7 @@ func (*ChannelGraph) Descriptor() ([]byte, []int) {
 	return file_lightning_proto_rawDescGZIP(), []int{117}
 }
 
-func (x *ChannelGraph) GetNodes() []*LightningNode {
+func (x *ChannelGraph) GetNodes() []*AetherNode {
 	if x != nil {
 		return x.Nodes
 	}
@@ -13020,7 +13020,7 @@ type Invoice struct {
 	//Note: Output only, don't specify for creating an invoice.
 	SettleDate int64 `protobuf:"varint,8,opt,name=settle_date,json=settleDate,proto3" json:"settle_date,omitempty"`
 	//
-	//A bare-bones invoice for a payment within the Lightning Network. With the
+	//A bare-bones invoice for a payment within the AETHER NETWORK. With the
 	//details of the invoice, the sender has all the data necessary to send a
 	//payment to the recipient.
 	//Note: Output only, don't specify for creating an invoice.
@@ -13809,7 +13809,7 @@ type AddInvoiceResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	RHash []byte                 `protobuf:"bytes,1,opt,name=r_hash,json=rHash,proto3" json:"r_hash,omitempty"`
 	//
-	//A bare-bones invoice for a payment within the Lightning Network. With the
+	//A bare-bones invoice for a payment within the AETHER NETWORK. With the
 	//details of the invoice, the sender has all the data necessary to send a
 	//payment to the recipient.
 	PaymentRequest string `protobuf:"bytes,2,opt,name=payment_request,json=paymentRequest,proto3" json:"payment_request,omitempty"`
@@ -17011,7 +17011,7 @@ type BakeMacaroonRequest struct {
 	// The root key ID used to create the macaroon, must be a positive integer.
 	RootKeyId uint64 `protobuf:"varint,2,opt,name=root_key_id,json=rootKeyId,proto3" json:"root_key_id,omitempty"`
 	//
-	//Informs the RPC on whether to allow external permissions that LND is not
+	//Informs the RPC on whether to allow external permissions that ANT is not
 	//aware of.
 	AllowExternalPermissions bool `protobuf:"varint,3,opt,name=allow_external_permissions,json=allowExternalPermissions,proto3" json:"allow_external_permissions,omitempty"`
 	unknownFields            protoimpl.UnknownFields
@@ -17415,7 +17415,7 @@ func (x *ListPermissionsResponse) GetMethodPermissions() map[string]*MacaroonPer
 
 type Failure struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Failure code as defined in the Lightning spec
+	// Failure code as defined in the AETHER spec
 	Code Failure_FailureCode `protobuf:"varint,1,opt,name=code,proto3,enum=lnrpc.Failure_FailureCode" json:"code,omitempty"`
 	// An optional channel update message.
 	ChannelUpdate *ChannelUpdate `protobuf:"bytes,3,opt,name=channel_update,json=channelUpdate,proto3" json:"channel_update,omitempty"`
@@ -21005,7 +21005,7 @@ var file_lightning_proto_goTypes = []any{
 	(*ChannelPoint)(nil),                                        // 40: lnrpc.ChannelPoint
 	(*OutPoint)(nil),                                            // 41: lnrpc.OutPoint
 	(*PreviousOutPoint)(nil),                                    // 42: lnrpc.PreviousOutPoint
-	(*LightningAddress)(nil),                                    // 43: lnrpc.LightningAddress
+	(*AetherAddress)(nil),                                    // 43: lnrpc.AetherAddress
 	(*EstimateFeeRequest)(nil),                                  // 44: lnrpc.EstimateFeeRequest
 	(*EstimateFeeResponse)(nil),                                 // 45: lnrpc.EstimateFeeResponse
 	(*SendManyRequest)(nil),                                     // 46: lnrpc.SendManyRequest
@@ -21095,7 +21095,7 @@ var file_lightning_proto_goTypes = []any{
 	(*Route)(nil),                                               // 130: lnrpc.Route
 	(*NodeInfoRequest)(nil),                                     // 131: lnrpc.NodeInfoRequest
 	(*NodeInfo)(nil),                                            // 132: lnrpc.NodeInfo
-	(*LightningNode)(nil),                                       // 133: lnrpc.LightningNode
+	(*AetherNode)(nil),                                       // 133: lnrpc.AetherNode
 	(*NodeAddress)(nil),                                         // 134: lnrpc.NodeAddress
 	(*RoutingPolicy)(nil),                                       // 135: lnrpc.RoutingPolicy
 	(*ChannelAuthProof)(nil),                                    // 136: lnrpc.ChannelAuthProof
@@ -21208,8 +21208,8 @@ var file_lightning_proto_goTypes = []any{
 	nil, // 243: lnrpc.WalletBalanceResponse.AccountBalanceEntry
 	nil, // 244: lnrpc.QueryRoutesRequest.DestCustomRecordsEntry
 	nil, // 245: lnrpc.Hop.CustomRecordsEntry
-	nil, // 246: lnrpc.LightningNode.FeaturesEntry
-	nil, // 247: lnrpc.LightningNode.CustomRecordsEntry
+	nil, // 246: lnrpc.AetherNode.FeaturesEntry
+	nil, // 247: lnrpc.AetherNode.CustomRecordsEntry
 	nil, // 248: lnrpc.RoutingPolicy.CustomRecordsEntry
 	nil, // 249: lnrpc.ChannelEdge.CustomRecordsEntry
 	nil, // 250: lnrpc.NodeMetricsResponse.BetweennessCentralityEntry
@@ -21242,7 +21242,7 @@ var file_lightning_proto_depIdxs = []int32{
 	41,  // 16: lnrpc.SendCoinsRequest.outpoints:type_name -> lnrpc.OutPoint
 	32,  // 17: lnrpc.ListUnspentResponse.utxos:type_name -> lnrpc.Utxo
 	2,   // 18: lnrpc.NewAddressRequest.type:type_name -> lnrpc.AddressType
-	43,  // 19: lnrpc.ConnectPeerRequest.addr:type_name -> lnrpc.LightningAddress
+	43,  // 19: lnrpc.ConnectPeerRequest.addr:type_name -> lnrpc.AetherAddress
 	62,  // 20: lnrpc.Channel.pending_htlcs:type_name -> lnrpc.HTLC
 	3,   // 21: lnrpc.Channel.commitment_type:type_name -> lnrpc.CommitmentType
 	63,  // 22: lnrpc.Channel.local_constraints:type_name -> lnrpc.ChannelConstraints
@@ -21327,17 +21327,17 @@ var file_lightning_proto_depIdxs = []int32{
 	129, // 101: lnrpc.Hop.amp_record:type_name -> lnrpc.AMPRecord
 	245, // 102: lnrpc.Hop.custom_records:type_name -> lnrpc.Hop.CustomRecordsEntry
 	127, // 103: lnrpc.Route.hops:type_name -> lnrpc.Hop
-	133, // 104: lnrpc.NodeInfo.node:type_name -> lnrpc.LightningNode
+	133, // 104: lnrpc.NodeInfo.node:type_name -> lnrpc.AetherNode
 	137, // 105: lnrpc.NodeInfo.channels:type_name -> lnrpc.ChannelEdge
-	134, // 106: lnrpc.LightningNode.addresses:type_name -> lnrpc.NodeAddress
-	246, // 107: lnrpc.LightningNode.features:type_name -> lnrpc.LightningNode.FeaturesEntry
-	247, // 108: lnrpc.LightningNode.custom_records:type_name -> lnrpc.LightningNode.CustomRecordsEntry
+	134, // 106: lnrpc.AetherNode.addresses:type_name -> lnrpc.NodeAddress
+	246, // 107: lnrpc.AetherNode.features:type_name -> lnrpc.AetherNode.FeaturesEntry
+	247, // 108: lnrpc.AetherNode.custom_records:type_name -> lnrpc.AetherNode.CustomRecordsEntry
 	248, // 109: lnrpc.RoutingPolicy.custom_records:type_name -> lnrpc.RoutingPolicy.CustomRecordsEntry
 	135, // 110: lnrpc.ChannelEdge.node1_policy:type_name -> lnrpc.RoutingPolicy
 	135, // 111: lnrpc.ChannelEdge.node2_policy:type_name -> lnrpc.RoutingPolicy
 	249, // 112: lnrpc.ChannelEdge.custom_records:type_name -> lnrpc.ChannelEdge.CustomRecordsEntry
 	136, // 113: lnrpc.ChannelEdge.auth_proof:type_name -> lnrpc.ChannelAuthProof
-	133, // 114: lnrpc.ChannelGraph.nodes:type_name -> lnrpc.LightningNode
+	133, // 114: lnrpc.ChannelGraph.nodes:type_name -> lnrpc.AetherNode
 	137, // 115: lnrpc.ChannelGraph.edges:type_name -> lnrpc.ChannelEdge
 	8,   // 116: lnrpc.NodeMetricsRequest.types:type_name -> lnrpc.NodeMetricType
 	250, // 117: lnrpc.NodeMetricsResponse.betweenness_centrality:type_name -> lnrpc.NodeMetricsResponse.BetweennessCentralityEntry
@@ -21417,7 +21417,7 @@ var file_lightning_proto_depIdxs = []int32{
 	111, // 191: lnrpc.PendingChannelsResponse.ForceClosedChannel.pending_htlcs:type_name -> lnrpc.PendingHTLC
 	16,  // 192: lnrpc.PendingChannelsResponse.ForceClosedChannel.anchor:type_name -> lnrpc.PendingChannelsResponse.ForceClosedChannel.AnchorState
 	117, // 193: lnrpc.WalletBalanceResponse.AccountBalanceEntry.value:type_name -> lnrpc.WalletAccountBalance
-	186, // 194: lnrpc.LightningNode.FeaturesEntry.value:type_name -> lnrpc.Feature
+	186, // 194: lnrpc.AetherNode.FeaturesEntry.value:type_name -> lnrpc.Feature
 	142, // 195: lnrpc.NodeMetricsResponse.BetweennessCentralityEntry.value:type_name -> lnrpc.FloatMetric
 	186, // 196: lnrpc.NodeUpdate.FeaturesEntry.value:type_name -> lnrpc.Feature
 	186, // 197: lnrpc.Invoice.FeaturesEntry.value:type_name -> lnrpc.Feature

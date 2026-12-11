@@ -205,16 +205,16 @@ type ChainControl struct {
 	KeyRing keychain.SecretKeyRing
 
 	// Wc is an abstraction over some basic wallet commands. This base set
-	// of commands will be provided to the Wallet *LightningWallet raw
+	// of commands will be provided to the Wallet *AetherWallet raw
 	// pointer below.
 	Wc lnwallet.WalletController
 
 	// MsgSigner is used to sign arbitrary messages.
 	MsgSigner lnwallet.MessageSigner
 
-	// Wallet is our LightningWallet that also contains the abstract Wc
+	// Wallet is our AetherWallet that also contains the abstract Wc
 	// above. This wallet handles all of the lightning operations.
-	Wallet *lnwallet.LightningWallet
+	Wallet *lnwallet.AetherWallet
 }
 
 // NewPartialChainControl creates a new partial chain control that contains all
@@ -780,7 +780,7 @@ func NewChainControl(walletConfig lnwallet.Config,
 		}
 	}
 
-	lnWallet, err := lnwallet.NewLightningWallet(walletConfig)
+	lnWallet, err := lnwallet.NewAetherWallet(walletConfig)
 	if err != nil {
 		return nil, ccCleanup, fmt.Errorf("unable to create wallet: %w",
 			err)
@@ -790,7 +790,7 @@ func NewChainControl(walletConfig lnwallet.Config,
 			err)
 	}
 
-	log.Info("LightningWallet opened")
+	log.Info("AetherWallet opened")
 	cc.Wallet = lnWallet
 
 	return cc, ccCleanup, nil

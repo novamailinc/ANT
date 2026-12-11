@@ -126,7 +126,7 @@ func TestCustomConstraint(t *testing.T) {
 	require.NoError(t, constraintFunc(testMacaroon))
 
 	require.Equal(
-		t, []byte("lnd-custom unit-test test-value"),
+		t, []byte("ant-custom unit-test test-value"),
 		testMacaroon.Caveats()[0].Id,
 	)
 	require.True(t, macaroons.HasCustomCaveat(testMacaroon, "unit-test"))
@@ -146,7 +146,7 @@ func TestCustomConstraint(t *testing.T) {
 	require.NoError(t, constraintFunc(testMacaroon))
 
 	require.Equal(
-		t, []byte("lnd-custom unit-test"), testMacaroon.Caveats()[0].Id,
+		t, []byte("ant-custom unit-test"), testMacaroon.Caveats()[0].Id,
 	)
 	require.True(t, macaroons.HasCustomCaveat(testMacaroon, "unit-test"))
 	require.False(t, macaroons.HasCustomCaveat(testMacaroon, "test-value"))

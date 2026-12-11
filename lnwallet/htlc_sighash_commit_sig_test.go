@@ -22,7 +22,7 @@ import (
 var legacySigHashBlob = tlv.Blob("sighash-legacy")
 
 // sigHashLeafStore is an AuxLeafStore test double that does what a real leaf
-// store must do with the sighash mode lnd hands it: record it in the blob of
+// store must do with the sighash mode ant hands it: record it in the blob of
 // the new commitment. It also keeps the modes it was asked for, so a test can
 // assert that both calls that build a commitment were given the same one.
 type sigHashLeafStore struct {
@@ -74,7 +74,7 @@ func (s *unpackRecordingSigner) UnpackSigs(
 // sigHashParty is one side of a custom channel whose HTLC sighash mode is
 // driven by a live feature negotiation.
 type sigHashParty struct {
-	channel *LightningChannel
+	channel *AetherChannel
 	signer  *unpackRecordingSigner
 	store   *sigHashLeafStore
 }
@@ -110,7 +110,7 @@ func newSigHashParties(t *testing.T) (*sigHashParty, *sigHashParty) {
 	aliceChannel, bobChannel, err := CreateTestChannels(t, chanType)
 	require.NoError(t, err)
 
-	party := func(channel *LightningChannel) *sigHashParty {
+	party := func(channel *AetherChannel) *sigHashParty {
 		p := &sigHashParty{
 			channel: channel,
 			signer: &unpackRecordingSigner{
@@ -246,7 +246,7 @@ func completeSigHashTransition(t *testing.T, sender, receiver *sigHashParty) {
 // sigHashHtlcAmounts returns an HTLC amount that has an output under both
 // sighash modes, and one that has an output under the legacy sighash only.
 func sigHashHtlcAmounts(t *testing.T,
-	channel *LightningChannel) (lnwire.MilliSatoshi, lnwire.MilliSatoshi) {
+	channel *AetherChannel) (lnwire.MilliSatoshi, lnwire.MilliSatoshi) {
 
 	t.Helper()
 

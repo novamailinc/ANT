@@ -465,7 +465,7 @@ func forEachNode(db kvdb.Backend,
 			}
 
 			nodeReader := bytes.NewReader(nodeBytes)
-			node, err := deserializeLightningNode(nodeReader)
+			node, err := deserializeAetherNode(nodeReader)
 			if err != nil {
 				return err
 			}
@@ -520,7 +520,7 @@ func sourceNodeWithTx(nodes kvdb.RBucket) (*models.Node, error) {
 
 	// With the pubKey of the source node retrieved, we're able to
 	// fetch the full node information.
-	return fetchLightningNode(nodes, selfPub)
+	return fetchAetherNode(nodes, selfPub)
 }
 
 // SetSourceNode sets the source node within the graph database. The source
@@ -545,9 +545,9 @@ func (c *KVStore) SetSourceNode(_ context.Context,
 			return err
 		}
 
-		// Finally, we commit the information of the lightning node
+		// Finally, we commit the information of the aether node
 		// itself.
-		return addLightningNode(tx, node)
+		return addAetherNode(tx, node)
 	}, func() {})
 }
 
@@ -563,11 +563,11 @@ func (c *KVStore) AddNode(_ context.Context,
 	node *models.Node, _ ...batch.SchedulerOption) error {
 
 	return kvdb.Update(c.db, func(tx kvdb.RwTx) error {
-		return addLightningNode(tx, node)
+		return addAetherNode(tx, node)
 	}, func() {})
 }
 
-func addLightningNode(tx kvdb.RwTx, node *models.Node) error {
+func addAetherNode(tx kvdb.RwTx, node *models.Node) error {
 	nodes, err := tx.CreateTopLevelBucket(nodeBucket)
 	if err != nil {
 		return err
@@ -585,12 +585,12 @@ func addLightningNode(tx kvdb.RwTx, node *models.Node) error {
 		return err
 	}
 
-	return putLightningNode(nodes, aliases, updateIndex, node)
+	return putAetherNode(nodes, aliases, updateIndex, node)
 }
 
-// deleteLightningNode uses an existing database transaction to remove a
+// deleteAetherNode uses an existing database transaction to remove a
 // vertex/node from the database according to the node's public key.
-func (c *KVStore) deleteLightningNode(nodes kvdb.RwBucket,
+func (c *KVStore) deleteAetherNode(nodes kvdb.RwBucket,
 	compressedPubKey []byte) error {
 
 	aliases := nodes.NestedReadWriteBucket(aliasIndexBucket)
@@ -605,7 +605,7 @@ func (c *KVStore) deleteLightningNode(nodes kvdb.RwBucket,
 	// Before we delete the node, we'll fetch its current state so we can
 	// determine when its last update was to clear out the node update
 	// index.
-	node, err := fetchLightningNode(nodes, compressedPubKey)
+	node, err := fetchAetherNode(nodes, compressedPubKey)
 	if err != nil {
 		return err
 	}
@@ -682,10 +682,10 @@ func (c *KVStore) addChannelEdge(tx kvdb.RwTx,
 	// both nodes already exist in the channel graph. If either node
 	// doesn't, then we'll insert a "shell" node that just includes its
 	// public key, so subsequent validation and queries can work properly.
-	_, node1Err := fetchLightningNode(nodes, edge.NodeKey1Bytes[:])
+	_, node1Err := fetchAetherNode(nodes, edge.NodeKey1Bytes[:])
 	switch {
 	case errors.Is(node1Err, ErrGraphNodeNotFound):
-		err := addLightningNode(
+		err := addAetherNode(
 			tx, models.NewV1ShellNode(edge.NodeKey1Bytes),
 		)
 		if err != nil {
@@ -696,10 +696,10 @@ func (c *KVStore) addChannelEdge(tx kvdb.RwTx,
 		return node1Err
 	}
 
-	_, node2Err := fetchLightningNode(nodes, edge.NodeKey2Bytes[:])
+	_, node2Err := fetchAetherNode(nodes, edge.NodeKey2Bytes[:])
 	switch {
 	case errors.Is(node2Err, ErrGraphNodeNotFound):
-		err := addLightningNode(
+		err := addAetherNode(
 			tx, models.NewV1ShellNode(edge.NodeKey2Bytes),
 		)
 		if err != nil {
@@ -949,7 +949,7 @@ func (c *KVStore) pruneGraphNodes(nodes kvdb.RwBucket,
 
 		// If we reach this point, then there are no longer any edges
 		// that connect this node, so we can delete it.
-		err := c.deleteLightningNode(nodes, nodePubKey[:])
+		err := c.deleteAetherNode(nodes, nodePubKey[:])
 		if err != nil {
 			if errors.Is(err, ErrGraphNodeNotFound) ||
 				errors.Is(err, ErrGraphNodesNotFound) {
@@ -1365,7 +1365,7 @@ func (c *KVStore) PutClosedScid(scid lnwire.ShortChannelID) error {
 	}, func() {})
 }
 
-func putLightningNode(nodeBucket, aliasBucket, updateIndex kvdb.RwBucket,
+func putAetherNode(nodeBucket, aliasBucket, updateIndex kvdb.RwBucket,
 	node *models.Node) error {
 
 	var (
@@ -1498,7 +1498,7 @@ func putLightningNode(nodeBucket, aliasBucket, updateIndex kvdb.RwBucket,
 	return nodeBucket.Put(nodePub, b.Bytes())
 }
 
-func fetchLightningNode(nodeBucket kvdb.RBucket,
+func fetchAetherNode(nodeBucket kvdb.RBucket,
 	nodePub []byte) (*models.Node, error) {
 
 	nodeBytes := nodeBucket.Get(nodePub)
@@ -1508,10 +1508,10 @@ func fetchLightningNode(nodeBucket kvdb.RBucket,
 
 	nodeReader := bytes.NewReader(nodeBytes)
 
-	return deserializeLightningNode(nodeReader)
+	return deserializeAetherNode(nodeReader)
 }
 
-func deserializeLightningNode(r io.Reader) (*models.Node, error) {
+func deserializeAetherNode(r io.Reader) (*models.Node, error) {
 	var (
 		scratch [8]byte
 		err     error

@@ -95,7 +95,7 @@ func TestDNSAddressTLVEncoding(t *testing.T) {
 	t.Parallel()
 
 	testDNSAddr := DNSAddress{
-		Hostname: "lightning.example.com",
+		Hostname: "aether.example.com",
 		Port:     9000,
 	}
 
@@ -116,7 +116,7 @@ func TestDNSAddressRecord(t *testing.T) {
 	t.Parallel()
 
 	testDNSAddr := DNSAddress{
-		Hostname: "lightning.example.com",
+		Hostname: "aether.example.com",
 		Port:     9000,
 	}
 

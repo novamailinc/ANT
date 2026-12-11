@@ -194,7 +194,7 @@ func openWalletListRPC(b *testing.B,
 	kit, _, err := New(&Config{
 		Wallet:              wallet,
 		ChainParams:         params,
-		CoinSelectionLocker: &lnwallet.LightningWallet{},
+		CoinSelectionLocker: &lnwallet.AetherWallet{},
 	})
 	require.NoError(b, err)
 	listener, err := net.Listen("tcp", "127.0.0.1:0")

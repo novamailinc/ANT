@@ -673,7 +673,7 @@ func (s *SQLStore) SetSourceNode(ctx context.Context,
 	}, sqldb.NoOpReset)
 }
 
-// NodeUpdatesInHorizon returns all the known lightning nodes which have
+// NodeUpdatesInHorizon returns all the known aether nodes which have
 // updates within the passed range for the given gossip version. This method
 // can be used by two nodes to quickly determine if they have the same set of
 // up-to-date node announcements.
@@ -5275,7 +5275,7 @@ func collectAddressRecords(addresses []net.Addr) (map[dbAddressType][]string,
 	error) {
 
 	// Copy the nodes latest set of addresses. v2 is stored for wire
-	// fidelity even though lnd no longer produces it.
+	// fidelity even though ant no longer produces it.
 	newAddresses := map[dbAddressType][]string{
 		addressTypeIPv4:   {},
 		addressTypeIPv6:   {},

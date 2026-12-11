@@ -2111,7 +2111,7 @@ func (m *mockLink) MayAddOutgoingHtlc(_ lnwire.MilliSatoshi) error {
 
 // TestPruneOurClosedChannels checks that pruneZombieChans removes our own
 // channels from the graph once they've closed, while still leaving our open
-// channels alone, even though both have fresh updates (lnd#10333).
+// channels alone, even though both have fresh updates (ant#10333).
 func TestPruneOurClosedChannels(t *testing.T) {
 	t.Parallel()
 

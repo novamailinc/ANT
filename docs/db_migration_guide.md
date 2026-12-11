@@ -66,7 +66,7 @@ flowchart TD
     M3_Postgres --> M4_Postgres
 
     %% 3. Group nodes into subgraphs
-    subgraph "Step 1: Migration via antinit"
+    subgraph "Step 1: Migration via lndinit"
         Bbolt
         SQLite
         Postgres
@@ -95,14 +95,14 @@ flowchart TD
     class Postgres,M1_Postgres,M2_Postgres,M3_Postgres,M4_Postgres postgresNode
 ```
 
-- **Stage 1**: Migrate from bbolt to a SQL-based **kvdb** backend using the [antinit](https://github.com/lightninglabs/antinit/blob/main/docs/data-migration.md) tool.
+- **Stage 1**: Migrate from bbolt to a SQL-based **kvdb** backend using the [lndinit](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md) tool.
 - **Stage 2**: Incrementally migrate subsystem data (invoices, graph, payments, etc.) from **kvdb** to SQL native **relational tables** as support becomes available.
 
 ---
 
 ## Stage 1: Migration from bbolt to SQLite/Postgres (kvdb)
 
-ANT cannot run with mixed backends, so all users must first leave bbolt behind. This stage uses the `antinit` utility to perform an offline migration.
+ANT cannot run with mixed backends, so all users must first leave bbolt behind. This stage uses the `lndinit` utility to perform an offline migration.
 
 ### Choosing Your Target Backend
 
@@ -116,15 +116,15 @@ ANT cannot run with mixed backends, so all users must first leave bbolt behind. 
 
 ### Postgres kvdb Migration
 
-A migration script is available via `antinit`:
+A migration script is available via `lndinit`:
 
-- [Postgres migration script](https://github.com/lightninglabs/antinit/blob/main/docs/data-migration.md#using-postgres-as-the-destination-remote-database)
+- [Postgres migration script](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md#using-postgres-as-the-destination-remote-database)
 - **Caveat**: Users report degraded performance in kvdb mode. Only proceed if you plan to **immediately follow with Stage 2** to migrate the available data stores to relational DB.
 This will mitigate the poor Postgres performance on kvdb.
 
 ### SQLite kvdb Migration
 
-- [SQLite migration script](https://github.com/lightninglabs/antinit/blob/main/docs/data-migration.md#using-sqlite-as-the-destination-remote-database)
+- [SQLite migration script](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md#using-sqlite-as-the-destination-remote-database)
 - **Advantage**: Maintains good performance while waiting for full relational migration.
 
 ---
@@ -179,7 +179,7 @@ as of **v0.21**, you can now perform **Stage 1 + Stage 2 in quick succession**.
 ### Validation
 
 1. Stop ANT.
-2. Run migration with `antinit`.
+2. Run migration with `lndinit`.
 3. Start ANT with new backend flags, to execute stage 2 migrations.
 4. Validate node health: channels, balance, invoice/payment history.
 
@@ -197,7 +197,7 @@ ant --shutdown
 cp -r ~/.ant ~/ant-backup-$(date +%Y%m%d)
 
 # Run migration (e.g. sqlite)
-antinit --debuglevel info migrate-db \
+lndinit --debuglevel info migrate-db \
 --source.bolt.data-dir ~/.ant/data \
 --dest.backend sqlite \
 --dest.sqlite.data-dir ~/.ant/data --network mainnet
@@ -238,7 +238,7 @@ The ANT team is actively working on:
 
 Node operators should monitor:
 - [ANT GitHub Releases](https://github.com/novamailinc/ant/releases)
-- [antinit repository](https://github.com/lightninglabs/antinit)
+- [lndinit repository](https://github.com/lightninglabs/lndinit)
 
 ---
 

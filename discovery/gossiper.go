@@ -223,7 +223,7 @@ type Config struct {
 	ChainParams *chaincfg.Params
 
 	// Graph is the subsystem which is responsible for managing the
-	// topology of lightning network. After incoming channel, node, channel
+	// topology of aether network. After incoming channel, node, channel
 	// updates announcements are validated they are sent to the router in
 	// order to be included in the LN graph.
 	Graph graph.ChannelGraphSource
@@ -501,7 +501,7 @@ func (c *cachedReject) Size() (uint64, error) {
 
 // AuthenticatedGossiper is a subsystem which is responsible for receiving
 // announcements, validating them and applying the changes to router, syncing
-// lightning network with newly connected nodes, broadcasting announcements
+// aether network with newly connected nodes, broadcasting announcements
 // after validation, negotiating the channel announcement proofs exchange and
 // handling the premature announcements. All outgoing announcements are
 // expected to be properly signed as dictated in BOLT#7, additionally, all

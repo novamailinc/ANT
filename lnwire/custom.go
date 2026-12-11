@@ -13,7 +13,7 @@ const CustomTypeStart MessageType = 32768
 
 var (
 	// customTypeOverride contains a set of message types < CustomTypeStart
-	// that lnd allows to be treated as custom messages. This allows us to
+	// that ant allows to be treated as custom messages. This allows us to
 	// override messages reserved for the protocol level and treat them as
 	// custom messages. This set of message types is stored as a global so
 	// that we do not need to pass around state when accounting for this

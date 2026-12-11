@@ -599,7 +599,7 @@ var (
 // new node, using a lock file to make sure concurrent access for parallel tasks
 // on the same system don't re-use the same port.
 //
-// NOTE: This is a copy of `lntest/port`. Since `lnd/tor` is a submodule, it
+// NOTE: This is a copy of `lntest/port`. Since `ant/tor` is a submodule, it
 // cannot import the port module `lntest/port` so we need to re-define it here.
 func nextAvailablePort() int {
 	portFileMutex.Lock()

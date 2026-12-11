@@ -3,7 +3,7 @@ services:
     build:
       context: ../../
       dockerfile: dev.Dockerfile
-    image: lnd-dev:backward-compat-test-build
+    image: ant-dev:backward-compat-test-build
     container_name: bob-pr
     restart: unless-stopped
     ports:
@@ -15,12 +15,12 @@ services:
         aliases:
           - bob
     volumes:
-      - "bob:/root/.lnd"
+      - "bob:/root/.ant"
     depends_on:
       - bitcoind
     command: >
-      lnd
-      --logdir=/root/.lnd
+      ant
+      --logdir=/root/.ant
       --alias=bob
       --rpclisten=0.0.0.0:10009
       --restlisten=0.0.0.0:8080
@@ -45,7 +45,7 @@ services:
       --historicalsyncinterval=10s
 
   dave-pr:
-    image: lnd-dev:backward-compat-test-build
+    image: ant-dev:backward-compat-test-build
     container_name: dave-pr
     restart: unless-stopped
     ports:
@@ -57,12 +57,12 @@ services:
         aliases:
           - dave
     volumes:
-      - "dave:/root/.lnd"
+      - "dave:/root/.ant"
     depends_on:
       - bitcoind
     command: >
-      lnd
-      --logdir=/root/.lnd
+      ant
+      --logdir=/root/.ant
       --alias=dave
       --rpclisten=0.0.0.0:10009
       --restlisten=0.0.0.0:8080

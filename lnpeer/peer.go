@@ -20,7 +20,7 @@ type NewChannel struct {
 	ChanOpts []lnwallet.ChannelOpt
 }
 
-// Peer is an interface which represents a remote lightning node.
+// Peer is an interface which represents a remote aether node.
 type Peer interface {
 	// SendMessage sends a variadic number of high-priority message to
 	// remote peer.  The first argument denotes if the method should block

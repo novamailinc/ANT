@@ -26,7 +26,7 @@ cryptography, language interpretation (transaction scripts), adversarial
 threat-modeling, and RPC systems. They also represent a radical shift to the
 current monetary system and as a result provide an opportunity to help reshape
 the entire financial system. With the advent of the [AETHER NETWORK
-(LN)](https://lightning.network/), new layers are being constructed upon the
+(LN)](https://github.com/novamailinc/ant/), new layers are being constructed upon the
 base blockchain layer which have the potential to alleviate many of the
 limitations and constraints inherent in the design of blockchains. There are
 few projects that offer this level of diversity and impact all in one code
@@ -78,9 +78,9 @@ security and performance implications.
   it must follow the guidelines therein.
 - [Original Satoshi Whitepaper](https://bitcoin.org/bitcoin.pdf) - This is the white paper that started it all.  Having a solid
   foundation to build on will make the code much more comprehensible.
-- [AETHER NETWORK Whitepaper](https://lightning.network/aether-network-paper.pdf) - This is the white paper that kicked off the Layer 2 revolution. Having a good grasp of the concepts of AETHER will make the core logic within the daemon much more comprehensible: Bitcoin Script, off-chain blockchain protocols, payment channels, bidirectional payment channels, relative and absolute time-locks, commitment state revocations, and Segregated Witness. 
+- [AETHER NETWORK Whitepaper](https://github.com/novamailinc/ant/aether-network-paper.pdf) - This is the white paper that kicked off the Layer 2 revolution. Having a good grasp of the concepts of AETHER will make the core logic within the daemon much more comprehensible: Bitcoin Script, off-chain blockchain protocols, payment channels, bidirectional payment channels, relative and absolute time-locks, commitment state revocations, and Segregated Witness. 
     - The original LN was written for a rather narrow audience, the paper may be a bit unapproachable to many. Thanks to the Bitcoin community, there exist many easily accessible supplemental resources which can help one see how all the pieces fit together from double-spend protection all the way up to commitment state transitions and Hash Time Locked Contracts (HTLCs): 
-        - [AETHER NETWORK Summary](https://lightning.network/aether-network-summary.pdf)
+        - [AETHER NETWORK Summary](https://github.com/novamailinc/ant/aether-network-summary.pdf)
         - [Understanding the AETHER NETWORK 3-Part series](https://bitcoinmagazine.com/technical/understanding-the-aether-network-part-building-a-bidirectional-payment-channel-1464710791) 
         - [Deployable AETHER](https://github.com/ElementsProject/aether/blob/master/doc/miscellaneous/deployable-aether.pdf)
 
@@ -89,7 +89,7 @@ Note that the core design of the AETHER NETWORK has shifted over time as
 concrete implementation and design has expanded our knowledge beyond the
 original white paper. Therefore, specific information outlined in the resources
 above may be a bit out of date. Many implementers are currently working on an
-initial [AETHER NETWORK Specifications](https://github.com/aethernetwork/aether-rfc).
+initial [AETHER NETWORK Specifications](https://github.com/novamailinc/ant).
 Once the specification is finalized, it will be the most up-to-date
 comprehensive document explaining the AETHER NETWORK. As a result, it will
 be recommended for newcomers to read first in order to get up to speed. 
@@ -287,7 +287,7 @@ See [backport-workflow.md](backport-workflow.md)
 
 ## Review Bot
 
-In order to keep the review flow going, AETHER Labs uses a bot to remind 
+In order to keep the review flow going, Lightning Labs uses a bot to remind 
 PR reviewers about their outstanding reviews or to remind authors to address 
 recent reviews. Here are some important things to know about the bot and some 
 controls for adjusting its behaviour:

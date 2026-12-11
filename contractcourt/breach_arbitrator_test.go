@@ -940,7 +940,7 @@ restartCheck:
 }
 
 func initBreachedState(t *testing.T) (*BreachArbitrator,
-	*lnwallet.LightningChannel, *lnwallet.LightningChannel,
+	*lnwallet.AetherChannel, *lnwallet.AetherChannel,
 	*lnwallet.LocalForceCloseSummary, chan *ContractBreachEvent) {
 
 	// Create a pair of channels using a notifier that allows us to signal
@@ -2086,7 +2086,7 @@ func assertBrarCleanup(t *testing.T, brar *BreachArbitrator,
 
 // assertPendingClosed checks that the channel has been marked pending closed in
 // the channel database.
-func assertPendingClosed(t *testing.T, c *lnwallet.LightningChannel) {
+func assertPendingClosed(t *testing.T, c *lnwallet.AetherChannel) {
 	t.Helper()
 
 	closedChans, err := testChannelStateDB(
@@ -2105,7 +2105,7 @@ func assertPendingClosed(t *testing.T, c *lnwallet.LightningChannel) {
 
 // assertNotPendingClosed checks that the channel has not been marked pending
 // closed in the channel database.
-func assertNotPendingClosed(t *testing.T, c *lnwallet.LightningChannel) {
+func assertNotPendingClosed(t *testing.T, c *lnwallet.AetherChannel) {
 	t.Helper()
 
 	closedChans, err := testChannelStateDB(
@@ -2166,7 +2166,7 @@ func createTestArbiter(t *testing.T, contractBreaches chan *ContractBreachEvent,
 // with 5 BTC allocated to each side. Within the channel, Alice is the
 // initiator.
 func createInitChannels(t *testing.T) (
-	*lnwallet.LightningChannel, *lnwallet.LightningChannel, error) {
+	*lnwallet.AetherChannel, *lnwallet.AetherChannel, error) {
 
 	aliceKeyPriv, aliceKeyPub := btcec.PrivKeyFromBytes(
 		channels.AlicesPrivKey,
@@ -2359,7 +2359,7 @@ func createInitChannels(t *testing.T) (
 
 	signerMock := lnwallet.NewDefaultAuxSignerMock(t)
 	alicePool := lnwallet.NewSigPool(1, aliceSigner)
-	channelAlice, err := lnwallet.NewLightningChannel(
+	channelAlice, err := lnwallet.NewAetherChannel(
 		aliceSigner, aliceChannelState, alicePool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(signerMock),
@@ -2373,7 +2373,7 @@ func createInitChannels(t *testing.T) (
 	})
 
 	bobPool := lnwallet.NewSigPool(1, bobSigner)
-	channelBob, err := lnwallet.NewLightningChannel(
+	channelBob, err := lnwallet.NewAetherChannel(
 		bobSigner, bobChannelState, bobPool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(signerMock),
@@ -2417,7 +2417,7 @@ func createInitChannels(t *testing.T) (
 // commitment state machines.
 //
 // TODO(conner) remove code duplication
-func initRevocationWindows(chanA, chanB *lnwallet.LightningChannel) error {
+func initRevocationWindows(chanA, chanB *lnwallet.AetherChannel) error {
 	aliceNextRevoke, err := chanA.NextRevocationKey()
 	if err != nil {
 		return err

@@ -98,7 +98,7 @@ type WalletKitClient interface {
 	//retrying.
 	//
 	//NOTE: The account's address type is permanent and also fixes the type of
-	//its change outputs. lnd resolves a custom account name within the key
+	//its change outputs. ant resolves a custom account name within the key
 	//scope implied by the requested address type, so every later call must ask
 	//for the address type that maps to the same scope or the account will
 	//appear not to exist. NextAddr and NewAddress take lnrpc.AddressType,
@@ -108,7 +108,7 @@ type WalletKitClient interface {
 	//TAPROOT_PUBKEY and WITNESS_PUBKEY_HASH map across unchanged.
 	//
 	//NOTE: Funds held in an account created here are not rediscovered by a
-	//seed-only recovery, because lnd's recovery scan only rederives addresses
+	//seed-only recovery, because ant's recovery scan only rederives addresses
 	//for the wallet's default account (btcwallet's RecoveryManager hardcodes
 	//waddrmgr.DefaultAccountNum). They are still recoverable, but only by
 	//reconstructing the account first, and the account name is not what has to
@@ -138,7 +138,7 @@ type WalletKitClient interface {
 	//SignMessageWithAddr returns the compact signature (base64 encoded) created
 	//with the private key of the provided address. This requires the address
 	//to be solely based on a public key lock (no scripts). Obviously the internal
-	//lnd wallet has to possess the private key of the address otherwise
+	//ant wallet has to possess the private key of the address otherwise
 	//an error is returned.
 	//
 	//This method aims to provide full compatibility with the bitcoin-core and
@@ -191,7 +191,7 @@ type WalletKitClient interface {
 	//externally, witness pubkeys internally).
 	//
 	//NOTE: Events (deposits/spends) for keys derived from an account will only be
-	//detected by lnd if they happen after the import. Rescans to detect past
+	//detected by ant if they happen after the import. Rescans to detect past
 	//events will be supported later on.
 	ImportAccount(ctx context.Context, in *ImportAccountRequest, opts ...grpc.CallOption) (*ImportAccountResponse, error)
 	// lncli: `wallet accounts import-pubkey`
@@ -201,7 +201,7 @@ type WalletKitClient interface {
 	//the BIP-0086 style output script. Use ImportTapscript for more advanced key
 	//spend or script spend outputs.
 	//
-	//NOTE: Events (deposits/spends) for a key will only be detected by lnd if
+	//NOTE: Events (deposits/spends) for a key will only be detected by ant if
 	//they happen after the import. Rescans to detect past events will be
 	//supported later on.
 	ImportPublicKey(ctx context.Context, in *ImportPublicKeyRequest, opts ...grpc.CallOption) (*ImportPublicKeyResponse, error)
@@ -211,7 +211,7 @@ type WalletKitClient interface {
 	//For BIP-0086 style Taproot keys (no root hash commitment and no script spend
 	//path) use ImportPublicKey.
 	//
-	//NOTE: Events (deposits/spends) for a key will only be detected by lnd if
+	//NOTE: Events (deposits/spends) for a key will only be detected by ant if
 	//they happen after the import. Rescans to detect past events will be
 	//supported later on.
 	//
@@ -251,7 +251,7 @@ type WalletKitClient interface {
 	//achieve the confirmation target.
 	EstimateFee(ctx context.Context, in *EstimateFeeRequest, opts ...grpc.CallOption) (*EstimateFeeResponse, error)
 	// lncli: `wallet pendingsweeps`
-	//PendingSweeps returns lists of on-chain outputs that lnd is currently
+	//PendingSweeps returns lists of on-chain outputs that ant is currently
 	//attempting to sweep within its central batching engine. Outputs with similar
 	//fee rates are batched together in order to sweep them within a single
 	//transaction.
@@ -261,14 +261,14 @@ type WalletKitClient interface {
 	//the UtxoSweeper, so things may change.
 	PendingSweeps(ctx context.Context, in *PendingSweepsRequest, opts ...grpc.CallOption) (*PendingSweepsResponse, error)
 	// lncli: `wallet bumpfee`
-	//BumpFee is an endpoint that allows users to interact with lnd's sweeper
+	//BumpFee is an endpoint that allows users to interact with ant's sweeper
 	//directly. It takes an outpoint from an unconfirmed transaction and sends it
 	//to the sweeper for potential fee bumping. Depending on whether the outpoint
 	//has been registered in the sweeper (an existing input, e.g., an anchor
 	//output) or not (a new input, e.g., an unconfirmed wallet utxo), this will
 	//either be an RBF or CPFP attempt.
 	//
-	//When receiving an input, lnd’s sweeper needs to understand its time
+	//When receiving an input, ant’s sweeper needs to understand its time
 	//sensitivity to make economical fee bumps - internally a fee function is
 	//created using the deadline and budget to guide the process. When the
 	//deadline is approaching, the fee function will increase the fee rate and
@@ -349,7 +349,7 @@ type WalletKitClient interface {
 	//(UTXO information, BIP32 derivation information, witness or sig scripts)
 	//set.
 	//If no error is returned, the PSBT is ready to be given to the next signer or
-	//to be finalized if lnd was the last signer.
+	//to be finalized if ant was the last signer.
 	//
 	//NOTE: This RPC only signs inputs (and only those it can sign), it does not
 	//perform any other tasks (such as coin selection, UTXO locking or
@@ -361,7 +361,7 @@ type WalletKitClient interface {
 	//declared and tries to sign all inputs that belong to the wallet. Lnd must be
 	//the last signer of the transaction. That means, if there are any unsigned
 	//non-witness inputs or inputs without UTXO information attached or inputs
-	//without witness data that do not belong to lnd's wallet, this method will
+	//without witness data that do not belong to ant's wallet, this method will
 	//fail. If no error is returned, the PSBT is ready to be extracted and the
 	//final TX within to be broadcast.
 	//
@@ -731,7 +731,7 @@ type WalletKitServer interface {
 	//retrying.
 	//
 	//NOTE: The account's address type is permanent and also fixes the type of
-	//its change outputs. lnd resolves a custom account name within the key
+	//its change outputs. ant resolves a custom account name within the key
 	//scope implied by the requested address type, so every later call must ask
 	//for the address type that maps to the same scope or the account will
 	//appear not to exist. NextAddr and NewAddress take lnrpc.AddressType,
@@ -741,7 +741,7 @@ type WalletKitServer interface {
 	//TAPROOT_PUBKEY and WITNESS_PUBKEY_HASH map across unchanged.
 	//
 	//NOTE: Funds held in an account created here are not rediscovered by a
-	//seed-only recovery, because lnd's recovery scan only rederives addresses
+	//seed-only recovery, because ant's recovery scan only rederives addresses
 	//for the wallet's default account (btcwallet's RecoveryManager hardcodes
 	//waddrmgr.DefaultAccountNum). They are still recoverable, but only by
 	//reconstructing the account first, and the account name is not what has to
@@ -771,7 +771,7 @@ type WalletKitServer interface {
 	//SignMessageWithAddr returns the compact signature (base64 encoded) created
 	//with the private key of the provided address. This requires the address
 	//to be solely based on a public key lock (no scripts). Obviously the internal
-	//lnd wallet has to possess the private key of the address otherwise
+	//ant wallet has to possess the private key of the address otherwise
 	//an error is returned.
 	//
 	//This method aims to provide full compatibility with the bitcoin-core and
@@ -824,7 +824,7 @@ type WalletKitServer interface {
 	//externally, witness pubkeys internally).
 	//
 	//NOTE: Events (deposits/spends) for keys derived from an account will only be
-	//detected by lnd if they happen after the import. Rescans to detect past
+	//detected by ant if they happen after the import. Rescans to detect past
 	//events will be supported later on.
 	ImportAccount(context.Context, *ImportAccountRequest) (*ImportAccountResponse, error)
 	// lncli: `wallet accounts import-pubkey`
@@ -834,7 +834,7 @@ type WalletKitServer interface {
 	//the BIP-0086 style output script. Use ImportTapscript for more advanced key
 	//spend or script spend outputs.
 	//
-	//NOTE: Events (deposits/spends) for a key will only be detected by lnd if
+	//NOTE: Events (deposits/spends) for a key will only be detected by ant if
 	//they happen after the import. Rescans to detect past events will be
 	//supported later on.
 	ImportPublicKey(context.Context, *ImportPublicKeyRequest) (*ImportPublicKeyResponse, error)
@@ -844,7 +844,7 @@ type WalletKitServer interface {
 	//For BIP-0086 style Taproot keys (no root hash commitment and no script spend
 	//path) use ImportPublicKey.
 	//
-	//NOTE: Events (deposits/spends) for a key will only be detected by lnd if
+	//NOTE: Events (deposits/spends) for a key will only be detected by ant if
 	//they happen after the import. Rescans to detect past events will be
 	//supported later on.
 	//
@@ -884,7 +884,7 @@ type WalletKitServer interface {
 	//achieve the confirmation target.
 	EstimateFee(context.Context, *EstimateFeeRequest) (*EstimateFeeResponse, error)
 	// lncli: `wallet pendingsweeps`
-	//PendingSweeps returns lists of on-chain outputs that lnd is currently
+	//PendingSweeps returns lists of on-chain outputs that ant is currently
 	//attempting to sweep within its central batching engine. Outputs with similar
 	//fee rates are batched together in order to sweep them within a single
 	//transaction.
@@ -894,14 +894,14 @@ type WalletKitServer interface {
 	//the UtxoSweeper, so things may change.
 	PendingSweeps(context.Context, *PendingSweepsRequest) (*PendingSweepsResponse, error)
 	// lncli: `wallet bumpfee`
-	//BumpFee is an endpoint that allows users to interact with lnd's sweeper
+	//BumpFee is an endpoint that allows users to interact with ant's sweeper
 	//directly. It takes an outpoint from an unconfirmed transaction and sends it
 	//to the sweeper for potential fee bumping. Depending on whether the outpoint
 	//has been registered in the sweeper (an existing input, e.g., an anchor
 	//output) or not (a new input, e.g., an unconfirmed wallet utxo), this will
 	//either be an RBF or CPFP attempt.
 	//
-	//When receiving an input, lnd’s sweeper needs to understand its time
+	//When receiving an input, ant’s sweeper needs to understand its time
 	//sensitivity to make economical fee bumps - internally a fee function is
 	//created using the deadline and budget to guide the process. When the
 	//deadline is approaching, the fee function will increase the fee rate and
@@ -982,7 +982,7 @@ type WalletKitServer interface {
 	//(UTXO information, BIP32 derivation information, witness or sig scripts)
 	//set.
 	//If no error is returned, the PSBT is ready to be given to the next signer or
-	//to be finalized if lnd was the last signer.
+	//to be finalized if ant was the last signer.
 	//
 	//NOTE: This RPC only signs inputs (and only those it can sign), it does not
 	//perform any other tasks (such as coin selection, UTXO locking or
@@ -994,7 +994,7 @@ type WalletKitServer interface {
 	//declared and tries to sign all inputs that belong to the wallet. Lnd must be
 	//the last signer of the transaction. That means, if there are any unsigned
 	//non-witness inputs or inputs without UTXO information attached or inputs
-	//without witness data that do not belong to lnd's wallet, this method will
+	//without witness data that do not belong to ant's wallet, this method will
 	//fail. If no error is returned, the PSBT is ready to be extracted and the
 	//final TX within to be broadcast.
 	//

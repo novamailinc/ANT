@@ -40,7 +40,7 @@ var walletImportAccountTestCases = []*lntest.TestCase{
 		},
 	},
 	{
-		Name: "lnd BIP-0049 variant",
+		Name: "ant BIP-0049 variant",
 		TestFunc: func(ht *lntest.HarnessTest) {
 			testWalletImportAccountScenario(
 				ht, walletrpc.AddressType_HYBRID_NESTED_WITNESS_PUBKEY_HASH,
@@ -732,7 +732,7 @@ func testWalletImportPubKey(ht *lntest.HarnessTest) {
 			})
 		})
 		if !success {
-			// Log failure time to help relate the lnd logs to the
+			// Log failure time to help relate the ant logs to the
 			// failure.
 			ht.Logf("Failure time: %v", time.Now().Format(
 				"2006-01-02 15:04:05.000",

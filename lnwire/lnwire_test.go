@@ -188,9 +188,9 @@ func TestEmptyMessageUnknownType(t *testing.T) {
 	}
 }
 
-// TestLightningWireProtocol uses the rapid property-based testing framework to
+// TestAetherWireProtocol uses the rapid property-based testing framework to
 // verify that all message types can be serialized and deserialized correctly.
-func TestLightningWireProtocol(t *testing.T) {
+func TestAetherWireProtocol(t *testing.T) {
 	t.Parallel()
 
 	for msgType := MessageType(0); msgType < MsgEnd; msgType++ {

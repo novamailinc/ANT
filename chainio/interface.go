@@ -54,6 +54,6 @@ type Consumer interface {
 	//
 	// NOTE: The consumer must try its best to NOT return an error. If an
 	// error is returned from processing the block, it means the subsystem
-	// cannot react to onchain state changes and lnd will shutdown.
+	// cannot react to onchain state changes and ant will shutdown.
 	ProcessBlock(b Blockbeat) error
 }

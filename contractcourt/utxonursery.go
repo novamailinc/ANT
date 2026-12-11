@@ -235,7 +235,7 @@ type UtxoNursery struct {
 }
 
 // NewUtxoNursery creates a new instance of the UtxoNursery from a
-// ChainNotifier and LightningWallet instance.
+// ChainNotifier and AetherWallet instance.
 func NewUtxoNursery(cfg *NurseryConfig) *UtxoNursery {
 	return &UtxoNursery{
 		cfg:  cfg,

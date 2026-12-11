@@ -29,7 +29,7 @@ func testBreachConfHintPoisonedByFakeFunding(ht *lntest.HarnessTest) {
 		paymentAmt  = 100_000
 		numInvoices = 4
 
-		// Production lnd waits at least 3 confirmations before acting
+		// Production ant waits at least 3 confirmations before acting
 		// on a channel close; integration builds default to 1.
 		closeConfs = 3
 
@@ -97,7 +97,7 @@ func testBreachConfHintPoisonedByFakeFunding(ht *lntest.HarnessTest) {
 	toLocalOp, toRemoteOp := breachOutpoints(ht, breachTx, *breachTxid)
 
 	// Mallory2, a second node of the attacker, opens an inbound channel
-	// to Alice whose funding outpoint is (breach txid, 50). Stock lnd
+	// to Alice whose funding outpoint is (breach txid, 50). Stock ant
 	// sends any outpoint through a chan point shim, but signs with the
 	// shim's remote key, so the test reads Alice's next multisig key over
 	// her RPC. A modified peer would take it from accept_channel instead.

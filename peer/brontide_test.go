@@ -600,7 +600,7 @@ func TestLinkFailureRetiresRestoredLegacyCloser(t *testing.T) {
 		require.NoError(t, sigPool.Stop())
 	})
 
-	restoredChan, err := lnwallet.NewLightningChannel(
+	restoredChan, err := lnwallet.NewAetherChannel(
 		signer, dbChans[0], sigPool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(lnwallet.NewAuxSignerMock(
@@ -802,7 +802,7 @@ func TestRetireChanCloserReleasesRbfResources(t *testing.T) {
 // initTestRbfCloser constructs the production RBF closer with negotiated
 // features.
 func initTestRbfCloser(t *testing.T, p *Brontide,
-	channel *lnwallet.LightningChannel) *chancloser.RbfChanCloser {
+	channel *lnwallet.AetherChannel) *chancloser.RbfChanCloser {
 
 	rbfBits := lnwire.NewRawFeatureVector(lnwire.RbfCoopCloseOptional)
 	p.cfg.Features = lnwire.NewFeatureVector(rbfBits, lnwire.Features)
@@ -1958,7 +1958,7 @@ func TestPeerPingLimitsAllowHonestCadence(t *testing.T) {
 		name    string
 		cadence time.Duration
 	}{
-		{name: "lnd cadence", cadence: time.Minute},
+		{name: "ant cadence", cadence: time.Minute},
 		{name: "aggressive cadence", cadence: 10 * time.Second},
 		{name: "five second cadence", cadence: 5 * time.Second},
 		{name: "pathological cadence", cadence: 2 * time.Second},
@@ -2155,7 +2155,7 @@ func TestPeerPingFloodDisconnects(t *testing.T) {
 	peer.pingLimiter = rate.NewLimiter(0, 1)
 	peer.remoteFeatures = lnwire.EmptyFeatureVector()
 	peer.activeChannels.Store(
-		lnwire.ChannelID{1}, &lnwallet.LightningChannel{},
+		lnwire.ChannelID{1}, &lnwallet.AetherChannel{},
 	)
 
 	router := &mockMsgRouter{}
@@ -2216,7 +2216,7 @@ func TestPeerMaxPongBurstDisconnects(t *testing.T) {
 	peer.remoteFeatures = lnwire.EmptyFeatureVector()
 	peer.outgoingQueue = make(chan outgoingMsg, 1)
 	peer.activeChannels.Store(
-		lnwire.ChannelID{1}, &lnwallet.LightningChannel{},
+		lnwire.ChannelID{1}, &lnwallet.AetherChannel{},
 	)
 
 	const admittedMaxPongs = 20
@@ -3041,7 +3041,7 @@ func TestUpdateNextRevocation(t *testing.T) {
 	require.Error(err, "expected an error")
 
 	// TODO(yy): should also test `InitNextRevocation` is called on
-	// `lnwallet.LightningWallet` once it's interfaced.
+	// `lnwallet.AetherWallet` once it's interfaced.
 }
 
 func assertMsgSent(t *testing.T, conn *mockMessageConn,
@@ -3101,7 +3101,7 @@ func TestLogForceCloseResultWithoutTx(t *testing.T) {
 }
 
 // TODO(yy): add test for `addActiveChannel` and `handleNewActiveChannel` once
-// we have interfaced `lnwallet.LightningChannel` and
+// we have interfaced `lnwallet.AetherChannel` and
 // `*contractcourt.ChainArbitrator`.
 
 // TestHandleNewPendingChannel checks the method `handleNewPendingChannel`
@@ -3157,7 +3157,7 @@ func TestHandleNewPendingChannel(t *testing.T) {
 
 			// Create the test state.
 			peer.activeChannels.Store(
-				chanIDActive, &lnwallet.LightningChannel{},
+				chanIDActive, &lnwallet.AetherChannel{},
 			)
 			peer.activeChannels.Store(chanIDPending, nil)
 
@@ -3236,7 +3236,7 @@ func TestHandleRemovePendingChannel(t *testing.T) {
 
 		// Create the test state.
 		peer.activeChannels.Store(
-			chanIDActive, &lnwallet.LightningChannel{},
+			chanIDActive, &lnwallet.AetherChannel{},
 		)
 		peer.activeChannels.Store(chanIDPending, nil)
 
@@ -3638,7 +3638,7 @@ func TestHasActiveChannels(t *testing.T) {
 	// this, hasActiveChannels must flip to true because the peer now
 	// holds a non-pending channel.
 	activeID := lnwire.ChannelID{0x01}
-	peer.activeChannels.Store(activeID, &lnwallet.LightningChannel{})
+	peer.activeChannels.Store(activeID, &lnwallet.AetherChannel{})
 	peer.numActiveChans.Add(1)
 	require.True(t, peer.hasActiveChannels())
 	require.Equal(t, int32(1), peer.numActiveChans.Load())

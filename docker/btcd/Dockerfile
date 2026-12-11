@@ -9,7 +9,7 @@ RUN apk add --no-cache git gcc musl-dev
 
 WORKDIR $GOPATH/src/github.com/btcsuite/btcd
 
-# Pin down btcd to a version that we know works with lnd.
+# Pin down btcd to a version that we know works with ant.
 ARG BTCD_VERSION=v0.25.0
 
 # Grab and install the latest version of of btcd and all related dependencies.
@@ -50,11 +50,11 @@ RUN apk add --no-cache \
     && chmod +x start-btcctl.sh \
     && chmod +x start-btcd.sh \
     # Manually generate certificate and add all domains, it is needed to connect
-    # "btcctl" and "lnd" to "btcd" over docker links.
+    # "btcctl" and "ant" to "btcd" over docker links.
     && "/bin/gencerts" --host="*" --host="blockchain" --directory="/rpc" --force
 
 # Create a volume to house pregenerated RPC credentials. This will be
-# shared with any lnd, btcctl containers so they can securely query btcd's RPC
+# shared with any ant, btcctl containers so they can securely query btcd's RPC
 # server.
 # You should NOT do this before certificate generation!
 # Otherwise manually generated certificate will be overridden with shared

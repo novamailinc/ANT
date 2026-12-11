@@ -1,0 +1,52 @@
+=== go vet aether ===
+vet exit:0
+=== go test aether -v ===
+panic: non-contiguous repeated field
+
+goroutine 1 [running]:
+google.golang.org/protobuf/internal/filedesc.(*File).unmarshalSeed(0x22f255684d20, {0x15fc8e0, 0xcead, 0xcead})
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/protobuf-go-hex-display@v1.36.11-hex-display/internal/filedesc/desc_init.go:142 +0x16eb
+google.golang.org/protobuf/internal/filedesc.newRawFile({{0x29b9422, 0x20}, {0x15fc8e0, 0xcead, 0xcead}, 0x16, 0xed, 0x0, 0x1, {0x2c4be70, ...}, ...})
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/protobuf-go-hex-display@v1.36.11-hex-display/internal/filedesc/desc_init.go:30 +0x208
+google.golang.org/protobuf/internal/filedesc.Builder.Build({{0x29b9422, 0x20}, {0x15fc8e0, 0xcead, 0xcead}, 0x16, 0xed, 0x0, 0x1, {0x2c4be70, ...}, ...})
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/protobuf-go-hex-display@v1.36.11-hex-display/internal/filedesc/build.go:105 +0x11e
+google.golang.org/protobuf/internal/filetype.Builder.Build({{{0x29b9422, 0x20}, {0x15fc8e0, 0xcead, 0xcead}, 0x16, 0xed, 0x0, 0x1, {0x0, ...}, ...}, ...})
+	/home/hatch/go/pkg/mod/github.com/lightninglabs/protobuf-go-hex-display@v1.36.11-hex-display/internal/filetype/build.go:138 +0x19b
+github.com/novamailinc/ant/lnrpc.file_aether_proto_init()
+	/home/hatch/workspace/ant/lnrpc/lightning.pb.go:21647 +0x9b1
+github.com/novamailinc/ant/lnrpc.init.0()
+	/home/hatch/workspace/ant/lnrpc/lightning.pb.go:21569 +0xf
+FAIL	github.com/novamailinc/ant/aether	0.108s
+FAIL
+=== go test lnwallet confscale ===
+    confscale_test.go:277: 
+        	Error Trace:	/home/hatch/workspace/ant/lnwallet/confscale_test.go:277
+        	Error:      	Not equal: 
+        	            	expected: 0x3
+        	            	actual  : 0x6
+        	Test:       	TestScaleNumConfsKnownValues/half_max_channel_no_push
+        	Messages:   	chanAmt=5000000000, pushAmt=0
+=== RUN   TestScaleNumConfsKnownValues/max_channel_no_push
+=== RUN   TestScaleNumConfsKnownValues/wumbo_channel
+=== RUN   TestScaleNumConfsKnownValues/small_channel_with_push
+=== RUN   TestScaleNumConfsKnownValues/medium_channel_with_significant_push
+    confscale_test.go:277: 
+        	Error Trace:	/home/hatch/workspace/ant/lnwallet/confscale_test.go:277
+        	Error:      	Not equal: 
+        	            	expected: 0x3
+        	            	actual  : 0x6
+        	Test:       	TestScaleNumConfsKnownValues/medium_channel_with_significant_push
+        	Messages:   	chanAmt=2500000000, pushAmt=2500000000000
+--- FAIL: TestScaleNumConfsKnownValues (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/zero_amounts (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/tiny_channel (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/small_channel_no_push (0.00s)
+    --- FAIL: TestScaleNumConfsKnownValues/half_max_channel_no_push (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/max_channel_no_push (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/wumbo_channel (0.00s)
+    --- PASS: TestScaleNumConfsKnownValues/small_channel_with_push (0.00s)
+    --- FAIL: TestScaleNumConfsKnownValues/medium_channel_with_significant_push (0.00s)
+FAIL
+FAIL	github.com/novamailinc/ant/lnwallet	0.123s
+FAIL
+=== go build cmd/ant ===

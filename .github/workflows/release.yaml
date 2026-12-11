@@ -48,7 +48,7 @@ jobs:
         id: version
         run: |
           # Reuse the binary's version so tag selection follows build.Version.
-          version=$(go run ./cmd/lnd --version | awk '{print $3}')
+          version=$(go run ./cmd/ant --version | awk '{print $3}')
 
           # Development branches use patch 99 and have no release to prepare.
           if [[ "$version" =~ ^[0-9]+\.[0-9]+\.99(-|$) ]]; then
@@ -83,12 +83,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          name: lnd ${{ env.RELEASE_VERSION }}
+          name: ant ${{ env.RELEASE_VERSION }}
           tag_name: ${{ env.RELEASE_VERSION }}
           target_commitish: ${{ github.sha }}
           draft: true
           prerelease: false
-          files: lnd-${{ env.RELEASE_VERSION }}/*
+          files: ant-${{ env.RELEASE_VERSION }}/*
           body: |
             Prepared from commit `${{ github.sha }}` by
             [this workflow run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}).
@@ -103,7 +103,7 @@ jobs:
             In order to verify the release, you'll need to have `gpg` or `gpg2` installed on your system. Once you've obtained a copy (and hopefully verified that as well), you'll first need to import the keys that have signed this release if you haven't done so already: 
 
             ```
-            curl https://raw.githubusercontent.com/lightningnetwork/lnd/master/scripts/keys/roasbeef.asc | gpg --import
+            curl https://raw.githubusercontent.com/lightningnetwork/ant/master/scripts/keys/roasbeef.asc | gpg --import
             ```
 
             Once you have the required PGP keys, you can verify the release (assuming `manifest-roasbeef-${{ env.RELEASE_VERSION }}.sig` and `manifest-${{ env.RELEASE_VERSION }}.txt` are in the current directory) with:
@@ -138,7 +138,7 @@ jobs:
 
             ## Verifying the Release Binaries
 
-            Our release binaries are fully reproducible. Third parties are able to verify that the release binaries were produced properly without having to trust the release manager(s). See our [reproducible builds guide](https://github.com/lightningnetwork/lnd/blob/master/docs/release.md) for how this can be achieved.
+            Our release binaries are fully reproducible. Third parties are able to verify that the release binaries were produced properly without having to trust the release manager(s). See our [reproducible builds guide](https://github.com/lightningnetwork/ant/blob/master/docs/release.md) for how this can be achieved.
             The release binaries are compiled with `go${{ env.GO_VERSION }}`, which is required by verifiers to arrive at the same ones.
             They include the following build tags: `autopilotrpc`, `signrpc`, `walletrpc`, `chainrpc`, `invoicesrpc`, `neutrinorpc`, `routerrpc`, `watchtowerrpc`, `monitoring`, `peersrpc`, `kvdb_postrgres`, `kvdb_etcd` and `kvdb_sqlite`. Note that these are already included in the release script, so they do not need to be provided.
 
@@ -155,32 +155,32 @@ jobs:
 
             ## Verifying the Docker Images
 
-            To verify the `lnd` and `lncli` binaries inside the docker images against the signed, reproducible release binaries, there is a verification script in the image that can be called (before starting the container for example):
+            To verify the `ant` and `antcli` binaries inside the docker images against the signed, reproducible release binaries, there is a verification script in the image that can be called (before starting the container for example):
 
             ```shell
-            $ docker run --rm --entrypoint="" lightninglabs/lnd:${{ env.RELEASE_VERSION }} /verify-install.sh ${{ env.RELEASE_VERSION }}
+            $ docker run --rm --entrypoint="" lightninglabs/ant:${{ env.RELEASE_VERSION }} /verify-install.sh ${{ env.RELEASE_VERSION }}
             $ OK=$?
             $ if [ "$OK" -ne "0" ]; then echo "Verification failed!"; exit 1; done
-            $ docker run lightninglabs/lnd [command-line options]
+            $ docker run lightninglabs/ant [command-line options]
             ```
 
             # Building the Contained Release 
 
             Users are able to rebuild the target release themselves without having to fetch any of the dependencies. In order to do so, assuming
-            that `vendor.tar.gz` and `lnd-source-${{ env.RELEASE_VERSION }}.tar.gz` are in the current directory, follow these steps:
+            that `vendor.tar.gz` and `ant-source-${{ env.RELEASE_VERSION }}.tar.gz` are in the current directory, follow these steps:
 
             ```
-            tar -xvzf lnd-source-${{ env.RELEASE_VERSION }}.tar.gz
-            mv vendor.tar.gz lnd-source/
-            cd lnd-source
+            tar -xvzf ant-source-${{ env.RELEASE_VERSION }}.tar.gz
+            mv vendor.tar.gz ant-source/
+            cd ant-source
             tar -xvzf vendor.tar.gz
-            go install -v -mod=vendor -ldflags "-X github.com/lightningnetwork/lnd/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/lnd
-            go install -v -mod=vendor -ldflags "-X github.com/lightningnetwork/lnd/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/lncli
+            go install -v -mod=vendor -ldflags "-X github.com/lightningnetwork/ant/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/ant
+            go install -v -mod=vendor -ldflags "-X github.com/lightningnetwork/ant/build.Commit=${{ env.RELEASE_VERSION }}" ./cmd/antcli
             ```
 
             The `-mod=vendor` flag tells the `go build` command that it doesn't need to fetch the dependencies, and instead, they're all enclosed in the local vendor directory. 
 
-            Additionally, it's now possible to use the [enclosed `release.sh` script to bundle a release for a _specific_ system like so](https://github.com/lightningnetwork/lnd/pull/2191): 
+            Additionally, it's now possible to use the [enclosed `release.sh` script to bundle a release for a _specific_ system like so](https://github.com/lightningnetwork/ant/pull/2191): 
 
             ```
             make release sys="linux-arm64 darwin-amd64"

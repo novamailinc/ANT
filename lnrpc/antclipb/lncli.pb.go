@@ -26,8 +26,8 @@ type VersionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The version information for lncli.
 	Lncli *verrpc.Version `protobuf:"bytes,1,opt,name=lncli,proto3" json:"lncli,omitempty"`
-	// The version information for lnd.
-	Lnd           *verrpc.Version `protobuf:"bytes,2,opt,name=lnd,proto3" json:"lnd,omitempty"`
+	// The version information for ant.
+	Lnd           *verrpc.Version `protobuf:"bytes,2,opt,name=ant,proto3" json:"ant,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -104,7 +104,7 @@ var file_lnclipb_lncli_proto_goTypes = []any{
 }
 var file_lnclipb_lncli_proto_depIdxs = []int32{
 	1, // 0: lnclipb.VersionResponse.lncli:type_name -> verrpc.Version
-	1, // 1: lnclipb.VersionResponse.lnd:type_name -> verrpc.Version
+	1, // 1: lnclipb.VersionResponse.ant:type_name -> verrpc.Version
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name

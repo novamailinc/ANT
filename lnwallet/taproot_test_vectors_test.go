@@ -840,12 +840,12 @@ var taprootChanType = channeldb.SingleFunderTweaklessBit |
 	channeldb.SimpleTaprootFeatureBit |
 	channeldb.TaprootFinalBit
 
-// createTaprootTestChannelsForVectors creates a pair of LightningChannel
+// createTaprootTestChannelsForVectors creates a pair of AetherChannel
 // instances configured for taproot test vector generation. All keys are
 // deterministic.
 func createTaprootTestChannelsForVectors(tc *taprootTestContext,
 	feeRate btcutil.Amount, remoteBalance,
-	localBalance btcutil.Amount) (*LightningChannel, *LightningChannel) {
+	localBalance btcutil.Amount) (*AetherChannel, *AetherChannel) {
 
 	t := tc.t
 
@@ -1073,7 +1073,7 @@ func createTaprootTestChannelsForVectors(tc *taprootTestContext,
 
 	auxSigner := NewDefaultAuxSignerMock(t)
 	remotePool := NewSigPool(1, remoteSigner)
-	channelRemote, err := NewLightningChannel(
+	channelRemote, err := NewAetherChannel(
 		remoteSigner, remoteChannelState, remotePool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(auxSigner),
@@ -1083,7 +1083,7 @@ func createTaprootTestChannelsForVectors(tc *taprootTestContext,
 	require.NoError(t, remotePool.Start())
 
 	localPool := NewSigPool(1, localSigner)
-	channelLocal, err := NewLightningChannel(
+	channelLocal, err := NewAetherChannel(
 		localSigner, localChannelState, localPool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(auxSigner),

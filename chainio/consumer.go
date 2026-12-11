@@ -33,7 +33,7 @@ type BeatConsumer struct {
 
 // NewBeatConsumer creates a new BlockConsumer.
 func NewBeatConsumer(quit chan struct{}, name string) BeatConsumer {
-	// Refuse to start `lnd` if the quit channel is not initialized. We
+	// Refuse to start `ant` if the quit channel is not initialized. We
 	// treat this case as if we are facing a nil pointer dereference, as
 	// there's no point to return an error here, which will cause the node
 	// to fail to be started anyway.

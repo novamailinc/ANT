@@ -11,7 +11,7 @@ import (
 
 // TestProxyNetSkipProxyLookups checks that, with SkipProxyForClearNetTargets
 // set, ProxyNet resolves clearnet hosts directly rather than through Tor, the
-// same way Dial connects to them (lnd#11584), while onion hosts still go
+// same way Dial connects to them (ant#11584), while onion hosts still go
 // through Tor.
 func TestProxyNetSkipProxyLookups(t *testing.T) {
 	t.Parallel()

@@ -382,12 +382,12 @@ func testNodeAnnouncement(ht *lntest.HarnessTest) {
 			"wid.onion:1234",
 	}
 
-	var lndArgs []string
+	var antArgs []string
 	for _, addr := range advertisedAddrs {
-		lndArgs = append(lndArgs, "--externalip="+addr)
+		antArgs = append(antArgs, "--externalip="+addr)
 	}
 
-	dave := ht.NewNode("Dave", lndArgs)
+	dave := ht.NewNode("Dave", antArgs)
 
 	// We must let Dave have an open channel before he can send a node
 	// announcement, so we open a channel with Bob,
@@ -428,7 +428,7 @@ func testUpdateNodeAnnouncement(ht *lntest.HarnessTest) {
 	bob := ht.NewNodeWithCoins("Bob", nil)
 	ht.EnsureConnected(alice, bob)
 
-	var lndArgs []string
+	var antArgs []string
 
 	// Add some exta addresses to the default ones.
 	extraAddrs := []string{
@@ -438,9 +438,9 @@ func testUpdateNodeAnnouncement(ht *lntest.HarnessTest) {
 			"wid.onion:1234",
 	}
 	for _, addr := range extraAddrs {
-		lndArgs = append(lndArgs, "--externalip="+addr)
+		antArgs = append(antArgs, "--externalip="+addr)
 	}
-	dave := ht.NewNode("Dave", lndArgs)
+	dave := ht.NewNode("Dave", antArgs)
 
 	// assertNodeAnn is a helper closure that checks a given node update
 	// from Dave is seen by Alice.
@@ -481,10 +481,10 @@ func testUpdateNodeAnnouncement(ht *lntest.HarnessTest) {
 		)
 	}
 
-	// Test that we can't modify a feature bit that is known to LND.
+	// Test that we can't modify a feature bit that is known to ANT.
 	reservedFeatureBit := lnrpc.FeatureBit_WUMBO_CHANNELS_REQ
 	_, known := lnwire.Features[lnwire.FeatureBit(reservedFeatureBit)]
-	require.True(ht, known, "feature bit should be known to lnd")
+	require.True(ht, known, "feature bit should be known to ant")
 
 	nodeAnnReq := &peersrpc.NodeAnnouncementUpdateRequest{
 		FeatureUpdates: []*peersrpc.UpdateFeatureAction{
@@ -503,7 +503,7 @@ func testUpdateNodeAnnouncement(ht *lntest.HarnessTest) {
 	// set/unset) and test that we can update it accordingly.
 	featureBit := lnrpc.FeatureBit(999)
 	_, known = lnwire.Features[lnwire.FeatureBit(featureBit)]
-	require.False(ht, known, "feature bit should be unknown to lnd")
+	require.False(ht, known, "feature bit should be unknown to ant")
 	featureIdx := uint32(featureBit)
 	_, ok := resp.Features[featureIdx]
 	require.False(ht, ok, "unexpected feature bit enabled by default")
@@ -756,13 +756,13 @@ func testSelfNodeAnnouncementPersistence(ht *lntest.HarnessTest) {
 	assertNodeInfo(resp, "alice", "#eeeeee")
 
 	// Now we restart the node with custom values in the config.
-	lndArgs := []string{
+	antArgs := []string{
 		"--externalip=192.168.1.12:8333",
 		"--externalip=192.168.1.13:8333",
 		"--alias=alice-updated",
 		"--color=#ffffff",
 	}
-	ht.RestartNodeWithExtraArgs(alice, lndArgs)
+	ht.RestartNodeWithExtraArgs(alice, antArgs)
 
 	// Get the node info and verify that the values are the same as the
 	// ones we set in the config (and not the updated values).

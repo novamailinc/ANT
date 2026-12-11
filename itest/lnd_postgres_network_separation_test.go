@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// testPostgresNetworkSeparation verifies that lnd refuses to start when the
+// testPostgresNetworkSeparation verifies that ant refuses to start when the
 // active Bitcoin network does not match the network stored in the postgres
 // chain_params table. This prevents silent data corruption that would occur if
 // a user accidentally reused the same postgres DSN across different networks.
@@ -19,12 +19,12 @@ import (
 // is exercised for SQLite at the unit-test level in chainparams/store_test.go.
 //
 // The test flow is:
-//  1. Start lnd on regtest with native SQL enabled → first startup writes
+//  1. Start ant on regtest with native SQL enabled → first startup writes
 //     "regtest" into the chain_params table.
 //  2. Restart with the same postgres DSN and regtest → must succeed, proving
 //     ValidateNetwork passes when the active network matches the stored one.
 //  3. Stop the node.
-//  4. Restart lnd with the same postgres DSN but switch to simnet → lnd must
+//  4. Restart ant with the same postgres DSN but switch to simnet → ant must
 //     detect the network mismatch and exit with an error.
 func testPostgresNetworkSeparation(ht *lntest.HarnessTest) {
 	// This test is only relevant for the postgres backend with native SQL.
@@ -44,7 +44,7 @@ func testPostgresNetworkSeparation(ht *lntest.HarnessTest) {
 	require.NoError(ht, alice.Stop())
 
 	// Direct store check: simnet vs stored regtest must be
-	// ErrNetworkMismatch, independent of whether lnd's process failed for
+	// ErrNetworkMismatch, independent of whether ant's process failed for
 	// the right reason.
 	store, err := sqldb.NewPostgresStore(&sqldb.PostgresConfig{
 		Dsn:     alice.Cfg.PostgresDsn,
@@ -59,14 +59,14 @@ func testPostgresNetworkSeparation(ht *lntest.HarnessTest) {
 	)
 	require.ErrorIs(ht, err, chainparams.ErrNetworkMismatch)
 
-	// Process-level check: restart lnd with simnet while the DB still says
+	// Process-level check: restart ant with simnet while the DB still says
 	// regtest — must exit early (ValidateNetwork during startup).
 	//
 	// Now restart alice but override the network to simnet. The DSN still
-	// points at the same postgres database, so lnd should detect the
+	// points at the same postgres database, so ant should detect the
 	// mismatch and refuse to start.
 	//
-	// ExtraArgs are appended last when building the lnd command line and
+	// ExtraArgs are appended last when building the ant command line and
 	// therefore take precedence over the generated --bitcoin.regtest flag,
 	// effectively switching the node to simnet.
 	alice.Cfg.NetParams = &chaincfg.SimNetParams

@@ -71,7 +71,7 @@ func (m MessageType) String() string {
 	}
 }
 
-// Serializable is an interface which defines a lightning wire serializable
+// Serializable is an interface which defines a aether wire serializable
 // object.
 type Serializable interface {
 	// Decode reads the bytes stream and converts it to the object.
@@ -82,7 +82,7 @@ type Serializable interface {
 	Encode(io.Writer, uint32) error
 }
 
-// Message is an interface that defines a lightning wire protocol message. The
+// Message is an interface that defines a aether wire protocol message. The
 // interface is general in order to allow implementing types full control over
 // the representation of its data.
 type Message interface {
@@ -126,7 +126,7 @@ func makeEmptyMessage(msgType MessageType) (Message, error) {
 	return msg, nil
 }
 
-// WriteMessage writes a lightning Message to w including the necessary header
+// WriteMessage writes a aether Message to w including the necessary header
 // information and returns the number of bytes written.
 func WriteMessage(w io.Writer, msg Message, pver uint32) (int, error) {
 	totalBytes := 0

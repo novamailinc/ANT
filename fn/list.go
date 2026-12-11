@@ -1,5 +1,5 @@
 // Copyright (c) 2009 The Go Authors. All rights reserved.
-// Copyright (c) 2024 AETHER Labs and the AETHER NETWORK Developers
+// Copyright (c) 2024 Lightning Labs and the Lightning Network Developers
 
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are

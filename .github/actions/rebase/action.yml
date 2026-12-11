@@ -10,6 +10,6 @@ runs:
       run: |
         git remote add upstream https://github.com/${{ github.repository }}
         git fetch upstream ${{ github.base_ref }}:refs/remotes/upstream/${{ github.base_ref }}
-        export GIT_COMMITTER_EMAIL="lnd-ci@example.com"
-        export GIT_COMMITTER_NAME="LND CI"
+        export GIT_COMMITTER_EMAIL="ant-ci@example.com"
+        export GIT_COMMITTER_NAME="ANT CI"
         git rebase upstream/${{ github.base_ref }}

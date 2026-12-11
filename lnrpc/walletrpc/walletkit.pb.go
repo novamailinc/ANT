@@ -1128,7 +1128,7 @@ type AddressProperty struct {
 	//The address encoded using the appropriate format depending on the
 	//address type (base58, bech32, bech32m).
 	//
-	//Note that lnd's internal/custom keys for channels and other
+	//Note that ant's internal/custom keys for channels and other
 	//functionality are derived from the same scope. Since they
 	//aren't really used as addresses and will never have an
 	//on-chain balance, we'll show the public key instead (only if
@@ -1626,7 +1626,7 @@ type ListAddressesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// An optional filter to only return addresses matching this account.
 	AccountName string `protobuf:"bytes,1,opt,name=account_name,json=accountName,proto3" json:"account_name,omitempty"`
-	// An optional flag to return LND's custom accounts (Purpose=1017)
+	// An optional flag to return ANT's custom accounts (Purpose=1017)
 	// public key along with other addresses.
 	ShowCustomAccounts bool `protobuf:"varint,2,opt,name=show_custom_accounts,json=showCustomAccounts,proto3" json:"show_custom_accounts,omitempty"`
 	unknownFields      protoimpl.UnknownFields
@@ -3429,7 +3429,7 @@ func (*PendingSweepsRequest) Descriptor() ([]byte, []int) {
 type PendingSweepsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//
-	//The set of outputs currently being swept by lnd's central batching engine.
+	//The set of outputs currently being swept by ant's central batching engine.
 	PendingSweeps []*PendingSweep `protobuf:"bytes,1,rep,name=pending_sweeps,json=pendingSweeps,proto3" json:"pending_sweeps,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -3809,7 +3809,7 @@ type ListSweepsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//
 	//Retrieve the full sweep transaction details. If false, only the sweep txids
-	//will be returned. Note that some sweeps that LND publishes will have been
+	//will be returned. Note that some sweeps that ANT publishes will have been
 	//replaced-by-fee, so will not be included in this output.
 	Verbose bool `protobuf:"varint,1,opt,name=verbose,proto3" json:"verbose,omitempty"`
 	//
@@ -4091,7 +4091,7 @@ type FundPsbtRequest struct {
 	// The custom lock ID to use for the inputs in the funded PSBT. The value
 	// if set must be exactly 32 bytes long. If empty, the default lock ID will
 	// be used. This field is required when input_lease_no_expiry is true and
-	// must not be all zero or LND's reserved internal lock ID. Persist it
+	// must not be all zero or ANT's reserved internal lock ID. Persist it
 	// before funding and use ReleaseOutput to unlock an abandoned PSBT whose
 	// spend never confirms.
 	CustomLockId []byte `protobuf:"bytes,13,opt,name=custom_lock_id,json=customLockId,proto3" json:"custom_lock_id,omitempty"`

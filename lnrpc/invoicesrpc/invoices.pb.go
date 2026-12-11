@@ -306,7 +306,7 @@ func (x *AddHoldInvoiceRequest) GetPrivate() bool {
 type AddHoldInvoiceResp struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//
-	//A bare-bones invoice for a payment within the Lightning Network. With the
+	//A bare-bones invoice for a payment within the AETHER NETWORK. With the
 	//details of the invoice, the sender has all the data necessary to send a
 	//payment to the recipient.
 	PaymentRequest string `protobuf:"bytes,1,opt,name=payment_request,json=paymentRequest,proto3" json:"payment_request,omitempty"`

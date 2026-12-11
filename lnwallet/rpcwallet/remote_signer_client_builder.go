@@ -23,7 +23,7 @@ const (
 )
 
 // ErrSignerSubServersMissing is returned when the node has been configured to
-// act as a remote signer node, but lnd was built without the sub-servers that
+// act as a remote signer node, but ant was built without the sub-servers that
 // are required to service signing requests.
 var ErrSignerSubServersMissing = errors.New("unable to act as a remote " +
 	"signer node")
@@ -93,9 +93,9 @@ func (b *rscBuilder) Build(subServers []lnrpc.SubServer) (
 		// signer, this is a misconfiguration we must surface instead of
 		// silently ignoring it.
 		if b.cfg.IsSignerNode() {
-			return nil, fmt.Errorf("%w: lnd was built without "+
+			return nil, fmt.Errorf("%w: ant was built without "+
 				"the %s sub-server(s), which are required to "+
-				"service signing requests. Rebuild lnd with "+
+				"service signing requests. Rebuild ant with "+
 				"the %q and %q build tags enabled (e.g. 'make "+
 				"build with-rpc=1'), or use an official "+
 				"release build", ErrSignerSubServersMissing,

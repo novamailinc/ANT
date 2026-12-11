@@ -9,7 +9,7 @@ import (
 	"github.com/novamailinc/ant/lnwallet"
 )
 
-// testMaxChannelSize tests that lnd handles --maxchansize parameter correctly.
+// testMaxChannelSize tests that ant handles --maxchansize parameter correctly.
 // Wumbo nodes should enforce a default soft limit of 10 BTC by default. This
 // limit can be adjusted with --maxchansize config option.
 func testMaxChannelSize(ht *lntest.HarnessTest) {

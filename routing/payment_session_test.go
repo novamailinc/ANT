@@ -97,7 +97,7 @@ func TestUpdateAdditionalEdge(t *testing.T) {
 	require.NoError(t, err, "failed to get node id")
 
 	// Create a payment with a route hint.
-	payment := &LightningPayment{
+	payment := &AetherPayment{
 		Target: testNode.PubKeyBytes,
 		Amount: 1000,
 		RouteHints: [][]zpay32.HopHint{{
@@ -181,7 +181,7 @@ func TestRequestRoute(t *testing.T) {
 	cltvLimit := uint32(30)
 	finalCltvDelta := uint16(8)
 
-	payment := &LightningPayment{
+	payment := &AetherPayment{
 		CltvLimit:      cltvLimit,
 		FinalCLTVDelta: finalCltvDelta,
 		Amount:         1000,
@@ -265,7 +265,7 @@ func TestRequestRouteWithOrigin(t *testing.T) {
 	selfNode := route.Vertex{0xaa}
 	gatewayNode := route.Vertex{0xbb}
 
-	payment := &LightningPayment{
+	payment := &AetherPayment{
 		Amount:   1000,
 		FeeLimit: 1000,
 	}

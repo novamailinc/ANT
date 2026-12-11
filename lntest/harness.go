@@ -48,9 +48,9 @@ const (
 	// opening a channel.
 	numBlocksOpenChannel = 6
 
-	// lndErrorChanSize specifies the buffer size used to receive errors
-	// from lnd process.
-	lndErrorChanSize = 10
+	// antErrorChanSize specifies the buffer size used to receive errors
+	// from ant process.
+	antErrorChanSize = 10
 
 	// maxBlocksAllowed specifies the max allowed value to be used when
 	// mining blocks.
@@ -93,12 +93,12 @@ type HarnessTest struct {
 	manager *nodeManager
 
 	// feeService is a web service that provides external fee estimates to
-	// lnd.
+	// ant.
 	feeService WebFeeService
 
-	// Channel for transmitting stderr output from failed lightning node
+	// Channel for transmitting stderr output from failed aether node
 	// to main process.
-	lndErrorChan chan error
+	antErrorChan chan error
 
 	// runCtx is a context with cancel method. It's used to signal when the
 	// node needs to quit, and used as the parent context when spawning
@@ -147,7 +147,7 @@ func WithAMP() HarnessOpt {
 
 // NewHarnessTest creates a new instance of a harnessTest from a regular
 // testing.T instance.
-func NewHarnessTest(t *testing.T, lndBinary string, feeService WebFeeService,
+func NewHarnessTest(t *testing.T, antBinary string, feeService WebFeeService,
 	dbBackend node.DatabaseBackend, nativeSQL bool) *HarnessTest {
 
 	t.Helper()
@@ -155,7 +155,7 @@ func NewHarnessTest(t *testing.T, lndBinary string, feeService WebFeeService,
 	// Create the run context.
 	ctxt, cancel := context.WithCancel(t.Context())
 
-	manager := newNodeManager(lndBinary, dbBackend, nativeSQL)
+	manager := newNodeManager(antBinary, dbBackend, nativeSQL)
 
 	return &HarnessTest{
 		T:          t,
@@ -165,26 +165,26 @@ func NewHarnessTest(t *testing.T, lndBinary string, feeService WebFeeService,
 		cancel:     cancel,
 		// We need to use buffered channel here as we don't want to
 		// block sending errors.
-		lndErrorChan: make(chan error, lndErrorChanSize),
+		antErrorChan: make(chan error, antErrorChanSize),
 	}
 }
 
 // Start will assemble the chain backend and the miner for the HarnessTest. It
-// also starts the fee service and watches lnd process error.
+// also starts the fee service and watches ant process error.
 func (h *HarnessTest) Start(chain node.BackendConfig,
 	miner *miner.HarnessMiner) {
 
 	// Spawn a new goroutine to watch for any fatal errors that any of the
-	// running lnd processes encounter. If an error occurs, then the test
+	// running ant processes encounter. If an error occurs, then the test
 	// case should naturally as a result and we log the server error here
 	// to help debug.
 	go func() {
 		select {
-		case err, more := <-h.lndErrorChan:
+		case err, more := <-h.antErrorChan:
 			if !more {
 				return
 			}
-			h.Logf("lnd finished with error (stderr):\n%v", err)
+			h.Logf("ant finished with error (stderr):\n%v", err)
 
 		case <-h.runCtx.Done():
 			return
@@ -272,7 +272,7 @@ func (h *HarnessTest) setupWatchOnlyNode(name string,
 }
 
 // createAndSendOutput send amt satoshis from the internal mining node to the
-// targeted lightning node using a P2WKH address. No blocks are mined so
+// targeted aether node using a P2WKH address. No blocks are mined so
 // transactions will sit unconfirmed in mempool.
 func (h *HarnessTest) createAndSendOutput(target *node.HarnessNode,
 	amt btcutil.Amount, addrType lnrpc.AddressType) {
@@ -299,7 +299,7 @@ func (h *HarnessTest) Stop() {
 
 	h.shutdownAllNodes()
 
-	close(h.lndErrorChan)
+	close(h.antErrorChan)
 
 	// Stop the fee service.
 	err := h.feeService.Stop()
@@ -350,7 +350,7 @@ func (h *HarnessTest) Subtest(t *testing.T) *HarnessTest {
 		manager:      h.manager,
 		miner:        h.miner,
 		feeService:   h.feeService,
-		lndErrorChan: make(chan error, lndErrorChanSize),
+		antErrorChan: make(chan error, antErrorChanSize),
 	}
 
 	// Inherit context from the main test.
@@ -691,7 +691,7 @@ func (h *HarnessTest) newNodeWithSeed(name string,
 	}
 
 	// Pass the init request via rpc to finish unlocking the node. This
-	// will also initialize the macaroon-authenticated LightningClient.
+	// will also initialize the macaroon-authenticated AetherClient.
 	adminMac, err := h.manager.initWalletAndNode(node, initReq)
 	require.NoErrorf(h, err, "failed to unlock and init node %s",
 		node.Name())
@@ -706,7 +706,7 @@ func (h *HarnessTest) newNodeWithSeed(name string,
 // RestoreNodeWithSeed fully initializes a HarnessNode using a chosen mnemonic,
 // password, recovery window, and optionally a set of static channel backups.
 // After providing the initialization request to unlock the node, this method
-// will finish initializing the LightningClient such that the HarnessNode can
+// will finish initializing the AetherClient such that the HarnessNode can
 // be used for regular rpc operations.
 func (h *HarnessTest) RestoreNodeWithSeed(name string, extraArgs []string,
 	password []byte, mnemonic []string, rootKey string,
@@ -825,7 +825,7 @@ func (h *HarnessTest) StartWatchOnly(hn *node.HarnessNode, name string,
 	}
 
 	// Pass the init request via rpc to finish unlocking the node. This
-	// will also initialize the macaroon-authenticated LightningClient.
+	// will also initialize the macaroon-authenticated AetherClient.
 	_, err = h.manager.initWalletAndNode(hn, initReq)
 	require.NoErrorf(h, err, "failed to init node %s", name)
 }
@@ -1501,7 +1501,7 @@ func (h *HarnessTest) UsesClosedChanTombstones() bool {
 }
 
 // fundCoins attempts to send amt satoshis from the internal mining node to the
-// targeted lightning node. The confirmed boolean indicates whether the
+// targeted aether node. The confirmed boolean indicates whether the
 // transaction that pays to the target should confirm. For neutrino backend,
 // the `confirmed` param is ignored.
 func (h *HarnessTest) fundCoins(amt btcutil.Amount, target *node.HarnessNode,
@@ -1509,7 +1509,7 @@ func (h *HarnessTest) fundCoins(amt btcutil.Amount, target *node.HarnessNode,
 
 	initialBalance := target.RPC.WalletBalance()
 
-	// First, obtain an address from the target lightning node, preferring
+	// First, obtain an address from the target aether node, preferring
 	// to receive a p2wkh address s.t the output can immediately be used as
 	// an input to a funding transaction.
 	req := &lnrpc.NewAddressRequest{Type: addrType}
@@ -1556,7 +1556,7 @@ func (h *HarnessTest) fundCoins(amt btcutil.Amount, target *node.HarnessNode,
 }
 
 // FundCoins attempts to send amt satoshis from the internal mining node to the
-// targeted lightning node using a P2WKH address. 1 blocks are mined after in
+// targeted aether node using a P2WKH address. 1 blocks are mined after in
 // order to confirm the transaction.
 func (h *HarnessTest) FundCoins(amt btcutil.Amount,
 	hn *node.HarnessNode) *wire.MsgTx {
@@ -1565,7 +1565,7 @@ func (h *HarnessTest) FundCoins(amt btcutil.Amount,
 }
 
 // FundCoinsUnconfirmed attempts to send amt satoshis from the internal mining
-// node to the targeted lightning node using a P2WKH address. No blocks are
+// node to the targeted aether node using a P2WKH address. No blocks are
 // mined after and the UTXOs are unconfirmed.
 func (h *HarnessTest) FundCoinsUnconfirmed(amt btcutil.Amount,
 	hn *node.HarnessNode) *wire.MsgTx {
@@ -1576,7 +1576,7 @@ func (h *HarnessTest) FundCoinsUnconfirmed(amt btcutil.Amount,
 }
 
 // FundCoinsNP2WKH attempts to send amt satoshis from the internal mining node
-// to the targeted lightning node using a NP2WKH address.
+// to the targeted aether node using a NP2WKH address.
 func (h *HarnessTest) FundCoinsNP2WKH(amt btcutil.Amount,
 	target *node.HarnessNode) *wire.MsgTx {
 
@@ -1586,7 +1586,7 @@ func (h *HarnessTest) FundCoinsNP2WKH(amt btcutil.Amount,
 }
 
 // FundCoinsP2TR attempts to send amt satoshis from the internal mining node to
-// the targeted lightning node using a P2TR address.
+// the targeted aether node using a P2TR address.
 func (h *HarnessTest) FundCoinsP2TR(amt btcutil.Amount,
 	target *node.HarnessNode) *wire.MsgTx {
 
@@ -1594,7 +1594,7 @@ func (h *HarnessTest) FundCoinsP2TR(amt btcutil.Amount,
 }
 
 // FundNumCoins attempts to send the given number of UTXOs from the internal
-// mining node to the targeted lightning node using a P2WKH address. Each UTXO
+// mining node to the targeted aether node using a P2WKH address. Each UTXO
 // has an amount of 1 BTC. 1 blocks are mined to confirm the tx.
 func (h *HarnessTest) FundNumCoins(hn *node.HarnessNode, num int) {
 	// Get the initial balance first.

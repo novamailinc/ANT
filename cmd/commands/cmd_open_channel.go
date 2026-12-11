@@ -38,7 +38,7 @@ with bitcoind), you can use this PSBT that contains the same address and amount:
 
 !!! WARNING !!!
 DO NOT PUBLISH the finished transaction by yourself or with another tool.
-lnd MUST publish it in the proper funding flow order OR THE FUNDS CAN BE LOST!
+ant MUST publish it in the proper funding flow order OR THE FUNDS CAN BE LOST!
 
 Paste the funded PSBT here to continue the funding flow.
 If your PSBT is very long (specifically, more than 4096 characters), please save
@@ -47,7 +47,7 @@ truncate the pasted text if it's too long.
 Base64 encoded PSBT (or path to file): `
 
 	userMsgSign = `
-PSBT verified by lnd, please continue the funding flow by signing the PSBT by
+PSBT verified by ant, please continue the funding flow by signing the PSBT by
 all required parties/devices. Once the transaction is fully signed, paste it
 again here either in base64 PSBT or hex encoded raw wire TX format.
 
@@ -252,7 +252,7 @@ var openChannelCommand = cli.Command{
 			Name: "no_publish",
 			Usage: "when using the interactive PSBT mode to open " +
 				"multiple channels in a batch, this flag " +
-				"instructs lnd to not publish the full batch " +
+				"instructs ant to not publish the full batch " +
 				"transaction just yet. For safety reasons " +
 				"this flag should be set for each of the " +
 				"batch's transactions except the very last",
@@ -369,7 +369,7 @@ func openChannel(ctx *cli.Context) error {
 	// than the peer_id, we can check if the host:port was also set to
 	// connect to it before opening the channel.
 	if req.NodePubkey != nil && ctx.IsSet("connect") {
-		addr := &lnrpc.LightningAddress{
+		addr := &lnrpc.AetherAddress{
 			Pubkey: hex.EncodeToString(req.NodePubkey),
 			Host:   ctx.String("connect"),
 		}
@@ -525,7 +525,7 @@ func openChannel(ctx *cli.Context) error {
 //	|  |-------channel open------------->|
 //	|                                    |
 func openChannelPsbt(rpcCtx context.Context, ctx *cli.Context,
-	client lnrpc.LightningClient,
+	client lnrpc.AetherClient,
 	req *lnrpc.OpenChannelRequest) error {
 
 	var (
@@ -716,7 +716,7 @@ func openChannelPsbt(rpcCtx context.Context, ctx *cli.Context,
 			}
 			err = sendFundingState(ctxc, ctx, verifyMsg)
 			if err != nil {
-				return fmt.Errorf("verifying PSBT by lnd "+
+				return fmt.Errorf("verifying PSBT by ant "+
 					"failed: %v", err)
 			}
 
@@ -724,7 +724,7 @@ func openChannelPsbt(rpcCtx context.Context, ctx *cli.Context,
 			// be signed by the user.
 			fmt.Print(userMsgSign)
 
-			// Read the signed PSBT and send it to lnd.
+			// Read the signed PSBT and send it to ant.
 			finalTxStr, err := readTerminalOrFile(quit)
 			if err == io.EOF {
 				return nil

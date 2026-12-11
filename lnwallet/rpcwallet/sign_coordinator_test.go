@@ -1320,12 +1320,12 @@ func TestRemoteSignerReadinessConfirmation(t *testing.T) {
 }
 
 // TestRemoteSignerRegistrationExchangesLndVersion verifies the coordinator
-// accepts a compatible registration carrying a differing peer lnd_version and
+// accepts a compatible registration carrying a differing peer ant_version and
 // returns its own build version in RegistrationComplete.
 func TestRemoteSignerRegistrationExchangesLndVersion(t *testing.T) {
 	t.Parallel()
 
-	// Arrange an incoming stream presenting a differing lnd_version under
+	// Arrange an incoming stream presenting a differing ant_version under
 	// the supported protocol version.
 	coordinator := NewSignCoordinator(time.Second, time.Second)
 	t.Cleanup(coordinator.Stop)

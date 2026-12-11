@@ -20,12 +20,12 @@ import (
 
 const (
 	// mainnetSCBLaunchBlock is the approximate block height of the bitcoin
-	// mainnet chain of the date when SCBs first were released in lnd
+	// mainnet chain of the date when SCBs first were released in ant
 	// (v0.6.0-beta). The block date is 4/15/2019, 10:54 PM UTC.
 	mainnetSCBLaunchBlock = 571800
 
 	// testnetSCBLaunchBlock is the approximate block height of the bitcoin
-	// testnet3 chain of the date when SCBs first were released in lnd
+	// testnet3 chain of the date when SCBs first were released in ant
 	// (v0.6.0-beta). The block date is 4/16/2019, 08:04 AM UTC.
 	testnetSCBLaunchBlock = 1489300
 )

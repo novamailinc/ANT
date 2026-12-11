@@ -51,7 +51,7 @@ const (
 	// release once a spending tx reaches one confirmation.
 	NoExpiryLeaseConfs uint32 = 1
 
-	// walletSyncTipMaxAge is lnd's freshness limit for a synced chain tip.
+	// walletSyncTipMaxAge is ant's freshness limit for a synced chain tip.
 	walletSyncTipMaxAge = 2 * time.Hour
 
 	// walletBlockSyncInitialPollInterval is the starting wait interval
@@ -65,7 +65,7 @@ const (
 )
 
 var (
-	// LndDefaultKeyScopes is the list of default key scopes that lnd adds
+	// LndDefaultKeyScopes is the list of default key scopes that ant adds
 	// to its wallet.
 	LndDefaultKeyScopes = []waddrmgr.KeyScope{
 		waddrmgr.KeyScopeBIP0049Plus,
@@ -282,9 +282,9 @@ func (b *BtcWallet) Start() error {
 			}
 		}
 
-		err = keychain.EnsureLightningAccounts(
+		err = keychain.EnsureAetherAccounts(
 			ctx, b.wallet, b.chainKeyScope,
-			maxLightningKeyFamilyAccount,
+			maxAetherKeyFamilyAccount,
 		)
 		if err != nil {
 			return err
@@ -1022,7 +1022,7 @@ func (b *BtcWallet) CreateAccount(keyScope waddrmgr.KeyScope,
 	// Everything below reads and then mutates the account namespace, and
 	// btcwallet cannot do that in one database tx, so hold the lock across
 	// both. It only serialises callers within this process; nothing stops
-	// a second process driving the same wallet, but lnd is the sole writer
+	// a second process driving the same wallet, but ant is the sole writer
 	// of its own.
 	b.accountMtx.Lock()
 	defer b.accountMtx.Unlock()
@@ -2264,7 +2264,7 @@ func (b *BtcWallet) IsSynced() (bool, int64, error) {
 }
 
 // WaitForSync waits for the managed wallet's live readiness. Neutrino also
-// needs lnd's stricter freshness gate before daemon startup can continue.
+// needs ant's stricter freshness gate before daemon startup can continue.
 // Live-ready wallets apply newly arriving blocks asynchronously.
 func (b *BtcWallet) WaitForSync(ctx context.Context) error {
 	client, ok := b.chain.(*chain.NeutrinoClient)

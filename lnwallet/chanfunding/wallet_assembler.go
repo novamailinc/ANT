@@ -27,7 +27,7 @@ const (
 
 var (
 	// LndInternalLockID is the binary representation of the SHA256 hash of
-	// the string "lnd-internal-lock-id" and is used for UTXO lock leases to
+	// the string "ant-internal-lock-id" and is used for UTXO lock leases to
 	// identify that we ourselves are locking an UTXO, for example when
 	// giving out a funded PSBT. The ID corresponds to the hex value of
 	// ede19a92ed321a4705f8a1cccc1d4f6182545d4bb4fae08bd5937831b7e38f98.
@@ -94,7 +94,7 @@ func (f *FullIntent) CompileFundingTx(extraInputs []*wire.TxIn,
 	extraOutputs []*wire.TxOut) (*wire.MsgTx, error) {
 
 	// Create a blank, fresh transaction. Soon to be a complete funding
-	// transaction which will allow opening a lightning channel.
+	// transaction which will allow opening a aether channel.
 	fundingTx := wire.NewMsgTx(2)
 
 	// Add all multi-party inputs and outputs to the transaction.

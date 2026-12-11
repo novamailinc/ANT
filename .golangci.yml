@@ -182,7 +182,7 @@ linters:
         - github.com/ulikunitz/xz
         - github.com/gogo/protobuf
         - google.golang.org/protobuf
-        - github.com/lightningnetwork/lnd/sqldb
+        - github.com/lightningnetwork/ant/sqldb
         - github.com/lightningnetwork/lightning-onion
         # The sqldb/v2 module uses a fork of golang-migrate with custom
         # functionality that is not yet available upstream.
@@ -305,7 +305,7 @@ linters:
         path: config\.go
       - linters:
           - forbidigo
-        path: lnd\.go
+        path: ant\.go
 
       - linters:
           # forcetypeassert is skipped for the mock because the test would fail

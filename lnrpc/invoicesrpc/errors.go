@@ -10,5 +10,5 @@ import (
 // offer store. DecodeOffer needs no store, so it returns it only when the
 // server has no BOLT 12 backend.
 var ErrBolt12Disabled = status.Error(codes.FailedPrecondition, "BOLT 12 "+
-	"offers are disabled: start lnd with --protocol.bolt12-offers and "+
+	"offers are disabled: start ant with --protocol.bolt12-offers and "+
 	"--db.use-native-sql")

@@ -72,7 +72,7 @@ var (
 // up-to-date version of the database.
 type migration func(tx kvdb.RwTx) error
 
-// mandatoryVersion defines a db version that must be applied before the lnd
+// mandatoryVersion defines a db version that must be applied before the ant
 // starts.
 type mandatoryVersion struct {
 	number    uint32
@@ -352,7 +352,7 @@ var (
 	byteOrder = binary.BigEndian
 )
 
-// DB is the primary datastore for the lnd daemon. The database stores
+// DB is the primary datastore for the ant daemon. The database stores
 // information related to nodes, routing data, open/closed channels, fee
 // schedules, and reputation data.
 type DB struct {
@@ -1928,7 +1928,7 @@ func (d *DB) syncVersions(versions []mandatoryVersion) error {
 	switch {
 
 	// If the database reports a higher version that we are aware of, the
-	// user is probably trying to revert to a prior version of lnd. We fail
+	// user is probably trying to revert to a prior version of ant. We fail
 	// here to prevent reversions and unintended corruption.
 	case meta.DbVersionNumber > latestVersion:
 		log.Errorf("Refusing to revert from db_version=%d to "+
@@ -2214,7 +2214,7 @@ func (c *ChannelStateDB) LookupFinalHtlc(chanID lnwire.ShortChannelID,
 // NOTE: Unlike off-chain outcomes, on-chain outcomes are stored even if the
 // user did not opt in to storing final resolutions. The invoice registry
 // relies on them to learn the final outcome of an htlc it released the
-// preimage for if it missed the notification, for example because lnd shut
+// preimage for if it missed the notification, for example because ant shut
 // down right after the htlc was resolved. On-chain resolutions are rare, so
 // the records don't add up the way off-chain ones would.
 func (c *ChannelStateDB) PutOnchainFinalHtlcOutcome(

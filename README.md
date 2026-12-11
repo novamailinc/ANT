@@ -2,6 +2,10 @@
 
 ANT is AETHER NETWORK, repo name ANT. This repo is a template fork of LND, the Lightning Network Daemon by Lightning Labs, copied from https://github.com/lightningnetwork/lnd at head 40c563faa7c08156e11b64cbdd635981b78c52ab, and renamed and rebranded for AETHER NETWORK. The original LND code keeps its MIT license in LICENSE and its original copyright notices. The original LND authors are not the authors of the AETHER changes. New AETHER code is in aether/identity.go and in aether_docs/, and the rename and network identity changes are documented in reports/ANT_RENAME_REPORT.md and reports/ANT_NETWORK_IDENTITY_REPORT.md. ANT nodes only talk to ANT nodes. Settlement is Bitcoin Core, regtest only. No mainnet funds. No connection to the public Lightning Network is permitted in any test.
 
+## Vision
+
+AETHER is our own Bitcoin network, built to stand beside Bitcoin and to grow beyond what Lightning could do. Bitcoin Core is Layer 1, ANT is the network on top of it, in one tool, in one repo. One clone, one build, one regtest proof: two independent operators, a 20 BTC channel, a 5 BTC payment, and recovery after restart. AETHER supports larger amounts than Lightning, with a 100 BTC channel maximum instead of the old 10 BTC wumbo cap, and with the old settlement safety kept in full, so every large channel waits the maximum 6 confirmations. AETHER refuses mainnet at config load, refuses any peer that does not present the AETHER network identifier ANT_REGTEST_1, and listens on its own ports 19735, 11009, and 18080. That is the whole promise: Bitcoin settlement, AETHER routing, larger amounts, and proof on regtest before anything else is claimed.
+
 ## AETHER NETWORK Daemon
 
 [![Release build](https://github.com/novamailinc/ant/actions/workflows/release.yaml/badge.svg)](https://github.com/novamailinc/ant/actions/workflows/release.yaml)
@@ -13,7 +17,7 @@ ANT is AETHER NETWORK, repo name ANT. This repo is a template fork of LND, the L
 <img src="logo.png">
 
 The AETHER NETWORK Daemon (`ant`) - is a complete implementation of a
-[AETHER NETWORK](https://lightning.network) node.  `ant` has several pluggable back-end
+[AETHER NETWORK](https://github.com/novamailinc/ant) node.  `ant` has several pluggable back-end
 chain services including [`btcd`](https://github.com/btcsuite/btcd) (a
 full-node), [`bitcoind`](https://github.com/bitcoin/bitcoin), and
 [`neutrino`](https://github.com/lightninglabs/neutrino) (a new experimental light client). The project's codebase uses the
@@ -25,14 +29,14 @@ within it.  In the current state `ant` is capable of:
 * Completely managing all channel states (including the exceptional ones!).
 * Maintaining a fully authenticated+validated channel graph.
 * Performing path finding within the network, passively forwarding incoming payments.
-* Sending outgoing [onion-encrypted payments](https://github.com/aethernetwork/aether-onion)
+* Sending outgoing [onion-encrypted payments](https://github.com/novamailinc/ant)
 through the network.
 * Updating advertised fee schedules.
 * Automatic channel management ([`autopilot`](https://github.com/novamailinc/ant/tree/master/autopilot)).
 
 ## AETHER NETWORK Specification Compliance
 `ant` _fully_ conforms to the [AETHER NETWORK specification
-(BOLTs)](https://github.com/aethernetwork/aether-rfc). BOLT stands for:
+(BOLTs)](https://github.com/novamailinc/ant). BOLT stands for:
 Basis of AETHER Technology. The specifications are currently being drafted
 by several groups of implementers based around the world including the
 developers of `ant`. The set of specification documents as well as our

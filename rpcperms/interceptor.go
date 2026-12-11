@@ -50,12 +50,12 @@ const (
 	// rpcActive means that the RPC server is ready to accept calls.
 	rpcActive
 
-	// serverActive means that the lnd server is ready to accept calls.
+	// serverActive means that the ant server is ready to accept calls.
 	serverActive
 )
 
 var (
-	// ErrWaitingToStart is returned if LND is still waiting to start,
+	// ErrWaitingToStart is returned if ANT is still waiting to start,
 	// possibly blocked until elected as the leader.
 	ErrWaitingToStart = fmt.Errorf("waiting to start, RPC services not " +
 		"available")
@@ -83,7 +83,7 @@ var (
 	// access. We also allow these methods to be called even if not all
 	// mandatory middlewares are registered yet. If the wallet is locked
 	// then a middleware cannot register itself, creating an impossible
-	// situation. Also, a middleware might want to check the state of lnd
+	// situation. Also, a middleware might want to check the state of ant
 	// by calling the State service before it registers itself. So we also
 	// need to exclude those calls from the mandatory middleware check.
 	macaroonWhitelist = map[string]struct{}{
@@ -559,7 +559,7 @@ func (r *InterceptorChain) CreateServerOpts() []grpc.ServerOption {
 
 	// The recovery interceptors need to be the outermost interceptors so
 	// synchronous panics in subsequent interceptors or RPC handlers are
-	// converted into an RPC error instead of crashing lnd.
+	// converted into an RPC error instead of crashing ant.
 	unaryInterceptors = append(
 		unaryInterceptors,
 		panicRecoveryUnaryServerInterceptor(r.rpcsLog),
@@ -630,7 +630,7 @@ func (r *InterceptorChain) CreateServerOpts() []grpc.ServerOption {
 
 // logRecoveredPanic logs a panic caught while handling an RPC request. The
 // stack trace is included to preserve enough information to debug the faulty
-// handler while allowing lnd to keep running.
+// handler while allowing ant to keep running.
 func logRecoveredPanic(logger btclog.Logger, fullMethod string,
 	panicValue any) {
 
@@ -902,7 +902,7 @@ func (r *InterceptorChain) checkRPCState(srv interface{},
 	r.RUnlock()
 
 	switch state {
-	// Do not accept any RPC calls (unless to the state service) until LND
+	// Do not accept any RPC calls (unless to the state service) until ANT
 	// has not started.
 	case waitingToStart:
 		return ErrWaitingToStart
@@ -937,7 +937,7 @@ func (r *InterceptorChain) checkRPCState(srv interface{},
 			return ErrRPCStarting
 		}
 
-	// If the RPC server or lnd server is active, we allow calls to any
+	// If the RPC server or ant server is active, we allow calls to any
 	// service except the WalletUnlocker.
 	case rpcActive, serverActive:
 		_, ok := srv.(lnrpc.WalletUnlockerServer)
@@ -1015,27 +1015,27 @@ func (r *InterceptorChain) middlewareUnaryServerInterceptor() grpc.UnaryServerIn
 			return nil, err
 		}
 
-		// Call the handler, which executes the request against lnd.
-		lndResp, lndErr := handler(ctx, req)
-		if lndErr != nil {
-			// The call to lnd ended in an error and not a normal
+		// Call the handler, which executes the request against ant.
+		antResp, antErr := handler(ctx, req)
+		if antErr != nil {
+			// The call to ant ended in an error and not a normal
 			// proto message response. Send the error to the
 			// interceptor as well to inform about the abnormal
 			// termination of the stream and to give the option to
 			// replace the error message with a custom one.
 			replacedErr, err := r.interceptMessage(
 				ctx, TypeResponse, requestID, false,
-				info.FullMethod, lndErr,
+				info.FullMethod, antErr,
 			)
 			if err != nil {
 				return nil, err
 			}
-			return lndResp, replacedErr.(error)
+			return antResp, replacedErr.(error)
 		}
 
 		return r.interceptMessage(
 			ctx, TypeResponse, requestID, false, info.FullMethod,
-			lndResp,
+			antResp,
 		)
 	}
 }
@@ -1096,15 +1096,15 @@ func (r *InterceptorChain) middlewareStreamServerInterceptor() grpc.StreamServer
 
 		// Call the stream handler, which will block as long as the
 		// stream is alive.
-		lndErr := handler(srv, wrappedSS)
-		if lndErr != nil {
-			// This is an error being returned from lnd. Send it to
+		antErr := handler(srv, wrappedSS)
+		if antErr != nil {
+			// This is an error being returned from ant. Send it to
 			// the interceptor as well to inform about the abnormal
 			// termination of the stream and to give the option to
 			// replace the error message with a custom one.
 			replacedErr, err := r.interceptMessage(
 				ss.Context(), TypeResponse, requestID,
-				true, info.FullMethod, lndErr,
+				true, info.FullMethod, antErr,
 			)
 			if err != nil {
 				return err
@@ -1133,7 +1133,7 @@ func (r *InterceptorChain) checkMandatoryMiddleware(fullMethod string) error {
 	}
 
 	// Not a white listed call so make sure every mandatory middleware is
-	// currently connected to lnd.
+	// currently connected to ant.
 	for _, name := range r.mandatoryMiddleware {
 		if _, ok := r.registeredMiddlewareNames[name]; !ok {
 			return fmt.Errorf("mandatory middleware '%s' is "+
@@ -1271,7 +1271,7 @@ type serverStreamWrapper struct {
 	interceptor *InterceptorChain
 }
 
-// SendMsg is called when lnd sends a message to the client. This is wrapped to
+// SendMsg is called when ant sends a message to the client. This is wrapped to
 // intercept streaming RPC responses.
 func (w *serverStreamWrapper) SendMsg(m interface{}) error {
 	newMsg, err := w.interceptor.interceptMessage(
@@ -1285,7 +1285,7 @@ func (w *serverStreamWrapper) SendMsg(m interface{}) error {
 	return w.ServerStream.SendMsg(newMsg)
 }
 
-// RecvMsg is called when lnd wants to receive a message from the client. This
+// RecvMsg is called when ant wants to receive a message from the client. This
 // is wrapped to intercept streaming RPC requests.
 func (w *serverStreamWrapper) RecvMsg(m interface{}) error {
 	err := w.ServerStream.RecvMsg(m)

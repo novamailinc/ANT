@@ -294,7 +294,7 @@ print_version() {
 
   # Get the commit hash
   local commit_hash
-  commit_hash=$($node version 2>/dev/null | jq -r '.lnd.commit_hash' | sed 's/^[ \t]*//')
+  commit_hash=$($node version 2>/dev/null | jq -r '.ant.commit_hash' | sed 's/^[ \t]*//')
 
   # Ensure commit hash is retrieved
   if [[ -z "$commit_hash" || "$commit_hash" == "null" ]]; then
@@ -340,7 +340,7 @@ wait_for_active_chans() {
   echo "🟢 $node now has exactly $expected_channels active channels!"
 }
 
-# collect_logs copies the lnd log file from each running container into a
+# collect_logs copies the ant log file from each running container into a
 # local ./logs directory. Call this before compose_down so logs are available
 # for CI artifact upload even after the cluster is torn down.
 function collect_logs() {
@@ -382,26 +382,26 @@ function bitcoin() {
 }
 
 function alice() {
-  docker exec -i alice lncli --network regtest "$@"
+  docker exec -i alice antcli --network regtest "$@"
 }
 
 function bob() {
-  docker exec -i "$BOB" lncli --network regtest "$@"
+  docker exec -i "$BOB" antcli --network regtest "$@"
 }
 
 function bob-pr() {
-  docker exec -i bob-pr lncli --network regtest "$@"
+  docker exec -i bob-pr antcli --network regtest "$@"
 }
 
 function charlie() {
-  docker exec -i charlie lncli --network regtest "$@"
+  docker exec -i charlie antcli --network regtest "$@"
 }
 
 function dave() {
-  docker exec -i "$DAVE" lncli --network regtest "$@"
+  docker exec -i "$DAVE" antcli --network regtest "$@"
 }
 
 function dave-pr() {
-  docker exec -i dave-pr lncli --network regtest "$@"
+  docker exec -i dave-pr antcli --network regtest "$@"
 }
 

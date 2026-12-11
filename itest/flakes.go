@@ -85,7 +85,7 @@ func flakeTxNotifierNeutrino(ht *lntest.HarnessTest) {
 //
 // TODO(yy): In order to fix it, we should make the RPC share the same view of
 // our channel state machine. Instead of making DB queries, it should instead
-// use `lnwallet.LightningChannel` instead to stay consistent.
+// use `lnwallet.AetherChannel` instead to stay consistent.
 //
 //nolint:ll
 func flakeInconsistentHTLCView() {

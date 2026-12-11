@@ -3,7 +3,7 @@ AETHER NETWORK Layer 1 foundation: Bitcoin Core
 This directory is the Bitcoin Core source, used as the Layer 1
 foundation of ANT, which is AETHER NETWORK. Bitcoin Layer 1 is
 Bitcoin Core, and everything is in here together with the renamed
-Lightning node, in one tool, in one repo. That is ANT.
+AETHER node, in one tool, in one repo. That is ANT.
 
 Source: https://github.com/bitcoin/bitcoin
 Head at copy time: f3136990412781b6d7e95ee34d405712fe6559a8

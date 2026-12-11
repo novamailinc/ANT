@@ -65,7 +65,7 @@ var noUpdate = func(a, b *chanstate.OpenChannel) {}
 
 type peerTestCtx struct {
 	peer          *Brontide
-	channel       *lnwallet.LightningChannel
+	channel       *lnwallet.AetherChannel
 	notifier      *mock.ChainNotifier
 	publishTx     <-chan *wire.MsgTx
 	mockSwitch    *mockMessageSwitch
@@ -302,7 +302,7 @@ func createTestPeerWithChannel(t *testing.T, updateChan func(a,
 	)
 
 	alicePool := lnwallet.NewSigPool(1, aliceSigner)
-	channelAlice, err := lnwallet.NewLightningChannel(
+	channelAlice, err := lnwallet.NewAetherChannel(
 		aliceSigner, aliceChannelState, alicePool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(lnwallet.NewAuxSignerMock(
@@ -318,7 +318,7 @@ func createTestPeerWithChannel(t *testing.T, updateChan func(a,
 	})
 
 	bobPool := lnwallet.NewSigPool(1, bobSigner)
-	channelBob, err := lnwallet.NewLightningChannel(
+	channelBob, err := lnwallet.NewAetherChannel(
 		bobSigner, bobChannelState, bobPool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(lnwallet.NewAuxSignerMock(
@@ -384,7 +384,7 @@ func (m *mockMessageSwitch) RemoveLink(cid lnwire.ChannelID) {
 
 // CreateAndAddLink currently returns a dummy value.
 func (m *mockMessageSwitch) CreateAndAddLink(cfg htlcswitch.ChannelLinkConfig,
-	lnChan *lnwallet.LightningChannel) error {
+	lnChan *lnwallet.AetherChannel) error {
 
 	return nil
 }
@@ -662,7 +662,7 @@ func createTestPeer(t *testing.T) *peerTestCtx {
 	}
 
 	publishTx := make(chan *wire.MsgTx)
-	wallet := &lnwallet.LightningWallet{
+	wallet := &lnwallet.AetherWallet{
 		WalletController: &mock.WalletController{
 			RootKey:               aliceKeyPriv,
 			PublishedTransactions: publishTx,
@@ -718,7 +718,7 @@ func createTestPeer(t *testing.T) *peerTestCtx {
 	)
 	require.NoError(t, err)
 
-	// TODO(yy): create interface for lnwallet.LightningChannel so we can
+	// TODO(yy): create interface for lnwallet.AetherChannel so we can
 	// easily mock it without the following setups.
 	notifier := &mock.ChainNotifier{
 		SpendChan: make(chan *chainntnfs.SpendDetail),

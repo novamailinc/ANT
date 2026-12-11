@@ -109,7 +109,7 @@ var bakeMacaroonCommand = cli.Command{
 		},
 		cli.BoolFlag{
 			Name: "allow_external_permissions",
-			Usage: "whether permissions lnd is not familiar with " +
+			Usage: "whether permissions ant is not familiar with " +
 				"are allowed",
 		},
 		bakeFromRootKeyFlag,

@@ -17,7 +17,7 @@ const (
 	// pingResponseBytesPerToken scales admission by the requested
 	// Pong size. The quantum maps the largest valid response to ten tokens,
 	// preserving the former worst-case reply bandwidth without penalizing
-	// lnd's normal requests of at most 4,096 bytes.
+	// ant's normal requests of at most 4,096 bytes.
 	pingResponseBytesPerToken = 6554
 )
 

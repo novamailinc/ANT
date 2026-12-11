@@ -14,7 +14,7 @@ var (
 	// where the opposing bit in a feature pair has already been set.
 	ErrFeaturePairExists = errors.New("feature pair exists")
 
-	// ErrFeatureStandard is returned when attempts to modify LND's known
+	// ErrFeatureStandard is returned when attempts to modify ANT's known
 	// set of features are made.
 	ErrFeatureStandard = errors.New("feature is used in standard " +
 		"protocol set")
@@ -461,7 +461,7 @@ func (fv *RawFeatureVector) Merge(other *RawFeatureVector) error {
 
 // ValidateUpdate checks whether a feature vector can safely be updated to the
 // new feature vector provided, checking that it does not alter any of the
-// "standard" features that are defined by LND. The new feature vector should
+// "standard" features that are defined by ANT. The new feature vector should
 // be inclusive of all features in the original vector that it still wants to
 // advertise, setting and unsetting updates as desired. Features in the vector
 // are also checked against a maximum inclusive value, as feature vectors in
@@ -470,7 +470,7 @@ func (fv *RawFeatureVector) ValidateUpdate(other *RawFeatureVector,
 	maximumValue FeatureBit) error {
 
 	// Run through the new set of features and check that we're not adding
-	// any feature bits that are defined but not set in LND.
+	// any feature bits that are defined but not set in ANT.
 	for feature := range other.features {
 		if fv.IsSet(feature) {
 			continue
@@ -490,7 +490,7 @@ func (fv *RawFeatureVector) ValidateUpdate(other *RawFeatureVector,
 	}
 
 	// Check that the new feature vector for this set does not unset any
-	// features that are standard in LND by comparing the features in our
+	// features that are standard in ANT by comparing the features in our
 	// current set to the omitted values in the new set.
 	for feature := range fv.features {
 		if other.IsSet(feature) {

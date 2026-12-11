@@ -36,7 +36,7 @@ type revokeModifier func(*lnwire.RevokeAndAck)
 // testing.
 func generateAndProcessRevocation(t *testing.T, chanType channeldb.ChannelType,
 	modifier revokeModifier) (
-	*lnwire.RevokeAndAck, *LightningChannel, *LightningChannel, error) {
+	*lnwire.RevokeAndAck, *AetherChannel, *AetherChannel, error) {
 
 	aliceChannel, bobChannel, err := CreateTestChannels(t, chanType)
 	require.NoError(t, err)

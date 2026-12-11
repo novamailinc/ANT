@@ -174,7 +174,7 @@ type paymentSession struct {
 
 	getBandwidthHints func(Graph) (bandwidthHints, error)
 
-	payment *LightningPayment
+	payment *AetherPayment
 
 	empty bool
 
@@ -228,7 +228,7 @@ func withOrigin(o RouteOrigin) sessionOption {
 }
 
 // newPaymentSession instantiates a new payment session.
-func newPaymentSession(p *LightningPayment, selfNode route.Vertex,
+func newPaymentSession(p *AetherPayment, selfNode route.Vertex,
 	getBandwidthHints func(Graph) (bandwidthHints, error),
 	graphSessFactory GraphSessionFactory,
 	missionControl MissionControlQuerier,

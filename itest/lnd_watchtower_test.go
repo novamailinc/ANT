@@ -359,7 +359,7 @@ func testRevokedCloseRetributionAltruistWatchtower(ht *lntest.HarnessTest) {
 		})
 
 		if !success {
-			// Log failure time to help relate the lnd logs to the
+			// Log failure time to help relate the ant logs to the
 			// failure.
 			ht.Logf("Failure time: %v", time.Now().Format(
 				"2006-01-02 15:04:05.000",
@@ -691,7 +691,7 @@ func generateBackups(ht *lntest.HarnessTest, srcNode,
 
 // backupDeliveryTimeout is the budget for waiting on backups to be
 // delivered to and acked by a tower. Backup uploads run through the
-// wtclient session queue, which lnd's server.go configures with a 10s
+// wtclient session queue, which ant's server.go configures with a 10s
 // minimum reconnect backoff that doubles before it is awaited: a single
 // transient dial or send failure therefore stalls delivery for 20s, and
 // two consecutive failures for 60s, double the default assert budget.

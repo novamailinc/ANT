@@ -1101,7 +1101,7 @@ func (c *VersionedGraph) NumZombies(ctx context.Context) (uint64, error) {
 	return c.db.NumZombies(ctx, c.v)
 }
 
-// NodeUpdatesInHorizon returns all known lightning nodes with updates within
+// NodeUpdatesInHorizon returns all known aether nodes with updates within
 // the passed range. The version is supplied by the embedded field.
 func (c *VersionedGraph) NodeUpdatesInHorizon(ctx context.Context,
 	r NodeUpdateRange,

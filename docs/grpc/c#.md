@@ -23,7 +23,7 @@ Create a folder `Grpc` in the root of your project and fetch the ant proto files
 
 ```shell
 mkdir Grpc
-curl -o Grpc/aether.proto -s https://raw.githubusercontent.com/aethernetwork/ant/master/lnrpc/aether.proto
+curl -o Grpc/lightning.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/lightning.proto
 ```
 
 Install `Grpc.Tools`, `Google.Protobuf`, `Grpc.Net.Client` using NuGet or manually with `dotnet add`:

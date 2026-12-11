@@ -1,0 +1,6814 @@
+{
+ "per_file": {
+  ".gemini/styleguide.md": {
+   "ANT_word": 1
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.yml": {
+   "ANT_word": 4,
+   "github.com/lightningnetwork": 3,
+   "lightning": 4
+  },
+  ".github/ISSUE_TEMPLATE/config.yml": {
+   "Lightning": 1,
+   "github.com/lightningnetwork": 2,
+   "lightning": 5
+  },
+  ".github/actions/rebase/action.yml": {
+   "ANT_word": 1
+  },
+  ".github/ci-quarantine.txt": {
+   "Lightning": 1
+  },
+  ".github/pull_request_template.md": {
+   "github.com/novamailinc/ant": 5
+  },
+  ".github/workflows/docker.yml": {
+   "lightning": 5
+  },
+  ".github/workflows/gateway.yml": {
+   "lightning": 2
+  },
+  ".github/workflows/main.yml": {
+   "ANT_word": 1,
+   "lightning": 1
+  },
+  ".github/workflows/nightly.yml": {
+   "lightning": 2
+  },
+  ".github/workflows/release.yaml": {
+   "github.com/lightningnetwork": 4,
+   "lightning": 8
+  },
+  ".github/workflows/verify-release.yaml": {
+   "lightning": 1
+  },
+  ".golangci.yml": {
+   "github.com/lightningnetwork": 2,
+   "lightning": 3
+  },
+  "ANT_FULL_TREE_LIST.txt": {
+   "AETHER": 1,
+   "lightning": 7,
+   "lncli": 5,
+   "lnd": 3
+  },
+  "Dockerfile": {
+   "github.com/novamailinc/ant": 5
+  },
+  "LICENSE": {
+   "Lightning": 2,
+   "Lightning Network": 1
+  },
+  "Makefile": {
+   "github.com/novamailinc/ant": 1
+  },
+  "README.md": {
+   "AETHER": 20,
+   "ANT_word": 6,
+   "LND": 3,
+   "Lightning": 5,
+   "Lightning Network": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 13,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "SECURITY.md": {
+   "ANT_word": 1
+  },
+  "accessman.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "accessman_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/README.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "actor/actor.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/actor_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/ask_then.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/ask_then_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/backpressure_mailbox.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/backpressure_mailbox_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/example_basic_actor_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "actor/example_router_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "actor/example_struct_actor_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "actor/example_tell_only_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "actor/func_actor.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/future.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/future_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/go.mod": {
+   "github.com/novamailinc/ant": 4
+  },
+  "actor/go.sum": {
+   "github.com/novamailinc/ant": 6
+  },
+  "actor/interface.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/join_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/overflow_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/router.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/system.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/system_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor/try_send_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "aether/identity.go": {
+   "AETHER": 24,
+   "ANT_word": 13,
+   "LND": 1,
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "aether/identity_test.go": {
+   "AETHER": 13,
+   "ANT_word": 6
+  },
+  "aether/limits_test.go": {
+   "AETHER": 31,
+   "ANT_word": 4,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "aether_docs/README.md": {
+   "AETHER": 3,
+   "ANT_word": 5
+  },
+  "aether_docs/custody.py": {
+   "AETHER": 3
+  },
+  "aether_docs/pay014_015_completion_report.md": {
+   "AETHER": 10
+  },
+  "aether_docs/recovery.py": {
+   "AETHER": 1
+  },
+  "aether_docs/run_pay014_015_proof.py": {
+   "AETHER": 14
+  },
+  "aezeed/README.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "aliasmgr/aliasmgr.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "aliasmgr/aliasmgr_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "amp/child.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "amp/derivation_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "amp/shard_tracker.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "amp/shard_tracker_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "ant.go": {
+   "ANT_word": 2,
+   "Lightning": 2,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 20
+  },
+  "anttest/run_ant_regtest.py": {
+   "AETHER": 2,
+   "ANT_word": 35,
+   "Lightning": 4
+  },
+  "autopilot/agent.go": {
+   "AETHER": 5,
+   "github.com/novamailinc/ant": 3
+  },
+  "autopilot/agent_constraints_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "autopilot/externalscoreattach_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "autopilot/graph.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "autopilot/graph_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "autopilot/interface.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "autopilot/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "autopilot/manager.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "autopilot/prefattach_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "autopilot/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "batch/batch.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "batch/batch_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "batch/kvdb.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "batch/scheduler.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bitcoin_core/README_AETHER.md": {
+   "AETHER": 12,
+   "ANT_word": 4,
+   "Lightning": 2,
+   "Lightning Network": 2
+  },
+  "bitcoin_core/doc/release-notes/release-notes-0.19.0.1.md": {
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "blockcache/blockcache.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 3
+  },
+  "blockcache/blockcache_test.go": {
+   "lightning": 2
+  },
+  "bolt12/decode.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/decode_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/fuzz_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/helpers_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/invoice.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/invoice_error.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/invoice_error_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/invoice_request.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/invoice_request_test.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "bolt12/invoice_string_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/invoice_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/merkle.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/merkle_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/offer.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/offer_hash.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/offer_hash_test.go": {
+   "AETHER": 4,
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/offer_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/pure_tlv.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/signature.go": {
+   "lightning": 2
+  },
+  "bolt12/signature_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/subtypes.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12/subtypes_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/test-vectors/signature-test.json": {
+   "lightning": 1
+  },
+  "bolt12/tlv_types.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12/validate.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "bolt12/validate_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "bolt12handler/arrival_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "bolt12handler/blinded_key_test.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 2
+  },
+  "bolt12handler/disabled_offer_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12handler/dispatcher.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "bolt12handler/dispatcher_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 6,
+   "lightning": 2
+  },
+  "bolt12handler/envelope/envelope.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12handler/envelope/envelope_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12handler/envelope_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12handler/generate.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 9,
+   "lightning": 2
+  },
+  "bolt12handler/generate_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 9,
+   "lightning": 2
+  },
+  "bolt12handler/handler.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 7,
+   "lightning": 2
+  },
+  "bolt12handler/handler_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 8,
+   "lightning": 2
+  },
+  "bolt12handler/helpers_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "bolt12handler/intro_resolver.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12handler/intro_resolver_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "bolt12handler/keyring_signer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12handler/keyring_signer_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "bolt12handler/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12handler/path_id.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12handler/path_id_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "bolt12handler/reconstruct.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "bolt12handler/reconstruct_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "bolt12handler/replier.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "bolt12handler/replier_route_ctx_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "bolt12handler/replier_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "bolt12handler/signer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "bolt12handler/validate.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "bolt12handler/validate_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "brontide/README.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "brontide/conn.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "brontide/fuzz_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "brontide/listener.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "brontide/noise.go": {
+   "github.com/novamailinc/ant": 1,
+   "lightning": 5,
+   "lnd": 1
+  },
+  "brontide/noise_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "buffer/buffer_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "buffer/read.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "buffer/write.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "build/config.go": {
+   "ANT_word": 1
+  },
+  "build/log_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "build/version.go": {
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "cert/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cert/selfsigned_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainio/README.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainio/blockbeat.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainio/blockbeat_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainio/consumer_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainio/dispatcher.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chainio/dispatcher_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chainio/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/README.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chainntnfs/best_block_view_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chainntnfs/bitcoindnotify/bitcoind.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chainntnfs/bitcoindnotify/bitcoind_dev.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/bitcoindnotify/bitcoind_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chainntnfs/bitcoindnotify/driver.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chainntnfs/btcdnotify/btcd.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chainntnfs/btcdnotify/btcd_dev.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/btcdnotify/btcd_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chainntnfs/btcdnotify/driver.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chainntnfs/confirmation_registration_order_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/interface.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/mempool.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/mocks.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/neutrinonotify/driver.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "chainntnfs/neutrinonotify/neutrino.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "chainntnfs/neutrinonotify/neutrino_dev.go": {
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1
+  },
+  "chainntnfs/neutrinonotify/neutrino_test.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 4
+  },
+  "chainntnfs/spend_registration_order_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/test/bitcoind/bitcoind_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/test/btcd/btcd_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/test/neutrino/neutrino_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/test/test_interface.go": {
+   "github.com/novamailinc/ant": 8,
+   "lightning": 1
+  },
+  "chainntnfs/test_utils.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chainntnfs/txnotifier_async_model_property_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/txnotifier_hint_origin_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainntnfs/txnotifier_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainparams/store.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chainparams/test_postgres.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainparams/test_sqlite.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainreg/chainparams.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainreg/chainregistry.go": {
+   "github.com/novamailinc/ant": 17,
+   "lightning": 10,
+   "lnd": 5
+  },
+  "chainreg/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chainreg/no_chain_backend.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chanacceptor/acceptor_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanacceptor/interface.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanacceptor/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanacceptor/merge.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanacceptor/merge_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanacceptor/rpcacceptor.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chanacceptor/rpcacceptor_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chanacceptor/zeroconfacceptor.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanacceptor/zeroconfacceptor_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanbackup/backup.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanbackup/backup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanbackup/backupfile.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanbackup/backupfile_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanbackup/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanbackup/multi.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanbackup/multi_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanbackup/pubsub.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanbackup/pubsub_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanbackup/recover.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanbackup/recover_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanbackup/single.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chanbackup/single_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "chanfitness/chanevent.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanfitness/chanevent_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanfitness/chaneventstore.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "chanfitness/chaneventstore_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chanfitness/chaneventstore_testctx_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "chanfitness/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channel_notifier.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/README.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/channel.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "channeldb/channel_test.go": {
+   "github.com/novamailinc/ant": 12
+  },
+  "channeldb/chanstate_assertions.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/close_channel_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/codec.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/db.go": {
+   "github.com/novamailinc/ant": 25
+  },
+  "channeldb/db_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "channeldb/error.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/forwarding_log.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/forwarding_log_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/forwarding_package.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/forwarding_policy.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/fwd_response_store.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/fwd_response_store_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/height_hint.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/height_hint_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/invoice_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/invoices.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "channeldb/log.go": {
+   "github.com/novamailinc/ant": 14
+  },
+  "channeldb/log_updates_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/meta.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/meta_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration/create_tlb.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration/create_tlb_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration/lnwire21/custom_records.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration/lnwire21/features.go": {
+   "Lightning": 2
+  },
+  "channeldb/migration/lnwire21/lnwire.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration/lnwire21/message.go": {
+   "Lightning": 4,
+   "Lightning Network": 1,
+   "lightning": 3
+  },
+  "channeldb/migration/lnwire21/msat.go": {
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration/lnwire21/node_announcement.go": {
+   "Lightning": 1
+  },
+  "channeldb/migration/lnwire21/onion_error.go": {
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration/lnwire21/signature.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration/lnwire21/true_boolean.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration12/invoices.go": {
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration12/migration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration12/migration_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/migration13/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration13/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration16/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration16/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration20/migration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration20/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration21/common/enclosed_types.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration21/current/current_codec.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/migration21/current/current_encoding.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration21/legacy/legacy_codec.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration21/legacy/legacy_decoding.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration21/migration.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/migration21/migration_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "channeldb/migration23/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration23/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration24/migration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration24/migration_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/migration25/channel.go": {
+   "github.com/novamailinc/ant": 6,
+   "lnd": 1
+  },
+  "channeldb/migration25/migration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration25/migration_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/migration26/channel.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/migration26/migration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration26/migration_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/migration27/channel.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "channeldb/migration27/migration.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration27/migration_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/migration29/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration29/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration30/iterator.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration30/iterator_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "channeldb/migration30/lnwallet.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/migration30/migration.go": {
+   "github.com/novamailinc/ant": 4,
+   "lnd": 1
+  },
+  "channeldb/migration30/migration_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/migration30/revocation_log.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "channeldb/migration30/test_mock.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration30/test_utils.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "channeldb/migration31/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration31/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration32/codec.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration32/hop.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration32/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration32/migration_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/migration32/mission_control_store.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration32/route.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration33/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration33/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration34/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration35/migration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration35/migration_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration_01_to_11/addr.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/channel.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration_01_to_11/channel_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration_01_to_11/codec.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration_01_to_11/db.go": {
+   "github.com/novamailinc/ant": 1,
+   "lnd": 1
+  },
+  "channeldb/migration_01_to_11/graph.go": {
+   "Lightning": 37,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "channeldb/migration_01_to_11/graph_test.go": {
+   "Lightning": 5,
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/invoices.go": {
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb/migration_01_to_11/meta.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/meta_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/migration_09_legacy_serialization.go": {
+   "github.com/novamailinc/ant": 3,
+   "lnd": 1
+  },
+  "channeldb/migration_01_to_11/migration_10_route_tlv_records.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/migration_11_invoices.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration_01_to_11/migration_11_invoices_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration_01_to_11/migrations.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/migration_01_to_11/migrations_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/migration_01_to_11/payment_control.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/payments.go": {
+   "github.com/novamailinc/ant": 4,
+   "lnd": 2
+  },
+  "channeldb/migration_01_to_11/payments_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/route.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "channeldb/migration_01_to_11/zpay32/amountunits.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/zpay32/decode.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migration_01_to_11/zpay32/invoice.go": {
+   "Lightning": 3,
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migtest/migtest.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/migtest/raw_db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/nodes.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/nodes_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/options.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/paginate.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/peers.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/peers_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/reports.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/reports_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/revocation_log.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "channeldb/revocation_log_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "channeldb/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/waitingproof.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/waitingproof_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channeldb/witness_cache.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channeldb/witness_cache_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channelnotifier/channelnotifier.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "channelnotifier/channelnotifier_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "channelnotifier/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanrestore.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "chanstate/close_summary.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanstate/codec.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chanstate/commitment.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chanstate/commitment_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanstate/config.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanstate/forwarding.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/interface.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chanstate/kv_channel_setup.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/kv_close_summary.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanstate/kv_close_tx.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/kv_commitment.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chanstate/kv_commitment_log_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/kv_commitment_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/kv_final_htlc.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanstate/kv_forwarding_package.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chanstate/kv_forwarding_package_postgres_bench_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chanstate/kv_forwarding_package_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanstate/kv_open_channel.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "chanstate/kv_revocation_log.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanstate/kv_shutdown.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanstate/kv_thaw_height.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/open_channel.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 8
+  },
+  "chanstate/open_channel_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/revocation_log.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanstate/shutdown.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "chanstate/snapshot.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "chanstate/taproot.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "clock/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "clock/interface.go": {
+   "ANT_word": 1
+  },
+  "cluster/etcd_elector.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cluster/etcd_elector_factory.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "cluster/etcd_elector_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cluster/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/ant/main.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "cmd/antcli/main.go": {
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/arg_parse.go": {
+   "lightning": 4
+  },
+  "cmd/commands/arg_parse_test.go": {
+   "lightning": 2
+  },
+  "cmd/commands/autopilotrpc_active.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/chainrpc_active.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/cmd_custom.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/cmd_debug.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "cmd/commands/cmd_import_mission_control.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "cmd/commands/cmd_invoice.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/cmd_macaroon.go": {
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "cmd/commands/cmd_mission_control.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "cmd/commands/cmd_offer.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "cmd/commands/cmd_open_channel.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "cmd/commands/cmd_payments.go": {
+   "AETHER": 4,
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "cmd/commands/cmd_profile.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/cmd_state.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/cmd_update_chan_status.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/cmd_version.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "cmd/commands/cmd_walletunlocker.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 5
+  },
+  "cmd/commands/cmd_walletunlocker_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "cmd/commands/commands.go": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 7
+  },
+  "cmd/commands/commands_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/devrpc_active.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "cmd/commands/invoicesrpc_active.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/main.go": {
+   "AETHER": 1,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "cmd/commands/neutrino_active.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/peersrpc_active.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "cmd/commands/profile.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "cmd/commands/walletrpc_active.go": {
+   "ANT_word": 3,
+   "github.com/novamailinc/ant": 4
+  },
+  "cmd/commands/walletrpc_types.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "cmd/commands/watchtower_active.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "cmd/commands/wtclient.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "config.go": {
+   "AETHER": 5,
+   "ANT_word": 4,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 23,
+   "lightning": 1
+  },
+  "config_builder.go": {
+   "github.com/novamailinc/ant": 36,
+   "lightning": 4
+  },
+  "config_native_sql_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "config_onion_ratelimit_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "config_prod.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "config_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "config_test_native_sql.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "contractcourt/anchor_resolver.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "contractcourt/breach_arbitrator.go": {
+   "github.com/novamailinc/ant": 13
+  },
+  "contractcourt/breach_arbitrator_test.go": {
+   "github.com/novamailinc/ant": 14
+  },
+  "contractcourt/breach_resolver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/briefcase.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "contractcourt/briefcase_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "contractcourt/chain_arbitrator.go": {
+   "github.com/novamailinc/ant": 13
+  },
+  "contractcourt/chain_arbitrator_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "contractcourt/chain_watcher.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 11
+  },
+  "contractcourt/chain_watcher_early_dispatch_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/chain_watcher_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "contractcourt/chain_watcher_test_harness.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "contractcourt/channel_arbitrator.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 15,
+   "lightning": 1
+  },
+  "contractcourt/channel_arbitrator_preimage_source_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "contractcourt/channel_arbitrator_test.go": {
+   "github.com/novamailinc/ant": 16
+  },
+  "contractcourt/commit_sweep_resolver.go": {
+   "github.com/novamailinc/ant": 7,
+   "lightning": 2
+  },
+  "contractcourt/commit_sweep_resolver_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "contractcourt/contract_resolver.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "contractcourt/contract_resolver_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "contractcourt/htlc_incoming_contest_resolver.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "contractcourt/htlc_incoming_contest_resolver_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 15,
+   "lightning": 2
+  },
+  "contractcourt/htlc_lease_resolver.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "contractcourt/htlc_outgoing_contest_resolver.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "contractcourt/htlc_outgoing_contest_resolver_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "contractcourt/htlc_success_resolver.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "contractcourt/htlc_success_resolver_test.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "contractcourt/htlc_timeout_resolver.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "contractcourt/htlc_timeout_resolver_test.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "contractcourt/interfaces.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "contractcourt/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/mock_htlcnotifier_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "contractcourt/mock_registry_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "contractcourt/nursery_store.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "contractcourt/nursery_store_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/taproot_briefcase.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/taproot_briefcase_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "contractcourt/utils_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "contractcourt/utxonursery.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "contractcourt/utxonursery_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "contrib/antcli.bash-completion": {
+   "lncli": 2
+  },
+  "contrib/init/ant.service": {
+   "AETHER": 1
+  },
+  "dev.Dockerfile": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "discovery/ban.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "discovery/ban_test.go": {
+   "lightning": 1
+  },
+  "discovery/bootstrapper.go": {
+   "AETHER": 3,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "discovery/bootstrapper_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "discovery/chan_series.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "discovery/chan_series_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "discovery/future_msg_memory_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "discovery/gossip_result.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "discovery/gossip_result_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "discovery/gossiper.go": {
+   "AETHER": 3,
+   "github.com/novamailinc/ant": 21,
+   "lightning": 2
+  },
+  "discovery/gossiper_test.go": {
+   "github.com/novamailinc/ant": 19,
+   "lightning": 1
+  },
+  "discovery/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "discovery/message_store.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "discovery/message_store_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "discovery/mock_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "discovery/premature_local_proof_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "discovery/reliable_sender.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "discovery/reliable_sender_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "discovery/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "discovery/sync_manager.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "discovery/sync_manager_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "discovery/syncer.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "discovery/syncer_atomic_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "discovery/syncer_queue_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "discovery/syncer_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "discovery/validation_barrier.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "discovery/validation_barrier_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docker/README.md": {
+   "AETHER": 4
+  },
+  "docker/bitcoind/Dockerfile": {
+   "lightning": 1
+  },
+  "docker/btcd/Dockerfile": {
+   "lightning": 1
+  },
+  "docker/docker-compose-bitcoind.yml": {
+   "lightning": 1
+  },
+  "docs/DOCKER.md": {
+   "AETHER": 1,
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/INSTALL.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 10,
+   "lightning": 1
+  },
+  "docs/MAKEFILE.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/SphinxReplayDB.md": {
+   "AETHER": 8,
+   "ANT_word": 9
+  },
+  "docs/alloy-models/README.md": {
+   "AETHER": 1
+  },
+  "docs/alloy-models/linear-fee-function/READM.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/backport-workflow.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/bench/wallet-benchmarks.md": {
+   "AETHER": 1
+  },
+  "docs/benchmark_perf_loop.md": {
+   "github.com/novamailinc/ant": 6
+  },
+  "docs/code_contribution_guidelines.md": {
+   "AETHER": 12,
+   "ANT_word": 1,
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 9
+  },
+  "docs/configuring_tor.md": {
+   "AETHER": 3,
+   "lightning": 1
+  },
+  "docs/db_migration_guide.md": {
+   "ANT_word": 21,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 4
+  },
+  "docs/debugging_ant.md": {
+   "ANT_word": 11
+  },
+  "docs/development_guidelines.md": {
+   "ANT_word": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 3
+  },
+  "docs/estimate_route_fee.md": {
+   "AETHER": 5,
+   "ANT_word": 3
+  },
+  "docs/forwarding_history_privacy.md": {
+   "AETHER": 3,
+   "ANT_word": 15
+  },
+  "docs/fuzz.md": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/gossip_rate_limiting.md": {
+   "AETHER": 3,
+   "ANT_word": 6
+  },
+  "docs/grpc/c#.md": {
+   "AETHER": 5,
+   "lightning": 2
+  },
+  "docs/grpc/java.md": {
+   "AETHER": 6,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/grpc/javascript.md": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/grpc/python.md": {
+   "AETHER": 3,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 3
+  },
+  "docs/grpc/ruby.md": {
+   "AETHER": 5,
+   "lightning": 1
+  },
+  "docs/key_import.md": {
+   "AETHER": 1
+  },
+  "docs/leader_election.md": {
+   "ANT_word": 13
+  },
+  "docs/macaroons.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/neutrino_headers_import.md": {
+   "ANT_word": 4
+  },
+  "docs/onion_message_rate_limiting.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/postgres.md": {
+   "ANT_word": 11
+  },
+  "docs/psbt.md": {
+   "AETHER": 1
+  },
+  "docs/recovery.md": {
+   "ANT_word": 5,
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/README.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/release-notes-0.13.1.md": {
+   "github.com/novamailinc/ant": 19
+  },
+  "docs/release-notes/release-notes-0.13.2.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/release-notes-0.13.3.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/release-notes-0.14.0.md": {
+   "AETHER": 3,
+   "ANT_word": 6,
+   "github.com/novamailinc/ant": 145,
+   "lightning": 1
+  },
+  "docs/release-notes/release-notes-0.14.1.md": {
+   "github.com/novamailinc/ant": 7
+  },
+  "docs/release-notes/release-notes-0.14.2.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 32
+  },
+  "docs/release-notes/release-notes-0.14.3.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/release-notes-0.15.0.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 116
+  },
+  "docs/release-notes/release-notes-0.15.1.md": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 43
+  },
+  "docs/release-notes/release-notes-0.15.2.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/release-notes-0.15.3.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "docs/release-notes/release-notes-0.15.4.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/release-notes-0.15.5.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/release-notes-0.16.0.md": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 145
+  },
+  "docs/release-notes/release-notes-0.16.1.md": {
+   "github.com/novamailinc/ant": 25
+  },
+  "docs/release-notes/release-notes-0.16.2.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/release-notes-0.16.3.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/release-notes-0.17.0.md": {
+   "AETHER": 1,
+   "ANT_word": 5,
+   "github.com/novamailinc/ant": 67
+  },
+  "docs/release-notes/release-notes-0.17.1.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "docs/release-notes/release-notes-0.17.3.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "docs/release-notes/release-notes-0.17.4.md": {
+   "github.com/novamailinc/ant": 7
+  },
+  "docs/release-notes/release-notes-0.18.0.md": {
+   "AETHER": 1,
+   "ANT_word": 9,
+   "github.com/novamailinc/ant": 108
+  },
+  "docs/release-notes/release-notes-0.18.1.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/release-notes-0.18.2.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/release-notes-0.18.3.md": {
+   "ANT_word": 10,
+   "github.com/novamailinc/ant": 50,
+   "lightning": 1
+  },
+  "docs/release-notes/release-notes-0.18.4.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 19
+  },
+  "docs/release-notes/release-notes-0.18.5.md": {
+   "github.com/novamailinc/ant": 6
+  },
+  "docs/release-notes/release-notes-0.19.0.md": {
+   "AETHER": 8,
+   "ANT_word": 15,
+   "github.com/novamailinc/ant": 119
+  },
+  "docs/release-notes/release-notes-0.19.1.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "docs/release-notes/release-notes-0.19.2.md": {
+   "github.com/novamailinc/ant": 15
+  },
+  "docs/release-notes/release-notes-0.19.3.md": {
+   "github.com/novamailinc/ant": 9
+  },
+  "docs/release-notes/release-notes-0.20.0.md": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 64
+  },
+  "docs/release-notes/release-notes-0.20.1.md": {
+   "AETHER": 1,
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 18
+  },
+  "docs/release-notes/release-notes-0.20.2.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/release-notes-0.20.3.md": {
+   "github.com/novamailinc/ant": 8
+  },
+  "docs/release-notes/release-notes-0.20.4.md": {
+   "github.com/novamailinc/ant": 11
+  },
+  "docs/release-notes/release-notes-0.20.5.md": {
+   "github.com/novamailinc/ant": 11
+  },
+  "docs/release-notes/release-notes-0.20.6.md": {
+   "github.com/novamailinc/ant": 15
+  },
+  "docs/release-notes/release-notes-0.20.7.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/release-notes-0.20.8.md": {
+   "github.com/novamailinc/ant": 13
+  },
+  "docs/release-notes/release-notes-0.21.0.md": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 80
+  },
+  "docs/release-notes/release-notes-0.21.1.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "docs/release-notes/release-notes-0.21.2.md": {
+   "github.com/novamailinc/ant": 12
+  },
+  "docs/release-notes/release-notes-0.21.3.md": {
+   "github.com/novamailinc/ant": 15
+  },
+  "docs/release-notes/release-notes-0.21.4.md": {
+   "github.com/novamailinc/ant": 13
+  },
+  "docs/release-notes/release-notes-0.21.5.md": {
+   "github.com/novamailinc/ant": 17
+  },
+  "docs/release-notes/release-notes-0.21.6.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/release-notes-0.21.8.md": {
+   "github.com/novamailinc/ant": 13
+  },
+  "docs/release-notes/release-notes-0.22.0.md": {
+   "github.com/novamailinc/ant": 30
+  },
+  "docs/release-notes/unreleased/10450.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/10584.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/10735.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/10842.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/10891.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11151.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11164.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11174.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11175.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11247.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/11279.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/11282.md": {
+   "github.com/novamailinc/ant": 12
+  },
+  "docs/release-notes/unreleased/11304.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/11357.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11365.md": {
+   "github.com/novamailinc/ant": 4
+  },
+  "docs/release-notes/unreleased/11396.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/unreleased/11422.md": {
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1
+  },
+  "docs/release-notes/unreleased/11429.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11431.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/11445.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11489.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11498.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11499.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11501.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11504.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11505.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11506.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11516.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11528.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/11529.md": {
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/release-notes/unreleased/11551.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11555.md": {
+   "github.com/novamailinc/ant": 8
+  },
+  "docs/release-notes/unreleased/11574.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11575.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11585.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11586.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/unreleased/11588.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11607.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11609.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11613.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11629.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11632.md": {
+   "github.com/novamailinc/ant": 5
+  },
+  "docs/release-notes/unreleased/11634.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11638.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11654.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11667.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11671.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11677.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11678.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11688.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11699.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11712.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11713.md": {
+   "github.com/novamailinc/ant": 5
+  },
+  "docs/release-notes/unreleased/11719.md": {
+   "github.com/novamailinc/ant": 14
+  },
+  "docs/release-notes/unreleased/11720.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11736.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11739.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release-notes/unreleased/11741.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/release-notes/unreleased/11756.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/release.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "docs/review.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/safety.md": {
+   "AETHER": 2,
+   "ANT_word": 9,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1
+  },
+  "docs/signing_release_candidate.md": {
+   "ANT_word": 12,
+   "github.com/novamailinc/ant": 1
+  },
+  "docs/sqlite.md": {
+   "ANT_word": 5
+  },
+  "docs/testing-guides/v0.21.0/README.md": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "docs/testing-guides/v0.21.0/getdebuginfo-log-optin.md": {
+   "AETHER": 2
+  },
+  "docs/testing-guides/v0.21.0/middleware-multiple-readonly.md": {
+   "AETHER": 1
+  },
+  "docs/testing-guides/v0.21.0/onion-messaging.md": {
+   "AETHER": 2
+  },
+  "docs/testing-guides/v0.21.0/payment-sql-migration.md": {
+   "AETHER": 1,
+   "lightning": 2
+  },
+  "docs/testing-guides/v0.21.0/production-taproot-channels.md": {
+   "AETHER": 1
+  },
+  "docs/zero_conf_channels.md": {
+   "ANT_word": 2
+  },
+  "feature/default_sets.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "feature/deps.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "feature/deps_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "feature/manager.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "feature/manager_internal_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "feature/required.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "feature/set.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "final_htlc_source_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "fn/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "fn/list.go": {
+   "Lightning": 2,
+   "Lightning Network": 1
+  },
+  "funding/aux_funding.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "funding/batch.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "funding/batch_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "funding/commitment_type_negotiation.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "funding/commitment_type_negotiation_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "funding/interfaces.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "funding/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "funding/manager.go": {
+   "AETHER": 10,
+   "ANT_word": 1,
+   "Lightning": 3,
+   "Lightning Network": 2,
+   "github.com/novamailinc/ant": 21
+  },
+  "funding/manager_test.go": {
+   "github.com/novamailinc/ant": 27
+  },
+  "funding/pending_chans_limit_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "go.mod": {
+   "github.com/lightningnetwork": 8,
+   "github.com/novamailinc/ant": 24,
+   "lightning": 15,
+   "lnd": 7
+  },
+  "go.sum": {
+   "github.com/lightningnetwork": 16,
+   "lightning": 28,
+   "lnd": 14
+  },
+  "graph/builder.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 13
+  },
+  "graph/builder_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "graph/db/addr.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/addr_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/benchmark_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "graph/db/channel_cache.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/channel_cache_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "graph/db/graph.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "graph/db/graph_cache.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "graph/db/graph_cache_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/graph_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 8
+  },
+  "graph/db/interfaces.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/kv_store.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "graph/db/kv_store_features_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/migration1/addr.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/migration1/interfaces.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/migration1/kv_store.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "graph/db/migration1/kv_store_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/migration1/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/migration1/models/channel_edge_info.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/migration1/models/channel_edge_policy.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/migration1/models/node.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "graph/db/migration1/sql_migration.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 6
+  },
+  "graph/db/migration1/sql_migration_features_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/migration1/sql_migration_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "graph/db/migration1/sql_store.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "graph/db/migration1/test_kvdb.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/migration1/test_postgres.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/migration1/test_sql.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/migration1/test_sqlite.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/models/cached_edge_info.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/models/cached_edge_policy.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "graph/db/models/channel.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/models/channel_auth_proof.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/models/channel_edge_info.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/models/channel_edge_info_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/models/channel_edge_policy.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/models/channel_edge_policy_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "graph/db/models/inbound_fee.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/models/node.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "graph/db/notifications.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/db/options.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "graph/db/reject_cache.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/reject_cache_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/sql_store.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "graph/db/test_kvdb.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/test_postgres.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/db/test_sqlite.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/interfaces.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "graph/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "graph/notifications_test.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "graph/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "healthcheck/go.mod": {
+   "github.com/novamailinc/ant": 3
+  },
+  "healthcheck/go.sum": {
+   "github.com/novamailinc/ant": 4
+  },
+  "healthcheck/healthcheck.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "healthcheck/healthcheck_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "healthcheck/tor_connection.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "htlcswitch/circuit.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/circuit_map.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "htlcswitch/circuit_map_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "htlcswitch/circuit_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "htlcswitch/decayedlog.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "htlcswitch/decayedlog_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "htlcswitch/failure.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "htlcswitch/failure_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "htlcswitch/held_htlc_set.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/held_htlc_set_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "htlcswitch/hodl/mask_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/hop/error_encryptor.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "htlcswitch/hop/forwarding_info.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/hop/forwarding_info_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/hop/fuzz_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "htlcswitch/hop/iterator.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "htlcswitch/hop/iterator_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "htlcswitch/hop/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "htlcswitch/hop/payload.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "htlcswitch/hop/payload_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/hop/type.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "htlcswitch/htlcnotifier.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "htlcswitch/htlcnotifier_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/interceptable_switch.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "htlcswitch/interfaces.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 12
+  },
+  "htlcswitch/link.go": {
+   "github.com/novamailinc/ant": 21
+  },
+  "htlcswitch/link_fee_update_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/link_forward_replay_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "htlcswitch/link_isolated_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "htlcswitch/link_sighash_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "htlcswitch/link_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 18,
+   "lightning": 2
+  },
+  "htlcswitch/log.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/mailbox.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/mailbox_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "htlcswitch/mock.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 16,
+   "lightning": 2
+  },
+  "htlcswitch/packet.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "htlcswitch/payment_result.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/payment_result_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/quiescer.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "htlcswitch/quiescer_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "htlcswitch/reputation_guard.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "htlcswitch/reputation_hooks_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/resolution_store.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "htlcswitch/resolution_store_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "htlcswitch/sequencer.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "htlcswitch/switch.go": {
+   "github.com/novamailinc/ant": 17
+  },
+  "htlcswitch/switch_forward_handoff_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "htlcswitch/switch_fwd_response_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "htlcswitch/switch_test.go": {
+   "github.com/novamailinc/ant": 14
+  },
+  "htlcswitch/test_utils.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 18,
+   "lightning": 2
+  },
+  "input/input.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "input/mocks.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "input/musig2.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "input/musig2_session_manager.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "input/script_desc.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "input/script_utils.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "input/script_utils_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "input/signdescriptor.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "input/signdescriptor_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "input/size.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "input/size_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "input/taproot.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "input/taproot_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "input/test_utils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "input/witnessgen.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "intercepted_forward.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "invoices/bolt12_invoice_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "invoices/bolt12_registry_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "invoices/bolt12_sets.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "invoices/final_htlc_source.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "invoices/final_htlc_source_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "invoices/interface.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "invoices/invoice_expiry_watcher.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "invoices/invoice_expiry_watcher_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "invoices/invoiceregistry.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "invoices/invoiceregistry_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 10
+  },
+  "invoices/invoices.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "invoices/invoices_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "invoices/kv_sql_migration_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "invoices/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/mock.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/modification_interceptor.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/modification_interceptor_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/resolution.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/settle_collection_registry_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "invoices/settle_collection_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "invoices/settle_finality.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "invoices/sql_migration.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "invoices/sql_migration_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "invoices/sql_store.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "invoices/sql_store_tx_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "invoices/test_utils.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "invoices/test_utils_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "invoices/update.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "invoices/update_invoice.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "invoices/update_invoice_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/config.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "itest/flakes.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "itest/list_exclude_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/list_off_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "itest/list_on_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_access_perm_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "itest/lnd_amp_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_bolt12_offer_list_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 8,
+   "lightning": 2
+  },
+  "itest/lnd_bolt12_receiver_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 11,
+   "lightning": 2
+  },
+  "itest/lnd_bolt12_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 12,
+   "lightning": 2
+  },
+  "itest/lnd_breach_conf_hint_poison_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_bump_fee.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_channel_backup_test.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_channel_balance_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_channel_force_close_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_channel_funding_fund_max_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "itest/lnd_channel_funding_utxo_selection_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_channel_graph_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_channel_policy_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_coop_close_external_delivery_test.go": {
+   "ANT_word": 6,
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_coop_close_rbf_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_coop_close_with_htlcs_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_custom_features.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_custom_message_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_delete_canceled_invoice_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_estimate_on_chain_fee_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_estimate_route_fee_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_etcd_failover_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_experimental_accountability.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_forward_delete_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_forward_interceptor_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_funding_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_graph.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_graph_migration_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_hold_invoice_force_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_hold_persistence_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_htlc_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_htlc_timeout_resolver_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_invoice_acceptor_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_invoice_migration_test.go": {
+   "github.com/novamailinc/ant": 13
+  },
+  "itest/lnd_invoice_pending_settle_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_link_failure_force_close_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_macaroons_test.go": {
+   "ANT_word": 2,
+   "Lightning": 3,
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_max_channel_size_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_max_htlc_path_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_max_htlcs_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_misc_test.go": {
+   "ANT_word": 3,
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 14
+  },
+  "itest/lnd_mpp_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "itest/lnd_multi-hop-error-propagation_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_multi-hop-payments_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_multi-hop_force_close_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_network_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_neutrino_headers_import_test.go": {
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "itest/lnd_neutrino_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_no_etcd_dummy_failover_test.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "itest/lnd_nonstd_sweep_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_onchain_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_onion_message_forward_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 7,
+   "lightning": 2
+  },
+  "itest/lnd_onion_message_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "itest/lnd_open_channel_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_payment_migration_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_payment_test.go": {
+   "github.com/novamailinc/ant": 12
+  },
+  "itest/lnd_postgres_network_separation_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_psbt_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_quiescence_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_recovery_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_reject_absurd_feerate_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "itest/lnd_remote_signer_test.go": {
+   "Lightning": 2,
+   "github.com/novamailinc/ant": 13
+  },
+  "itest/lnd_reputation_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_res_handoff_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_rest_api_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_revocation_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_route_blinding_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 9,
+   "lightning": 2
+  },
+  "itest/lnd_routing_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "itest/lnd_rpc_middleware_interceptor_test.go": {
+   "Lightning": 11,
+   "github.com/novamailinc/ant": 5
+  },
+  "itest/lnd_sendonion_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 7,
+   "lightning": 2
+  },
+  "itest/lnd_signer_test.go": {
+   "github.com/novamailinc/ant": 6,
+   "lightning": 1
+  },
+  "itest/lnd_single_hop_invoice_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_submit_package_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_sweep_test.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 13
+  },
+  "itest/lnd_switch_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_taproot_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "itest/lnd_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_trackpayments_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_wallet.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_wallet_import_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "itest/lnd_wallet_startup_bench_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "itest/lnd_wallet_sync_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "itest/lnd_wallet_xcreate_account.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_watchtower_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "itest/lnd_wipe_fwdpkgs_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_wumbo_channels_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "itest/lnd_zero_conf_close_event_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "itest/lnd_zero_conf_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "keychain/btcwallet.go": {
+   "AETHER": 5,
+   "lightning": 8
+  },
+  "keychain/derivation.go": {
+   "AETHER": 1
+  },
+  "kvdb/bolt_compact.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/etcd/stm.go": {
+   "ANT_word": 1
+  },
+  "kvdb/etcd_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/go.mod": {
+   "github.com/novamailinc/ant": 5
+  },
+  "kvdb/go.sum": {
+   "github.com/novamailinc/ant": 8
+  },
+  "kvdb/kvdb_etcd.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/kvdb_no_etcd.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/kvdb_no_postgres.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/kvdb_no_sqlite.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/kvdb_postgres.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/kvdb_sqlite.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "kvdb/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/postgres/db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/postgres/db_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/postgres/fixture.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/postgres/migration_bulk_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/postgres_bucket_bench_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/postgres_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/sqlbase/db.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/sqlite/db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "kvdb/sqlite/db_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "labels/labels.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/address.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lncfg/chain.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/cluster.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/db.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "lncfg/db_internal_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/db_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lncfg/dev.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lncfg/dev_integration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lncfg/gossip.go": {
+   "github.com/novamailinc/ant": 3,
+   "lightning": 1
+  },
+  "lncfg/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/pprof.go": {
+   "ANT_word": 1
+  },
+  "lncfg/protocol.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lncfg/protocol_integration.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lncfg/remotesigner_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/signet_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/sweeper.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lncfg/watchtower.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/workers_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg/wtclient.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnencrypt/crypto.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnencrypt/test_utils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnmock/clock.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnmock/routing.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnpeer/mock_peer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnpeer/peer.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/Dockerfile": {
+   "lightning": 1
+  },
+  "lnrpc/README.md": {
+   "AETHER": 3,
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/antclipb/lncli.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1,
+   "lncli": 69,
+   "lnd": 1
+  },
+  "lnrpc/antclipb/lncli.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lncli": 4,
+   "lnd": 3
+  },
+  "lnrpc/antclipb/lncli.swagger.json": {
+   "lncli": 2
+  },
+  "lnrpc/autopilotrpc/autopilot.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/autopilotrpc/autopilot.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 3,
+   "lncli": 4,
+   "lnd": 1
+  },
+  "lnrpc/autopilotrpc/autopilot.swagger.json": {
+   "lncli": 2
+  },
+  "lnrpc/autopilotrpc/autopilot_grpc.pb.go": {
+   "lncli": 4
+  },
+  "lnrpc/autopilotrpc/autopilot_server.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/autopilotrpc/config_active.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/autopilotrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/autopilotrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/chainrpc/chain_server.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/chainrpc/chainkit.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/chainrpc/chainkit.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lncli": 4,
+   "lnd": 1
+  },
+  "lnrpc/chainrpc/chainkit.swagger.json": {
+   "lncli": 4
+  },
+  "lnrpc/chainrpc/chainkit_grpc.pb.go": {
+   "lncli": 8
+  },
+  "lnrpc/chainrpc/chainnotifier.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/chainrpc/chainnotifier.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/chainrpc/config_active.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/chainrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/chainrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/devrpc/config_active.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/devrpc/dev.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/devrpc/dev.pb.gw.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/devrpc/dev.pb.json.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/devrpc/dev.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 4,
+   "lncli": 3,
+   "lnd": 1
+  },
+  "lnrpc/devrpc/dev.swagger.json": {
+   "LND": 1,
+   "Lightning": 3,
+   "lncli": 1
+  },
+  "lnrpc/devrpc/dev_grpc.pb.go": {
+   "github.com/novamailinc/ant": 1,
+   "lncli": 2
+  },
+  "lnrpc/devrpc/dev_server.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "lnrpc/devrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/devrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/gen_protos.sh": {
+   "lightning": 2
+  },
+  "lnrpc/invoicesrpc/addinvoice.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "lnrpc/invoicesrpc/addinvoice_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "lnrpc/invoicesrpc/config_active.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/invoicesrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/invoicesrpc/htlc_modifier.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/invoicesrpc/interfaces.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/invoicesrpc/invoices.pb.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/invoicesrpc/invoices.proto": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "lightning": 4,
+   "lncli": 10,
+   "lnd": 1
+  },
+  "lnrpc/invoicesrpc/invoices.swagger.json": {
+   "AETHER": 2,
+   "lncli": 8,
+   "lnd": 2
+  },
+  "lnrpc/invoicesrpc/invoices_grpc.pb.go": {
+   "github.com/novamailinc/ant": 1,
+   "lncli": 16
+  },
+  "lnrpc/invoicesrpc/invoices_server.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnrpc/invoicesrpc/invoices_server_offer.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/invoicesrpc/invoices_server_offer_list_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/invoicesrpc/invoices_server_offer_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnrpc/invoicesrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/invoicesrpc/offer_creator.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/invoicesrpc/offer_decode.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnrpc/invoicesrpc/offer_decode_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnrpc/invoicesrpc/offer_paths.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "lnrpc/invoicesrpc/utils.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnrpc/invoicesrpc/utils_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/lightning.pb.go": {
+   "AETHER": 5,
+   "ANT_word": 5,
+   "Lightning": 144,
+   "github.com/lightningnetwork": 1,
+   "lightning": 822,
+   "lnd": 29
+  },
+  "lnrpc/lightning.pb.gw.go": {
+   "AETHER": 3,
+   "Lightning": 136
+  },
+  "lnrpc/lightning.pb.json.go": {
+   "AETHER": 65
+  },
+  "lnrpc/lightning.proto": {
+   "AETHER": 7,
+   "LND": 6,
+   "Lightning": 9,
+   "github.com/lightningnetwork": 1,
+   "lightning": 4,
+   "lncli": 56,
+   "lnd": 37
+  },
+  "lnrpc/lightning.swagger.json": {
+   "AETHER": 2,
+   "LND": 6,
+   "Lightning": 151,
+   "lightning": 4,
+   "lncli": 55,
+   "lnd": 33
+  },
+  "lnrpc/lightning.yaml": {
+   "Lightning": 67
+  },
+  "lnrpc/lightning_grpc.pb.go": {
+   "AETHER": 5,
+   "ANT_word": 2,
+   "Lightning": 195,
+   "lightning": 79,
+   "lncli": 108,
+   "lnd": 16
+  },
+  "lnrpc/marshall_utils.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnrpc/neutrinorpc/config_active.go": {
+   "lightning": 1
+  },
+  "lnrpc/neutrinorpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/neutrinorpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/neutrinorpc/neutrino.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/neutrinorpc/neutrino.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 3,
+   "lncli": 8,
+   "lnd": 1
+  },
+  "lnrpc/neutrinorpc/neutrino.swagger.json": {
+   "lncli": 6
+  },
+  "lnrpc/neutrinorpc/neutrino_grpc.pb.go": {
+   "lncli": 12
+  },
+  "lnrpc/neutrinorpc/neutrino_server.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/peersrpc/config_active.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/peersrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/peersrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/peersrpc/peers.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/peersrpc/peers.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 2,
+   "lncli": 1,
+   "lnd": 1
+  },
+  "lnrpc/peersrpc/peers.swagger.json": {
+   "lncli": 1
+  },
+  "lnrpc/peersrpc/peers_grpc.pb.go": {
+   "lncli": 2
+  },
+  "lnrpc/peersrpc/peers_server.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/routerrpc/config.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/routerrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/routerrpc/forward_interceptor.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnrpc/routerrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/routerrpc/router.pb.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/routerrpc/router.proto": {
+   "AETHER": 1,
+   "LND": 2,
+   "github.com/lightningnetwork": 1,
+   "lightning": 4,
+   "lncli": 15,
+   "lnd": 3
+  },
+  "lnrpc/routerrpc/router.swagger.json": {
+   "AETHER": 1,
+   "LND": 2,
+   "Lightning": 1,
+   "lncli": 13,
+   "lnd": 3
+  },
+  "lnrpc/routerrpc/router_backend.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 14,
+   "lightning": 2
+  },
+  "lnrpc/routerrpc/router_backend_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "lnrpc/routerrpc/router_grpc.pb.go": {
+   "ANT_word": 4,
+   "github.com/novamailinc/ant": 1,
+   "lncli": 26
+  },
+  "lnrpc/routerrpc/router_server.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 11
+  },
+  "lnrpc/routerrpc/router_server_deprecated.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/routerrpc/router_server_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnrpc/routerrpc/subscribe_events.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/routerrpc/subscribe_events_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/rpc_utils.go": {
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/rpc_utils_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/signrpc/config_active.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/signrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/signrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/signrpc/signer.pb.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/signrpc/signer.proto": {
+   "Lightning": 2,
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 2
+  },
+  "lnrpc/signrpc/signer.swagger.json": {
+   "Lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/signrpc/signer_grpc.pb.go": {
+   "AETHER": 2
+  },
+  "lnrpc/signrpc/signer_server.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/signrpc/signer_utils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/stateservice.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/stateservice.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 3,
+   "lncli": 2,
+   "lnd": 3
+  },
+  "lnrpc/stateservice.swagger.json": {
+   "lnd": 2
+  },
+  "lnrpc/switchrpc/config_active.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/switchrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/switchrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/switchrpc/mock.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/switchrpc/switch.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/switchrpc/switch.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/switchrpc/switch_server.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 8,
+   "lightning": 2
+  },
+  "lnrpc/switchrpc/switch_server_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/switchrpc/unmarshal.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/verrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/verrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/verrpc/server.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/verrpc/verrpc.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/verrpc/verrpc.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lncli": 1,
+   "lnd": 1
+  },
+  "lnrpc/verrpc/verrpc.swagger.json": {
+   "lncli": 1
+  },
+  "lnrpc/verrpc/verrpc_grpc.pb.go": {
+   "lncli": 2
+  },
+  "lnrpc/walletrpc/config_active.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "lnrpc/walletrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletrpc/listaddresses_bench_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletrpc/listaddresses_bench_wallet_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/walletrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletrpc/psbt.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/walletrpc/psbt_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/walletrpc/testdata/listaddresses_legacy_wallet_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnrpc/walletrpc/walletkit.pb.go": {
+   "ANT_word": 3,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "lnrpc/walletrpc/walletkit.pb.gw.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletrpc/walletkit.pb.json.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletrpc/walletkit.proto": {
+   "LND": 3,
+   "github.com/lightningnetwork": 1,
+   "lightning": 4,
+   "lncli": 26,
+   "lnd": 14
+  },
+  "lnrpc/walletrpc/walletkit.swagger.json": {
+   "LND": 3,
+   "lncli": 24,
+   "lnd": 13
+  },
+  "lnrpc/walletrpc/walletkit_grpc.pb.go": {
+   "github.com/novamailinc/ant": 2,
+   "lncli": 48
+  },
+  "lnrpc/walletrpc/walletkit_server.go": {
+   "github.com/novamailinc/ant": 16
+  },
+  "lnrpc/walletrpc/walletkit_server_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "lnrpc/walletrpc/walletkit_util.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletrpc/xcreate_account_gate_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/walletunlocker.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 3,
+   "lnd": 1
+  },
+  "lnrpc/walletunlocker.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 4,
+   "lncli": 4,
+   "lnd": 15
+  },
+  "lnrpc/walletunlocker.swagger.json": {
+   "lncli": 2,
+   "lnd": 13
+  },
+  "lnrpc/walletunlocker_grpc.pb.go": {
+   "lncli": 4
+  },
+  "lnrpc/watchonlyrpc/watchonly.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/watchonlyrpc/watchonly.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 10
+  },
+  "lnrpc/watchonlyrpc/watchonly.swagger.json": {
+   "lnd": 8
+  },
+  "lnrpc/watchtowerrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/watchtowerrpc/handler.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/watchtowerrpc/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/watchtowerrpc/watchtower.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/watchtowerrpc/watchtower.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 3,
+   "lncli": 3,
+   "lnd": 1
+  },
+  "lnrpc/watchtowerrpc/watchtower.swagger.json": {
+   "lncli": 1
+  },
+  "lnrpc/watchtowerrpc/watchtower_grpc.pb.go": {
+   "lncli": 2
+  },
+  "lnrpc/websocket_proxy_gateway_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnrpc/wtclientrpc/config.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnrpc/wtclientrpc/driver.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnrpc/wtclientrpc/wtclient.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnrpc/wtclientrpc/wtclient.pb.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "lnrpc/wtclientrpc/wtclient.proto": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 3,
+   "lncli": 10,
+   "lnd": 1
+  },
+  "lnrpc/wtclientrpc/wtclient.swagger.json": {
+   "lncli": 8
+  },
+  "lnrpc/wtclientrpc/wtclient_grpc.pb.go": {
+   "lncli": 16
+  },
+  "lntest/README.md": {
+   "AETHER": 1
+  },
+  "lntest/bitcoind_common.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/btcd.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "lntest/fee_service.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/harness.go": {
+   "github.com/novamailinc/ant": 16
+  },
+  "lntest/harness_assertion.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "lntest/harness_miner.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/harness_node_manager.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "lntest/harness_setup.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/miner/bitcoind_miner.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/miner/btcd_miner.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/miner/miner.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lntest/mock/chainnotifier.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/mock/secretkeyring.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/mock/signer.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lntest/mock/spendnotifier.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/mock/walletcontroller.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/neutrino.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/node/config.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 5
+  },
+  "lntest/node/harness_node.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lntest/node/state.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lntest/node/watcher.go": {
+   "AETHER": 1,
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 1
+  },
+  "lntest/port/port.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/chain_kit.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/chain_notifier.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/harness_rpc.go": {
+   "github.com/novamailinc/ant": 13
+  },
+  "lntest/rpc/invoices.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lntest/rpc/lnd.go": {
+   "Lightning": 10,
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/rpc/neutrino_kit.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/peers.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/router.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lntest/rpc/signer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/state.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/switch.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/wallet_kit.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lntest/rpc/wallet_unlocker.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lntest/rpc/watchtower.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lntest/unittest/backend.go": {
+   "github.com/novamailinc/ant": 3,
+   "lightning": 1
+  },
+  "lntest/utils.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lntest/wait/timeouts_remote_db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnutils/sync_map_bench_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnutils/sync_map_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/README.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/aux_leaf_store.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "lnwallet/aux_negotiator.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/aux_resolutions.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/aux_signer.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/aux_signer_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/aux_test_utils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/btcwallet/blockchain.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "lnwallet/btcwallet/btcwallet.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 6,
+   "lightning": 1
+  },
+  "lnwallet/btcwallet/btcwallet_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/btcwallet/create_account_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/btcwallet/driver.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/btcwallet/kvdb_watchonly_migration.go": {
+   "AETHER": 3,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/btcwallet/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/btcwallet/psbt.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/btcwallet/psbt_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/btcwallet/signer.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/btcwallet/signer_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "lnwallet/btcwallet/submitpackage_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/btcwallet/testutil/managed_open.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/btcwallet/utxo_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/chainfee/estimator.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chainfee/filtermanager.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chainfee/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chainfee/rates.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chainfee/rates_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chancloser/aux_closer.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/chancloser/chancloser.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "lnwallet/chancloser/chancloser_test.go": {
+   "github.com/novamailinc/ant": 12,
+   "lightning": 1
+  },
+  "lnwallet/chancloser/interface.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "lnwallet/chancloser/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chancloser/mock.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/chancloser/rbf_close.md": {
+   "AETHER": 1
+  },
+  "lnwallet/chancloser/rbf_coop_aux_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "lnwallet/chancloser/rbf_coop_msg_mapper.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/chancloser/rbf_coop_states.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "lnwallet/chancloser/rbf_coop_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "lnwallet/chancloser/rbf_coop_transitions.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "lnwallet/chancloser/rbf_reply_variant_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/chanfunding/canned_assembler.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/chanfunding/coin_select.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/chanfunding/coin_select_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/chanfunding/interface.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/chanfunding/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chanfunding/psbt_assembler.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/chanfunding/psbt_assembler_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/chanfunding/wallet_assembler.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/channel.go": {
+   "AETHER": 1,
+   "ANT_word": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 15,
+   "lightning": 5
+  },
+  "lnwallet/channel_log_limit_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/channel_revoke_nonces_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/channel_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "lnwallet/chanvalidate/validate.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/chanvalidate/validate_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/close_omitted_output_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/close_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/commit_sort_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/commitment.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/commitment_chain.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/config.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "lnwallet/confscale.go": {
+   "AETHER": 4,
+   "LND": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/confscale_test.go": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/errors.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/htlc_sighash_commit_sig_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/interface.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/log.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/mock.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "lnwallet/musig_session.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/musig_session_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/parameters.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/parameters_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/payment_descriptor.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/rebroadcaster_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/reservation.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 8
+  },
+  "lnwallet/reservation_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/restore_unsigned_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/revocation_producer.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/revocation_producer_itest.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/rpcwallet/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/rpcwallet/remote_signer_client.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/rpcwallet/remote_signer_client_builder.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/rpcwallet/remote_signer_client_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/rpcwallet/remote_signer_connection.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/rpcwallet/remote_signer_connection_builder.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/rpcwallet/rpcwallet.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "lnwallet/rpcwallet/rpcwallet_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "lnwallet/rpcwallet/sign_coordinator.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/rpcwallet/sign_coordinator_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "lnwallet/sigpool.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/taproot_test_vectors_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "lnwallet/test/bitcoind/bitcoind_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/test/btcd/btcd_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/test/debug_log.go": {
+   "lightning": 1
+  },
+  "lnwallet/test/neutrino/neutrino_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/test/test_interface.go": {
+   "github.com/novamailinc/ant": 17,
+   "lightning": 1
+  },
+  "lnwallet/test_utils.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "lnwallet/transactions.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet/transactions_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "lnwallet/types/close_types.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwallet/update_log.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwallet/update_log_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnwallet/wallet.go": {
+   "AETHER": 5,
+   "github.com/novamailinc/ant": 13
+  },
+  "lnwallet/wallet_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/README.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwire/accept_channel.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/announcement_signatures_2.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/announcement_signatures_2_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/blinded_path.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/blinded_path_sphinx.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 2
+  },
+  "lnwire/block_height_range_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_announcement_2.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_announcement_2_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_id.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_ready.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_reestablish.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/channel_type.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_update.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/channel_update_2.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/channel_update_2_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/closing_complete.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/closing_sig.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/closing_signed.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/commit_sig.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/commit_sig_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/custom_records.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/custom_records_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/dns_addr.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dns_addr_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dns_addrs.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dyn_ack.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dyn_ack_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dyn_commit.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dyn_commit_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/dyn_propose.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/encoding.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/extra_bytes.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/extra_bytes_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/features.go": {
+   "AETHER": 2,
+   "ANT_word": 4,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1
+  },
+  "lnwire/funding_created.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/funding_signed.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/fuzz_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/gossip_timestamp_range.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/gossip_v2_decode_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/intro_node.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/intro_node_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/lnwire.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/lnwire_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/local_nonces.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/message.go": {
+   "AETHER": 4,
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "lnwire/message_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwire/msat.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/musig2.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/node_announcement.go": {
+   "AETHER": 1
+  },
+  "lnwire/node_announcement_2.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/node_announcement_2_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/onion_error.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/onion_error_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/onion_msg_payload.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/onion_msg_payload_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/open_channel.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/outpoint.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/outpoint_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/partial_sig.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/pure_tlv.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/pure_tlv_test.go": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/query_channel_range.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/query_options.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/reply_channel_range.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/revoke_and_ack.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/short_channel_id.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/shutdown.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/shutdown_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/signature.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwire/test_message.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "lnwire/test_utils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/timestamps.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/typed_delivery_addr.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/typed_fee.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/typed_lease_expiry.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/update_add_htlc.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/update_add_htlc_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/update_fulfill_htlc_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/writer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lnwire/writer_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "log.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 58,
+   "lightning": 3
+  },
+  "log_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "logs/ant_aether_test.log": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 1
+  },
+  "logs/ant_build_evidence.log": {
+   "AETHER": 1,
+   "ANT_word": 1
+  },
+  "logs/ant_combined_regtest.log": {
+   "ANT_word": 17,
+   "lnd": 7
+  },
+  "logs/ant_confscale_test.log": {
+   "github.com/novamailinc/ant": 1
+  },
+  "logs/ant_deep_baseline_tests.log": {
+   "github.com/novamailinc/ant": 3
+  },
+  "logs/ant_deep_build1.log": {
+   "Lightning": 10,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 11
+  },
+  "logs/ant_deep_build2.log": {
+   "github.com/novamailinc/ant": 4,
+   "lightning": 6
+  },
+  "logs/ant_deep_build3.log": {
+   "github.com/novamailinc/ant": 2
+  },
+  "logs/ant_deep_tests2.log": {
+   "AETHER": 18,
+   "github.com/novamailinc/ant": 3
+  },
+  "logs/ant_funding_maxchansize_test.log": {
+   "github.com/novamailinc/ant": 1
+  },
+  "logs/ant_inventory_counts.json": {
+   "AETHER": 196,
+   "Bitcoin Lightning": 10,
+   "LND": 33,
+   "Lightning": 154,
+   "Lightning Network": 46,
+   "github.com/lightningnetwork": 204,
+   "github.com/novamailinc/ant": 1842,
+   "lightning": 526,
+   "lncli": 63,
+   "lnd": 128
+  },
+  "logs/ant_inventory_scan.log": {
+   "AETHER": 48,
+   "Bitcoin Lightning": 4,
+   "LND": 42,
+   "Lightning": 50,
+   "Lightning Network": 11,
+   "github.com/lightningnetwork": 28,
+   "github.com/novamailinc/ant": 121,
+   "lightning": 85,
+   "lncli": 11,
+   "lnd": 71
+  },
+  "logs/ant_limits_test.log": {
+   "AETHER": 16,
+   "github.com/novamailinc/ant": 1
+  },
+  "logs/ant_lnd_unshallow.log": {
+   "LND": 1,
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 1
+  },
+  "logs/ant_rename_scan.log": {
+   "AETHER": 1,
+   "Bitcoin Lightning": 1,
+   "LND": 1,
+   "Lightning": 3,
+   "Lightning Network": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2,
+   "lncli": 1,
+   "lnd": 1
+  },
+  "logs/ant_tidy.log": {
+   "github.com/lightningnetwork": 7,
+   "lightning": 7,
+   "lnd": 7
+  },
+  "macaroons/README.md": {
+   "AETHER": 1
+  },
+  "macaroons/bake_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "macaroons/constraints_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "macaroons/service.go": {
+   "Lightning": 1
+  },
+  "macaroons/service_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "macaroons/store.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "macaroons/store_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "make/builder.Dockerfile": {
+   "lightning": 1,
+   "lnd": 2
+  },
+  "make/release_flags.mk": {
+   "lnd": 3
+  },
+  "make/testing_flags.mk": {
+   "Lightning": 1
+  },
+  "mobile/README.md": {
+   "ANT_word": 3,
+   "github.com/novamailinc/ant": 4
+  },
+  "mobile/bindings.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "mobile/gen_bindings.sh": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 18
+  },
+  "monitoring/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "monitoring/monitoring_off.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "monitoring/monitoring_on.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "msgmux/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "msgmux/msg_router.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "msgmux/msg_router_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "multimutex/multimutex_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "netann/chan_status_manager.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "netann/chan_status_manager_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "netann/channel_announcement.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "netann/channel_announcement_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "netann/channel_update.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "netann/channel_update_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "netann/host_ann.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "netann/host_ann_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "netann/interface.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "netann/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "netann/msg_hash.go": {
+   "lightning": 3
+  },
+  "netann/node_announcement.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "netann/node_announcement_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "netann/node_signer.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "netann/sign.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "offer_decode_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "offers/create.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "offers/create_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "offers/marshal_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "offers/sql_store.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "offers/sql_store_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "offers/test_postgres_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "offers/test_sqlite_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "onionmessage/actor.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "onionmessage/actor_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "onionmessage/connected_graph.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "onionmessage/forward_payload_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "onionmessage/hop.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "onionmessage/hop_peeler.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "onionmessage/hop_peeler_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "onionmessage/hop_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "onionmessage/interfaces.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "onionmessage/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "onionmessage/onion_endpoint.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "onionmessage/pathfind.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "onionmessage/pathfind_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "onionmessage/ratelimit.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "onionmessage/resolver.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "onionmessage/resolver_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "onionmessage/test_utils.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "payments/db/codec.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/fetch_inflight_benchmark_postgres_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/fetch_inflight_benchmark_sqlite_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/fetch_inflight_benchmark_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/interface.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/kv_duplicate_payments.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "payments/db/kv_store.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "payments/db/kv_store_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "payments/db/log.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/codec.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/interface.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/kv_duplicate_payments.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "payments/db/migration1/kv_store.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "payments/db/migration1/lnwire/channel_id.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/lnwire/channel_update.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/lnwire/custom_records.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/lnwire/extra_bytes.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/lnwire/features.go": {
+   "AETHER": 2,
+   "ANT_word": 4,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1
+  },
+  "payments/db/migration1/lnwire/message.go": {
+   "AETHER": 3,
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "payments/db/migration1/lnwire/msat.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/lnwire/onion_error.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/lnwire/short_channel_id.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/lnwire/signature.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/lnwire/typed_fee.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/lnwire/update_add_htlc.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/migration_external_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "payments/db/migration1/migration_validation.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "payments/db/migration1/payment.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "payments/db/migration1/record/amp.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/record/blinded_data.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/record/hop.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/record/mpp.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/route.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "payments/db/migration1/sql_converters.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "payments/db/migration1/sql_migration.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 4
+  },
+  "payments/db/migration1/sql_migration_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "payments/db/migration1/sql_store.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "payments/db/migration1/test_harness.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/migration1/test_postgres.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "payments/db/migration1/test_sql.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/migration1/test_sqlite.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "payments/db/payment.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 2
+  },
+  "payments/db/payment_status_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/payment_test.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "payments/db/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/sql_converters.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "payments/db/sql_converters_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "payments/db/sql_store.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "payments/db/test_harness.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "payments/db/test_kvdb.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/test_postgres.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "payments/db/test_sqlite.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "peer/brontide.go": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 40
+  },
+  "peer/brontide_test.go": {
+   "github.com/novamailinc/ant": 23
+  },
+  "peer/chan_observer.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "peer/close_req_registry.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "peer/daemon_adapters.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "peer/interfaces.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "peer/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peer/musig_chan_closer.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "peer/musig_chan_closer_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "peer/musig_nonce_order_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "peer/onion_ratelimit.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "peer/onion_ratelimit_log_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peer/onion_ratelimit_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "peer/ping_limits.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peer/ping_manager.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "peer/ping_manager_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peer/queue_cost.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "peer/rbf_close_wrapper_actor.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "peer/rbf_close_wrapper_actor_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peer/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peer/test_utils.go": {
+   "github.com/novamailinc/ant": 19
+  },
+  "peernotifier/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "peernotifier/peernotifier.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "pilot.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "pool/read.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "pool/read_buffer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "pool/recycle.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "pool/recycle_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "pool/worker_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "pool/write.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "pool/write_buffer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "protofsm/actor_wrapper.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "protofsm/daemon_events.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "protofsm/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "protofsm/msg_mapper.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "protofsm/state_machine.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "protofsm/state_machine_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "queue/back_pressure.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "queue/gc_queue.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "queue/gc_queue_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "queue/go.mod": {
+   "github.com/novamailinc/ant": 3
+  },
+  "queue/go.sum": {
+   "github.com/novamailinc/ant": 4
+  },
+  "queue/queue_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "record/amp.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "record/blinded_data.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "record/blinded_data_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "record/hop.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "record/mpp.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "record/record_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "reports/ANT_BITCOIN_CORE_INTEGRATION_REPORT.md": {
+   "AETHER": 14,
+   "ANT_word": 16,
+   "LND": 4,
+   "Lightning": 4,
+   "Lightning Network": 2,
+   "github.com/lightningnetwork": 1,
+   "lightning": 1,
+   "lnd": 3
+  },
+  "reports/ANT_COMBINED_REGTEST_REPORT.md": {
+   "AETHER": 2,
+   "ANT_word": 17,
+   "LND": 1,
+   "Lightning": 7,
+   "Lightning Network": 1
+  },
+  "reports/ANT_DEEP_AUDIT_INVENTORY.md": {
+   "AETHER": 54,
+   "ANT_word": 7,
+   "Bitcoin Lightning": 7,
+   "LND": 66,
+   "Lightning": 83,
+   "Lightning Network": 17,
+   "github.com/lightningnetwork": 31,
+   "github.com/novamailinc/ant": 124,
+   "lightning": 119,
+   "lncli": 34,
+   "lnd": 95
+  },
+  "reports/ANT_INCREASED_FUNCTIONALITY_REPORT.md": {
+   "AETHER": 23,
+   "ANT_word": 4,
+   "Bitcoin Lightning": 2,
+   "LND": 3,
+   "Lightning": 6,
+   "Lightning Network": 1
+  },
+  "reports/ANT_NETWORK_IDENTITY_REPORT.md": {
+   "AETHER": 6,
+   "ANT_word": 10,
+   "LND": 7,
+   "Lightning": 3,
+   "Lightning Network": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2,
+   "lncli": 1,
+   "lnd": 6
+  },
+  "reports/ANT_RENAME_REPORT.md": {
+   "AETHER": 16,
+   "ANT_word": 11,
+   "Bitcoin Lightning": 2,
+   "LND": 11,
+   "Lightning": 24,
+   "Lightning Network": 6,
+   "github.com/lightningnetwork": 5,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 12,
+   "lncli": 7,
+   "lnd": 15
+  },
+  "reports/PUSH_EVIDENCE.md": {
+   "AETHER": 8,
+   "ANT_word": 15,
+   "LND": 2,
+   "Lightning": 3,
+   "Lightning Network": 1,
+   "github.com/lightningnetwork": 1,
+   "lightning": 2,
+   "lnd": 2
+  },
+  "reputation/README.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "reputation/bench_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "reputation/htlc.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "reputation/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "reputation/manager.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "reputation/manager_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "reputation/testutil_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/README.md": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/additional_edge.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/additional_edge_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "routing/bandwidth.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "routing/bandwidth_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "routing/blindedpath/blinded_message_path.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 2
+  },
+  "routing/blindedpath/blinded_message_path_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/blindedpath/blinded_path.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 7,
+   "lightning": 3
+  },
+  "routing/blindedpath/blinded_path_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 7,
+   "lightning": 4
+  },
+  "routing/blindedpath/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/blinding.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 4
+  },
+  "routing/blinding_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "routing/chainview/bitcoind.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/chainview/btcd.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/chainview/interface.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/chainview/interface_test.go": {
+   "github.com/novamailinc/ant": 5,
+   "lightning": 1
+  },
+  "routing/chainview/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/chainview/neutrino.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 1
+  },
+  "routing/control_tower.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "routing/control_tower_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "routing/graph.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/heap.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/heap_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/integrated_routing_context_test.go": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "routing/integrated_routing_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/localchans/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/localchans/manager.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "routing/localchans/manager_test.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "routing/log.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/missioncontrol.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "routing/missioncontrol_state.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/missioncontrol_state_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/missioncontrol_store.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/missioncontrol_store_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "routing/missioncontrol_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "routing/mock_graph_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "routing/mock_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "routing/nodepair.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/pathfind.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 8,
+   "lightning": 2
+  },
+  "routing/pathfind_test.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 9,
+   "lightning": 2
+  },
+  "routing/payment_lifecycle.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 10,
+   "lightning": 2
+  },
+  "routing/payment_lifecycle_test.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "routing/payment_session.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "routing/payment_session_source.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "routing/payment_session_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "routing/probability_apriori.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/probability_apriori_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/probability_bimodal.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/probability_bimodal_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/probability_estimator.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/probability_estimator_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/result_interpretation.go": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 5
+  },
+  "routing/result_interpretation_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/route/blindedroute.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1,
+   "lightning": 2
+  },
+  "routing/route/route.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 3,
+   "lightning": 2
+  },
+  "routing/route/route_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "routing/router.go": {
+   "AETHER": 4,
+   "ANT_word": 5,
+   "github.com/novamailinc/ant": 17
+  },
+  "routing/router_test.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 13,
+   "lightning": 2
+  },
+  "routing/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "routing/shards/shard_tracker.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/shards/shard_tracker_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "routing/unified_edges.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "routing/unified_edges_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "rpcperms/interceptor.go": {
+   "ANT_word": 2,
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "rpcperms/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "rpcperms/middleware_handler.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "rpcperms/middleware_handler_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "rpcserver.go": {
+   "AETHER": 1,
+   "ANT_word": 2,
+   "Lightning": 79,
+   "github.com/novamailinc/ant": 52
+  },
+  "rpcserver_offer_size_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "rpcserver_offer_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "rpcserver_test.go": {
+   "github.com/novamailinc/ant": 15
+  },
+  "sample-ant.conf": {
+   "AETHER": 1,
+   "ANT_word": 8
+  },
+  "scripts/bw-compatibility-test/README.md": {
+   "AETHER": 1,
+   "ANT_word": 7
+  },
+  "scripts/bw-compatibility-test/docker-compose.override.yaml": {
+   "lightning": 4
+  },
+  "scripts/bw-compatibility-test/docker-compose.yaml": {
+   "lightning": 14
+  },
+  "scripts/bw-compatibility-test/network.sh": {
+   "Lightning": 1,
+   "lightning": 2
+  },
+  "scripts/check-release-notes-consistency.sh": {
+   "lightning": 1
+  },
+  "scripts/check-release-notes.sh": {
+   "lightning": 1
+  },
+  "scripts/check-sample-ant-conf.sh": {
+   "github.com/lightningnetwork": 2,
+   "lightning": 2
+  },
+  "scripts/ci-quarantine.sh": {
+   "Lightning": 1
+  },
+  "scripts/comment-on-duplicates.sh": {
+   "lightning": 1
+  },
+  "scripts/gen_man_pages.sh": {
+   "lncli": 2
+  },
+  "scripts/install_bitcoind.sh": {
+   "lightning": 1
+  },
+  "scripts/release-notes/main.go": {
+   "lightning": 1,
+   "lnd": 1
+  },
+  "scripts/release-notes/main_test.go": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "scripts/release.sh": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1
+  },
+  "scripts/tag-release.sh": {
+   "Lightning": 1,
+   "github.com/lightningnetwork": 1,
+   "lightning": 5
+  },
+  "scripts/upgrade-ots.py": {
+   "lightning": 1
+  },
+  "scripts/verify-install.sh": {
+   "lightning": 1
+  },
+  "server.go": {
+   "AETHER": 3,
+   "ANT_word": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 68,
+   "lightning": 2
+  },
+  "server_closed_chan_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "server_test.go": {
+   "github.com/novamailinc/ant": 16
+  },
+  "shachain/producer.go": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 2
+  },
+  "shachain/store.go": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 1,
+   "lightning": 2
+  },
+  "signal/signal.go": {
+   "ANT_word": 4,
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "sqldb/SCHEMA_UPDATES.md": {
+   "ANT_word": 3
+  },
+  "sqldb/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/interfaces.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/migrations.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/migrations_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "sqldb/paginate_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/postgres.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/sqlc/migrations/000010_payments.up.sql": {
+   "lightning": 1
+  },
+  "sqldb/sqlc/migrations/000011_payment_duplicates.up.sql": {
+   "LND": 1,
+   "lnd": 1
+  },
+  "sqldb/sqlite.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/sqlite_bench_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/v2/go.mod": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "sqldb/v2/go.sum": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "sqldb/v2/migrations.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/v2/postgres.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/v2/sqlite.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sqldb/v2/sqlutils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "subrpcserver_config.go": {
+   "AETHER": 1,
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 28
+  },
+  "subscribe/subscribe.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "subscribe/subscribe_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sweep/aggregator.go": {
+   "github.com/novamailinc/ant": 5,
+   "lightning": 1
+  },
+  "sweep/aggregator_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "sweep/defaults.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sweep/fee_budget_retry_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "sweep/fee_bumper.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "sweep/fee_bumper_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "sweep/fee_function.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "sweep/fee_function_invariants_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "sweep/fee_function_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "sweep/interface.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "sweep/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sweep/mock_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "sweep/presigned.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "sweep/presigned_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "sweep/retry_fee_preservation_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "sweep/setup_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sweep/store.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "sweep/store_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "sweep/sweeper.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "sweep/sweeper_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "sweep/test_utils.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sweep/tx_input_set.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "sweep/tx_input_set_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "sweep/txgenerator.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "sweep/txgenerator_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "sweep/walletsweep.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "sweep/walletsweep_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "sweep/weight_estimator.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "sweep/weight_estimator_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "sweeper_wallet.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "ticker/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "ticker/ticker_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tls_manager.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "tls_manager_test.go": {
+   "github.com/novamailinc/ant": 5,
+   "lightning": 1
+  },
+  "tlv/compat_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tlv/go.mod": {
+   "github.com/novamailinc/ant": 2
+  },
+  "tlv/go.sum": {
+   "github.com/novamailinc/ant": 2
+  },
+  "tlv/primitive_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tlv/record_type.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tlv/stream_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tlv/tlv_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tlv/truncated_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tlv/varint_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tools/.custom-gcl.yml": {
+   "github.com/lightningnetwork": 1,
+   "lightning": 1
+  },
+  "tools/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tools/linters/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tools/linters/ll_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "tor/README.md": {
+   "github.com/novamailinc/ant": 1
+  },
+  "tor/controller.go": {
+   "ANT_word": 1
+  },
+  "tor/go.mod": {
+   "github.com/novamailinc/ant": 1
+  },
+  "types.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "walletunlocker/service.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "walletunlocker/service_internal_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "walletunlocker/service_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "watchtower/blob/commitments.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/blob/justice_kit.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/blob/justice_kit_packet.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/blob/justice_kit_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/blob/type.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/blob/type_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/config.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/interface.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/log.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "watchtower/lookout/interface.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/lookout/justice_descriptor.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "watchtower/lookout/justice_descriptor_test.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "watchtower/lookout/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/lookout/lookout.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/lookout/lookout_test.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "watchtower/lookout/mock.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/lookout/punisher.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/standalone.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "watchtower/tlv_bench_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtclient/addr_iterator.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtclient/addr_iterator_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtclient/backup_task.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtclient/backup_task_internal_test.go": {
+   "github.com/novamailinc/ant": 11
+  },
+  "watchtower/wtclient/candidate_iterator.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtclient/candidate_iterator_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtclient/client.go": {
+   "github.com/novamailinc/ant": 8
+  },
+  "watchtower/wtclient/client_test.go": {
+   "github.com/novamailinc/ant": 19
+  },
+  "watchtower/wtclient/interface.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "watchtower/wtclient/interface_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtclient/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtclient/manager.go": {
+   "github.com/novamailinc/ant": 12
+  },
+  "watchtower/wtclient/queue.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtclient/queue_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtclient/sess_close_min_heap.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtclient/session_negotiator.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "watchtower/wtclient/session_queue.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "watchtower/wtdb/client_chan_summary.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/client_db.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "watchtower/wtdb/client_db_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "watchtower/wtdb/client_session.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtdb/codec.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtdb/codec_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/db_common.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/log.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "watchtower/wtdb/migration1/client_db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/migration1/client_db_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration1/codec.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtdb/migration2/client_db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/migration2/client_db_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration3/client_db.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration3/client_db_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtdb/migration4/client_db.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration4/client_db_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration5/client_db.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/migration5/client_db_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration6/client_db.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration6/client_db_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtdb/migration7/client_db.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration7/client_db_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/migration8/codec.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/migration8/migration.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/migration8/migration_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/queue.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/queue_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtdb/session_info.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtdb/session_state_update.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/tower.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtdb/tower_db.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtdb/tower_db_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "watchtower/wtdb/version.go": {
+   "github.com/novamailinc/ant": 10
+  },
+  "watchtower/wtmock/keyring.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtmock/peer.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtmock/queue.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtmock/signer.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtmock/tower_db.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtpolicy/policy.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "watchtower/wtpolicy/policy_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtpolicy/reward_dust_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtserver/create_session.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtserver/delete_session.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtserver/interface.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtserver/log.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtserver/server.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "watchtower/wtserver/server_test.go": {
+   "github.com/novamailinc/ant": 6
+  },
+  "watchtower/wtserver/state_update.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtwire/create_session.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtwire/features.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "watchtower/wtwire/init.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "watchtower/wtwire/init_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtwire/wtwire.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "watchtower/wtwire/wtwire_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "witness_beacon.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "witness_beacon_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "zpay32/README.md": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "zpay32/amountunits.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "zpay32/blinded_path.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 3
+  },
+  "zpay32/decode.go": {
+   "ANT_word": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "zpay32/encode.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  },
+  "zpay32/hophint.go": {
+   "github.com/novamailinc/ant": 1,
+   "lightning": 1
+  },
+  "zpay32/invoice.go": {
+   "AETHER": 3,
+   "github.com/novamailinc/ant": 2
+  },
+  "zpay32/invoice_internal_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "zpay32/invoice_test.go": {
+   "ANT_word": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 2
+  }
+ },
+ "per_folder": {
+  ".gemini": {
+   "ANT_word": 1
+  },
+  ".github": {
+   "ANT_word": 6,
+   "Lightning": 2,
+   "github.com/lightningnetwork": 9,
+   "github.com/novamailinc/ant": 5,
+   "lightning": 28
+  },
+  ".golangci.yml": {
+   "github.com/lightningnetwork": 2,
+   "lightning": 3
+  },
+  "ANT_FULL_TREE_LIST.txt": {
+   "AETHER": 1,
+   "lightning": 7,
+   "lncli": 5,
+   "lnd": 3
+  },
+  "Dockerfile": {
+   "github.com/novamailinc/ant": 5
+  },
+  "LICENSE": {
+   "Lightning": 2,
+   "Lightning Network": 1
+  },
+  "Makefile": {
+   "github.com/novamailinc/ant": 1
+  },
+  "README.md": {
+   "AETHER": 20,
+   "ANT_word": 6,
+   "LND": 3,
+   "Lightning": 5,
+   "Lightning Network": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 13,
+   "lightning": 2,
+   "lnd": 1
+  },
+  "SECURITY.md": {
+   "ANT_word": 1
+  },
+  "accessman.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "accessman_test.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "actor": {
+   "github.com/novamailinc/ant": 37
+  },
+  "aether": {
+   "AETHER": 68,
+   "ANT_word": 23,
+   "LND": 1,
+   "Lightning": 2,
+   "Lightning Network": 2,
+   "github.com/novamailinc/ant": 3
+  },
+  "aether_docs": {
+   "AETHER": 31,
+   "ANT_word": 5
+  },
+  "aezeed": {
+   "github.com/novamailinc/ant": 3
+  },
+  "aliasmgr": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 6
+  },
+  "amp": {
+   "github.com/novamailinc/ant": 9
+  },
+  "ant.go": {
+   "ANT_word": 2,
+   "Lightning": 2,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 20
+  },
+  "anttest": {
+   "AETHER": 2,
+   "ANT_word": 35,
+   "Lightning": 4
+  },
+  "autopilot": {
+   "AETHER": 5,
+   "github.com/novamailinc/ant": 23
+  },
+  "batch": {
+   "github.com/novamailinc/ant": 7
+  },
+  "bitcoin_core": {
+   "AETHER": 12,
+   "ANT_word": 4,
+   "Lightning": 3,
+   "Lightning Network": 3
+  },
+  "blockcache": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 5
+  },
+  "bolt12": {
+   "AETHER": 5,
+   "github.com/novamailinc/ant": 43,
+   "lightning": 4
+  },
+  "bolt12handler": {
+   "github.com/lightningnetwork": 10,
+   "github.com/novamailinc/ant": 107,
+   "lightning": 20
+  },
+  "brontide": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 13,
+   "lightning": 5,
+   "lnd": 1
+  },
+  "buffer": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 3
+  },
+  "build": {
+   "ANT_word": 1,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "cert": {
+   "github.com/novamailinc/ant": 2
+  },
+  "chainio": {
+   "github.com/novamailinc/ant": 9
+  },
+  "chainntnfs": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 60,
+   "lightning": 9
+  },
+  "chainparams": {
+   "github.com/novamailinc/ant": 5
+  },
+  "chainreg": {
+   "github.com/novamailinc/ant": 23,
+   "lightning": 10,
+   "lnd": 5
+  },
+  "chanacceptor": {
+   "github.com/novamailinc/ant": 17
+  },
+  "chanbackup": {
+   "github.com/novamailinc/ant": 33
+  },
+  "chanfitness": {
+   "github.com/novamailinc/ant": 24
+  },
+  "channel_notifier.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "channeldb": {
+   "AETHER": 2,
+   "ANT_word": 1,
+   "Lightning": 56,
+   "Lightning Network": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 361,
+   "lightning": 6,
+   "lnd": 6
+  },
+  "channelnotifier": {
+   "github.com/novamailinc/ant": 4
+  },
+  "chanrestore.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "chanstate": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 75
+  },
+  "clock": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "cluster": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 4
+  },
+  "cmd": {
+   "AETHER": 9,
+   "ANT_word": 7,
+   "Lightning": 3,
+   "Lightning Network": 2,
+   "github.com/novamailinc/ant": 78,
+   "lightning": 6
+  },
+  "config.go": {
+   "AETHER": 5,
+   "ANT_word": 4,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 23,
+   "lightning": 1
+  },
+  "config_builder.go": {
+   "github.com/novamailinc/ant": 36,
+   "lightning": 4
+  },
+  "config_native_sql_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "config_onion_ratelimit_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "config_prod.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "config_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "config_test_native_sql.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "contractcourt": {
+   "ANT_word": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 288,
+   "lightning": 5
+  },
+  "contrib": {
+   "AETHER": 1,
+   "lncli": 2
+  },
+  "dev.Dockerfile": {
+   "github.com/novamailinc/ant": 2,
+   "lightning": 1
+  },
+  "discovery": {
+   "AETHER": 6,
+   "ANT_word": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 108,
+   "lightning": 8
+  },
+  "docker": {
+   "AETHER": 4,
+   "lightning": 3
+  },
+  "docs": {
+   "AETHER": 87,
+   "ANT_word": 198,
+   "Lightning": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 1476,
+   "lightning": 21
+  },
+  "feature": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 7
+  },
+  "final_htlc_source_test.go": {
+   "github.com/novamailinc/ant": 5
+  },
+  "fn": {
+   "Lightning": 2,
+   "Lightning Network": 1,
+   "github.com/novamailinc/ant": 1
+  },
+  "funding": {
+   "AETHER": 10,
+   "ANT_word": 1,
+   "Lightning": 3,
+   "Lightning Network": 2,
+   "github.com/novamailinc/ant": 72
+  },
+  "go.mod": {
+   "github.com/lightningnetwork": 8,
+   "github.com/novamailinc/ant": 24,
+   "lightning": 15,
+   "lnd": 7
+  },
+  "go.sum": {
+   "github.com/lightningnetwork": 16,
+   "lightning": 28,
+   "lnd": 14
+  },
+  "graph": {
+   "AETHER": 4,
+   "ANT_word": 7,
+   "github.com/novamailinc/ant": 188
+  },
+  "healthcheck": {
+   "github.com/novamailinc/ant": 10
+  },
+  "htlcswitch": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 14,
+   "github.com/novamailinc/ant": 258,
+   "lightning": 28
+  },
+  "input": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 32,
+   "lightning": 2
+  },
+  "intercepted_forward.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "invoices": {
+   "AETHER": 1,
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 134
+  },
+  "itest": {
+   "ANT_word": 20,
+   "Lightning": 17,
+   "github.com/lightningnetwork": 7,
+   "github.com/novamailinc/ant": 558,
+   "lightning": 17
+  },
+  "keychain": {
+   "AETHER": 6,
+   "lightning": 8
+  },
+  "kvdb": {
+   "ANT_word": 2,
+   "github.com/novamailinc/ant": 32
+  },
+  "labels": {
+   "github.com/novamailinc/ant": 1
+  },
+  "lncfg": {
+   "ANT_word": 3,
+   "github.com/novamailinc/ant": 35,
+   "lightning": 1
+  },
+  "lnencrypt": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnmock": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnpeer": {
+   "github.com/novamailinc/ant": 4
+  },
+  "lnrpc": {
+   "AETHER": 104,
+   "ANT_word": 15,
+   "LND": 23,
+   "Lightning": 711,
+   "github.com/lightningnetwork": 40,
+   "github.com/novamailinc/ant": 295,
+   "lightning": 988,
+   "lncli": 598,
+   "lnd": 236
+  },
+  "lntest": {
+   "AETHER": 2,
+   "ANT_word": 6,
+   "Lightning": 11,
+   "github.com/novamailinc/ant": 124,
+   "lightning": 2
+  },
+  "lnutils": {
+   "github.com/novamailinc/ant": 2
+  },
+  "lnwallet": {
+   "AETHER": 23,
+   "ANT_word": 1,
+   "LND": 2,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 417,
+   "lightning": 11
+  },
+  "lnwire": {
+   "AETHER": 13,
+   "ANT_word": 5,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 95,
+   "lightning": 3
+  },
+  "log.go": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 58,
+   "lightning": 3
+  },
+  "log_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "logs": {
+   "AETHER": 282,
+   "ANT_word": 18,
+   "Bitcoin Lightning": 15,
+   "LND": 77,
+   "Lightning": 217,
+   "Lightning Network": 58,
+   "github.com/lightningnetwork": 241,
+   "github.com/novamailinc/ant": 1981,
+   "lightning": 638,
+   "lncli": 75,
+   "lnd": 215
+  },
+  "macaroons": {
+   "AETHER": 1,
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 7
+  },
+  "make": {
+   "Lightning": 1,
+   "lightning": 1,
+   "lnd": 5
+  },
+  "mobile": {
+   "ANT_word": 3,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 6,
+   "lightning": 19
+  },
+  "monitoring": {
+   "github.com/novamailinc/ant": 3
+  },
+  "msgmux": {
+   "github.com/novamailinc/ant": 4
+  },
+  "multimutex": {
+   "github.com/novamailinc/ant": 1
+  },
+  "netann": {
+   "AETHER": 1,
+   "github.com/novamailinc/ant": 50,
+   "lightning": 3
+  },
+  "offer_decode_test.go": {
+   "github.com/novamailinc/ant": 3
+  },
+  "offers": {
+   "github.com/novamailinc/ant": 18
+  },
+  "onionmessage": {
+   "github.com/lightningnetwork": 8,
+   "github.com/novamailinc/ant": 48,
+   "lightning": 17
+  },
+  "payments": {
+   "AETHER": 7,
+   "ANT_word": 7,
+   "Lightning": 1,
+   "Lightning Network": 1,
+   "github.com/lightningnetwork": 2,
+   "github.com/novamailinc/ant": 134,
+   "lightning": 5
+  },
+  "peer": {
+   "AETHER": 2,
+   "github.com/novamailinc/ant": 132
+  },
+  "peernotifier": {
+   "github.com/novamailinc/ant": 2
+  },
+  "pilot.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "pool": {
+   "github.com/novamailinc/ant": 9
+  },
+  "protofsm": {
+   "github.com/novamailinc/ant": 16
+  },
+  "queue": {
+   "github.com/novamailinc/ant": 11
+  },
+  "record": {
+   "github.com/novamailinc/ant": 11
+  },
+  "reports": {
+   "AETHER": 123,
+   "ANT_word": 80,
+   "Bitcoin Lightning": 11,
+   "LND": 94,
+   "Lightning": 130,
+   "Lightning Network": 30,
+   "github.com/lightningnetwork": 39,
+   "github.com/novamailinc/ant": 130,
+   "lightning": 136,
+   "lncli": 42,
+   "lnd": 121
+  },
+  "reputation": {
+   "github.com/novamailinc/ant": 14
+  },
+  "routing": {
+   "AETHER": 8,
+   "ANT_word": 8,
+   "github.com/lightningnetwork": 12,
+   "github.com/novamailinc/ant": 272,
+   "lightning": 31
+  },
+  "rpcperms": {
+   "ANT_word": 2,
+   "Lightning": 1,
+   "github.com/novamailinc/ant": 8
+  },
+  "rpcserver.go": {
+   "AETHER": 1,
+   "ANT_word": 2,
+   "Lightning": 79,
+   "github.com/novamailinc/ant": 52
+  },
+  "rpcserver_offer_size_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "rpcserver_offer_test.go": {
+   "github.com/novamailinc/ant": 4
+  },
+  "rpcserver_test.go": {
+   "github.com/novamailinc/ant": 15
+  },
+  "sample-ant.conf": {
+   "AETHER": 1,
+   "ANT_word": 8
+  },
+  "scripts": {
+   "AETHER": 1,
+   "ANT_word": 7,
+   "Lightning": 3,
+   "github.com/lightningnetwork": 4,
+   "github.com/novamailinc/ant": 2,
+   "lightning": 36,
+   "lncli": 2,
+   "lnd": 1
+  },
+  "server.go": {
+   "AETHER": 3,
+   "ANT_word": 1,
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 68,
+   "lightning": 2
+  },
+  "server_closed_chan_test.go": {
+   "github.com/novamailinc/ant": 2
+  },
+  "server_test.go": {
+   "github.com/novamailinc/ant": 16
+  },
+  "shachain": {
+   "AETHER": 1,
+   "github.com/lightningnetwork": 2,
+   "lightning": 4
+  },
+  "signal": {
+   "ANT_word": 4,
+   "Lightning": 1,
+   "Lightning Network": 1
+  },
+  "sqldb": {
+   "ANT_word": 3,
+   "LND": 1,
+   "github.com/novamailinc/ant": 17,
+   "lightning": 4,
+   "lnd": 1
+  },
+  "subrpcserver_config.go": {
+   "AETHER": 1,
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 28
+  },
+  "subscribe": {
+   "github.com/novamailinc/ant": 2
+  },
+  "sweep": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 110,
+   "lightning": 1
+  },
+  "sweeper_wallet.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "ticker": {
+   "github.com/novamailinc/ant": 2
+  },
+  "tls_manager.go": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 5
+  },
+  "tls_manager_test.go": {
+   "github.com/novamailinc/ant": 5,
+   "lightning": 1
+  },
+  "tlv": {
+   "github.com/novamailinc/ant": 11
+  },
+  "tools": {
+   "github.com/lightningnetwork": 1,
+   "github.com/novamailinc/ant": 4,
+   "lightning": 1
+  },
+  "tor": {
+   "ANT_word": 1,
+   "github.com/novamailinc/ant": 2
+  },
+  "types.go": {
+   "github.com/novamailinc/ant": 1
+  },
+  "walletunlocker": {
+   "github.com/novamailinc/ant": 21
+  },
+  "watchtower": {
+   "github.com/novamailinc/ant": 299
+  },
+  "witness_beacon.go": {
+   "github.com/novamailinc/ant": 9
+  },
+  "witness_beacon_test.go": {
+   "github.com/novamailinc/ant": 7
+  },
+  "zpay32": {
+   "AETHER": 4,
+   "ANT_word": 2,
+   "github.com/lightningnetwork": 4,
+   "github.com/novamailinc/ant": 16,
+   "lightning": 10
+  }
+ },
+ "totals_excl": {
+  "AETHER": 851,
+  "ANT_word": 509,
+  "Bitcoin Lightning": 26,
+  "LND": 201,
+  "Lightning": 1258,
+  "Lightning Network": 106,
+  "github.com/lightningnetwork": 429,
+  "github.com/novamailinc/ant": 8889,
+  "lightning": 2163,
+  "lncli": 724,
+  "lnd": 616
+ },
+ "totals_incl": {
+  "AETHER": 863,
+  "ANT_word": 513,
+  "Bitcoin Lightning": 26,
+  "LND": 201,
+  "Lightning": 1261,
+  "Lightning Network": 109,
+  "github.com/lightningnetwork": 429,
+  "github.com/novamailinc/ant": 8889,
+  "lightning": 2163,
+  "lncli": 724,
+  "lnd": 616
+ }
+}

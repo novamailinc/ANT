@@ -166,7 +166,7 @@ func (d *DB) fetchOptionalMeta() (*OptionalMeta, error) {
 				return err
 			}
 
-			// This check would not allow to downgrade LND software
+			// This check would not allow to downgrade ANT software
 			// to a version with an optional migration when an
 			// optional migration not known to the current version
 			// has already been applied.

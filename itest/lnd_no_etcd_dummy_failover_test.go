@@ -5,10 +5,10 @@ package itest
 
 import "github.com/novamailinc/ant/lntest"
 
-// testEtcdFailover is an empty itest when LND is not compiled with etcd
+// testEtcdFailover is an empty itest when ANT is not compiled with etcd
 // support.
 func testEtcdFailover(ht *lntest.HarnessTest) {}
 
-// testLeaderHealthCheck is an empty itest when LND is not compiled with etcd
+// testLeaderHealthCheck is an empty itest when ANT is not compiled with etcd
 // support.
 func testLeaderHealthCheck(ht *lntest.HarnessTest) {}

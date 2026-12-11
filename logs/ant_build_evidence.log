@@ -1,0 +1,10 @@
+ANT build evidence, Dec 11 2026
+ant binary: ~/workspace/ant_build/ant, 112M, built Dec 11 2026 08:11 UTC, go build ./cmd/ant, exit 0
+ant version 0.21.99-beta commit=
+antcli binary: ~/workspace/ant_build/antcli, 95M, built Dec 11 2026 08:14 UTC, rebuilt 08:17 UTC after usage text fix, go build ./cmd/antcli, exit 0
+NAME:
+   antcli - control plane for your AETHER NETWORK Daemon
+
+USAGE:
+   antcli [global options] command [command options] [arguments...]
+Go toolchain: go1.23.0, GOTMPDIR in workspace, go vet ./aether/ exit 0

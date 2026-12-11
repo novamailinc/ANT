@@ -294,10 +294,10 @@ func TestSendPaymentRouteFailureFallback(t *testing.T) {
 	const startingBlockHeight = 101
 	ctx := createTestCtxFromFile(t, startingBlockHeight, basicGraphFilePath)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to luo ji for 1000 satoshis, with a maximum of 1000 satoshis in fees.
 	paymentAmt := lnwire.NewMSatFromSatoshis(1000)
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["sophon"], paymentAmt,
 	)
 
@@ -369,10 +369,10 @@ func TestSendPaymentRouteInfiniteLoopWithBadHopHint(t *testing.T) {
 	actualChannelID := ctx.getChannelIDFromAlias(t, "roasbeef", "songoku")
 	badChannelID := uint64(66666)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to songoku for 1000 satoshis.
 	paymentAmt := lnwire.NewMSatFromSatoshis(1000)
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["songoku"], paymentAmt,
 	)
 	payment.RouteHints = [][]zpay32.HopHint{{
@@ -580,10 +580,10 @@ func TestSendPaymentErrorRepeatedFeeInsufficient(t *testing.T) {
 		t, "songoku", "sophon",
 	)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to sophon for 1000 satoshis.
 	amt := lnwire.NewMSatFromSatoshis(1000)
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["sophon"], amt,
 	)
 
@@ -698,12 +698,12 @@ func TestSendPaymentErrorFeeInsufficientPrivateEdge(t *testing.T) {
 	sgNodeID, err := btcec.ParsePubKey(sgNode[:])
 	require.NoError(t, err)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to elst, through a private channel between songoku and elst for
 	// 1000 satoshis. This route has lowest fees compared with the rest.
 	// This also holds when the private channel fee is updated to a higher
 	// value.
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["elst"], amt,
 	)
 	payment.RouteHints = [][]zpay32.HopHint{{
@@ -828,10 +828,10 @@ func TestSendPaymentPrivateEdgeUpdateFeeExceedsLimit(t *testing.T) {
 	sgNodeID, err := btcec.ParsePubKey(sgNode[:])
 	require.NoError(t, err)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to elst, through a private channel between songoku and elst for
 	// 1000 satoshis. This route has lowest fees compared with the rest.
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["elst"], amt,
 	)
 	payment.RouteHints = [][]zpay32.HopHint{{
@@ -930,10 +930,10 @@ func TestSendPaymentErrorNonFinalTimeLockErrors(t *testing.T) {
 		t, startingBlockHeight, basicGraphFilePath,
 	)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to sophon for 1k satoshis.
 	amt := lnwire.NewMSatFromSatoshis(1000)
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["sophon"], amt,
 	)
 
@@ -1053,10 +1053,10 @@ func TestSendPaymentErrorPathPruning(t *testing.T) {
 	const startingBlockHeight = 101
 	ctx := createTestCtxFromFile(t, startingBlockHeight, basicGraphFilePath)
 
-	// Craft a LightningPayment struct that'll send a payment from roasbeef
+	// Craft a AetherPayment struct that'll send a payment from roasbeef
 	// to luo ji for 1000 satoshis, with a maximum of 1000 satoshis in fees.
 	paymentAmt := lnwire.NewMSatFromSatoshis(1000)
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["sophon"], paymentAmt,
 	)
 
@@ -1298,7 +1298,7 @@ func TestUnknownErrorSource(t *testing.T) {
 	ctx := createTestCtxFromGraphInstance(t, startingBlockHeight, testGraph)
 
 	// Create a payment to node c.
-	payment := createDummyLightningPayment(
+	payment := createDummyAetherPayment(
 		t, ctx.aliases["c"], lnwire.NewMSatFromSatoshis(1000),
 	)
 
@@ -2976,8 +2976,8 @@ func TestAddEdgeUnknownVertexes(t *testing.T) {
 	require.Equal(t, n2.Alias, copy2.Alias)
 }
 
-func createDummyLightningPayment(t *testing.T,
-	target route.Vertex, amt lnwire.MilliSatoshi) *LightningPayment {
+func createDummyAetherPayment(t *testing.T,
+	target route.Vertex, amt lnwire.MilliSatoshi) *AetherPayment {
 
 	var preImage lntypes.Preimage
 	_, err := rand.Read(preImage[:])
@@ -2985,7 +2985,7 @@ func createDummyLightningPayment(t *testing.T,
 
 	payHash := preImage.Hash()
 
-	return &LightningPayment{
+	return &AetherPayment{
 		Target:      target,
 		Amount:      amt,
 		FeeLimit:    noFeeLimit,

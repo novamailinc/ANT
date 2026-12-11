@@ -895,9 +895,9 @@ func (r *RouterBackend) UnmarshallRoute(rpcroute *lnrpc.Route) (
 // required to dispatch a client from the information presented by an RPC
 // client.
 func (r *RouterBackend) extractIntentFromSendRequest(
-	rpcPayReq *SendPaymentRequest) (*routing.LightningPayment, error) {
+	rpcPayReq *SendPaymentRequest) (*routing.AetherPayment, error) {
 
-	payIntent := &routing.LightningPayment{}
+	payIntent := &routing.AetherPayment{}
 
 	// Pass along time preference.
 	if rpcPayReq.TimePref < -1 || rpcPayReq.TimePref > 1 {

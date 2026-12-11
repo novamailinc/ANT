@@ -36,7 +36,7 @@ const (
 	// trying more routes for a payment.
 	DefaultPayAttemptTimeout = time.Second * 60
 
-	// MinCLTVDelta is the minimum CLTV value accepted by LND for all
+	// MinCLTVDelta is the minimum CLTV value accepted by ANT for all
 	// timelock deltas. This includes both forwarding CLTV deltas set on
 	// channel updates, as well as final CLTV deltas used to create BOLT 11
 	// payment requests.
@@ -50,14 +50,14 @@ const (
 	// invalid due to their timelock not meeting the required delta.
 	//
 	// We skirt this by always setting an explicit CLTV delta when creating
-	// invoices. This allows LND nodes to freely update the minimum without
+	// invoices. This allows ANT nodes to freely update the minimum without
 	// creating incompatibilities during the upgrade process. For some time
-	// LND has used an explicit default final CLTV delta of 40 blocks for
+	// ANT has used an explicit default final CLTV delta of 40 blocks for
 	// bitcoin, though we now clamp the lower end of this
 	// range for user-chosen deltas to 24 blocks to be conservative.
 	MinCLTVDelta = 24
 
-	// MaxCLTVDelta is the maximum CLTV value accepted by LND for all
+	// MaxCLTVDelta is the maximum CLTV value accepted by ANT for all
 	// timelock deltas.
 	MaxCLTVDelta = math.MaxUint16
 )
@@ -69,7 +69,7 @@ var (
 
 	// ErrSelfIntro is a failure returned when the source node of a
 	// route request is also the introduction node. This is not yet
-	// supported because LND does not support blinded forwardingg.
+	// supported because ANT does not support blinded forwardingg.
 	ErrSelfIntro = errors.New("introduction point as own node not " +
 		"supported")
 
@@ -152,7 +152,7 @@ type PaymentSessionSource interface {
 	// routes to the given target. An optional set of routing hints can be
 	// provided in order to populate additional edges to explore when
 	// finding a path to the payment's destination.
-	NewPaymentSession(p *LightningPayment,
+	NewPaymentSession(p *AetherPayment,
 		firstHopBlob fn.Option[tlv.Blob],
 		ts fn.Option[htlcswitch.AuxTrafficShaper]) (PaymentSession,
 		error)
@@ -203,9 +203,9 @@ type MissionControlQuerier interface {
 // attempt; it will be retried on the next restart.
 type ReconcileFunc func(a paymentsdb.HTLCAttempt) error
 
-// noOpReconcile is the default ReconcileFunc used in standard lnd where the
+// noOpReconcile is the default ReconcileFunc used in standard ant where the
 // ChannelRouter and Switch run in the same process. Because they share a crash
-// domain — if lnd crashes, both restart together — the dispatch hand-off
+// domain — if ant crashes, both restart together — the dispatch hand-off
 // (RegisterAttempt to CommitCircuits) is synchronous and in-process. On
 // restart, result collection from the Switch unambiguously reveals whether
 // each attempt was dispatched, so no reconciliation is needed.
@@ -336,7 +336,7 @@ type Config struct {
 	// See ReconcileFunc for the full contract.
 	//
 	// Defaults to noOpReconcile when not set, preserving standard
-	// lnd behavior where the router and switch share a crash domain.
+	// ant behavior where the router and switch share a crash domain.
 	ReconcileAttempt ReconcileFunc
 
 	// ExternalPaymentLifecycle indicates that the payment lifecycle is
@@ -387,7 +387,7 @@ type ChannelRouter struct {
 // to fully sync to the latest state of the UTXO set.
 func New(cfg Config) (*ChannelRouter, error) {
 	// Default to a no-op reconciliation callback, preserving
-	// standard lnd behavior where the router and switch share a
+	// standard ant behavior where the router and switch share a
 	// crash domain.
 	if cfg.ReconcileAttempt == nil {
 		cfg.ReconcileAttempt = noOpReconcile
@@ -895,9 +895,9 @@ func GenerateNewSessionKey() (*btcec.PrivateKey, error) {
 	return btcec.NewPrivateKey()
 }
 
-// LightningPayment describes a payment to be sent through the network to the
+// AetherPayment describes a payment to be sent through the network to the
 // final destination.
-type LightningPayment struct {
+type AetherPayment struct {
 	// Target is the node in which the payment should be routed towards.
 	Target route.Vertex
 
@@ -1018,7 +1018,7 @@ type AMPOptions struct {
 
 // SetPaymentHash sets the given hash as the payment's overall hash. This
 // should only be used for non-AMP payments.
-func (l *LightningPayment) SetPaymentHash(hash lntypes.Hash) error {
+func (l *AetherPayment) SetPaymentHash(hash lntypes.Hash) error {
 	if l.amp != nil {
 		return fmt.Errorf("cannot set payment hash for AMP payment")
 	}
@@ -1028,7 +1028,7 @@ func (l *LightningPayment) SetPaymentHash(hash lntypes.Hash) error {
 }
 
 // SetAMP sets the given AMP options for the payment.
-func (l *LightningPayment) SetAMP(amp *AMPOptions) error {
+func (l *AetherPayment) SetAMP(amp *AMPOptions) error {
 	if l.paymentHash != nil {
 		return fmt.Errorf("cannot set amp options for payment " +
 			"with payment hash")
@@ -1041,7 +1041,7 @@ func (l *LightningPayment) SetAMP(amp *AMPOptions) error {
 // Identifier returns a 32-byte slice that uniquely identifies this single
 // payment. For non-AMP payments this will be the payment hash, for AMP
 // payments this will be the used SetID.
-func (l *LightningPayment) Identifier() [32]byte {
+func (l *AetherPayment) Identifier() [32]byte {
 	if l.amp != nil {
 		return l.amp.SetID
 	}
@@ -1050,21 +1050,21 @@ func (l *LightningPayment) Identifier() [32]byte {
 }
 
 // SendPayment attempts to send a payment as described within the passed
-// LightningPayment. This function is blocking and will return either: when the
+// AetherPayment. This function is blocking and will return either: when the
 // payment is successful, or all candidates routes have been attempted and
 // resulted in a failed payment. If the payment succeeds, then a non-nil Route
 // will be returned which describes the path the successful payment traversed
 // within the network to reach the destination. Additionally, the payment
 // preimage will also be returned.
 func (r *ChannelRouter) SendPayment(ctx context.Context,
-	payment *LightningPayment) ([32]byte, *route.Route, error) {
+	payment *AetherPayment) ([32]byte, *route.Route, error) {
 
 	paySession, shardTracker, err := r.PreparePayment(payment)
 	if err != nil {
 		return [32]byte{}, nil, err
 	}
 
-	log.Tracef("Dispatching SendPayment for lightning payment: %v",
+	log.Tracef("Dispatching SendPayment for AETHER payment: %v",
 		spewPayment(payment))
 
 	return r.sendPayment(
@@ -1077,7 +1077,7 @@ func (r *ChannelRouter) SendPayment(ctx context.Context,
 // SendPaymentAsync is the non-blocking version of SendPayment. The payment
 // result needs to be retrieved via the control tower.
 func (r *ChannelRouter) SendPaymentAsync(ctx context.Context,
-	payment *LightningPayment, ps PaymentSession, st shards.ShardTracker) {
+	payment *AetherPayment, ps PaymentSession, st shards.ShardTracker) {
 
 	// Since this is the first time this payment is being made, we pass nil
 	// for the existing attempt.
@@ -1085,7 +1085,7 @@ func (r *ChannelRouter) SendPaymentAsync(ctx context.Context,
 	go func() {
 		defer r.wg.Done()
 
-		log.Tracef("Dispatching SendPayment for lightning payment: %v",
+		log.Tracef("Dispatching SendPayment for AETHER payment: %v",
 			spewPayment(payment))
 
 		_, _, err := r.sendPayment(
@@ -1102,7 +1102,7 @@ func (r *ChannelRouter) SendPaymentAsync(ctx context.Context,
 
 // spewPayment returns a log closures that provides a spewed string
 // representation of the passed payment.
-func spewPayment(payment *LightningPayment) lnutils.LogClosure {
+func spewPayment(payment *AetherPayment) lnutils.LogClosure {
 	return lnutils.NewLogClosure(func() string {
 		// Make a copy of the payment with a nilled Curve
 		// before spewing.
@@ -1124,7 +1124,7 @@ func spewPayment(payment *LightningPayment) lnutils.LogClosure {
 
 // PreparePayment creates the payment session and registers the payment with the
 // control tower.
-func (r *ChannelRouter) PreparePayment(payment *LightningPayment) (
+func (r *ChannelRouter) PreparePayment(payment *AetherPayment) (
 	PaymentSession, shards.ShardTracker, error) {
 
 	ctx := context.TODO()
@@ -2030,7 +2030,7 @@ func outgoingFromIncoming(incomingAmt lnwire.MilliSatoshi,
 
 	// The following discussion was contributed by user feelancer21, see
 	//nolint:ll
-	// https://github.com/feelancer21/lnd/commit/f6f05fa930985aac0d27c3f6681aada1b599162a.
+	// https://github.com/feelancer21/ant/commit/f6f05fa930985aac0d27c3f6681aada1b599162a.
 
 	// The incoming amount Ai based on the outgoing amount Ao is computed by
 	// Ai = max(Ai(Ao), Ao), which caps the incoming amount such that the

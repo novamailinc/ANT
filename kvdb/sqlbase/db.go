@@ -59,7 +59,7 @@ type Config struct {
 	// WithTxLevelLock when set will ensure that there is a transaction
 	// level lock.
 	//
-	// NOTE: Temporary, should be removed when all parts of the LND code
+	// NOTE: Temporary, should be removed when all parts of the ANT code
 	// are more resilient against concurrent db access..
 	WithTxLevelLock bool
 }

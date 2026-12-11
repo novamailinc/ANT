@@ -121,7 +121,7 @@ type WalletKitServer interface {
 }
 
 // Wallet is a local interface that abstracts away the methods we need from the
-// internal lightning wallet instance.
+// internal aether wallet instance.
 type Wallet interface {
 	// PsbtFundingVerify looks up a previously registered funding intent by
 	// its pending channel ID and tries to advance the state machine by
@@ -163,7 +163,7 @@ type BatchConfig struct {
 	// handle PSBT funding and finalization.
 	WalletKitServer WalletKitServer
 
-	// Wallet is an instance of the internal lightning wallet.
+	// Wallet is an instance of the internal aether wallet.
 	Wallet Wallet
 
 	// NetParams contains the current bitcoin network parameters.

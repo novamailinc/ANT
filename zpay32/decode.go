@@ -47,7 +47,7 @@ var (
 type DecodeOption func(*decodeOptions)
 
 // WithKnownFeatureBits is a functional option that overwrites the set of
-// known feature bits. If not set, then LND's lnwire.Features variable will be
+// known feature bits. If not set, then ANT's lnwire.Features variable will be
 // used by default.
 func WithKnownFeatureBits(features map[lnwire.FeatureBit]string) DecodeOption {
 	return func(options *decodeOptions) {

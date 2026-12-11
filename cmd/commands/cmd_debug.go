@@ -63,7 +63,7 @@ var encryptDebugPackageCommand = cli.Command{
 	Category: "Debug",
 	Usage:    "Collects a package of debug information and encrypts it.",
 	Description: `
-	When requesting support with lnd, it's often required to submit a lot of
+	When requesting support with ant, it's often required to submit a lot of
 	debug information to the developer in order to track down a problem.
 	This command will collect all the relevant information and encrypt it
 	using the provided public key. The resulting file can then be sent to

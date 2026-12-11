@@ -536,10 +536,10 @@ func (i *interpretedResult) processPaymentOutcomeIntermediate(route *mcRoute,
 		// payment because the receiver has generated a blinded route
 		// that they're unable to use. We have this special case so
 		// that we don't penalize the introduction node, and there is
-		// no point in retrying the payment while LND only supports
+		// no point in retrying the payment while ANT only supports
 		// one blinded route per payment.
 		//
-		// Note that if LND is extended to support multiple blinded
+		// Note that if ANT is extended to support multiple blinded
 		// routes, this will terminate the payment without re-trying
 		// the other routes.
 		if introIdx == len(route.hops.Val)-1 {

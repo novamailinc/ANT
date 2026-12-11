@@ -1863,7 +1863,7 @@ func sortAddrs(addrs []net.Addr) {
 	})
 }
 
-// genRandomNode is a rapid generator for creating random lightning nodes.
+// genRandomNode is a rapid generator for creating random aether nodes.
 func genRandomNode(t *rapid.T) *models.Node {
 	// Generate a random alias that is valid.
 	alias := lnwire.RandNodeAlias(t)

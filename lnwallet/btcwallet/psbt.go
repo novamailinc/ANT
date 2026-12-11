@@ -290,7 +290,7 @@ func (b *BtcWallet) evaluateSpendablePsbtOrigin(ctx context.Context,
 	}, true, nil
 }
 
-// extractPsbtInputTweaks parses lnd's proprietary single or double key tweaks
+// extractPsbtInputTweaks parses ant's proprietary single or double key tweaks
 // from in.Unknowns because pinned btcwallet PsbtManager only accepts explicit
 // InputTweaks options and ignores Unknowns tweak records.
 func extractPsbtInputTweaks(in *psbt.PInput) ([]byte, *btcec.PrivateKey) {
@@ -308,7 +308,7 @@ func extractPsbtInputTweaks(in *psbt.PInput) ([]byte, *btcec.PrivateKey) {
 	return nil, nil
 }
 
-// preparePsbtInput converts lnd's proprietary key tweaks into InputTweaks,
+// preparePsbtInput converts ant's proprietary key tweaks into InputTweaks,
 // splits SegWit v0 inputs with multiple spendable local keys across single-key
 // origins because pinned btcwallet PsbtManager rejects >1 local origin per
 // input, and captures candidate Taproot origins for placeholder control-block
@@ -701,7 +701,7 @@ func (b *BtcWallet) tryStageSyntheticTaprootInput(ctx context.Context,
 // declared and tries to sign all unsigned inputs that have all required fields
 // (UTXO information, BIP32 derivation information, witness or sig scripts) set.
 // If no error is returned, the PSBT is ready to be given to the next signer or
-// to be finalized if lnd was the last signer.
+// to be finalized if ant was the last signer.
 //
 // NOTE: This method only signs inputs (and only those it can sign), it does not
 // perform any other tasks (such as coin selection, UTXO locking or
@@ -715,7 +715,7 @@ func (b *BtcWallet) SignPsbt(packet *psbt.Packet) ([]uint32, error) {
 
 	ctx := context.Background()
 
-	// SignPsbt coordinates three lnd-specific adaptations around
+	// SignPsbt coordinates three ant-specific adaptations around
 	// btcwallet's PsbtManager: (1) extracting proprietary Unknowns key
 	// tweaks into InputTweaks options, (2) splitting multi-origin SegWit
 	// v0 inputs across verified spendable local origins, and (3) staging
@@ -1140,7 +1140,7 @@ func (b *BtcWallet) populateMissingInputDerivations(packet *psbt.Packet) {
 // declared and tries to sign all inputs that belong to the specified account.
 // Lnd must be the last signer of the transaction. That means, if there are any
 // unsigned non-witness inputs or inputs without UTXO information attached or
-// inputs without witness data that do not belong to lnd's wallet, this method
+// inputs without witness data that do not belong to ant's wallet, this method
 // will fail. If no error is returned, the PSBT is ready to be extracted and the
 // final TX within to be broadcast.
 //

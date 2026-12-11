@@ -78,24 +78,24 @@ type replaceableLogger struct {
 // log file. This must be performed early during application startup by
 // calling InitLogRotator() on the main log writer instance in the config.
 var (
-	// lndPkgLoggers is a list of all lnd package level loggers that are
+	// antPkgLoggers is a list of all ant package level loggers that are
 	// registered. They are tracked here so they can be replaced once the
 	// SetupLoggers function is called with the final root logger.
-	lndPkgLoggers []*replaceableLogger
+	antPkgLoggers []*replaceableLogger
 
 	// addLndPkgLogger is a helper function that creates a new replaceable
-	// main lnd package level logger and adds it to the list of loggers that
+	// main ant package level logger and adds it to the list of loggers that
 	// are replaced again later, once the final root logger is ready.
 	addLndPkgLogger = func(subsystem string) *replaceableLogger {
 		l := &replaceableLogger{
 			Logger:    build.NewSubLogger(subsystem, nil),
 			subsystem: subsystem,
 		}
-		lndPkgLoggers = append(lndPkgLoggers, l)
+		antPkgLoggers = append(antPkgLoggers, l)
 		return l
 	}
 
-	// Loggers that need to be accessible from the lnd package can be placed
+	// Loggers that need to be accessible from the ant package can be placed
 	// here. Loggers that are only used in sub modules can be added directly
 	// by using the addSubLogger method. We declare all loggers so we never
 	// run into a nil reference if they are used early. But the SetupLoggers
@@ -140,13 +140,13 @@ func SetupLoggers(root *build.SubLoggerManager, interceptor signal.Interceptor) 
 	genLogger := genSubLogger(root, interceptor)
 
 	// Now that we have the proper root logger, we can replace the
-	// placeholder lnd package loggers.
-	for _, l := range lndPkgLoggers {
+	// placeholder ant package loggers.
+	for _, l := range antPkgLoggers {
 		l.Logger = build.NewSubLogger(l.subsystem, genLogger)
 		SetSubLogger(root, l.subsystem, l.Logger)
 	}
 
-	// Initialize loggers from packages outside of `lnd` first. The
+	// Initialize loggers from packages outside of `ant` first. The
 	// packages below will overwrite the names of the loggers they import.
 	// For instance, the logger in `neutrino.query` is overwritten by
 	// `btcwallet.chain`, which is overwritten by `lnwallet`. To ensure the
@@ -156,7 +156,7 @@ func SetupLoggers(root *build.SubLoggerManager, interceptor signal.Interceptor) 
 	AddV1SubLogger(root, "CMGR", interceptor, connmgr.UseLogger)
 	AddV1SubLogger(root, "RPCC", interceptor, rpcclient.UseLogger)
 
-	// Some of the loggers declared in the main lnd package are also used
+	// Some of the loggers declared in the main ant package are also used
 	// in sub packages.
 	signal.UseLogger(ltndLog)
 	autopilot.UseLogger(atplLog)

@@ -56,7 +56,7 @@ type ServerShell struct {
 }
 
 // Server is a sub-server of the main RPC server: the dev RPC. This sub
-// RPC server allows developers to set and query LND state that is not possible
+// RPC server allows developers to set and query ANT state that is not possible
 // during normal operation.
 type Server struct {
 	started  int32 // To be used atomically.

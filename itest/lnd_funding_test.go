@@ -47,7 +47,7 @@ var allFundingTypes = []lnrpc.CommitmentType{
 	lnrpc.CommitmentType_SIMPLE_TAPROOT_FINAL,
 }
 
-// testDeprecatedCommitTypesRejected asserts that lnd refuses to open a channel
+// testDeprecatedCommitTypesRejected asserts that ant refuses to open a channel
 // using a commitment type retained only for existing channels.
 func testDeprecatedCommitTypesRejected(ht *lntest.HarnessTest) {
 	carol := ht.NewNodeWithCoins("Carol", nil)

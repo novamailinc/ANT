@@ -163,7 +163,7 @@ predicate. The point is: rows exist for the closed channel.)
 
 **Steps:**
 - Repeat S1+S3 on Bob (bbolt). Verify with the equivalent bbolt
-  introspection (e.g. `bbolt` CLI or `antinit dump` against the
+  introspection (e.g. `bbolt` CLI or `lndinit dump` against the
   channel.db).
 
 **Pass/Fail signal:**
@@ -256,4 +256,4 @@ doesn't anymore.
 - Performance benchmarks of the close path on multi-million-state
   channels — qualitative confirmation (no stall) suffices for the
   RC.
-- bbolt-to-sqlite conversion (use `antinit`).
+- bbolt-to-sqlite conversion (use `lndinit`).

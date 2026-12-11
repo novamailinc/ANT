@@ -320,15 +320,15 @@ type Config struct {
 	// initializing the coop close process.
 	FeeEstimator chainfee.Estimator
 
-	// Signer is used when creating *lnwallet.LightningChannel instances.
+	// Signer is used when creating *lnwallet.AetherChannel instances.
 	Signer input.Signer
 
-	// SigPool is used when creating *lnwallet.LightningChannel instances.
+	// SigPool is used when creating *lnwallet.AetherChannel instances.
 	SigPool *lnwallet.SigPool
 
 	// Wallet is used to publish transactions and generates delivery
 	// scripts during the coop close process.
-	Wallet *lnwallet.LightningWallet
+	Wallet *lnwallet.AetherWallet
 
 	// ChainNotifier is used to receive confirmations of a coop close
 	// transaction.
@@ -464,7 +464,7 @@ type Config struct {
 	// dev/integration builds for testing purposes.
 	ChannelCloseConfs fn.Option[uint32]
 
-	// ServerPubKey is the serialized, compressed public key of our lnd node.
+	// ServerPubKey is the serialized, compressed public key of our ant node.
 	// It is used to determine which policy (channel edge) to pass to the
 	// ChannelLink.
 	ServerPubKey [33]byte
@@ -679,12 +679,12 @@ type Brontide struct {
 	//
 	// NOTE: On startup, pending channels are stored as nil in this map.
 	// Confirmed channels have channel data populated in the map. This means
-	// that accesses to this map should nil-check the LightningChannel to
+	// that accesses to this map should nil-check the AetherChannel to
 	// see if this is a pending channel or not. The tradeoff here is either
 	// having two maps everywhere (one for pending, one for confirmed chans)
 	// or having an extra nil-check per access.
 	activeChannels *lnutils.SyncMap[
-		lnwire.ChannelID, *lnwallet.LightningChannel]
+		lnwire.ChannelID, *lnwallet.AetherChannel]
 
 	// numActiveChans shadows the count of non-pending entries in
 	// activeChannels as an atomic integer. It exists so that hot-path
@@ -835,7 +835,7 @@ func NewBrontide(cfg Config) *Brontide {
 		queueLimits:   defaultQueueLimits(),
 		addedChannels: &lnutils.SyncMap[lnwire.ChannelID, struct{}]{},
 		activeChannels: &lnutils.SyncMap[
-			lnwire.ChannelID, *lnwallet.LightningChannel,
+			lnwire.ChannelID, *lnwallet.AetherChannel,
 		]{},
 		newActiveChannel:     make(chan *newChannelMsg, 1),
 		newPendingChannel:    make(chan *newChannelMsg, 1),
@@ -1393,7 +1393,7 @@ func (p *Brontide) loadActiveChannels(chans []*chanstate.OpenChannel) (
 			},
 		)
 
-		lnChan, err := lnwallet.NewLightningChannel(
+		lnChan, err := lnwallet.NewAetherChannel(
 			p.cfg.Signer, dbChan, p.cfg.SigPool, chanOpts...,
 		)
 		if err != nil {
@@ -1681,7 +1681,7 @@ func (p *Brontide) loadActiveChannels(chans []*chanstate.OpenChannel) (
 
 // addLink creates and adds a new ChannelLink from the specified channel.
 func (p *Brontide) addLink(chanPoint *wire.OutPoint,
-	lnChan *lnwallet.LightningChannel,
+	lnChan *lnwallet.AetherChannel,
 	forwardingPolicy *models.ForwardingPolicy,
 	chainEvents *contractcourt.ChainEventSubscription,
 	syncStates bool, shutdownMsg fn.Option[lnwire.Shutdown]) error {
@@ -1829,7 +1829,7 @@ func (p *Brontide) maybeSendChannelUpdates() {
 	}
 
 	maybeSendUpd := func(cid lnwire.ChannelID,
-		lnChan *lnwallet.LightningChannel) error {
+		lnChan *lnwallet.AetherChannel) error {
 
 		// Nil channels are pending, so we'll skip them.
 		if lnChan == nil {
@@ -2365,7 +2365,7 @@ func (p *Brontide) unregisterRbfCloseActors() {
 	}
 
 	p.activeChannels.Range(func(_ lnwire.ChannelID,
-		channel *lnwallet.LightningChannel) bool {
+		channel *lnwallet.AetherChannel) bool {
 
 		// Pending channels are tracked with a nil value in the map,
 		// so skip those as they have no channel point to look up.
@@ -2449,7 +2449,7 @@ func (p *Brontide) readNextMessage() (lnwire.Message, error) {
 
 // msgStream implements a goroutine-safe, in-order stream of messages to be
 // delivered via closure to a receiver. These messages MUST be in order due to
-// the nature of the lightning channel commitment and gossiper state machines.
+// the nature of the aether channel commitment and gossiper state machines.
 // TODO(conner): use stream handler interface to abstract out stream
 // state/logging.
 type msgStream struct {
@@ -3185,7 +3185,7 @@ func (p *Brontide) markPendingChannel(chanID lnwire.ChannelID) {
 // storeActiveChannel installs lnChan under chanID and bumps
 // numActiveChans iff the prior entry was absent or pending (nil).
 func (p *Brontide) storeActiveChannel(chanID lnwire.ChannelID,
-	lnChan *lnwallet.LightningChannel) {
+	lnChan *lnwallet.AetherChannel) {
 
 	prev, loaded := p.activeChannels.Swap(chanID, lnChan)
 	if !loaded || prev == nil {
@@ -3218,7 +3218,7 @@ func (p *Brontide) storeError(err error) {
 	var haveChannels bool
 
 	p.activeChannels.Range(func(_ lnwire.ChannelID,
-		channel *lnwallet.LightningChannel) bool {
+		channel *lnwallet.AetherChannel) bool {
 
 		// Pending channels will be nil in the activeChannels map.
 		if channel == nil {
@@ -3816,7 +3816,7 @@ func (p *Brontide) ChannelSnapshots() []*channeldb.ChannelSnapshot {
 	)
 
 	p.activeChannels.ForEach(func(_ lnwire.ChannelID,
-		activeChan *lnwallet.LightningChannel) error {
+		activeChan *lnwallet.AetherChannel) error {
 
 		// If the activeChan is nil, then we skip it as the channel is
 		// pending.
@@ -3952,7 +3952,7 @@ out:
 			// As, we've been signalled to exit, we'll reset all
 			// our active channel back to their default state.
 			p.activeChannels.ForEach(func(_ lnwire.ChannelID,
-				lc *lnwallet.LightningChannel) error {
+				lc *lnwallet.AetherChannel) error {
 
 				// Exit if the channel is nil as it's a pending
 				// channel.
@@ -4116,7 +4116,7 @@ func (p *Brontide) filterChannelsToEnable() []wire.OutPoint {
 	var activePublicChans []wire.OutPoint
 
 	p.activeChannels.Range(func(chanID lnwire.ChannelID,
-		lnChan *lnwallet.LightningChannel) bool {
+		lnChan *lnwallet.AetherChannel) bool {
 
 		// If the lnChan is nil, continue as this is a pending channel.
 		if lnChan == nil {
@@ -4278,7 +4278,7 @@ func chooseDeliveryScript(upfront, requested lnwire.DeliveryAddress,
 
 // restartCoopClose checks whether we need to restart the cooperative close
 // process for a given channel.
-func (p *Brontide) restartCoopClose(lnChan *lnwallet.LightningChannel) (
+func (p *Brontide) restartCoopClose(lnChan *lnwallet.AetherChannel) (
 	*lnwire.Shutdown, error) {
 
 	// If this channel has status ChanStatusCoopBroadcasted and a closing
@@ -4408,7 +4408,7 @@ func (p *Brontide) restartCoopClose(lnChan *lnwallet.LightningChannel) (
 
 // createChanCloser constructs a ChanCloser from the passed parameters and is
 // used to de-duplicate code.
-func (p *Brontide) createChanCloser(channel *lnwallet.LightningChannel,
+func (p *Brontide) createChanCloser(channel *lnwallet.AetherChannel,
 	deliveryScript *chancloser.DeliveryAddrWithKey,
 	fee chainfee.SatPerKWeight, req *htlcswitch.ChanClose,
 	closer lntypes.ChannelParty) (*chancloser.ChanCloser, error) {
@@ -4460,7 +4460,7 @@ func (p *Brontide) createChanCloser(channel *lnwallet.LightningChannel,
 // TODO(roasbeef): can make a MsgEndpoint for existing handling logic to
 // further abstract.
 func (p *Brontide) initNegotiateChanCloser(req *htlcswitch.ChanClose,
-	channel *lnwallet.LightningChannel) error {
+	channel *lnwallet.AetherChannel) error {
 
 	// First, we'll choose a delivery address that we'll use to send the
 	// funds to in the case of a successful negotiation.
@@ -4848,7 +4848,7 @@ func (c *chanErrorReporter) ReportError(chanErr error) {
 func (p *Brontide) rbfCloserLifecycleSentinel(
 	chanCloser *chancloser.RbfChanCloser,
 	link htlcswitch.ChannelUpdateHandler,
-	channel *lnwallet.LightningChannel,
+	channel *lnwallet.AetherChannel,
 	coopCloseStates chancloser.RbfStateSub) {
 
 	defer p.cg.WgDone()
@@ -4927,7 +4927,7 @@ func (p *Brontide) rbfCloserLifecycleSentinel(
 // is using the new RBF based co-op close protocol. This only creates the chan
 // closer, but doesn't attempt to trigger any manual state transitions.
 func (p *Brontide) initRbfChanCloser(
-	channel *lnwallet.LightningChannel) (*chancloser.RbfChanCloser, error) {
+	channel *lnwallet.AetherChannel) (*chancloser.RbfChanCloser, error) {
 
 	// Aux channels need an aux closer to construct an aux-aware close
 	// transaction, so we refuse to create an RBF closer without one.
@@ -6479,7 +6479,7 @@ func (p *Brontide) updateNextRevocation(c *chanstate.OpenChannel) error {
 }
 
 // addActiveChannel adds a new active channel to the `activeChannels` map. It
-// takes a `chanstate.OpenChannel`, creates a `lnwallet.LightningChannel` from
+// takes a `chanstate.OpenChannel`, creates a `lnwallet.AetherChannel` from
 // it and assembles it with a channel link.
 func (p *Brontide) addActiveChannel(c *lnpeer.NewChannel) error {
 	chanPoint := c.FundingOutpoint
@@ -6523,11 +6523,11 @@ func (p *Brontide) addActiveChannel(c *lnpeer.NewChannel) error {
 	// If not already active, we'll add this channel to the set of active
 	// channels, so we can look it up later easily according to its channel
 	// ID.
-	lnChan, err := lnwallet.NewLightningChannel(
+	lnChan, err := lnwallet.NewAetherChannel(
 		p.cfg.Signer, c.OpenChannel, p.cfg.SigPool, chanOpts...,
 	)
 	if err != nil {
-		return fmt.Errorf("unable to create LightningChannel: %w", err)
+		return fmt.Errorf("unable to create AetherChannel: %w", err)
 	}
 
 	// Install the channel via the helper so the active-channel counter

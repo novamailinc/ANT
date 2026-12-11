@@ -282,7 +282,7 @@ func actionDecorator(f func(*cli.Context) error) func(*cli.Context) error {
 			return errors.New("wallet is already unlocked")
 		}
 
-		// lnd might be active, but not possible to contact using RPC if
+		// ant might be active, but not possible to contact using RPC if
 		// the wallet is encrypted.
 		if s.Code() == codes.Unknown && strings.Contains(
 			s.Message(), rpcperms.ErrWalletLocked.Error(),
@@ -291,7 +291,7 @@ func actionDecorator(f func(*cli.Context) error) func(*cli.Context) error {
 			return errors.New("wallet is encrypted - please " +
 				"unlock using 'antcli unlock', or set " +
 				"password using 'antcli create' if this is " +
-				"the first time starting lnd")
+				"the first time starting ant")
 		}
 
 		return s.Err()
@@ -914,7 +914,7 @@ func sendMany(ctx *cli.Context) error {
 var connectCommand = cli.Command{
 	Name:      "connect",
 	Category:  "Peers",
-	Usage:     "Connect to a remote lightning peer.",
+	Usage:     "Connect to a remote AETHER peer.",
 	ArgsUsage: "<pubkey>@host",
 	Description: `
 	Connect to a peer using its <pubkey> and host.
@@ -954,7 +954,7 @@ func connectPeer(ctx *cli.Context) error {
 			"pubkey@host:port")
 	}
 
-	addr := &lnrpc.LightningAddress{
+	addr := &lnrpc.AetherAddress{
 		Pubkey: splitAddr[0],
 		Host:   splitAddr[1],
 	}
@@ -976,7 +976,7 @@ func connectPeer(ctx *cli.Context) error {
 var disconnectCommand = cli.Command{
 	Name:     "disconnect",
 	Category: "Peers",
-	Usage: "Disconnect a remote lightning peer identified by " +
+	Usage: "Disconnect a remote AETHER peer identified by " +
 		"public key.",
 	ArgsUsage: "<pubkey>",
 	Flags: []cli.Flag{
@@ -1194,7 +1194,7 @@ func closeChannel(ctx *cli.Context) error {
 // closing transaction receives a confirmation of 1 block. The logging outputs
 // are sent to stderr to avoid conflicts with the JSON output of the command
 // and potential work flows which depend on a proper JSON output.
-func executeChannelClose(ctxc context.Context, client lnrpc.LightningClient,
+func executeChannelClose(ctxc context.Context, client lnrpc.AetherClient,
 	req *lnrpc.CloseChannelRequest, txidChan chan<- string, block bool) error {
 
 	stream, err := client.CloseChannel(ctxc, req)
@@ -1514,9 +1514,9 @@ var abandonChannelCommand = cli.Command{
 	Description: `
 	Removes all channel state from the database except for a close
 	summary. This method can be used to get rid of permanently unusable
-	channels due to bugs fixed in newer versions of lnd.
+	channels due to bugs fixed in newer versions of ant.
 
-	Only available when lnd is built in debug mode. The flag
+	Only available when ant is built in debug mode. The flag
 	--i_know_what_i_am_doing can be set to override the debug/dev mode
 	requirement.
 
@@ -1542,7 +1542,7 @@ var abandonChannelCommand = cli.Command{
 		},
 		cli.BoolFlag{
 			Name: "i_know_what_i_am_doing",
-			Usage: "override the requirement for lnd needing to " +
+			Usage: "override the requirement for ant needing to " +
 				"be in dev/debug mode to use this command; " +
 				"when setting this the user attests that " +
 				"they know the danger of using this command " +
@@ -1720,7 +1720,7 @@ func ChannelBalance(ctx *cli.Context) error {
 
 var generateManPageCommand = cli.Command{
 	Name: "generatemanpage",
-	Usage: "Generates a man page for antcli and lnd as " +
+	Usage: "Generates a man page for antcli and ant as " +
 		"antcli.1 and ant.1 respectively.",
 	Hidden: true,
 	Action: actionDecorator(generateManPage),
@@ -1737,7 +1737,7 @@ func generateManPage(ctx *cli.Context) error {
 		return err
 	}
 
-	// Generate the man pages for lnd as ant.1.
+	// Generate the man pages for ant as ant.1.
 	config := ant.DefaultConfig()
 	fileParser := flags.NewParser(&config, flags.Default)
 	fileParser.Name = "ant"
@@ -2533,7 +2533,7 @@ var updateChannelPolicyCommand = cli.Command{
         points are encoded as: funding_txid:output_index
 
 	Only the fields that are passed are updated, all others keep their
-	current value. Leaving out base_fee_msat or the fee rate requires lnd
+	current value. Leaving out base_fee_msat or the fee rate requires ant
 	v0.22.0 or later.
 
 	To update individual fields, use the flags, for example
@@ -2679,12 +2679,12 @@ func parseTimeLockDelta(timeLockDeltaStr string) (uint16, error) {
 	return uint16(timeLockDeltaUnCheck), nil
 }
 
-// checkPartialPolicyUpdate refuses a policy update that an lnd predating
-// partial updates would misapply. Such an lnd ignores partial_update and resets
+// checkPartialPolicyUpdate refuses a policy update that an ant predating
+// partial updates would misapply. Such an ant ignores partial_update and resets
 // omitted fee fields to zero, and only accepts the request if time_lock_delta
 // is set, so the version is only checked in that case.
 func checkPartialPolicyUpdate(ctx context.Context,
-	client lnrpc.LightningClient, req *lnrpc.PolicyUpdateRequest) error {
+	client lnrpc.AetherClient, req *lnrpc.PolicyUpdateRequest) error {
 
 	partial := req.PartialUpdate
 	if !partial.GetTimeLockDelta() ||
@@ -2695,14 +2695,14 @@ func checkPartialPolicyUpdate(ctx context.Context,
 
 	info, err := client.GetInfo(ctx, &lnrpc.GetInfoRequest{})
 	if err != nil {
-		return fmt.Errorf("unable to check that lnd supports partial "+
+		return fmt.Errorf("unable to check that ant supports partial "+
 			"policy updates (needs info:read permission), pass "+
 			"base_fee_msat and fee_rate or fee_rate_ppm as "+
 			"well: %w", err)
 	}
 
 	if !supportsPartialPolicyUpdate(info.Version) {
-		return fmt.Errorf("lnd %s doesn't support partial policy "+
+		return fmt.Errorf("ant %s doesn't support partial policy "+
 			"updates, pass base_fee_msat and fee_rate or "+
 			"fee_rate_ppm as well", info.Version)
 	}
@@ -2710,12 +2710,12 @@ func checkPartialPolicyUpdate(ctx context.Context,
 	return nil
 }
 
-// minPartialPolicyUpdateVersion is the first lnd version that supports
+// minPartialPolicyUpdateVersion is the first ant version that supports
 // partial_update in UpdateChannelPolicy, added in the 0.22 development cycle
 // (0.21.99). The "-0" pre-release sorts before any other, such as "-beta".
 const minPartialPolicyUpdateVersion = "v0.21.99-0"
 
-// supportsPartialPolicyUpdate reports whether an lnd version string, as
+// supportsPartialPolicyUpdate reports whether an ant version string, as
 // returned by GetInfo, supports partial_update in UpdateChannelPolicy.
 // Unparsable versions are treated as unsupported.
 func supportsPartialPolicyUpdate(version string) bool {
@@ -3081,7 +3081,7 @@ var exportChanBackupCommand = cli.Command{
 			if specified, then rather than printing a JSON output
 			of the static channel backup, a serialized version of
 			the backup (either Single or Multi) will be written to
-			the target file, this is the same format used by lnd in
+			the target file, this is the same format used by ant in
 			its channel.backup file `,
 		},
 	},
@@ -3211,10 +3211,10 @@ var verifyChanBackupCommand = cli.Command{
 	 static channel backups in single blob.
 
        * A file path which points to a packed single-channel backup within a
-         file, using the same format that lnd does in its channel.backup file.
+         file, using the same format that ant does in its channel.backup file.
 
        * A file path which points to a packed multi-channel backup within a
-	 file, using the same format that lnd does in its channel.backup
+	 file, using the same format that ant does in its channel.backup
 	 file.
     `,
 	Flags: []cli.Flag{
@@ -3288,7 +3288,7 @@ var restoreChanBackupCommand = cli.Command{
 	ArgsUsage: "[--single_backup] [--multi_backup] [--multi_file=",
 	Description: `
 	Allows a user to restore a Static Channel Backup (SCB) that was
-	obtained either via the exportchanbackup command, or from lnd's
+	obtained either via the exportchanbackup command, or from ant's
 	automatically managed channel.backup file. This command should be used
 	if a user is attempting to restore a channel due to data loss on a
 	running node restored with the same seed as the node that created the
@@ -3304,11 +3304,11 @@ var restoreChanBackupCommand = cli.Command{
 	     static channel backups in single blob.
 
 	   * A file path which points to a packed single-channel backup within
-	     a file, using the same format that lnd does in its channel.backup
+	     a file, using the same format that ant does in its channel.backup
 	     file.
 
 	   * A file path which points to a packed multi-channel backup within a
-	     file, using the same format that lnd does in its channel.backup
+	     file, using the same format that ant does in its channel.backup
 	     file.
 	`,
 	Flags: []cli.Flag{

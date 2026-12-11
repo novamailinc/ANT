@@ -17,7 +17,7 @@ fi
 # runs, preserve the runner's restored GOCACHE so the first checked commit does
 # not recompile the entire dependency graph from scratch.
 if [[ -z "${CI:-}" ]]; then
-	TMP_GOCACHE=$(mktemp -d -t lnd-check-commit-gocache.XXXXXX)
+	TMP_GOCACHE=$(mktemp -d -t ant-check-commit-gocache.XXXXXX)
 	cleanup() {
 		rm -rf "$TMP_GOCACHE"
 	}

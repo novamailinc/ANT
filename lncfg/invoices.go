@@ -2,7 +2,7 @@ package lncfg
 
 const (
 	// DefaultHoldInvoiceExpiryDelta defines the number of blocks before the
-	// expiry height of a hold invoice's htlc that lnd will automatically
+	// expiry height of a hold invoice's htlc that ant will automatically
 	// cancel the invoice to prevent the channel from force closing. This
 	// value *must* be greater than DefaultIncomingBroadcastDelta to prevent
 	// force closes.
@@ -52,7 +52,7 @@ type Invoices struct {
 func (i *Invoices) Validate() error {
 	// Log a warning if our expiry delta is not greater than our incoming
 	// broadcast delta. We do not fail here because this value may be set
-	// to zero to intentionally keep lnd's behavior unchanged from when we
+	// to zero to intentionally keep ant's behavior unchanged from when we
 	// didn't auto-cancel these invoices.
 	if i.HoldExpiryDelta <= DefaultIncomingBroadcastDelta {
 		log.Warnf("Invoice hold expiry delta: %v <= incoming "+

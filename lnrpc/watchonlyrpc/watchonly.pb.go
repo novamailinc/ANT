@@ -212,7 +212,7 @@ type isSignCoordinatorRequest_SignRequestType interface {
 
 type SignCoordinatorRequest_RegistrationResponse struct {
 	//
-	//The Registration Response message is returned by the watch-only lnd as
+	//The Registration Response message is returned by the watch-only ant as
 	//a response to SignerRegistration message.
 	RegistrationResponse *RegistrationResponse `protobuf:"bytes,2,opt,name=registration_response,json=registrationResponse,proto3,oneof"`
 }
@@ -220,7 +220,7 @@ type SignCoordinatorRequest_RegistrationResponse struct {
 type SignCoordinatorRequest_Ping struct {
 	//
 	//To ensure that the remote signer is still active and alive, the
-	//watch-only lnd can send a Ping message to the remote signer, which
+	//watch-only ant can send a Ping message to the remote signer, which
 	//should then respond with the respective Pong message.
 	Ping bool `protobuf:"varint,3,opt,name=ping,proto3,oneof"`
 }
@@ -513,7 +513,7 @@ type isSignCoordinatorResponse_SignResponseType interface {
 type SignCoordinatorResponse_SignerRegistration struct {
 	//
 	//The Signer Registration message is sent by the remote signer when it
-	//connects to the watch-only lnd node, to initialize a handshake between
+	//connects to the watch-only ant node, to initialize a handshake between
 	//the nodes.
 	SignerRegistration *SignerRegistration `protobuf:"bytes,2,opt,name=signer_registration,json=signerRegistration,proto3,oneof"`
 }
@@ -683,12 +683,12 @@ type SignerRegistration struct {
 	RegistrationChallenge []byte `protobuf:"bytes,1,opt,name=registration_challenge,json=registrationChallenge,proto3" json:"registration_challenge,omitempty"`
 	//
 	//Protocol version spoken by the remote signer (currently
-	//lnd-remote-signer-v1). The watch-only node rejects unsupported versions and
+	//ant-remote-signer-v1). The watch-only node rejects unsupported versions and
 	//echoes the accepted version in RegistrationComplete; the signer requires
 	//that echoed version to match its own.
 	RegistrationInfo string `protobuf:"bytes,2,opt,name=registration_info,json=registrationInfo,proto3" json:"registration_info,omitempty"`
 	//
-	//Semantic version string of the remote signer lnd binary for diagnostics
+	//Semantic version string of the remote signer ant binary for diagnostics
 	//and feature visibility alongside the strict registration_info token.
 	LndVersion    string `protobuf:"bytes,3,opt,name=lnd_version,json=lndVersion,proto3" json:"lnd_version,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -822,7 +822,7 @@ type isRegistrationResponse_RegistrationResponseType interface {
 
 type RegistrationResponse_RegistrationComplete struct {
 	//
-	//Sent by the watch-only lnd when the remote signer registration is
+	//Sent by the watch-only ant when the remote signer registration is
 	//successful.
 	RegistrationComplete *RegistrationComplete `protobuf:"bytes,1,opt,name=registration_complete,json=registrationComplete,proto3,oneof"`
 }
@@ -844,18 +844,18 @@ type RegistrationComplete struct {
 	//Canonical hex-encoded 32-byte TLS-exporter proof for registration_challenge.
 	//This legacy field name carries a channel proof, not an asymmetric signature
 	//or wallet identity proof. The exporter label is
-	//EXPORTER-lnd-remote-signer-registration-v1. Its context binds the watch-only
+	//EXPORTER-ant-remote-signer-registration-v1. Its context binds the watch-only
 	//role, protocol version and fresh challenge. Missing/invalid proofs fail
 	//registration, with no unsigned downgrade. TLS 1.3 or TLS 1.2 with Extended
 	//Master Secret is required.
 	Signature string `protobuf:"bytes,1,opt,name=signature,proto3" json:"signature,omitempty"`
 	//
 	//Protocol version accepted by the watch-only node (currently
-	//lnd-remote-signer-v1). The signer verifies this version matches its own and
+	//ant-remote-signer-v1). The signer verifies this version matches its own and
 	//checks the proof before serving any signing requests.
 	RegistrationInfo string `protobuf:"bytes,2,opt,name=registration_info,json=registrationInfo,proto3" json:"registration_info,omitempty"`
 	//
-	//Semantic version string of the watch-only lnd binary for diagnostics
+	//Semantic version string of the watch-only ant binary for diagnostics
 	//and feature visibility alongside the strict registration_info token.
 	LndVersion    string `protobuf:"bytes,3,opt,name=lnd_version,json=lndVersion,proto3" json:"lnd_version,omitempty"`
 	unknownFields protoimpl.UnknownFields

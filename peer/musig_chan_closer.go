@@ -16,7 +16,7 @@ import (
 // allows the chan closer to handle the musig2 details of closing taproot
 // channels.
 type MusigChanCloser struct {
-	channel *lnwallet.LightningChannel
+	channel *lnwallet.AetherChannel
 
 	musigSession *lnwallet.MusigSession
 
@@ -25,7 +25,7 @@ type MusigChanCloser struct {
 }
 
 // NewMusigChanCloser creates a new musig chan closer from a normal channel.
-func NewMusigChanCloser(channel *lnwallet.LightningChannel) *MusigChanCloser {
+func NewMusigChanCloser(channel *lnwallet.AetherChannel) *MusigChanCloser {
 	return &MusigChanCloser{
 		channel: channel,
 	}

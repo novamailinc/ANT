@@ -452,7 +452,7 @@ can help to get an idea.
 ### Regular accounting/monitoring
 
 Regular monitoring of a node and keeping track of the movement of funds can help
-prevent problems. Tools like [`antmon`](https://github.com/lightninglabs/antmon)
+prevent problems. Tools like [`lndmon`](https://github.com/lightninglabs/lndmon)
 can assist with these tasks.
 
 ### The `-txindex` flag

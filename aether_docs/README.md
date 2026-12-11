@@ -1,10 +1,10 @@
 # AETHER NETWORK custody and recovery reference
 
-This directory is AETHER NETWORK code, not LND code. It is a reference
+This directory is AETHER NETWORK code, not ANT code. It is a reference
 copy of the PAY 014 and PAY 015 work, implemented and verified on
 real Bitcoin Core regtest on Dec 11 2026, before the ANT template
-copy. Do not mix it with the LND template code in the rest of this
-repo. The LND template code is a fork for ANT. This directory is
+copy. Do not mix it with the ANT template code in the rest of this
+repo. The ANT template code is a fork for ANT. This directory is
 our own AETHER work.
 
 1 PAY 014 custody, in custody.py. Nine roles with independent

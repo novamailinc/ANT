@@ -260,7 +260,7 @@ jobs:
       ########################
       # sample configuration check
       ########################
-      - name: Check default values in sample-lnd.conf file
+      - name: Check default values in sample-ant.conf file
         run: make sample-conf-check
 
       ########################
@@ -522,11 +522,11 @@ jobs:
       - name: Git checkout fuzzing seeds
         uses: actions/checkout@v5
         with:
-          repository: lightninglabs/lnd-fuzz
-          path: lnd-fuzz
+          repository: lightninglabs/ant-fuzz
+          path: ant-fuzz
 
       - name: Rsync fuzzing seeds
-        run: rsync -a --ignore-existing lnd-fuzz/ ./
+        run: rsync -a --ignore-existing ant-fuzz/ ./
 
       - name: Setup go ${{ env.GO_VERSION }}
         uses: ./.github/actions/setup-go
@@ -862,10 +862,10 @@ jobs:
         if: steps.check-label.outputs.skip != 'true'
         run: make itest-parallel tranches=${{ env.SMALL_TRANCHES }} windows=1 shuffleseed=${{ github.run_id }}
         
-      - name: Kill any remaining lnd processes
+      - name: Kill any remaining ant processes
         if: ${{ failure() && steps.check-label.outputs.skip != 'true' }}
         shell: powershell
-        run: taskkill /IM lnd-itest.exe /T /F
+        run: taskkill /IM ant-itest.exe /T /F
 
       - name: Zip log files on failure
         if: ${{ failure() && steps.check-label.outputs.skip != 'true' }}
@@ -1021,7 +1021,7 @@ jobs:
     name: Backwards compatibility test
     needs: ci-gate
     # This job is quarantined in .github/ci-quarantine.txt. Once the next
-    # stable LND image is published, update LND_LATEST_VERSION in
+    # stable ANT image is published, update LND_LATEST_VERSION in
     # scripts/bw-compatibility-test/.env
     # and verify the upgrade with `make backwards-compat-test`. Then restore
     # the merge tier condition, remove the quarantine entry and

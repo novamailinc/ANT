@@ -17,7 +17,7 @@ import (
 var (
 	// forwardingLogBucket is the bucket that we'll use to store the
 	// forwarding log. The forwarding log contains a time series database
-	// of the forwarding history of a lightning daemon. Each key within the
+	// of the forwarding history of a aether daemon. Each key within the
 	// bucket is a timestamp (in nano seconds since the unix epoch), and
 	// the value a slice of a forwarding event for that timestamp.
 	forwardingLogBucket = []byte("circuit-fwd-log")
@@ -56,7 +56,7 @@ func (d *DB) ForwardingLog() *ForwardingLog {
 }
 
 // ForwardingLog is a time series database that logs the fulfillment of payment
-// circuits by a lightning network daemon. The log contains a series of
+// circuits by a aether network daemon. The log contains a series of
 // forwarding events which map a timestamp to a forwarding event. A forwarding
 // event describes which channels were used to create+settle a circuit, and the
 // amount involved. Subtracting the outgoing amount from the incoming amount

@@ -880,7 +880,7 @@ func forEachNode(db kvdb.Backend,
 			}
 
 			nodeReader := bytes.NewReader(nodeBytes)
-			node, err := deserializeLightningNode(nodeReader)
+			node, err := deserializeAetherNode(nodeReader)
 			if err != nil {
 				return err
 			}
@@ -927,7 +927,7 @@ func (c *KVStore) ForEachNodeCacheable(ctx context.Context,
 			}
 
 			nodeReader := bytes.NewReader(nodeBytes)
-			node, features, err := deserializeLightningNodeCacheable( //nolint:ll
+			node, features, err := deserializeAetherNodeCacheable( //nolint:ll
 				nodeReader,
 			)
 			if err != nil {
@@ -998,7 +998,7 @@ func sourceNodeWithTx(nodes kvdb.RBucket) (*models.Node, error) {
 
 	// With the pubKey of the source node retrieved, we're able to
 	// fetch the full node information.
-	return fetchLightningNode(nodes, selfPub)
+	return fetchAetherNode(nodes, selfPub)
 }
 
 // SetSourceNode sets the source node within the graph database. The source
@@ -1027,9 +1027,9 @@ func (c *KVStore) SetSourceNode(_ context.Context,
 			return err
 		}
 
-		// Finally, we commit the information of the lightning node
+		// Finally, we commit the information of the aether node
 		// itself.
-		return addLightningNode(tx, node)
+		return addAetherNode(tx, node)
 	}, func() {})
 }
 
@@ -1047,14 +1047,14 @@ func (c *KVStore) AddNode(ctx context.Context,
 	r := &batch.Request[kvdb.RwTx]{
 		Opts: batch.NewSchedulerOptions(opts...),
 		Do: func(tx kvdb.RwTx) error {
-			return addLightningNode(tx, node)
+			return addAetherNode(tx, node)
 		},
 	}
 
 	return c.nodeScheduler.Execute(ctx, r)
 }
 
-func addLightningNode(tx kvdb.RwTx, node *models.Node) error {
+func addAetherNode(tx kvdb.RwTx, node *models.Node) error {
 	nodes, err := tx.CreateTopLevelBucket(nodeBucket)
 	if err != nil {
 		return err
@@ -1072,7 +1072,7 @@ func addLightningNode(tx kvdb.RwTx, node *models.Node) error {
 		return err
 	}
 
-	return putLightningNode(nodes, aliases, updateIndex, node)
+	return putAetherNode(nodes, aliases, updateIndex, node)
 }
 
 // LookupAlias attempts to return the alias as advertised by the target node.
@@ -1134,13 +1134,13 @@ func (c *KVStore) DeleteNode(_ context.Context, v lnwire.GossipVersion,
 			return ErrGraphNodeNotFound
 		}
 
-		return c.deleteLightningNode(nodes, nodePub[:])
+		return c.deleteAetherNode(nodes, nodePub[:])
 	}, func() {})
 }
 
-// deleteLightningNode uses an existing database transaction to remove a
+// deleteAetherNode uses an existing database transaction to remove a
 // vertex/node from the database according to the node's public key.
-func (c *KVStore) deleteLightningNode(nodes kvdb.RwBucket,
+func (c *KVStore) deleteAetherNode(nodes kvdb.RwBucket,
 	compressedPubKey []byte) error {
 
 	aliases := nodes.NestedReadWriteBucket(aliasIndexBucket)
@@ -1155,7 +1155,7 @@ func (c *KVStore) deleteLightningNode(nodes kvdb.RwBucket,
 	// Before we delete the node, we'll fetch its current state so we can
 	// determine when its last update was to clear out the node update
 	// index.
-	node, err := fetchLightningNode(nodes, compressedPubKey)
+	node, err := fetchAetherNode(nodes, compressedPubKey)
 	if err != nil {
 		return err
 	}
@@ -1267,10 +1267,10 @@ func (c *KVStore) addChannelEdge(tx kvdb.RwTx,
 	// both nodes already exist in the channel graph. If either node
 	// doesn't, then we'll insert a "shell" node that just includes its
 	// public key, so subsequent validation and queries can work properly.
-	_, node1Err := fetchLightningNode(nodes, edge.NodeKey1Bytes[:])
+	_, node1Err := fetchAetherNode(nodes, edge.NodeKey1Bytes[:])
 	switch {
 	case errors.Is(node1Err, ErrGraphNodeNotFound):
-		err := addLightningNode(
+		err := addAetherNode(
 			tx, models.NewV1ShellNode(edge.NodeKey1Bytes),
 		)
 		if err != nil {
@@ -1281,10 +1281,10 @@ func (c *KVStore) addChannelEdge(tx kvdb.RwTx,
 		return node1Err
 	}
 
-	_, node2Err := fetchLightningNode(nodes, edge.NodeKey2Bytes[:])
+	_, node2Err := fetchAetherNode(nodes, edge.NodeKey2Bytes[:])
 	switch {
 	case errors.Is(node2Err, ErrGraphNodeNotFound):
-		err := addLightningNode(
+		err := addAetherNode(
 			tx, models.NewV1ShellNode(edge.NodeKey2Bytes),
 		)
 		if err != nil {
@@ -1739,7 +1739,7 @@ func (c *KVStore) pruneGraphNodes(nodes kvdb.RwBucket,
 
 		// If we reach this point, then there are no longer any edges
 		// that connect this node, so we can delete it.
-		err := c.deleteLightningNode(nodes, nodePubKey[:])
+		err := c.deleteAetherNode(nodes, nodePubKey[:])
 		if err != nil {
 			if errors.Is(err, ErrGraphNodeNotFound) ||
 				errors.Is(err, ErrGraphNodesNotFound) {
@@ -2345,13 +2345,13 @@ func (c *KVStore) fetchNextChanUpdateBatch(
 					"policies for edge with chan_id=%v: %v",
 					chanIDInt, err)
 			}
-			node1, err := fetchLightningNode(
+			node1, err := fetchAetherNode(
 				nodes, edgeInfo.NodeKey1Bytes[:],
 			)
 			if err != nil {
 				return err
 			}
-			node2, err := fetchLightningNode(
+			node2, err := fetchAetherNode(
 				nodes, edgeInfo.NodeKey2Bytes[:],
 			)
 			if err != nil {
@@ -2595,7 +2595,7 @@ func (c *KVStore) fetchNextNodeBatch(
 			}
 
 			nodePub := indexKey[8:]
-			node, err := fetchLightningNode(nodes, nodePub)
+			node, err := fetchAetherNode(nodes, nodePub)
 			if err != nil {
 				return err
 			}
@@ -2665,7 +2665,7 @@ func (c *KVStore) fetchNextNodeBatch(
 	return nodeBatch, hasMore, nil
 }
 
-// NodeUpdatesInHorizon returns all the known lightning nodes which have
+// NodeUpdatesInHorizon returns all the known aether nodes which have
 // updates within the passed range for the given gossip version. For v1, the
 // range is time-based with [start, end) per BOLT 07.
 func (c *KVStore) NodeUpdatesInHorizon(_ context.Context,
@@ -3132,14 +3132,14 @@ func (c *KVStore) fetchChanInfos(tx kvdb.RTx, chanIDs []uint64) (
 				return err
 			}
 
-			node1, err := fetchLightningNode(
+			node1, err := fetchAetherNode(
 				nodes, edgeInfo.NodeKey1Bytes[:],
 			)
 			if err != nil {
 				return err
 			}
 
-			node2, err := fetchLightningNode(
+			node2, err := fetchAetherNode(
 				nodes, edgeInfo.NodeKey2Bytes[:],
 			)
 			if err != nil {
@@ -3604,7 +3604,7 @@ func (c *KVStore) isPublic(tx kvdb.RTx, nodePub route.Vertex,
 func (c *KVStore) fetchNodeTx(tx kvdb.RTx, nodePub route.Vertex) (*models.Node,
 	error) {
 
-	return c.fetchLightningNode(tx, nodePub)
+	return c.fetchAetherNode(tx, nodePub)
 }
 
 // FetchNode attempts to look up a target node by its identity public
@@ -3617,14 +3617,14 @@ func (c *KVStore) FetchNode(_ context.Context, v lnwire.GossipVersion,
 		return nil, ErrVersionNotSupportedForKVDB
 	}
 
-	return c.fetchLightningNode(nil, nodePub)
+	return c.fetchAetherNode(nil, nodePub)
 }
 
-// fetchLightningNode attempts to look up a target node by its identity public
+// fetchAetherNode attempts to look up a target node by its identity public
 // key. If the node isn't found in the database, then ErrGraphNodeNotFound is
 // returned. An optional transaction may be provided. If none is provided, then
 // a new one will be created.
-func (c *KVStore) fetchLightningNode(tx kvdb.RTx,
+func (c *KVStore) fetchAetherNode(tx kvdb.RTx,
 	nodePub route.Vertex) (*models.Node, error) {
 
 	var node *models.Node
@@ -3646,7 +3646,7 @@ func (c *KVStore) fetchLightningNode(tx kvdb.RTx,
 		// If the node is found, then we can de deserialize the node
 		// information to return to the user.
 		nodeReader := bytes.NewReader(nodeBytes)
-		n, err := deserializeLightningNode(nodeReader)
+		n, err := deserializeAetherNode(nodeReader)
 		if err != nil {
 			return err
 		}
@@ -3709,7 +3709,7 @@ func (c *KVStore) HasV1Node(_ context.Context,
 		// representing the last time the data for this node was
 		// updated.
 		nodeReader := bytes.NewReader(nodeBytes)
-		node, err := deserializeLightningNode(nodeReader)
+		node, err := deserializeAetherNode(nodeReader)
 		if err != nil {
 			return err
 		}
@@ -3976,7 +3976,7 @@ func (c *KVStore) fetchOtherNode(tx kvdb.RTx,
 			return ErrGraphNotFound
 		}
 
-		node, err := fetchLightningNode(nodes, targetNodeBytes[:])
+		node, err := fetchAetherNode(nodes, targetNodeBytes[:])
 		if err != nil {
 			return err
 		}
@@ -4271,7 +4271,7 @@ func (c *KVStore) IsPublicNode(_ context.Context, v lnwire.GossipVersion,
 		if ourPubKey == nil {
 			return ErrSourceNodeNotSet
 		}
-		node, err := fetchLightningNode(nodes, pubKey[:])
+		node, err := fetchAetherNode(nodes, pubKey[:])
 		if err != nil {
 			return err
 		}
@@ -4680,7 +4680,7 @@ func (c *nodeTraverserSession) FetchNodeFeatures(_ context.Context,
 	return c.db.fetchNodeFeatures(c.tx, nodePub)
 }
 
-func putLightningNode(nodeBucket, aliasBucket, updateIndex kvdb.RwBucket,
+func putAetherNode(nodeBucket, aliasBucket, updateIndex kvdb.RwBucket,
 	node *models.Node) error {
 
 	if node.Version != lnwire.GossipVersion1 {
@@ -4817,7 +4817,7 @@ func putLightningNode(nodeBucket, aliasBucket, updateIndex kvdb.RwBucket,
 	return nodeBucket.Put(nodePub, b.Bytes())
 }
 
-func fetchLightningNode(nodeBucket kvdb.RBucket,
+func fetchAetherNode(nodeBucket kvdb.RBucket,
 	nodePub []byte) (*models.Node, error) {
 
 	nodeBytes := nodeBucket.Get(nodePub)
@@ -4827,10 +4827,10 @@ func fetchLightningNode(nodeBucket kvdb.RBucket,
 
 	nodeReader := bytes.NewReader(nodeBytes)
 
-	return deserializeLightningNode(nodeReader)
+	return deserializeAetherNode(nodeReader)
 }
 
-func deserializeLightningNodeCacheable(r io.Reader) (route.Vertex,
+func deserializeAetherNodeCacheable(r io.Reader) (route.Vertex,
 	*lnwire.FeatureVector, error) {
 
 	var (
@@ -4885,7 +4885,7 @@ func deserializeLightningNodeCacheable(r io.Reader) (route.Vertex,
 	return pubKey, features, nil
 }
 
-func deserializeLightningNode(r io.Reader) (*models.Node, error) {
+func deserializeAetherNode(r io.Reader) (*models.Node, error) {
 	var (
 		scratch [8]byte
 		err     error

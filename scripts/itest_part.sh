@@ -14,7 +14,7 @@ shift 3
 # Windows insists on having the .exe suffix for an executable, we need to add
 # that here if necessary.
 EXEC="$WORKDIR"/itest.test"$EXEC_SUFFIX"
-LND_EXEC="$WORKDIR"/lnd-itest"$EXEC_SUFFIX"
+LND_EXEC="$WORKDIR"/ant-itest"$EXEC_SUFFIX"
 BTCD_EXEC="$WORKDIR"/btcd-itest"$EXEC_SUFFIX"
 export GOCOVERDIR="$WORKDIR/cover"
 mkdir -p "$GOCOVERDIR"

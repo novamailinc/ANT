@@ -13,7 +13,7 @@ import (
 )
 
 // ErrNetworkMismatch is returned by ValidateNetwork when the network stored in
-// the database does not match the network lnd is configured to use.
+// the database does not match the network ant is configured to use.
 var ErrNetworkMismatch = errors.New("database network mismatch")
 
 // SQLChainParamQueries defines the SQL queries required by Store.
@@ -82,10 +82,10 @@ func (s *Store) ValidateNetwork(ctx context.Context,
 			if storedNetwork != network {
 				return fmt.Errorf("%w: the database was "+
 					"previously used with network '%s', "+
-					"but lnd is now configured for "+
+					"but ant is now configured for "+
 					"network '%s'. To fix this, either "+
-					"point lnd at a different database "+
-					"or reconfigure lnd to use "+
+					"point ant at a different database "+
+					"or reconfigure ant to use "+
 					"network '%s'", ErrNetworkMismatch,
 					storedNetwork, network, storedNetwork)
 			}

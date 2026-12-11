@@ -114,7 +114,7 @@ type Store interface { //nolint:interfacebloat
 	DeleteNode(ctx context.Context, v lnwire.GossipVersion,
 		nodePub route.Vertex) error
 
-	// NodeUpdatesInHorizon returns all the known lightning nodes which have
+	// NodeUpdatesInHorizon returns all the known aether nodes which have
 	// updates within the passed range for the given gossip version. For v1
 	// gossip, the range is time-based with [start, end) per BOLT 07. This
 	// method can be used by two nodes to quickly determine if they have

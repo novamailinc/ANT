@@ -46,7 +46,7 @@ import (
 
 // testChannelStateDB extracts the ChannelStateDB from the test channel.
 func testChannelStateDB(t testing.TB,
-	channel *lnwallet.LightningChannel) *channeldb.ChannelStateDB {
+	channel *lnwallet.AetherChannel) *channeldb.ChannelStateDB {
 
 	t.Helper()
 
@@ -137,9 +137,9 @@ func generateRandomBytes(n int) ([]byte, error) {
 	return b, nil
 }
 
-type testLightningChannel struct {
-	channel *lnwallet.LightningChannel
-	restore func() (*lnwallet.LightningChannel, error)
+type testAetherChannel struct {
+	channel *lnwallet.AetherChannel
+	restore func() (*lnwallet.AetherChannel, error)
 }
 
 // createTestChannel creates the channel and returns our and remote channels
@@ -148,8 +148,8 @@ type testLightningChannel struct {
 // TODO(roasbeef): need to factor out, similar func re-used in many parts of codebase
 func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 	aliceAmount, bobAmount, aliceReserve, bobReserve btcutil.Amount,
-	chanID lnwire.ShortChannelID) (*testLightningChannel,
-	*testLightningChannel, error) {
+	chanID lnwire.ShortChannelID) (*testAetherChannel,
+	*testAetherChannel, error) {
 
 	aliceKeyPriv, aliceKeyPub := btcec.PrivKeyFromBytes(alicePrivKey)
 	bobKeyPriv, bobKeyPub := btcec.PrivKeyFromBytes(bobPrivKey)
@@ -358,7 +358,7 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 
 	alicePool := lnwallet.NewSigPool(runtime.NumCPU(), aliceSigner)
 	signerMock := lnwallet.NewDefaultAuxSignerMock(t)
-	channelAlice, err := lnwallet.NewLightningChannel(
+	channelAlice, err := lnwallet.NewAetherChannel(
 		aliceSigner, aliceChannelState, alicePool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(signerMock),
@@ -369,7 +369,7 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 	alicePool.Start()
 
 	bobPool := lnwallet.NewSigPool(runtime.NumCPU(), bobSigner)
-	channelBob, err := lnwallet.NewLightningChannel(
+	channelBob, err := lnwallet.NewAetherChannel(
 		bobSigner, bobChannelState, bobPool,
 		lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 		lnwallet.WithAuxSigner(signerMock),
@@ -397,7 +397,7 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 		return nil, nil, err
 	}
 
-	restoreAlice := func() (*lnwallet.LightningChannel, error) {
+	restoreAlice := func() (*lnwallet.AetherChannel, error) {
 		aliceStoredChannels, err := dbAlice.ChannelStateDB().
 			FetchOpenChannels(aliceKeyPub)
 		switch err {
@@ -428,7 +428,7 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 			return nil, errors.New("unable to find stored alice channel")
 		}
 
-		newAliceChannel, err := lnwallet.NewLightningChannel(
+		newAliceChannel, err := lnwallet.NewAetherChannel(
 			aliceSigner, aliceStoredChannel, alicePool,
 			lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 			lnwallet.WithAuxSigner(signerMock),
@@ -441,7 +441,7 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 		return newAliceChannel, nil
 	}
 
-	restoreBob := func() (*lnwallet.LightningChannel, error) {
+	restoreBob := func() (*lnwallet.AetherChannel, error) {
 		bobStoredChannels, err := dbBob.ChannelStateDB().
 			FetchOpenChannels(bobKeyPub)
 		switch err {
@@ -476,7 +476,7 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 			return nil, errors.New("unable to find stored bob channel")
 		}
 
-		newBobChannel, err := lnwallet.NewLightningChannel(
+		newBobChannel, err := lnwallet.NewAetherChannel(
 			bobSigner, bobStoredChannel, bobPool,
 			lnwallet.WithLeafStore(&lnwallet.MockAuxLeafStore{}),
 			lnwallet.WithAuxSigner(signerMock),
@@ -488,17 +488,17 @@ func createTestChannel(t *testing.T, alicePrivKey, bobPrivKey []byte,
 		return newBobChannel, nil
 	}
 
-	testLightningChannelAlice := &testLightningChannel{
+	testAetherChannelAlice := &testAetherChannel{
 		channel: channelAlice,
 		restore: restoreAlice,
 	}
 
-	testLightningChannelBob := &testLightningChannel{
+	testAetherChannelBob := &testAetherChannel{
 		channel: channelBob,
 		restore: restoreBob,
 	}
 
-	return testLightningChannelAlice, testLightningChannelBob, nil
+	return testAetherChannelAlice, testAetherChannelBob, nil
 }
 
 // getChanID retrieves the channel point from an lnnwire message.
@@ -876,20 +876,20 @@ func (n *threeHopNetwork) stop() {
 }
 
 type clusterChannels struct {
-	aliceToBob *lnwallet.LightningChannel
-	bobToAlice *lnwallet.LightningChannel
-	bobToCarol *lnwallet.LightningChannel
-	carolToBob *lnwallet.LightningChannel
+	aliceToBob *lnwallet.AetherChannel
+	bobToAlice *lnwallet.AetherChannel
+	bobToCarol *lnwallet.AetherChannel
+	carolToBob *lnwallet.AetherChannel
 }
 
-// createClusterChannels creates lightning channels which are needed for
+// createClusterChannels creates aether channels which are needed for
 // network cluster to be initialized.
 func createClusterChannels(t *testing.T, aliceToBob, bobToCarol btcutil.Amount) (
 	*clusterChannels, func() (*clusterChannels, error), error) {
 
 	_, _, firstChanID, secondChanID := genIDs()
 
-	// Create lightning channels between Alice<->Bob and Bob<->Carol
+	// Create aether channels between Alice<->Bob and Bob<->Carol
 	aliceChannel, firstBobChannel, err := createTestChannel(t, alicePrivKey,
 		bobPrivKey, aliceToBob, aliceToBob, 0, 0, firstChanID,
 	)
@@ -964,7 +964,7 @@ func createClusterChannels(t *testing.T, aliceToBob, bobToCarol btcutil.Amount) 
 // This function takes server options which can be used to apply custom
 // settings to alice, bob and carol.
 func newThreeHopNetwork(t testing.TB, aliceChannel, firstBobChannel,
-	secondBobChannel, carolChannel *lnwallet.LightningChannel,
+	secondBobChannel, carolChannel *lnwallet.AetherChannel,
 	startingHeight uint32, opts ...serverOption) *threeHopNetwork {
 
 	aliceDb := testChannelStateDB(t, aliceChannel).GetParentDB()
@@ -1070,15 +1070,15 @@ func serverOptionRejectHtlc(alice, bob, carol bool) serverOption {
 	}
 }
 
-// createMirroredChannel creates two LightningChannel objects which represent
+// createMirroredChannel creates two AetherChannel objects which represent
 // the state machines on either side of a single channel between alice and bob.
 func createMirroredChannel(t *testing.T, aliceToBob,
-	bobToAlice btcutil.Amount) (*testLightningChannel,
-	*testLightningChannel, error) {
+	bobToAlice btcutil.Amount) (*testAetherChannel,
+	*testAetherChannel, error) {
 
 	_, _, firstChanID, _ := genIDs()
 
-	// Create lightning channels between Alice<->Bob for Alice and Bob
+	// Create aether channels between Alice<->Bob for Alice and Bob
 	alice, bob, err := createTestChannel(t, alicePrivKey, bobPrivKey,
 		aliceToBob, bobToAlice, 0, 0, firstChanID,
 	)
@@ -1118,7 +1118,7 @@ func newHopNetwork() *hopNetwork {
 }
 
 func (h *hopNetwork) createChannelLink(server, peer *mockServer,
-	channel *lnwallet.LightningChannel,
+	channel *lnwallet.AetherChannel,
 	decoder *mockIteratorDecoder) (ChannelLink, error) {
 
 	const (
@@ -1245,7 +1245,7 @@ type twoHopNetwork struct {
 // alice                      bob
 // channel link           channel link.
 func newTwoHopNetwork(t testing.TB,
-	aliceChannel, bobChannel *lnwallet.LightningChannel,
+	aliceChannel, bobChannel *lnwallet.AetherChannel,
 	startingHeight uint32) *twoHopNetwork {
 
 	aliceDb := testChannelStateDB(t, aliceChannel).GetParentDB()

@@ -22,7 +22,7 @@ var DefaultProcessBlockTimeout = 60 * time.Second
 var ErrProcessBlockTimeout = errors.New("process block timeout")
 
 // BlockbeatDispatcher is a service that handles dispatching new blocks to
-// `lnd`'s subsystems. During startup, subsystems that are block-driven should
+// `ant`'s subsystems. During startup, subsystems that are block-driven should
 // implement the `Consumer` interface and register themselves via
 // `RegisterQueue`. When two subsystems are independent of each other, they
 // should be registered in different queues so blocks are notified concurrently.

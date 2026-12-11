@@ -135,7 +135,7 @@ func TestDeserializeChanEdgeFeaturesNewFormat(t *testing.T) {
 			expectedFeats: []lnwire.FeatureBit{1, 5, 9, 13, 17},
 		},
 		{
-			name: "common lightning features",
+			name: "common aether features",
 			expectedFeats: []lnwire.FeatureBit{
 				lnwire.DataLossProtectOptional,
 				lnwire.GossipQueriesOptional,

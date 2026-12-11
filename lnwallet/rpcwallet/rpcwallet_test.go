@@ -51,7 +51,7 @@ func (l *leaseOptionsController) LeaseOutputWithOptions(_ wtxmgr.LockID,
 }
 
 // TestResolveOutputLeaserRPCKeyRing verifies that optional wallet capabilities
-// remain available through the production LightningWallet and RPCKeyRing
+// remain available through the production AetherWallet and RPCKeyRing
 // adapter stack used by remote-signer nodes.
 func TestResolveOutputLeaserRPCKeyRing(t *testing.T) {
 	t.Parallel()
@@ -62,7 +62,7 @@ func TestResolveOutputLeaserRPCKeyRing(t *testing.T) {
 	remoteWallet := &RPCKeyRing{
 		WalletController: controller,
 	}
-	wallet := &lnwallet.LightningWallet{
+	wallet := &lnwallet.AetherWallet{
 		WalletController: remoteWallet,
 	}
 

@@ -72,7 +72,7 @@ func validateAtplCfg(cfg *lncfg.AutoPilot) ([]*autopilot.WeightedHeuristic,
 }
 
 // chanController is an implementation of the autopilot.ChannelController
-// interface that's backed by a running lnd instance.
+// interface that's backed by a running ant instance.
 type chanController struct {
 	server        *server
 	private       bool

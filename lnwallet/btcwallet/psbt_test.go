@@ -732,7 +732,7 @@ func new2of2MultisigFixture(t *testing.T, w *BtcWallet,
 
 	t.Helper()
 
-	// Derive a key from the wallet (simulates lnd's cosigner key).
+	// Derive a key from the wallet (simulates ant's cosigner key).
 	walletKeyPath := []uint32{
 		hardenedKey(keychain.BIP0043Purpose),
 		hardenedKey(netParams.HDCoinType),
@@ -745,7 +745,7 @@ func new2of2MultisigFixture(t *testing.T, w *BtcWallet,
 	require.NoError(t, err)
 	walletPub := walletPrivKey.PubKey()
 
-	// Generate an external cosigner key (not in lnd's wallet).
+	// Generate an external cosigner key (not in ant's wallet).
 	externalPrivKey, err := btcec.NewPrivateKey()
 	require.NoError(t, err)
 	externalPub := externalPrivKey.PubKey()

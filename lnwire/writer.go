@@ -335,7 +335,7 @@ func WriteOnionAddr(buf *bytes.Buffer, addr *tor.OnionAddr) error {
 	)
 
 	// Decide the suffixIndex and descriptor. v2 round-trips for wire
-	// fidelity even though lnd no longer produces it.
+	// fidelity even though ant no longer produces it.
 	switch len(addr.OnionService) {
 	case tor.V2Len:
 		descriptor = []byte{byte(v2OnionAddr)}

@@ -495,9 +495,9 @@ func createTestWallet(cdb *channeldb.ChannelStateDB, netParams *chaincfg.Params,
 	notifier chainntnfs.ChainNotifier, wc lnwallet.WalletController,
 	signer input.Signer, keyRing keychain.SecretKeyRing,
 	bio lnwallet.BlockChainIO,
-	estimator chainfee.Estimator) (*lnwallet.LightningWallet, error) {
+	estimator chainfee.Estimator) (*lnwallet.AetherWallet, error) {
 
-	wallet, err := lnwallet.NewLightningWallet(lnwallet.Config{
+	wallet, err := lnwallet.NewAetherWallet(lnwallet.Config{
 		Database:              cdb,
 		Notifier:              notifier,
 		SecretKeyRing:         keyRing,
@@ -2986,7 +2986,7 @@ func TestFundingManagerRetainsInvalidInitiatorConfirmation(t *testing.T) {
 }
 
 // TestFundingManagerFundingNotTimeoutInitiator checks that if the user was
-// the channel initiator, that it does not timeout when the lnd restarts.
+// the channel initiator, that it does not timeout when the ant restarts.
 func TestFundingManagerFundingNotTimeoutInitiator(t *testing.T) {
 	t.Parallel()
 

@@ -337,14 +337,14 @@ const (
 	TypeStreamAuth InterceptType = 1
 
 	// TypeRequest is the type of intercept message that is sent when an RPC
-	// request message is sent to lnd. For client-streaming RPCs a new
+	// request message is sent to ant. For client-streaming RPCs a new
 	// message of this type is sent for each individual RPC request sent to
 	// the stream. Middleware has the option to modify a request message
-	// before it is delivered to lnd.
+	// before it is delivered to ant.
 	TypeRequest InterceptType = 2
 
 	// TypeResponse is the type of intercept message that is sent when an
-	// RPC response message is sent from lnd to a client. For
+	// RPC response message is sent from ant to a client. For
 	// server-streaming RPCs a new message of this type is sent for each
 	// individual RPC response sent to the stream. Middleware has the option
 	// to modify a response message before it is sent out to the client.
@@ -362,11 +362,11 @@ type InterceptionRequest struct {
 	// server streaming.
 	StreamRPC bool
 
-	// Macaroon holds the macaroon that the client sent to lnd.
+	// Macaroon holds the macaroon that the client sent to ant.
 	Macaroon *macaroon.Macaroon
 
 	// RawMacaroon holds the raw binary serialized macaroon that the client
-	// sent to lnd.
+	// sent to ant.
 	RawMacaroon []byte
 
 	// CustomCaveatName is the name of the custom caveat that the middleware

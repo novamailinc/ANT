@@ -1,7 +1,7 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
 // code derived from https://github .com/btcsuite/btcd/blob/master/wire/message.go
-// Copyright (C) 2015-2022 The AETHER NETWORK Developers
+// Copyright (C) 2015-2022 The Lightning Network Developers
 
 package lnwire
 
@@ -220,7 +220,7 @@ func (u *UnknownMessage) Error() string {
 		u.messageType)
 }
 
-// Serializable is an interface which defines a lightning wire serializable
+// Serializable is an interface which defines a aether wire serializable
 // object.
 type Serializable interface {
 	// Decode reads the bytes stream and converts it to the object.
@@ -231,7 +231,7 @@ type Serializable interface {
 	Encode(*bytes.Buffer, uint32) error
 }
 
-// Message is an interface that defines a lightning wire protocol message. The
+// Message is an interface that defines a aether wire protocol message. The
 // interface is general in order to allow implementing types full control over
 // the representation of its data.
 type Message interface {
@@ -373,7 +373,7 @@ func makeEmptyMessage(msgType MessageType) (Message, error) {
 		//
 		// Note that we do not allow custom message overrides to replace
 		// known message types, only protocol messages that are not yet
-		// known to lnd.
+		// known to ant.
 		if msgType < CustomTypeStart && !IsCustomOverride(msgType) {
 			return nil, &UnknownMessage{msgType}
 		}
@@ -392,7 +392,7 @@ func MakeEmptyMessage(msgType MessageType) (Message, error) {
 	return makeEmptyMessage(msgType)
 }
 
-// WriteMessage writes a lightning Message to a buffer including the necessary
+// WriteMessage writes a aether Message to a buffer including the necessary
 // header information and returns the number of bytes written. If any error is
 // encountered, the buffer passed will be reset to its original state since we
 // don't want any broken bytes left. In other words, no bytes will be written

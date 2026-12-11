@@ -395,7 +395,7 @@ func runPsbtChanFundingExternal(ht *lntest.HarnessTest, private bool,
 	// Alice. And we assume that Alice is a third party that is not in
 	// direct communication with Carol and won't send the signed TX to her
 	// before broadcasting it. So we cannot call the finalize step but
-	// instead just tell lnd to wait for a TX to be published/confirmed.
+	// instead just tell ant to wait for a TX to be published/confirmed.
 	carol.RPC.FundingStateStep(&lnrpc.FundingTransitionMsg{
 		Trigger: &lnrpc.FundingTransitionMsg_PsbtVerify{
 			PsbtVerify: &lnrpc.FundingPsbtVerify{
@@ -685,7 +685,7 @@ func runSignPsbtSegWitV0P2WKH(ht *lntest.HarnessTest, alice *node.HarnessNode) {
 	// We test that we can sign a PSBT that spends funds from an input that
 	// the wallet doesn't know about. To set up that test case, we first
 	// derive an address manually that the wallet won't be watching on
-	// chain. We can do that by exporting the account xpub of lnd's main
+	// chain. We can do that by exporting the account xpub of ant's main
 	// account.
 	accounts := alice.RPC.ListAccounts(&walletrpc.ListAccountsRequest{})
 	require.NotEmpty(ht, accounts.Accounts)
@@ -766,7 +766,7 @@ func runSignPsbtSegWitV0NP2WKH(ht *lntest.HarnessTest,
 	// We test that we can sign a PSBT that spends funds from an input that
 	// the wallet doesn't know about. To set up that test case, we first
 	// derive an address manually that the wallet won't be watching on
-	// chain. We can do that by exporting the account xpub of lnd's main
+	// chain. We can do that by exporting the account xpub of ant's main
 	// account.
 	accounts := alice.RPC.ListAccounts(&walletrpc.ListAccountsRequest{})
 	require.NotEmpty(ht, accounts.Accounts)

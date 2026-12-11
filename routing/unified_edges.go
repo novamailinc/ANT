@@ -70,7 +70,7 @@ func (u *nodeEdgeUnifier) addPolicy(fromNode route.Vertex,
 
 	// isOriginEdge indicates whether this edge originates from a
 	// vertex in the RouteOrigin set. Controls the outgoing channel
-	// restriction. For vanilla lnd these coincide (self is the
+	// restriction. For vanilla ant these coincide (self is the
 	// only origin), but for multi-origin routing they diverge:
 	// gateway edges are origin edges (restriction applies) but
 	// not local channels (no bandwidth data).

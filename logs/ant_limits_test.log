@@ -18,7 +18,9 @@
 --- PASS: TestAETHERLargeChannelAboveOldWumboCap (0.00s)
 === RUN   TestAETHERLargePaymentWithinLargeChannel
 --- PASS: TestAETHERLargePaymentWithinLargeChannel (0.00s)
+=== RUN   TestAETHERChannelAboveNewCapIsRefused
+--- PASS: TestAETHERChannelAboveNewCapIsRefused (0.00s)
 === RUN   TestAETHERConfirmationScalingCoversLargeChannels
 --- PASS: TestAETHERConfirmationScalingCoversLargeChannels (0.00s)
 PASS
-ok  	github.com/novamailinc/ant/aether	0.287s
+ok  	github.com/novamailinc/ant/aether	0.220s

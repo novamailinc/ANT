@@ -16,7 +16,7 @@ type linkTestContext struct {
 
 	aliceSwitch *Switch
 	aliceLink   ChannelLink
-	bobChannel  *lnwallet.LightningChannel
+	bobChannel  *lnwallet.AetherChannel
 	aliceMsgs   <-chan lnwire.Message
 }
 

@@ -502,7 +502,7 @@ func createNurseryTestContext(t *testing.T,
 	ctx.restart = func() bool {
 		return checkStartStop(func() {
 			log.Tracef("Restart sweeper and nursery")
-			// Simulate lnd restart.
+			// Simulate ant restart.
 			ctx.nursery.Stop()
 
 			// Restart sweeper.

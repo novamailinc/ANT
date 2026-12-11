@@ -53,7 +53,7 @@ const (
 // RouteOrigin determines where routes can originate from. The backward
 // Dijkstra terminates when it reaches any origin vertex. This is the
 // source-end counterpart to AdditionalEdge, which extends the graph at the
-// destination end. Standard lnd uses singleOrigin (one source node). A
+// destination end. Standard ant uses singleOrigin (one source node). A
 // multi-backend payment service can provide a multi-source implementation
 // that terminates at any of its gateway nodes.
 //

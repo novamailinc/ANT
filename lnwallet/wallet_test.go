@@ -28,7 +28,7 @@ func (c *leaseOptionsController) LeaseOutputWithOptions(_ wtxmgr.LockID,
 }
 
 // TestResolveOutputLeaser verifies that optional lease capability detection
-// reflects the concrete controller behind a LightningWallet wrapper.
+// reflects the concrete controller behind a AetherWallet wrapper.
 func TestResolveOutputLeaser(t *testing.T) {
 	t.Parallel()
 
@@ -36,7 +36,7 @@ func TestResolveOutputLeaser(t *testing.T) {
 		controller := &leaseOptionsController{
 			mockWalletController: &mockWalletController{},
 		}
-		wallet := &LightningWallet{
+		wallet := &AetherWallet{
 			WalletController: controller,
 		}
 
@@ -46,7 +46,7 @@ func TestResolveOutputLeaser(t *testing.T) {
 	})
 
 	t.Run("unsupported", func(t *testing.T) {
-		wallet := &LightningWallet{
+		wallet := &AetherWallet{
 			WalletController: &mockWalletController{},
 		}
 
@@ -61,7 +61,7 @@ func TestResolveOutputLeaser(t *testing.T) {
 func TestHandleFundingCounterPartySigsMissingReservation(t *testing.T) {
 	t.Parallel()
 
-	wallet := &LightningWallet{
+	wallet := &AetherWallet{
 		fundingLimbo: make(map[uint64]*ChannelReservation),
 	}
 	completeChan := make(chan *chanstate.OpenChannel, 1)
@@ -86,7 +86,7 @@ func TestRegisterFundingIntent(t *testing.T) {
 	require := require.New(t)
 
 	// Create a testing wallet.
-	lw, err := NewLightningWallet(Config{})
+	lw, err := NewAetherWallet(Config{})
 	require.NoError(err)
 
 	// Init an empty testing channel ID.

@@ -6,8 +6,8 @@ import (
 	lnwallettest "github.com/novamailinc/ant/lnwallet/test"
 )
 
-// TestLightningWallet tests LightningWallet powered by btcd against our suite
+// TestAetherWallet tests AetherWallet powered by btcd against our suite
 // of interface tests.
-func TestLightningWallet(t *testing.T) {
-	lnwallettest.TestLightningWallet(t, "btcd")
+func TestAetherWallet(t *testing.T) {
+	lnwallettest.TestAetherWallet(t, "btcd")
 }

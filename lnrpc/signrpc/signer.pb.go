@@ -94,7 +94,7 @@ const (
 	//software to set the version explicitly.
 	MuSig2Version_MUSIG2_VERSION_UNDEFINED MuSig2Version = 0
 	//
-	//The version of MuSig2 that lnd 0.15.x shipped with, which corresponds to the
+	//The version of MuSig2 that ant 0.15.x shipped with, which corresponds to the
 	//version v0.4.0 of the MuSig2 BIP draft.
 	MuSig2Version_MUSIG2_VERSION_V040 MuSig2Version = 1
 	//
@@ -331,7 +331,7 @@ type SignDescriptor struct {
 	//
 	//A private key that will be used in combination with its corresponding
 	//private key to derive the private key that is to be used to sign the target
-	//input. Within the Lightning protocol, this value is typically the
+	//input. Within the AETHER protocol, this value is typically the
 	//commitment secret from a previously revoked commitment transaction. This
 	//value is in combination with two hash values, and the original private key
 	//to derive the private key to be used when signing.

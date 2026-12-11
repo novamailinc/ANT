@@ -59,7 +59,7 @@ const (
 var (
 	// ErrPsbtFundingRequired is the error that is returned during the
 	// contribution handling process if the process should be paused for
-	// the construction of a PSBT outside of lnd's wallet.
+	// the construction of a PSBT outside of ant's wallet.
 	ErrPsbtFundingRequired = errors.New("PSBT funding required")
 
 	// ErrReservedValueInvalidated is returned if we try to publish a
@@ -385,7 +385,7 @@ type CheckReservedValueTxReq struct {
 	ChangeIndex *int
 }
 
-// LightningWallet is a domain specific, yet general Bitcoin wallet capable of
+// AetherWallet is a domain specific, yet general Bitcoin wallet capable of
 // executing workflow required to interact with the AETHER NETWORK. It is
 // domain specific in the sense that it understands all the fancy scripts used
 // within the AETHER NETWORK, channel lifetimes, etc. However, it embeds a
@@ -403,7 +403,7 @@ type CheckReservedValueTxReq struct {
 // be compatible with multiple RPC/notification services such as Electrum,
 // Bitcoin Core + ZeroMQ, etc. Eventually, the wallet won't require a full-node
 // at all, as SPV support is integrated into btcwallet.
-type LightningWallet struct {
+type AetherWallet struct {
 	started  int32 // To be used atomically.
 	shutdown int32 // To be used atomically.
 
@@ -466,12 +466,12 @@ type LightningWallet struct {
 	wg sync.WaitGroup
 }
 
-// NewLightningWallet creates/opens and initializes a LightningWallet instance.
+// NewAetherWallet creates/opens and initializes a AetherWallet instance.
 // If the wallet has never been created (according to the passed dataDir), first-time
 // setup is executed.
-func NewLightningWallet(Cfg Config) (*LightningWallet, error) {
+func NewAetherWallet(Cfg Config) (*AetherWallet, error) {
 
-	return &LightningWallet{
+	return &AetherWallet{
 		Cfg:              Cfg,
 		SecretKeyRing:    Cfg.SecretKeyRing,
 		WalletController: Cfg.WalletController,
@@ -487,7 +487,7 @@ func NewLightningWallet(Cfg Config) (*LightningWallet, error) {
 
 // Startup establishes a connection to the RPC source, and spins up all
 // goroutines required to handle incoming messages.
-func (l *LightningWallet) Startup() error {
+func (l *AetherWallet) Startup() error {
 	// Already started?
 	if atomic.AddInt32(&l.started, 1) != 1 {
 		return nil
@@ -514,7 +514,7 @@ func (l *LightningWallet) Startup() error {
 }
 
 // Shutdown gracefully stops the wallet, and all active goroutines.
-func (l *LightningWallet) Shutdown() error {
+func (l *AetherWallet) Shutdown() error {
 	if atomic.AddInt32(&l.shutdown, 1) != 1 {
 		return nil
 	}
@@ -536,7 +536,7 @@ func (l *LightningWallet) Shutdown() error {
 
 // PublishTransaction wraps the wallet controller tx publish method with an
 // extra rebroadcaster layer if the sub-system is configured.
-func (l *LightningWallet) PublishTransaction(tx *wire.MsgTx,
+func (l *AetherWallet) PublishTransaction(tx *wire.MsgTx,
 	label string) error {
 
 	sendTxToWallet := func() error {
@@ -597,7 +597,7 @@ func (l *LightningWallet) PublishTransaction(tx *wire.MsgTx,
 // ConfirmedBalance returns the current confirmed balance of a wallet account.
 // This methods wraps the internal WalletController method so we're able to
 // properly hold the coin select mutex while we compute the balance.
-func (l *LightningWallet) ConfirmedBalance(confs int32,
+func (l *AetherWallet) ConfirmedBalance(confs int32,
 	account string) (btcutil.Amount, error) {
 
 	l.coinSelectMtx.Lock()
@@ -615,7 +615,7 @@ func (l *LightningWallet) ConfirmedBalance(confs int32,
 // 'minConfs'.
 //
 // NOTE: This method requires the global coin selection lock to be held.
-func (l *LightningWallet) ListUnspentWitnessFromDefaultAccount(
+func (l *AetherWallet) ListUnspentWitnessFromDefaultAccount(
 	minConfs, maxConfs int32) ([]*Utxo, error) {
 
 	return l.WalletController.ListUnspentWitness(
@@ -624,7 +624,7 @@ func (l *LightningWallet) ListUnspentWitnessFromDefaultAccount(
 }
 
 // LockedOutpoints returns a list of all currently locked outpoint.
-func (l *LightningWallet) LockedOutpoints() []*wire.OutPoint {
+func (l *AetherWallet) LockedOutpoints() []*wire.OutPoint {
 	outPoints := make([]*wire.OutPoint, 0, len(l.lockedOutPoints))
 	for outPoint := range l.lockedOutPoints {
 
@@ -640,7 +640,7 @@ func (l *LightningWallet) LockedOutpoints() []*wire.OutPoint {
 func ResolveWalletCapability[T any](wallet WalletController) (T, bool) {
 	var zero T
 
-	// Walk adapter layers (such as LightningWallet or RPCKeyRing) until
+	// Walk adapter layers (such as AetherWallet or RPCKeyRing) until
 	// finding a controller implementing T or reaching a leaf controller
 	// that does not implement it.
 	for {
@@ -669,13 +669,13 @@ func ResolveOutputLeaser(wallet WalletController) (
 
 // UnwrapWalletController returns the base wallet controller wrapped by the
 // AETHER-aware wallet.
-func (l *LightningWallet) UnwrapWalletController() WalletController {
+func (l *AetherWallet) UnwrapWalletController() WalletController {
 	return l.WalletController
 }
 
 // ResetReservations reset the volatile wallet state which tracks all currently
 // active reservations.
-func (l *LightningWallet) ResetReservations() {
+func (l *AetherWallet) ResetReservations() {
 	l.nextFundingID = 0
 	l.fundingLimbo = make(map[uint64]*ChannelReservation)
 	l.reservationIDs = make(map[[32]byte]uint64)
@@ -688,7 +688,7 @@ func (l *LightningWallet) ResetReservations() {
 
 // ActiveReservations returns a slice of all the currently active
 // (non-canceled) reservations.
-func (l *LightningWallet) ActiveReservations() []*ChannelReservation {
+func (l *AetherWallet) ActiveReservations() []*ChannelReservation {
 	l.limboMtx.RLock()
 	defer l.limboMtx.RUnlock()
 
@@ -702,7 +702,7 @@ func (l *LightningWallet) ActiveReservations() []*ChannelReservation {
 
 // requestHandler is the primary goroutine(s) responsible for handling, and
 // dispatching replies to all messages.
-func (l *LightningWallet) requestHandler() {
+func (l *AetherWallet) requestHandler() {
 	defer l.wg.Done()
 
 out:
@@ -749,7 +749,7 @@ out:
 // and final step verifies all signatures for the inputs of the funding
 // transaction, and that the signature we record for our version of the
 // commitment transaction is valid.
-func (l *LightningWallet) InitChannelReservation(
+func (l *AetherWallet) InitChannelReservation(
 	req *InitFundingReserveMsg) (*ChannelReservation, error) {
 
 	req.resp = make(chan *ChannelReservation, 1)
@@ -769,7 +769,7 @@ func (l *LightningWallet) InitChannelReservation(
 // new chanfunding.Assembler, and instead use the specified chanfunding.Intent.
 // As an example, this lets some of the parameters for funding transaction to
 // be negotiated outside the regular funding protocol.
-func (l *LightningWallet) RegisterFundingIntent(expectedID [32]byte,
+func (l *AetherWallet) RegisterFundingIntent(expectedID [32]byte,
 	shimIntent chanfunding.Intent) error {
 
 	l.intentMtx.Lock()
@@ -800,7 +800,7 @@ func (l *LightningWallet) RegisterFundingIntent(expectedID [32]byte,
 // acquires intentMtx inside it, so acquiring the two in the opposite order here
 // deadlocks the wallet's requestHandler goroutine, which in turn wedges all
 // channel funding for the whole node.
-func (l *LightningWallet) PsbtFundingVerify(pendingChanID [32]byte,
+func (l *AetherWallet) PsbtFundingVerify(pendingChanID [32]byte,
 	packet *psbt.Packet, skipFinalize bool) error {
 
 	// Get the channel reservation that corresponds to this pending channel
@@ -856,7 +856,7 @@ func (l *LightningWallet) PsbtFundingVerify(pendingChanID [32]byte,
 // PsbtFundingFinalize looks up a previously registered funding intent by its
 // pending channel ID and tries to advance the state machine by finalizing the
 // passed PSBT.
-func (l *LightningWallet) PsbtFundingFinalize(pid [32]byte, packet *psbt.Packet,
+func (l *AetherWallet) PsbtFundingFinalize(pid [32]byte, packet *psbt.Packet,
 	rawTx *wire.MsgTx) error {
 
 	l.intentMtx.Lock()
@@ -895,7 +895,7 @@ func (l *LightningWallet) PsbtFundingFinalize(pid [32]byte, packet *psbt.Packet,
 
 // CancelFundingIntent allows a caller to cancel a previously registered
 // funding intent. If no intent was found, then an error will be returned.
-func (l *LightningWallet) CancelFundingIntent(pid [32]byte) error {
+func (l *AetherWallet) CancelFundingIntent(pid [32]byte) error {
 	l.intentMtx.Lock()
 	defer l.intentMtx.Unlock()
 
@@ -916,7 +916,7 @@ func (l *LightningWallet) CancelFundingIntent(pid [32]byte) error {
 
 // handleFundingReserveRequest processes a message intending to create, and
 // validate a funding reservation request.
-func (l *LightningWallet) handleFundingReserveRequest(req *InitFundingReserveMsg) {
+func (l *AetherWallet) handleFundingReserveRequest(req *InitFundingReserveMsg) {
 
 	noFundsCommitted := req.LocalFundingAmt == 0 &&
 		req.RemoteFundingAmt == 0 && req.FundUpToMaxAmt == 0
@@ -1169,7 +1169,7 @@ func (l *LightningWallet) handleFundingReserveRequest(req *InitFundingReserveMsg
 // We only enforce the reserve if we are contributing funds to the channel. This
 // is done to still allow incoming channels even though we have no UTXOs
 // available, as in bootstrapping phases.
-func (l *LightningWallet) enforceNewReservedValue(fundingIntent chanfunding.Intent,
+func (l *AetherWallet) enforceNewReservedValue(fundingIntent chanfunding.Intent,
 	isPublic, hasAnchors bool) error {
 
 	// Only enforce the reserve when an advertised channel is being opened
@@ -1200,7 +1200,7 @@ func (l *LightningWallet) enforceNewReservedValue(fundingIntent chanfunding.Inte
 
 // CurrentNumAnchorChans returns the current number of non-private anchor
 // channels the wallet should be ready to fee bump if needed.
-func (l *LightningWallet) CurrentNumAnchorChans() (int, error) {
+func (l *AetherWallet) CurrentNumAnchorChans() (int, error) {
 	// Count all anchor channels that are open or pending
 	// open, or waiting close.
 	chans, err := l.Cfg.Database.FetchAllChannels()
@@ -1264,7 +1264,7 @@ func (l *LightningWallet) CurrentNumAnchorChans() (int, error) {
 // ErrReservedValueInvalidated.
 //
 // NOTE: This method should only be run with the CoinSelectLock held.
-func (l *LightningWallet) CheckReservedValue(in []wire.OutPoint,
+func (l *AetherWallet) CheckReservedValue(in []wire.OutPoint,
 	out []*wire.TxOut, numAnchorChans int) (btcutil.Amount, error) {
 
 	// Get all unspent coins in the wallet. We only care about those part of
@@ -1342,7 +1342,7 @@ func (l *LightningWallet) CheckReservedValue(in []wire.OutPoint,
 // database.
 //
 // NOTE: This method should only be run with the CoinSelectLock held.
-func (l *LightningWallet) CheckReservedValueTx(req CheckReservedValueTxReq) (
+func (l *AetherWallet) CheckReservedValueTx(req CheckReservedValueTxReq) (
 	btcutil.Amount, error) {
 
 	numAnchors, err := l.CurrentNumAnchorChans()
@@ -1393,7 +1393,7 @@ func (l *LightningWallet) CheckReservedValueTx(req CheckReservedValueTxReq) (
 // initOurContribution initializes the given ChannelReservation with our coins
 // and change reserved for the channel, and derives the keys to use for this
 // channel.
-func (l *LightningWallet) initOurContribution(reservation *ChannelReservation,
+func (l *AetherWallet) initOurContribution(reservation *ChannelReservation,
 	fundingIntent chanfunding.Intent, nodeAddr net.Addr,
 	nodeID *btcec.PublicKey, keyRing keychain.KeyRing) error {
 
@@ -1511,7 +1511,7 @@ func (l *LightningWallet) initOurContribution(reservation *ChannelReservation,
 // of the cancellation, outputs previously selected as inputs for the funding
 // transaction via coin selection are freed allowing future reservations to
 // include them.
-func (l *LightningWallet) handleFundingCancelRequest(req *fundingReserveCancelMsg) {
+func (l *AetherWallet) handleFundingCancelRequest(req *fundingReserveCancelMsg) {
 	l.limboMtx.Lock()
 	defer l.limboMtx.Unlock()
 
@@ -1641,7 +1641,7 @@ func CreateCommitmentTxns(localBalance, remoteBalance btcutil.Amount,
 // completed funding transaction (minus the counterparty's input signatures),
 // both versions of the commitment transaction, and our signature for their
 // version of the commitment transaction.
-func (l *LightningWallet) handleContributionMsg(req *addContributionMsg) {
+func (l *AetherWallet) handleContributionMsg(req *addContributionMsg) {
 
 	l.limboMtx.Lock()
 	pendingReservation, ok := l.fundingLimbo[req.pendingFundingID]
@@ -1824,7 +1824,7 @@ func genMusigSession(ourContribution, theirContribution *ChannelContribution,
 // for their version of the commitment transaction. For regular channels, this
 // will be a normal ECDSA signature. For taproot channels, this will instead be
 // a musig2 partial signature that also includes the nonce used to generate it.
-func (l *LightningWallet) signCommitTx(pendingReservation *ChannelReservation,
+func (l *AetherWallet) signCommitTx(pendingReservation *ChannelReservation,
 	commitTx *wire.MsgTx, fundingOutput *wire.TxOut,
 	fundingWitnessScript []byte) (input.Signature, error) {
 
@@ -1893,7 +1893,7 @@ func (l *LightningWallet) signCommitTx(pendingReservation *ChannelReservation,
 
 // handleChanPointReady continues the funding process once the channel point is
 // known and the funding transaction can be completed.
-func (l *LightningWallet) handleChanPointReady(req *continueContributionMsg) {
+func (l *AetherWallet) handleChanPointReady(req *continueContributionMsg) {
 	l.limboMtx.Lock()
 	pendingReservation, ok := l.fundingLimbo[req.pendingFundingID]
 	l.limboMtx.Unlock()
@@ -2100,7 +2100,7 @@ func (l *LightningWallet) handleChanPointReady(req *continueContributionMsg) {
 // workflow to which we are the responder. It simply saves the remote peer's
 // contribution to the channel, as solely the remote peer will contribute any
 // funds to the channel.
-func (l *LightningWallet) handleSingleContribution(req *addSingleContributionMsg) {
+func (l *AetherWallet) handleSingleContribution(req *addSingleContributionMsg) {
 	l.limboMtx.Lock()
 	pendingReservation, ok := l.fundingLimbo[req.pendingFundingID]
 	l.limboMtx.Unlock()
@@ -2162,7 +2162,7 @@ func (l *LightningWallet) handleSingleContribution(req *addSingleContributionMsg
 
 // verifyFundingInputs attempts to verify all remote inputs to the funding
 // transaction.
-func (l *LightningWallet) verifyFundingInputs(fundingTx *wire.MsgTx,
+func (l *AetherWallet) verifyFundingInputs(fundingTx *wire.MsgTx,
 	remoteInputScripts []*input.Script) error {
 
 	sigIndex := 0
@@ -2229,7 +2229,7 @@ func (l *LightningWallet) verifyFundingInputs(fundingTx *wire.MsgTx,
 // signature is valid. For taproot channels, we'll verify that their partial
 // signature is valid, so it can properly be combined with our eventual
 // signature when we need to broadcast.
-func (l *LightningWallet) verifyCommitSig(res *ChannelReservation,
+func (l *AetherWallet) verifyCommitSig(res *ChannelReservation,
 	commitSig input.Signature, commitTx *wire.MsgTx) error {
 
 	localKey := res.ourContribution.MultiSigKey.PubKey
@@ -2316,7 +2316,7 @@ func (l *LightningWallet) verifyCommitSig(res *ChannelReservation,
 // signature we received from the counterparty for our version of the commitment
 // transaction allows us to spend from the funding output with the addition of
 // our signature.
-func (l *LightningWallet) handleFundingCounterPartySigs(msg *addCounterPartySigsMsg) {
+func (l *AetherWallet) handleFundingCounterPartySigs(msg *addCounterPartySigsMsg) {
 	l.limboMtx.RLock()
 	res, ok := l.fundingLimbo[msg.pendingFundingID]
 	l.limboMtx.RUnlock()
@@ -2421,7 +2421,7 @@ func (l *LightningWallet) handleFundingCounterPartySigs(msg *addCounterPartySigs
 // a signature for our version of the commitment transaction. This method
 // progresses the workflow by generating a signature for the remote peer's
 // version of the commitment transaction.
-func (l *LightningWallet) handleSingleFunderSigs(req *addSingleFunderSigsMsg) {
+func (l *AetherWallet) handleSingleFunderSigs(req *addSingleFunderSigsMsg) {
 	l.limboMtx.RLock()
 	pendingReservation, ok := l.fundingLimbo[req.pendingFundingID]
 	l.limboMtx.RUnlock()
@@ -2622,7 +2622,7 @@ func (l *LightningWallet) handleSingleFunderSigs(req *addSingleFunderSigsMsg) {
 // synchronized manner preventing any coin selection operations from proceeding
 // while the closure is executing. This can be seen as the ability to execute a
 // function closure under an exclusive coin selection lock.
-func (l *LightningWallet) WithCoinSelectLock(f func() error) error {
+func (l *AetherWallet) WithCoinSelectLock(f func() error) error {
 	l.coinSelectMtx.Lock()
 	defer l.coinSelectMtx.Unlock()
 
@@ -2668,7 +2668,7 @@ func initStateHints(commit1, commit2 *wire.MsgTx,
 // ValidateChannel will attempt to fully validate a newly mined channel, given
 // its funding transaction and existing channel state. If this method returns
 // an error, then the mined channel is invalid, and shouldn't be used.
-func (l *LightningWallet) ValidateChannel(channelState *chanstate.OpenChannel,
+func (l *AetherWallet) ValidateChannel(channelState *chanstate.OpenChannel,
 	fundingTx *wire.MsgTx) error {
 
 	var chanOpts []ChannelOpt
@@ -2681,7 +2681,7 @@ func (l *LightningWallet) ValidateChannel(channelState *chanstate.OpenChannel,
 
 	// First, we'll obtain a fully signed commitment transaction so we can
 	// pass into it on the chanvalidate package for verification.
-	channel, err := NewLightningChannel(
+	channel, err := NewAetherChannel(
 		l.Cfg.Signer, channelState, nil, chanOpts...,
 	)
 	if err != nil {
@@ -2745,7 +2745,7 @@ func (l *LightningWallet) ValidateChannel(channelState *chanstate.OpenChannel,
 }
 
 // CancelRebroadcast cancels the rebroadcast of the given transaction.
-func (l *LightningWallet) CancelRebroadcast(txid chainhash.Hash) {
+func (l *AetherWallet) CancelRebroadcast(txid chainhash.Hash) {
 	// For neutrino, we don't config the rebroadcaster for the wallet as it
 	// manages the rebroadcasting logic in neutrino itself.
 	if l.Cfg.Rebroadcaster != nil {
@@ -2756,12 +2756,12 @@ func (l *LightningWallet) CancelRebroadcast(txid chainhash.Hash) {
 // CoinSource is a wrapper around the wallet that implements the
 // chanfunding.CoinSource interface.
 type CoinSource struct {
-	wallet    *LightningWallet
+	wallet    *AetherWallet
 	allowUtxo func(Utxo) bool
 }
 
 // NewCoinSource creates a new instance of the CoinSource wrapper struct.
-func NewCoinSource(w *LightningWallet, allowUtxo func(Utxo) bool) *CoinSource {
+func NewCoinSource(w *AetherWallet, allowUtxo func(Utxo) bool) *CoinSource {
 	return &CoinSource{
 		wallet:    w,
 		allowUtxo: allowUtxo,

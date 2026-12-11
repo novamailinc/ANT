@@ -1,0 +1,9 @@
+=== vet ===
+named files must be .go files: ./aether/
+vet done
+=== test aether ===
+ok  	github.com/novamailinc/ant/aether	(cached)
+=== test config ===
+ok  	github.com/novamailinc/ant	0.096s
+=== version ===
+ant version 0.21.99-beta commit=

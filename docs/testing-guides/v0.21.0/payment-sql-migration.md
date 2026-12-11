@@ -30,7 +30,7 @@ the SQL schema.
 Nodes still on `bbolt` are unaffected by this migration (they don't
 have `--db.use-native-sql`). Operators wanting to move from bbolt to
 sqlite or postgres should use
-[`antinit`](https://github.com/lightninglabs/antinit/blob/main/docs/data-migration.md)
+[`lndinit`](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md)
 *before* upgrading to v0.21.0, so the SQL payment migration sees a
 populated source.
 
@@ -196,12 +196,12 @@ documented behavior — not silent data loss.
 **Steps:**
 - Take a fresh bbolt-backed v0.20 node with some payment history.
 - Edit `ant.conf` to add `db.use-native-sql=true` (without using
-  antinit first).
+  lndinit first).
 - Start v0.21.0-rc1.
 
 **Pass/Fail signal:**
 - **PASS** if ant either (a) refuses to start with a clear message
-  pointing operators at `antinit`, or (b) starts but logs a clear
+  pointing operators at `lndinit`, or (b) starts but logs a clear
   warning that bbolt history is not migrated by this flag.
 - **FAIL** if ant starts, `getinfo` succeeds, and `listpayments`
   returns an empty list with no warning — that's a silent data-loss
@@ -256,7 +256,7 @@ cp $DB.pre-v0.21.bak $DB
 
 - Channel-state SQL migration (separate effort, not in v0.21.0).
 - bbolt → sqlite/postgres backup migration — handled by
-  [`antinit`](https://github.com/lightninglabs/antinit/blob/main/docs/data-migration.md), not this guide.
+  [`lndinit`](https://github.com/lightninglabs/lndinit/blob/main/docs/data-migration.md), not this guide.
 - Performance benchmarking — call out qualitative regressions
   (`listpayments` taking many seconds when it was sub-second on
   v0.20), but exhaustive benchmarking is a separate effort.

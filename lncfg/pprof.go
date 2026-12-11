@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-// Pprof holds the configuration options for LND's built-in pprof server.
+// Pprof holds the configuration options for ANT's built-in pprof server.
 //
 //nolint:ll
 type Pprof struct {

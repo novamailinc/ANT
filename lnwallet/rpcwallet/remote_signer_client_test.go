@@ -890,7 +890,7 @@ func (m *mockSignerServer) InjectDependencies(
 // service signing requests.
 //
 // The case that matters most is a node that has been configured to act as a
-// remote signer while the required sub-servers are unavailable, i.e. lnd was
+// remote signer while the required sub-servers are unavailable, i.e. ant was
 // built without the signrpc and/or walletrpc build tags. That must be a loud
 // error, as a NoOpClient would leave the signer node running and reporting
 // healthy while never connecting to the watch-only node.
@@ -966,7 +966,7 @@ func TestRemoteSignerClientBuilder(t *testing.T) {
 			// build tag should be reported as missing.
 			expectedErr: ErrSignerSubServersMissing,
 			expectedErrContains: []string{
-				"lnd was built without the " + signerBuildTag +
+				"ant was built without the " + signerBuildTag +
 					" sub-server(s)",
 			},
 		},
@@ -976,7 +976,7 @@ func TestRemoteSignerClientBuilder(t *testing.T) {
 			subServers:   []lnrpc.SubServer{signerServer},
 			expectedErr:  ErrSignerSubServersMissing,
 			expectedErrContains: []string{
-				"lnd was built without the " + walletBuildTag +
+				"ant was built without the " + walletBuildTag +
 					" sub-server(s)",
 			},
 		},
@@ -1289,7 +1289,7 @@ func TestRemoteSignerRegistrationRejectsForeignTLSProof(t *testing.T) {
 }
 
 // TestRemoteSignerClientAcceptsPeerLndVersion verifies a peer reporting a
-// different lnd_version is still admitted when protocol version and TLS proof
+// different ant_version is still admitted when protocol version and TLS proof
 // match.
 func TestRemoteSignerClientAcceptsPeerLndVersion(t *testing.T) {
 	t.Parallel()

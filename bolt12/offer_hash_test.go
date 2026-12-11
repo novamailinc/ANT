@@ -109,7 +109,7 @@ func TestOfferHashSkipsFieldsOutsideTheOfferRange(t *testing.T) {
 func TestOfferHashMatchesCoreAETHER(t *testing.T) {
 	t.Parallel()
 
-	// Offer and expected offer_id taken from Core Lightning's
+	// Offer and expected offer_id taken from Core AETHER's
 	// doc/schemas/offer.json.
 	const (
 		clnOffer = "lno1qgsqvgnwgcg35z6ee2h3yczraddm72xrfua9uve2rlr" +

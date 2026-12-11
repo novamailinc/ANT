@@ -61,7 +61,7 @@ jobs:
       - uses: lightninglabs/gateway-action@254f0cbd39bcf5fe7ef29120267f7e33a3f0db9b # v0.7.2
         with:
           # Pin the private runtime to an immutable commit (matches the action
-          # SHA-pin above) so runtime upgrades go through an lnd PR, not a moved
+          # SHA-pin above) so runtime upgrades go through an ant PR, not a moved
           # tag. Without this, runtime_ref defaults to the v0.7.2 tag. Bump it
           # together with the action pin above: the v0.7.2 runtime needs the
           # job token that gateway-action v0.7.2 passes.

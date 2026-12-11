@@ -638,7 +638,7 @@ func onionFailureHarnessCustom(t *testing.T, data []byte, code FailCode,
 	var pktBuf bytes.Buffer
 	if err := EncodeFailure(&pktBuf, msg, 0); err != nil {
 		// EncodeFailure returns an error if the encoded message would
-		// exceed FailureMessageLength bytes, as LND always encodes
+		// exceed FailureMessageLength bytes, as ANT always encodes
 		// fixed-size packets for privacy. But it is valid to decode
 		// messages longer than this, so we should not report an error
 		// if the original message was longer.

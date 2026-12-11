@@ -1,6 +1,6 @@
 // Copyright (c) 2013-2017 The btcsuite developers
 // Copyright (c) 2015-2016 The Decred developers
-// Copyright (C) 2015-2022 The AETHER NETWORK Developers
+// Copyright (C) 2015-2022 The Lightning Network Developers
 
 package ant
 
@@ -80,7 +80,7 @@ const (
 	defaultLetsEncryptListen             = ":80"
 
 	defaultTorSOCKSPort            = 9050
-	defaultTorDNSHost              = "soa.nodes.aether.network"
+	defaultTorDNSHost              = "soa.nodes.aether.directory"
 	defaultTorDNSPort              = 53
 	defaultTorControlPort          = 9051
 	defaultTorV3PrivateKeyFilename = "v3_onion_private_key"
@@ -299,7 +299,7 @@ func validateMaxOutgoingCltvExpiry(maxCltvExpiry, timeLockDelta uint32) error {
 	return nil
 }
 
-// validateCltvDeltaBounds validates a CLTV delta against LND's absolute
+// validateCltvDeltaBounds validates a CLTV delta against ANT's absolute
 // supported bounds.
 func validateCltvDeltaBounds(delta uint32) error {
 	if delta < minTimeLockDelta {
@@ -338,7 +338,7 @@ var (
 	// configuration file and store its data. This is a directory in the
 	// user's application data, for example:
 	//   C:\Users\<username>\AppData\Local\Lnd on Windows
-	//   ~/.lnd on Linux
+	//   ~/.ant on Linux
 	//   ~/Library/Application Support/Lnd on MacOS
 	DefaultLndDir = btcutil.AppDataDir("ant", false)
 
@@ -370,7 +370,7 @@ var (
 	bitcoindEstimateModes       = [2]string{"ECONOMICAL", defaultBitcoindEstimateMode}
 )
 
-// Config defines the configuration options for lnd.
+// Config defines the configuration options for ant.
 //
 // See LoadConfig for further details regarding the configuration
 // loading+parsing process.
@@ -470,7 +470,7 @@ type Config struct {
 	WalletUnlockPasswordFile string `long:"wallet-unlock-password-file" description:"The full path to a file (or pipe/device) that contains the password for unlocking the wallet; if set, no unlocking through RPC is possible and ant will exit if no wallet exists or the password is incorrect; if wallet-unlock-allow-create is also set then ant will ignore this flag if no wallet exists and allow a wallet to be created through RPC."`
 	WalletUnlockAllowCreate  bool   `long:"wallet-unlock-allow-create" description:"Don't fail with an error if wallet-unlock-password-file is set but no wallet exists yet."`
 
-	ResetWalletTransactions bool `long:"reset-wallet-transactions" description:"DEPRECATED. Legacy KVDB tx-history workaround. Clears unconfirmed txns and rewinds the on-chain wallet on startup for a full rescan starting at its birthday, preserving keys, labels, and confirmed tx metadata. Should be set to false after successful execution to avoid rescanning on every restart of lnd."`
+	ResetWalletTransactions bool `long:"reset-wallet-transactions" description:"DEPRECATED. Legacy KVDB tx-history workaround. Clears unconfirmed txns and rewinds the on-chain wallet on startup for a full rescan starting at its birthday, preserving keys, labels, and confirmed tx metadata. Should be set to false after successful execution to avoid rescanning on every restart of ant."`
 
 	CoinSelectionStrategy string `long:"coin-selection-strategy" description:"The strategy to use for selecting coins for wallet transactions." choice:"largest" choice:"random"`
 
@@ -507,9 +507,9 @@ type Config struct {
 
 	RejectPush bool `long:"rejectpush" description:"If true, ant will not accept channel opening requests with non-zero push amounts. This should prevent accidental pushes to merchant nodes."`
 
-	RejectHTLC bool `long:"rejecthtlc" description:"If true, ant will not forward any HTLCs that are meant as onward payments. This option will still allow lnd to send HTLCs and receive HTLCs but lnd won't be used as a hop."`
+	RejectHTLC bool `long:"rejecthtlc" description:"If true, ant will not forward any HTLCs that are meant as onward payments. This option will still allow ant to send HTLCs and receive HTLCs but ant won't be used as a hop."`
 
-	AcceptPositiveInboundFees bool `long:"accept-positive-inbound-fees" description:"If true, ant will also allow setting positive inbound fees. By default, lnd only allows to set negative inbound fees (an inbound \"discount\") to remain backwards compatible with senders whose implementations do not yet support inbound fees."`
+	AcceptPositiveInboundFees bool `long:"accept-positive-inbound-fees" description:"If true, ant will also allow setting positive inbound fees. By default, ant only allows to set negative inbound fees (an inbound \"discount\") to remain backwards compatible with senders whose implementations do not yet support inbound fees."`
 
 	// RequireInterceptor determines whether the HTLC interceptor is
 	// registered regardless of whether the RPC is called or not.
@@ -523,7 +523,7 @@ type Config struct {
 
 	MaxCommitFeeRateAnchors uint64 `long:"max-commit-fee-rate-anchors" description:"The maximum fee rate in sat/vbyte that will be used for commitments of channels of the anchors type. If this is below the minimum commitment fee rate of 253 sat/kw, the minimum is used instead. Values above 10000 sat/vbyte are clamped to 10000."`
 
-	DryRunMigration bool `long:"dry-run-migration" description:"If true, ant will abort committing a migration if it would otherwise have been successful. This leaves the database unmodified, and still compatible with the previously active version of lnd."`
+	DryRunMigration bool `long:"dry-run-migration" description:"If true, ant will abort committing a migration if it would otherwise have been successful. This leaves the database unmodified, and still compatible with the previously active version of ant."`
 
 	net tor.Net
 
@@ -1092,15 +1092,15 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 
 	// If the provided ant directory is not the default, we'll modify the
 	// path to all of the files and directories that will live within it.
-	lndDir := CleanAndExpandPath(cfg.LndDir)
-	if lndDir != DefaultLndDir {
-		cfg.DataDir = filepath.Join(lndDir, defaultDataDirname)
+	antDir := CleanAndExpandPath(cfg.LndDir)
+	if antDir != DefaultLndDir {
+		cfg.DataDir = filepath.Join(antDir, defaultDataDirname)
 		cfg.LetsEncryptDir = filepath.Join(
-			lndDir, defaultLetsEncryptDirname,
+			antDir, defaultLetsEncryptDirname,
 		)
-		cfg.TLSCertPath = filepath.Join(lndDir, defaultTLSCertFilename)
-		cfg.TLSKeyPath = filepath.Join(lndDir, defaultTLSKeyFilename)
-		cfg.LogDir = filepath.Join(lndDir, defaultLogDirname)
+		cfg.TLSCertPath = filepath.Join(antDir, defaultTLSCertFilename)
+		cfg.TLSKeyPath = filepath.Join(antDir, defaultTLSKeyFilename)
+		cfg.LogDir = filepath.Join(antDir, defaultLogDirname)
 
 		// If the watchtower's directory is set to the default, i.e. the
 		// user has not requested a different location, we'll move the
@@ -1159,14 +1159,14 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 		// any precedence rules). Additionally, we need to also support
 		// the use case where the config struct is embedded _within_
 		// another struct with a prefix (as is the case with
-		// lightning-terminal).
+		// aether-terminal).
 		fileOption := fileParser.FindOptionByLongName(long)
 		fileOptionNested := fileParser.FindOptionByLongName(
-			"lnd." + long,
+			"ant." + long,
 		)
 		flagOption := flagParser.FindOptionByLongName(long)
 		flagOptionNested := flagParser.FindOptionByLongName(
-			"lnd." + long,
+			"ant." + long,
 		)
 
 		return (fileOption != nil && fileOption.IsSet()) ||
@@ -1356,7 +1356,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	cfg.Tor.Control = control.String()
 
 	// Ensure that tor socks host:port is not equal to tor control
-	// host:port. This would lead to lnd not starting up properly.
+	// host:port. This would lead to ant not starting up properly.
 	if cfg.Tor.SOCKS == cfg.Tor.Control {
 		str := "tor.socks and tor.control can not us the same host:port"
 
@@ -1370,7 +1370,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 
 	if cfg.Tor.PrivateKeyPath == "" && cfg.Tor.V3 {
 		cfg.Tor.PrivateKeyPath = filepath.Join(
-			lndDir, defaultTorV3PrivateKeyFilename,
+			antDir, defaultTorV3PrivateKeyFilename,
 		)
 	}
 
@@ -1484,6 +1484,17 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 			"of the five"
 
 		return nil, mkErr(str)
+	}
+
+	// AETHER guard, deep audit Dec 11 2026: ANT is regtest only.
+	// aether.MainnetAllowed is false, and no mainnet funds may ever
+	// move through ANT. Refuse mainnet here, at config load, so a
+	// wrong flag fails fast with a plain message instead of starting
+	// a daemon that looks alive on the wrong network. Regtest,
+	// testnet, simnet and signet are unaffected.
+	if cfg.Bitcoin.MainNet {
+		return nil, mkErr("ANT is regtest only: mainnet is " +
+			"refused, use --bitcoin.regtest")
 	}
 
 	// The target network must be provided, otherwise, we won't
@@ -1609,7 +1620,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	// already exist. This makes sure that directory trees are also created
 	// for files that point to outside the antdir.
 	dirs := []string{
-		lndDir, cfg.DataDir, cfg.networkDir,
+		antDir, cfg.DataDir, cfg.networkDir,
 		cfg.LetsEncryptDir, towerDir, cfg.graphDatabaseDir(),
 		filepath.Dir(cfg.TLSCertPath), filepath.Dir(cfg.TLSKeyPath),
 		filepath.Dir(cfg.AdminMacPath), filepath.Dir(cfg.ReadMacPath),
@@ -1828,7 +1839,7 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 		return nil, mkErr("maxbackoff must be greater than minbackoff")
 	}
 
-	// Newer versions of lnd added a new sub-config for bolt-specific
+	// Newer versions of ant added a new sub-config for bolt-specific
 	// parameters. However, we want to also allow existing users to use the
 	// value on the top-level config. If the outer config value is set,
 	// then we'll use that directly.
@@ -2064,7 +2075,7 @@ func (c *Config) graphDatabaseDir() string {
 }
 
 // ImplementationConfig returns the configuration of what actual implementations
-// should be used when creating the main lnd instance.
+// should be used when creating the main ant instance.
 func (c *Config) ImplementationConfig(
 	interceptor signal.Interceptor) *ImplementationCfg {
 
@@ -2244,7 +2255,7 @@ func parseRPCParams(cConfig *lncfg.Chain, nodeConfig interface{},
 	}
 
 	// If we're in simnet mode, then the running btcd instance won't read
-	// the RPC credentials from the configuration. So if lnd wasn't
+	// the RPC credentials from the configuration. So if ant wasn't
 	// specified the parameters, then we won't be able to start.
 	if cConfig.SimNet {
 		return fmt.Errorf("rpcuser and rpcpass must be set to your " +

@@ -513,7 +513,7 @@ func (nw *nodeWatcher) handleClosedChannelUpdate(
 	updates []*lnrpc.ClosedChannelUpdate) {
 
 	// For each channel closed, we'll mark that we've detected a channel
-	// closure while lnd was pruning the channel graph.
+	// closure while ant was pruning the channel graph.
 	for _, closedChan := range updates {
 		op := nw.rpc.MakeOutpoint(closedChan.ChanPoint)
 

@@ -31,10 +31,10 @@ const (
 	// UNLOCKED means that the wallet was unlocked successfully, but RPC server
 	// isn't ready.
 	WalletState_UNLOCKED WalletState = 2
-	// RPC_ACTIVE means that the lnd server is active but not fully ready for
+	// RPC_ACTIVE means that the ant server is active but not fully ready for
 	// calls.
 	WalletState_RPC_ACTIVE WalletState = 3
-	// SERVER_ACTIVE means that the lnd server is ready to accept calls.
+	// SERVER_ACTIVE means that the ant server is ready to accept calls.
 	WalletState_SERVER_ACTIVE WalletState = 4
 	// WAITING_TO_START means that node is waiting to become the leader in a
 	// cluster and is not started yet.

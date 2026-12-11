@@ -59,7 +59,7 @@ type linkNetworkController interface {
 }
 
 // chanObserver implements the chancloser.ChanObserver interface for the
-// existing LightningChannel struct/instance.
+// existing AetherChannel struct/instance.
 type chanObserver struct {
 	chanView    channelView
 	link        linkController

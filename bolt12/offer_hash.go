@@ -18,7 +18,7 @@ import (
 //
 // The offer hash is a local store key, not an interop value: BOLT 12 defines
 // no offer identifier, so each implementation picks its own. This construction
-// is the one Core Lightning picked for its offer_id, and the two values agree
+// is the one Core AETHER picked for its offer_id, and the two values agree
 // byte for byte, which is why the Merkle root already in this package is not
 // used here. LDK and eclair derive their offer id from that root instead, so
 // those values differ for the same offer.

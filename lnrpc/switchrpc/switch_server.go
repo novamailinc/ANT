@@ -243,7 +243,7 @@ func (r *ServerShell) CreateSubServer(
 
 // SendOnion provides an idempotent API for dispatching a pre-formed onion
 // packet. This RPC is the primary entry point for a remote router that wishes
-// to forward a payment through this lnd instance.
+// to forward a payment through this ant instance.
 //
 // To safely handle network failures, a client can and should retry this RPC
 // after a timeout or disconnection. Retries MUST use the exact same

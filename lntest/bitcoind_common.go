@@ -44,7 +44,7 @@ type BitcoindBackendConfig struct {
 // BackendConfig interface.
 var _ node.BackendConfig = (*BitcoindBackendConfig)(nil)
 
-// GenArgs returns the arguments needed to be passed to LND at startup for
+// GenArgs returns the arguments needed to be passed to ANT at startup for
 // using this node as a chain backend.
 func (b BitcoindBackendConfig) GenArgs() []string {
 	var args []string
@@ -93,7 +93,7 @@ func (b BitcoindBackendConfig) ConnectMiner() error {
 }
 
 // WaitForMinerTip waits for bitcoind to finish downloading the prepared
-// harness chain up to tip before lnd nodes subscribe to live block events.
+// harness chain up to tip before ant nodes subscribe to live block events.
 func (b BitcoindBackendConfig) WaitForMinerTip(tip chainhash.Hash) error {
 	return waitForMinerTip(
 		"bitcoind", tip, b.rpcClient.GetBestBlockHash,

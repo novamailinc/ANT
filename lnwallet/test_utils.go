@@ -118,8 +118,8 @@ var (
 // tweaklessCommits is true, then the commits within the channels will use the
 // new format, otherwise the legacy format.
 func CreateTestChannels(t *testing.T, chanType channeldb.ChannelType,
-	dbModifiers ...channeldb.OptionModifier) (*LightningChannel,
-	*LightningChannel, error) {
+	dbModifiers ...channeldb.OptionModifier) (*AetherChannel,
+	*AetherChannel, error) {
 
 	channelCapacity, err := btcutil.NewAmount(testChannelCapacity)
 	if err != nil {
@@ -137,8 +137,8 @@ func CreateTestChannels(t *testing.T, chanType channeldb.ChannelType,
 func createTestChannels(t *testing.T, chanType channeldb.ChannelType,
 	channelCapacity, aliceBalanceBeforeFees btcutil.Amount,
 	feePerKw chainfee.SatPerKWeight,
-	dbModifiers ...channeldb.OptionModifier) (*LightningChannel,
-	*LightningChannel, error) {
+	dbModifiers ...channeldb.OptionModifier) (*AetherChannel,
+	*AetherChannel, error) {
 
 	bobBalance := channelCapacity - aliceBalanceBeforeFees
 	csvTimeoutAlice := uint32(5)
@@ -376,7 +376,7 @@ func createTestChannels(t *testing.T, chanType channeldb.ChannelType,
 	auxSigner := NewDefaultAuxSignerMock(t)
 
 	alicePool := NewSigPool(1, aliceSigner)
-	channelAlice, err := NewLightningChannel(
+	channelAlice, err := NewAetherChannel(
 		aliceSigner, aliceChannelState, alicePool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(auxSigner),
@@ -392,7 +392,7 @@ func createTestChannels(t *testing.T, chanType channeldb.ChannelType,
 	obfuscator := createStateHintObfuscator(aliceChannelState)
 
 	bobPool := NewSigPool(1, bobSigner)
-	channelBob, err := NewLightningChannel(
+	channelBob, err := NewAetherChannel(
 		bobSigner, bobChannelState, bobPool,
 		WithLeafStore(&MockAuxLeafStore{}),
 		WithAuxSigner(auxSigner),
@@ -447,7 +447,7 @@ func createTestChannels(t *testing.T, chanType channeldb.ChannelType,
 
 // initMusigNonce is used to manually setup musig2 nonces for a new channel,
 // outside the normal chan-reest flow.
-func initMusigNonce(chanA, chanB *LightningChannel) error {
+func initMusigNonce(chanA, chanB *AetherChannel) error {
 	chanANonces, err := chanA.GenMusigNonces()
 	if err != nil {
 		return err
@@ -470,7 +470,7 @@ func initMusigNonce(chanA, chanB *LightningChannel) error {
 // initRevocationWindows simulates a new channel being opened within the p2p
 // network by populating the initial revocation windows of the passed
 // commitment state machines.
-func initRevocationWindows(chanA, chanB *LightningChannel) error {
+func initRevocationWindows(chanA, chanB *AetherChannel) error {
 	// If these are taproot chanenls, then we need to also simulate sending
 	// either FundingLocked or ChannelReestablish by calling
 	// InitRemoteMusigNonces for both sides.
@@ -557,7 +557,7 @@ func calcStaticFee(chanType channeldb.ChannelType, numHTLCs int) btcutil.Amount 
 // commitment state machines to transition to a new state locking in any
 // pending updates. This method is useful when testing interactions between two
 // live state machines.
-func ForceStateTransition(chanA, chanB *LightningChannel) error {
+func ForceStateTransition(chanA, chanB *AetherChannel) error {
 	aliceNewCommit, err := chanA.SignNextCommitment(ctxb)
 	if err != nil {
 		return err

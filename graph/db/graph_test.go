@@ -222,8 +222,8 @@ var versionedTests = []versionedTest{
 		test: testNodePruningUpdateIndexDeletion,
 	},
 	{
-		name: "lightning node sig verification",
-		test: testLightningNodeSigVerification,
+		name: "aether node sig verification",
+		test: testAetherNodeSigVerification,
 	},
 	{
 		name: "graph zombie index",
@@ -5777,9 +5777,9 @@ func compareEdgePolicies(t testing.TB, a, b *models.ChannelEdgePolicy) {
 	require.Equal(t, normalizedA, normalizedB)
 }
 
-// testLightningNodeSigVerification checks that we can use the Node's pubkey to
+// testAetherNodeSigVerification checks that we can use the Node's pubkey to
 // verify signatures. For v1 this exercises ECDSA, for v2 Schnorr.
-func testLightningNodeSigVerification(t *testing.T,
+func testAetherNodeSigVerification(t *testing.T,
 	v lnwire.GossipVersion) {
 
 	t.Parallel()
@@ -6725,7 +6725,7 @@ func TestClosedScid(t *testing.T) {
 }
 
 // testNodeAnn is a serialized node announcement message which contains an
-// address type (6) that LND is not aware of.
+// address type (6) that ANT is not aware of.
 var testNodeAnn = "01012674c2e7ef68c73a086b7de2603f4ef1567358df84bb4edaa06c" +
 	"f2132965b14e2434faab04170f0089216accbd79188fa3d40dbb0438bd89782cae" +
 	"27cc656bf60007800088082a69a2625e7a2a024b9a1fa8e006f1e3937f65f66c40" +
@@ -6733,11 +6733,11 @@ var testNodeAnn = "01012674c2e7ef68c73a086b7de2603f4ef1567358df84bb4edaa06c" +
 	"31312e307263332d362d67663963613934650000001d0180c7caa8260702240061" +
 	"80000000d0000000005cd2a001260706204c"
 
-// TestLightningNodePersistence takes a raw serialized node announcement
+// TestAetherNodePersistence takes a raw serialized node announcement
 // message, converts it to our internal models.Node type, persists it
 // to disk, reads it again and converts it back to a wire message and asserts
 // that the two messages are equal.
-func TestLightningNodePersistence(t *testing.T) {
+func TestAetherNodePersistence(t *testing.T) {
 	t.Parallel()
 	ctx := t.Context()
 

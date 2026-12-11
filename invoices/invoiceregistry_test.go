@@ -3673,7 +3673,7 @@ func testFailPartialAMPPayment(t *testing.T,
 		"AMPState CANCELED")
 
 	// The following is a bug and should not be allowed because the sub
-	// AMP invoice is already marked as canceled. However LND will accept
+	// AMP invoice is already marked as canceled. However ANT will accept
 	// other HTLCs to the AMP sub-invoice.
 	//
 	// TODO(ziggie): Fix this bug.

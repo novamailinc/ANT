@@ -305,7 +305,7 @@ func middlewareInterceptionTest(t *testing.T,
 	ctxm := metadata.NewOutgoingContext(ctxc, requestMetadata)
 
 	// Create a client connection that we'll use to simulate user requests
-	// to lnd with.
+	// to ant with.
 	cleanup, client := macaroonClient(t, node, userMac)
 	defer cleanup()
 
@@ -326,7 +326,7 @@ func middlewareInterceptionTest(t *testing.T,
 	assertInterceptedType(t, resp, <-registration.responsesChan)
 
 	// Also try the interception of a request that is expected to result in
-	// an error being returned from lnd.
+	// an error being returned from ant.
 	expectedErr := "either `active_only` or `inactive_only` can be set"
 	invalidReq := &lnrpc.ListChannelsRequest{
 		ActiveOnly:   true,
@@ -445,7 +445,7 @@ func middlewareResponseManipulationTest(t *testing.T,
 	defer cancel()
 
 	// Create a client connection that we'll use to simulate user requests
-	// to lnd with.
+	// to ant with.
 	cleanup, client := macaroonClient(t, node, userMac)
 	defer cleanup()
 
@@ -481,7 +481,7 @@ func middlewareResponseManipulationTest(t *testing.T,
 		require.Len(t, resp.Channels, 2)
 	}
 
-	// Let's see if we can also replace an error message sent out by lnd
+	// Let's see if we can also replace an error message sent out by ant
 	// with a custom one.
 	betterError := fmt.Errorf("yo, this request is no good")
 	invalidReq := &lnrpc.ListChannelsRequest{
@@ -562,7 +562,7 @@ func middlewareRequestManipulationTest(t *testing.T, node *node.HarnessNode,
 	defer cancel()
 
 	// Create a client connection that we'll use to simulate user requests
-	// to lnd with.
+	// to ant with.
 	cleanup, client := macaroonClient(t, node, userMac)
 	defer cleanup()
 

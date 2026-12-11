@@ -1,0 +1,8 @@
+=== vet aether ===
+vet exit:0
+=== test aether ===
+ok  	github.com/novamailinc/ant/aether	0.103s
+=== test lnwallet ===
+ok  	github.com/novamailinc/ant/lnwallet	67.998s
+=== test funding ===
+ok  	github.com/novamailinc/ant/funding	22.485s

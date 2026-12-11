@@ -1,0 +1,12 @@
+# github.com/novamailinc/ant/lnrpc
+lnrpc/lightning_grpc.pb.go:486:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:581:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:658:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:708:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:758:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:789:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:857:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:997:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:1101:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:1178:38: undefined: Lightning_ServiceDesc
+lnrpc/lightning_grpc.pb.go:1178:38: too many errors

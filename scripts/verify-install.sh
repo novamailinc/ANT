@@ -1,7 +1,7 @@
 #!/bin/bash
 
 REPO=lightningnetwork
-PROJECT=lnd
+PROJECT=ant
 
 RELEASE_URL=https://github.com/$REPO/$PROJECT/releases
 API_URL=https://api.github.com/repos/$REPO/$PROJECT/releases
@@ -11,7 +11,7 @@ HEADER_JSON="Accept: application/json"
 HEADER_GH_JSON="Accept: application/vnd.github.v3+json"
 MIN_REQUIRED_SIGNATURES=5
 
-# All keys that can sign lnd releases. The key must be added as a file to the
+# All keys that can sign ant releases. The key must be added as a file to the
 # keys directory, for example: scripts/keys/<username>.asc
 # The username in the key file must match the username used for signing a
 # manifest (manifest-<username>-v0.xx.yy-beta.sig), otherwise the signature
@@ -31,7 +31,7 @@ KEYS+=("1583B601BB57CC7CD2DF8A87E08DEA9B12B66AF6 georgetsagk")
 KEYS+=("7530B54D5E45A68760E68926019A44857735FD20 gijswijs")
 KEYS+=("BCEE34B0F9CD832214CE53005EA98470361ACB4F boris")
 
-TEMP_DIR=$(mktemp -d /tmp/lnd-sig-verification-XXXXXX)
+TEMP_DIR=$(mktemp -d /tmp/ant-sig-verification-XXXXXX)
 
 function check_command() {
   echo -n "Checking if $1 is installed... "
@@ -259,13 +259,13 @@ function check_hash() {
   fi
 }
 
-# By default we're picking up lnd and lncli from the system $PATH.
-LND_BIN=$(which lnd)
-LNCLI_BIN=$(which lncli)
+# By default we're picking up ant and antcli from the system $PATH.
+LND_BIN=$(which ant)
+LNCLI_BIN=$(which antcli)
 
 if [[ $# -eq 0 ]]; then
   echo "ERROR: missing expected version!"
-  echo "Usage: verify-install.sh expected-version [path-to-lnd-binary-or-download-archive [path-to-lncli-binary]]"
+  echo "Usage: verify-install.sh expected-version [path-to-ant-binary-or-download-archive [path-to-antcli-binary]]"
   exit 1
 fi
 
@@ -281,9 +281,9 @@ check_command wget
 check_command jq
 check_command gpg
 
-# If exactly two parameters are specified, we expect the first one to be lnd and
-# the second one to be lncli. One parameter is either just a single binary or a
-# packaged release archive. No parameters means picking up lnd and lncli from
+# If exactly two parameters are specified, we expect the first one to be ant and
+# the second one to be antcli. One parameter is either just a single binary or a
+# packaged release archive. No parameters means picking up ant and antcli from
 # the system path.
 if [[ $# -eq 2 ]]; then
   LND_BIN=$(realpath $1)
@@ -308,9 +308,9 @@ elif [[ $# -eq 1 ]]; then
   PACKAGE_BIN=$(realpath $1)
 
 elif [[ $# -eq 0 ]]; then
-  # By default we're picking up lnd and lncli from the system $PATH.
-  LND_BIN=$(which lnd)
-  LNCLI_BIN=$(which lncli)
+  # By default we're picking up ant and antcli from the system $PATH.
+  LND_BIN=$(which ant)
+  LNCLI_BIN=$(which antcli)
 
   # Make sure both binaries can be found and are executable.
   check_command "$LND_BIN"
@@ -318,7 +318,7 @@ elif [[ $# -eq 0 ]]; then
 
 else
   echo "ERROR: invalid number of parameters!"
-  echo "Usage: verify-install.sh [lnd-binary lncli-binary]"
+  echo "Usage: verify-install.sh [ant-binary antcli-binary]"
   exit 1
 fi
 
@@ -339,9 +339,9 @@ if [[ "$PACKAGE_BIN" != "" ]]; then
   echo "SUCCESS! Verified $PACKAGE_BIN against $MANIFEST signed by $NUM_CHECKS developers."
 
 else
-  check_hash "$LND_BIN" "lnd"
-  check_hash "$LNCLI_BIN" "lncli"
+  check_hash "$LND_BIN" "ant"
+  check_hash "$LNCLI_BIN" "antcli"
 
   echo ""
-  echo "SUCCESS! Verified lnd and lncli against $MANIFEST signed by $NUM_CHECKS developers."
+  echo "SUCCESS! Verified ant and antcli against $MANIFEST signed by $NUM_CHECKS developers."
 fi

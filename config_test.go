@@ -122,7 +122,7 @@ func TestSupplyEnvValue(t *testing.T) {
 	}
 }
 
-// TestNormalizeRemoteSignerListenAddrs makes sure lnd preserves explicitly
+// TestNormalizeRemoteSignerListenAddrs makes sure ant preserves explicitly
 // configured dedicated inbound remote signer listener ports and applies the
 // dedicated default port when none is specified. We keep the default-port case
 // as a unit test because an itest would need to bind the real default port

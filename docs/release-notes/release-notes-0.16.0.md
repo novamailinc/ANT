@@ -483,7 +483,7 @@ in the lnwire package](https://github.com/novamailinc/ant/pull/7303)
 
 * Database related code was refactored to [allow external tools to use it more
   easily](https://github.com/novamailinc/ant/pull/5561), in preparation for
-  adding a data migration functionality to `antinit`.
+  adding a data migration functionality to `lndinit`.
 
 * [`golangci-lint` will now check new code using additional
   linters](https://github.com/novamailinc/ant/pull/7064) and was

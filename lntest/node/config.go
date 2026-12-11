@@ -92,7 +92,7 @@ type Option func(*BaseNodeConfig)
 // BackendConfig is an interface that abstracts away the specific chain backend
 // node implementation.
 type BackendConfig interface {
-	// GenArgs returns the arguments needed to be passed to LND at startup
+	// GenArgs returns the arguments needed to be passed to ANT at startup
 	// for using this node as a chain backend.
 	GenArgs() []string
 
@@ -101,7 +101,7 @@ type BackendConfig interface {
 
 	// WaitForMinerTip blocks until the chain backend has synced the
 	// prepared harness chain up to tip so initial block history does not
-	// overflow live event buffers when lnd nodes start.
+	// overflow live event buffers when ant nodes start.
 	WaitForMinerTip(tip chainhash.Hash) error
 
 	// DisconnectMiner is called to disconnect the miner.
@@ -159,7 +159,7 @@ type BaseNodeConfig struct {
 	// NodeID is a unique ID used to identify the node.
 	NodeID uint32
 
-	// LndBinary is the full path to the lnd binary that was specifically
+	// LndBinary is the full path to the ant binary that was specifically
 	// compiled with all required itest flags.
 	LndBinary string
 
@@ -171,7 +171,7 @@ type BaseNodeConfig struct {
 	// backupDBDir is the path where a database backup is stored, if any.
 	backupDBDir string
 
-	// postgresDBName is the name of the postgres database where lnd data
+	// postgresDBName is the name of the postgres database where ant data
 	// is stored in.
 	postgresDBName string
 }
@@ -208,7 +208,7 @@ func (cfg BaseNodeConfig) ChanBackupPath() string {
 }
 
 // GenerateListeningPorts generates the ports to listen on designated for the
-// current lightning network test.
+// current aether network test.
 func (cfg *BaseNodeConfig) GenerateListeningPorts() {
 	if cfg.P2PPort == 0 {
 		cfg.P2PPort = port.NextAvailablePort()
@@ -261,7 +261,7 @@ func (cfg *BaseNodeConfig) GenBaseDir() error {
 	return nil
 }
 
-// GenArgs generates a slice of command line arguments from the lightning node
+// GenArgs generates a slice of command line arguments from the aether node
 // config struct.
 func (cfg *BaseNodeConfig) GenArgs() []string {
 	var args []string
@@ -382,7 +382,7 @@ func (cfg *BaseNodeConfig) GenArgs() []string {
 	return args
 }
 
-// ExtraArgsEtcd returns extra args for configuring LND to use an external etcd
+// ExtraArgsEtcd returns extra args for configuring ANT to use an external etcd
 // database (for remote channel DB and wallet DB).
 func ExtraArgsEtcd(etcdCfg *etcd.Config, name string, cluster bool,
 	leaderSessionTTL int) []string {

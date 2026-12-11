@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	// DefaultConfigFilename is the default configuration file name lnd
+	// DefaultConfigFilename is the default configuration file name ant
 	// tries to load.
 	DefaultConfigFilename = "ant.conf"
 

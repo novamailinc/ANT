@@ -102,7 +102,7 @@ var (
 // assertProperBalance asserts than the total value of the unspent outputs
 // within the wallet are *exactly* amount. If unable to retrieve the current
 // balance, or the assertion fails, the test will halt with a fatal error.
-func assertProperBalance(t *testing.T, lw *lnwallet.LightningWallet,
+func assertProperBalance(t *testing.T, lw *lnwallet.AetherWallet,
 	numConfirms int32, amount float64) {
 
 	balance, err := lw.ConfirmedBalance(numConfirms, lnwallet.DefaultAccountName)
@@ -152,7 +152,7 @@ func mineAndAssertTxInBlock(t *testing.T, miner *rpctest.Harness,
 }
 
 // newPkScript generates a new public key script of the given address type.
-func newPkScript(t *testing.T, w *lnwallet.LightningWallet,
+func newPkScript(t *testing.T, w *lnwallet.AetherWallet,
 	addrType lnwallet.AddressType) []byte {
 
 	t.Helper()
@@ -168,7 +168,7 @@ func newPkScript(t *testing.T, w *lnwallet.LightningWallet,
 // sendCoins is a helper function that encompasses all the things needed for two
 // parties to send on-chain funds to each other.
 func sendCoins(t *testing.T, miner *rpctest.Harness,
-	sender, receiver *lnwallet.LightningWallet, output *wire.TxOut,
+	sender, receiver *lnwallet.AetherWallet, output *wire.TxOut,
 	feeRate chainfee.SatPerKWeight, mineBlock bool, minConf int32) *wire.MsgTx { //nolint:unparam
 
 	t.Helper()
@@ -195,7 +195,7 @@ func sendCoins(t *testing.T, miner *rpctest.Harness,
 
 // assertTxInWallet asserts that a transaction exists in the wallet with the
 // expected confirmation status.
-func assertTxInWallet(t *testing.T, w *lnwallet.LightningWallet,
+func assertTxInWallet(t *testing.T, w *lnwallet.AetherWallet,
 	txHash chainhash.Hash, confirmed bool) {
 
 	t.Helper()
@@ -228,7 +228,7 @@ func assertTxInWallet(t *testing.T, w *lnwallet.LightningWallet,
 	t.Fatalf("transaction %v not found", txHash)
 }
 
-func loadTestCredits(miner *rpctest.Harness, w *lnwallet.LightningWallet,
+func loadTestCredits(miner *rpctest.Harness, w *lnwallet.AetherWallet,
 	numOutputs int, btcPerOutput float64) error {
 
 	// For initial neutrino connection, wait a second.
@@ -315,13 +315,13 @@ func loadTestCredits(miner *rpctest.Harness, w *lnwallet.LightningWallet,
 	return waitForWalletSync(miner, w)
 }
 
-// createTestWallet creates a test LightningWallet will a total of 20BTC
+// createTestWallet creates a test AetherWallet will a total of 20BTC
 // available for funding channels.
 func createTestWallet(t *testing.T, tempTestDir string,
 	miningNode *rpctest.Harness, netParams *chaincfg.Params,
 	notifier chainntnfs.ChainNotifier, wc lnwallet.WalletController,
 	keyRing keychain.SecretKeyRing, signer input.Signer,
-	bio lnwallet.BlockChainIO) *lnwallet.LightningWallet {
+	bio lnwallet.BlockChainIO) *lnwallet.AetherWallet {
 
 	dbDir := filepath.Join(tempTestDir, "cdb")
 	fullDB := channeldb.OpenForTesting(t, dbDir)
@@ -338,7 +338,7 @@ func createTestWallet(t *testing.T, tempTestDir string,
 		CoinSelectionStrategy: wallet.CoinSelectionLargest,
 	}
 
-	wallet, err := lnwallet.NewLightningWallet(cfg)
+	wallet, err := lnwallet.NewAetherWallet(cfg)
 	require.NoError(t, err)
 
 	require.NoError(t, wallet.Startup())
@@ -354,7 +354,7 @@ func createTestWallet(t *testing.T, tempTestDir string,
 }
 
 func testGetRecoveryInfo(miner *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	// alice's wallet is in recovery mode
 	expectedRecoveryMode := true
@@ -399,7 +399,7 @@ func testGetRecoveryInfo(miner *rpctest.Harness,
 }
 
 func testDualFundingReservationWorkflow(miner *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	t.Skipf("dual funding isn't exposed on the p2p layer")
 
@@ -582,7 +582,7 @@ func testDualFundingReservationWorkflow(miner *rpctest.Harness,
 }
 
 func testFundingTransactionLockedOutputs(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	// Create a single channel asking for 16 BTC total.
 	fundingAmount, err := btcutil.NewAmount(8)
@@ -635,7 +635,7 @@ func testFundingTransactionLockedOutputs(miner *rpctest.Harness,
 }
 
 func testFundingCancellationNotEnoughFunds(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	feePerKw, err := alice.Cfg.FeeEstimator.EstimateFeePerKW(1)
 	require.NoError(t, err, "unable to query fee estimator")
@@ -696,7 +696,7 @@ func testFundingCancellationNotEnoughFunds(miner *rpctest.Harness,
 }
 
 func testCancelNonExistentReservation(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	feePerKw, err := alice.Cfg.FeeEstimator.EstimateFeePerKW(1)
 	require.NoError(t, err, "unable to query fee estimator")
@@ -723,7 +723,7 @@ func testCancelNonExistentReservation(miner *rpctest.Harness,
 }
 
 func testReservationInitiatorBalanceBelowDustCancel(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	// We'll attempt to create a new reservation with an extremely high
 	// commitment fee rate. This should push our balance into the negative
@@ -801,7 +801,7 @@ func assertContributionInitPopulated(t *testing.T, c *lnwallet.ChannelContributi
 }
 
 func testSingleFunderReservationWorkflow(miner *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T,
+	alice, bob *lnwallet.AetherWallet, t *testing.T,
 	commitType lnwallet.CommitmentType,
 	aliceChanFunder chanfunding.Assembler, fetchFundingTx func() *wire.MsgTx,
 	pendingChanID [32]byte, thawHeight uint32) {
@@ -1053,7 +1053,7 @@ func testSingleFunderReservationWorkflow(miner *rpctest.Harness,
 }
 
 func testListTransactionDetails(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	// Create 5 new outputs spendable by the wallet.
 	const numTxns = 5
@@ -1323,7 +1323,7 @@ func testListTransactionDetails(miner *rpctest.Harness,
 }
 
 func testListTransactionDetailsOffset(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	// Create 5 new outputs spendable by the wallet.
 	const numTxns = 5
@@ -1424,7 +1424,7 @@ func testListTransactionDetailsOffset(miner *rpctest.Harness,
 }
 
 func testTransactionSubscriptions(miner *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	txClient, err := alice.SubscribeTransactions()
 	require.NoError(t, err)
@@ -1609,7 +1609,7 @@ func scriptFromKey(pubkey *btcec.PublicKey) ([]byte, error) {
 
 // mineAndAssert mines a block, ensures the passed tx is part of that block,
 // and waits for the wallet to sync to the new chain tip.
-func mineAndAssert(r *rpctest.Harness, w *lnwallet.LightningWallet,
+func mineAndAssert(r *rpctest.Harness, w *lnwallet.AetherWallet,
 	tx *wire.MsgTx) error {
 
 	txid := tx.TxHash()
@@ -1738,7 +1738,7 @@ func txFromOutput(tx *wire.MsgTx, signer input.Signer, fromPubKey,
 // newTx sends coins from Alice's wallet, mines this transaction, and creates a
 // new, unconfirmed tx that spends this output to pubKey.
 func newTx(t *testing.T, r *rpctest.Harness, pubKey *btcec.PublicKey,
-	alice *lnwallet.LightningWallet, rbf bool) *wire.MsgTx {
+	alice *lnwallet.AetherWallet, rbf bool) *wire.MsgTx {
 
 	t.Helper()
 
@@ -1774,7 +1774,7 @@ func newTx(t *testing.T, r *rpctest.Harness, pubKey *btcec.PublicKey,
 // testGetTransactionDetails checks that GetTransactionDetails returns the
 // correct amount after a transaction has been sent from alice to bob.
 func testGetTransactionDetails(r *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	const txFee = int64(14500)
 
@@ -1799,7 +1799,7 @@ func testGetTransactionDetails(r *rpctest.Harness,
 // error types in case the transaction being published conflicts with the
 // current mempool or chain.
 func testPublishTransaction(r *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	// Generate a pubkey, and pay-to-addr script.
 	keyDesc, err := alice.DeriveNextKey(keychain.KeyFamilyMultiSig)
@@ -2002,7 +2002,7 @@ func testPublishTransaction(r *rpctest.Harness,
 }
 
 func testSignOutputUsingTweaks(r *rpctest.Harness,
-	alice, _ *lnwallet.LightningWallet, t *testing.T) {
+	alice, _ *lnwallet.AetherWallet, t *testing.T) {
 
 	// We'd like to test the ability of the wallet's Signer implementation
 	// to be able to sign with a private key derived from tweaking the
@@ -2149,8 +2149,8 @@ func testSignOutputUsingTweaks(r *rpctest.Harness,
 	}
 }
 
-func testReorgWalletBalance(r *rpctest.Harness, w *lnwallet.LightningWallet,
-	_ *lnwallet.LightningWallet, t *testing.T) {
+func testReorgWalletBalance(r *rpctest.Harness, w *lnwallet.AetherWallet,
+	_ *lnwallet.AetherWallet, t *testing.T) {
 
 	// We first mine a few blocks to ensure any transactions still in the
 	// mempool confirm, and then get the original balance, before a
@@ -2286,7 +2286,7 @@ func testReorgWalletBalance(r *rpctest.Harness, w *lnwallet.LightningWallet,
 // change output created by the wallet, the wallet receives its confirmation
 // once included in the chain.
 func testChangeOutputSpendConfirmation(r *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	// In order to test that we see the confirmation of a transaction that
 	// spends an output created by SendOutputs, we'll start by emptying
@@ -2364,7 +2364,7 @@ func testChangeOutputSpendConfirmation(r *rpctest.Harness,
 
 // testSpendUnconfirmed ensures that when can spend unconfirmed outputs.
 func testSpendUnconfirmed(miner *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	bobPkScript := newPkScript(t, bob, lnwallet.WitnessPubKey)
 	alicePkScript := newPkScript(t, alice, lnwallet.WitnessPubKey)
@@ -2459,7 +2459,7 @@ func testSpendUnconfirmed(miner *rpctest.Harness,
 // it isn't used, and also that once the address becomes used, then it's
 // properly rotated.
 func testLastUnusedAddr(miner *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	_, err := miner.Client.Generate(1)
 	require.NoError(t, err, "unable to generate block")
@@ -2536,8 +2536,8 @@ func testLastUnusedAddr(miner *rpctest.Harness,
 // a subsequent call.
 // All test cases are doubled-up: one for testing unconfirmed inputs,
 // one for testing only confirmed inputs.
-func testCreateSimpleTx(r *rpctest.Harness, w *lnwallet.LightningWallet,
-	_ *lnwallet.LightningWallet, t *testing.T) {
+func testCreateSimpleTx(r *rpctest.Harness, w *lnwallet.AetherWallet,
+	_ *lnwallet.AetherWallet, t *testing.T) {
 
 	// Send some money from the miner to the wallet
 	err := loadTestCredits(r, w, 20, 4)
@@ -2795,8 +2795,8 @@ func testCreateSimpleTx(r *rpctest.Harness, w *lnwallet.LightningWallet,
 // testSignOutputCreateAccount tests that we're able to properly sign for an
 // output if the target account hasn't yet been created on disk. In this case,
 // we'll create the account, then sign.
-func testSignOutputCreateAccount(r *rpctest.Harness, w *lnwallet.LightningWallet,
-	_ *lnwallet.LightningWallet, t *testing.T) {
+func testSignOutputCreateAccount(r *rpctest.Harness, w *lnwallet.AetherWallet,
+	_ *lnwallet.AetherWallet, t *testing.T) {
 
 	// First, we'll create a sign desc that references a non-default key
 	// family. Under the hood, key families are actually accounts, so this
@@ -2836,7 +2836,7 @@ func testSignOutputCreateAccount(r *rpctest.Harness, w *lnwallet.LightningWallet
 
 type walletTestCase struct {
 	name string
-	test func(miner *rpctest.Harness, alice, bob *lnwallet.LightningWallet,
+	test func(miner *rpctest.Harness, alice, bob *lnwallet.AetherWallet,
 		test *testing.T)
 }
 
@@ -2867,7 +2867,7 @@ var walletTests = []walletTestCase{
 	{
 		name: "single funding workflow",
 		test: func(miner *rpctest.Harness, alice,
-			bob *lnwallet.LightningWallet, t *testing.T) {
+			bob *lnwallet.AetherWallet, t *testing.T) {
 
 			testSingleFunderReservationWorkflow(
 				miner, alice, bob, t,
@@ -2879,7 +2879,7 @@ var walletTests = []walletTestCase{
 	{
 		name: "single funding workflow tweakless",
 		test: func(miner *rpctest.Harness, alice,
-			bob *lnwallet.LightningWallet, t *testing.T) {
+			bob *lnwallet.AetherWallet, t *testing.T) {
 
 			testSingleFunderReservationWorkflow(
 				miner, alice, bob, t,
@@ -2891,7 +2891,7 @@ var walletTests = []walletTestCase{
 	{
 		name: "single funding workflow musig2",
 		test: func(miner *rpctest.Harness, alice,
-			bob *lnwallet.LightningWallet, t *testing.T) {
+			bob *lnwallet.AetherWallet, t *testing.T) {
 
 			testSingleFunderReservationWorkflow(
 				miner, alice, bob, t,
@@ -2963,7 +2963,7 @@ var walletTests = []walletTestCase{
 	},
 }
 
-func clearWalletStates(a, b *lnwallet.LightningWallet) error {
+func clearWalletStates(a, b *lnwallet.AetherWallet) error {
 	a.ResetReservations()
 	b.ResetReservations()
 
@@ -3011,7 +3011,7 @@ func waitForMempoolTx(r *rpctest.Harness, txid *chainhash.Hash) error {
 // transaction notifications for its current chain tip. The chain backend can
 // report that it is synced before btcwallet handles the corresponding
 // FilteredBlockConnected notification and updates its UTXO set.
-func waitForWalletBalance(w *lnwallet.LightningWallet,
+func waitForWalletBalance(w *lnwallet.AetherWallet,
 	expected btcutil.Amount) error {
 
 	ticker := time.NewTicker(100 * time.Millisecond)
@@ -3046,7 +3046,7 @@ func waitForWalletBalance(w *lnwallet.LightningWallet,
 // waitForWalletSync waits for both the wallet's chain source and its internal
 // state to catch up to the mining harness. During a reorg, matching heights do
 // not imply matching tips, so the height and hash must be checked together.
-func waitForWalletSync(r *rpctest.Harness, w *lnwallet.LightningWallet) error {
+func waitForWalletSync(r *rpctest.Harness, w *lnwallet.AetherWallet) error {
 	const (
 		chainTipErr = "wallet chain tip sync timeout: " +
 			"miner height=%d hash=%v, " +
@@ -3118,7 +3118,7 @@ func waitForWalletSync(r *rpctest.Harness, w *lnwallet.LightningWallet) error {
 // carry out a funding flow backed by a channel point that has been crafted
 // outside the wallet.
 func testSingleFunderExternalFundingTx(miner *rpctest.Harness,
-	alice, bob *lnwallet.LightningWallet, t *testing.T) {
+	alice, bob *lnwallet.AetherWallet, t *testing.T) {
 
 	// Define a filter function without any restrictions.
 	allowUtxo := func(lnwallet.Utxo) bool {
@@ -3238,7 +3238,7 @@ func testSingleFunderExternalFundingTx(miner *rpctest.Harness,
 	)
 }
 
-// TestLightningWallet tests all registered interfaces with a unified set of
+// TestAetherWallet tests all registered interfaces with a unified set of
 // tests which exercise each of the required methods found within the
 // WalletController interface.
 //
@@ -3251,7 +3251,7 @@ func testSingleFunderExternalFundingTx(miner *rpctest.Harness,
 // below needs to be added which properly initializes the interface.
 //
 // TODO(roasbeef): purge bobNode in favor of dual lnwallet's
-func TestLightningWallet(t *testing.T, targetBackEnd string) {
+func TestAetherWallet(t *testing.T, targetBackEnd string) {
 	t.Parallel()
 
 	// The dependency loggers are process-wide. Limit capture to the single

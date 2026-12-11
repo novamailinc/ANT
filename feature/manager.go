@@ -9,7 +9,7 @@ import (
 
 var (
 	// ErrUnknownSet is returned if a proposed feature vector contains a
-	// set that is unknown to LND.
+	// set that is unknown to ANT.
 	ErrUnknownSet = errors.New("unknown feature bit set")
 
 	// ErrFeatureConfigured is returned if an attempt is made to unset a
@@ -94,8 +94,8 @@ type Manager struct {
 	fsets map[Set]*lnwire.RawFeatureVector
 
 	// configFeatures is a set of custom features that were "hard set" in
-	// lnd's config that cannot be updated at runtime (as is the case with
-	// our "standard" features that are defined in LND).
+	// ant's config that cannot be updated at runtime (as is the case with
+	// our "standard" features that are defined in ANT).
 	configFeatures map[Set]*lnwire.FeatureVector
 }
 

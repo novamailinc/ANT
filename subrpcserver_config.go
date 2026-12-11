@@ -42,7 +42,7 @@ import (
 // subRPCServerConfigs is special sub-config in the main configuration that
 // houses the configuration for the optional sub-servers. These sub-RPC servers
 // are meant to house experimental new features that may eventually make it
-// into the main RPC server that lnd exposes. Special methods are present on
+// into the main RPC server that ant exposes. Special methods are present on
 // this struct to allow the main RPC server to create and manipulate the
 // sub-RPC servers in a generalized manner.
 type subRPCServerConfigs struct {
@@ -94,12 +94,12 @@ type subRPCServerConfigs struct {
 
 	// WatchtowerClientRPC is a sub-RPC server that exposes functionality
 	// that allows clients to interact with the active watchtower client
-	// instance within lnd in order to add, remove, list registered client
+	// instance within ant in order to add, remove, list registered client
 	// towers, etc.
 	WatchtowerClientRPC *wtclientrpc.Config `group:"wtclientrpc" namespace:"wtclientrpc"`
 
 	// DevRPC is a sub-RPC server that exposes functionality that allows
-	// developers manipulate LND state that is normally not possible.
+	// developers manipulate ANT state that is normally not possible.
 	// Should only be used for development purposes.
 	DevRPC *devrpc.Config `group:"devrpc" namespace:"devrpc"`
 }

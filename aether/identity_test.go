@@ -15,7 +15,7 @@ func TestValidatePeerAcceptsOnlyAETHER(t *testing.T) {
 	if !ValidatePeer("ANT_REGTEST_1") {
 		t.Fatal("ValidatePeer must accept ANT_REGTEST_1")
 	}
-	for _, bad := range []string{"", "LND", "Lightning", "Lightning Network", "mainnet", "ANT_MAINNET_1", "ant_regtest_1"} {
+	for _, bad := range []string{"", "ANT", "AETHER", "AETHER NETWORK", "mainnet", "ANT_MAINNET_1", "ant_regtest_1"} {
 		if ValidatePeer(bad) {
 			t.Fatalf("ValidatePeer must refuse %q", bad)
 		}
@@ -33,13 +33,13 @@ func TestValidateMagic(t *testing.T) {
 
 func TestPortsAreDistinctFromLND(t *testing.T) {
 	if DefaultPeerPort == 9735 {
-		t.Fatal("DefaultPeerPort must not be the LND peer port 9735")
+		t.Fatal("DefaultPeerPort must not be the ANT peer port 9735")
 	}
 	if DefaultRPCPort == 10009 {
-		t.Fatal("DefaultRPCPort must not be the LND RPC port 10009")
+		t.Fatal("DefaultRPCPort must not be the ANT RPC port 10009")
 	}
 	if DefaultRESTPort == 8080 {
-		t.Fatal("DefaultRESTPort must not be the LND REST port 8080")
+		t.Fatal("DefaultRESTPort must not be the ANT REST port 8080")
 	}
 	if DefaultPeerPort != 19735 || DefaultRPCPort != 11009 || DefaultRESTPort != 18080 {
 		t.Fatalf("ports are %d %d %d, want 19735 11009 18080", DefaultPeerPort, DefaultRPCPort, DefaultRESTPort)
@@ -48,7 +48,7 @@ func TestPortsAreDistinctFromLND(t *testing.T) {
 		t.Fatal("IsAETHERPort must accept all three AETHER ports")
 	}
 	if IsAETHERPort(9735) || IsAETHERPort(10009) || IsAETHERPort(8080) {
-		t.Fatal("IsAETHERPort must refuse LND ports")
+		t.Fatal("IsAETHERPort must refuse ANT ports")
 	}
 }
 

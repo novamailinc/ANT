@@ -18,16 +18,16 @@ import (
 type nodeManager struct {
 	sync.Mutex
 
-	// chainBackend houses the information necessary to use a node as LND
+	// chainBackend houses the information necessary to use a node as ANT
 	// chain backend, such as rpc configuration, P2P information etc.
 	chainBackend node.BackendConfig
 
 	// currentTestCase holds the name for the currently run test case.
 	currentTestCase string
 
-	// lndBinary is the full path to the lnd binary that was specifically
+	// antBinary is the full path to the ant binary that was specifically
 	// compiled with all required itest flags.
-	lndBinary string
+	antBinary string
 
 	// dbBackend sets the database backend to use.
 	dbBackend node.DatabaseBackend
@@ -53,11 +53,11 @@ type nodeManager struct {
 }
 
 // newNodeManager creates a new node manager instance.
-func newNodeManager(lndBinary string, dbBackend node.DatabaseBackend,
+func newNodeManager(antBinary string, dbBackend node.DatabaseBackend,
 	nativeSQL bool) *nodeManager {
 
 	return &nodeManager{
-		lndBinary:   lndBinary,
+		antBinary:   antBinary,
 		dbBackend:   dbBackend,
 		nativeSQL:   nativeSQL,
 		activeNodes: make(map[uint32]*node.HarnessNode),
@@ -88,7 +88,7 @@ func (nm *nodeManager) newNode(t *testing.T, name string, extraArgs []string,
 		NativeSQL:         nm.nativeSQL,
 		NativeSQLWallet:   nm.nativeSQLWallet,
 		NodeID:            nm.nextNodeID(),
-		LndBinary:         nm.lndBinary,
+		LndBinary:         nm.antBinary,
 		NetParams:         miner.HarnessNetParams,
 		SkipUnlock:        noAuth,
 	}
@@ -114,7 +114,7 @@ func (nm *nodeManager) registerNode(node *node.HarnessNode) {
 	nm.Unlock()
 }
 
-// ShutdownNode stops an active lnd process and returns when the process has
+// ShutdownNode stops an active ant process and returns when the process has
 // exited and any temporary directories have been cleaned up.
 func (nm *nodeManager) shutdownNode(node *node.HarnessNode) error {
 	// Remove the node from the active nodes map even if the shutdown
@@ -128,7 +128,7 @@ func (nm *nodeManager) shutdownNode(node *node.HarnessNode) error {
 	return nil
 }
 
-// restartNode attempts to restart a lightning node by shutting it down
+// restartNode attempts to restart a aether node by shutting it down
 // cleanly, then restarting the process. This function is fully blocking. Upon
 // restart, the RPC connection to the node will be re-attempted, continuing iff
 // the connection attempt is successful. If the callback parameter is non-nil,

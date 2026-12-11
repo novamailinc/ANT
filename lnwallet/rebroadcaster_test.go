@@ -60,7 +60,7 @@ func (m *mockRebroadcaster) MarkAsConfirmed(txid chainhash.Hash) {
 	m.confSignal <- struct{}{}
 }
 
-func assertBroadcasterBypass(t *testing.T, wallet *LightningWallet,
+func assertBroadcasterBypass(t *testing.T, wallet *AetherWallet,
 	rebroadcaster *mockRebroadcaster,
 	walletController *mockWalletController) {
 
@@ -83,7 +83,7 @@ func assertBroadcasterBypass(t *testing.T, wallet *LightningWallet,
 	}
 }
 
-func assertBroadcasterSend(t *testing.T, wallet *LightningWallet,
+func assertBroadcasterSend(t *testing.T, wallet *AetherWallet,
 	rebroadcaster *mockRebroadcaster,
 	walletController *mockWalletController) {
 
@@ -137,7 +137,7 @@ func TestWalletRebroadcaster(t *testing.T) {
 		testCfg := *cfg
 		testCfg.Rebroadcaster = nil
 
-		wallet, err := NewLightningWallet(testCfg)
+		wallet, err := NewAetherWallet(testCfg)
 		require.NoError(t, err)
 		require.NoError(t, wallet.Startup())
 
@@ -154,7 +154,7 @@ func TestWalletRebroadcaster(t *testing.T) {
 		// hasn't started yet, we should see the same behavior.
 		testCfg.Rebroadcaster = newMockRebroadcaster(true)
 
-		wallet, err = NewLightningWallet(testCfg)
+		wallet, err = NewAetherWallet(testCfg)
 		require.NoError(t, err)
 		require.NoError(t, wallet.Startup())
 
@@ -167,7 +167,7 @@ func TestWalletRebroadcaster(t *testing.T) {
 	})
 
 	t.Run("rebroadcast normal", func(t *testing.T) {
-		wallet, err := NewLightningWallet(*cfg)
+		wallet, err := NewAetherWallet(*cfg)
 		require.NoError(t, err)
 		require.NoError(t, wallet.Startup())
 

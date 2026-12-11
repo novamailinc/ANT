@@ -184,7 +184,7 @@ func IsPrivate(addr net.Addr) bool {
 }
 
 // ParseAddressString converts an address in string format to a net.Addr that is
-// compatible with lnd. UDP is not supported because lnd needs reliable
+// compatible with ant. UDP is not supported because ant needs reliable
 // connections. We accept a custom function to resolve any TCP addresses so
 // that caller is able control exactly how resolution is performed.
 func ParseAddressString(strAddress string, defaultPort string,
@@ -205,7 +205,7 @@ func ParseAddressString(strAddress string, defaultPort string,
 	}
 
 	// Only TCP and Unix socket addresses are valid. We can't use IP or
-	// UDP only connections for anything we do in lnd.
+	// UDP only connections for anything we do in ant.
 	switch parsedNetwork {
 	case "unix", "unixpacket":
 		return net.ResolveUnixAddr(parsedNetwork, parsedAddr)
@@ -298,7 +298,7 @@ func ParseLNAddressString(strAddress string, defaultPort string,
 	// Finally, parse the address string using our generic address parser.
 	addr, err := ParseAddressString(parsedAddr, defaultPort, tcpResolver)
 	if err != nil {
-		return nil, fmt.Errorf("invalid lightning address address: %w",
+		return nil, fmt.Errorf("invalid aether address address: %w",
 			err)
 	}
 
@@ -317,7 +317,7 @@ func ParseLNAddressPubkey(strAddress string) (*btcec.PublicKey, string, error) {
 
 	// The string is malformed if there are not exactly two parts.
 	if len(parts) != 2 {
-		return nil, "", fmt.Errorf("invalid lightning address %s: "+
+		return nil, "", fmt.Errorf("invalid aether address %s: "+
 			"must be of the form <pubkey-hex>@<addr>", strAddress)
 	}
 
@@ -328,13 +328,13 @@ func ParseLNAddressPubkey(strAddress string) (*btcec.PublicKey, string, error) {
 	// Decode the hex pubkey to get the raw compressed pubkey bytes.
 	pubKeyBytes, err := hex.DecodeString(parsedPubKey)
 	if err != nil {
-		return nil, "", fmt.Errorf("invalid lightning address "+
+		return nil, "", fmt.Errorf("invalid aether address "+
 			"pubkey: %w", err)
 	}
 
 	// The compressed pubkey should have a length of exactly 33 bytes.
 	if len(pubKeyBytes) != 33 {
-		return nil, "", fmt.Errorf("invalid lightning address pubkey: "+
+		return nil, "", fmt.Errorf("invalid aether address pubkey: "+
 			"length must be 33 bytes, found %d", len(pubKeyBytes))
 	}
 
@@ -342,7 +342,7 @@ func ParseLNAddressPubkey(strAddress string) (*btcec.PublicKey, string, error) {
 	// key on the secp256k1 curve.
 	pubKey, err := btcec.ParsePubKey(pubKeyBytes)
 	if err != nil {
-		return nil, "", fmt.Errorf("invalid lightning address "+
+		return nil, "", fmt.Errorf("invalid aether address "+
 			"pubkey: %w", err)
 	}
 

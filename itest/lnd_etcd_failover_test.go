@@ -31,7 +31,7 @@ func assertLeader(ht *lntest.HarnessTest, observer cluster.LeaderElector,
 		"Leader should be '%v', got: '%v'", expected, leader)
 }
 
-// testEtcdFailover tests that in a cluster setup where two LND nodes form a
+// testEtcdFailover tests that in a cluster setup where two ANT nodes form a
 // single cluster (sharing the same identity) one can hand over the leader role
 // to the other (failing over after graceful shutdown or forceful abort).
 func testEtcdFailover(ht *lntest.HarnessTest) {

@@ -73,7 +73,7 @@ jobs:
           final_exit_code=0
           advisory_findings=0
 
-          for binary in lnd lncli; do
+          for binary in ant antcli; do
             output="govulncheck-${binary}.txt"
             "${gopath}/bin/govulncheck" \
               -mode=binary \

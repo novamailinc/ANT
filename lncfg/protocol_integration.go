@@ -9,7 +9,7 @@ import (
 
 // ProtocolOptions is a struct that we use to be able to test backwards
 // compatibility of protocol additions, while defaulting to the latest within
-// lnd, or to enable experimental protocol changes.
+// ant, or to enable experimental protocol changes.
 //
 // TODO(yy): delete this build flag to unify with `lncfg/protocol.go`.
 //
@@ -27,15 +27,15 @@ type ProtocolOptions struct {
 	// WumboChans should be set if we want to enable support for wumbo
 	// (channels larger than 0.16 BTC) channels, which is the opposite of
 	// mini.
-	WumboChans bool `long:"wumbo-channels" description:"if set, then lnd will create and accept requests for channels larger chan 0.16 BTC"`
+	WumboChans bool `long:"wumbo-channels" description:"if set, then ant will create and accept requests for channels larger chan 0.16 BTC"`
 
 	// TaprootChans should be set if we want to enable support for the
 	// experimental simple taproot chans commitment type.
-	TaprootChans bool `long:"simple-taproot-chans" description:"if set, then lnd will create and accept requests for channels using the simple taproot commitment type"`
+	TaprootChans bool `long:"simple-taproot-chans" description:"if set, then ant will create and accept requests for channels using the simple taproot commitment type"`
 
 	// TaprootOverlayChans should be set if we want to enable support for
 	// the experimental taproot overlay chan type.
-	TaprootOverlayChans bool `long:"simple-taproot-overlay-chans" description:"if set, then lnd will create and accept requests for channels using the taproot overlay commitment type"`
+	TaprootOverlayChans bool `long:"simple-taproot-overlay-chans" description:"if set, then ant will create and accept requests for channels using the taproot overlay commitment type"`
 
 	// Anchors is retained as a no-op for integration test compatibility.
 	Anchors bool `long:"anchors" description:"deprecated; anchor commitment support is always enabled"`
@@ -45,7 +45,7 @@ type ProtocolOptions struct {
 
 	// RbfCoopClose should be set if we want to signal that we support for
 	// the new experimental RBF coop close feature.
-	RbfCoopClose bool `long:"rbf-coop-close" description:"if set, then lnd will signal that it supports the new RBF based coop close protocol"`
+	RbfCoopClose bool `long:"rbf-coop-close" description:"if set, then ant will signal that it supports the new RBF based coop close protocol"`
 
 	// ScriptEnforcedLease enables script enforced commitments for channel
 	// leases.
@@ -163,7 +163,7 @@ type ProtocolOptions struct {
 	CustomInvoice []uint16 `long:"custom-invoice" description:"custom feature bits to advertise in the node's invoices"`
 }
 
-// Wumbo returns true if lnd should permit the creation and acceptance of wumbo
+// Wumbo returns true if ant should permit the creation and acceptance of wumbo
 // channels.
 func (l *ProtocolOptions) Wumbo() bool {
 	return l.WumboChans

@@ -21,7 +21,7 @@ func UnmarshalMuSig2Version(rpcVersion MuSig2Version) (input.MuSig2Version,
 	default:
 		return 0, fmt.Errorf("unknown MuSig2 version <%v>, make sure "+
 			"your client software is up to date, the version "+
-			"field is mandatory for this release of lnd",
+			"field is mandatory for this release of ant",
 			rpcVersion.String())
 	}
 }

@@ -531,7 +531,7 @@ func testRejectHTLC(ht *lntest.HarnessTest) {
 
 	// Alice attempts to pay Bobs invoice. This payment should be rejected
 	// since we are using Carol as an intermediary hop, Carol is running
-	// lnd with --rejecthtlc.
+	// ant with --rejecthtlc.
 	paymentReq := &routerrpc.SendPaymentRequest{
 		PaymentRequest: resp.PaymentRequest,
 		FeeLimitMsat:   noFeeLimitMsat,
@@ -956,7 +956,7 @@ func testListAddresses(ht *lntest.HarnessTest) {
 
 	ht.MineBlocksAndAssertNumTxes(1, 3)
 
-	// Get all the accounts except LND's custom accounts.
+	// Get all the accounts except ANT's custom accounts.
 	addressLists := alice.RPC.ListAddresses(
 		&walletrpc.ListAddressesRequest{},
 	)
@@ -993,7 +993,7 @@ func testListAddresses(ht *lntest.HarnessTest) {
 	require.Equal(ht, len(generatedAddr), foundAddresses)
 	foundAddresses = 0
 
-	// Get all the accounts (including LND's custom accounts).
+	// Get all the accounts (including ANT's custom accounts).
 	addressLists = alice.RPC.ListAddresses(
 		&walletrpc.ListAddressesRequest{
 			ShowCustomAccounts: true,
@@ -1010,7 +1010,7 @@ func testListAddresses(ht *lntest.HarnessTest) {
 		for _, address := range addresses {
 			// Check if the KeyFamily in derivation path is 123.
 			if uint32(keyLoc.KeyFamily) == derivationPath[2] {
-				// For LND's custom accounts, the address
+				// For ANT's custom accounts, the address
 				// represents the public key.
 				pubkey := address.Address
 				require.Equal(ht, pubkeyString, pubkey)
@@ -1060,7 +1060,7 @@ func testSignVerifyMessageWithAddr(ht *lntest.HarnessTest) {
 	alice := ht.NewNode("Alice,", nil)
 	bob := ht.NewNode("Bob,", nil)
 
-	// Test an lnd wallet created P2WKH address.
+	// Test an ant wallet created P2WKH address.
 	respAddr := alice.RPC.NewAddress(&lnrpc.NewAddressRequest{
 		Type: lnrpc.AddressType_WITNESS_PUBKEY_HASH,
 	})
@@ -1084,7 +1084,7 @@ func testSignVerifyMessageWithAddr(ht *lntest.HarnessTest) {
 
 	require.True(ht, respValid.Valid, "alice's signature didn't validate")
 
-	// Test an lnd wallet created NP2WKH address.
+	// Test an ant wallet created NP2WKH address.
 	respAddr = alice.RPC.NewAddress(&lnrpc.NewAddressRequest{
 		Type: lnrpc.AddressType_NESTED_PUBKEY_HASH,
 	})
@@ -1106,7 +1106,7 @@ func testSignVerifyMessageWithAddr(ht *lntest.HarnessTest) {
 
 	require.True(ht, respValid.Valid, "alice's signature didn't validate")
 
-	// Test an lnd wallet created P2TR address.
+	// Test an ant wallet created P2TR address.
 	respAddr = alice.RPC.NewAddress(&lnrpc.NewAddressRequest{
 		Type: lnrpc.AddressType_TAPROOT_PUBKEY,
 	})
@@ -1129,7 +1129,7 @@ func testSignVerifyMessageWithAddr(ht *lntest.HarnessTest) {
 	require.True(ht, respValid.Valid, "alice's signature didn't validate")
 
 	// Test verifying a signature with an external P2PKH address.
-	// P2PKH address type is not supported by the lnd wallet therefore
+	// P2PKH address type is not supported by the ant wallet therefore
 	// using an external source (bitcoin-core) for address and
 	// signature creation.
 	externalMsg := []byte("external msg")

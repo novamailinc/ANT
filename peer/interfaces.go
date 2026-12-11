@@ -24,9 +24,9 @@ type messageSwitch interface {
 	RemoveLink(cid lnwire.ChannelID)
 
 	// CreateAndAddLink creates an abstract link in the messageSwitch given
-	// a ChannelLinkConfig and raw LightningChannel pointer.
+	// a ChannelLinkConfig and raw AetherChannel pointer.
 	CreateAndAddLink(cfg htlcswitch.ChannelLinkConfig,
-		lnChan *lnwallet.LightningChannel) error
+		lnChan *lnwallet.AetherChannel) error
 
 	// GetLinksByInterface retrieves abstract links (represented by the
 	// ChannelUpdateHandler interface) based on the provided public key.

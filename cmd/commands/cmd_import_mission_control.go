@@ -141,7 +141,7 @@ var loadMissionControlCommand = cli.Command{
 	},
 }
 
-// loadMissionControl loads mission control data into an LND instance.
+// loadMissionControl loads mission control data into an ANT instance.
 func loadMissionControl(ctx *cli.Context) error {
 	rpcCtx := context.Background()
 

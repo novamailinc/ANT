@@ -822,10 +822,10 @@ func runChanRestoreScenarioForceClose(ht *lntest.HarnessTest, zeroConf bool) {
 	ht.SuspendNode(dave)
 
 	// Read Dave's channel.backup file again to make sure it was updated
-	// upon Dave's shutdown. In case LND state is lost and DLP protocol
+	// upon Dave's shutdown. In case ANT state is lost and DLP protocol
 	// fails, the channel.backup file and the commit tx in it are the
 	// measure of last resort to recover funds from the channel. The file
-	// is updated upon LND server shutdown to update the commit tx just in
+	// is updated upon ANT server shutdown to update the commit tx just in
 	// case it is used this way. If an outdated commit tx is broadcasted,
 	// the funds may be lost in a justice transaction. The file is encrypted
 	// and we can't decrypt it here, so we just check that the content of

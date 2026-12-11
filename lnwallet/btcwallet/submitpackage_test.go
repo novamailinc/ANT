@@ -8,7 +8,7 @@ import (
 )
 
 // TestSatPerVByteToBTCPerKvB checks the sat/vByte -> BTC/kvB conversion used to
-// map an lnd fee-rate ceiling onto bitcoind's submitpackage maxfeerate
+// map an ant fee-rate ceiling onto bitcoind's submitpackage maxfeerate
 // argument. A regression here would silently relax or tighten the user's fee
 // ceiling, so the known reference points are pinned.
 func TestSatPerVByteToBTCPerKvB(t *testing.T) {

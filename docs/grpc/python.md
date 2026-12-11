@@ -23,10 +23,10 @@ file in Python before you can use it to communicate with ant.
     ```
 
 4. Copy the ant aether.proto file (you'll find this at
-  [lnrpc/aether.proto](https://github.com/novamailinc/ant/blob/master/lnrpc/aether.proto))
+  [lnrpc/lightning.proto](https://github.com/novamailinc/ant/blob/master/lnrpc/lightning.proto))
   or just download it
     ```shell
-    ant $  curl -o aether.proto -s https://raw.githubusercontent.com/aethernetwork/ant/master/lnrpc/aether.proto
+    ant $  curl -o aether.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/lightning.proto
     ```
 5. Compile the proto file
     ```shell
@@ -47,7 +47,7 @@ extra steps (after completing all 6 step described above) to get the
 `router_pb2.py`, `router_pb2_grpc.py` and `router_pb2.pyi`:
 
 ```shell
-ant $  curl -o router.proto -s https://raw.githubusercontent.com/aethernetwork/ant/master/lnrpc/routerrpc/router.proto
+ant $  curl -o router.proto -s https://raw.githubusercontent.com/novamailinc/ant/master/lnrpc/routerrpc/router.proto
 ant $  python -m grpc_tools.protoc --proto_path=.  --python_out=. --grpc_python_out=. router.proto
 ```
 

@@ -83,7 +83,7 @@ count limit, not an amount limit.
 by a small amount cap, so no change was needed there.
 
 4 Test proof
-The tests are in aether/limits_test.go, 6 tests.
+The tests are in aether/limits_test.go, 7 tests.
 1 TestAETHERChannelMaximumIs100BTC proves the AETHER maximum is
 10000000000 sats and is above the old wumbo maximum of
 1000000000 sats and above the old non wumbo maximum of
@@ -101,9 +101,15 @@ fits inside a 20 BTC channel after reserve, and is above the old
 6 TestAETHERConfirmationScalingCoversLargeChannels proves a 50 BTC
 channel scales to 3 confirmations with the new 100 BTC scale, and
 a 100 BTC channel scales to the maximum of 6 confirmations.
+7 TestAETHERChannelAboveNewCapIsRefused proves a 101 BTC channel
+exceeds both the AETHER maximum and the wumbo maximum, so a
+channel above the new cap is refused at the cap. A live regtest
+attempt to open a 101 BTC channel was not run, so the refusal is
+proven at the constant level, not by a live regtest attempt. That
+live over cap test is recorded as incomplete below.
 
 Run: go test ./aether/
-Result: recorded in logs/ant_limits_test.log. All 6 tests must pass
+Result: recorded in logs/ant_limits_test.log. All 7 tests must pass
 for this report to be true. If any test fails, the limit change is
 not proven.
 

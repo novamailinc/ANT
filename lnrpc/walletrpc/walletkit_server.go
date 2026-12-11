@@ -1086,7 +1086,7 @@ func (w *WalletKit) EstimateFee(ctx context.Context,
 	}, nil
 }
 
-// PendingSweeps returns lists of on-chain outputs that lnd is currently
+// PendingSweeps returns lists of on-chain outputs that ant is currently
 // attempting to sweep within its central batching engine. Outputs with similar
 // fee rates are batched together in order to sweep them within a single
 // transaction. The fee rate of each sweeping transaction is determined by
@@ -2188,7 +2188,7 @@ func (w *WalletKit) fundPsbtCoinSelect(account string, changeIndex int32,
 
 	// We want to make sure we don't select any inputs that are already
 	// specified in the template. To do that, we require those inputs to
-	// either not belong to this lnd at all or to be already locked through
+	// either not belong to this ant at all or to be already locked through
 	// a manual lock call by the user. Either way, they should not appear in
 	// the list of unspent outputs.
 	err := w.assertNotAvailable(packet.UnsignedTx.TxIn, minConfs, account)
@@ -2582,7 +2582,7 @@ func addrTypeFromChangeAddressType(
 // (UTXO information, BIP32 derivation information, witness or sig scripts)
 // set.
 // If no error is returned, the PSBT is ready to be given to the next signer or
-// to be finalized if lnd was the last signer.
+// to be finalized if ant was the last signer.
 //
 // NOTE: This RPC only signs inputs (and only those it can sign), it does not
 // perform any other tasks (such as coin selection, UTXO locking or
@@ -2638,7 +2638,7 @@ func (w *WalletKit) SignPsbt(_ context.Context, req *SignPsbtRequest) (
 // declared and tries to sign all inputs that belong to the wallet. Lnd must be
 // the last signer of the transaction. That means, if there are any unsigned
 // non-witness inputs or inputs without UTXO information attached or inputs
-// without witness data that do not belong to lnd's wallet, this method will
+// without witness data that do not belong to ant's wallet, this method will
 // fail. If no error is returned, the PSBT is ready to be extracted and the
 // final TX within to be broadcast.
 //
@@ -2873,7 +2873,7 @@ func (w *WalletKit) ListAccounts(ctx context.Context,
 	// The accounts above are extended public keys, which say nothing about
 	// when they were created. We return the wallet's birthday along with
 	// them so that a watch-only wallet importing this response doesn't have
-	// to rescan the chain from lnd's default birthday.
+	// to rescan the chain from ant's default birthday.
 	//
 	// A wallet that somehow has no birthday at all reports zero rather than
 	// the nonsense a uint64 cast of a pre-epoch time would produce, since
@@ -3131,7 +3131,7 @@ type addressMessageSigner interface {
 var _ addressMessageSigner = (*btcwallet.BtcWallet)(nil)
 
 // SignMessageWithAddr signs a message with the private key of the provided
-// address. The address needs to belong to the lnd wallet.
+// address. The address needs to belong to the ant wallet.
 func (w *WalletKit) SignMessageWithAddr(_ context.Context,
 	req *SignMessageWithAddrRequest) (*SignMessageWithAddrResponse, error) {
 

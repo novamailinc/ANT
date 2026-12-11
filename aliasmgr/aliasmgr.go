@@ -87,7 +87,7 @@ var (
 	ErrAliasNotFound = fmt.Errorf("alias not found")
 )
 
-// Manager is a struct that handles aliases for LND. It has an underlying
+// Manager is a struct that handles aliases for ANT. It has an underlying
 // database that can allocate aliases for channels, stores the peer's last
 // alias for use in our hop hints, and contains mappings that both the Switch
 // and Gossiper use.
