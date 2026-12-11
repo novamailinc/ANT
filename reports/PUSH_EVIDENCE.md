@@ -26,3 +26,16 @@ Go tests in aether/identity_test.go, 5 tests, all passed, with Go 1.23.0. Go vet
 3 Three operator test is not done.
 4 Cipher seed banner still says LND, because it is part of the wallet format.
 5 Protobuf service name stays Lightning in generated files, see the rename report, because renaming it corrupts the descriptor.
+
+8 Full tree push, Dec 11 2026
+Live head before the push was 4fa80dba97c2b021083ac16a81fe7ab533d71a48, message ANT update reports/PUSH_EVIDENCE.md, date Dec 11 2026 06:19:13 UTC, read live with list_commits before any write.
+Push used the Git Data API with the custom.github credential through the surrogate helpers, restricted to api.github.com. No MCP push_files call was used.
+Local tree inventoried at 5757 files, 83512838 bytes, excluding __pycache__, *.pyc, and .git. One directory on disk, aether_docs/__pycache__, holds only excluded files, so the push created 470 trees, not 471.
+Blobs were created first for 150 files larger than 100 KB, including the two files larger than 1 MB, bitcoin_core/src/node/data/ip_asn.dat at 1582208 bytes and bitcoin_core/src/secp256k1/src/precomputed_ecmult.c at 2409168 bytes. Each directory became one tree call, bottom up, parents referencing child trees by sha. Any tree request that would have exceeded 3 MB was shrunk by converting its largest inline files to blobs first.
+New commit b337e49a70bf29acde57a0fff81f2131f04d4d1a, message ANT full tree with Bitcoin Core Layer 1 and large amount limits, parent 4fa80dba97c2b021083ac16a81fe7ab533d71a48, created Dec 11 2026 09:20:16 UTC. Main ref updated to the new commit, HTTP 200.
+Total API calls 619, rate limit remaining 4375 at the end, well inside the 5000 per hour budget.
+Interruptions during the push, all recovered by resume from saved state, no work repeated: 1 a remote end closed connection without response at call 347, 2 a depth ordering bug that tried to build the root tree before its top level child trees, fixed by sorting directories by component count, 3 the host service restart at about 09:17 UTC killed the background process at call 562 with no error, relaunched and resumed.
+Verification live after the push: 1 list_commits on main returns head b337e49a70bf29acde57a0fff81f2131f04d4d1a with the commit message above. 2 Recursive tree read of the head returns 5757 blobs and 469 subtrees, not truncated, 0 files missing, 0 extra files, exact match with the local inventory. 3 Blob shas for both files larger than 1 MB match the blobs created during the push. 4 Content read back by sha256 matches the local file for README.md size 6144, aether/identity.go size 2681, bitcoin_core/README_AETHER.md size 1516, ant.go size 44159, config.go size 107909.
+URL is https://github.com/novamailinc/ANT, commit URL is https://github.com/novamailinc/ANT/commit/b337e49a70bf29acde57a0fff81f2131f04d4d1a.
+Push script and logs are kept outside the pushed tree at ~/workspace/ant_push/push_ant.py, push.log, state.json, inventory.json, verify_ant.py, verify.json.
+Note: the version of this file on GitHub at the main commit above is the version before this section was added. This section was pushed as a followup commit, see section 9.
