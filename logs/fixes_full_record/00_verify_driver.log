@@ -1,0 +1,17 @@
+VERIFY_STARTED
+STEP 40 done exit 0: go vet all after fixes
+STEP 41 done exit 0: go build all after fixes
+STEP 42 done exit 0: go test original packages
+STEP 43 done exit 0: go test widened fast packages
+STEP 44 done exit 0: go test htlcswitch dev tags
+STEP 45 done exit 0: go test kvdb module
+STEP 46 done exit 1: go test migrations
+STEP 47 done exit 1: go test invoices with local Postgres
+STEP 48 done exit 1: go test itest full run
+STEP 49 done exit 0: combined regtest two operators
+STEP 50 done exit 0: three operator regtest
+STEP 51 done exit 0: overcap 101 BTC refused
+STEP 52 done exit 0: fresh node default regtest and mainnet refused
+STEP 53 done exit 0: live negative handshake
+STEP 54 done exit 0: bitcoin core wiring proof with guard
+VERIFY_DONE

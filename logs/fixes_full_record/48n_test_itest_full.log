@@ -1,0 +1,36 @@
+=== STEP 48n: go test itest full run rerun after wumbo fix ===
+Started UTC: 2026-12-12 13:26:50
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 180m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48n_test_itest_full.log
+
+2026-12-12 15:02:22.139211136 +0000 UTC: itest error from [outbound_remote_signer_macaroon_enforcement:WatchOnly]: wait process exit got err: exit status 1
+=========> tranche 0 finished, tested 392 cases, mined blocks: 1669
+--- FAIL: TestAetherNetworkDaemon (6273.68s)
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:19242 with the chain backend...
+    --- FAIL: TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount (31.16s)
+        harness_node.go:395: Starting node (name=Alice) with PID=29960
+        harness_node.go:395: Starting node (name=Bob) with PID=29983
+        harness_assertion.go:1051: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1051
+            	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:366
+            	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:321
+            	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:195
+            	Error:      	Should be true
+            	Test:       	TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount
+            	Messages:   	balance is incorrect got: balance:19978293 local_balance:{sat:19978293 msat:19978293000} remote_balance:{} unsettled_local_balance:{} unsettled_remote_balance:{} pending_open_local_balance:{} pending_open_remote_balance:{}, want: balance:16773745 local_balance:{sat:16773745 msat:16773745000} remote_balance:{} unsettled_local_balance:{} unsettled_remote_balance:{} pending_open_local_balance:{} pending_open_remote_balance:{}
+        --- FAIL: TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size_(20000000sat) (9.43s)
+            testing.go:2064: test executed panic(nil) or runtime.Goexit: subtest may have called FailNow on a parent test
+        harness.go:416: finished test: channel_fundmax_wallet_amount, start height=2107, end height=2125, mined blocks=18
+        harness.go:375: test failed, skipped cleanup
+    ant_test.go:155: Failure time: 2026-12-12 15:11:57.176
+FAIL
+FAIL	github.com/novamailinc/ant/itest	6273.833s
+FAIL
+
+Finished UTC: 2026-12-12 15:11:57
+Exit code: 1
+Duration seconds: 6307

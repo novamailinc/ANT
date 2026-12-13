@@ -29,3 +29,136 @@ STEP 27b: go test itest bounded attempt 2 with binaries | Started 2026-12-11 21:
 Follow up driver finished UTC: 2026-12-11 21:18:54
 STEP 27c: go test itest bounded attempt 3 with antexec btcdexec | Started 2026-12-11 21:59:32 | Exit code: 1 | Duration seconds: 1538 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27c_test_itest.log
 STEP 27d: go test itest maximum_channel_size subtest only | Started 2026-12-11 22:02:07 | Exit code: 0 | Duration seconds: 108 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/27d_test_itest_maxchansize.log
+STEP 28b: build stamped ant antcli from push B commit | Started 2026-12-11 22:23:01 | Exit code: 0 | Duration seconds: 81 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/28b_build_stamped_binaries_pushB.log
+
+FIX EVERY FAILED TEST verification run, UTC: 2026-12-11 22:56:57
+Postgres fixture override in use: ANT_TEST_POSTGRES_DSN points at the local Postgres 16 server
+STEP 40: go vet all after fixes | Started 2026-12-11 23:10:24 | Exit code: 0 | Duration seconds: 807 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/40_vet_all.log
+STEP 41: go build all after fixes | Started 2026-12-11 23:11:54 | Exit code: 0 | Duration seconds: 90 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/41_build_all.log
+STEP 42: go test original packages | Started 2026-12-11 23:14:31 | Exit code: 0 | Duration seconds: 157 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/42_test_original_packages.log
+STEP 43: go test widened fast packages | Started 2026-12-11 23:16:22 | Exit code: 0 | Duration seconds: 111 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/43_test_widened_fast.log
+STEP 44: go test htlcswitch dev tags | Started 2026-12-11 23:24:45 | Exit code: 0 | Duration seconds: 503 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/44_test_htlcswitch_dev.log
+STEP 45: go test kvdb module | Started 2026-12-11 23:24:58 | Exit code: 0 | Duration seconds: 13 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/45_test_kvdb_module.log
+STEP 46: go test migrations | Started 2026-12-11 23:25:11 | Exit code: 1 | Duration seconds: 13 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/46_test_migrations.log
+STEP 47: go test invoices with local Postgres | Started 2026-12-11 23:32:33 | Exit code: 1 | Duration seconds: 442 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/47_test_invoices_postgres.log
+STEP 48: go test itest full run | Started 2026-12-11 23:41:49 | Exit code: 1 | Duration seconds: 556 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48_test_itest_full.log
+STEP 49: combined regtest two operators | Started 2026-12-11 23:43:31 | Exit code: 0 | Duration seconds: 102 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/49_regtest_combined.log
+STEP 50: three operator regtest | Started 2026-12-11 23:46:38 | Exit code: 0 | Duration seconds: 187 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/50_regtest_three_operator.log
+STEP 51: overcap 101 BTC refused | Started 2026-12-11 23:47:58 | Exit code: 0 | Duration seconds: 80 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/51_regtest_overcap.log
+STEP 52: fresh node default regtest and mainnet refused | Started 2026-12-11 23:47:59 | Exit code: 0 | Duration seconds: 1 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/52_default_network.log
+STEP 53: live negative handshake | Started 2026-12-11 23:48:53 | Exit code: 0 | Duration seconds: 54 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/53_live_negative_handshake.log
+STEP 54: bitcoin core wiring proof with guard | Started 2026-12-11 23:49:01 | Exit code: 0 | Duration seconds: 8 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/54_core_wiring.log
+FIX EVERY FAILED TEST verification finished UTC: 2026-12-11 23:49:01
+
+RERUN 46 47 48 after /tmp full fix, UTC: 2026-12-12 00:03:18
+Postgres data dir now ~/workspace/pgdata, TMPDIR now /home/hatch/workspace/ant_tmpbuild/tmp
+STEP 46b: go test migrations rerun | Started 2026-12-12 00:03:36 | Exit code: 0 | Duration seconds: 18 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/46b_test_migrations.log
+STEP 47b: go test invoices with local Postgres rerun | Started 2026-12-12 00:33:57 | Exit code: 1 | Duration seconds: 1821 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/47b_test_invoices_postgres.log
+
+RERUN 47c 48c after host reboot, UTC: 2026-12-12 00:57:41
+Postgres recovered from the unclean shutdown, data dir ~/workspace/pgdata
+STEP 47c: go test invoices with local Postgres rerun 90m timeout | Exit code: 0 | Duration seconds: 2519 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/47c_test_invoices_postgres.log
+STEP 48c: go test itest full run rerun 40m timeout | Exit code: 1 | Duration seconds: 2182 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48c_test_itest_full.log
+RERUN 47c 48c finished UTC: 2026-12-12 02:16:02
+
+RERUN 48d full itest after wumbo fix, UTC: 2026-12-12 03:52:19
+STEP 48d: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 647 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48d_test_itest_full.log
+RERUN 48d finished UTC: 2026-12-12 04:03:06
+
+RERUN 48e full itest after wumbo fix, UTC: 2026-12-12 04:56:35
+STEP 48e: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 2469 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48e_test_itest_full.log
+RERUN 48e finished UTC: 2026-12-12 05:37:44
+
+RERUN 48f full itest after wumbo fix, UTC: 2026-12-12 05:38:11
+
+RERUN 48g full itest after wumbo fix, UTC: 2026-12-12 05:59:34
+STEP 48g: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 5497 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48g_test_itest_full.log
+RERUN 48g finished UTC: 2026-12-12 07:31:11
+
+RERUN 48h full itest after wumbo fix, UTC: 2026-12-12 07:32:44
+STEP 48h: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 507 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48h_test_itest_full.log
+RERUN 48h finished UTC: 2026-12-12 07:41:11
+
+RERUN 48i full itest after wumbo fix, UTC: 2026-12-12 07:43:12
+STEP 48i: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 5784 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48i_test_itest_full.log
+RERUN 48i finished UTC: 2026-12-12 09:19:36
+
+RERUN 48j full itest after wumbo fix, UTC: 2026-12-12 09:19:57
+
+RERUN 48k full itest after wumbo fix, UTC: 2026-12-12 09:36:56
+STEP 48k: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 6062 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48k_test_itest_full.log
+RERUN 48k finished UTC: 2026-12-12 11:17:58
+
+RERUN 48l full itest after wumbo fix, UTC: 2026-12-12 11:22:16
+
+RERUN 48m full itest after wumbo fix, UTC: 2026-12-12 11:45:34
+
+RERUN 48n full itest after wumbo fix, UTC: 2026-12-12 13:26:50
+STEP 48n: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 6307 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48n_test_itest_full.log
+RERUN 48n finished UTC: 2026-12-12 15:11:57
+
+RERUN 48o full itest after wumbo fix, UTC: 2026-12-12 15:53:37
+STEP 48o: go test itest full run rerun after wumbo fix | Exit code: 1 | Duration seconds: 979 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48o_test_itest_full.log
+RERUN 48o finished UTC: 2026-12-12 16:09:56
+
+RERUN 48p full itest after wumbo fix, UTC: 2026-12-12 17:29:56
+
+TRANCHE DRIVER START UTC: 2026-12-12 19:31:02
+STEP 55: itest tranche 0 of 8 | Exit code: 0 | Duration seconds: 1680 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/55_itest_tranche0.log
+STEP 56: itest tranche 1 of 8 | Exit code: 0 | Duration seconds: 2080 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/56_itest_tranche1.log
+STEP 57: itest tranche 2 of 8 | Exit code: 0 | Duration seconds: 2349 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/57_itest_tranche2.log
+
+TRANCHE DRIVER START UTC: 2026-12-12 21:19:17
+STEP 58: itest tranche 3 of 8 | Exit code: 0 | Duration seconds: 1876 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/58_itest_tranche3.log
+STEP 59: itest tranche 4 of 8 | Exit code: 0 | Duration seconds: 1863 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/59_itest_tranche4.log
+STEP 60: itest tranche 5 of 8 | Exit code: 1 | Duration seconds: 2482 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/60_itest_tranche5.log
+TRANCHE 5 FAILED exit 1, stopping driver
+TRANCHE 5 attempt 1 failed watchtower revoked close altruist no backups accepted in 180s, rerunning tranche 5 only, UTC: 2026-12-12 23:04:41
+
+TRANCHE DRIVER START UTC: 2026-12-12 23:04:41
+TRANCHE 5 attempt 2 cut by host reboot at case 275, relaunching, UTC: 2026-12-12 23:33:03
+
+TRANCHE DRIVER START UTC: 2026-12-12 23:33:03
+STEP 60: itest tranche 5 of 8 | Exit code: 1 | Duration seconds: 2613 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/60_itest_tranche5.log
+TRANCHE 5 FAILED exit 1, stopping driver
+STEP 63: watchtower altruist single case | Exit code: 1 | Duration seconds: 271 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/63_watchtower_altruist_single.log
+STEP 64: watchtower altruist single case | Exit code: 1 | Duration seconds: 252 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/64_watchtower_altruist_single.log
+STEP 64: watchtower altruist single case | Exit code: 1 | Duration seconds: 242 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/64_watchtower_altruist_single.log
+STEP 65: watchtower altruist single case | Exit code: 1 | Duration seconds: 249 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/65_watchtower_altruist_single.log
+FIX watchtower altruist: root cause tower listener unspecified address dialed through egress proxy, i/o timeout, no backups accepted. Fix itest/ant_watchtower_test.go setUpNewTower listen on 127.0.0.1. Evidence wt_capture Dave ant.log WTCL session negotiation failed read tcp proxy 3128 i/o timeout. UTC: 2026-12-13 00:50:10
+STEP 66: watchtower altruist single case | Exit code: 0 | Duration seconds: 201 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/66_watchtower_altruist_single.log
+Watchtower fix proven single case step 66 exit 0 all 4 commit types pass, relaunching tranches, UTC: 2026-12-13 00:59:48
+
+TRANCHE DRIVER START UTC: 2026-12-13 00:59:48
+TRANCHE 5 attempt 4 cut by host reboot at case 265, relaunching, UTC: 2026-12-13 01:18:16
+
+TRANCHE DRIVER START UTC: 2026-12-13 01:18:16
+STEP 60: itest tranche 5 of 8 | Exit code: 0 | Duration seconds: 2704 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/60_itest_tranche5.log
+STEP 61: itest tranche 6 of 8 | Exit code: 0 | Duration seconds: 2652 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/61_itest_tranche6.log
+STEP 62: itest tranche 7 of 8 | Exit code: 0 | Duration seconds: 1352 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/62_itest_tranche7.log
+ALL 8 TRANCHES PASS UTC: 2026-12-13 03:10:04
+
+FINAL VERIFICATION after all 8 itest tranches pass, UTC: 2026-12-13 03:13:47
+Postgres fixture override in use: ANT_TEST_POSTGRES_DSN points at the local Postgres 16 server
+STEP 70: go vet all after fixes | Started 2026-12-13 03:21:23 | Exit code: 0 | Duration seconds: 456 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/70_vet_all.log
+STEP 71: go build all after fixes | Started 2026-12-13 03:22:52 | Exit code: 0 | Duration seconds: 88 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/71_build_all.log
+STEP 72: go test original packages | Started 2026-12-13 03:25:13 | Exit code: 0 | Duration seconds: 141 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/72_test_original_packages.log
+STEP 73: go test widened fast packages | Started 2026-12-13 03:27:31 | Exit code: 0 | Duration seconds: 138 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/73_test_widened_fast.log
+STEP 74: go test htlcswitch dev tags | Started 2026-12-13 03:34:14 | Exit code: 1 | Duration seconds: 403 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/74_test_htlcswitch_dev.log
+STEP 75: go test kvdb module | Started 2026-12-13 03:34:26 | Exit code: 0 | Duration seconds: 12 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/75_test_kvdb_module.log
+STEP 76: go test migrations | Started 2026-12-13 03:34:41 | Exit code: 0 | Duration seconds: 15 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/76_test_migrations.log
+
+FINAL VERIFICATION resume after host reboot, steps 74 and 77 to 85, UTC: 2026-12-13 03:49:21
+Postgres fixture override in use: ANT_TEST_POSTGRES_DSN points at the local Postgres 16 server
+STEP 74: go test htlcswitch dev tags | Started 2026-12-13 03:54:42 | Exit code: 0 | Duration seconds: 321 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/74_test_htlcswitch_dev.log
+STEP 77: go test invoices with local Postgres | Started 2026-12-13 04:34:14 | Exit code: 0 | Duration seconds: 2372 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/77_test_invoices_postgres.log
+STEP 79: combined regtest two operators | Started 2026-12-13 04:36:15 | Exit code: 0 | Duration seconds: 121 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/79_regtest_combined.log
+STEP 80: three operator regtest | Started 2026-12-13 04:39:31 | Exit code: 0 | Duration seconds: 196 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/80_regtest_three_operator.log
+STEP 81: overcap 101 BTC refused | Started 2026-12-13 04:40:57 | Exit code: 0 | Duration seconds: 85 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/81_regtest_overcap.log
+STEP 82: fresh node default regtest and mainnet refused | Started 2026-12-13 04:40:58 | Exit code: 0 | Duration seconds: 1 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/82_default_network.log
+STEP 83: live negative handshake | Started 2026-12-13 04:41:50 | Exit code: 0 | Duration seconds: 52 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/83_live_negative_handshake.log
+STEP 84: bitcoin core wiring proof with guard | Started 2026-12-13 04:41:59 | Exit code: 0 | Duration seconds: 9 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/84_core_wiring.log
+STEP 85: go test watchtower packages | Started 2026-12-13 04:43:39 | Exit code: 1 | Duration seconds: 100 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/85_test_watchtower.log
+FINAL VERIFICATION finished UTC: 2026-12-13 04:43:39
+FIX step 85: watchtower wtclient waitTime 15s to 120s in watchtower/wtclient/client_test.go line 78 area, wait only, assertions unchanged. Attempt 1 log preserved.
+STEP 85: go test watchtower packages rerun | Exit code: 0 | Duration seconds: 379

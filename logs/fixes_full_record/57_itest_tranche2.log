@@ -1,0 +1,428 @@
+=== STEP 57: itest tranche 2 of 8 ===
+Started UTC: 2026-12-12 20:33:42
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/57_itest_tranche2.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:24343 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche02/99-of-392/btcd/delete_macaroon_id
+    harness_node.go:395: Starting node (name=Alice) with PID=19633
+    harness.go:416: finished test: delete_macaroon_id, start height=438, end height=438, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/100-of-392/btcd/stateless_init
+    harness_node.go:395: Starting node (name=Carol) with PID=19669
+    harness_node.go:395: Starting node (name=Carol) with PID=19691
+    harness.go:416: finished test: stateless_init, start height=438, end height=438, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/101-of-392/btcd/single_hop_invoice
+    harness_node.go:395: Starting node (name=Alice) with PID=19709
+    harness_node.go:395: Starting node (name=Bob) with PID=19733
+    harness.go:416: finished test: single_hop_invoice, start height=438, end height=445, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/102-of-392/btcd/wipe_forwarding_packages
+    harness_node.go:395: Starting node (name=Alice) with PID=19794
+    harness_node.go:395: Starting node (name=Bob) with PID=19816
+    harness_node.go:395: Starting node (name=Carol) with PID=19838
+    harness.go:416: finished test: wipe_forwarding_packages, start height=445, end height=454, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche02/103-of-392/btcd/switch_circuit_persistence
+    harness_node.go:395: Starting node (name=Alice) with PID=19960
+    harness_node.go:395: Starting node (name=bob) with PID=19982
+    harness_node.go:395: Starting node (name=Dave) with PID=20017
+    harness_node.go:395: Starting node (name=Carol) with PID=20056
+    harness_node.go:395: Starting node (name=Dave) with PID=20152
+    harness_node.go:395: Starting node (name=Alice) with PID=20175
+    harness_node.go:395: Starting node (name=bob) with PID=20192
+    harness_node.go:395: Starting node (name=Carol) with PID=20210
+    harness.go:416: finished test: switch_circuit_persistence, start height=454, end height=464, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche02/104-of-392/btcd/switch_offline_delivery
+    harness_node.go:395: Starting node (name=Alice) with PID=20284
+    harness_node.go:395: Starting node (name=bob) with PID=20313
+    harness_node.go:395: Starting node (name=Dave) with PID=20347
+    harness_node.go:395: Starting node (name=Carol) with PID=20385
+    harness_node.go:395: Starting node (name=Carol) with PID=20535
+    harness.go:416: finished test: switch_offline_delivery, start height=464, end height=474, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche02/105-of-392/btcd/switch_offline_delivery_persistence
+    harness_node.go:395: Starting node (name=Alice) with PID=20589
+    harness_node.go:395: Starting node (name=bob) with PID=20615
+    harness_node.go:395: Starting node (name=Dave) with PID=20643
+    harness_node.go:395: Starting node (name=Carol) with PID=20674
+    harness_node.go:395: Starting node (name=Carol) with PID=20809
+    harness_node.go:395: Starting node (name=Dave) with PID=20831
+    harness_node.go:395: Starting node (name=Alice) with PID=20842
+    harness.go:416: finished test: switch_offline_delivery_persistence, start height=474, end height=484, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche02/106-of-392/btcd/switch_offline_delivery_outgoing_offline
+    harness_node.go:395: Starting node (name=Alice) with PID=20909
+    harness_node.go:395: Starting node (name=bob) with PID=20940
+    harness_node.go:395: Starting node (name=Dave) with PID=20972
+    harness_node.go:395: Starting node (name=Carol) with PID=20998
+    harness_node.go:395: Starting node (name=Carol) with PID=21109
+    harness_node.go:395: Starting node (name=Dave) with PID=21127
+    harness_node.go:395: Starting node (name=Alice) with PID=21144
+    harness_node.go:395: Starting node (name=Carol) with PID=21167
+    harness.go:416: finished test: switch_offline_delivery_outgoing_offline, start height=484, end height=494, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche02/107-of-392/btcd/sendtoroute_multi_path_payment
+    harness_node.go:395: Starting node (name=Alice) with PID=21182
+    harness_node.go:395: Starting node (name=Bob) with PID=21205
+    harness_node.go:395: Starting node (name=carol) with PID=21233
+    harness_node.go:395: Starting node (name=dave) with PID=21250
+    harness_node.go:395: Starting node (name=eve) with PID=21272
+    harness.go:416: finished test: sendtoroute_multi_path_payment, start height=494, end height=505, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/108-of-392/btcd/send_to_route_fail_payment_notification
+    harness_node.go:395: Starting node (name=Alice) with PID=21466
+    harness_node.go:395: Starting node (name=Bob) with PID=21487
+    harness.go:416: finished test: send_to_route_fail_payment_notification, start height=505, end height=512, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/109-of-392/btcd/send_multi_path_payment
+    harness_node.go:395: Starting node (name=Alice) with PID=21535
+    harness_node.go:395: Starting node (name=Bob) with PID=21560
+    harness_node.go:395: Starting node (name=carol) with PID=21588
+    harness_node.go:395: Starting node (name=dave) with PID=21605
+    harness_node.go:395: Starting node (name=eve) with PID=21623
+    harness.go:416: finished test: send_multi_path_payment, start height=512, end height=523, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/110-of-392/btcd/MPP_released_sibling_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=21805
+    harness_node.go:395: Starting node (name=Bob) with PID=21833
+    harness_node.go:395: Starting node (name=Bob) with PID=21930
+    harness_node.go:395: Starting node (name=Alice) with PID=21948
+    harness.go:416: finished test: MPP_released_sibling_restart, start height=523, end height=530, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/111-of-392/btcd/invoice_pending_settle_compat
+    harness_node.go:395: Starting node (name=Alice) with PID=21976
+    harness_node.go:395: Starting node (name=Bob) with PID=21993
+    harness_node.go:395: Starting node (name=Alice) with PID=22047
+    harness.go:416: finished test: invoice_pending_settle_compat, start height=530, end height=537, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice
+=== RUN   TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice/native_payaddr
+    harness_node.go:395: Starting node (name=Alice) with PID=22064
+    harness_node.go:395: Starting node (name=Bob) with PID=22092
+    harness_node.go:395: Starting node (name=carol) with PID=22123
+    harness_node.go:395: Starting node (name=dave) with PID=22149
+    harness_node.go:395: Starting node (name=eve) with PID=22183
+    harness.go:416: finished test: sendpayment_amp_invoice, start height=537, end height=548, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice/external_payaddr
+    harness_node.go:395: Starting node (name=Alice) with PID=22439
+    harness_node.go:395: Starting node (name=Bob) with PID=22469
+    harness_node.go:395: Starting node (name=carol) with PID=22495
+    harness_node.go:395: Starting node (name=dave) with PID=22512
+    harness_node.go:395: Starting node (name=eve) with PID=22529
+    harness.go:416: finished test: sendpayment_amp_invoice, start height=548, end height=559, mined blocks=11
+=== NAME  TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice
+    harness.go:416: finished test: sendpayment_amp_invoice, start height=537, end height=559, mined blocks=22
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche02/113-of-392/btcd/sendpayment_amp_invoice_repeat
+    harness_node.go:395: Starting node (name=Carol) with PID=22729
+    harness_node.go:395: Starting node (name=Dave) with PID=22745
+    harness.go:416: finished test: sendpayment_amp_invoice_repeat, start height=559, end height=566, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/114-of-392/btcd/send_payment_amp
+    harness_node.go:395: Starting node (name=Alice) with PID=22798
+    harness_node.go:395: Starting node (name=Bob) with PID=22816
+    harness_node.go:395: Starting node (name=carol) with PID=22848
+    harness_node.go:395: Starting node (name=dave) with PID=22876
+    harness_node.go:395: Starting node (name=eve) with PID=22900
+    harness.go:416: finished test: send_payment_amp, start height=566, end height=577, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/115-of-392/btcd/sendtoroute_amp
+    harness_node.go:395: Starting node (name=Alice) with PID=23196
+    harness_node.go:395: Starting node (name=Bob) with PID=23223
+    harness_node.go:395: Starting node (name=carol) with PID=23258
+    harness_node.go:395: Starting node (name=dave) with PID=23280
+    harness_node.go:395: Starting node (name=eve) with PID=23302
+    harness.go:416: finished test: sendtoroute_amp, start height=577, end height=588, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/116-of-392/btcd/send_payment_keysend_mpp_fail
+    harness_node.go:395: Starting node (name=Alice) with PID=23531
+    harness_node.go:395: Starting node (name=Bob) with PID=23553
+    harness.go:416: finished test: send_payment_keysend_mpp_fail, start height=588, end height=595, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/117-of-392/btcd/forward_interceptor_dedup_htlcs
+    harness_node.go:395: Starting node (name=Alice) with PID=23617
+    harness_node.go:395: Starting node (name=Bob) with PID=23629
+    harness_node.go:395: Starting node (name=Carol) with PID=23655
+    harness.go:416: finished test: forward_interceptor_dedup_htlcs, start height=595, end height=602, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/118-of-392/btcd/forward_interceptor
+    harness_node.go:395: Starting node (name=Alice) with PID=23738
+    harness_node.go:395: Starting node (name=Bob) with PID=23753
+    harness_node.go:395: Starting node (name=Carol) with PID=23769
+    harness_node.go:395: Starting node (name=Alice) with PID=23847
+    harness.go:416: finished test: forward_interceptor, start height=602, end height=609, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/119-of-392/btcd/forward_interceptor_restart_before_resume
+    harness_node.go:395: Starting node (name=Alice) with PID=23864
+    harness_node.go:395: Starting node (name=Bob) with PID=23880
+    harness_node.go:395: Starting node (name=Carol) with PID=23902
+    harness_node.go:395: Starting node (name=Dave) with PID=23923
+    harness_node.go:395: Starting node (name=Bob) with PID=24032
+    harness_node.go:395: Starting node (name=Alice) with PID=24042
+    harness.go:416: finished test: forward_interceptor_restart_before_resume, start height=609, end height=616, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/120-of-392/btcd/forward_interceptor_restart_after_resume
+    harness_node.go:395: Starting node (name=Alice) with PID=24064
+    harness_node.go:395: Starting node (name=Bob) with PID=24083
+    harness_node.go:395: Starting node (name=Carol) with PID=24097
+    harness_node.go:395: Starting node (name=Dave) with PID=24126
+    harness_node.go:395: Starting node (name=Bob) with PID=24216
+    harness_node.go:395: Starting node (name=Alice) with PID=24237
+    harness.go:416: finished test: forward_interceptor_restart_after_resume, start height=616, end height=623, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/121-of-392/btcd/forward_interceptor_on_chain_settle_after_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=24268
+    harness_node.go:395: Starting node (name=Bob) with PID=24283
+    harness_node.go:395: Starting node (name=Carol) with PID=24302
+    harness_node.go:395: Starting node (name=Bob) with PID=24386
+    harness_miner.go:254: Mined 0 blocks while waiting for force closed channel to be resolved
+    harness.go:416: finished test: forward_interceptor_on_chain_settle_after_restart, start height=623, end height=639, mined blocks=16
+=== RUN   TestAetherNetworkDaemon/tranche02/122-of-392/btcd/forward_interceptor_on_chain_settle_no_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=24426
+    harness_node.go:395: Starting node (name=Bob) with PID=24449
+    harness_node.go:395: Starting node (name=Carol) with PID=24473
+    harness_miner.go:254: Mined 0 blocks while waiting for force closed channel to be resolved
+    harness.go:416: finished test: forward_interceptor_on_chain_settle_no_restart, start height=639, end height=654, mined blocks=15
+=== RUN   TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history
+=== RUN   TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/basic_deletion
+    harness_node.go:395: Starting node (name=Alice) with PID=24585
+    harness_node.go:395: Starting node (name=Bob) with PID=24608
+    harness_node.go:395: Starting node (name=Carol) with PID=24628
+    harness.go:416: finished test: delete_forwarding_history, start height=654, end height=661, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/partial_deletion
+    harness_node.go:395: Starting node (name=Alice) with PID=24816
+    harness_node.go:395: Starting node (name=Bob) with PID=24833
+    harness_node.go:395: Starting node (name=Carol) with PID=24858
+    harness.go:416: finished test: delete_forwarding_history, start height=661, end height=668, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/empty_database
+    harness_node.go:395: Starting node (name=Bob) with PID=25066
+    harness.go:416: finished test: delete_forwarding_history, start height=668, end height=668, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/idempotency
+    harness_node.go:395: Starting node (name=Alice) with PID=25085
+    harness_node.go:395: Starting node (name=Bob) with PID=25113
+    harness_node.go:395: Starting node (name=Carol) with PID=25128
+    harness.go:416: finished test: delete_forwarding_history, start height=668, end height=675, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/time_formats
+    harness_node.go:395: Starting node (name=Alice) with PID=25233
+    harness_node.go:395: Starting node (name=Bob) with PID=25254
+    harness_node.go:395: Starting node (name=Carol) with PID=25271
+    harness.go:416: finished test: delete_forwarding_history, start height=675, end height=682, mined blocks=7
+=== NAME  TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history
+    harness.go:416: finished test: delete_forwarding_history, start height=654, end height=682, mined blocks=28
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche02/124-of-392/btcd/invoice_HTLC_modifier_basic
+    harness_node.go:395: Starting node (name=Alice) with PID=25362
+    harness_node.go:395: Starting node (name=bob) with PID=25384
+    harness_node.go:395: Starting node (name=carol) with PID=25406
+    ant_invoice_acceptor_test.go:66: Running test case: 0
+    ant_invoice_acceptor_test.go:123: Waiting for payment send to complete
+    ant_invoice_acceptor_test.go:126: Payment send attempt complete
+    ant_invoice_acceptor_test.go:131: Ensure invoice status is expected state SETTLED
+    ant_invoice_acceptor_test.go:66: Running test case: 1
+    ant_invoice_acceptor_test.go:123: Waiting for payment send to complete
+    ant_invoice_acceptor_test.go:126: Payment send attempt complete
+    ant_invoice_acceptor_test.go:131: Ensure invoice status is expected state SETTLED
+    ant_invoice_acceptor_test.go:66: Running test case: 2
+    ant_invoice_acceptor_test.go:123: Waiting for payment send to complete
+    ant_invoice_acceptor_test.go:126: Payment send attempt complete
+    ant_invoice_acceptor_test.go:131: Ensure invoice status is expected state OPEN
+    harness.go:416: finished test: invoice_HTLC_modifier_basic, start height=682, end height=690, mined blocks=8
+=== RUN   TestAetherNetworkDaemon/tranche02/125-of-392/btcd/zero_conf_channel_open
+    harness_node.go:395: Starting node (name=Bob) with PID=25482
+    harness_node.go:395: Starting node (name=Carol) with PID=25517
+    harness_node.go:395: Starting node (name=Dave) with PID=25564
+    harness_node.go:395: Starting node (name=Eve) with PID=25631
+    harness.go:416: finished test: zero_conf_channel_open, start height=690, end height=711, mined blocks=21
+=== RUN   TestAetherNetworkDaemon/tranche02/126-of-392/btcd/zero_conf_coop_close_subscribe_events
+    harness_node.go:395: Starting node (name=Alice) with PID=25712
+    harness_node.go:395: Starting node (name=Bob) with PID=25731
+    harness.go:416: finished test: zero_conf_coop_close_subscribe_events, start height=711, end height=715, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias
+=== RUN   TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias/private_chan-type
+    harness_node.go:395: Starting node (name=Bob) with PID=25780
+    harness_node.go:395: Starting node (name=Carol) with PID=25808
+    harness_node.go:395: Starting node (name=Dave) with PID=25829
+    harness.go:416: finished test: option_scid_alias, start height=715, end height=724, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias/public_no_chan-type
+    harness_node.go:395: Starting node (name=Bob) with PID=25900
+    harness_node.go:395: Starting node (name=Carol) with PID=25922
+    harness_node.go:395: Starting node (name=Dave) with PID=25942
+    harness.go:416: finished test: option_scid_alias, start height=724, end height=738, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias/private_no_chan-type
+    harness_node.go:395: Starting node (name=Bob) with PID=26079
+    harness_node.go:395: Starting node (name=Carol) with PID=26106
+    harness_node.go:395: Starting node (name=Dave) with PID=26129
+    harness.go:416: finished test: option_scid_alias, start height=738, end height=747, mined blocks=9
+=== NAME  TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias
+    harness.go:416: finished test: option_scid_alias, start height=715, end height=747, mined blocks=32
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche02/128-of-392/btcd/scid_alias_upgrade
+    harness_node.go:395: Starting node (name=Bob) with PID=26244
+    harness_node.go:395: Starting node (name=carol) with PID=26272
+    harness_node.go:395: Starting node (name=dave) with PID=26295
+    harness_node.go:395: Starting node (name=carol) with PID=26414
+    harness.go:416: finished test: scid_alias_upgrade, start height=747, end height=756, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep
+=== RUN   TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2sh_SendCoins_standardness
+    harness_node.go:395: Starting node (name=carol) with PID=26478
+    harness.go:416: finished test: nonstd_sweep, start height=756, end height=758, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2pkh_SendCoins_standardness
+    harness_node.go:395: Starting node (name=carol) with PID=26523
+    harness.go:416: finished test: nonstd_sweep, start height=758, end height=760, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2wsh_SendCoins_standardness
+    harness_node.go:395: Starting node (name=carol) with PID=26569
+    harness.go:416: finished test: nonstd_sweep, start height=760, end height=762, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2wkh_SendCoins_standardness
+    harness_node.go:395: Starting node (name=carol) with PID=26612
+    harness.go:416: finished test: nonstd_sweep, start height=762, end height=764, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2tr_SendCoins_standardness
+    harness_node.go:395: Starting node (name=carol) with PID=26647
+    harness.go:416: finished test: nonstd_sweep, start height=764, end height=766, mined blocks=2
+=== NAME  TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep
+    harness.go:416: finished test: nonstd_sweep, start height=756, end height=766, mined blocks=10
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche02/130-of-392/btcd/multiple_channel_creation_and_update_subscription
+    harness_node.go:395: Starting node (name=Alice) with PID=26687
+    harness_node.go:395: Starting node (name=Bob) with PID=26725
+    harness_miner.go:254: Mined 1 blocks while waiting for force closed channel to be resolved
+    harness.go:416: finished test: multiple_channel_creation_and_update_subscription, start height=766, end height=787, mined blocks=21
+=== RUN   TestAetherNetworkDaemon/tranche02/131-of-392/btcd/derive_shared_key
+    harness_node.go:395: Starting node (name=Alice) with PID=26842
+    harness.go:416: finished test: derive_shared_key, start height=787, end height=787, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/132-of-392/btcd/sign_output_raw
+    harness_node.go:395: Starting node (name=Alice) with PID=26892
+    harness.go:416: finished test: sign_output_raw, start height=787, end height=798, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/133-of-392/btcd/submit_package
+    ant_submit_package_test.go:32: submitpackage requires the bitcoind backend, got btcd
+    harness.go:416: finished test: submit_package, start height=798, end height=798, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/134-of-392/btcd/sign_verify_message
+    harness_node.go:395: Starting node (name=Alice) with PID=26962
+    harness.go:416: finished test: sign_verify_message, start height=798, end height=798, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/135-of-392/btcd/bumpfee
+    harness_node.go:395: Starting node (name=Alice) with PID=27007
+    harness.go:416: finished test: bumpfee, start height=798, end height=801, mined blocks=3
+=== RUN   TestAetherNetworkDaemon/tranche02/136-of-392/btcd/bumpfee_external_input
+    harness_node.go:395: Starting node (name=Alice) with PID=27088
+    harness_node.go:395: Starting node (name=Bob) with PID=27107
+    harness.go:416: finished test: bumpfee_external_input, start height=801, end height=803, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche02/137-of-392/btcd/bumpforceclosefee
+    harness_node.go:395: Starting node (name=Alice) with PID=27147
+    harness_node.go:395: Starting node (name=Bob) with PID=27177
+    harness.go:416: finished test: bumpforceclosefee, start height=803, end height=813, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche02/138-of-392/btcd/taproot_spend
+    harness_node.go:395: Starting node (name=Alice) with PID=27267
+    harness.go:416: finished test: taproot_spend, start height=813, end height=829, mined blocks=16
+=== RUN   TestAetherNetworkDaemon/tranche02/139-of-392/btcd/taproot_musig2
+    harness_node.go:395: Starting node (name=Alice) with PID=27365
+    harness.go:416: finished test: taproot_musig2, start height=829, end height=846, mined blocks=17
+=== RUN   TestAetherNetworkDaemon/tranche02/140-of-392/btcd/taproot_import_scripts
+    harness_node.go:395: Starting node (name=Alice) with PID=27473
+    harness.go:416: finished test: taproot_import_scripts, start height=846, end height=857, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/141-of-392/btcd/simple_taproot_channel_activation
+    harness_node.go:395: Starting node (name=alice) with PID=27570
+    harness_node.go:395: Starting node (name=bob) with PID=27596
+    harness.go:416: finished test: simple_taproot_channel_activation, start height=857, end height=864, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/142-of-392/btcd/simple_taproot_final_channel_activation
+    harness_node.go:395: Starting node (name=alice) with PID=27651
+    harness_node.go:395: Starting node (name=bob) with PID=27673
+    harness.go:416: finished test: simple_taproot_final_channel_activation, start height=864, end height=871, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey
+=== RUN   TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey/BIP-0049
+    harness_node.go:395: Starting node (name=Alice) with PID=27738
+    harness_node.go:395: Starting node (name=carol) with PID=27775
+    harness_node.go:395: Starting node (name=dave) with PID=27797
+    harness.go:416: finished test: wallet_import_pubkey, start height=871, end height=882, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey/BIP-0084
+    harness_node.go:395: Starting node (name=Alice) with PID=27886
+    harness_node.go:395: Starting node (name=carol) with PID=27914
+    harness_node.go:395: Starting node (name=dave) with PID=27944
+    harness.go:416: finished test: wallet_import_pubkey, start height=882, end height=893, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey/BIP-0086
+    harness_node.go:395: Starting node (name=Alice) with PID=28024
+    harness_node.go:395: Starting node (name=carol) with PID=28056
+    harness_node.go:395: Starting node (name=dave) with PID=28078
+    harness.go:416: finished test: wallet_import_pubkey, start height=893, end height=904, mined blocks=11
+=== NAME  TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey
+    harness.go:416: finished test: wallet_import_pubkey, start height=871, end height=904, mined blocks=33
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche02/144-of-392/btcd/async_payments_benchmark
+    harness_node.go:395: Starting node (name=Alice) with PID=28194
+    harness_node.go:395: Starting node (name=Bob) with PID=28223
+    ant_payment_test.go:788: 	Benchmark info: Elapsed time:  4m6.364553014s
+    ant_payment_test.go:789: 	Benchmark info: TPS:  1.9605093106578237
+    harness.go:416: finished test: async_payments_benchmark, start height=904, end height=911, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche02/145-of-392/btcd/outbound_remote_signer_macaroon_enforcement
+    harness_node.go:395: Starting node (name=WatchOnly) with PID=29310
+    harness_node.go:395: Starting node (name=Signer) with PID=29334
+    harness_node.go:395: Starting node (name=Signer) with PID=29361
+2026-12-12 21:11:59.897511393 +0000 UTC: itest error from [outbound_remote_signer_macaroon_enforcement:WatchOnly]: wait process exit got err: exit status 1
+    harness.go:416: finished test: outbound_remote_signer_macaroon_enforcement, start height=911, end height=911, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche02/146-of-392/btcd/taproot_coop_close
+    harness_node.go:395: Starting node (name=Carol) with PID=29430
+    harness_node.go:395: Starting node (name=Dave) with PID=29457
+    harness_node.go:395: Starting node (name=Eve) with PID=29511
+    harness.go:416: finished test: taproot_coop_close, start height=911, end height=926, mined blocks=15
+=== RUN   TestAetherNetworkDaemon/tranche02/147-of-392/btcd/trackpayments
+    harness_node.go:395: Starting node (name=Alice) with PID=29566
+    harness_node.go:395: Starting node (name=Bob) with PID=29583
+    harness.go:416: finished test: trackpayments, start height=926, end height=933, mined blocks=7
+=========> tranche 2 finished, tested 49 cases, mined blocks: 488
+--- PASS: TestAetherNetworkDaemon (2299.16s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/99-of-392/btcd/delete_macaroon_id (6.28s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/100-of-392/btcd/stateless_init (8.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/101-of-392/btcd/single_hop_invoice (22.71s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/102-of-392/btcd/wipe_forwarding_packages (44.73s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/103-of-392/btcd/switch_circuit_persistence (62.40s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/104-of-392/btcd/switch_offline_delivery (62.36s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/105-of-392/btcd/switch_offline_delivery_persistence (63.36s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/106-of-392/btcd/switch_offline_delivery_outgoing_offline (56.06s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/107-of-392/btcd/sendtoroute_multi_path_payment (76.91s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/108-of-392/btcd/send_to_route_fail_payment_notification (17.58s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/109-of-392/btcd/send_multi_path_payment (70.14s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/110-of-392/btcd/MPP_released_sibling_restart (37.06s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/111-of-392/btcd/invoice_pending_settle_compat (19.66s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice (150.87s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice/native_payaddr (77.06s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/112-of-392/btcd/sendpayment_amp_invoice/external_payaddr (73.80s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/113-of-392/btcd/sendpayment_amp_invoice_repeat (16.79s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/114-of-392/btcd/send_payment_amp (77.09s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/115-of-392/btcd/sendtoroute_amp (80.06s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/116-of-392/btcd/send_payment_keysend_mpp_fail (17.34s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/117-of-392/btcd/forward_interceptor_dedup_htlcs (29.93s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/118-of-392/btcd/forward_interceptor (33.31s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/119-of-392/btcd/forward_interceptor_restart_before_resume (43.39s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/120-of-392/btcd/forward_interceptor_restart_after_resume (41.88s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/121-of-392/btcd/forward_interceptor_on_chain_settle_after_restart (37.67s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/122-of-392/btcd/forward_interceptor_on_chain_settle_no_restart (36.08s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history (187.16s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/basic_deletion (52.62s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/partial_deletion (55.83s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/empty_database (3.95s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/idempotency (40.30s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/123-of-392/btcd/delete_forwarding_history/time_formats (34.45s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/124-of-392/btcd/invoice_HTLC_modifier_basic (32.29s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/125-of-392/btcd/zero_conf_channel_open (49.27s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/126-of-392/btcd/zero_conf_coop_close_subscribe_events (14.93s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias (93.19s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias/private_chan-type (28.18s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias/public_no_chan-type (35.19s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/127-of-392/btcd/option_scid_alias/private_no_chan-type (29.82s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/128-of-392/btcd/scid_alias_upgrade (38.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep (37.69s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2sh_SendCoins_standardness (7.45s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2pkh_SendCoins_standardness (7.65s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2wsh_SendCoins_standardness (7.03s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2wkh_SendCoins_standardness (7.07s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/129-of-392/btcd/nonstd_sweep/p2tr_SendCoins_standardness (8.40s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/130-of-392/btcd/multiple_channel_creation_and_update_subscription (38.22s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/131-of-392/btcd/derive_shared_key (5.19s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/132-of-392/btcd/sign_output_raw (19.48s)
+    --- SKIP: TestAetherNetworkDaemon/tranche02/133-of-392/btcd/submit_package (0.02s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/134-of-392/btcd/sign_verify_message (5.82s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/135-of-392/btcd/bumpfee (19.79s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/136-of-392/btcd/bumpfee_external_input (12.17s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/137-of-392/btcd/bumpforceclosefee (27.53s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/138-of-392/btcd/taproot_spend (24.87s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/139-of-392/btcd/taproot_musig2 (28.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/140-of-392/btcd/taproot_import_scripts (19.12s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/141-of-392/btcd/simple_taproot_channel_activation (18.98s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/142-of-392/btcd/simple_taproot_final_channel_activation (20.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey (110.42s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey/BIP-0049 (37.09s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey/BIP-0084 (36.70s)
+        --- PASS: TestAetherNetworkDaemon/tranche02/143-of-392/btcd/wallet_import_pubkey/BIP-0086 (36.63s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/144-of-392/btcd/async_payments_benchmark (302.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/145-of-392/btcd/outbound_remote_signer_macaroon_enforcement (28.19s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/146-of-392/btcd/taproot_coop_close (31.58s)
+    --- PASS: TestAetherNetworkDaemon/tranche02/147-of-392/btcd/trackpayments (18.62s)
+PASS
+ok  	github.com/novamailinc/ant/itest	2299.305s
+
+Finished UTC: 2026-12-12 21:12:51
+Exit code: 0
+Duration seconds: 2349

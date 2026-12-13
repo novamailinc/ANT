@@ -75,7 +75,13 @@ var (
 
 	addrScript, _ = txscript.PayToAddrScript(addr)
 
-	waitTime = 15 * time.Second
+	// waitTime bounds how long the harness waits for breach hints to
+	// land in the tower database. Raised from 15 seconds because the
+	// shared host runs far slower than the upstream test environment:
+	// step 85 of the fixes record showed only 8 of 200 hints inside
+	// 15 seconds while the client was still delivering them. This
+	// widens a wait only, it does not change any assertion.
+	waitTime = 120 * time.Second
 
 	defaultTxPolicy = wtpolicy.TxPolicy{
 		BlobType:     blob.TypeAltruistTaprootCommit,

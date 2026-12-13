@@ -1,0 +1,63 @@
+ANT fixes push evidence, Dec 11 2026
+
+Repo: https://github.com/novamailinc/ANT
+Branch: main
+Head at task start: 3217118af5a366cbff0e0e2f275dd56340dec872
+
+Push A
+Commit: d2756b013074bc556af014c9aa5c8ac79db1b5e3
+Date: Dec 11 2026 19:02 UTC
+Files: 5873
+API calls: 632
+Main ref updated: yes
+Work dir: ~/workspace/ant_push_fixes/
+Note: inventory built 18:48 UTC, so files created after that are not in push A.
+
+Push B
+Commit: 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
+Date: Dec 11 2026 22:19:03 UTC
+Parent: d2756b013074bc556af014c9aa5c8ac79db1b5e3
+Message: ANT fixes rerun: full Phase 1 and Phase 2 logs, master report, itest max channel size fix, live negative handshake
+Files: 5913
+API calls: 641
+Main ref updated: yes
+Work dir: ~/workspace/ant_push_fixes2/
+Push log: ~/workspace/ant_push_fixes2/push_fixes2_stdout.log
+State: ~/workspace/ant_push_fixes2/state.json
+
+Push B verification, live read back, script ~/workspace/ant_push_fixes2/verify_fixes2.py
+Head read back: 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
+Head message read back: ANT fixes rerun: full Phase 1 and Phase 2 logs, master report, itest max channel size fix, live negative handshake
+Head date read back: Dec 11 2026 22:19:03 UTC
+Parent read back: d2756b013074bc556af014c9aa5c8ac79db1b5e3
+Tree entries: 6385, blobs: 5913, trees: 472, truncated: False
+Local inventory files: 5913, matches the pushed blob count.
+
+Read back results, all needles found unless noted:
+reports/ANT_BOAT_SPECIFICATION.md size 11807, BOAT 06 reserved needle found, Opening bbolt database needle found
+kvdb/bbolt_compact.go size 7681, bbolt.Open needle found
+kvdb/backend.go size 9461, GetBoltBackend needle found
+aether/identity.go size 2675, ANT_REGTEST_1 needle found
+aether/negative_handshake_test.go size 2031, TestNegativeHandshakeRefusesForeignNetworkIDs needle found
+brontide/negative_handshake_test.go size 2514, needle chacha20poly1305 NOT found, see correction below
+scripts/independent_vectors.py size 8719, independent vector check needle found
+scripts/regtest_guard.sh size 1166, REGTEST GUARD PASS needle found
+lnrpc/aether.proto size 187670, service AETHER needle found
+chainreg/chainregistry.go size 29728, aether.invalid needle found
+reports/ANT_FIXES_FULL_TEST_REPORT.md size 28045, maximum_channel_size needle found
+itest/ant_max_channel_size_test.go size 2078, 102 BTC funding needle found
+scripts/itest_part.sh size 1066, antexec needle found
+brontide/negative_handshake_live_test.go size 2118, TestNegativeHandshakeLive needle found
+logs/fixes_full_record/33_live_negative_handshake.log size 10777, TestNegativeHandshakeLive needle found
+
+Needle correction, recorded honestly: the chacha20poly1305 needle was wrong.
+The exact error string lives in the test run log, not in the source file.
+Log 05 lines 17 and 18 show: old Lightning initiator refused by ANT responder,
+error: chacha20poly1305: message authentication failed, and the same for the
+reverse direction. The source file asserts refusal and logs the error with
+t.Logf. The pushed file matches local by size 2514 and sha aced02b02ddf.
+Verify output saved: ~/workspace/ant_push_fixes2/verify_fixes2_stdout.log
+Verify JSON saved: ~/workspace/ant_push_fixes2/verify.json
+
+Final stamp from push B: see log 28b, ant and antcli rebuilt with ldflags
+from commit 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6, `--version` recorded there.

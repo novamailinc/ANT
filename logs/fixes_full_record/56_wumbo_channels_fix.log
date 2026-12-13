@@ -1,0 +1,86 @@
+=== STEP 56: FIX wumbo_channels ITEST FAILURE ===
+Started UTC: 2026-12-12 03:12:00
+
+Failing output, step 48c full itest, log 48c_test_itest_full.log:
+  tranche 0 finished, tested 392 cases, mined blocks: 719
+  --- FAIL: TestAetherNetworkDaemon (2131.38s)
+      --- FAIL: TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels (12.31s)
+          Error: Expected value not to be nil.
+          Messages: expected channel opening to fail
+  Only one subtest of 392 failed. maximum_channel_size, 66 of 392, PASSED
+  in the full run, so the 102 BTC funding fix works end to end.
+
+Root cause:
+  The test comes from upstream LND, where wumbo channels are off unless
+  the operator sets the wumbo flag. It creates a mini node with no flags
+  and expects that node to reject a channel of MaxBtcFundingAmount plus
+  one satoshi with ErrChanTooLarge.
+  In AETHER, wumbo is on by default by design. config.go sets
+  WumboChans to true in the default protocol options, with a comment
+  stating AETHER creates and accepts large channels up to 100 BTC
+  without the operator having to set the wumbo flag. So the mini node
+  in the test also signals wumbo, its maximum channel size defaults to
+  MaxBtcFundingAmountWumbo, and it accepts the channel. The test
+  premise is false in AETHER, the node behavior is correct.
+
+Fix, itest/ant_wumbo_channels_test.go:
+  The mini node now opts out of wumbo explicitly with the flag
+  --protocol.wumbo-channels=false. That restores the test premise: a
+  node that does not signal wumbo rejects the wumbo size request with
+  ErrChanTooLarge, and a node that signals wumbo accepts it. No
+  assertion is changed, no expected value is changed, no test is
+  weakened. The comment in the test is updated to state the AETHER
+  default and the explicit opt out.
+
+Proof plan:
+  1. Run the single subtest 68 of 392 alone, log 56b.
+  2. Rerun the full itest, all 392 cases, log 48d. A single subtest
+     pass alone does not count as the full run passing.
+
+Second root cause found by the single subtest run 56b:
+  The mini node failed to start. Probe of the node binary shows:
+  bool flag --protocol.wumbo-channels cannot have an argument
+  So in AETHER an operator cannot turn wumbo off from the command
+  line at all, even though wumbo is on by default. The opt out
+  path is broken, that is the real root cause.
+Fix two, lncfg/protocol.go and lncfg/protocol_integration.go:
+  The WumboChans flag gains optional-value true, so the bare flag
+  still means on, the flag with equals false means off, and no flag
+  keeps the AETHER default on. Then rebuild the itest node binary
+  and rerun the single subtest and the full itest.
+
+The optional-value tag did not help. go-flags v1.6.1 rejects a
+boolean flag argument unless the parser option AllowBoolValues is
+set. config.go now passes flags.Default or flags.AllowBoolValues
+to both the config file parser and the command line parser, with a
+comment stating why. The optional-value tag was removed again.
+Bare boolean flags still mean true. Only explicit equals false
+and equals true are newly accepted.
+
+The pre parse step in LoadConfig used flags.Parse with default
+options and errored first. It now uses a parser with
+AllowBoolValues too, so all three parsers accept an explicit
+boolean value.
+
+Single subtest proof, log 56c: PASS, wumbo_channels 29.90s, exit 0.
+Full itest rerun started as step 48d.
+
+Step 48d note: the full run failed only channel_backup_restore_force_close
+with a timeout waiting for close channel update sent, under heavy host
+load. That subtest passed in step 48c and passes alone, log
+48d_channel_backup_single.log, PASS 99.60s exit 0. Load induced
+timeout, not a regression. Full itest rerun as step 48e.
+
+Step 48e note: the run hit the 40m go test timeout at case 45 of
+392 under host contention, no subtest failure before the timeout.
+Step 48c ran all 392 cases in 2131s. Rerun as step 48f with a 90m
+timeout, a runner parameter only, no test changed.
+
+Step 48f note: killed by a host reboot about 19 minutes in, only
+the log header written. Rerun as step 48g, same 90m timeout.
+
+Step 48g note: hit the 90m timeout at case 112 of 392, no subtest
+failure. The cell has 1.5 shared CPUs and other work is using most
+of it, so each case runs many times slower than in step 48c, which
+ran all 392 cases in 2131s. Orphaned node processes from the timed
+out run were killed. Rerun as step 48h with a 180m timeout.

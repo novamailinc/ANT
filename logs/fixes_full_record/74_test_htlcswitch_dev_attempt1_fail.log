@@ -1,0 +1,23 @@
+=== STEP 74: go test htlcswitch dev tags ===
+Started UTC: 2026-12-13 03:27:31
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=dev -timeout 30m -count=1 ./htlcswitch/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/74_test_htlcswitch_dev.log
+
+--- FAIL: TestChannelLinkInboundFee (0.00s)
+    --- FAIL: TestChannelLinkInboundFee/negative_overpaid (7.08s)
+        link_test.go:820: 
+            	Error Trace:	/home/hatch/workspace/ant/htlcswitch/link_test.go:820
+            	            				/home/hatch/workspace/ant/htlcswitch/link_test.go:693
+            	Error:      	Not equal: 
+            	            	expected: 0x1
+            	            	actual  : 0x4
+            	Test:       	TestChannelLinkInboundFee/negative_overpaid
+            	Messages:   	carol invoice haven't been settled
+FAIL
+FAIL	github.com/novamailinc/ant/htlcswitch	325.799s
+FAIL
+
+Finished UTC: 2026-12-13 03:34:14
+Exit code: 1
+Duration seconds: 403

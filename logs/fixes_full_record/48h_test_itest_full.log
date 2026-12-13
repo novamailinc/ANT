@@ -1,0 +1,36 @@
+=== STEP 48h: go test itest full run rerun after wumbo fix ===
+Started UTC: 2026-12-12 07:32:44
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 180m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48h_test_itest_full.log
+
+=========> tranche 0 finished, tested 392 cases, mined blocks: 121
+--- FAIL: TestAetherNetworkDaemon (446.30s)
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:13281 with the chain backend...
+    --- FAIL: TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close (90.18s)
+        --- FAIL: TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close/from_backup_file_anchors_w/_zero-conf (51.05s)
+            harness_node.go:395: Starting node (name=dave) with PID=28633
+            harness_node.go:395: Starting node (name=carol) with PID=28657
+            harness_assertion.go:568: 
+                	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:568
+                	            				/home/hatch/workspace/ant/lntest/harness.go:1367
+                	            				/home/hatch/workspace/ant/itest/ant_channel_backup_test.go:784
+                	            				/home/hatch/workspace/ant/itest/ant_channel_backup_test.go:747
+                	Error:      	timeout
+                	Test:       	TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close/from_backup_file_anchors_w/_zero-conf
+                	Messages:   	timeout waiting for close channel update sent
+            harness.go:416: finished test: channel_backup_restore_force_close, start height=572, end height=580, mined blocks=8
+            harness.go:375: test failed, skipped cleanup
+        harness.go:416: finished test: channel_backup_restore_force_close, start height=559, end height=580, mined blocks=21
+        harness.go:375: test failed, skipped cleanup
+    ant_test.go:155: Failure time: 2026-12-12 07:41:10.219
+FAIL
+FAIL	github.com/novamailinc/ant/itest	446.510s
+FAIL
+
+Finished UTC: 2026-12-12 07:41:11
+Exit code: 1
+Duration seconds: 507

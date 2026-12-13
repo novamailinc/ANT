@@ -1,0 +1,4 @@
+RERUN_47C_48C_STARTED
+STEP 47c done exit 0: go test invoices with local Postgres rerun 90m timeout
+STEP 48c done exit 1: go test itest full run rerun 40m timeout
+RERUN_47C_48C_DONE

@@ -1,0 +1,29 @@
+=== STEP 48: go test itest full run ===
+Started UTC: 2026-12-11 23:32:33
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 25m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48_test_itest_full.log
+
+--- FAIL: TestAetherNetworkDaemon (0.07s)
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:119: 
+        	Error Trace:	/home/hatch/workspace/ant/lntest/miner/btcd_miner.go:80
+        	            				/home/hatch/workspace/ant/lntest/miner/miner.go:188
+        	            				/home/hatch/workspace/ant/lntest/miner/miner.go:159
+        	            				/home/hatch/workspace/ant/lntest/miner/miner.go:77
+        	            				/home/hatch/workspace/ant/lntest/harness_setup.go:119
+        	            				/home/hatch/workspace/ant/lntest/harness_setup.go:53
+        	            				/home/hatch/workspace/ant/itest/ant_test.go:124
+        	Error:      	Received unexpected error:
+        	            	write /tmp/btcd/rpctest/rpc-node575960248/rpc.cert: no space left on device
+        	Test:       	TestAetherNetworkDaemon
+        	Messages:   	unable to create mining node
+FAIL
+FAIL	github.com/novamailinc/ant/itest	0.120s
+FAIL
+
+Finished UTC: 2026-12-11 23:41:49
+Exit code: 1
+Duration seconds: 556

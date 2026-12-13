@@ -1,0 +1,11 @@
+VERIFY_STARTED
+STEP 74 done exit 0: go test htlcswitch dev tags
+STEP 77 done exit 0: go test invoices with local Postgres
+STEP 79 done exit 0: combined regtest two operators
+STEP 80 done exit 0: three operator regtest
+STEP 81 done exit 0: overcap 101 BTC refused
+STEP 82 done exit 0: fresh node default regtest and mainnet refused
+STEP 83 done exit 0: live negative handshake
+STEP 84 done exit 0: bitcoin core wiring proof with guard
+STEP 85 done exit 1: go test watchtower packages
+VERIFY_DONE

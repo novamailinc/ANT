@@ -1,0 +1,1051 @@
+=== STEP 79: combined regtest two operators ===
+Started UTC: 2026-12-13 04:34:14
+Command: python3 anttest/run_ant_regtest.py
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/79_regtest_combined.log
+
+[04:34:15] STARTED pid 24490: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a
+[04:34:15] STARTED pid 24494: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest/bitcoind_b
+[04:34:15] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[04:34:15] ERR: error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
+[04:34:17] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[04:34:17] OUT: 0
+[04:34:17] bitcoind a RPC up
+[04:34:17] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+[04:34:17] OUT: {
+  "chain": "regtest",
+  "blocks": 0,
+  "headers": 0,
+  "bestblockhash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+  "bits": "207fffff",
+  "target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+  "difficulty": 4.656542373906925e-10,
+  "time": 1296688602,
+  "mediantime": 1296688602,
+  "verificationprogress": 1.998206190320887e-06,
+  "initialblockdownload": true,
+  "chainwork": "0000000000000000000000000000000000000000000000000000000000000002",
+  "size_on_disk": 293,
+  "pruned": false,
+  "warnings": [
+  ]
+}
+[04:34:17] REGTEST GUARD: /home/hatch/workspace/ant_regtest/bitcoind_a chain reported is regtest
+[04:34:17] REGTEST GUARD PASS: chain is regtest in /home/hatch/workspace/ant_regtest/bitcoind_a
+[04:34:17] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_b -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[04:34:17] OUT: 0
+[04:34:17] bitcoind b RPC up
+[04:34:17] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_b -rpcuser=ant -rpcpassword=antpass getblockchaininfo
+[04:34:17] OUT: {
+  "chain": "regtest",
+  "blocks": 0,
+  "headers": 0,
+  "bestblockhash": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+  "bits": "207fffff",
+  "target": "7fffff0000000000000000000000000000000000000000000000000000000000",
+  "difficulty": 4.656542373906925e-10,
+  "time": 1296688602,
+  "mediantime": 1296688602,
+  "verificationprogress": 1.998206190320887e-06,
+  "initialblockdownload": true,
+  "chainwork": "0000000000000000000000000000000000000000000000000000000000000002",
+  "size_on_disk": 293,
+  "pruned": false,
+  "warnings": [
+  ]
+}
+[04:34:17] REGTEST GUARD: /home/hatch/workspace/ant_regtest/bitcoind_b chain reported is regtest
+[04:34:17] REGTEST GUARD PASS: chain is regtest in /home/hatch/workspace/ant_regtest/bitcoind_b
+[04:34:17] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass createwallet miner
+[04:34:20] OUT: {
+  "name": "miner"
+}
+[04:34:20] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getnewaddress miner
+[04:34:20] OUT: bcrt1qzx3cppnngqg0ewqcf3fuqp6t64d32r9tgyfsks
+[04:34:20] miner address bcrt1qzx3cppnngqg0ewqcf3fuqp6t64d32r9tgyfsks
+[04:34:20] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 101 bcrt1qzx3cppnngqg0ewqcf3fuqp6t64d32r9tgyfsks
+[04:35:06] OUT: [
+  "09599214524bff5f7f29330de6e8720c904fe72aaf0f98d3a6746f2e4b1f517f",
+  "6f9e0d3c6c2da8cbca0cdf5c25010a00ac6fec7c319cab3c2b7fb54db1d4456e",
+  "17136c75f27bdb8b85c6ae219183a7652a85c3248f5af51e4adcb38257c5e2f4",
+  "577d7e95aa4dffbe23fe8b6bc0b7cbc51dbe449e2b1e769d87ae4aa5b4555f5b",
+  "07c4ea5166ba564e73c0403f67944f51f17142cee3fcbbc1f584ff70429ecd9d",
+  "0865c355dd2cb4b237ddfa177906569bc97ad3ecdb9c4318d08bcce4f015b185",
+  "4f5ead00e7ea8703302949c2d79e99da666dafbca8ea5c1b570a969cfc731db1",
+  "784fba9025285a7b4e93cc563588816830fe2bcfc0d9c335bec22ec699500c54",
+  "6af0563beedca2e061e5cad9efa4a6e70dcddc63eed3efdec03d2ea90ea07093",
+  "3c03130f71feccabd00daa9b85a390f3718cf35a16b4166e0eaf312188b8e09b",
+  "453c97f0ff27e2d5c7b85075bb267ad834491604cd033a06a2fbc6b7feb85165",
+  "3c5ddf13daa2ed205445d0a6bd2bba5fe5936fa7efcf52b4dce0d941a0fadfba",
+  "4b620aea397f0a0aedd68d52a51d7c1b2c432616388fb034cec0b5360556b8c5",
+  "30ec1ef3facc086dd763e293c852ce945cd611ddfda7bd987aa44b53f591adb5",
+  "2451b230f2459f472b45584f7af8e8b13e49a9d0d4171aae3b25b79aa1412aa0",
+  "276a3201c15201edf9c9a5f9981693f9032910544eba0ebe6befb63996945940",
+  "57bddba5a55b9b5be0d9b629115a440c239c10e3c1c5d8f45afa5025e44bcef1",
+  "114bb49c240d89f10f4eeefaeb80c37c4c8dd68bd139470eee6db71c59a69c5e",
+  "7f51fbb9e3ea84883d6d4235b1cc24627f0ec83c71d1c6d2a7fc1c7a82e8935e",
+  "0b647acfe7f1a8e4aa22ce393fa9b8b9d7b79a0639d6228a76e80c6cbaf387c8",
+  "7f5e68c0f2b0ed749cffbd273684841a45bcc0fc9710e43a16a836c9857dd12e",
+  "41756c81f33c104995869e0d59f4c92dc75390700d285146885769c00d9c6d83",
+  "5f3e6de22b1f26e65b54f903de27775d0ab8a454be5904eacf309ced8deb9b73",
+  "643f5783dc18c89702200ca980528561ddb1a2c7b22722b04c09ac9ddc3e56e3",
+  "5decc707affda6ecda4779054d0f113aa920ae78aba5484315e5d53b3d7916fa",
+  "61f12a6b56d409cb405fa634486e5ca2263d48e09759f111218b6ab415f768e5",
+  "3d282c1a1e0004a312ac8a4e6715b334f3ac2282d23524968edec99ea3f7babb",
+  "69f0f4aa9085b77fecb9d0f237f88f2bd2f4e7003989b460460fd7974ce074de",
+  "7287165e4fda69505ec893cb11d4371c931
+[04:35:06] mined 101 blocks, last 02f70372d53d88fd83a1b1629a7a31c2e052b4b2d635c02590f14e26c205bb52
+[04:35:06] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getbalance *
+[04:35:08] OUT: 50.00000000
+[04:35:08] bitcoind A wallet balance 50.0 BTC
+[04:35:08] STARTED pid 25015: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest/ant_a --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --debuglevel=debug --noseedbackup
+[04:35:08] STARTED pid 25016: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest/ant_b --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:19443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29333 --rpclisten=127.0.0.1:11010 --listen=127.0.0.1:19736 --restlisten=127.0.0.1:18081 --debuglevel=debug --noseedbackup
+[04:35:08] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:09] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:11] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:12] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:14] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:15] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:17] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:17] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:19] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:19] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:21] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:21] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:23] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:23] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:26] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:26] ERR: [antcli] could not load global options: unable to read macaroon path (check the network setting!): open /home/hatch/workspace/ant_regtest/ant_a/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+[04:35:28] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:28] ERR: [antcli] rpc error: code = Unknown desc = the RPC server is in the process of starting up, but not yet ready to accept calls
+[04:35:30] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:35:30] OUT: {
+    "version": "0.21.99-beta commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "commit_hash": "9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "identity_pubkey": "024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764",
+    "alias": "024391e1803bfa457959",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 101,
+    "block_hash": "02f70372d53d88fd83a1b1629a7a31c2e052b4b2d635c02590f14e26c205bb52",
+    "best_header_timestamp": "1797136506",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-bl
+[04:35:30] ANT A synced, block height 101, identity 024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764
+[04:35:30] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 getinfo
+[04:35:31] ERR: [antcli] rpc error: code = Unknown desc = the RPC server is in the process of starting up, but not yet ready to accept calls
+[04:35:33] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 getinfo
+[04:35:33] OUT: {
+    "version": "0.21.99-beta commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "commit_hash": "9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "identity_pubkey": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+    "alias": "02364f02fd18f1210b03",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 0,
+    "num_inactive_channels": 0,
+    "num_peers": 0,
+    "block_height": 101,
+    "block_hash": "02f70372d53d88fd83a1b1629a7a31c2e052b4b2d635c02590f14e26c205bb52",
+    "best_header_timestamp": "1797136506",
+    "synced_to_chain": true,
+    "synced_to_graph": false,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-bl
+[04:35:33] ANT B synced, block height 101, identity 02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c
+[04:35:33] ANT A identity 024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764
+[04:35:33] ANT B identity 02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c
+[04:35:33] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 newaddress p2wkh
+[04:35:33] OUT: {
+    "address": "bcrt1q4d8knesyn3xhfvr8k6y9hrhqzsc6epd836yt5t"
+}
+[04:35:33] ANT A onchain address bcrt1q4d8knesyn3xhfvr8k6y9hrhqzsc6epd836yt5t
+[04:35:33] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass sendtoaddress bcrt1q4d8knesyn3xhfvr8k6y9hrhqzsc6epd836yt5t 30
+[04:35:33] OUT: 99980e3b5152974339d485d100682cbe96ab01655faec9c5307fd9360f351ac7
+[04:35:33] funding txid 99980e3b5152974339d485d100682cbe96ab01655faec9c5307fd9360f351ac7
+[04:35:33] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 6 bcrt1qzx3cppnngqg0ewqcf3fuqp6t64d32r9tgyfsks
+[04:35:36] OUT: [
+  "2e6f2f37d674062ae79efa778353f79074d385a6a315527c1e09867b70d999dd",
+  "182258328f23079b64484ce9f8b51c92ddba1714f94938b1f8c7919ccb2ece08",
+  "2796f4fc898e06ffa6bd1a3fa7f0454873ad6c66b4b9116cae8cc139a7f0aaa7",
+  "5d57ffd0c2d81a474800e8d654467cdb59ba3935b4d750c64139ebed616a91f1",
+  "3cd894ea414f655cf3e3fbb8d07386b6c812a42bdefddb7feadab0c73f9c7a77",
+  "43a394e47d40ab8980be88fd94da328d234737166c9df582d132072e78275c84"
+]
+[04:35:36] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 walletbalance
+[04:35:36] OUT: {
+    "total_balance": "3000000000",
+    "confirmed_balance": "3000000000",
+    "unconfirmed_balance": "0",
+    "locked_balance": "0",
+    "reserved_balance_anchor_chan": "0",
+    "account_balance": {
+        "default": {
+            "confirmed_balance": "3000000000",
+            "unconfirmed_balance": "0"
+        }
+    }
+}
+[04:35:36] ANT A wallet balance {'total_balance': '3000000000', 'confirmed_balance': '3000000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '3000000000', 'unconfirmed_balance': '0'}}}
+[04:35:36] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 connect 02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c@127.0.0.1:19736
+[04:35:36] OUT: {
+    "status": "connection to 02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c@127.0.0.1:19736 initiated"
+}
+[04:35:36] ANT A connected to ANT B
+[04:35:36] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 openchannel --node_key=02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c --local_amt=2000000000 --sat_per_vbyte=2
+[04:35:37] ERR: [antcli] rpc error: code = Unknown desc = channels cannot be created before the wallet is fully synced
+[04:35:37] wallet not fully synced yet, retry 0
+[04:35:47] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 openchannel --node_key=02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c --local_amt=2000000000 --sat_per_vbyte=2
+[04:35:48] OUT: {
+    "funding_txid": "e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb"
+}
+[04:35:48] channel open result {'funding_txid': 'e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb'}
+[04:35:48] channel funding txid e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb
+[04:35:48] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass generatetoaddress 6 bcrt1qzx3cppnngqg0ewqcf3fuqp6t64d32r9tgyfsks
+[04:35:51] OUT: [
+  "70e5094e6a2117078e3034739474001ab8f268a08745f2206c74b8d620835249",
+  "3eb4236f6a84d1fe38fc665b3db7b8571c32e454df8026c04038c2ba6e308673",
+  "7ded445b2d2c3513b015e2800de8e4c6872d2cc888b560ce23c0cdb54a99a35e",
+  "7c3f9cc90bbf70c0a446deba141383637a78e11232b3c503942998e61cbce26f",
+  "561b54e1916d60e1e7e1bf6a8a3a44e55b3bae2f1e15f4214ef3ac3ed7241357",
+  "2f0c24ee0daab802055490ee474197c4ecfe7e78be9e815f424b37bf30bd2ea3"
+]
+[04:35:51] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[04:35:51] OUT: {
+    "channels": []
+}
+[04:35:53] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[04:35:53] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+            "channel_point": "e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb:1",
+            "chan_id": "bb87948a31c261311a3ded5728a43f90622c279dbbb3d8e7980fbbe54000d5e5",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "1999996530",
+            "remote_balance": "0",
+            "commit_fee": "3140",
+            "commit_weight": "772",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "0",
+            "total_satoshis_received": "0",
+            "num_updates": "0",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": true,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "1",
+            "uptime": "1",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zero_conf": false,
+  
+[04:35:53] ANT A active channels 1
+[04:35:53] channel capacity 2000000000 local 1999996530 remote 0
+[04:35:53] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 queryroutes --dest=02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c --amt=500000000 --final_cltv_delta=40
+[04:35:53] OUT: {
+    "routes": [
+        {
+            "total_time_lock": 153,
+            "total_fees": "0",
+            "total_amt": "500000000",
+            "hops": [
+                {
+                    "chan_id": "118747255865345",
+                    "chan_capacity": "500000000",
+                    "amt_to_forward": "500000000",
+                    "fee": "0",
+                    "expiry": 153,
+                    "amt_to_forward_msat": "500000000000",
+                    "fee_msat": "0",
+                    "pub_key": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+                    "tlv_payload": true,
+                    "mpp_record": null,
+                    "amp_record": null,
+                    "custom_records": {},
+                    "metadata": "",
+                    "blinding_point": "",
+                    "encrypted_data": "",
+                    "total_amt_msat": "0"
+                }
+            ],
+            "total_fees_msat": "0",
+            "total_amt_msat": "500000000000",
+            "first_hop_amount_msat": "0",
+            "custom_channel_data": "",
+            "source_pub_key": "024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764"
+        }
+    ],
+    "success_prob": 1
+}
+[04:35:53] queryroutes found 1 routes, first route total fees 0 msat
+[04:35:53] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 addinvoice --amt=500000000
+[04:35:53] OUT: {
+    "r_hash": "d4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b",
+    "payment_request": "lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn",
+    "add_index": "1",
+    "payment_addr": "0fbdd5c22663ca1b6cf19fd1a9742a96c516f0689f6df76befbf2ec3b7457f19"
+}
+[04:35:53] invoice payment request lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxq
+[04:35:53] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 payinvoice --pay_req=lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn --fee_limit=100000 --timeout=90s --force --json
+[04:35:55] OUT: {
+    "payment_hash": "d4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b",
+    "value": "500000000",
+    "creation_date": "1797136554",
+    "fee": "0",
+    "payment_preimage": "00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50",
+    "value_sat": "500000000",
+    "value_msat": "500000000000",
+    "payment_request": "lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn",
+    "status": "SUCCEEDED",
+    "fee_sat": "0",
+    "fee_msat": "0",
+    "creation_time_ns": "1797136554053258474",
+    "htlcs": [
+        {
+            "attempt_id": "1",
+            "status": "SUCCEEDED",
+            "route": {
+                "total_time_lock": 196,
+                "total_fees": "0",
+                "total_amt": "500000000",
+                "hops": [
+                    {
+                        "chan_id": "118747255865345",
+                        "chan_capacity": "500000000",
+                        "amt_to_forward": "500000000",
+                        "fee": "0",
+                        "expiry": 196,
+                        "amt_to_forward_msat": "500000000000",
+                        "fee_msat": "0",
+                        "pub_key": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+                        "tlv_payload": true,
+                        "mpp_record": {
+                            "payment_addr": "0fbdd5c22663ca1b6cf19fd1a9742a96c516f0689f6df76befbf2ec3b7457f19",
+                            "total_amt_msat": "500000000000"
+                        },
+                        "amp_record": null,
+                        "custom_records": {},
+                        "metadata": "",
+                        "blinding_point": "",
+                        "encrypted_data": "",
+                        "total_amt_msat": "
+[04:35:55] payment result {'payment_hash': 'd4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b', 'value': '500000000', 'creation_date': '1797136554', 'fee': '0', 'payment_preimage': '00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50', 'value_sat': '500000000', 'value_msat': '500000000000', 'payment_request': 'lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn', 'status': 'SUCCEEDED', 'fee_sat': '0', 'fee_msat': '0', 'creation_time_ns': '1797136554053258474', 'htlcs': [{'attempt_id': '1', 'status': 'SUCCEEDED', 'route': {'total_time_lock': 196, 'total_fees': '0', 'total_amt': '500000000', 'hops': [{'chan_id': '118747255865345', 'chan_capacity': '500000000', 'amt_to_forward': '500000000', 'fee': '0', 'expiry': 196, 'amt_to_forward_msat': '500000000000', 'fee_msat': '0', 'pub_key': '02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c', 'tlv_payload': True, 'mpp_record': {'payment_addr': '0fbdd5c22663ca1b6cf19fd1a9742a96c516f0689f6df76befbf2ec3b7457f19', 'total_amt_msat': '500000000000'}, 'amp_record': None, 'custom_records': {}, 'metadata': '', 'blinding_point': '', 'encrypted_data': '', 'total_amt_msat': '0'}], 'total_fees_msat': '0', 'total_amt_msat': '500000000000', 'first_hop_amount_msat': '500000000000', 'custom_channel_data': '', 'source_pub_key': '024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764'}, 'attempt_time_ns': '1797136554256340889', 'resolve_time_ns': '1797136554939734762', 'failure': None, 'preimage': '00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50'}], 'payment_index': '1', 'failure_reason': 'FAILURE_REASON_NONE', 'first_hop_custom_records': {'106823': '00'}}
+[04:35:55] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listpayments
+[04:35:55] OUT: {
+    "payments": [
+        {
+            "payment_hash": "d4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b",
+            "value": "500000000",
+            "creation_date": "1797136554",
+            "fee": "0",
+            "payment_preimage": "00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50",
+            "value_sat": "500000000",
+            "value_msat": "500000000000",
+            "payment_request": "lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn",
+            "status": "SUCCEEDED",
+            "fee_sat": "0",
+            "fee_msat": "0",
+            "creation_time_ns": "1797136554053258474",
+            "htlcs": [
+                {
+                    "attempt_id": "1",
+                    "status": "SUCCEEDED",
+                    "route": {
+                        "total_time_lock": 196,
+                        "total_fees": "0",
+                        "total_amt": "500000000",
+                        "hops": [
+                            {
+                                "chan_id": "118747255865345",
+                                "chan_capacity": "500000000",
+                                "amt_to_forward": "500000000",
+                                "fee": "0",
+                                "expiry": 196,
+                                "amt_to_forward_msat": "500000000000",
+                                "fee_msat": "0",
+                                "pub_key": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+                                "tlv_payload": true,
+                                "mpp_record": {
+                                    "payment_addr": "0fbdd5c22663ca1b6cf19fd1a9742a96c516f0689f6df76befbf2ec3b7457f19",
+                                    "total_amt_msat": "500000
+[04:35:55] ANT A payment value 500000000000 msat fee 0 msat
+[04:35:55] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 listinvoices
+[04:35:55] OUT: {
+    "invoices": [
+        {
+            "memo": "",
+            "r_preimage": "00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50",
+            "r_hash": "d4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b",
+            "value": "500000000",
+            "value_msat": "500000000000",
+            "settled": false,
+            "creation_date": "1797136553",
+            "settle_date": "0",
+            "payment_request": "lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn",
+            "description_hash": "",
+            "expiry": "86400",
+            "fallback_addr": "",
+            "cltv_expiry": "80",
+            "route_hints": [],
+            "private": false,
+            "add_index": "1",
+            "settle_index": "0",
+            "amt_paid": "500000000000",
+            "amt_paid_sat": "500000000",
+            "amt_paid_msat": "500000000000",
+            "state": "ACCEPTED",
+            "htlcs": [
+                {
+                    "chan_id": "118747255865345",
+                    "htlc_index": "0",
+                    "amt_msat": "500000000000",
+                    "accept_height": 113,
+                    "accept_time": "1797136554",
+                    "resolve_time": "0",
+                    "expiry_height": 196,
+                    "state": "ACCEPTED",
+                    "custom_records": {
+                        "106823": "00"
+                    },
+                    "mpp_total_amt_msat": "500000000000",
+                    "amp": null,
+                    "custom_channel_data": "fe0001a1470100"
+                }
+            ],
+            "features": {
+                "8": {
+                    "name": "tlv-onion",
+                    "is_required": true,
+                    "is_known": true
+                },
+     
+[04:35:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 listinvoices
+[04:35:57] OUT: {
+    "invoices": [
+        {
+            "memo": "",
+            "r_preimage": "00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50",
+            "r_hash": "d4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b",
+            "value": "500000000",
+            "value_msat": "500000000000",
+            "settled": true,
+            "creation_date": "1797136553",
+            "settle_date": "1797136555",
+            "payment_request": "lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn",
+            "description_hash": "",
+            "expiry": "86400",
+            "fallback_addr": "",
+            "cltv_expiry": "80",
+            "route_hints": [],
+            "private": false,
+            "add_index": "1",
+            "settle_index": "1",
+            "amt_paid": "500000000000",
+            "amt_paid_sat": "500000000",
+            "amt_paid_msat": "500000000000",
+            "state": "SETTLED",
+            "htlcs": [
+                {
+                    "chan_id": "118747255865345",
+                    "htlc_index": "0",
+                    "amt_msat": "500000000000",
+                    "accept_height": 113,
+                    "accept_time": "1797136554",
+                    "resolve_time": "1797136555",
+                    "expiry_height": 196,
+                    "state": "SETTLED",
+                    "custom_records": {
+                        "106823": "00"
+                    },
+                    "mpp_total_amt_msat": "500000000000",
+                    "amp": null,
+                    "custom_channel_data": "fe0001a1470100"
+                }
+            ],
+            "features": {
+                "8": {
+                    "name": "tlv-onion",
+                    "is_required": true,
+                    "is_known": true
+         
+[04:35:57] ANT B invoice settled, amt paid 500000000 sats
+[04:35:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[04:35:57] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+            "channel_point": "e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb:1",
+            "chan_id": "bb87948a31c261311a3ded5728a43f90622c279dbbb3d8e7980fbbe54000d5e5",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "1499996530",
+            "remote_balance": "500000000",
+            "commit_fee": "2810",
+            "commit_weight": "1116",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "500000000",
+            "total_satoshis_received": "0",
+            "num_updates": "2",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": true,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "5",
+            "uptime": "5",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zero
+[04:35:57] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 listchannels
+[04:35:57] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764",
+            "channel_point": "e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb:1",
+            "chan_id": "bb87948a31c261311a3ded5728a43f90622c279dbbb3d8e7980fbbe54000d5e5",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "500000000",
+            "remote_balance": "1499996530",
+            "commit_fee": "2810",
+            "commit_weight": "1116",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "0",
+            "total_satoshis_received": "500000000",
+            "num_updates": "2",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": false,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "7",
+            "uptime": "7",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zer
+[04:35:57] after payment ANT A local 1499996530 remote 500000000
+[04:35:57] after payment ANT B local 500000000 remote 1499996530
+[04:35:57] recovery: stopping all nodes
+[04:36:01] STARTED pid 25721: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a
+[04:36:01] STARTED pid 25722: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind -datadir=/home/hatch/workspace/ant_regtest/bitcoind_b
+[04:36:01] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[04:36:01] ERR: error: timeout on transient error: Could not connect to the server 127.0.0.1:18443
+
+Make sure the bitcoind server is running and that you are connecting to the correct RPC port.
+Use "bitcoin-cli -help" for more info.
+[04:36:03] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_a -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[04:36:03] OUT: 113
+[04:36:03] RUN: /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoin-cli -datadir=/home/hatch/workspace/ant_regtest/bitcoind_b -regtest -rpcuser=ant -rpcpassword=antpass getblockcount
+[04:36:03] OUT: 113
+[04:36:03] STARTED pid 25805: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest/ant_a --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:18443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333 --rpclisten=127.0.0.1:11009 --listen=127.0.0.1:19735 --restlisten=127.0.0.1:18080 --debuglevel=debug --noseedbackup
+[04:36:03] STARTED pid 25806: /home/hatch/workspace/ant_build/ant --antdir=/home/hatch/workspace/ant_regtest/ant_b --bitcoin.active --bitcoin.regtest --bitcoin.node=bitcoind --bitcoind.rpchost=127.0.0.1:19443 --bitcoind.rpcuser=ant --bitcoind.rpcpass=antpass --bitcoind.zmqpubrawblock=tcp://127.0.0.1:29332 --bitcoind.zmqpubrawtx=tcp://127.0.0.1:29333 --rpclisten=127.0.0.1:11010 --listen=127.0.0.1:19736 --restlisten=127.0.0.1:18081 --debuglevel=debug --noseedbackup
+[04:36:03] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:36:03] ERR: [antcli] rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:11009: connect: connection refused"
+[04:36:05] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:36:05] ERR: [antcli] wallet is encrypted - please unlock using 'antcli unlock', or set password using 'antcli create' if this is the first time starting ant
+[04:36:07] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:36:08] ERR: [antcli] wallet is encrypted - please unlock using 'antcli unlock', or set password using 'antcli create' if this is the first time starting ant
+[04:36:10] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:36:10] ERR: [antcli] wallet is encrypted - please unlock using 'antcli unlock', or set password using 'antcli create' if this is the first time starting ant
+[04:36:12] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:36:12] ERR: [antcli] wallet is encrypted - please unlock using 'antcli unlock', or set password using 'antcli create' if this is the first time starting ant
+[04:36:14] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 getinfo
+[04:36:14] OUT: {
+    "version": "0.21.99-beta commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "commit_hash": "9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "identity_pubkey": "024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764",
+    "alias": "024391e1803bfa457959",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 1,
+    "num_inactive_channels": 0,
+    "num_peers": 1,
+    "block_height": 113,
+    "block_hash": "2f0c24ee0daab802055490ee474197c4ecfe7e78be9e815f424b37bf30bd2ea3",
+    "best_header_timestamp": "1797136548",
+    "synced_to_chain": true,
+    "synced_to_graph": true,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-bli
+[04:36:14] ANT A after restart synced, block height 113, identity 024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764
+[04:36:14] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 getinfo
+[04:36:15] OUT: {
+    "version": "0.21.99-beta commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "commit_hash": "9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6",
+    "identity_pubkey": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+    "alias": "02364f02fd18f1210b03",
+    "color": "#3399ff",
+    "num_pending_channels": 0,
+    "num_active_channels": 1,
+    "num_inactive_channels": 0,
+    "num_peers": 1,
+    "block_height": 113,
+    "block_hash": "2f0c24ee0daab802055490ee474197c4ecfe7e78be9e815f424b37bf30bd2ea3",
+    "best_header_timestamp": "1797136548",
+    "synced_to_chain": true,
+    "synced_to_graph": true,
+    "testnet": false,
+    "chains": [
+        {
+            "chain": "bitcoin",
+            "network": "regtest"
+        }
+    ],
+    "uris": [],
+    "features": {
+        "0": {
+            "name": "data-loss-protect",
+            "is_required": true,
+            "is_known": true
+        },
+        "5": {
+            "name": "upfront-shutdown-script",
+            "is_required": false,
+            "is_known": true
+        },
+        "7": {
+            "name": "gossip-queries",
+            "is_required": false,
+            "is_known": true
+        },
+        "8": {
+            "name": "tlv-onion",
+            "is_required": true,
+            "is_known": true
+        },
+        "12": {
+            "name": "static-remote-key",
+            "is_required": true,
+            "is_known": true
+        },
+        "14": {
+            "name": "payment-addr",
+            "is_required": true,
+            "is_known": true
+        },
+        "17": {
+            "name": "multi-path-payments",
+            "is_required": false,
+            "is_known": true
+        },
+        "19": {
+            "name": "wumbo-channels",
+            "is_required": false,
+            "is_known": true
+        },
+        "23": {
+            "name": "anchors-zero-fee-htlc-tx",
+            "is_required": false,
+            "is_known": true
+        },
+        "25": {
+            "name": "route-bli
+[04:36:15] ANT B after restart synced, block height 113, identity 02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c
+[04:36:15] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_a --network=regtest --rpcserver=127.0.0.1:11009 listchannels
+[04:36:15] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "02364f02fd18f1210b03772be3a1cf23ea6dab3aa72563eea494e830af4e6d973c",
+            "channel_point": "e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb:1",
+            "chan_id": "bb87948a31c261311a3ded5728a43f90622c279dbbb3d8e7980fbbe54000d5e5",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "1499996530",
+            "remote_balance": "500000000",
+            "commit_fee": "2810",
+            "commit_weight": "1116",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "500000000",
+            "total_satoshis_received": "0",
+            "num_updates": "2",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": true,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "1",
+            "uptime": "1",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zero
+[04:36:15] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 listchannels
+[04:36:15] OUT: {
+    "channels": [
+        {
+            "active": true,
+            "remote_pubkey": "024391e1803bfa4579592532c8e9075d1a154ec72703cbee8c956e327da9512764",
+            "channel_point": "e4d50040e5bb0f98e7d8b3bb9d272c62903fa42857ed3d1a3161c2318a9487bb:1",
+            "chan_id": "bb87948a31c261311a3ded5728a43f90622c279dbbb3d8e7980fbbe54000d5e5",
+            "scid": "118747255865345",
+            "scid_str": "108x1x1",
+            "capacity": "2000000000",
+            "local_balance": "500000000",
+            "remote_balance": "1499996530",
+            "commit_fee": "2810",
+            "commit_weight": "1116",
+            "fee_per_kw": "2500",
+            "unsettled_balance": "0",
+            "total_satoshis_sent": "0",
+            "total_satoshis_received": "500000000",
+            "num_updates": "2",
+            "pending_htlcs": [],
+            "csv_delay": 2016,
+            "private": false,
+            "initiator": false,
+            "chan_status_flags": "ChanStatusDefault",
+            "local_chan_reserve_sat": "20000000",
+            "remote_chan_reserve_sat": "20000000",
+            "static_remote_key": false,
+            "commitment_type": "ANCHORS",
+            "lifetime": "1",
+            "uptime": "1",
+            "close_address": "",
+            "push_amount_sat": "0",
+            "thaw_height": 0,
+            "local_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "remote_constraints": {
+                "csv_delay": 2016,
+                "chan_reserve_sat": "20000000",
+                "dust_limit_sat": "354",
+                "max_pending_amt_msat": "1980000000000",
+                "min_htlc_msat": "1",
+                "max_accepted_htlcs": 483
+            },
+            "alias_scids": [],
+            "zer
+[04:36:15] after restart ANT A local 1499996530 remote 500000000
+[04:36:15] RUN: /home/hatch/workspace/ant_build/antcli --antdir=/home/hatch/workspace/ant_regtest/ant_b --network=regtest --rpcserver=127.0.0.1:11010 listinvoices
+[04:36:15] OUT: {
+    "invoices": [
+        {
+            "memo": "",
+            "r_preimage": "00e6f89c649a0d45a2e6ec8ea049c0f6a5c1adc4239141e98cea3701ad6c1d50",
+            "r_hash": "d4567684be73ddc2624e9079d26e39cf09dccec250f3d26bb8f0a4fb5315ee5b",
+            "value": "500000000",
+            "value_msat": "500000000000",
+            "settled": true,
+            "creation_date": "1797136553",
+            "settle_date": "1797136555",
+            "payment_request": "lnbcrt51p43ug9fpp563t8dp97w0wuycjwjpuaym3eeuyaenkz2reay6ac7zj0k5c4aedsdqqcqzzsxqyz5vqsp5p77ats3xv09pkm83nlg6jap2jmz3durgnaklw6l0huhv8d690uvs9qxpqysgqq7lm20u7x27tn38shwwrydqxewe7pqlw5m4ke2ynhyuv3l2tcwmjc2jzrs4pcymflcpt5u6zu9758s4s08dk7c89yhak3nzs6kkyfsgq9tnnfn",
+            "description_hash": "",
+            "expiry": "86400",
+            "fallback_addr": "",
+            "cltv_expiry": "80",
+            "route_hints": [],
+            "private": false,
+            "add_index": "1",
+            "settle_index": "1",
+            "amt_paid": "500000000000",
+            "amt_paid_sat": "500000000",
+            "amt_paid_msat": "500000000000",
+            "state": "SETTLED",
+            "htlcs": [
+                {
+                    "chan_id": "118747255865345",
+                    "htlc_index": "0",
+                    "amt_msat": "500000000000",
+                    "accept_height": 113,
+                    "accept_time": "1797136554",
+                    "resolve_time": "1797136555",
+                    "expiry_height": 196,
+                    "state": "SETTLED",
+                    "custom_records": {
+                        "106823": "00"
+                    },
+                    "mpp_total_amt_msat": "500000000000",
+                    "amp": null,
+                    "custom_channel_data": "fe0001a1470100"
+                }
+            ],
+            "features": {
+                "8": {
+                    "name": "tlv-onion",
+                    "is_required": true,
+                    "is_known": true
+         
+[04:36:15] after restart settled invoice still present, amt paid 500000000
+[04:36:15] ANT REGTEST PASS in 120.9 seconds
+
+Finished UTC: 2026-12-13 04:36:15
+Exit code: 0
+Duration seconds: 121

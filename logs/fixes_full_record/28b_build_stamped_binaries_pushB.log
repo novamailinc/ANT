@@ -1,0 +1,29 @@
+=== STEP 28b: build stamped ant antcli from push B commit ===
+Started UTC: 2026-12-11 22:21:40
+Commit hash: 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/28b_build_stamped_binaries_pushB.log
+
++ PKG=github.com/novamailinc/ant
++ COMMIT=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
++ /home/hatch/workspace/ant_go/go/bin/go build -trimpath -ldflags '-X github.com/novamailinc/ant/build.Commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6 -X github.com/novamailinc/ant/build.CommitHash=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6' -o /home/hatch/workspace/ant_build/ant ./cmd/ant
++ echo 'ant build exit: 0'
+ant build exit: 0
++ /home/hatch/workspace/ant_go/go/bin/go build -trimpath -ldflags '-X github.com/novamailinc/ant/build.Commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6 -X github.com/novamailinc/ant/build.CommitHash=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6' -o /home/hatch/workspace/ant_build/antcli ./cmd/antcli
++ echo 'antcli build exit: 0'
+antcli build exit: 0
++ ls -l /home/hatch/workspace/ant_build/ant /home/hatch/workspace/ant_build/antcli
+-rwxrwx--- 1 root nogroup 117360285 Dec 11 22:22 /home/hatch/workspace/ant_build/ant
+-rwxrwx--- 1 root nogroup  98777832 Dec 11 22:22 /home/hatch/workspace/ant_build/antcli
++ echo '--- ant --version ---'
+--- ant --version ---
++ /home/hatch/workspace/ant_build/ant --version
+ant version 0.21.99-beta commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
++ echo '--- antcli --version ---'
+--- antcli --version ---
++ /home/hatch/workspace/ant_build/antcli --version
+antcli version 0.21.99-beta commit=9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
+
+Finished UTC: 2026-12-11 22:23:01
+Exit code: 0
+Duration seconds: 81

@@ -1,0 +1,32 @@
+=== STEP 48d follow up: channel_backup_restore_force_close subtest only ===
+Started UTC: 2026-12-12 04:52:59
+Step 48d failed only this subtest with a timeout waiting for close channel update sent. The same subtest passed in step 48c, which ran all 392 cases. My changes touch only config parsing and the wumbo test, not channel backup or force close. Checking whether this is a load induced timeout by running the subtest alone.
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:11211 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close
+=== RUN   TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close/from_backup_file_anchors
+    harness_node.go:395: Starting node (name=dave) with PID=25865
+    harness_node.go:395: Starting node (name=carol) with PID=25899
+    harness_node.go:395: Starting node (name=dave) with PID=25994
+    harness_node.go:395: Starting node (name=carol) with PID=26027
+    harness.go:416: finished test: channel_backup_restore_force_close, start height=438, end height=451, mined blocks=13
+=== RUN   TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close/from_backup_file_anchors_w/_zero-conf
+    harness_node.go:395: Starting node (name=dave) with PID=26062
+    harness_node.go:395: Starting node (name=carol) with PID=26087
+    harness_node.go:395: Starting node (name=dave) with PID=26169
+    harness_node.go:395: Starting node (name=carol) with PID=26202
+    harness.go:416: finished test: channel_backup_restore_force_close, start height=451, end height=464, mined blocks=13
+=== NAME  TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close
+    harness.go:416: finished test: channel_backup_restore_force_close, start height=438, end height=464, mined blocks=26
+    harness.go:384: test already cleaned, skipped cleanup
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (108.49s)
+    --- PASS: TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close (99.60s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close/from_backup_file_anchors (48.72s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close/from_backup_file_anchors_w/_zero-conf (50.88s)
+PASS
+ok  	github.com/novamailinc/ant/itest	108.711s
+exit: 0

@@ -54,8 +54,11 @@ type chanFundMaxTestCase struct {
 // the user instructed the wallet to use all remaining funds.
 func testChannelFundMaxError(ht *lntest.HarnessTest) {
 	// Create two new nodes that open a channel between each other for these
-	// tests.
+	// tests. The test cases are written against the non wumbo FundMax
+	// cap, and wumbo is on by default in AETHER, so both nodes opt out
+	// of wumbo explicitly.
 	args := lntest.NodeArgsForCommitType(lnrpc.CommitmentType_ANCHORS)
+	args = append(args, "--protocol.wumbo-channels=false")
 	alice := ht.NewNode("Alice", args)
 	bob := ht.NewNode("Bob", args)
 
@@ -144,8 +147,11 @@ func testChannelFundMaxError(ht *lntest.HarnessTest) {
 // where the user instructed the wallet to use all remaining funds and succeed.
 func testChannelFundMaxWalletAmount(ht *lntest.HarnessTest) {
 	// Create two new nodes that open a channel between each other for these
-	// tests.
+	// tests. The expected balances are written against the non wumbo
+	// FundMax cap, and wumbo is on by default in AETHER, so both nodes
+	// opt out of wumbo explicitly.
 	args := lntest.NodeArgsForCommitType(lnrpc.CommitmentType_ANCHORS)
+	args = append(args, "--protocol.wumbo-channels=false")
 	alice := ht.NewNode("Alice", args)
 	bob := ht.NewNode("Bob", args)
 
@@ -436,13 +442,20 @@ func testChannelFundMaxMaxChanSize(ht *lntest.HarnessTest) {
 			st := ht.Subtest(t)
 
 			// Configure Alice with a restrictive maxChanSize (5M
-			// sats), which is below both protocol maximums.
+			// sats), which is below both protocol maximums. Wumbo
+			// is on by default in AETHER, so the non wumbo case
+			// opts out explicitly.
 			aliceArgs := []string{
 				"--maxchansize=5000000",
 			}
 			if tc.wumbo {
 				aliceArgs = append(
 					aliceArgs, "--protocol.wumbo-channels",
+				)
+			} else {
+				aliceArgs = append(
+					aliceArgs,
+					"--protocol.wumbo-channels=false",
 				)
 			}
 
@@ -452,6 +465,10 @@ func testChannelFundMaxMaxChanSize(ht *lntest.HarnessTest) {
 			var bobArgs []string
 			if tc.wumbo {
 				bobArgs = []string{"--protocol.wumbo-channels"}
+			} else {
+				bobArgs = []string{
+					"--protocol.wumbo-channels=false",
+				}
 			}
 			bob := st.NewNode("Bob", bobArgs)
 

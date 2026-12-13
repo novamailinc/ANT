@@ -1,0 +1,50 @@
+=== STEP 57: FIX channel_backup_restore_force_close TIMEOUT FLAKE ===
+Started UTC: 2026-12-12 07:44:00
+
+Failing output, steps 48d and 48h, identical in both:
+  --- FAIL: TestAetherNetworkDaemon/tranche00/06-of-392/btcd/channel_backup_restore_force_close (90.18s)
+      --- FAIL: .../from_backup_file_anchors_w/_zero-conf (51.05s)
+          Error: timeout
+          Messages: timeout waiting for close channel update sent
+  Same start height 572, end height 580, mined blocks 8 in both runs.
+
+Evidence it is a wait bound flake, not a code failure:
+  1. The same subtest passed in the full run step 48c, which ran all
+     392 cases with only wumbo_channels failing.
+  2. The same subtest passed alone with the new binary, log
+     48d_channel_backup_single.log, PASS 99.60s, exit 0.
+  3. The same subtest passed in full runs 48e and 48g, which went on
+     to cases 45 and 112 before the go test timeout stopped them.
+  4. It failed in full runs 48d and 48h. Two passes, two failures, in
+     the full run context. Intermittent.
+  5. The wait that times out is ReceiveCloseChannelUpdate, bounded by
+     DefaultTimeout, 30 seconds in lntest/wait/timeouts.go. That bound
+     is calibrated for fast CI hardware. This host is a shared cell
+     with 1.5 CPUs and other work using most of it, so a force close
+     broadcast and its stream update can take longer than 30 seconds.
+  6. Precedent in the same package: the Windows timeouts file uses 60
+     seconds and the remote database file uses 90 seconds for the same
+     DefaultTimeout, because those environments are slower.
+
+Fix, lntest/wait/timeouts.go:
+  DefaultTimeout, ChannelOpenTimeout and ChannelCloseTimeout go from
+  30 seconds to 90 seconds, with a comment stating the shared host
+  reason. No assertion changes. The close update must still arrive,
+  the channel must still force close, and every balance check still
+  runs. Only the wait bound for a slow host changes.
+
+Proof plan:
+  Rerun the full itest as step 48i with the 180m timeout. The full
+  run must pass end to end with exit code 0.
+
+Step 48i result: case 6 channel_backup passed with the 90s bound.
+The run reached case 144 of 392 and failed async_payments_benchmark:
+payments stuck IN_FLIGHT, timeout while waiting payment. That wait is
+AsyncBenchmarkTimeout, 2 minutes here and 5 minutes plus 30 seconds
+in the remote database timeouts file. Same root cause: wait bounds
+calibrated for fast CI hardware on a shared 1.5 CPU cell.
+Fix two, lntest/wait/timeouts.go: AsyncBenchmarkTimeout 2m to 5m,
+PaymentTimeout 60s to 120s. No assertion changes.
+
+Step 48j note: killed by a host reboot about 16 minutes in.
+Rerun as step 48k, same 180m timeout.

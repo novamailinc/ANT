@@ -616,7 +616,12 @@ func setUpNewTower(ht *lntest.HarnessTest, name, externalIP string) ([]byte,
 
 	port := port.NextAvailablePort()
 
-	listenAddr := fmt.Sprintf("0.0.0.0:%d", port)
+	// Listen on loopback explicitly. An unspecified listen address is
+	// reported back as the IPv6 unspecified address, and dialing that
+	// address is not treated as local by this host, so the client
+	// connection leaves through the egress proxy and times out. The
+	// external IP above still covers the URI display check.
+	listenAddr := fmt.Sprintf("127.0.0.1:%d", port)
 
 	// Set up the new watchtower.
 	tower := ht.NewNode(name, []string{

@@ -966,9 +966,15 @@ func DefaultConfig() Config {
 //  4. Parse CLI options and overwrite/add any specified options
 func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 	// Pre-parse the command line options to pick up an alternative config
-	// file.
+	// file. AllowBoolValues is set on every parser so a boolean option
+	// can be set to false explicitly, for example
+	// --protocol.wumbo-channels=false. AETHER turns wumbo channels on by
+	// default, so the opt out must work.
 	preCfg := DefaultConfig()
-	if _, err := flags.Parse(&preCfg); err != nil {
+	preParser := flags.NewParser(
+		&preCfg, flags.Default|flags.AllowBoolValues,
+	)
+	if _, err := preParser.Parse(); err != nil {
 		return nil, err
 	}
 
@@ -1010,7 +1016,10 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 	// Next, load any additional configuration options from the file.
 	var configFileError error
 	cfg := preCfg
-	fileParser := flags.NewParser(&cfg, flags.Default)
+	// AllowBoolValues lets a boolean option be set to false explicitly,
+	// for example --protocol.wumbo-channels=false. AETHER turns wumbo
+	// channels on by default, so the opt out must work.
+	fileParser := flags.NewParser(&cfg, flags.Default|flags.AllowBoolValues)
 	err := flags.NewIniParser(fileParser).ParseFile(configFilePath)
 	if err != nil {
 		// If it's a parsing related error, then we'll return
@@ -1027,7 +1036,7 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 
 	// Finally, parse the remaining command line options again to ensure
 	// they take precedence.
-	flagParser := flags.NewParser(&cfg, flags.Default)
+	flagParser := flags.NewParser(&cfg, flags.Default|flags.AllowBoolValues)
 	if _, err := flagParser.Parse(); err != nil {
 		return nil, err
 	}

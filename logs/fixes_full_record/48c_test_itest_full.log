@@ -1,0 +1,33 @@
+=== STEP 48c: go test itest full run rerun 40m timeout ===
+Started UTC: 2026-12-12 01:39:40
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 40m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48c_test_itest_full.log
+
+=========> tranche 0 finished, tested 392 cases, mined blocks: 719
+--- FAIL: TestAetherNetworkDaemon (2131.38s)
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:10361 with the chain backend...
+    --- FAIL: TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels (12.31s)
+        harness_node.go:395: Starting node (name=wumbo) with PID=48299
+        harness_node.go:395: Starting node (name=mini) with PID=48351
+        harness.go:1264: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness.go:1264
+            	            				/home/hatch/workspace/ant/itest/ant_wumbo_channels_test.go:35
+            	            				/home/hatch/workspace/ant/lntest/harness.go:338
+            	            				/home/hatch/workspace/ant/itest/ant_test.go:147
+            	Error:      	Expected value not to be nil.
+            	Test:       	TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels
+            	Messages:   	expected channel opening to fail
+        harness.go:416: finished test: wumbo_channels, start height=1157, end height=1158, mined blocks=1
+        harness.go:375: test failed, skipped cleanup
+    ant_test.go:155: Failure time: 2026-12-12 02:16:01.468
+FAIL
+FAIL	github.com/novamailinc/ant/itest	2131.582s
+FAIL
+
+Finished UTC: 2026-12-12 02:16:02
+Exit code: 1
+Duration seconds: 2182

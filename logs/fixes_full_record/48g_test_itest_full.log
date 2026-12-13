@@ -1,0 +1,575 @@
+=== STEP 48g: go test itest full run rerun after wumbo fix ===
+Started UTC: 2026-12-12 05:59:34
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 90m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48g_test_itest_full.log
+
+panic: test timed out after 1h30m0s
+	running tests:
+		TestAetherNetworkDaemon (1h30m0s)
+		TestAetherNetworkDaemon/tranche00/112-of-392/btcd/sendpayment_amp_invoice (3s)
+		TestAetherNetworkDaemon/tranche00/112-of-392/btcd/sendpayment_amp_invoice/native_payaddr (3s)
+
+goroutine 43206 [running]:
+testing.(*M).startAlarm.func1()
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2961 +0x34a
+created by time.goFunc
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [chan receive, 90 minutes]:
+testing.(*T).Run(0x23f7061bed88, {0x1c750e1?, 0x23f705dddaa0?}, 0x3cc2bd8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+testing.runTests.func1(0x23f7061bed88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2744 +0x37
+testing.tRunner(0x23f7061bed88, 0x23f705dddbc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+testing.runTests({0x1c7d0cc, 0x1a}, {0x1c8e299, 0x20}, 0x23f706195500, {0x3defe98, 0x1, 0x1}, {0xc2bf5be4b2063701, 0x4e94c1df490, ...})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2742 +0x510
+testing.(*M).Run(0x23f7061acfa0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2602 +0x6af
+main.main()
+	_testmain.go:46 +0x9b
+
+goroutine 9 [chan receive]:
+testing.(*T).Run(0x23f7061befc8, {0x23f70732adc0?, 0x23f706e2bef8?}, 0x23f706b1f320)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+github.com/novamailinc/ant/itest.TestAetherNetworkDaemon(0x23f7061befc8)
+	/home/hatch/workspace/ant/itest/ant_test.go:140 +0x3c5
+testing.tRunner(0x23f7061befc8, 0x3cc2bd8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 10 [select, 90 minutes]:
+github.com/btcsuite/btcd/rpcclient.(*Client).sendPostHandler(0x23f7061fc0e0, {0x3cb5338, 0x23f7061b0eb0})
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:928 +0xe5
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1224 +0x14c
+
+goroutine 11 [chan receive, 90 minutes]:
+github.com/btcsuite/btcd/rpcclient.(*Client).start.func1()
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1226 +0x29
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1225 +0x1a7
+
+goroutine 43203 [IO wait]:
+internal/poll.runtime_pollWait(0x75bdf76c2000, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x23f7075a7000?, 0x23f7078caa80?, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x23f7075a7000, {0x23f7078caa80, 0xa80, 0xa80})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:170 +0x2a8
+net.(*netFD).Read(0x23f7075a7000, {0x23f7078caa80?, 0x75bdf7696f60?, 0x23f707a6ba20?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/fd_posix.go:68 +0x25
+net.(*conn).Read(0x23f70796aea0, {0x23f7078caa80?, 0x23f707a6ba48?, 0x0?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/net.go:196 +0x45
+crypto/tls.(*Conn).readFromUntil(0x23f7077ff408, {0x3ca3cf8, 0x23f70796aea0}, 0x23f707a6bc68?)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:820 +0xf4
+crypto/tls.(*Conn).readRecordOrCCS(0x23f7077ff408, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:626 +0x3fb
+crypto/tls.(*Conn).readRecord(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:588
+crypto/tls.(*Conn).Read(0x23f7077ff408, {0x23f707388000, 0x8000, 0x23f707a6bda8?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:1392 +0x148
+bufio.(*Reader).Read(0x23f707954d20, {0x23f7061fcd64, 0x9, 0x23f707a6bd60?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/bufio/bufio.go:245 +0x193
+io.ReadAtLeast({0x3c9f0d8, 0x23f707954d20}, {0x23f7061fcd64, 0x9, 0x9}, 0x9)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/io/io.go:335 +0x83
+io.ReadFull(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/io/io.go:354
+golang.org/x/net/http2.readFrameHeader({0x23f7061fcd64, 0x9, 0xe?}, {0x3c9f0d8?, 0x23f707954d20?})
+	/home/hatch/go/pkg/mod/golang.org/x/net@v0.57.0/http2/frame.go:250 +0x65
+golang.org/x/net/http2.(*Framer).ReadFrameHeader(0x23f7061fcd20)
+	/home/hatch/go/pkg/mod/golang.org/x/net@v0.57.0/http2/frame.go:513 +0x67
+google.golang.org/grpc/internal/transport.(*framer).readFrame(0x23f7075a7580)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/http_util.go:493 +0x45
+google.golang.org/grpc/internal/transport.(*http2Client).reader(0x23f706dfe488, 0x23f70790e0e0)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/http2_client.go:1707 +0x1ba
+created by google.golang.org/grpc/internal/transport.NewHTTP2Client in goroutine 43184
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/http2_client.go:420 +0x1e1d
+
+goroutine 13 [IO wait]:
+internal/poll.runtime_pollWait(0x75be45c1a800, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x23f70619c980?, 0x23f706a00000?, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x23f70619c980, {0x23f706a00000, 0x5500, 0x5500})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:170 +0x2a8
+net.(*netFD).Read(0x23f70619c980, {0x23f706a00000?, 0x196?, 0x23f705d13ac8?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/fd_posix.go:68 +0x25
+net.(*conn).Read(0x23f7061902f8, {0x23f706a00000?, 0x23f705d13af0?, 0x8a?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/net.go:196 +0x45
+crypto/tls.(*Conn).readFromUntil(0x23f70622ac08, {0x3ca3cf8, 0x23f7061902f8}, 0x23f705d13d10?)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:820 +0xf4
+crypto/tls.(*Conn).readRecordOrCCS(0x23f70622ac08, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:626 +0x3fb
+crypto/tls.(*Conn).readRecord(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:588
+crypto/tls.(*Conn).Read(0x23f70622ac08, {0x23f705ec1000, 0x1000, 0x23f705d13dd0?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:1392 +0x148
+bufio.(*Reader).Read(0x23f705dab200, {0x23f7069c4688, 0x2, 0x4274a5?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/bufio/bufio.go:245 +0x193
+github.com/btcsuite/websocket.(*Conn).readFull(0x23f705e393b0, {0x23f7069c4688, 0x2, 0x8})
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:542 +0x55
+github.com/btcsuite/websocket.(*Conn).advanceFrame(0x23f705e393b0)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:566 +0x89
+github.com/btcsuite/websocket.(*Conn).NextReader(0x23f705e393b0)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:706 +0x45
+github.com/btcsuite/websocket.(*Conn).ReadMessage(0x23f7061fc7e0?)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:769 +0x13
+github.com/btcsuite/btcd/rpcclient.(*Client).wsInHandler(0x23f7061fc7e0)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:492 +0x56
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1239 +0x24b
+
+goroutine 14 [select]:
+github.com/btcsuite/btcd/rpcclient.(*Client).wsOutHandler(0x23f7061fc7e0)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:528 +0x8f
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1240 +0x296
+
+goroutine 15 [chan receive]:
+github.com/btcsuite/btcd/integration/rpctest.(*memWallet).chainSyncer(0x23f7061a8900)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:232 +0x5a
+created by github.com/btcsuite/btcd/integration/rpctest.(*memWallet).Start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:164 +0x59
+
+goroutine 462 [IO wait]:
+internal/poll.runtime_pollWait(0x75be45c1a600, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x23f705e10100?, 0x23f705dcb500?, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x23f705e10100, {0x23f705dcb500, 0xa80, 0xa80})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:170 +0x2a8
+net.(*netFD).Read(0x23f705e10100, {0x23f705dcb500?, 0x5a663f?, 0x23f705d12ac8?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/fd_posix.go:68 +0x25
+net.(*conn).Read(0x23f7064ab828, {0x23f705dcb500?, 0x23f705d12af0?, 0x23f707400000?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/net.go:196 +0x45
+crypto/tls.(*Conn).readFromUntil(0x23f705e66008, {0x3ca3cf8, 0x23f7064ab828}, 0x23f705d12d10?)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:820 +0xf4
+crypto/tls.(*Conn).readRecordOrCCS(0x23f705e66008, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:626 +0x3fb
+crypto/tls.(*Conn).readRecord(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:588
+crypto/tls.(*Conn).Read(0x23f705e66008, {0x23f70621d000, 0x1000, 0x23f705d12dd0?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/crypto/tls/conn.go:1392 +0x148
+bufio.(*Reader).Read(0x23f7069fcba0, {0x23f7079172e8, 0x2, 0x4274a5?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/bufio/bufio.go:245 +0x193
+github.com/btcsuite/websocket.(*Conn).readFull(0x23f705e38690, {0x23f7079172e8, 0x2, 0x8})
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:542 +0x55
+github.com/btcsuite/websocket.(*Conn).advanceFrame(0x23f705e38690)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:566 +0x89
+github.com/btcsuite/websocket.(*Conn).NextReader(0x23f705e38690)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:706 +0x45
+github.com/btcsuite/websocket.(*Conn).ReadMessage(0x23f7069da2a0?)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/websocket@v0.0.0-20150119174127-31079b680792/conn.go:769 +0x13
+github.com/btcsuite/btcd/rpcclient.(*Client).wsInHandler(0x23f7069da2a0)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:492 +0x56
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1239 +0x24b
+
+goroutine 43147 [IO wait]:
+internal/poll.runtime_pollWait(0x75bdf7680400, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x23f7073f2200?, 0x23f706e22000?, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x23f7073f2200, {0x23f706e22000, 0x1000, 0x1000})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:170 +0x2a8
+net.(*netFD).Read(0x23f7073f2200, {0x23f706e22000?, 0x4ddf40?, 0x23f7073f2200?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/fd_posix.go:68 +0x25
+net.(*conn).Read(0x23f705d82f20, {0x23f706e22000?, 0x0?, 0x72?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/net.go:196 +0x45
+net/http.(*connReader).Read(0x23f706d6c780, {0x23f706e22000, 0x1000, 0x1000})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/http/server.go:852 +0x150
+bufio.(*Reader).fill(0x23f7076bed20)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/bufio/bufio.go:113 +0x103
+bufio.(*Reader).Peek(0x23f7076bed20, 0x4)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/bufio/bufio.go:152 +0x52
+net/http.(*conn).serve(0x23f7073fd680, {0x3cb5300, 0x23f706ae5d10})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/http/server.go:2197 +0x833
+created by net/http.(*Server).Serve in goroutine 920
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/http/server.go:3608 +0x4fd
+
+goroutine 43204 [select]:
+google.golang.org/grpc.newClientStreamWithParams.func4()
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:442 +0x8e
+created by google.golang.org/grpc.newClientStreamWithParams in goroutine 43168
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:441 +0xeb7
+
+goroutine 480 [select, 89 minutes]:
+github.com/btcsuite/btcd/rpcclient.(*Client).sendPostHandler(0x23f7061fc2a0, {0x3cb5338, 0x23f705e1aaa0})
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:928 +0xe5
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1224 +0x14c
+
+goroutine 38072 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f707c7a480, {0x3cb5338, 0x23f70772f8b0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 38085
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 463 [select, 33 minutes]:
+github.com/btcsuite/btcd/rpcclient.(*Client).wsOutHandler(0x23f7069da2a0)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:528 +0x8f
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1240 +0x296
+
+goroutine 37640 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f7062e8190, {0x3cb5338, 0x23f706d32550})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 37630
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 481 [chan receive, 89 minutes]:
+github.com/btcsuite/btcd/rpcclient.(*Client).start.func1()
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1226 +0x29
+created by github.com/btcsuite/btcd/rpcclient.(*Client).start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/rpcclient/infrastructure.go:1225 +0x1a7
+
+goroutine 464 [chan receive]:
+github.com/btcsuite/btcd/integration/rpctest.(*memWallet).chainSyncer(0x23f7061a8a20)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:232 +0x5a
+created by github.com/btcsuite/btcd/integration/rpctest.(*memWallet).Start in goroutine 9
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:164 +0x59
+
+goroutine 43150 [select]:
+google.golang.org/grpc.newClientStreamWithParams.func4()
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:442 +0x8e
+created by google.golang.org/grpc.newClientStreamWithParams in goroutine 43168
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:441 +0xeb7
+
+goroutine 3815 [chan receive, 83 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70756e8c0, {0x3cb5338, 0x23f7078c6a50})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 3571
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 37635 [chan send, 13 minutes]:
+github.com/novamailinc/ant/itest.(*middlewareHarness).interceptUnary(0x23f706c4c030, {0x1c7d4a8, 0x1a}, {0x3c9e5b8, 0x23f706d32140}, {0x3643708, 0x23f706d158d0}, 0x0, 0x0, 0x0)
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:866 +0x4d3
+created by github.com/novamailinc/ant/itest.middlewareResponseManipulationTest in goroutine 37604
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:491 +0x4f4
+
+goroutine 43183 [chan receive]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70791b040, {0x3cb5338, 0x23f706de7270})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 43168
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 920 [IO wait]:
+internal/poll.runtime_pollWait(0x75be45c1a400, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x23f705e10280?, 0x100?, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept(0x23f705e10280)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:618 +0x27d
+net.(*netFD).accept(0x23f705e10280)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/fd_unix.go:149 +0x29
+net.(*TCPListener).accept(0x23f7069a5ec0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/tcpsock_posix.go:159 +0x1b
+net.(*TCPListener).Accept(0x23f7069a5ec0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/tcpsock.go:387 +0x30
+net/http.(*Server).Serve(0x23f7061b2f00, {0x3cb1c00, 0x23f7069a5ec0})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/http/server.go:3578 +0x379
+net/http.(*Server).ListenAndServe(0x23f7061b2f00)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/http/server.go:3489 +0x71
+github.com/novamailinc/ant/lntest.(*FeeService).Start.func1()
+	/home/hatch/workspace/ant/lntest/fee_service.go:106 +0x5b
+created by github.com/novamailinc/ant/lntest.(*FeeService).Start in goroutine 9
+	/home/hatch/workspace/ant/lntest/fee_service.go:103 +0x6b
+
+goroutine 43146 [chan receive]:
+testing.(*T).Run(0x23f707426d88, {0x1c63166?, 0x18?}, 0x23f7069c9530)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+github.com/novamailinc/ant/itest.testSendPaymentAMPInvoice(0x23f7069fd3e0)
+	/home/hatch/workspace/ant/itest/ant_amp_test.go:23 +0x74
+github.com/novamailinc/ant/lntest.(*HarnessTest).RunTestCase(0x1c7523a?, 0x17?)
+	/home/hatch/workspace/ant/lntest/harness.go:338 +0x48
+github.com/novamailinc/ant/itest.TestAetherNetworkDaemon.func1(0x23f707426d88?)
+	/home/hatch/workspace/ant/itest/ant_test.go:147 +0x95
+testing.tRunner(0x23f707426d88, 0x23f706b1f320)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 9
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 919 [select, 89 minutes]:
+github.com/novamailinc/ant/lntest.(*HarnessTest).Start.func1()
+	/home/hatch/workspace/ant/lntest/harness.go:182 +0x8b
+created by github.com/novamailinc/ant/lntest.(*HarnessTest).Start in goroutine 9
+	/home/hatch/workspace/ant/lntest/harness.go:181 +0x6c
+
+goroutine 37634 [chan send, 13 minutes]:
+github.com/novamailinc/ant/itest.(*middlewareHarness).interceptUnary(0x23f706c4c030, {0x1c7d4a8, 0x1a}, {0x3c9e5b8, 0x23f7075f5d60}, {0x36aedb0, 0x23f70690bdc0}, 0x0, 0x0, 0x0)
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:866 +0x4d3
+created by github.com/novamailinc/ant/itest.middlewareResponseManipulationTest in goroutine 37604
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:467 +0x2bc
+
+goroutine 4982 [chan receive, 81 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f7076618b0, {0x3cb5338, 0x23f707716e10})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 4722
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 13011 [chan receive, 67 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f707591ec0, {0x3cb5338, 0x23f70765d7c0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 12935
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 19892 [chan receive, 51 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f706c21420, {0x3cb5338, 0x23f706949810})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 19857
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 37580 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70779ed70, {0x3cb5338, 0x23f70778c910})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 37630
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 38070 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f707c7a420, {0x3cb5338, 0x23f70772f810})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 38085
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 43176 [IO wait]:
+internal/poll.runtime_pollWait(0x75bdf76c9c00, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x23f705daa9c0?, 0x23f706ab0400?, 0x1)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Read(0x23f705daa9c0, {0x23f706ab0400, 0x200, 0x200})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:170 +0x2a8
+os.(*File).read(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/file_posix.go:30
+os.(*File).Read(0x23f70796adf0, {0x23f706ab0400?, 0x3c9ed38?, 0x0?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/file.go:144 +0x4f
+bytes.(*Buffer).ReadFrom(0x23f706962960, {0x3c9e1d8, 0x23f70796adf0})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/bytes/buffer.go:229 +0x98
+io.copyBuffer({0x3c9e458, 0x23f706962960}, {0x3c9e1d8, 0x23f70796adf0}, {0x0, 0x0, 0x0})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/io/io.go:415 +0x151
+io.Copy(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/io/io.go:388
+os.genericWriteTo(0x23f70796adf0?, {0x3c9e458?, 0x23f706962960?})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/file.go:295 +0x35
+os.(*File).WriteTo(0x23f70796adf0, {0x3c9e458, 0x23f706962960})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/file.go:273 +0x9c
+io.copyBuffer({0x3c9e458, 0x23f706962960}, {0x3c9e258, 0x23f70796adf0}, {0x0, 0x0, 0x0})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/io/io.go:411 +0x9d
+io.Copy(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/io/io.go:388
+os/exec.(*Cmd).writerDescriptor.func1()
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/exec/exec.go:613 +0x34
+os/exec.(*Cmd).Start.func2(0x23f7075b25b0?)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/exec/exec.go:768 +0x2c
+created by os/exec.(*Cmd).Start in goroutine 43168
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/os/exec/exec.go:767 +0x92b
+
+goroutine 19005 [chan receive, 53 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f7062e9290, {0x3cb5338, 0x23f70760f090})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 19002
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 18655 [chan receive, 55 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f706e21980, {0x3cb5338, 0x23f706948dc0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 18651
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 8944 [chan receive, 73 minutes]:
+github.com/btcsuite/btcd/integration/rpctest.(*memWallet).chainSyncer(0x23f7076def30)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:232 +0x5a
+created by github.com/btcsuite/btcd/integration/rpctest.(*memWallet).Start in goroutine 8889
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:164 +0x59
+
+goroutine 37639 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f7062e80f0, {0x3cb5338, 0x23f706d32500})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 37630
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 43149 [select]:
+google.golang.org/grpc/internal/transport.(*controlBuffer).get(0x23f706eeed80, 0x1)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/controlbuf.go:420 +0x10a
+google.golang.org/grpc/internal/transport.(*loopyWriter).run(0x23f707cf0640)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/controlbuf.go:595 +0x78
+google.golang.org/grpc/internal/transport.NewHTTP2Client.func6()
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/http2_client.go:478 +0xdb
+created by google.golang.org/grpc/internal/transport.NewHTTP2Client in goroutine 43184
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/http2_client.go:476 +0x23e5
+
+goroutine 37517 [chan send, 13 minutes]:
+github.com/novamailinc/ant/itest.(*middlewareHarness).interceptUnary(0x23f7069b4c60, {0x1c7d4a8, 0x1a}, {0x3c9e5b8, 0x23f70759a050}, {0x36aedb0, 0x23f707827280}, 0x1, 0x0, 0x0)
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:866 +0x4d3
+created by github.com/novamailinc/ant/itest.middlewareResponseManipulationTest in goroutine 37533
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:467 +0x2bc
+
+goroutine 19893 [chan receive, 51 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f706c21480, {0x3cb5338, 0x23f706949860})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 19857
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 18654 [chan receive, 55 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f706e21930, {0x3cb5338, 0x23f706948d70})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 18651
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 3345 [chan receive, 85 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f706ad29f0, {0x3cb5338, 0x23f7074c5cc0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 3121
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 43205 [select]:
+google.golang.org/grpc/internal/transport.(*recvBufferReader).readMessageHeaderClient(0x23f706cd20e8, {0x23f706b4f7b0, 0x5, 0x5})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/transport.go:302 +0xa9
+google.golang.org/grpc/internal/transport.(*recvBufferReader).ReadMessageHeader(0x23f706cd20e8, {0x23f706b4f7b0?, 0x23f706dfe488?, 0x23f706cd2000?})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/transport.go:248 +0x45
+google.golang.org/grpc/internal/transport.(*transportReader).ReadMessageHeader(0x23f706cd20c8, {0x23f706b4f7b0?, 0x23f706baea60?, 0x7aa6b0?})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/transport.go:561 +0x25
+google.golang.org/grpc/internal/transport.(*Stream).ReadMessageHeader(0x23f706cd2000, {0x23f706b4f7b0, 0x5, 0x5})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/transport/transport.go:470 +0xa9
+google.golang.org/grpc.(*parser).recvMsg(0x23f706b4f7a0, 0x400000)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/rpc_util.go:786 +0x3a
+google.golang.org/grpc.recvAndDecompress(0x23f706b4f7a0, {0x3ca5cd8, 0x23f706cd2000}, {0x0, 0x0}, 0x400000, 0x0, {0x0, 0x0}, 0x0)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/rpc_util.go:945 +0x97
+google.golang.org/grpc.recv(0x23f70611fce8?, {0x75bdf7764830, 0x3e710a0}, {0x3ca5cd8?, 0x23f706cd2000?}, {0x0?, 0x0?}, {0x36b47c0, 0x23f70780a7b0}, 0x400000, ...)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/rpc_util.go:1054 +0xab
+google.golang.org/grpc.(*csAttempt).recvMsg(0x23f706b4f770, {0x36b47c0, 0x23f70780a7b0}, 0x23f706957c20?)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:1189 +0x345
+google.golang.org/grpc.(*clientStream).RecvMsg.func1(0x1c592c5?)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:1036 +0x1f
+google.golang.org/grpc.(*clientStream).withRetry(0x23f706957c20, 0x23f706baef00, 0x23f706baeef0)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:840 +0x39e
+google.golang.org/grpc.(*clientStream).RecvMsg(0x23f706957c20, {0x36b47c0?, 0x23f70780a7b0?})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream.go:1035 +0x149
+google.golang.org/grpc.(*GenericClientStream[...]).Recv(0x1e04a80)
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/stream_interfaces.go:185 +0x4e
+github.com/novamailinc/ant/lntest/node.(*HarnessNode).waitTillServerState.func1()
+	/home/hatch/workspace/ant/lntest/node/harness_node.go:527 +0x58
+created by github.com/novamailinc/ant/lntest/node.(*HarnessNode).waitTillServerState in goroutine 43168
+	/home/hatch/workspace/ant/lntest/node/harness_node.go:525 +0xe9
+
+goroutine 19006 [chan receive, 53 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f7062e92c0, {0x3cb5338, 0x23f70760f0e0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 19002
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 43168 [select]:
+github.com/novamailinc/ant/lntest/node.(*HarnessNode).waitTillServerState(0x23f706bc3ab4?, 0x3cc3ab0)
+	/home/hatch/workspace/ant/lntest/node/harness_node.go:541 +0x165
+github.com/novamailinc/ant/lntest/node.(*HarnessNode).WaitUntilServerActive(...)
+	/home/hatch/workspace/ant/lntest/node/harness_node.go:220
+github.com/novamailinc/ant/lntest/node.(*HarnessNode).initAetherClient(0x23f707909b80)
+	/home/hatch/workspace/ant/lntest/node/harness_node.go:559 +0x2e
+github.com/novamailinc/ant/lntest/node.(*HarnessNode).Start(0x23f707909b80, {0x3cb5338?, 0x23f7073f4dc0?})
+	/home/hatch/workspace/ant/lntest/node/harness_node.go:457 +0x2d7
+github.com/novamailinc/ant/lntest.(*HarnessTest).NewNode(0x23f7062efda0, {0x1c5572c, 0x5}, {0x0?, 0x23f706a92cf8?, 0x40?})
+	/home/hatch/workspace/ant/lntest/harness.go:528 +0x112
+github.com/novamailinc/ant/lntest.(*HarnessTest).NewNodeWithCoins(0x23f7062efda0, {0x1c5572c?, 0x8c670922bf70ec4b?}, {0x0?, 0x23f706a92d98?, 0x668a78?})
+	/home/hatch/workspace/ant/lntest/harness.go:547 +0x26
+github.com/novamailinc/ant/itest.newMppTestScenario(0x23f7062efda0)
+	/home/hatch/workspace/ant/itest/ant_mpp_test.go:415 +0x2f
+github.com/novamailinc/ant/itest.testSendPaymentAMPInvoiceCase(0x23f7062efda0, 0x0)
+	/home/hatch/workspace/ant/itest/ant_amp_test.go:42 +0x31
+github.com/novamailinc/ant/itest.testSendPaymentAMPInvoice.func1(0x23f7069e4488?)
+	/home/hatch/workspace/ant/itest/ant_amp_test.go:25 +0x25
+testing.tRunner(0x23f7069e4488, 0x23f7069c9530)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 43146
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 43181 [chan receive]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70791afe0, {0x3cb5338, 0x23f706de7180})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 43168
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 37581 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70779eda0, {0x3cb5338, 0x23f70778c960})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 37630
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 26990 [chan receive, 33 minutes]:
+github.com/btcsuite/btcd/integration/rpctest.(*memWallet).chainSyncer(0x23f707696360)
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:232 +0x5a
+created by github.com/btcsuite/btcd/integration/rpctest.(*memWallet).Start in goroutine 26908
+	/home/hatch/go/pkg/mod/github.com/btcsuite/btcd@v0.26.0/integration/rpctest/memwallet.go:164 +0x59
+
+goroutine 37582 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70779ee70, {0x3cb5338, 0x23f70778c9b0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 37630
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 37638 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f7062e80c0, {0x3cb5338, 0x23f706d324b0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 37630
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 37518 [chan send, 13 minutes]:
+github.com/novamailinc/ant/itest.(*middlewareHarness).interceptUnary(0x23f7069b4c60, {0x1c7d4a8, 0x1a}, {0x3c9e5b8, 0x23f70759a320}, {0x3643708, 0x23f7075f1a20}, 0x1, 0x0, 0x0)
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:866 +0x4d3
+created by github.com/novamailinc/ant/itest.middlewareResponseManipulationTest in goroutine 37533
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:491 +0x4f4
+
+goroutine 37519 [chan send, 13 minutes]:
+github.com/novamailinc/ant/itest.(*middlewareHarness).interceptStream(0x23f7069b4c60, {0x1c91918, 0x21}, {0x3c9e5d8, 0x23f7078203c0}, {0x3c9e5f8, 0x23f707827580}, 0x1)
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:933 +0x5ab
+created by github.com/novamailinc/ant/itest.middlewareResponseManipulationTest in goroutine 37533
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:516 +0x74c
+
+goroutine 38071 [chan receive, 13 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f707c7a450, {0x3cb5338, 0x23f70772f860})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 38085
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 37595 [chan send, 13 minutes]:
+github.com/novamailinc/ant/itest.(*middlewareHarness).interceptStream(0x23f706c4c030, {0x1c91918, 0x21}, {0x3c9e5d8, 0x23f707993410}, {0x3c9e5f8, 0x23f7077ab000}, 0x0)
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:933 +0x5ab
+created by github.com/novamailinc/ant/itest.middlewareResponseManipulationTest in goroutine 37604
+	/home/hatch/workspace/ant/itest/ant_rpc_middleware_interceptor_test.go:516 +0x74c
+
+goroutine 43182 [chan receive]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f70791b010, {0x3cb5338, 0x23f706de71d0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 43168
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 25881 [chan receive, 37 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f707813160, {0x3cb5338, 0x23f7079d0e60})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 25878
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+
+goroutine 25882 [chan receive, 37 minutes]:
+google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run(0x23f707813190, {0x3cb5338, 0x23f7079d0eb0})
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:114 +0xee
+created by google.golang.org/grpc/internal/grpcsync.NewCallbackSerializer in goroutine 25878
+	/home/hatch/go/pkg/mod/google.golang.org/grpc@v1.83.1/internal/grpcsync/callback_serializer.go:57 +0x13d
+FAIL	github.com/novamailinc/ant/itest	5400.204s
+FAIL
+
+Finished UTC: 2026-12-12 07:31:11
+Exit code: 1
+Duration seconds: 5497

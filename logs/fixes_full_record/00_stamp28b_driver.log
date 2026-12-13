@@ -1,0 +1,15 @@
++ code=0
+++ date -u +%s
++ end=1797027781
++ dur=81
++ echo ''
+++ date -u '+%Y-%m-%d %H:%M:%S'
++ echo 'Finished UTC: 2026-12-11 22:23:01'
++ echo 'Exit code: 0'
++ echo 'Duration seconds: 81'
+++ date -u '+%Y-%m-%d %H:%M:%S'
++ echo 'STEP 28b: build stamped ant antcli from push B commit | Started 2026-12-11 22:23:01 | Exit code: 0 | Duration seconds: 81 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/28b_build_stamped_binaries_pushB.log'
++ echo 'STEP 28b done exit 0'
+STEP 28b done exit 0
++ echo STAMP28B_DONE
+STAMP28B_DONE

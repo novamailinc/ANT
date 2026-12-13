@@ -1,0 +1,3 @@
+RERUN_46_47_48_STARTED
+STEP 46b done exit 0: go test migrations rerun
+STEP 47b done exit 1: go test invoices with local Postgres rerun

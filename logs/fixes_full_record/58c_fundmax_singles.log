@@ -1,0 +1,49 @@
+=== STEP 58c: channel_fundmax_wallet_amount and channel_fundmax_maxchansize alone, after the fixes ===
+Started UTC: 2026-12-12 15:47:01
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:21082 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount
+    harness_node.go:395: Starting node (name=Alice) with PID=2380
+    harness_node.go:395: Starting node (name=Bob) with PID=2444
+=== RUN   TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_min_chan_size_(60000sat)
+=== RUN   TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size_(20000000sat)
+=== RUN   TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size,_push_amount_16766000
+=== NAME  TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount
+    harness.go:416: finished test: channel_fundmax_wallet_amount, start height=438, end height=465, mined blocks=27
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (112.35s)
+    --- PASS: TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount (104.67s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_min_chan_size_(60000sat) (21.22s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size_(20000000sat) (28.92s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size,_push_amount_16766000 (32.46s)
+PASS
+ok  	github.com/novamailinc/ant/itest	112.438s
+165 exit: 0
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:21095 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize
+=== RUN   TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize/non-wumbo
+    harness_node.go:395: Starting node (name=Alice) with PID=3097
+    harness_node.go:395: Starting node (name=Bob) with PID=3132
+    harness.go:416: finished test: channel_fundmax_maxchansize, start height=438, end height=445, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize/wumbo
+    harness_node.go:395: Starting node (name=Alice) with PID=3219
+    harness_node.go:395: Starting node (name=Bob) with PID=3258
+    harness.go:416: finished test: channel_fundmax_maxchansize, start height=445, end height=452, mined blocks=7
+=== NAME  TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize
+    harness.go:416: finished test: channel_fundmax_maxchansize, start height=438, end height=452, mined blocks=14
+    harness.go:384: test already cleaned, skipped cleanup
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (66.30s)
+    --- PASS: TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize (58.62s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize/non-wumbo (27.93s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/167-of-392/btcd/channel_fundmax_maxchansize/wumbo (30.68s)
+PASS
+ok  	github.com/novamailinc/ant/itest	66.536s
+167 exit: 0

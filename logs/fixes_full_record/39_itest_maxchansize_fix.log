@@ -1,0 +1,46 @@
+=== FIX B: ITEST maximum_channel_size, STALE 11 BTC FUNDING ===
+Started UTC: 2026-12-11 22:25:00
+Failing output before (log 27c_test_itest.log, exit 1 after 1538s, only one
+subtest failed out of 392):
+  --- FAIL: TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size
+    Error: "not enough witness outputs to create funding transaction, need
+    100.00000001 BTC only have 11 BTC available" does not contain "chan size
+    of 100.00000001 BTC exceeds maximum chan size of 100 BTC"
+    Test file line at failure: itest/ant_max_channel_size_test.go:40
+    (OpenChannelAssertErr call).
+Root cause, proven from the pre fix file read back live from GitHub push A
+commit d2756b013074bc556af014c9aa5c8ac79db1b5e3, SHA
+408f24618da0023d0fc13582f7853145579c5e88:
+  The test was written for the OLD wumbo cap of 10 BTC. It funded the node
+  with exactly 11 BTC:
+    // We'll send 11 BTC to the wumbo node so it can test the wumbo soft
+    // limit.
+    ht.FundCoins(11*btcutil.SatoshiPerBitcoin, wumboNode)
+  ANT raised the wumbo cap to 100 BTC (MaxBtcFundingAmountWumbo). The test
+  then asks for a channel of 100.00000001 BTC from a wallet holding 11 BTC,
+  so the funding step fails on insufficient funds before the size check is
+  ever reached, and the expected cap error never appears. The test logic is
+  sound, its funding amount is stale by a factor of ten.
+Fix (already in the tree since 2026-12-11 22:00:11 UTC, file mtime, before
+this task started, and included in push B commit
+9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6; verified here, not re applied):
+  File itest/ant_max_channel_size_test.go, line 29:
+    ht.FundCoins(102*btcutil.SatoshiPerBitcoin, wumboNode)
+  with the corrected comment: the limit is 100 BTC, so the node needs more
+  than 100 BTC in its wallet, otherwise the funding step fails on
+  insufficient funds before the size check is ever reached.
+  The header comment was also corrected from 10 BTC to 100 BTC.
+  This restores the test's original intent (fund more than the cap so the
+  cap error is what triggers). It does not weaken the test: the expected
+  error, the channel amount (cap plus 1 sat), and the follow up successful
+  open to a node with --maxchansize set above the cap are unchanged.
+Passing output after, standalone (log 27d_test_itest_maxchansize.log):
+  --- PASS: TestAetherNetworkDaemon/tranche00/66-of-392/btcd/maximum_channel_size
+  PASS, ok github.com/novamailinc/ant/itest 18.132s, exit 0, 108s total.
+  Binaries used: itest/ant-itest and itest/btcd-itest, rebuilt per log 27a.
+  The ant-itest node binary was copied back into itest/ from
+  ant_build/itest_binaries/ on 2026-12-11 22:30 UTC; the only Go file
+  changed since that binary was built is the test file itself, which lives
+  in the test binary, not in the node binary, so the node binary is current.
+Full run result: see log 41_test_itest_full.log. A standalone subtest pass
+does not count as the full run passing; the full 392 case run is rerun here.

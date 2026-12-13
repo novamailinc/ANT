@@ -1,0 +1,54 @@
+=== FIX EVERY FAILED TEST: FAILING TEST INVENTORY ===
+Started UTC: 2026-12-11 22:25:00
+Sources read: 25_test_invoices.log, 27c_test_itest.log, 27d_test_itest_maxchansize.log,
+00_master.log, pkgtests/*.log (first widened run, mostly superseded by steps 19 to 24),
+logs/phase1_phase2_full_record/01_master.log (all steps exit 0 there).
+
+SUPERSEDED, DO NOT RECOUNT (fixed in steps 19 to 24, logs on file):
+1. htlcswitch 5 failures in pkgtests/htlcswitch.log: dev tag requirement.
+   Fixed by running with -tags=dev, step 23 exit 0, 747s.
+2. kvdb setup failed in pkgtests/kvdb.log: missing replace directives, fixed by
+   go mod tidy, step 24 exit 0, 26s.
+3. htlcswitch_dev 1 failure in pkgtests/htlcswitch_dev.log: same dev tag issue,
+   fixed in step 23.
+4. invoices 3 failures in pkgtests/invoices.log: same Postgres Docker failures
+   as step 25, not yet fixed.
+
+STILL FAILING, TO FIX IN THIS TASK:
+A. Invoices package, log 25_test_invoices.log, exit 1, 432.521s.
+   Top level failures, all 6 with the identical root cause:
+   - TestMigrateLegacyAMPInvoice (0.00s): postgres_fixture.go:70, dockertest
+     RunWithOptions failed, dial unix /var/run/docker.sock: no such file.
+   - TestMigrateSingleInvoiceRapid (173.64s): SQLite subtest PASSED 100 rapid
+     tests in 173.60s; Postgres subtest failed at 0.05s, same Docker error.
+   - TestBoat12SQLStore (7.26s): SQLite subtests PASSED; Postgres subtest
+     failed at 0.00s, same Docker error.
+   - TestInvoiceRegistry (17.78s): 126 PASS subtests, 63 FAIL subtests, every
+     FAIL is a _Postgres subtest, same Docker error at 0.00s.
+   - TestInvoices (0.00s): postgres_fixture.go:70, same Docker error.
+   - TestMigrationWithChannelDB (0.00s): postgres_fixture.go:70, same Docker
+     error.
+   Root cause: sqldb/postgres_fixture.go NewTestPgFixture starts Postgres 11
+   in a Docker container via ory/dockertest. This host has no Docker socket,
+   no docker binary, and no installed Postgres. Every non Postgres subtest
+   passes. Fix plan: install and run a local Postgres server on this host,
+   add an env override to the fixture so tests can use an external Postgres,
+   and rerun the full invoices package against real Postgres.
+B. Itest full run, log 27c_test_itest.log, exit 1 after 1538s.
+   Only one subtest failed out of 392:
+   - tranche00/66-of-392/btcd/maximum_channel_size (7.13s):
+     "not enough witness outputs to create funding transaction, need
+     100.00000001 BTC only have 11 BTC available", so the expected error
+     "chan size of 100.00000001 BTC exceeds maximum chan size of 100 BTC"
+     never appeared.
+   Same subtest rerun alone, log 27d, PASSED exit 0 in 108s.
+   Root cause to confirm in itest/ant_max_channel_size_test.go and the
+   harness: the test wallet in the full run holds only 11 BTC when this
+   subtest runs. Fix plan: fund the wallet with enough BTC before the
+   subtest, then rerun the full itest end to end.
+C. Phase 1 and Phase 2 logs, logs/phase1_phase2_full_record/01_master.log:
+   all 33 steps exit 0. No other failing test found there.
+D. Steps 19 to 24, 26, 28, 28b, 29, 30b, 31, 32, 32b, 33, 34: all exit 0.
+   Step 30 first attempt exit 1, superseded by 30b rerun exit 0.
+   Step 27, 27b exit 1, superseded by 27c root cause fix and 27d pass,
+   full run still to fix under item B above.

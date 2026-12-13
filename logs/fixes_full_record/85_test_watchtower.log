@@ -1,0 +1,20 @@
+=== STEP 85 rerun: go test watchtower packages ===
+Started UTC: 2026-12-13 04:47:15
+ok  	github.com/novamailinc/ant/watchtower	0.197s [no tests to run]
+ok  	github.com/novamailinc/ant/watchtower/blob	0.204s
+ok  	github.com/novamailinc/ant/watchtower/lookout	0.277s
+ok  	github.com/novamailinc/ant/watchtower/wtclient	346.838s
+ok  	github.com/novamailinc/ant/watchtower/wtdb	22.641s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration1	0.795s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration2	0.500s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration3	0.295s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration4	0.580s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration5	0.485s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration6	0.310s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration7	0.287s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration8	0.295s
+?   	github.com/novamailinc/ant/watchtower/wtmock	[no test files]
+ok  	github.com/novamailinc/ant/watchtower/wtpolicy	0.102s
+ok  	github.com/novamailinc/ant/watchtower/wtserver	1.319s
+ok  	github.com/novamailinc/ant/watchtower/wtwire	0.815s
+Exit code: 0 Duration seconds: 379

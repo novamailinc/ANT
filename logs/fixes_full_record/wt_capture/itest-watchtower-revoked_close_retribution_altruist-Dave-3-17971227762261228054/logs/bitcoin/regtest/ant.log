@@ -1,0 +1,1739 @@
+2026-12-13 00:46:16.712 [INF] ANT: Listening on the p2p interface is disabled!
+2026-12-13 00:46:16.713 [WRN] ANT: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/ant.conf: no such file or directory
+2026-12-13 00:46:16.713 [INF] ANT: Version Info version=0.21.99-beta commit="" debuglevel=development logging=debug
+2026-12-13 00:46:16.713 [INF] ANT: Network Info active_chain=Bitcoin network=regtest
+2026-12-13 00:46:16.713 [INF] RPCS: Generating TLS certificates...
+2026-12-13 00:46:16.714 [INF] RPCS: Done generating TLS certificates
+2026-12-13 00:46:16.715 [DBG] NTFR: ChainNotifier RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] NTFR: ChainKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] IRPC: Invoices RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] NRPC: Neutrino RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] RRPC: Router RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] SRPC: Switch RPC server successfully register with root gRPC server
+2026-12-13 00:46:16.715 [DBG] WLKT: WalletKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] DRPC: DEV RPC server successfully registered with root the gRPC server
+2026-12-13 00:46:16.715 [DBG] PRPC: Peers RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] SGNR: Signer RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] VRPC: Versioner RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [DBG] ARPC: Autopilot RPC server successfully registered with root gRPC server
+2026-12-13 00:46:16.715 [INF] RPCS: RPC server listening on 127.0.0.1:27465
+2026-12-13 00:46:16.716 [DBG] NTFR: ChainNotifier REST server successfully registered with root REST server
+2026-12-13 00:46:16.716 [DBG] NTFR: ChainKit REST server successfully registered with root REST server
+2026-12-13 00:46:16.716 [DBG] IRPC: Invoices REST server successfully registered with root REST server
+2026-12-13 00:46:16.716 [DBG] NRPC: Neutrino REST server successfully registered with root REST server
+2026-12-13 00:46:16.717 [DBG] RRPC: Router REST server successfully registered with root REST server
+2026-12-13 00:46:16.772 [DBG] SRPC: Switch REST server successfully registered with root REST server
+2026-12-13 00:46:16.775 [DBG] WLKT: WalletKit REST server successfully registered with root REST server
+2026-12-13 00:46:16.775 [DBG] DRPC: DEV REST server successfully registered with the root REST server
+2026-12-13 00:46:16.775 [DBG] PRPC: Peers REST server successfully registered with root REST server
+2026-12-13 00:46:16.775 [DBG] SGNR: Signer REST server successfully registered with root REST server
+2026-12-13 00:46:16.775 [DBG] VRPC: Versioner REST server successfully registered with root REST server
+2026-12-13 00:46:16.775 [DBG] ARPC: Autopilot REST server successfully registered with root REST server
+2026-12-13 00:46:16.775 [INF] RPCS: gRPC proxy started at 127.0.0.1:27466
+2026-12-13 00:46:16.775 [INF] ANT: Opening the main database, this might take a few minutes...
+2026-12-13 00:46:16.775 [INF] ANT: Opening bbolt database, sync_freelist=false, auto_compact=false
+2026-12-13 00:46:16.829 [INF] ANT: Creating local graph and channel state DB instances
+2026-12-13 00:46:16.863 [INF] CHDB: Checking for schema update: latest_version=35, db_version=35
+2026-12-13 00:46:16.863 [INF] CHDB: Applying 2 optional migrations
+2026-12-13 00:46:16.863 [INF] CHDB: Checking for optional update: name=prune_revocation_log
+2026-12-13 00:46:16.863 [DBG] CHDB: Skipping optional migration: name=prune_revocation_log as it is not specified in the config
+2026-12-13 00:46:16.863 [INF] CHDB: Checking for optional update: name=gc_decayed_log
+2026-12-13 00:46:16.863 [INF] CHDB: Performing database optional migration: gc_decayed_log
+2026-12-13 00:46:16.863 [INF] CHDB: Migrating decayed log...
+2026-12-13 00:46:16.863 [DBG] CHDB: top level bucket batch-replay deleted
+2026-12-13 00:46:16.876 [INF] CHDB: Decayed log migrated successfully
+2026-12-13 00:46:16.901 [INF] CHDB: Successfully applied optional migration: gc_decayed_log
+2026-12-13 00:46:17.071 [INF] ANT: Database(s) now open (time_to_open=295.296958ms)!
+2026-12-13 00:46:17.110 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:17.110 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:17.110 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:17.189 [DBG] RPCC: Detected btcd version: 260000
+2026-12-13 00:46:17.189 [INF] CHRE: Using external fee estimator http://localhost:27450/fee-estimates.json: cached=false: min update timeout=5m0s, max update timeout=20m0s
+2026-12-13 00:46:17.189 [INF] LNWL: Starting Web API fee estimator...
+2026-12-13 00:46:17.190 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:17.201 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:17.393 [DBG] BTWL: Locating suitable block for birthday 2026-12-11 00:46:17 +0000 UTC between blocks 0-438
+2026-12-13 00:46:17.395 [DBG] BTWL: Checking candidate block: height=219, hash=11717ccb0f583c1b3fd02ac7ee3fb7e2d5e0ef15711bdd4a99c13e5564c27972, timestamp=2026-12-13 00:46:45 +0000 UTC
+2026-12-13 00:46:17.396 [DBG] BTWL: Checking candidate block: height=109, hash=0bacd68347d1f4c142f3919d99cba407b9d5e6a94e1929f7594bc35e91af34b7, timestamp=2026-12-13 00:46:26 +0000 UTC
+2026-12-13 00:46:17.398 [DBG] BTWL: Checking candidate block: height=54, hash=470c15794292f74ea808ad9813316a6de6c9abe979a4a7f292a4baf95ff6752b, timestamp=2026-12-13 00:46:17 +0000 UTC
+2026-12-13 00:46:17.398 [DBG] BTWL: Checking candidate block: height=27, hash=3b3fc5872569d787e351fa4b3b787142fe0df6f63e06b3a45a895ef918324405, timestamp=2026-12-13 00:46:13 +0000 UTC
+2026-12-13 00:46:17.399 [DBG] BTWL: Checking candidate block: height=13, hash=689a7b95d9e7e67181421d6bf8513e044657d9dd2f24d442951f87a89d3a963d, timestamp=2026-12-13 00:46:10 +0000 UTC
+2026-12-13 00:46:17.400 [DBG] BTWL: Checking candidate block: height=6, hash=6290972826ff2fb06793c6b7286f24f11b79ac4f3d23b95b770fae9edc949556, timestamp=2026-12-13 00:46:09 +0000 UTC
+2026-12-13 00:46:17.401 [DBG] BTWL: Checking candidate block: height=3, hash=45aba97f22abf3e1d086fbfbcabd7a4aa60f06d62e1566c8b077488595f8ff0a, timestamp=2026-12-13 00:46:08 +0000 UTC
+2026-12-13 00:46:17.402 [DBG] BTWL: Checking candidate block: height=1, hash=0289daaf8dcaaefd80992a4c463b0fae02567fafe91d7d73672c86e3edb15c6c, timestamp=2026-12-13 00:46:07 +0000 UTC
+2026-12-13 00:46:17.402 [DBG] BTWL: Checking candidate block: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, timestamp=2011-02-02 23:16:42 +0000 UTC
+2026-12-13 00:46:17.402 [DBG] BTWL: Found birthday block: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, timestamp=2011-02-02 23:16:42 +0000 UTC
+2026-12-13 00:46:17.477 [INF] BTWL: Wallet is in syncing mode: from height 1 to 438 (gap=438)
+2026-12-13 00:46:17.477 [DBG] BTWL: Performing header-only scan for 438 blocks
+2026-12-13 00:46:17.627 [INF] BTWL: Wallet is synced to chain tip: height=438
+2026-12-13 00:46:18.095 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:18.095 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:19.403 [INF] CHRE: AetherWallet opened
+2026-12-13 00:46:19.459 [INF] HSWC: Cleaning circuits from disk for closed channels
+2026-12-13 00:46:19.459 [DBG] HSWC: Found 0 closed channels
+2026-12-13 00:46:19.471 [INF] HSWC: Finished cleaning: no closed channels found, no actions taken.
+2026-12-13 00:46:19.471 [INF] HSWC: Restoring in-memory circuit state from disk
+2026-12-13 00:46:19.484 [INF] HSWC: Payment circuits loaded: num_pending=0, num_open=0
+2026-12-13 00:46:19.600 [DBG] CRTR: Instantiating mission control with config: maximum history: 1000, minimum failure relax interval: 1m0s, estimator type: apriori, penalty halflife time: 1h0m0s, apriori hop probability: 0.6, apriori weight: 0.5, previous success probability: 0.95, capacity fraction: 0.9999
+2026-12-13 00:46:19.631 [INF] CRTR: Loaded 0 mission control entries
+2026-12-13 00:46:19.631 [DBG] CRTR: [default]: Mission control state reconstruction started
+2026-12-13 00:46:19.631 [DBG] CRTR: [default]: Mission control state reconstruction finished: n=0, time=5.418µs
+2026-12-13 00:46:19.631 [DBG] SRVR: Instantiating payment session source with config: AttemptCost=100 + 0.1%, MinRouteProbability=0.01
+2026-12-13 00:46:19.671 [INF] ACSM: Access Manager initialized
+2026-12-13 00:46:19.671 [INF] SWPR: Migrating UTXO nursery finalized TXIDs
+2026-12-13 00:46:19.707 [DBG] SRVR: Using the dev config for the fundingMgr: &{0s 2016 true}, reservationTimeout=10m0s, zombieSweeperInterval=1m0s
+2026-12-13 00:46:19.707 [INF] ANT: Channel backup proxy channel notifier starting
+2026-12-13 00:46:19.708 [INF] CHIO: Registered queue=1 with 4 blockbeat consumers
+2026-12-13 00:46:19.708 [DBG] CHIO: Consumer [ChainArbitrator] registered in queue 1
+2026-12-13 00:46:19.708 [DBG] CHIO: Consumer [WalletBlockSync] registered in queue 1
+2026-12-13 00:46:19.708 [DBG] CHIO: Consumer [UtxoSweeper] registered in queue 1
+2026-12-13 00:46:19.708 [DBG] CHIO: Consumer [TxPublisher] registered in queue 1
+2026-12-13 00:46:19.708 [INF] ATPL: Instantiating autopilot with active=false, max_channels=5, allocation=0.600000, min_chan_size=20000, max_chan_size=16777215, private=false, min_confs=1, conf_target=3
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: SignRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: WalletKitRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: AutopilotRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: ChainRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: InvoicesRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: PeersRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: RouterRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: SwitchRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:19.708 [DBG] ANT: Populating dependencies for sub RPC server: DevRPC
+2026-12-13 00:46:19.708 [INF] NTFR: Baking macaroons for ChainNotifier RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/chainnotifier.macaroon
+2026-12-13 00:46:19.721 [INF] IRPC: Baking macaroons for invoices RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/invoices.macaroon
+2026-12-13 00:46:19.733 [INF] RRPC: Making macaroons for Router RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/router.macaroon
+2026-12-13 00:46:19.745 [INF] SRPC: Making macaroons for Switch RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/switch.macaroon
+2026-12-13 00:46:19.757 [INF] WLKT: Baking macaroons for WalletKit RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/walletkit.macaroon
+2026-12-13 00:46:19.770 [INF] SGNR: Making macaroons for Signer RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/signer.macaroon
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: ChainRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: InvoicesRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: RouterRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: SwitchRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: WalletKitRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: DevRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: PeersRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: SignRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: VersionRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: WatchtowerRPC
+2026-12-13 00:46:19.791 [DBG] RPCS: Starting sub RPC server: AutopilotRPC
+2026-12-13 00:46:19.791 [INF] ANT: We're not running within systemd or the service type is not 'notify'
+2026-12-13 00:46:19.793 [INF] ANT: Waiting for chain backend to finish sync start_height=438
+2026-12-13 00:46:19.793 [INF] ANT: Chain backend is fully synced! end_height=438
+2026-12-13 00:46:19.793 [WRN] HLCK: check: disk space configured with 0 attempts, skipping it
+2026-12-13 00:46:19.793 [WRN] HLCK: check: tls configured with 0 attempts, skipping it
+2026-12-13 00:46:19.793 [DBG] RPWL: Using a No Op remote signer client due to the current watchonly config
+2026-12-13 00:46:19.793 [INF] LNWL: SigPool starting
+2026-12-13 00:46:19.793 [INF] NTFN: btcd notifier starting...
+2026-12-13 00:46:19.793 [DBG] HLCK: Monitoring: chain backend
+2026-12-13 00:46:19.800 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:19.801 [DBG] NTFN: btcd notifier started
+2026-12-13 00:46:19.801 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.801 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.801 [INF] CHNF: ChannelNotifier starting
+2026-12-13 00:46:19.801 [INF] BTCN: Broadcaster now active
+2026-12-13 00:46:19.801 [INF] PRNF: PeerNotifier starting
+2026-12-13 00:46:19.801 [INF] HSWC: HtlcNotifier starting
+2026-12-13 00:46:19.801 [INF] REPM: Reputation manager starting (log-only): resolution_period=1m30s revenue_window=336h0m0s reputation_multiplier=12 revenue_window_count=6
+2026-12-13 00:46:19.801 [INF] WTCL: (anchor) Watchtower client starting
+2026-12-13 00:46:19.801 [DBG] WTCL: (anchor) Starting session negotiator
+2026-12-13 00:46:19.801 [DBG] WTCL: Starting channel close handler
+2026-12-13 00:46:19.801 [INF] WTCL: (anchor) Watchtower client started successfully
+2026-12-13 00:46:19.801 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.801 [INF] WTCL: (taproot) Watchtower client starting
+2026-12-13 00:46:19.801 [DBG] WTCL: Starting closable sessions handler
+2026-12-13 00:46:19.801 [DBG] WTCL: (taproot) Starting session negotiator
+2026-12-13 00:46:19.801 [INF] WTCL: (anchor) Requesting new session.
+2026-12-13 00:46:19.801 [INF] WTCL: (taproot) Watchtower client started successfully
+2026-12-13 00:46:19.801 [DBG] WTCL: (anchor) Dispatching session negotiation
+2026-12-13 00:46:19.801 [INF] WTCL: (taproot-final) Watchtower client starting
+2026-12-13 00:46:19.801 [INF] WTCL: (taproot) Requesting new session.
+2026-12-13 00:46:19.801 [DBG] WTCL: (anchor) Unable to get new tower candidate, retrying after 10s -- reason: exhausted all tower candidates
+2026-12-13 00:46:19.801 [DBG] WTCL: (taproot-final) Starting session negotiator
+2026-12-13 00:46:19.801 [INF] WTCL: (taproot-final) Watchtower client started successfully
+2026-12-13 00:46:19.801 [INF] WTCL: (legacy) Watchtower client starting
+2026-12-13 00:46:19.801 [DBG] WTCL: (legacy) Starting session negotiator
+2026-12-13 00:46:19.801 [DBG] WTCL: (taproot) Dispatching session negotiation
+2026-12-13 00:46:19.801 [INF] WTCL: (legacy) Watchtower client started successfully
+2026-12-13 00:46:19.801 [DBG] WTCL: (taproot) Unable to get new tower candidate, retrying after 10s -- reason: exhausted all tower candidates
+2026-12-13 00:46:19.801 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.802 [INF] SRVR: Received initial block 0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011 at height 438
+2026-12-13 00:46:19.802 [INF] NTFN: Cancelling epoch notification, epoch_id=4
+2026-12-13 00:46:19.802 [INF] SWPR: TxPublisher starting...
+2026-12-13 00:46:19.802 [DBG] SWPR: TxPublisher started
+2026-12-13 00:46:19.802 [INF] SWPR: Sweeper starting
+2026-12-13 00:46:19.801 [INF] WTCL: (legacy) Requesting new session.
+2026-12-13 00:46:19.802 [DBG] WTCL: (legacy) Dispatching session negotiation
+2026-12-13 00:46:19.802 [DBG] WTCL: (legacy) Unable to get new tower candidate, retrying after 10s -- reason: exhausted all tower candidates
+2026-12-13 00:46:19.801 [INF] WTCL: (taproot-final) Requesting new session.
+2026-12-13 00:46:19.802 [DBG] WTCL: (taproot-final) Dispatching session negotiation
+2026-12-13 00:46:19.802 [DBG] WTCL: (taproot-final) Unable to get new tower candidate, retrying after 10s -- reason: exhausted all tower candidates
+2026-12-13 00:46:19.802 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:19.802 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:19.802 [INF] UTXN: UTXO nursery starting
+2026-12-13 00:46:19.803 [INF] BRAR: Breach arbiter starting
+2026-12-13 00:46:19.803 [DBG] BRAR: Found 0 closing channels, 0 retribution records
+2026-12-13 00:46:19.803 [INF] FNDG: Funding manager starting
+2026-12-13 00:46:19.803 [INF] HSWC: HTLC Switch starting
+2026-12-13 00:46:19.803 [INF] BRAR: Starting contract observer, watching for breaches.
+2026-12-13 00:46:19.803 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.804 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.804 [DBG] HSWC: Reforwarding 0 persisted responses
+2026-12-13 00:46:19.804 [INF] HSWC: InterceptableSwitch starting...
+2026-12-13 00:46:19.804 [DBG] HSWC: InterceptableSwitch started
+2026-12-13 00:46:19.804 [INF] INVC: HtlcModificationInterceptor starting...
+2026-12-13 00:46:19.804 [DBG] INVC: HtlcModificationInterceptor started
+2026-12-13 00:46:19.804 [INF] CNCT: ChainArbitrator starting at height 438 with 0 chain watchers, 0 channel arbitrators, and budget config=[tolocal=0 BTC tolocalratio=0.5 anchorcpfp=0 BTC anchorcpfpratio=0.5 deadlinehtlc=0 BTC deadlinehtlcratio=0.5 nodeadlinehtlc=0 BTC nodeadlinehtlcratio=0.5]
+2026-12-13 00:46:19.804 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.804 [DBG] GRDB: ChannelGraph starting
+2026-12-13 00:46:19.804 [DBG] GRDB: ChannelGraph started
+2026-12-13 00:46:19.804 [INF] GRPH: Builder starting
+2026-12-13 00:46:19.804 [INF] GRDB: Populating in-memory channel graph, this might take a while...
+2026-12-13 00:46:19.804 [INF] GRDB: Finished populating in-memory channel graph (took 52.879µs, num_node_features=1, num_nodes=0, num_channels=0)
+2026-12-13 00:46:19.804 [DBG] HSWC: InterceptableSwitch running: height=438, requireInterceptor=false
+2026-12-13 00:46:19.878 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:19.878 [INF] CRTR: FilteredChainView starting
+2026-12-13 00:46:19.884 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:19.885 [INF] GRPH: Filtering chain using 0 channels active
+2026-12-13 00:46:19.886 [INF] GRPH: Prune tip for Channel Graph: height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011
+2026-12-13 00:46:19.899 [DBG] GRPH: Builder started
+2026-12-13 00:46:19.899 [INF] CRTR: Channel Router starting
+2026-12-13 00:46:19.899 [DBG] CRTR: Scanning for inflight payments
+2026-12-13 00:46:19.899 [DBG] PYDB: Completed scanning for inflight payments: total_processed=0, found_inflight=0, elapsed=0s
+2026-12-13 00:46:19.899 [DBG] CRTR: Scanning finished, found 0 inflight payments
+2026-12-13 00:46:19.899 [INF] CRTR: Dispatcher attempt store cleanup disabled. Attempt information must be cleaned remotely.
+2026-12-13 00:46:19.899 [INF] DISC: Authenticated Gossiper starting
+2026-12-13 00:46:19.899 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.900 [INF] INVC: InvoiceRegistry starting...
+2026-12-13 00:46:19.900 [DBG] DISC: New block: height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011
+2026-12-13 00:46:19.900 [DBG] INVC: Adding 0 pending invoices to the expiry watcher
+2026-12-13 00:46:19.900 [DBG] INVC: InvoiceRegistry started
+2026-12-13 00:46:19.900 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.900 [INF] HSWC: Onion processor starting
+2026-12-13 00:46:19.928 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.928 [INF] NANN: Channel Status Manager starting
+2026-12-13 00:46:19.928 [INF] CHFT: ChannelEventStore starting...
+2026-12-13 00:46:19.928 [INF] CHFT: Adding 0 channels to event store
+2026-12-13 00:46:19.928 [DBG] CHFT: ChannelEventStore started
+2026-12-13 00:46:19.928 [INF] CHBU: chanbackup.SubSwapper starting
+2026-12-13 00:46:19.932 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:19.941 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:19.941 [DBG] CHBU: No old channel backup file to archive
+2026-12-13 00:46:19.942 [INF] SRVR: connMgr starting...
+2026-12-13 00:46:19.942 [DBG] SRVR: connMgr started
+2026-12-13 00:46:19.942 [DBG] CHBU: SubSwapper's backupUpdater is active!
+2026-12-13 00:46:19.942 [DBG] GRDB: New graph topology client subscription, client 1
+2026-12-13 00:46:19.942 [DBG] SRVR: Establishing 0 persistent connections on start
+2026-12-13 00:46:19.942 [INF] SRVR: Auto peer bootstrapping is disabled
+2026-12-13 00:46:19.942 [INF] CHIO: BlockbeatDispatcher is starting with 1 consumer queues
+2026-12-13 00:46:19.942 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:19.942 [DBG] CHIO: BlockbeatDispatcher started
+2026-12-13 00:46:19.942 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:19.942 [DBG] CHIO: Received new block 0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011 at height 438, notifying consumers...
+2026-12-13 00:46:19.942 [DBG] CHIO: Height[   438]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:19.942 [DBG] CHIO: Height[   438]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:19.942 [DBG] CHIO: Height[   438]: Consumer[ChainArbitrator] processed block in 64.877µs
+2026-12-13 00:46:19.942 [DBG] CHIO: Height[   438]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:19.943 [DBG] CHIO: Height[   438]: Consumer[WalletBlockSync] processed block in 97.547µs
+2026-12-13 00:46:19.943 [DBG] CHIO: Height[   438]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:19.943 [DBG] SWPR: Received new block: height=438, attempt sweeping 0 inputs:
+2026-12-13 00:46:19.943 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:19.943 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:19.944 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:19.944 [DBG] CHIO: Height[   438]: Consumer[UtxoSweeper] processed block in 1.035886ms
+2026-12-13 00:46:19.944 [DBG] CHIO: Height[   438]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:19.944 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:19.944 [DBG] SWPR: TxPublisher received new block: 438
+2026-12-13 00:46:19.944 [DBG] CHIO: Height[   438]: Consumer[TxPublisher] processed block in 36.525µs
+2026-12-13 00:46:19.944 [DBG] CHIO: Height[   438]: Notified queue=1
+2026-12-13 00:46:19.944 [DBG] CHIO: Height[   438]: Notified all consumers on new block in 1.441715ms
+2026-12-13 00:46:19.945 [DBG] CHIO: Responded current height: 438
+2026-12-13 00:46:19.946 [DBG] RPCS: [/lnrpc.AETHER/SubscribeChannelGraph] requested
+2026-12-13 00:46:19.946 [DBG] GRDB: New graph topology client subscription, client 2
+2026-12-13 00:46:20.147 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:20.149 [DBG] CHIO: Responded current height: 438
+2026-12-13 00:46:20.150 [DBG] RPCS: [/lnrpc.AETHER/NewAddress] requested
+2026-12-13 00:46:20.181 [DBG] RPCS: [newaddress] account=default type=WITNESS_PUBKEY_HASH addr=bcrt1qd4j50yludjt3zsd9ktsl4lgdas8h6xx0z594ax
+2026-12-13 00:46:20.199 [DBG] RPCS: [/lnrpc.AETHER/NewAddress] requested
+2026-12-13 00:46:20.228 [INF] BTWL: Inserting unconfirmed transaction 8accd8a5617182141c364cc10cde4f80383392ea2e6336cd439ad33dc8bdaba0
+2026-12-13 00:46:20.228 [DBG] BTWL: Add unmined credit=1 BTC for outpoint 8accd8a5617182141c364cc10cde4f80383392ea2e6336cd439ad33dc8bdaba0:0
+2026-12-13 00:46:20.228 [DBG] RPCS: [newaddress] account=default type=WITNESS_PUBKEY_HASH addr=bcrt1q9jgx9z5d8rvcv749aut5cqw2yv35f268y24fen
+2026-12-13 00:46:20.231 [DBG] RPCS: [/lnrpc.AETHER/NewAddress] requested
+2026-12-13 00:46:20.304 [INF] BTWL: Inserting unconfirmed transaction 2c78c0ab0cf336265d445ac4f99a47b996c44adeac820af7fb8262743ac985f7
+2026-12-13 00:46:20.304 [DBG] BTWL: Add unmined credit=1 BTC for outpoint 2c78c0ab0cf336265d445ac4f99a47b996c44adeac820af7fb8262743ac985f7:0
+2026-12-13 00:46:20.305 [DBG] RPCS: [newaddress] account=default type=WITNESS_PUBKEY_HASH addr=bcrt1qghcjkwlhzggattkyw0jurkm3qwmpju3hz3p858
+2026-12-13 00:46:20.307 [DBG] RPCS: [/lnrpc.AETHER/NewAddress] requested
+2026-12-13 00:46:20.369 [DBG] RPCS: [newaddress] account=default type=WITNESS_PUBKEY_HASH addr=bcrt1q42c2zc82rljv4flalh2l0mazetnjw7tdqkpp5z
+2026-12-13 00:46:20.372 [DBG] RPCS: [/lnrpc.AETHER/NewAddress] requested
+2026-12-13 00:46:20.401 [INF] BTWL: Inserting unconfirmed transaction 0b3a89fd0e6507a87374ec515ceecad127b6d70108ec5cd7c9eb45143e2cba52
+2026-12-13 00:46:20.401 [DBG] RPCS: [newaddress] account=default type=WITNESS_PUBKEY_HASH addr=bcrt1qqtefxj30mcq675q285tzqgvcmp6rfypejp4lp2
+2026-12-13 00:46:20.401 [DBG] BTWL: Add unmined credit=1 BTC for outpoint 0b3a89fd0e6507a87374ec515ceecad127b6d70108ec5cd7c9eb45143e2cba52:0
+2026-12-13 00:46:20.425 [INF] BTWL: Inserting unconfirmed transaction 2d7e0bc3142610372a298a4c34ac4eb67b314136b856b65ab183d9b55fb3c283
+2026-12-13 00:46:20.425 [DBG] BTWL: Add unmined credit=1 BTC for outpoint 2d7e0bc3142610372a298a4c34ac4eb67b314136b856b65ab183d9b55fb3c283:0
+2026-12-13 00:46:20.500 [INF] BTWL: Inserting unconfirmed transaction 2060e14876c0b5876f882cc6aa54859ab63cea0e7b0ea73e4aac258b97bdd278
+2026-12-13 00:46:20.500 [DBG] BTWL: Add unmined credit=1 BTC for outpoint 2060e14876c0b5876f882cc6aa54859ab63cea0e7b0ea73e4aac258b97bdd278:0
+2026-12-13 00:46:20.611 [INF] GRPH: Pruning channel graph using block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 (height=439)
+2026-12-13 00:46:20.614 [DBG] NTFN: Filtering 6 txns for 0 spend requests at height 439
+2026-12-13 00:46:20.614 [INF] NTFN: New block: height=439, sha=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63
+2026-12-13 00:46:20.614 [DBG] UTXN: Attempting to graduate height=439: num_kids=0, num_babies=0
+2026-12-13 00:46:20.614 [DBG] DISC: New block: height=439, hash=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63
+2026-12-13 00:46:20.614 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:20.614 [DBG] CHIO: Received new block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 at height 439, notifying consumers...
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Consumer[ChainArbitrator] processed block in 11.327µs
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:20.614 [INF] BTWL: Marking unconfirmed transaction 0b3a89fd0e6507a87374ec515ceecad127b6d70108ec5cd7c9eb45143e2cba52 mined in block 439
+2026-12-13 00:46:20.617 [INF] BTWL: Marking unconfirmed transaction 8accd8a5617182141c364cc10cde4f80383392ea2e6336cd439ad33dc8bdaba0 mined in block 439
+2026-12-13 00:46:20.618 [INF] BTWL: Marking unconfirmed transaction 2d7e0bc3142610372a298a4c34ac4eb67b314136b856b65ab183d9b55fb3c283 mined in block 439
+2026-12-13 00:46:20.620 [INF] BTWL: Marking unconfirmed transaction 2c78c0ab0cf336265d445ac4f99a47b996c44adeac820af7fb8262743ac985f7 mined in block 439
+2026-12-13 00:46:20.621 [INF] BTWL: Marking unconfirmed transaction 2060e14876c0b5876f882cc6aa54859ab63cea0e7b0ea73e4aac258b97bdd278 mined in block 439
+2026-12-13 00:46:20.685 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:20.685 [INF] GRPH: Block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 (height=439) closed 0 channels
+2026-12-13 00:46:20.695 [DBG] CHIO: Height[   439]: Consumer[WalletBlockSync] processed block in 80.84351ms
+2026-12-13 00:46:20.695 [DBG] CHIO: Height[   439]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:20.695 [DBG] SWPR: Received new block: height=439, attempt sweeping 0 inputs:
+2026-12-13 00:46:20.695 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:20.696 [INF] BTWL: Wallet is synced to chain tip: height=439
+2026-12-13 00:46:20.697 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:20.697 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Consumer[UtxoSweeper] processed block in 1.848196ms
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:20.697 [DBG] SWPR: TxPublisher received new block: 439
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Consumer[TxPublisher] processed block in 28.413µs
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Notified queue=1
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Notified all consumers on new block in 82.964627ms
+2026-12-13 00:46:21.424 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:21.426 [DBG] CHIO: Responded current height: 439
+2026-12-13 00:46:21.628 [DBG] RPCS: [/lnrpc.AETHER/WalletBalance] requested
+2026-12-13 00:46:21.635 [DBG] BTWL: ListUnspent using query: {default 0 2147483647}
+2026-12-13 00:46:21.635 [DBG] BTWL: ListUnspent using query: {default 1 2147483647}
+2026-12-13 00:46:21.635 [DBG] RPCS: [walletbalance] Total balance=5 BTC (confirmed=5 BTC, unconfirmed=0 BTC, locked=0 BTC)
+2026-12-13 00:46:21.636 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/AddTower] requested
+2026-12-13 00:46:21.689 [DBG] RPCS: [/lnrpc.AETHER/ConnectPeer] requested
+2026-12-13 00:46:21.689 [DBG] RPCS: [connectpeer] requested connection to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.689 [DBG] SRVR: Connecting to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.693 [INF] SRVR: Established outbound connection to: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.693 [DBG] ACSM: Assigning permissions peer=0368074b16e4
+2026-12-13 00:46:21.693 [DBG] ACSM: Peer has no channels, assigning restricted access peer=0368074b16e4
+2026-12-13 00:46:21.693 [INF] SRVR: Finalizing connection to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, inbound=false
+2026-12-13 00:46:21.693 [DBG] ACSM: Adding peer access peer=0368074b16e4 access=restricted
+2026-12-13 00:46:21.693 [INF] ACSM: Upgraded outbound peer: restricted -> temporary peer=0368074b16e4
+2026-12-13 00:46:21.693 [DBG] RPCS: Connected to peer: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.693 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending Init to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.694 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received Init from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.694 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Loaded 0 active channels from database
+2026-12-13 00:46:21.694 [INF] MSGX: Starting Router
+2026-12-13 00:46:21.694 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Remote peer supports onion messages, spawning onion message actor
+2026-12-13 00:46:21.695 [DBG] OMSG: Spawned onion peer actor for peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:21.695 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Negotiated chan series queries
+2026-12-13 00:46:21.695 [INF] DISC: Creating new GossipSyncer for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:21.695 [DBG] DISC: Created new GossipSyncer[state=chansSynced type=PassiveSync] for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:21.695 [DBG] DISC: Starting GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc)
+2026-12-13 00:46:21.695 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 is online
+2026-12-13 00:46:21.695 [DBG] PRNF: PeerNotifier notifying peer: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc online
+2026-12-13 00:46:21.697 [DBG] DISC: Attempting initial historical sync with GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc)
+2026-12-13 00:46:21.698 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:21.698 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=syncingChans, type=PassiveSync
+2026-12-13 00:46:21.698 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): requesting new chans from height=0 and 439 blocks after
+2026-12-13 00:46:21.701 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=waitingQueryRangeReply, type=PassiveSync
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=438) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=438) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.QueryChannelRange
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): filtering chan range: start_height=0, num_blocks=439
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): sending final chan range chunk, size=0
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ReplyChannelRange(start_height=0, end_height=438, num_chans=0, encoding=0) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ReplyChannelRange(start_height=0, end_height=438, num_chans=0, encoding=0) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.ReplyChannelRange
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): buffering chan range reply of size=0
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): filtering through 0 chans
+2026-12-13 00:46:21.702 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): remote peer has no new chans
+2026-12-13 00:46:21.702 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:21.702 [DBG] DISC: Initial historical sync completed
+2026-12-13 00:46:21.702 [DBG] DISC: Attempting to transition 1 passive GossipSyncers to active
+2026-12-13 00:46:21.702 [DBG] DISC: Transitioning passive GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc) to active
+2026-12-13 00:46:21.702 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): transitioning from PassiveSync to ActiveSync
+2026-12-13 00:46:21.702 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): applying gossipFilter(start=2026-12-13 00:41:21.702147352 +0000 UTC m=-294.982762835, end=2163-01-19 07:09:36.702147352 +0000 UTC)
+2026-12-13 00:46:21.702 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=chansSynced, type=ActiveSync
+2026-12-13 00:46:21.702 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:21 +0000 UTC, stamp_range=4294967295) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.702 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:21 +0000 UTC, stamp_range=4294967295) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:21.702 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.GossipTimestampRange
+2026-12-13 00:46:21.702 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): applying new remote update horizon: start=2026-12-13 00:41:21 +0000 UTC, end=2163-01-19 07:09:36 +0000 UTC, has_updates=false
+2026-12-13 00:46:21.895 [DBG] RPCS: [/lnrpc.AETHER/ListPeers] requested
+2026-12-13 00:46:21.895 [DBG] RPCS: [listpeers] yielded [0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455] peers
+2026-12-13 00:46:22.299 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:22.301 [DBG] CHIO: Responded current height: 439
+2026-12-13 00:46:22.505 [DBG] RPCS: [/lnrpc.AETHER/OpenChannel] requested
+2026-12-13 00:46:22.506 [DBG] RPCS: [openchannel] request to NodeKey(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc) allocation(us=12582909, them=4194303)
+2026-12-13 00:46:22.510 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:22.510 [WRN] LNWL: Web API does not have a fee rate for target=6, using the fee rate for target=1 instead
+2026-12-13 00:46:22.510 [DBG] LNWL: Web API returning 12500 sat/kw for conf target of 6
+2026-12-13 00:46:22.511 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:22.511 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:22.511 [DBG] RPCS: [openchannel]: using fee of 12500 sat/kw for funding tx
+2026-12-13 00:46:22.511 [INF] FNDG: Initiating fundingRequest(local_amt=0.12582909 BTC (subtract_fees=false), push_amt=4194303000 mSAT, chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, min_confs=1)
+2026-12-13 00:46:22.512 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:22.512 [WRN] LNWL: Web API does not have a fee rate for target=3, using the fee rate for target=1 instead
+2026-12-13 00:46:22.512 [DBG] LNWL: Web API returning 12500 sat/kw for conf target of 3
+2026-12-13 00:46:22.513 [INF] CHFD: Performing funding tx coin selection using 12500 sat/kw as fee rate
+2026-12-13 00:46:22.513 [DBG] BTWL: ListUnspent using query: {default 1 2147483647}
+2026-12-13 00:46:22.603 [DBG] LNWL: Registered funding intent for PendingChanID: 98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d
+2026-12-13 00:46:22.933 [DBG] LNWL: Successfully handled funding reservation with pendingChanID: 98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, reservationID: 1
+2026-12-13 00:46:22.933 [INF] FNDG: Target commit tx sat/kw for pendingID(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d): 12500
+2026-12-13 00:46:22.934 [INF] FNDG: Dust limit for pendingID(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d): 0.00000354 BTC
+2026-12-13 00:46:22.934 [INF] FNDG: Starting funding workflow with 127.0.0.1:27455 for pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d), committype=tweakless
+2026-12-13 00:46:22.934 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending MsgOpenChannel(temp_chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, chain=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, csv=4, amt=0.12582909 BTC, push_amt=4194303000 mSAT, reserve=0.00125829 BTC, flags=0) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:23.373 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received MsgAcceptChannel(temp_chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, reserve=0.00125829 BTC, csv=4, num_confs=1) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:23.373 [INF] FNDG: Recv'd fundingResponse for pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d)
+2026-12-13 00:46:23.381 [INF] FNDG: pendingChan(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d): remote party proposes num_confs=1, csv_delay=4
+2026-12-13 00:46:23.381 [DBG] FNDG: Remote party accepted channel state space bounds: (chanstate.ChannelStateBounds) {
+ ChanReserve: (btcutil.Amount) 0.00125829 BTC,
+ MaxPendingAmount: (lnwire.MilliSatoshi) 12457080000 mSAT,
+ MinHTLC: (lnwire.MilliSatoshi) 1 mSAT,
+ MaxAcceptedHtlcs: (uint16) 483
+}
+
+2026-12-13 00:46:23.381 [DBG] FNDG: Remote party accepted commitment rendering params: (chanstate.CommitmentParams) {
+ DustLimit: (btcutil.Amount) 0.00000354 BTC,
+ CsvDelay: (uint16) 4
+}
+
+2026-12-13 00:46:23.381 [DBG] FNDG: Creating chan barrier for ChanID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:23.381 [INF] FNDG: Generated ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) for pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d)
+2026-12-13 00:46:23.381 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending MsgFundingCreated(temp_chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, chan_point=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:23.422 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received MsgFundingSigned(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:23.571 [INF] FNDG: Broadcasting funding tx for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): 0200000000010152ba2c3e1445ebc9d75cec0801d7b627d1caee5c51ec7473a807650efd893a0b00000000000000000002fdffbf0000000000220020aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19fd6c0350500000000225120eeaaffbf8103de966ef8cd03d7a7d1852c4b8b6a256e78cad3943bded0d851d90247304402203f7933caad1a937474da20da676411bed5aee93cd29fae6021a1036156e69c0f022013b60e8ef6ca37db720b6bd94d3740561377df3387af056fef514b816413098f01210214857bf47d4d5ecadea35f1d8fca3da11c2356c78ed80270988771a2f038584300000000
+2026-12-13 00:46:23.572 [DBG] RPCC: Detected btcd version: 260000
+2026-12-13 00:46:23.575 [INF] BTWL: Inserting unconfirmed transaction b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a
+2026-12-13 00:46:23.575 [DBG] BTWL: Add unmined credit=0.87408854 BTC for outpoint b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:1
+2026-12-13 00:46:23.576 [DBG] RPCC: TestMempoolAcceptAsync: backend version btcd 24.1.0 and above
+2026-12-13 00:46:23.577 [INF] BTWL: Tx b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a already broadcasted
+2026-12-13 00:46:23.672 [INF] CNCT: Creating new chainWatcher and ChannelArbitrator for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.672 [INF] NTFN: New confirmation subscription: conf_id=1, txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a, num_confs=6 height_hint=439
+2026-12-13 00:46:23.672 [DBG] NTFN: Dispatching historical confirmation rescan for txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a
+2026-12-13 00:46:23.672 [DBG] NTFN: New spend subscription: spend_id=1, outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f, height_hint=439
+2026-12-13 00:46:23.672 [DBG] NTFN: Dispatching historical spend rescan for outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f, start=439, end=439
+2026-12-13 00:46:23.673 [DBG] NTFN: Confirmation details for txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a not found during historical dispatch, waiting to dispatch at tip
+2026-12-13 00:46:23.786 [DBG] NTFN: Updated spend hint to height=439 for unconfirmed spend request outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f
+2026-12-13 00:46:23.786 [DBG] CNCT: New ChainEventSubscription(id=0) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.787 [DBG] CNCT: Starting chain watcher for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.787 [INF] FNDG: Finalizing pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d) over ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0), waiting for channel open on-chain
+2026-12-13 00:46:23.787 [DBG] ACSM: Processing new pending open channel peer=0368074b16e4
+2026-12-13 00:46:23.787 [DBG] ACSM: Peer is temporary, incremented pending count peer=0368074b16e4 pending_count=1
+2026-12-13 00:46:23.787 [INF] NTFN: New confirmation subscription: conf_id=2, txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a, num_confs=1 height_hint=439
+2026-12-13 00:46:23.787 [DBG] NTFN: Attempting to dispatch confirmation for txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a on registration since rescan has finished, conf_id=2
+2026-12-13 00:46:23.787 [INF] FNDG: Waiting for funding tx (b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a) to reach 1 confirmations
+2026-12-13 00:46:23.787 [INF] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting state=StateDefault, trigger=chainTrigger, triggerHeight=439
+2026-12-13 00:46:23.787 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): attempting state step with trigger=chainTrigger from state=StateDefault at height=439
+2026-12-13 00:46:23.787 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): examining active HTLCs in block 439, confCommitSet: nil
+2026-12-13 00:46:23.787 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): checking commit chain actions at height=439, in_htlc_count=0, out_htlc_count=0
+2026-12-13 00:46:23.787 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): no actions for chain trigger, terminating
+2026-12-13 00:46:23.787 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): terminating at state=StateDefault
+2026-12-13 00:46:23.787 [INF] CNCT: Close observer for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) active
+2026-12-13 00:46:23.787 [DBG] CHBU: Adding channel b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0 to backup state
+2026-12-13 00:46:23.787 [DBG] CHBU: Crafting CloseTxInputs for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.787 [INF] CHBU: Updating on-disk multi SCB backup: num_old_chans=0, num_new_chans=1
+2026-12-13 00:46:23.788 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:23.802 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:23.802 [INF] CHBU: Archiving old channel backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/chan-backup-archives
+2026-12-13 00:46:23.999 [INF] GRPH: Pruning channel graph using block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 (height=440)
+2026-12-13 00:46:23.999 [INF] BTWL: Marking unconfirmed transaction b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a mined in block 440
+2026-12-13 00:46:24.000 [DBG] NTFN: Filtering 2 txns for 1 spend requests at height 440
+2026-12-13 00:46:24.000 [DBG] NTFN: Found initial confirmation of txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.073 [INF] BTWL: Wallet is synced to chain tip: height=440
+2026-12-13 00:46:24.110 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:24.110 [INF] GRPH: Block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 (height=440) closed 0 channels
+2026-12-13 00:46:24.300 [INF] NTFN: New block: height=440, sha=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.300 [DBG] NTFN: Dispatching 1 confirmation notification for conf_id=2, txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a
+2026-12-13 00:46:24.301 [DBG] DISC: New block: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.301 [DBG] UTXN: Attempting to graduate height=440: num_kids=0, num_babies=0
+2026-12-13 00:46:24.301 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:24.301 [DBG] CHIO: Received new block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 at height 440, notifying consumers...
+2026-12-13 00:46:24.301 [DBG] BTCN: Re-broadcasting 1 transactions
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] to process it
+2026-12-13 00:46:24.301 [DBG] CNCT: ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) received blockbeat 440
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Consumer[ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] processed block in 30.036µs
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Waiting for consumer[ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] to process it
+2026-12-13 00:46:24.301 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): received new block: height=440, processing...
+2026-12-13 00:46:24.301 [INF] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) no close event
+2026-12-13 00:46:24.301 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): attempting state step with trigger=chainTrigger from state=StateDefault at height=440
+2026-12-13 00:46:24.301 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): examining active HTLCs in block 440, confCommitSet: nil
+2026-12-13 00:46:24.301 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): checking commit chain actions at height=440, in_htlc_count=0, out_htlc_count=0
+2026-12-13 00:46:24.301 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): no actions for chain trigger, terminating
+2026-12-13 00:46:24.301 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): terminating at state=StateDefault
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Consumer[ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] processed block in 133.621µs
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Consumer[ChainArbitrator] processed block in 269.164µs
+2026-12-13 00:46:24.301 [DBG] CHIO: Height[   440]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:24.302 [DBG] CHIO: Height[   440]: Consumer[WalletBlockSync] processed block in 881.383µs
+2026-12-13 00:46:24.302 [DBG] CHIO: Height[   440]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:24.302 [DBG] SWPR: Received new block: height=440, attempt sweeping 0 inputs:
+2026-12-13 00:46:24.302 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:24.307 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:24.307 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:24.307 [DBG] CHIO: Height[   440]: Consumer[UtxoSweeper] processed block in 5.435694ms
+2026-12-13 00:46:24.307 [DBG] CHIO: Height[   440]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:24.307 [DBG] SWPR: TxPublisher received new block: 440
+2026-12-13 00:46:24.307 [DBG] CHIO: Height[   440]: Consumer[TxPublisher] processed block in 23.255µs
+2026-12-13 00:46:24.307 [DBG] CHIO: Height[   440]: Notified queue=1
+2026-12-13 00:46:24.307 [DBG] CHIO: Height[   440]: Notified all consumers on new block in 6.787805ms
+2026-12-13 00:46:24.308 [DBG] FNDG: funding tx b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a received confirmation in block 440, 0 confirmations left
+2026-12-13 00:46:24.371 [DBG] FNDG: funding tx b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) confirmed in block 440
+2026-12-13 00:46:24.371 [INF] FNDG: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) is now active: ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:24.371 [DBG] FNDG: ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) is now fully confirmed! (shortChanID=440:1:0)
+2026-12-13 00:46:24.379 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:24.380 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:24.381 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=0285016b9df8be2e3e66ebe26041c6650944b61cc0d442be48836a5623f56d0166) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:24.381 [DBG] FNDG: Received ChannelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) from peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:24.571 [DBG] ACSM: Processing new open channel peer=0368074b16e4
+2026-12-13 00:46:24.571 [INF] ACSM: Peer transitioned temporary -> protected (channel opened) peer=0368074b16e4
+2026-12-13 00:46:24.571 [WRN] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7): sleeping 0s before processing channel_ready
+2026-12-13 00:46:24.571 [WRN] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7): slept 0s before processing channel_ready
+2026-12-13 00:46:24.572 [DBG] CHBU: Adding channel b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0 to backup state
+2026-12-13 00:46:24.572 [DBG] CHBU: Crafting CloseTxInputs for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:24.572 [INF] CHBU: Updating on-disk multi SCB backup: num_old_chans=1, num_new_chans=1
+2026-12-13 00:46:24.573 [WRN] CHBU: Replacing disk backup for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) w/ newer version
+2026-12-13 00:46:24.573 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:24.575 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:24.575 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:24.575 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state markedOpen
+2026-12-13 00:46:24.575 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.575 [INF] FNDG: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc) is online, sending ChannelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:24.575 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=03df14036c56e80b42d8383f03c1bab37b8bbe2c19dc2beaa7e99be538ba6c6992) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:24.587 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:24.587 [INF] CHBU: Archiving old channel backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/data/chain/bitcoin/regtest/chan-backup-archives
+2026-12-13 00:46:24.675 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:24.676 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:24.676 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): New channel active ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) with peer
+2026-12-13 00:46:24.676 [DBG] CNCT: New ChainEventSubscription(id=1) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:24.677 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting
+2026-12-13 00:46:24.707 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0: successfully sent ChannelReady
+2026-12-13 00:46:24.707 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.707 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.717 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.717 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.729 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.729 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.771 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.771 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.784 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.784 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.784 [INF] HSWC: Trimming open circuits for chan_id=440:1:0, start_htlc_id=0
+2026-12-13 00:46:24.784 [INF] HSWC: Adding live link chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, short_chan_id=440:1:0
+2026-12-13 00:46:24.784 [INF] CNCT: Attempting to update ContractSignals for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:24.785 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): HTLC manager started, bandwidth=8236077000 mSAT
+2026-12-13 00:46:24.785 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): loaded 0 fwd pks
+2026-12-13 00:46:24.795 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.795 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.797 [DBG] DISC: Processing ChannelAnnouncement1: peer=<nil>, short_chan_id=483785116286976
+2026-12-13 00:46:24.798 [DBG] DISC: Adding edge for short_chan_id: 483785116286976
+2026-12-13 00:46:24.798 [DBG] GRPH: Received ChannelEdgeInfo for channel 483785116286976
+2026-12-13 00:46:24.808 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:24.810 [DBG] CHIO: Responded current height: 440
+2026-12-13 00:46:24.817 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000001, update_time=2026-12-13 00:46:24 +0000 UTC) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:24.817 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.ChannelUpdate1
+2026-12-13 00:46:24.817 [DBG] DISC: Waiting for dependent on job=lnwire.ChannelUpdate, scid=483785116286976
+2026-12-13 00:46:24.828 [DBG] GRPH: New channel discovered! Link connects 303334313565396537653665346262366638336462383565306232613636353666316433323934323238336432333762383266343333316161653032613234616136 and 303336383037346231366534366466316661616139616333643761613062646435376461336663316338376432623864663432366131373535346434373930326263 with ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): chan_id=483785116286976, capacity=0.12582909 BTC
+2026-12-13 00:46:24.828 [DBG] DISC: Finish adding edge for short_chan_id: 483785116286976
+2026-12-13 00:46:24.828 [DBG] DISC: Processed ChannelAnnouncement1: peer=<nil>, short_chan_id=483785116286976
+2026-12-13 00:46:24.828 [DBG] DISC: Processing ChannelUpdate: peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, short_chan_id=483785116286976, 
+2026-12-13 00:46:24.828 [DBG] DISC: Validating ChannelUpdate: channel=483785116286976, for node=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, has edge policy=false
+2026-12-13 00:46:24.828 [DBG] GRPH: Received ChannelEdgePolicy for channel 483785116286976
+2026-12-13 00:46:24.828 [DBG] GRPH: Found edge1Timestamp=0001-01-01 00:00:00 +0000 UTC, edge2Timestamp=0001-01-01 00:00:00 +0000 UTC
+2026-12-13 00:46:24.828 [DBG] DISC: Processing ChannelUpdate: peer=<nil>, short_chan_id=483785116286976, 
+2026-12-13 00:46:24.844 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received NodeAnnouncement1(node=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, update_time=2026-12-13 00:46:24 +0000 UTC) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:24.844 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.NodeAnnouncement1
+2026-12-13 00:46:24.844 [DBG] DISC: Processing NodeAnnouncement1: peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, timestamp=2026-12-13 00:46:24 +0000 UTC, node=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, source=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:24.883 [DBG] DISC: Processed ChannelUpdate: peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, short_chan_id=483785116286976, timestamp=2026-12-13 00:46:24 +0000 UTC
+2026-12-13 00:46:24.883 [DBG] DISC: Validating ChannelUpdate: channel=483785116286976, for node=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6, has edge policy=false
+2026-12-13 00:46:24.883 [DBG] GRPH: Received ChannelEdgePolicy for channel 483785116286976
+2026-12-13 00:46:24.883 [DBG] GRPH: Found edge1Timestamp=0001-01-01 00:00:00 +0000 UTC, edge2Timestamp=2026-12-13 00:46:24 +0000 UTC
+2026-12-13 00:46:24.917 [DBG] DISC: The message ChannelUpdate has no AuthProof, sending the update to remote peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:24.943 [DBG] DISC: Processed NodeAnnouncement1: peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, timestamp=2026-12-13 00:46:24 +0000 UTC, node=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, source=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:24.972 [DBG] DISC: Processed ChannelUpdate: peer=<nil>, short_chan_id=483785116286976, timestamp=2026-12-13 00:46:24 +0000 UTC
+2026-12-13 00:46:24.972 [DBG] DISC: Requesting online notification for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:24.972 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:24.972 [DBG] DISC: Peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is now online, proceeding to send pending messages
+2026-12-13 00:46:24.972 [DBG] DISC: Requesting offline notification for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:24.972 [DBG] DISC: Successfully sent ChannelUpdate message for channel=440:1:0 with peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc upon reconnection
+2026-12-13 00:46:24.972 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000000, update_time=2026-12-13 00:46:24 +0000 UTC) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:25.005 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0: successfully added to graph
+2026-12-13 00:46:25.005 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state addedToGraph
+2026-12-13 00:46:25.005 [DBG] FNDG: Will not announce private channel 483785116286976.
+2026-12-13 00:46:25.005 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is online
+2026-12-13 00:46:25.006 [DBG] FNDG: Sending our NodeAnnouncement1 for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:25.006 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending NodeAnnouncement1(node=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6, update_time=2026-12-13 00:46:25 +0000 UTC) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:25.075 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0: successfully announced
+2026-12-13 00:46:25.075 [DBG] FNDG: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) with chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d not found in opening database, assuming already announced to the network
+2026-12-13 00:46:25.207 [DBG] RPCS: [/lnrpc.AETHER/GetChanInfo] requested
+2026-12-13 00:46:25.409 [DBG] RPCS: [/lnrpc.AETHER/DescribeGraph] requested
+2026-12-13 00:46:26.016 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:26.017 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:26.933 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): unable to read message from peer: read next header: EOF
+2026-12-13 00:46:26.933 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): disconnecting 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, reason: read handler closed
+2026-12-13 00:46:26.933 [DBG] OMSG: Stopping onion peer actor for peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:26.934 [INF] MSGX: Stopping Router
+2026-12-13 00:46:27.034 [DBG] SRVR: Peer has been disconnected peer=0368074b16e4
+2026-12-13 00:46:27.034 [DBG] FNDG: Cancelling all reservations for peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:27.034 [DBG] FNDG: No active reservations for node: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:27.034 [INF] DISC: Removing GossipSyncer for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:27.034 [DBG] DISC: Stopping GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc)
+2026-12-13 00:46:27.035 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): stopping
+2026-12-13 00:46:27.035 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): exited
+2026-12-13 00:46:27.035 [INF] HSWC: Removing channel link with ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:27.035 [DBG] SRVR: Notifying that peer is offline peer=0368074b16e4
+2026-12-13 00:46:27.035 [DBG] SRVR: Removing peer peer=0368074b16e4
+2026-12-13 00:46:27.035 [DBG] SRVR: Scheduling connection re-establishment to persistent peer peer=0368074b16e4 reconnecting_in=1s
+2026-12-13 00:46:27.035 [DBG] DISC: Requesting online notification for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:27.035 [DBG] ACSM: Removing access: peer=0368074b16e4
+2026-12-13 00:46:27.035 [DBG] ACSM: Skipped removing peer with channels: peer=0368074b16e4
+2026-12-13 00:46:27.035 [DBG] PRNF: PeerNotifier notifying peer: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc offline
+2026-12-13 00:46:27.035 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc) stopped
+2026-12-13 00:46:28.035 [DBG] SRVR: Attempting to re-establish persistent connection peer=0368074b16e4
+2026-12-13 00:46:28.036 [DBG] SRVR: Attempting persistent connection to channel peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.036 [DBG] CMGR: Attempting to connect to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 (reqid 1)
+2026-12-13 00:46:28.036 [DBG] CMGR: Failed to connect to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 (reqid 1): dial tcp 127.0.0.1:27455: connect: connection refused
+2026-12-13 00:46:28.036 [DBG] CMGR: Retrying connection to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 (reqid 1) in 5s
+2026-12-13 00:46:28.613 [DBG] RPCS: [/lnrpc.AETHER/ConnectPeer] requested
+2026-12-13 00:46:28.613 [DBG] RPCS: [connectpeer] requested connection to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.613 [WRN] SRVR: Already have 1 persistent connection requests for 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, connecting anyway.
+2026-12-13 00:46:28.613 [DBG] SRVR: Connecting to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.616 [INF] SRVR: Established outbound connection to: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.616 [DBG] ACSM: Assigning permissions peer=0368074b16e4
+2026-12-13 00:46:28.616 [DBG] ACSM: Peer has open/closed channel, assigning protected access peer=0368074b16e4
+2026-12-13 00:46:28.616 [INF] SRVR: Finalizing connection to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, inbound=false
+2026-12-13 00:46:28.616 [DBG] ACSM: Adding peer access peer=0368074b16e4 access=protected
+2026-12-13 00:46:28.616 [DBG] ACSM: Skipped taking restricted slot as peer already has access peer=0368074b16e4 access=protected
+2026-12-13 00:46:28.616 [DBG] RPCS: Connected to peer: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.616 [DBG] CMGR: Canceling: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 (reqid 1)
+2026-12-13 00:46:28.617 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending Init to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.618 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received Init from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.618 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Loaded 1 active channels from database
+2026-12-13 00:46:28.618 [INF] MSGX: Starting Router
+2026-12-13 00:46:28.622 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:28.622 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:28.622 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Loading ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0), isPending=false
+2026-12-13 00:46:28.622 [DBG] CNCT: New ChainEventSubscription(id=2) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.622 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting
+2026-12-13 00:46:28.622 [INF] HSWC: Trimming open circuits for chan_id=440:1:0, start_htlc_id=0
+2026-12-13 00:46:28.622 [INF] HSWC: Adding live link chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, short_chan_id=440:1:0
+2026-12-13 00:46:28.622 [INF] CNCT: Attempting to update ContractSignals for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.622 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Remote peer supports onion messages, spawning onion message actor
+2026-12-13 00:46:28.622 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): HTLC manager started, bandwidth=8236077000 mSAT
+2026-12-13 00:46:28.622 [DBG] OMSG: Spawned onion peer actor for peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:28.622 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Attempting to re-synchronize channel: SCID=440:1:0, status=ChanStatusDefault, initiator=true, pending=false, local commitment has height=0, local_htlc_index=0, local_log_index=0, remote_htlc_index=0, remote_log_index=0, remote commitment has height=0, local_htlc_index=0, local_log_index=0, remote_htlc_index=0, remote_log_index=0
+2026-12-13 00:46:28.622 [DBG] SRVR: Notifying that peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 is online
+2026-12-13 00:46:28.623 [INF] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Negotiated chan series queries
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ChannelReestablish(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_local_height=1, remote_tail_height=0) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending channel update for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0), scid=0x2327760
+2026-12-13 00:46:28.623 [DBG] PRNF: PeerNotifier notifying peer: 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc online
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000000, update_time=2026-12-13 00:46:24 +0000 UTC) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.623 [INF] DISC: Creating new GossipSyncer for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:28.624 [DBG] DISC: Created new GossipSyncer[state=chansSynced type=PassiveSync] for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:28.624 [DBG] DISC: Starting GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc)
+2026-12-13 00:46:28.625 [DBG] DISC: Attempting initial historical sync with GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc)
+2026-12-13 00:46:28.623 [DBG] DISC: Peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc is now online, proceeding to send pending messages
+2026-12-13 00:46:28.625 [DBG] DISC: Requesting offline notification for peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:28.625 [DBG] DISC: Successfully sent ChannelUpdate message for channel=440:1:0 with peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc upon reconnection
+2026-12-13 00:46:28.625 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:28.625 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=syncingChans, type=PassiveSync
+2026-12-13 00:46:28.625 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): requesting new chans from height=0 and 440 blocks after
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ChannelReestablish(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_local_height=1, remote_tail_height=0) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=waitingQueryRangeReply, type=PassiveSync
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000001, update_time=2026-12-13 00:46:24 +0000 UTC) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000001, update_time=2026-12-13 00:46:24 +0000 UTC) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.ChannelUpdate1
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=439) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.ChannelUpdate1
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=0285016b9df8be2e3e66ebe26041c6650944b61cc0d442be48836a5623f56d0166) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] DISC: Processing ChannelUpdate: peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, short_chan_id=483785116286976, 
+2026-12-13 00:46:28.625 [DBG] DISC: Processing ChannelUpdate: peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, short_chan_id=483785116286976, 
+2026-12-13 00:46:28.625 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): resending ChannelReady message to peer
+2026-12-13 00:46:28.625 [DBG] FNDG: Received ChannelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) from peer 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc
+2026-12-13 00:46:28.625 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): received re-establishment message from remote side
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.QueryChannelRange
+2026-12-13 00:46:28.625 [DBG] DISC: Ignored stale edge policy for short_chan_id(483785116286976): peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, msg=ChannelUpdate, is_remote=true
+2026-12-13 00:46:28.625 [DBG] DISC: Ignored stale edge policy for short_chan_id(483785116286976): peer=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455, msg=ChannelUpdate, is_remote=true
+2026-12-13 00:46:28.625 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): filtering chan range: start_height=0, num_blocks=440
+2026-12-13 00:46:28.625 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): sending final chan range chunk, size=0
+2026-12-13 00:46:28.625 [INF] FNDG: Received duplicate channelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7), ignoring.
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000000, update_time=2026-12-13 00:46:24 +0000 UTC) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=03df14036c56e80b42d8383f03c1bab37b8bbe2c19dc2beaa7e99be538ba6c6992) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=439) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.625 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending ReplyChannelRange(start_height=0, end_height=439, num_chans=0, encoding=0) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received ReplyChannelRange(start_height=0, end_height=439, num_chans=0, encoding=0) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.ReplyChannelRange
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): buffering chan range reply of size=0
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): filtering through 0 chans
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): remote peer has no new chans
+2026-12-13 00:46:28.626 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:28.626 [DBG] DISC: Initial historical sync completed
+2026-12-13 00:46:28.626 [DBG] DISC: Attempting to transition 1 passive GossipSyncers to active
+2026-12-13 00:46:28.626 [DBG] DISC: Transitioning passive GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc) to active
+2026-12-13 00:46:28.626 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): transitioning from PassiveSync to ActiveSync
+2026-12-13 00:46:28.627 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): applying gossipFilter(start=2026-12-13 00:41:28.627009419 +0000 UTC m=-288.057900768, end=2163-01-19 07:09:43.627009419 +0000 UTC)
+2026-12-13 00:46:28.627 [DBG] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): state=chansSynced, type=ActiveSync
+2026-12-13 00:46:28.627 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:28 +0000 UTC, stamp_range=4294967295) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.627 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:28 +0000 UTC, stamp_range=4294967295) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:28.627 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Processing remote msg *lnwire.GossipTimestampRange
+2026-12-13 00:46:28.627 [INF] DISC: GossipSyncer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): applying new remote update horizon: start=2026-12-13 00:41:28 +0000 UTC, end=2163-01-19 07:09:43 +0000 UTC, has_updates=false
+2026-12-13 00:46:28.671 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): loaded 0 fwd pks
+2026-12-13 00:46:28.818 [DBG] RPCS: [/lnrpc.AETHER/ListPeers] requested
+2026-12-13 00:46:28.819 [DBG] RPCS: [listpeers] yielded [0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455] peers
+2026-12-13 00:46:29.275 [DBG] RPCS: [/lnrpc.AETHER/GetChanInfo] requested
+2026-12-13 00:46:29.477 [DBG] RPCS: [/lnrpc.AETHER/DescribeGraph] requested
+2026-12-13 00:46:29.680 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:29.680 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:29.802 [DBG] WTCL: (taproot-final) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:46:29.802 [DBG] WTCL: (taproot) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:46:29.802 [DBG] WTCL: (legacy) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:46:29.802 [DBG] WTCL: (anchor) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:46:29.883 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:29.884 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:29.887 [DBG] RPCS: [/routerrpc.Router/SendPaymentV2] requested
+2026-12-13 00:46:29.887 [DBG] RPCS: [/routerrpc.Router/SendPaymentV2] requested
+2026-12-13 00:46:29.887 [DBG] RPCS: [/routerrpc.Router/SendPaymentV2] requested
+2026-12-13 00:46:29.887 [DBG] RPCS: [/routerrpc.Router/SendPaymentV2] requested
+2026-12-13 00:46:29.887 [DBG] RPCS: [/routerrpc.Router/SendPaymentV2] requested
+2026-12-13 00:46:29.887 [DBG] RPCS: [/routerrpc.Router/SendPaymentV2] requested
+2026-12-13 00:46:29.958 [DBG] CRTR: Payment b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43: status=Initiated, active_shards=0, rem_value=10000000 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:29.958 [DBG] CRTR: PaymentSession(b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43): pathfinding for amt=10000000 mSAT
+2026-12-13 00:46:29.958 [DBG] CRTR: Pathfinding absolute attempt cost: 110 sats
+2026-12-13 00:46:29.958 [DBG] CRTR: Found route: probability=0.95, hops=1, fee=0 mSAT
+2026-12-13 00:46:29.958 [DBG] CRTR: Pathfinding perf metrics: nodes=1, edges=1, time=359.64µs
+2026-12-13 00:46:29.985 [DBG] CRTR: Payment 60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862: status=Initiated, active_shards=0, rem_value=10000000 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:29.985 [DBG] CRTR: PaymentSession(60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862): pathfinding for amt=10000000 mSAT
+2026-12-13 00:46:29.986 [DBG] CRTR: Pathfinding absolute attempt cost: 110 sats
+2026-12-13 00:46:29.986 [DBG] CRTR: Found route: probability=0.95, hops=1, fee=0 mSAT
+2026-12-13 00:46:29.986 [DBG] CRTR: Pathfinding perf metrics: nodes=1, edges=1, time=677.798µs
+2026-12-13 00:46:30.009 [DBG] CRTR: Payment 762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f: status=Initiated, active_shards=0, rem_value=10000000 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.010 [DBG] CRTR: PaymentSession(762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f): pathfinding for amt=10000000 mSAT
+2026-12-13 00:46:30.011 [DBG] CRTR: Pathfinding absolute attempt cost: 110 sats
+2026-12-13 00:46:30.011 [DBG] CRTR: Found route: probability=0.95, hops=1, fee=0 mSAT
+2026-12-13 00:46:30.011 [DBG] CRTR: Pathfinding perf metrics: nodes=1, edges=1, time=1.885472ms
+2026-12-13 00:46:30.034 [DBG] CRTR: Payment 350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb: status=Initiated, active_shards=0, rem_value=10000000 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.034 [DBG] CRTR: PaymentSession(350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb): pathfinding for amt=10000000 mSAT
+2026-12-13 00:46:30.036 [DBG] CRTR: Pathfinding absolute attempt cost: 110 sats
+2026-12-13 00:46:30.036 [DBG] CRTR: Found route: probability=0.95, hops=1, fee=0 mSAT
+2026-12-13 00:46:30.036 [DBG] CRTR: Pathfinding perf metrics: nodes=1, edges=1, time=1.985041ms
+2026-12-13 00:46:30.060 [DBG] CRTR: Payment d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487: status=Initiated, active_shards=0, rem_value=10000000 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.060 [DBG] CRTR: PaymentSession(d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487): pathfinding for amt=10000000 mSAT
+2026-12-13 00:46:30.060 [DBG] CRTR: Pathfinding absolute attempt cost: 110 sats
+2026-12-13 00:46:30.060 [DBG] CRTR: Found route: probability=0.95, hops=1, fee=0 mSAT
+2026-12-13 00:46:30.060 [DBG] CRTR: Pathfinding perf metrics: nodes=1, edges=1, time=341.653µs
+2026-12-13 00:46:30.086 [DBG] CRTR: Payment 7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538: status=Initiated, active_shards=0, rem_value=10000000 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.086 [DBG] CRTR: PaymentSession(7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538): pathfinding for amt=10000000 mSAT
+2026-12-13 00:46:30.086 [DBG] CRTR: Pathfinding absolute attempt cost: 110 sats
+2026-12-13 00:46:30.087 [DBG] CRTR: Found route: probability=0.95, hops=1, fee=0 mSAT
+2026-12-13 00:46:30.087 [DBG] CRTR: Pathfinding perf metrics: nodes=1, edges=1, time=331.348µs
+2026-12-13 00:46:30.137 [DBG] CRTR: Sending HTLC attempt(id=1, total_amt=10000000 mSAT, first_hop_amt={10000000}) for payment b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43
+2026-12-13 00:46:30.163 [DBG] CRTR: Sending HTLC attempt(id=2, total_amt=10000000 mSAT, first_hop_amt={10000000}) for payment 60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862
+2026-12-13 00:46:30.188 [DBG] CRTR: Sending HTLC attempt(id=3, total_amt=10000000 mSAT, first_hop_amt={10000000}) for payment 762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f
+2026-12-13 00:46:30.215 [DBG] CRTR: Sending HTLC attempt(id=5, total_amt=10000000 mSAT, first_hop_amt={10000000}) for payment d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487
+2026-12-13 00:46:30.239 [DBG] CRTR: Attempt 5 for payment d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487 successfully sent to switch, route: 483785116286976 (10000000 mSAT), cltv 523
+2026-12-13 00:46:30.239 [DBG] CRTR: Collecting result for attempt 5 in payment d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487
+2026-12-13 00:46:30.239 [DBG] CRTR: Payment d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487: status=In Flight, active_shards=1, rem_value=0 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.239 [DBG] HSWC: Subscribing to result for attemptID=5
+2026-12-13 00:46:30.240 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): queueing keystone of ADD open circuit: (Chan ID=0:0:0, HTLC ID=5)->(Chan ID=440:1:0, HTLC ID=0)
+2026-12-13 00:46:30.240 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=0, amt=10000000 mSAT, expiry=523, hash=d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487, blinding_point=, custom_records=map[106823:[0]]) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.267 [DBG] CRTR: Sending HTLC attempt(id=6, total_amt=10000000 mSAT, first_hop_amt={10000000}) for payment 7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538
+2026-12-13 00:46:30.288 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:30.288 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:30.294 [DBG] CRTR: Sending HTLC attempt(id=4, total_amt=10000000 mSAT, first_hop_amt={10000000}) for payment 350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb
+2026-12-13 00:46:30.324 [DBG] CRTR: Attempt 1 for payment b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43 successfully sent to switch, route: 483785116286976 (10000000 mSAT), cltv 523
+2026-12-13 00:46:30.324 [DBG] CRTR: Collecting result for attempt 1 in payment b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43
+2026-12-13 00:46:30.324 [DBG] CRTR: Payment b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43: status=In Flight, active_shards=1, rem_value=0 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.324 [DBG] HSWC: Subscribing to result for attemptID=1
+2026-12-13 00:46:30.353 [DBG] CRTR: Attempt 2 for payment 60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862 successfully sent to switch, route: 483785116286976 (10000000 mSAT), cltv 523
+2026-12-13 00:46:30.353 [DBG] CRTR: Collecting result for attempt 2 in payment 60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862
+2026-12-13 00:46:30.353 [DBG] CRTR: Payment 60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862: status=In Flight, active_shards=1, rem_value=0 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.353 [DBG] HSWC: Subscribing to result for attemptID=2
+2026-12-13 00:46:30.381 [DBG] CRTR: Attempt 3 for payment 762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f successfully sent to switch, route: 483785116286976 (10000000 mSAT), cltv 523
+2026-12-13 00:46:30.381 [DBG] CRTR: Collecting result for attempt 3 in payment 762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f
+2026-12-13 00:46:30.381 [DBG] CRTR: Payment 762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f: status=In Flight, active_shards=1, rem_value=0 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.381 [DBG] HSWC: Subscribing to result for attemptID=3
+2026-12-13 00:46:30.410 [DBG] CRTR: Attempt 6 for payment 7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538 successfully sent to switch, route: 483785116286976 (10000000 mSAT), cltv 523
+2026-12-13 00:46:30.410 [DBG] CRTR: Collecting result for attempt 6 in payment 7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538
+2026-12-13 00:46:30.410 [DBG] CRTR: Payment 7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538: status=In Flight, active_shards=1, rem_value=0 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.410 [DBG] HSWC: Subscribing to result for attemptID=6
+2026-12-13 00:46:30.490 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:30.490 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:30.507 [DBG] CRTR: Attempt 4 for payment 350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb successfully sent to switch, route: 483785116286976 (10000000 mSAT), cltv 523
+2026-12-13 00:46:30.507 [DBG] CRTR: Collecting result for attempt 4 in payment 350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb
+2026-12-13 00:46:30.507 [DBG] CRTR: Payment 350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb: status=In Flight, active_shards=1, rem_value=0 mSAT, fee_limit=9223372036854775807 mSAT
+2026-12-13 00:46:30.507 [DBG] HSWC: Subscribing to result for attemptID=4
+2026-12-13 00:46:30.537 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): removing Add packet (Chan ID=0:0:0, HTLC ID=5) from mailbox
+2026-12-13 00:46:30.559 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): queueing keystone of ADD open circuit: (Chan ID=0:0:0, HTLC ID=1)->(Chan ID=440:1:0, HTLC ID=1)
+2026-12-13 00:46:30.559 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=1) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.559 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): queueing keystone of ADD open circuit: (Chan ID=0:0:0, HTLC ID=2)->(Chan ID=440:1:0, HTLC ID=2)
+2026-12-13 00:46:30.560 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): queueing keystone of ADD open circuit: (Chan ID=0:0:0, HTLC ID=3)->(Chan ID=440:1:0, HTLC ID=3)
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=1, amt=10000000 mSAT, expiry=523, hash=b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43, blinding_point=, custom_records=map[106823:[0]]) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.560 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): queueing keystone of ADD open circuit: (Chan ID=0:0:0, HTLC ID=6)->(Chan ID=440:1:0, HTLC ID=4)
+2026-12-13 00:46:30.560 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): queueing keystone of ADD open circuit: (Chan ID=0:0:0, HTLC ID=4)->(Chan ID=440:1:0, HTLC ID=5)
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=2, amt=10000000 mSAT, expiry=523, hash=60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862, blinding_point=, custom_records=map[106823:[0]]) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=3, amt=10000000 mSAT, expiry=523, hash=762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f, blinding_point=, custom_records=map[106823:[0]]) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=4, amt=10000000 mSAT, expiry=523, hash=7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538, blinding_point=, custom_records=map[106823:[0]]) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=5, amt=10000000 mSAT, expiry=523, hash=350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb, blinding_point=, custom_records=map[106823:[0]]) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.592 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=64b4b17f9c35c155d93d25526146f12c574401a8d1c2a289dfd2e6fbfa6aeb0b, next_point=0322898b7ca3864b57344e7d708d7346e847390ed943961e3038ab55184d473b73) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.644 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=1) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.741 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:30.741 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:30.752 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): removing Add packet (Chan ID=0:0:0, HTLC ID=1) from mailbox
+2026-12-13 00:46:30.752 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): removing Add packet (Chan ID=0:0:0, HTLC ID=2) from mailbox
+2026-12-13 00:46:30.752 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): removing Add packet (Chan ID=0:0:0, HTLC ID=3) from mailbox
+2026-12-13 00:46:30.752 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): removing Add packet (Chan ID=0:0:0, HTLC ID=6) from mailbox
+2026-12-13 00:46:30.752 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): removing Add packet (Chan ID=0:0:0, HTLC ID=4) from mailbox
+2026-12-13 00:46:30.766 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=6) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.801 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=d948b96adb97f34ed350f42b2586bd452595ad12dcb529145c6427a5545d7a7b, next_point=03e5c682283b1640a3398a33689b3514399dea2c5d6fca5f5cf979276b3b28299a) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.810 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=a53cdeea8693da9c72d0b95ebcc58c296a75c3c85592622c42b5866e6bce1014, next_point=025410a4c3c73c467606018c950ef86724b43a4e4010307ac8ccee8d26273f0bc1) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.954 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:30.954 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:30.969 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=6) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:30.999 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=cdf7541eef61bc95a12bcd6058f9f268bcf7b41a42a0456b539377dde5b48af0, next_point=03fa743f167202595361592e1adb8ba8912cd1b93a1e5463657ddb4a6bd36dfd3c) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:46:31.156 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:31.157 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:31.158 [DBG] RPCS: [/lnrpc.AETHER/WalletBalance] requested
+2026-12-13 00:46:31.159 [DBG] BTWL: ListUnspent using query: {default 0 2147483647}
+2026-12-13 00:46:31.159 [DBG] BTWL: ListUnspent using query: {default 1 2147483647}
+2026-12-13 00:46:31.160 [DBG] RPCS: [walletbalance] Total balance=4.87408854 BTC (confirmed=4.87408854 BTC, unconfirmed=0 BTC, locked=0 BTC)
+2026-12-13 00:46:31.372 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:31.574 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:31.775 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:31.976 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:32.178 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:32.380 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:32.581 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:32.783 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:32.984 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:33.036 [DBG] CMGR: Ignoring connect for canceled connreq=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455 (reqid 1)
+2026-12-13 00:46:33.187 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:33.388 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:33.590 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:33.792 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:33.993 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:34.195 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:34.400 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:34.602 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:34.803 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:34.833 [DBG] WTCL: (taproot-final) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:38266->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:46:34.833 [DBG] WTCL: (taproot-final) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:46:34.871 [DBG] WTCL: (taproot) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:38278->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:46:34.871 [DBG] WTCL: (taproot) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:46:34.900 [DBG] WTCL: (legacy) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:38310->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:46:34.900 [DBG] WTCL: (legacy) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:46:34.972 [DBG] WTCL: (anchor) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:38326->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:46:34.973 [DBG] WTCL: (anchor) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:46:35.006 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:35.207 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:35.411 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:35.615 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:35.819 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:36.021 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:36.275 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:36.478 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:36.681 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:36.882 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:37.084 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:37.286 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:37.488 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:37.690 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:37.892 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:38.093 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:38.296 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:38.498 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:38.699 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:38.902 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:39.106 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:39.309 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:39.510 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:39.714 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:39.805 [DBG] HSWC: Sent 0 satoshis and received 0 satoshis in the last 10 seconds (0.200000 tx/sec)
+2026-12-13 00:46:39.917 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:40.119 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:40.322 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:40.524 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:40.772 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:40.975 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:41.176 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:41.378 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:41.580 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:41.781 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:41.983 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:42.185 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:42.387 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:42.588 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:42.789 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:42.991 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:43.193 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:43.397 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:43.600 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:43.803 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:44.005 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:44.207 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:44.408 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:44.610 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:44.811 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:45.013 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:45.220 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:45.473 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:45.680 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:45.882 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:46.084 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:46.287 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:46.489 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:46.690 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:46.892 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:47.093 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:47.295 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:47.496 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:47.697 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:47.899 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:48.101 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:48.303 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:48.504 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:48.705 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:48.907 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:49.109 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:49.310 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:49.511 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:49.713 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:49.915 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:50.119 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:50.322 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:50.524 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:50.726 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:50.927 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:51.129 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:51.330 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:51.532 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:51.733 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:51.934 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:52.136 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:52.337 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:52.573 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:52.774 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:52.976 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:53.177 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:53.379 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:53.580 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:53.782 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:53.985 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:54.187 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:54.389 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:54.591 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:54.793 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:54.834 [DBG] WTCL: (taproot-final) Unable to get new tower candidate, retrying after 40s -- reason: exhausted all tower candidates
+2026-12-13 00:46:54.871 [DBG] WTCL: (taproot) Unable to get new tower candidate, retrying after 40s -- reason: exhausted all tower candidates
+2026-12-13 00:46:54.901 [DBG] WTCL: (legacy) Unable to get new tower candidate, retrying after 40s -- reason: exhausted all tower candidates
+2026-12-13 00:46:54.974 [DBG] WTCL: (anchor) Unable to get new tower candidate, retrying after 40s -- reason: exhausted all tower candidates
+2026-12-13 00:46:54.994 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:55.196 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:55.398 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:55.599 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:55.800 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:56.002 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:56.203 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:56.404 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:56.606 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:56.807 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:57.008 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:57.212 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:57.415 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:57.616 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:57.821 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:58.023 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:58.224 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:58.426 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:58.628 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:58.871 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:59.074 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:59.275 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:59.478 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:59.679 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:46:59.883 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:00.085 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:00.287 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:00.489 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:00.691 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:00.892 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:01.094 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:01.296 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:01.497 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:01.699 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:01.900 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:02.101 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:02.303 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:02.504 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:02.706 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:02.908 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:03.109 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:03.311 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:03.512 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:03.715 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:03.916 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:04.118 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:04.319 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:04.521 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:04.723 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:04.924 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:05.127 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:05.329 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:05.571 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:05.773 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:05.975 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:06.176 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:06.377 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:06.579 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:06.781 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:06.983 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:07.185 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:07.387 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:07.589 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:07.790 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:07.992 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:08.194 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:08.402 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:08.604 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:08.808 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:09.010 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:09.212 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:09.414 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:09.618 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:09.822 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:10.024 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:10.226 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:10.427 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:10.629 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:10.830 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:11.032 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:11.233 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:11.435 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:11.636 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:11.838 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:12.039 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:12.241 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:12.443 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:12.645 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:12.847 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:13.071 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:13.274 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:13.476 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:13.679 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:13.881 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:14.082 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:14.284 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:14.486 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:14.688 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:14.889 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:15.091 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:15.293 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:15.494 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:15.696 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:15.897 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:16.099 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:16.300 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:16.501 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:16.703 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:16.905 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:17.106 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:17.310 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:17.513 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:17.714 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:17.920 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:18.122 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:18.323 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:18.524 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:18.726 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:18.928 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:19.130 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:19.332 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:19.572 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:19.708 [INF] WTCL: (taproot-final) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:47:19.708 [INF] WTCL: (legacy) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:47:19.708 [INF] WTCL: (taproot) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:47:19.708 [INF] WTCL: (anchor) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:47:19.774 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:19.795 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:47:19.801 [DBG] BTCN: Re-broadcasting 1 transactions
+2026-12-13 00:47:19.975 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:20.177 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:20.378 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:20.580 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:20.782 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:20.984 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:21.187 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:21.397 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:21.600 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:21.801 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:22.002 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:22.206 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:22.409 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:22.610 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:22.812 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:23.013 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:23.215 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:23.417 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:23.619 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:23.871 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:24.073 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:24.276 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:24.478 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:24.680 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:24.881 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:25.083 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:25.284 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:25.486 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:25.687 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:25.889 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:26.090 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:26.292 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:26.494 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:26.695 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:26.897 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:27.099 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:27.304 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:27.506 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:27.708 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:27.909 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:28.111 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:28.315 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:28.517 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:28.719 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:28.921 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:29.123 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:29.325 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:29.529 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:29.730 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:29.931 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:30.174 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:30.375 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:30.577 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:30.779 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:30.980 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:31.182 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:31.384 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:31.585 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:31.787 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:31.988 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:32.191 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:32.396 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:32.598 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:32.799 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:33.001 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:33.202 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:33.404 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:33.605 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:33.806 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:34.011 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:34.219 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:34.423 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:34.627 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:34.829 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:34.834 [DBG] WTCL: (taproot-final) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:47:34.872 [DBG] WTCL: (taproot) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:47:34.901 [DBG] WTCL: (legacy) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:47:34.975 [DBG] WTCL: (anchor) Attempting session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928
+2026-12-13 00:47:35.030 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:35.232 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:35.434 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:35.635 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:35.836 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:36.038 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:36.239 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:36.441 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:36.643 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:36.844 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:37.046 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:37.247 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:37.449 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:37.651 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:37.852 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:38.053 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:38.255 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:38.457 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:38.658 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:38.860 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:39.074 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:39.277 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:39.479 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:39.680 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:39.850 [DBG] WTCL: (taproot-final) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:43438->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:47:39.850 [DBG] WTCL: (taproot-final) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:47:39.882 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:39.888 [DBG] WTCL: (taproot) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:43454->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:47:39.888 [DBG] WTCL: (taproot) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:47:39.918 [DBG] WTCL: (legacy) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:43456->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:47:39.918 [DBG] WTCL: (legacy) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:47:39.994 [DBG] WTCL: (anchor) Request for session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928@[::]:27459 failed, trying again -- reason: read tcp [fd8b:4f84:7d32:99::2]:43468->[fd8b:4f84:7d32:99::1]:3128: i/o timeout
+2026-12-13 00:47:39.994 [DBG] WTCL: (anchor) Session negotiation with tower=039dc7eede77c167dc3b30dcb586a2fd357d3fbd74204058b9aa84a2d38af1d928 failed, trying again -- reason: session negotiation unsuccessful
+2026-12-13 00:47:40.083 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:40.284 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:40.486 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:40.687 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:40.889 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:41.090 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:41.292 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:41.493 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:41.695 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:41.897 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:42.098 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:42.300 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:42.501 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:42.703 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:42.904 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:43.106 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:43.307 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:43.509 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:43.710 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:43.912 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:44.113 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:44.314 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:44.517 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:44.718 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:44.920 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:45.122 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:45.323 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:45.524 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:45.726 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:45.927 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:46.129 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:46.330 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:46.532 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:46.733 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:46.935 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:47.136 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:47.338 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:47.539 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:47.741 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:47.942 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:48.144 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:48.346 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:48.549 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:48.751 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:48.952 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:49.154 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:49.356 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:49.557 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:49.759 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:49.961 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:50.163 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:50.365 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:50.567 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:50.769 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:50.972 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:51.173 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:51.375 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:51.579 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:51.781 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:51.982 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:52.184 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:52.386 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:52.589 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:52.790 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:52.991 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:53.193 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:53.394 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:53.596 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:53.798 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:53.999 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:54.202 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:54.403 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:54.605 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:54.806 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:55.008 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:55.209 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:55.410 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:55.612 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:55.813 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:56.015 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:56.217 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:56.418 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:56.619 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:56.821 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:57.023 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:57.225 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:57.427 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:57.629 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:57.831 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:58.032 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:58.234 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:58.435 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:58.637 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:58.838 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:59.040 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:59.242 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:59.444 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:59.646 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:47:59.847 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:00.049 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:00.250 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:00.452 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:00.654 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:00.872 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:01.076 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:01.278 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:01.481 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:01.684 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:01.886 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:02.089 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:02.295 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:02.497 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:02.699 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:02.901 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:03.102 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:03.304 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:03.506 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:03.707 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:03.909 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:04.110 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:04.312 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:04.514 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:04.716 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:04.917 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:05.119 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:05.320 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:05.522 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:05.723 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:05.925 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:06.126 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:06.328 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:06.530 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:06.731 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:06.971 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:07.176 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:07.379 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:07.585 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:07.788 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:07.990 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:08.191 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:08.395 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:08.598 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:08.807 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:09.012 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:09.215 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:09.417 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:09.619 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:09.820 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:10.022 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:10.223 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:10.424 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:10.626 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:10.827 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:11.028 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:11.229 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:11.431 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:11.633 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:11.834 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:12.036 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:12.238 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:12.440 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:12.641 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:12.872 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:13.074 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:13.280 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:13.482 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:13.684 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:13.885 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:14.087 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:14.290 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:14.493 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:14.695 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:14.897 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:15.098 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:15.300 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:15.501 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:15.703 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:15.904 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:16.105 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:16.308 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:16.510 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:16.712 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:16.913 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:17.115 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:17.316 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:17.518 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:17.720 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:17.923 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:18.125 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:18.326 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:18.528 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:18.729 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:18.934 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:19.174 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:19.378 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:19.580 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:19.708 [INF] WTCL: (taproot) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:48:19.709 [INF] WTCL: (legacy) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:48:19.709 [INF] WTCL: (taproot-final) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:48:19.709 [INF] WTCL: (anchor) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:48:19.781 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:19.795 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:48:19.801 [DBG] BTCN: Re-broadcasting 1 transactions
+2026-12-13 00:48:19.983 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:20.184 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:20.386 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:20.587 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:20.789 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:20.991 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:21.192 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:21.394 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:21.595 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:21.797 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:21.998 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:22.200 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:22.403 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:22.604 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:22.807 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:23.009 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:23.211 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:23.413 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:23.615 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:23.817 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:24.019 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:24.220 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:24.422 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:24.624 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:24.825 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:25.027 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:25.228 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:25.430 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:25.634 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:25.873 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:26.074 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:26.276 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:26.478 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:26.680 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:26.881 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:27.083 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:27.285 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:27.488 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:27.690 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:27.892 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:28.093 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:28.295 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:28.508 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:28.717 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:28.921 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:29.123 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:29.325 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:29.526 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:29.728 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:29.929 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:30.131 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:30.332 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:30.534 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:30.735 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:30.937 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:31.172 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:31.373 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:31.575 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:31.776 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:31.978 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:32.181 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:32.383 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:32.584 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:32.786 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:32.987 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:33.189 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:33.390 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:33.591 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:33.795 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:33.998 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:34.201 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:34.403 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:34.605 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:34.806 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:35.021 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:35.223 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:35.424 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:35.628 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:35.830 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:36.035 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:36.272 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:36.474 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:36.678 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:36.880 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:37.084 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:37.286 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:37.488 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:37.690 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:37.892 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:38.093 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:38.295 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:38.499 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:38.701 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:38.902 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:39.104 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:39.307 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:39.509 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:39.712 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:39.913 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:40.115 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:40.316 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:40.518 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:40.720 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:40.922 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:41.124 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:41.325 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:41.528 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:41.732 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:41.971 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:42.175 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:42.390 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:42.595 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:42.797 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:42.999 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:43.201 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:43.402 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:43.604 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:43.805 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:44.007 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:44.209 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:44.472 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:44.674 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:44.876 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:45.077 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:45.278 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:45.479 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:45.681 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:45.883 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:46.084 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:46.286 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:46.487 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:46.689 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:46.891 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:47.093 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:47.297 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:47.498 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:47.704 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:47.906 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:48.108 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:48.309 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:48.512 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:48.715 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:48.917 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:49.118 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:49.322 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:49.525 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:49.727 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:49.928 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:50.129 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:50.372 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:50.575 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:50.776 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:50.977 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:51.180 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:51.382 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:51.583 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:51.795 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:52.008 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:52.213 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:52.426 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:52.628 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:52.829 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:53.031 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:53.272 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:53.474 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:53.676 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:53.877 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:54.079 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:54.281 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:54.485 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:54.687 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:54.889 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:55.090 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:55.292 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:55.494 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:55.696 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:55.898 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:56.099 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:56.302 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:56.507 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:56.708 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:56.910 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:57.112 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:57.314 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:57.522 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:57.724 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:57.926 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:58.128 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:58.372 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:58.574 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:58.776 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:58.977 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:59.179 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:59.382 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:59.585 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:59.788 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:59.872 [DBG] WTCL: (taproot-final) Unable to get new tower candidate, retrying after 2m40s -- reason: exhausted all tower candidates
+2026-12-13 00:48:59.889 [DBG] WTCL: (taproot) Unable to get new tower candidate, retrying after 2m40s -- reason: exhausted all tower candidates
+2026-12-13 00:48:59.919 [DBG] WTCL: (legacy) Unable to get new tower candidate, retrying after 2m40s -- reason: exhausted all tower candidates
+2026-12-13 00:48:59.991 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:48:59.995 [DBG] WTCL: (anchor) Unable to get new tower candidate, retrying after 2m40s -- reason: exhausted all tower candidates
+2026-12-13 00:49:00.195 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:00.397 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:00.598 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:00.800 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:01.001 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:01.225 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:01.427 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:01.628 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:01.830 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:02.073 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:02.275 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:02.478 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:02.680 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:02.882 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:03.085 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:03.287 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:03.490 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:03.692 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:03.894 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:04.096 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:04.298 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:04.502 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:04.704 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:04.907 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:05.110 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:05.311 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:05.517 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:05.720 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:05.922 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:06.172 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:06.384 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:06.586 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:06.787 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:06.989 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:07.191 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:07.392 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:07.594 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:07.796 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:08.000 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:08.202 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:08.404 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:08.609 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:08.872 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:09.077 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:09.279 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:09.481 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:09.682 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:09.884 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:10.085 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:10.295 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:10.496 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:10.698 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:10.900 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:11.101 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:11.303 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:11.505 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:11.706 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:11.908 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:12.110 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:12.312 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:12.513 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:12.715 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:12.916 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:13.117 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:13.319 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:13.521 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:13.723 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:13.925 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:14.173 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:14.375 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:14.577 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:14.778 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:14.980 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:15.182 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:15.386 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:15.588 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:15.791 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:15.992 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:16.194 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:16.396 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:16.599 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:16.801 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:17.002 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:17.203 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:17.405 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:17.606 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:17.808 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:18.010 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:18.213 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:18.414 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:18.616 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:18.817 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:19.019 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:19.220 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:19.422 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:19.625 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:19.708 [INF] WTCL: (taproot) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:49:19.708 [INF] WTCL: (taproot-final) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:49:19.709 [INF] WTCL: (legacy) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:49:19.709 [INF] WTCL: (anchor) Client stats: tasks(received=0 accepted=0 ineligible=0) sessions(acquired=0 exhausted=0)
+2026-12-13 00:49:19.795 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:49:19.802 [DBG] BTCN: Re-broadcasting 1 transactions
+2026-12-13 00:49:19.827 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:20.029 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:20.231 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:20.496 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:20.698 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:20.899 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:21.101 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:21.304 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:21.510 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:21.711 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:21.913 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:22.117 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:22.321 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:22.525 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:22.726 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:22.928 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:23.130 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:23.331 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:23.533 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:23.734 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:23.936 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:24.138 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:24.371 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:24.573 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:24.775 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:24.977 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:25.179 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:25.380 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:25.582 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:25.783 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:25.985 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:26.186 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:26.388 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:26.592 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:26.793 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:26.995 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:27.197 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:27.401 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:27.606 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:27.807 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:28.009 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:28.211 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:28.416 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:28.620 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:28.672 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received Ping(num_pong_bytes=363, len(ping_bytes)=80) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:49:28.672 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending Ping(num_pong_bytes=2994, len(ping_bytes)=80) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:49:28.673 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Received Pong(len(pong_bytes)=2994) from 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:49:28.673 [DBG] PEER: Peer(0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc): Sending Pong(len(pong_bytes)=363) to 0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc@127.0.0.1:27455
+2026-12-13 00:49:28.825 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:29.026 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:29.227 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:29.429 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:29.630 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:29.832 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:30.034 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:30.271 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:30.473 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:30.675 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:30.876 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:31.078 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested
+2026-12-13 00:49:31.279 [DBG] RPCS: [/wtclientrpc.WatchtowerClient/Stats] requested

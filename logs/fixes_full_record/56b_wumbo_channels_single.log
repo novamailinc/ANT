@@ -1,0 +1,33 @@
+=== STEP 56b: wumbo_channels subtest only, after the fix ===
+Started UTC: 2026-12-12 03:11:38
+Command: go test -tags=integration -timeout 10m -count=1 -v ./itest/ -run TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:11080 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels
+    harness_node.go:395: Starting node (name=wumbo) with PID=2575
+    harness_node.go:395: Starting node (name=mini) with PID=2622
+    harness.go:529: 
+        	Error Trace:	/home/hatch/workspace/ant/lntest/harness.go:529
+        	            				/home/hatch/workspace/ant/itest/ant_wumbo_channels_test.go:26
+        	            				/home/hatch/workspace/ant/lntest/harness.go:338
+        	            				/home/hatch/workspace/ant/itest/ant_test.go:147
+        	Error:      	Received unexpected error:
+        	            	ConnectRPC err: error reading macaroon file: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-wumbo_channels-mini-2-17970452323649638876/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+        	Test:       	TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels
+        	Messages:   	failed to start node mini
+    harness.go:416: finished test: wumbo_channels, start height=438, end height=438, mined blocks=0
+    harness.go:375: test failed, skipped cleanup
+2026-12-12 03:14:22.54573502 +0000 UTC: itest error from [wumbo_channels:mini]: found nil RPC clients
+2026-12-12 03:14:22.546013608 +0000 UTC: itest error from [wumbo_channels:mini]: wait process exit got err: exit status 1
+=== NAME  TestAetherNetworkDaemon
+    ant_test.go:155: Failure time: 2026-12-12 03:14:22.546
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- FAIL: TestAetherNetworkDaemon (44.46s)
+    --- FAIL: TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels (39.47s)
+FAIL
+FAIL	github.com/novamailinc/ant/itest	44.545s
+FAIL
+exit: 1

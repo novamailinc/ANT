@@ -1,0 +1,26 @@
+=== STEP 58b: channel_fundmax_error subtest only, after the fix ===
+Started UTC: 2026-12-12 11:20:30
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:17161 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error
+    harness_node.go:395: Starting node (name=Alice) with PID=30331
+    harness_node.go:395: Starting node (name=Bob) with PID=30362
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_is_dust
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_<_min_chan_size_(~18000sat)
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size_-_1_000
+=== NAME  TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error
+    harness.go:416: finished test: channel_fundmax_error, start height=438, end height=447, mined blocks=9
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (23.41s)
+    --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error (19.60s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_is_dust (3.60s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_<_min_chan_size_(~18000sat) (2.49s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size (2.50s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size_-_1_000 (2.59s)
+PASS
+ok  	github.com/novamailinc/ant/itest	23.537s
+exit: 0

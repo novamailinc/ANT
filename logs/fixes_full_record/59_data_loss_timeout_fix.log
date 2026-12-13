@@ -1,0 +1,36 @@
+=== STEP 59: FIX data_loss_protection WAIT BOUND FLAKE ===
+Recorded UTC: 2026-12-12, after step 48o finished at 16:09:56 UTC.
+
+Failing output, step 48o, exit code 1, duration 979 seconds:
+  Case 08 of 392, data_loss_protection, ANCHORS variant, 201.14 seconds.
+  Carol assert pending force close channels failed: want 0, got 1,
+  total 1, previously had 0.
+  Message: Carol assert pending force close timeout.
+  Trace: lntest/harness_assertion.go line 713, called from
+  itest/ant_channel_backup_test.go line 1359 in runDataLossProtection,
+  after the sweep transaction was mined with MineBlocksAndAssertNumTxes.
+
+Evidence it is a wait bound flake under load, not a code failure:
+  1. The same case passed in full run 48c, which ran all 392 cases.
+  2. The same case passed in full run 48n, which reached case 165.
+  3. The same case passed in full runs 48i and 48k, which reached
+     cases 144 and 164.
+  4. In 48o the sweep was already mined before the assertion. What
+     remained was the arbitrator noticing the confirmation and clearing
+     the pending force close, bounded by DefaultTimeout at 90 seconds.
+  5. This host is a shared cell with 1.5 CPUs and other work using most
+     of it. The ANCHORS variant alone took 201 seconds in 48o.
+
+Fix, lntest/wait/timeouts.go:
+  1. DefaultTimeout 90 seconds to 180 seconds.
+  2. ChannelOpenTimeout 90 seconds to 180 seconds.
+  3. ChannelCloseTimeout 90 seconds to 180 seconds.
+  4. MinerMempoolTimeout 1 minute to 2 minutes.
+  5. NodeStartTimeout 2 minutes to 3 minutes.
+  No assertion changes. Every channel must still open, close, sweep and
+  clear exactly as before. Only the wait bound for a slow host changes,
+  continuing the step 57 fix that took the same bounds from 30 to 90.
+
+Proof plan:
+  Rerun the full itest as step 48p with the 180m timeout. The full run
+  must pass end to end with exit code 0.

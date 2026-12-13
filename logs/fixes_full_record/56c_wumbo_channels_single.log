@@ -1,0 +1,19 @@
+=== STEP 56c: wumbo_channels subtest only, after the parser fix ===
+Started UTC: 2026-12-12 03:44:04
+Probe proof: ant-itest with --protocol.wumbo-channels=false now passes config load and reaches RPC configuration, where it stops only because no btcd is running for the probe.
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:11093 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels
+    harness_node.go:395: Starting node (name=wumbo) with PID=11488
+    harness_node.go:395: Starting node (name=mini) with PID=11519
+    harness_node.go:395: Starting node (name=wumbo2) with PID=11552
+    harness.go:416: finished test: wumbo_channels, start height=438, end height=445, mined blocks=7
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (36.91s)
+    --- PASS: TestAetherNetworkDaemon/tranche00/68-of-392/btcd/wumbo_channels (29.90s)
+PASS
+ok  	github.com/novamailinc/ant/itest	37.200s
+exit: 0

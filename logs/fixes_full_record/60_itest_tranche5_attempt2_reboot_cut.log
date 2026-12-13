@@ -1,0 +1,290 @@
+=== STEP 60: itest tranche 5 of 8 ===
+Started UTC: 2026-12-12 23:04:41
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/60_itest_tranche5.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:26558 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche05/246-of-392/btcd/multihop-local_force_close_before_timeout_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=30136
+    harness_node.go:395: Starting node (name=Bob) with PID=30153
+    harness_node.go:395: Starting node (name=Carol) with PID=30175
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=0, timelock on second stage htlc=22
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=-23, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_simple_taproot, start height=438, end height=477, mined blocks=39
+=== RUN   TestAetherNetworkDaemon/tranche05/247-of-392/btcd/multihop-local_force_close_before_timeout_simple_taproot_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=30335
+    harness_node.go:395: Starting node (name=Bob) with PID=30356
+    harness_node.go:395: Starting node (name=Carol) with PID=30382
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=0, timelock on second stage htlc=22
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=-23, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_simple_taproot_zero_conf, start height=477, end height=516, mined blocks=39
+=== RUN   TestAetherNetworkDaemon/tranche05/248-of-392/btcd/multihop-local_force_close_before_timeout_simple_taproot_final
+    harness_node.go:395: Starting node (name=Alice) with PID=30588
+    harness_node.go:395: Starting node (name=Bob) with PID=30610
+    harness_node.go:395: Starting node (name=Carol) with PID=30634
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=0, timelock on second stage htlc=22
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=-23, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_simple_taproot_final, start height=516, end height=555, mined blocks=39
+=== RUN   TestAetherNetworkDaemon/tranche05/249-of-392/btcd/multihop-local_force_close_before_timeout_simple_taproot_final_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=30815
+    harness_node.go:395: Starting node (name=Bob) with PID=30838
+    harness_node.go:395: Starting node (name=Carol) with PID=30857
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=0, timelock on second stage htlc=22
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=-23, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_simple_taproot_final_zero_conf, start height=555, end height=594, mined blocks=39
+=== RUN   TestAetherNetworkDaemon/tranche05/250-of-392/btcd/multihop-local_force_close_before_timeout_leased
+    harness_node.go:395: Starting node (name=Alice) with PID=31053
+    harness_node.go:395: Starting node (name=Bob) with PID=31069
+    harness_node.go:395: Starting node (name=Carol) with PID=31088
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=41, timelock on second stage htlc=26
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=14, timelock on second stage htlc=14
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_leased, start height=594, end height=644, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/251-of-392/btcd/multihop-local_force_close_before_timeout_leased_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=31343
+    harness_node.go:395: Starting node (name=Bob) with PID=31358
+    harness_node.go:395: Starting node (name=Carol) with PID=31388
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=41, timelock on second stage htlc=26
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=14, timelock on second stage htlc=14
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_leased_zero_conf, start height=644, end height=694, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/252-of-392/btcd/multihop-remote_force_close_before_timeout_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=31621
+    harness_node.go:395: Starting node (name=Bob) with PID=31642
+    harness_node.go:395: Starting node (name=Carol) with PID=31663
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=0, timelock on second stage htlc=25
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_anchor, start height=694, end height=729, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche05/253-of-392/btcd/multihop-remote_force_close_before_timeout_anchor_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=31826
+    harness_node.go:395: Starting node (name=Bob) with PID=31843
+    harness_node.go:395: Starting node (name=Carol) with PID=31867
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=0, timelock on second stage htlc=25
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_anchor_zero_conf, start height=729, end height=764, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche05/254-of-392/btcd/multihop-remote_force_close_before_timeout_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=32008
+    harness_node.go:395: Starting node (name=Bob) with PID=32030
+    harness_node.go:395: Starting node (name=Carol) with PID=32052
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=0, timelock on second stage htlc=25
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_simple_taproot, start height=764, end height=799, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche05/255-of-392/btcd/multihop-remote_force_close_before_timeout_simple_taproot_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=32195
+    harness_node.go:395: Starting node (name=Bob) with PID=32213
+    harness_node.go:395: Starting node (name=Carol) with PID=32237
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=0, timelock on second stage htlc=25
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_simple_taproot_zero_conf, start height=799, end height=834, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche05/256-of-392/btcd/multihop-remote_force_close_before_timeout_simple_taproot_final
+    harness_node.go:395: Starting node (name=Alice) with PID=32444
+    harness_node.go:395: Starting node (name=Bob) with PID=32474
+    harness_node.go:395: Starting node (name=Carol) with PID=32492
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=0, timelock on second stage htlc=25
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_simple_taproot_final, start height=834, end height=869, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche05/257-of-392/btcd/multihop-remote_force_close_before_timeout_simple_taproot_final_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=32646
+    harness_node.go:395: Starting node (name=Bob) with PID=32674
+    harness_node.go:395: Starting node (name=Carol) with PID=32691
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=0, timelock on second stage htlc=25
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_simple_taproot_final_zero_conf, start height=869, end height=904, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche05/258-of-392/btcd/multihop-remote_force_close_before_timeout_leased
+    harness_node.go:395: Starting node (name=Alice) with PID=32886
+    harness_node.go:395: Starting node (name=Bob) with PID=32912
+    harness_node.go:395: Starting node (name=Carol) with PID=32937
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=41, timelock on second stage htlc=26
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_leased, start height=904, end height=954, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/259-of-392/btcd/multihop-remote_force_close_before_timeout_leased_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=33141
+    harness_node.go:395: Starting node (name=Bob) with PID=33172
+    harness_node.go:395: Starting node (name=Carol) with PID=33193
+    ant_multi-hop_force_close_test.go:1748: Bob's timelock to_local output=41, timelock on second stage htlc=26
+    harness.go:416: finished test: multihop-remote_force_close_before_timeout_leased_zero_conf, start height=954, end height=1004, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/260-of-392/btcd/multihop-local_claim_incoming_htlc_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=33396
+    harness_node.go:395: Starting node (name=Bob) with PID=33418
+    harness_node.go:395: Starting node (name=Carol) with PID=33441
+    harness_node.go:395: Starting node (name=Bob) with PID=33576
+    harness_node.go:395: Starting node (name=Alice) with PID=33615
+    ant_multi-hop_force_close_test.go:2149: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2167: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_anchor, start height=1004, end height=1031, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche05/261-of-392/btcd/multihop-local_claim_incoming_htlc_anchor_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=33669
+    harness_node.go:395: Starting node (name=Bob) with PID=33700
+    harness_node.go:395: Starting node (name=Carol) with PID=33717
+    harness_node.go:395: Starting node (name=Bob) with PID=33893
+    harness_node.go:395: Starting node (name=Alice) with PID=33933
+    ant_multi-hop_force_close_test.go:2149: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2167: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_anchor_zero_conf, start height=1031, end height=1058, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche05/262-of-392/btcd/multihop-local_claim_incoming_htlc_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=33968
+    harness_node.go:395: Starting node (name=Bob) with PID=33999
+    harness_node.go:395: Starting node (name=Carol) with PID=34025
+    harness_node.go:395: Starting node (name=Bob) with PID=34162
+    harness_node.go:395: Starting node (name=Alice) with PID=34206
+    ant_multi-hop_force_close_test.go:2149: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2167: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_simple_taproot, start height=1058, end height=1085, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche05/263-of-392/btcd/multihop-local_claim_incoming_htlc_simple_taproot_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=34283
+    harness_node.go:395: Starting node (name=Bob) with PID=34318
+    harness_node.go:395: Starting node (name=Carol) with PID=34352
+    harness_node.go:395: Starting node (name=Bob) with PID=34495
+    harness_node.go:395: Starting node (name=Alice) with PID=34530
+    ant_multi-hop_force_close_test.go:2149: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2167: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_simple_taproot_zero_conf, start height=1085, end height=1112, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche05/264-of-392/btcd/multihop-local_claim_incoming_htlc_simple_taproot_final
+    harness_node.go:395: Starting node (name=Alice) with PID=34557
+    harness_node.go:395: Starting node (name=Bob) with PID=34579
+    harness_node.go:395: Starting node (name=Carol) with PID=34595
+    harness_node.go:395: Starting node (name=Bob) with PID=34703
+    harness_node.go:395: Starting node (name=Alice) with PID=34734
+    ant_multi-hop_force_close_test.go:2149: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2167: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_simple_taproot_final, start height=1112, end height=1139, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche05/265-of-392/btcd/multihop-local_claim_incoming_htlc_simple_taproot_final_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=34782
+    harness_node.go:395: Starting node (name=Bob) with PID=34805
+    harness_node.go:395: Starting node (name=Carol) with PID=34826
+    harness_node.go:395: Starting node (name=Bob) with PID=34937
+    harness_node.go:395: Starting node (name=Alice) with PID=34967
+    ant_multi-hop_force_close_test.go:2149: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2167: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_simple_taproot_final_zero_conf, start height=1139, end height=1166, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche05/266-of-392/btcd/multihop-local_claim_incoming_htlc_leased
+    harness_node.go:395: Starting node (name=Alice) with PID=35009
+    harness_node.go:395: Starting node (name=Bob) with PID=35026
+    harness_node.go:395: Starting node (name=Carol) with PID=35048
+    harness_node.go:395: Starting node (name=Bob) with PID=35325
+    harness_node.go:395: Starting node (name=Alice) with PID=35368
+    ant_multi-hop_force_close_test.go:2427: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2446: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2460: Bob's timelock to_local output=22, timelock on second stage htlc=8
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_leased, start height=1166, end height=1216, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/267-of-392/btcd/multihop-local_claim_incoming_htlc_leased_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=35465
+    harness_node.go:395: Starting node (name=Bob) with PID=35487
+    harness_node.go:395: Starting node (name=Carol) with PID=35513
+    harness_node.go:395: Starting node (name=Bob) with PID=35660
+    harness_node.go:395: Starting node (name=Alice) with PID=35693
+    ant_multi-hop_force_close_test.go:2427: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2446: Bob's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:2460: Bob's timelock to_local output=22, timelock on second stage htlc=8
+    harness.go:416: finished test: multihop-local_claim_incoming_htlc_leased_zero_conf, start height=1216, end height=1266, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/268-of-392/btcd/multihop-local_preimage_claim_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=35785
+    harness_node.go:395: Starting node (name=Bob) with PID=35811
+    harness_node.go:395: Starting node (name=Carol) with PID=35832
+    ant_multi-hop_force_close_test.go:2740: Invoice expire height: 1298, current: 1279
+    harness_node.go:395: Starting node (name=Bob) with PID=35939
+    ant_multi-hop_force_close_test.go:2815: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_preimage_claim_anchor, start height=1266, end height=1291, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche05/269-of-392/btcd/multihop-local_preimage_claim_anchor_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=35979
+    harness_node.go:395: Starting node (name=Bob) with PID=36001
+    harness_node.go:395: Starting node (name=Carol) with PID=36017
+    ant_multi-hop_force_close_test.go:2740: Invoice expire height: 1323, current: 1304
+    harness_node.go:395: Starting node (name=Bob) with PID=36127
+    ant_multi-hop_force_close_test.go:2815: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_preimage_claim_anchor_zero_conf, start height=1291, end height=1316, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche05/270-of-392/btcd/multihop-local_preimage_claim_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=36177
+    harness_node.go:395: Starting node (name=Bob) with PID=36192
+    harness_node.go:395: Starting node (name=Carol) with PID=36216
+    ant_multi-hop_force_close_test.go:2740: Invoice expire height: 1348, current: 1329
+    harness_node.go:395: Starting node (name=Bob) with PID=36324
+    ant_multi-hop_force_close_test.go:2815: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_preimage_claim_simple_taproot, start height=1316, end height=1341, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche05/271-of-392/btcd/multihop-local_preimage_claim_simple_taproot_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=36367
+    harness_node.go:395: Starting node (name=Bob) with PID=36384
+    harness_node.go:395: Starting node (name=Carol) with PID=36401
+    ant_multi-hop_force_close_test.go:2740: Invoice expire height: 1373, current: 1354
+    harness_node.go:395: Starting node (name=Bob) with PID=36514
+    ant_multi-hop_force_close_test.go:2815: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_preimage_claim_simple_taproot_zero_conf, start height=1341, end height=1366, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche05/272-of-392/btcd/multihop-local_preimage_claim_simple_taproot_final
+    harness_node.go:395: Starting node (name=Alice) with PID=36584
+    harness_node.go:395: Starting node (name=Bob) with PID=36597
+    harness_node.go:395: Starting node (name=Carol) with PID=36624
+    ant_multi-hop_force_close_test.go:2740: Invoice expire height: 1398, current: 1379
+    harness_node.go:395: Starting node (name=Bob) with PID=36719
+    ant_multi-hop_force_close_test.go:2815: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_preimage_claim_simple_taproot_final, start height=1366, end height=1391, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche05/273-of-392/btcd/multihop-local_preimage_claim_simple_taproot_final_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=36759
+    harness_node.go:395: Starting node (name=Bob) with PID=36784
+    harness_node.go:395: Starting node (name=Carol) with PID=36805
+    ant_multi-hop_force_close_test.go:2740: Invoice expire height: 1423, current: 1404
+    harness_node.go:395: Starting node (name=Bob) with PID=36932
+    ant_multi-hop_force_close_test.go:2815: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    harness.go:416: finished test: multihop-local_preimage_claim_simple_taproot_final_zero_conf, start height=1391, end height=1416, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche05/274-of-392/btcd/multihop-local_preimage_claim_leased
+    harness_node.go:395: Starting node (name=Alice) with PID=36983
+    harness_node.go:395: Starting node (name=Bob) with PID=37002
+    harness_node.go:395: Starting node (name=Carol) with PID=37037
+    ant_multi-hop_force_close_test.go:2982: Invoice expire height: 1448, current: 1425
+    harness_node.go:395: Starting node (name=Bob) with PID=37197
+    ant_multi-hop_force_close_test.go:3055: Carol's timelock to_local output=0, timelock on second stage htlc=1
+    ant_multi-hop_force_close_test.go:3087: Alice's timelock to_local output=24, timelock on second stage htlc=90
+    harness.go:416: finished test: multihop-local_preimage_claim_leased, start height=1416, end height=1466, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche05/275-of-392/btcd/multihop-local_preimage_claim_leased_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=37350
+    harness_node.go:395: Starting node (name=Bob) with PID=37374
+    harness_node.go:395: Starting node (name=Carol) with PID=37410

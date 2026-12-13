@@ -1,0 +1,2022 @@
+=== STEP 48i: go test itest full run rerun after wumbo fix ===
+Started UTC: 2026-12-12 07:43:12
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 180m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48i_test_itest_full.log
+
+=========> tranche 0 finished, tested 392 cases, mined blocks: 1592
+--- FAIL: TestAetherNetworkDaemon (5489.87s)
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:13382 with the chain backend...
+    --- FAIL: TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark (163.68s)
+        harness_node.go:395: Starting node (name=Alice) with PID=27261
+        harness_node.go:395: Starting node (name=Bob) with PID=27289
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e4c7c8661c2093f89a5541534da0a98df110154a8ebdbfbb4d76794f9c359a70 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f00b0076492a3cb88cc9fd420379930dddadc5b5ee868dbbaa9cb85a2edf103c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 2f04f219539d1455978dabecacd2d63a02d5de186626be0c52452b1920e9b3bd status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 4d1bc21e4731017c858b1122ed362414e89027b101f36776df7fd32898d2de80 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3e50824a9b7a184f085eb73250ed9ab66aa994b996ec3a806a1fcd81c4c03248 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5f6d3a552ca1c936d49b34084786105fb01c7611afe5cc57078f67ebb2300658 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9aeb6273c2dd495bae03f8493b1e7cef60e209198698f89cc03b186e50040ac6 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3678de1e5d1267c31e14639a22d2f377638dd086abedcd2dee3100e3aa206d12 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 06cf10b1c3e0a65327f4c95de69d9c092e76288c1ebe9bcbfa7546e99fdb90f9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 58609108d2bfa3d4e9cea142acd1a9ec3a665147f0a3bfe4e0694ff11fdc88d5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 22b037a461dd8b352c99ada885638ca3ecaea1e2a09adc6c0e9e311cf2a49023 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9930b42dcfaf549133065008dc9c8d7f99dc5136cb505e6efb3a45de45188f36 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 81c143237066f77e91393431b162087be10577e6507ae883daed7c9749e20542 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b6cc19624ff4445a1713a1df304cd37b82fbb161107e4ac2619cc13a8e422ebc status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 45e8e9448ece3a7f332e47787397fa2e013f007329fef0c5ceac8c4031974612 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e36c1c2713ec8a114d05e39a4e95bef7b9bf37826b196c97008c5a6f3cc76048 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 0e8132206bfcb96d40b589c957d8ca0b59227281182317542e59da3552884298 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 6adeb8d5f5efc3d42890a8c9c85ec36f4307ea9c7337f0534a5f8fa88fdb3e41 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5d1905330be76f6c1b9976a42b961d18a429ce4b4d4d36c8c6f5e08a2beeca55 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 133e7bc6559e496d7b9644f54a6ba83e5c242234bb8377498a6273cd283e0c94 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 05897ad761ef5cde99f8d52722399254bc75c593701d8568488a837b82fd4665 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 46510ea481b7b26f7bc4a656eeba186ccaf7f6d05475e9e66aed2f8d49e67c05 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b450884171a9acc4f43d9a7d06cf68a64cdbf1e296a4f0ae0e32a3454865871a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 636c93924a1e4ed7d8b6a8a52612f976f21820cd773b97d5860020ec6105725f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e0d342a4f6c517cc8cb75d1934397daf5d62a1f36226bc3311c87ccc9e804299 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1f680bd03b61b56bdd55382be8f1aa5fadce4ae921832bf4f16ad781f812eb78 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 05165f4cfbbcd0c0cbe85cb005b385f6a791df711902391e3e38b6b8c094d12e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 613cf6cc1411ad396da4964ff58907551aac8770a9681c20aa126a4597081565 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8fb8570775e48fcf4c36281f1d559b216dff2bd71d146ae90c94536cae0e755e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e4637ecbc10ae4c57144750e8619a004eecc89abac83bc594520e244574373d5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment bfc830af89217ee108093b0f22af998aa112a5bdcc47dc64442a9f0eb1a4da6c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 165735ec877cb402970b9f6769ccce239c3dd265fe850dd4b1d558c692508e99 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3e37ac2c0441576b67b37e072b26779eba2d6dac6453cd195ceadfae60bfd3b7 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 410eb2674cfe792c52752fbfeee2a3d2c6f0908494065f134e1e939dae5a0cc9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ded0e1972012dc80075935abae6f048ac60cc5dd62097121f89b3a123772229f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 422cc04cb0f928291cfc677c6c56cf16981231ce8f6f37f1b535d899b8113afd status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f5ef5f37785dd35db750eff641fc0425d95970880e46f9e309a6ae706662e6ff status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8003703b738154cb26cf8a1f244f44fe19648efba72c19e1905d2a95b557e632 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c9e977973d9bd4e30b8f4c97f8a21df46674d4473d63fe729d6880f1aa0a243c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 204885bb0fcadea368e3988451e7a07452fda013edddc7e48ff92c87e9e47a14 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 19a587aa04248bd0d716e0ff80b2978b2ac39982f9c93cb4c8cb2a1a21ea384e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 2ff34ed2c4d261b314c51e21c1ea1a16546c4da4710511b1d77cc4b5ae4ce793 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a1d446b41e70d70a5074fa052d78641a1ade7631f0c847912d6ab99894aed570 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f149a0e213bc61284ed0f141396ce93e60be2558f24b759449f58afa08ff6704 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 82850621009117f1dfe0f13f50c4eeea0e40c61c0907be785ce6e4469c00abb6 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 05ed04c173d079a2cc32a0441af064fc3a942d646751f0797d41d3f829066d63 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 60854c46410115b2d7e211b623dee7c0c00a15ce6fa37652ae2697e580e76bcd status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 56d479f56a4a1907e1753d0e25fc07bba73cf61eca9ecaa57ce3e86eb827b220 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8cfe0ee0f815d502c0af34f75f482049d6eeb11077324f85b58c9aa5b27a1265 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 0d997491a9c9635f0b367195a5aff23e83bce77a5747c38367de8b1d82416940 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 46a63467a331f241533069075cff4d1b61afaf64e9749f500b2c32c31a7e0b4c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c639ac328ca45a0019ea66a6b96393fefff718b8dfaa5669674ee9566503afc7 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 967f2ce54dd565378a703894dcbef5b0b3c22864a3f26b6aae49067cd4f4f7d2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9019fc5c3d7073c56749de6cf7e289ac213801ab4f17216c576050d3ba2680a8 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a73ef9b1f9bfa7628c22c09655da867c209a87c2c22c83a397b3a9ec0ca9a606 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 88bbd90be28af136b6679d4bd428cb22d7db4e797c99cf40a2746e146d618f31 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment adef54b110d0bc51cddc5378ce1066ef9b7b5da669734bb3e2b4922c0ea9476f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f597bd4c61575af6c6897c91ddb5ba63fa28527bcb39724ae986813f37e0abdb status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 7142a39d89e204cc54432d2a968ac22833b9084a461f0ba4f6fe8a7256d6c31a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f4e08d2409fb84e4b4748c6d9caccddfa9e22c81ba15c59ef4022a34946616b4 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 7cdd8bac3241b469cae7facb99832d21fff76b13da9189269783ea81f9bf30b3 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f57bf1152144091e78ce0883fa6f18129230480c499ecde5e7459a9b78495e8d status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c2350cf7c45b51ea9641433b1bdfad98c6ba207fff5f35c97691585ae9c7a52a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 0bb6285b0e0672f338af0f083d94e5016d19eb4ec4f3a94d1123e144ba6c4bc6 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b4e86862c65a6e307a429ee858d902513de70307a5af3a179c2e14a3deede7ff status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 135ad420c3f4f9d2db0975c71e3962d4e47a833c3384572b6512e32a163af09d status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment fd70b1723a61a59cea9ab28fdf01e90151a8811d9a474491d3cb03e5568feddc status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 117cc0f8e02c836b37a430af5b339a64e68a95d3c00fe53b6baeda5a7edbe6b8 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 12cc3b4b809bc4cc0d33e388ca069985e9ca73d342db55c613a938f6690e6217 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ad6382b13458cc19d5fbd62788e3e1f4083fbbde8d8e17f8328ec1b5aff5546b status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a6de520ce36b9592ef207179052a3def6efcc594f4430ca7f7ca234cc202aa73 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 6f5b5d6d00a146ce9459e97592626af563348f22ac551e8009443918c9ca9dbb status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1b85455e5b80722f05203638778b76bea8f45a14fe153da57b33ca604c13e29c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d968f326b1b498135f9a7db12f33e82e61e9357a08589dda6279646ccc2d941f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c40ce76c2a095c5040cef6e277d4d7896ad6c901c5530f18b6bf75fef70d8b94 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 30e34d884b5ee55a49fa42b08d417dd072c76d1d9def92b639b4bacd637f585e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1ad19b46f67a547fa0b81a631f780be1d0f80098747f46f9691c690ea1690c20 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 934dca3569fe3f5fcf5934be314a6400c25c6644a341a4221823da705127ab03 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d9245158c5280a579abc40a151bf0cd0a0770d41bfe3b7eb641f50a30c31d3e0 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 54fceadb2d7856aa8c4dc68704a082292c100a11b6731d00316c35db38849929 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ede9d44029a9a7dc580039ff6d25b149225736c622ceb23ee9da6e9829c1b5e9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8ac96380c4444097aff61a4318d539e1cd5c28067fe2b787f8261790ee1fad8b status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e326ad57453d66dbd63795824591cf3ef11bdf7428f8178aea273a8920a1ed18 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 638805ed23160557acc3aed04619d2908e18ea74a963f5f19c41b72d53d13891 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 36c72a74701bb0d73da816ca68f0f5a7d962eeea780ba3154c6cc4b9b53375dc status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d01a68b642cf58d99b90630a1f2f879feba7471754beae72cfa3b06514609384 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment bbe80c76bba739b0c62596637f12f61495483df06882d11caf1ab7e1a76bbf31 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5ef153a9c9bb17f377f65f0a31bb69a12f124dbe3d5d4b8f3f6f156749cc2d6a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 6d7205f4808a7d23582cf901630b1c50b48804e71b1cb44f28dbb63a39fb33d6 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 13c3b2c73931f91d4fbd725dcdf02d6857a19fa4f5b3058ba01456c23d2beaed status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 38711ea39bb89588724621ecd4730267292702698f457de5e2fcefbbfebbb16a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5c718fd761035c9ce11bd3f7edb96ca226adb8e5a9d46e1310eac104b695e1b4 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e16e96811f89d2b4ba249cd026c0e16973de76034a479a7efa1b416c1966e202 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 7c01ae9e0071ca6d263262c43872894ca4b6eff3dab8746f87c3d1a1bdebe5bf status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 61b708c5d38ab62f3cc76dcd0234fa8bc67e17760a7e2ae864687c62d19f6a56 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 19bb4348b337a021ab88bfe6cf83c87fb8d169e57be8c401235d6602751ee11a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d24dbf03574a41349d3e1dc9f99e4c69a38e84da46359f23cf0a241a74db00b1 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment cd2934497f66897350e1e6405a5e62f7b674420b9f21cac701425a5c9545538b status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 910092003a89dd9be6913cc6fa07dab0b300acf7c6866ac52c6641d0224eb151 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e9998c62a23c5a1ea3e1ce56a3a1da682aa2f36a7b9ea3b2045a03241040a9c1 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 63890eec0683b92f67a6151a5867ee656bd866c42a230419882f2dea4dd86f33 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1d8e9be0bb8a1e661f005c4519a39af9bb7cfc3e540c9326b7f9fbfd0d271a33 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c0413e928299fb66b04fd920fb9161186f5d75ef5120245749bab6809746cdd3 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d22e035c9e003ee459fc6179857d09afba3b592630b041144ffb395a9a3308f9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c340df6f38444a4806f09b38a5a52e77707acb6455a4b404dd13950398ed92b5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1fed8c27b7adf41f0ed62ed4be28c10df172de1ce2883852b6b6812322562d69 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e41e2967afcdb942cae31c7597583b8473e2e03933fad3f9ed5c9ce27800f04e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 4f4534d3413d78811a4aa6107919cc9d07cdf602d479e2ebdd490f516b8eb0d9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8de91ff1d2bab661eac796b4c6a26cf72b9cd60ab4ea4b60f8477fbbb7bc07f3 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 0b5631351dd7f2000b855bf02e511131a55d2d9986d7d0efaf56802c34e26efc status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e7fd9635691817b85373a0e527efa39104f4a6f1038dd8d2b4333fbe6242c4e0 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 886ff95d7bd6872c8f603e76997f60f5d969968b5f1d1093332ac7ee4f5d629c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment dbd13cced1dbd343d0a6f3c100b61d62a5cdc69e6b654849863637d58212e4aa status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3a1a9f3d3e9929efca214cfbe1df5a8f6148a83e990062f072c1fa82f107860c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 2653d4d6d8166035891a8bbfa9139a0edfe4a11caf574f9958dc70753e158182 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 88dfeee00c3fa9572068f1fc87b8240a78a55ca2f91be94c44b5dae19a1fff58 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a6e1c02b7921d658eb06ab76345c622dc90c45355f2e3a00f1137fdaee478776 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 2a643e8a04b353ef260306402a735d439c4b200429f8694dad04af2523fc176e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 096f6c8ad9a557c3204f96cd07d1aefd50d67f62b7a0ab54b8a68c3fe624cb96 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 37be701b4ca508956dae83b4d1be7fb50ed47ea787348e39ef78e1af6b828243 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a20f9808f7b2c17082350c48396a84e0dbdc090e66f8075da469eff0fe30c1ee status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 55d4bb9a836b08510bc0addd5dbca62b5727a90f45d10c102c2803592134180a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 6bc27b9d2e434d9641b705b2ef3c145d265e70e0d191f6894f585b99c3a2e0c4 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d2e88ee568b25206d9f21e08a6555fd07c15e153357c063bce7cc87ebf127fb4 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ec15d395c6fe10a14f7cec5811416f3f585ec9a84344b6228cf554c812049761 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 784195df58f4d272c2a58810b6376826c078127476e93c1d406d4ea02b7bc4b7 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f4abd583920fd79b8617f4e6f580fb26596ef1dbbdffe5e927eacb530bf4324f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 728389b884677b2e28f737561488329b3b726363f12fdd4bde2b7b4592bcab4e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 096c7e47eb4004bbd190b942ff1ad03755fab11793a5c7f38e61110da0de42d5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ab9b6d6d0acb3f7e6fe316e0c430f96da522a0d4b2d665907cdd4d2e5f9e94bd status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment bd8a057b6408880585261827b36835bf94e97fe3998c250d2842d369e0616416 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d32261ab5025fd754113ccf0a56403c824f7e2a3d8a5e6ab795238ee0b7ba81f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 59057aba0c13fbbdcc3791d251ced895c7425b723464696468afd0cd166e05fa status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 967d2cd129617dd872c5d58c4e8e674ee0eab8f5eaa0ff58ac2963df9c8d1687 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 07eef510022359ef8f8049b07304bccca411d8575fb1cb00a319aa21d8362a01 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c245a478b707b37a706dd149574f3ef5871a50bd27245173c1d7938c5387e7c0 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 13dccb744a0f139e3e2f90e758eae827fe9476edb946655a6130a5cadaf92697 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e1153590fb1cc6c86cf3c1f3a16bf9566b24d00f3ba1dc7432e7994f02d89f5b status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 7a0c8c93b9cccac2e9834011422d097ae777f3c4ed66a20de5fb7d5eec8e275c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3a2b8e7efdc34052ff92f344928b6113f740579a5c0ee1ba277130b54ddbea4e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9ee8aba2ad50243bcb43b10b49c68a601bb9e7b354e2ee86add0f90bd43134b9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d6a252e34222eb884a78be78288be761702c11c2ffe32424feef3612d166bc9f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 6ab62e9bca303629f064c76af347d9c002ce806a6be10f6540918cc459a28f1d status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b1cc7b08c048bcf467c680eb6a53afcefd549fc9ecc42625729f03b0591a7190 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a1f4b3ed8d8079ef09e8b64ecbc7db391dfa11481af3cf1b86f23b2713e97669 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ae6988b2c87636373cba09cd36c2d568bd7a8abce37e17f677c7c16073b7851a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5cd329de132397be53c3540f7883b83e2a6c70aa98a7833dc798175127427e54 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5667b3a464ecfb0b4364db273063d1d859b81bd0ae1e5c55ffb5edf827a9ac1c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 2414f164d23d651c7cccc8dcf6d6b02b1cce6372c9c672b4e44b10d5136fb59f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e321e7e8eb99e4eb9a8c0ae6423737bb3b1315080be34b0d4fc9809571ce25f1 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 4b01bb98ddd5ed20ec0b725d3ae95645bab1f4bf7776a1165e5a879d8bbb3089 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 05613a98c248f1cd33c4354c659b4e7b478404076f28aee586954c1242c76e48 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 499a9912be194be1a3053ada0b676b16495e1ea662076cd31208798330ca4ec9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 0652d6f59d2c50885cd4041e63bca74f5a3692e08ae94980e55f0ff30018f08c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 18e7095a9e31b9f8aae2ca838f64f7cee0dd1f24cdff07346a16b6c70b1ddc30 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 6ccd65c5a616f6035c2ea3dba8d26098941dae8b6e81ebb6b13abba4eb6fadb6 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5ae74a306094c1fa8a1ce20a6ebac651212095b92b6922aeb0917cbd6264db0a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment cf319eccccf51627013da1f0e80ef644205659ac0e194780eace8a2b032ff814 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1526f5f6e139d88b701265b9eec3a665f02e3b092a658519ec1add2b881cd2f8 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b5af23f04d7b0e4d9ea79f5f1de1f3a0cb1567284a0a16c33f762f478d1777c2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment cc424d38ce64f8473257269bf410ed2cbd0a4dfa09a30d88a253b33511bf73cc status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 060134b39e4456b6dc8c6a779a231cf7a016e19e08fa0c62843d2a8b93713139 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 2ecfb4c3fadba211c6026e3c4589f6e2fe85427884405112eb758c945537e54a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d0752fbc90e7be0b1d42f2fd2ad18442e2f183392596c9d69a279f6dd500ebdb status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 89c67aaa8008181656849958cfc64df6570e14020bf00b522ed39544f7211fc6 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 7aa847fe2498494c9102f4821dc8f69b254b1e0c00a24af94a4dac1592705ebf status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 30f53b5775143e3adb08e42eaa5728ffef462c7e7b0bda24659c36d1721aaf68 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f51005b96429da4b17b58f960ca2f685cffc4c291fe8569f9460958166fc64a5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 38e08bdb37b98c2a22815b2a1321ac365d6282b318e737712bceeec1147d79c9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 18c371c8dbdf43f49dac742592da5bdf81de85ec5d0d67308a1ab1e3d79456d7 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 539ade6d10bdffcd541a9bc7249f72d4a49461d49b27b7dd0d819ca3158ef2e1 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 5ccff9714a0eb2108e6bb44131b5cfb04a9a4f8995a425a78941d03c0d87ab2e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f029a69bfbc84b6cd4f1516b5883c8d2c4c35db82ad86503bea44e4983456be2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e4e40ce347487cbda40d7a081cb23c318972bc51b961ab5474cd19a773f79722 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 75c58dd5ea5794edbb2df039b3cf1e22d597c9d4dd4c2308004b059b4d9f88d4 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 171690f8a988f02b0d8b72b809760ccf4bb8fe8e8da5a43ccfde9d4d71a0042f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f653df5809e0a257aa14fd293ffa4d78a662ad63a350c7db09770a2ccb745865 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 10f1cb7f2fd85f77f0c6ccb3e6389e662d446fd1fa0e1596c8cf52c848d4583f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 771cf40dd565f201174459be4fc971e7f14474859364a0392fbb30fb1c517e0a status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b51be883b44bfd9489377122d87aff102e338b665814b55b9b44daa559328d85 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment ad68982308774cace85031a46cc110201e4c1807936e6758dd9ae639f0d87911 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9a7e510820e7d4a4888c2bbf1a213f32abcbe96ef2646152cd4055bf2afda324 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 76f21b20f8e3362e5311b5b94468417a4bc6f469d5888f66a3bff7a90e6a3fb3 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9e7dff0682a86025c27d21b401870d134dc505915dfa1f56ad3595176abea749 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3f3261f8032e905aaf29a8b8439ed89385e129cf1b59eca61029ff53827c9178 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        ant_payment_test.go:773: 
+            	Error Trace:	/home/hatch/workspace/ant/itest/ant_payment_test.go:773
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:694
+            	            				/home/hatch/workspace/ant/lntest/harness.go:338
+            	            				/home/hatch/workspace/ant/itest/ant_test.go:147
+            	Error:      	timeout
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	wait payment failed
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9236974805d94848d94891950f3a7203dd9f33acb7f5e9e01998ac32948e5a98 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a0a83a20988125133968b617c24e68ce4e97c70d1144937cdb2abc1591db740f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment fb1589ebfb817658d08d343802533b24eda699abf8196ff673ae9d29418f321e status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f1901f71a03f5ddc0e7ede4c391335d26398d88dfb5b01ece9fc7234fdba2d9c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment fb02cf8c908a46e3acd9cbde84a4ee598e6bd0ed55798e3f755c5dcec2f5a6f5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 7befe29247ac6d29e2bb724c8a01eec2b9526ed3350cfde1f8e78c960a995daf status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 9758f630fde04942f9d37bb7c0df0fa0186b1ca3b880ef62e4c827fd8fd27150 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 416f147cbe947899cd13f7cc7e96f3c949f39d0021b94b3b9f5146697c0ea719 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8ab97905ab1e83a492b69e5f702bc4959b74fe0187e7dff189fbd045ef807ffe status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment a4ca86ebabd4df299f2b267320d5c6f104f85c19d70c962d58a81ba7e518a645 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e1df29469263c32b7b8f9cdba7b5725786a5429ae9ca9f4c0214fcad16d3ce63 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 49fba601991a4d4689928467826764ce3f59b53a677488c3b65ef85b5b144dd2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment e45d6c37f2e22e796bce526c4693258ddc4d147f5ec4706a6f179748981e6124 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c6a0c853f50a2490427d215a3d12d8d4dc5c4f7c482effe555bc82f01fba08a9 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 539744601e9579c3b14ee05a1159e608d6f81bc4af072675af63cb404a95edb1 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment c335a376c40a706d30ea67c86c6b02afcebe3bd0d778d1e1b5d9710a1f95a761 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 8905d702efe265cb5c7494bcd0aa431aeae73b22748caee4d57423338042726c status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment fcb52ef494d6fc3e296341e84177ecae6c545646944492bc4c81744f6544b19b status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 0fc31042166e7ca86258c50da66ff0c33a5fb67b1f08da1a08e4b090683ad2b2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 4a68e47c48bd69581e7d485a1f585299f0807208f82dde495dd4822f522f3a81 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment be5a663679c27ee53c9be07534f229672a931e492246b0b77927400a152dcea3 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 579f1986ff8c384bde04d3c28faf2139e159d82a42a70caef63c4d64550365de status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 339b4d21df963be57da3d667dd954f2585d70c6573f0dc58c41e1dd11a4eeeb5 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d52e43e2ac4c5f63c6aa5590d673db12d327fa9b2d45d35e500a51ee0aaab426 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d8269e2e547e96018f6852e07d28c59b298850ba9da1bb681f653fcd5dfd52c8 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment fcc805379e97c6d8e2771df3259ed2a87f37d40a321eb22da49d1d5d9f9c3944 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 1b116b68a3186e4ad789fe51ccfe5eb800aab33763fffd656cc174dcece68371 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3f422ba96973f1f59252547106e371d1fd3b59ace4decf81885b3b2dc42fdeb2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 88e90cbb4eade6d211b3bcc14a98b7cf1f874e72114f2c189d99a718b318ed51 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 476c949f8a4b480525847a46d3e3c62eb6215740d3e3ae1e07733e7517e23dac status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment d2cd2678567d7d2883c4490005df8523f65962fa4979c0f6fdb9b30f1eebadae status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 056f0f0d61ecfdeb3d8af3d2ad1afd4874c835d2c5f514966a16eb1dbd4203d8 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment b68f0e0174d05b8618f99374ad70796666df991a60fa3944af0cca82e4483f9f status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 88069558ac6df96301518d7b43dbce5fc011eaf5609db4fc40904006feb4e2d2 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment f1b5f150db439adac1ed52416ecc57bf1cf67ba2733c736b3c463fa08efe9774 status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness_assertion.go:1168: 
+            	Error Trace:	/home/hatch/workspace/ant/lntest/harness_assertion.go:1168
+            	            				/home/hatch/workspace/ant/lntest/harness_assertion.go:1131
+            	            				/home/hatch/workspace/ant/itest/ant_payment_test.go:761
+            	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/asm_amd64.s:1264
+            	Error:      	Received unexpected error:
+            	            	payment 3f1931bf554a3216568baf0d768ed7fd2464f05cfe2a55da6e3643432d265c6b status, got IN_FLIGHT, want SUCCEEDED
+            	Test:       	TestAetherNetworkDaemon/tranche00/144-of-392/btcd/async_payments_benchmark
+            	Messages:   	timeout while waiting payment
+        harness.go:416: finished test: async_payments_benchmark, start height=2030, end height=2037, mined blocks=7
+        harness.go:375: test failed, skipped cleanup
+    ant_test.go:155: Failure time: 2026-12-12 09:19:35.371
+FAIL
+FAIL	github.com/novamailinc/ant/itest	5489.996s
+FAIL
+
+Finished UTC: 2026-12-12 09:19:36
+Exit code: 1
+Duration seconds: 5784

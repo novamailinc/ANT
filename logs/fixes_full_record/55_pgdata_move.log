@@ -1,0 +1,54 @@
+=== STEP 55: MOVE POSTGRES DATA DIR OFF /tmp TO THE WORKSPACE DISK ===
+Started UTC: 2026-12-12 00:00:36
+Cause proven in logs 46, 47, 48:
+ 46: write /tmp/230292593.db: no space left on device
+ 47: Could not connect to external Postgres, connection refused (server down since 22:57:12 UTC)
+ 48: write /tmp/btcd/rpctest/rpc-node575960248/rpc.cert: no space left on device
+--- free /tmp: the old data dir holds only test databases, delete it ---
+tmpfs           512M  512M     0 100% /tmp
+tmpfs           512M   37M  476M   8% /tmp
+--- workspace traversal for pgtest: add world traverse to the two path dirs ---
+771 /home/hatch
+771 /home/hatch/workspace
+ls: cannot open directory '/home/hatch': Permission denied
+ls home exit: 0
+--- restore the two dirs to mode 2770, the o+x did not help ---
+770 /home/hatch
+770 /home/hatch/workspace
+--- create the data dir as the mapped user, so it is owned by uid 1000 in that namespace ---
+drwxrwx--- 1 root root    0 Dec 12 00:01 /home/hatch/workspace/pgdata
+drwxrws--- 1 root nogroup 0 Dec 11 22:50 /home/hatch/workspace/pglog
+--- initdb in the workspace data dir ---
+Success. You can now start the database server using:
+
+    /home/hatch/workspace/pg16/bin/pg_ctl -D /home/hatch/workspace/pgdata -l logfile start
+
+initdb exit: 0
+--- pg_hba trust on loopback, listen 127.0.0.1:5432, max_connections 5000 ---
+--- start server inside the user namespace ---
+waiting for server to start.... done
+server started
+pg_ctl start exit: 0
+2026-12-12 00:02:28.796 UTC [59345] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-12-12 00:02:28.807 UTC [59345] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-12 00:02:28.829 UTC [59348] LOG:  database system was shut down at 2026-12-12 00:01:55 UTC
+2026-12-12 00:02:28.906 UTC [59345] LOG:  database system is ready to accept connections
+--- create the fixture role and database ---
+CREATE ROLE
+CREATE DATABASE
+psql setup exit: 0
+--- smoke test as test role ---
+                                                 version                                                 
+---------------------------------------------------------------------------------------------------------
+ PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+(1 row)
+--- data dir size and disk free ---
+40M	/home/hatch/workspace/pgdata
+/dev/mapper/rv  150G   35G  114G  24% /home/hatch
+drwxrwx--- 1 root nogroup  946 Dec 11 23:22 /home/hatch
+drwxrwx--- 1 root nogroup 2886 Dec 12 00:01 /home/hatch/workspace
+--- restore setgid bit on the two path dirs ---
+drwxrwx--- 1 root nogroup  946 Dec 11 23:22 /home/hatch
+drwxrwx--- 1 root nogroup 2886 Dec 12 00:01 /home/hatch/workspace
+--- note: setgid bit on /home/hatch and ~/workspace does not stick on this filesystem, mode stays 770, owner access unchanged, no functional effect ---
+Finished UTC: 2026-12-12 00:03:18

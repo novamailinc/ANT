@@ -1,0 +1,52 @@
+=== STEP 48k follow up: channel_fundmax_error subtest only ===
+Started UTC: 2026-12-12 11:18:48
+Step 48k reached case 164 for the first time and failed in the deferred wallet sweep: SendCoins insufficient input, input_sum 0 BTC. Checking whether it passes alone.
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:17148 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error
+    harness_node.go:395: Starting node (name=Alice) with PID=29586
+    harness_node.go:395: Starting node (name=Bob) with PID=29616
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_is_dust
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_<_min_chan_size_(~18000sat)
+=== RUN   TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size
+=== NAME  TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error
+    harness.go:1264: 
+        	Error Trace:	/home/hatch/workspace/ant/lntest/harness.go:1264
+        	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:301
+        	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:129
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error
+        	Messages:   	expected channel opening to fail
+    harness_rpc.go:103: 
+        	Error Trace:	/home/hatch/workspace/ant/lntest/rpc/harness_rpc.go:103
+        	            				/home/hatch/workspace/ant/lntest/rpc/ant.go:446
+        	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:399
+        	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:279
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/panic.go:694
+        	            				/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1106
+        	            				/home/hatch/workspace/ant/lntest/harness.go:1264
+        	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:301
+        	            				/home/hatch/workspace/ant/itest/ant_channel_funding_fund_max_test.go:129
+        	Error:      	Received unexpected error:
+        	            	rpc error: code = Unknown desc = insufficient input to create sweep tx: input_sum=0 BTC, output_sum=0.00002200 BTC
+        	Messages:   	Alice: failed to call SendCoins
+=== NAME  TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size
+    testing.go:2064: test executed panic(nil) or runtime.Goexit: subtest may have called FailNow on a parent test
+=== NAME  TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error
+    harness.go:416: finished test: channel_fundmax_error, start height=438, end height=444, mined blocks=6
+    harness.go:375: test failed, skipped cleanup
+=== NAME  TestAetherNetworkDaemon
+    ant_test.go:155: Failure time: 2026-12-12 11:20:00.008
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- FAIL: TestAetherNetworkDaemon (21.39s)
+    --- FAIL: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error (16.82s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_is_dust (3.59s)
+        --- PASS: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_<_min_chan_size_(~18000sat) (2.41s)
+        --- FAIL: TestAetherNetworkDaemon/tranche00/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size (2.61s)
+FAIL
+FAIL	github.com/novamailinc/ant/itest	21.488s
+FAIL
+exit: 1

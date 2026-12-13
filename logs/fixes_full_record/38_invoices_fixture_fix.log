@@ -1,0 +1,59 @@
+=== FIX A: INVOICES POSTGRES FIXTURE, DOCKER TO EXTERNAL POSTGRES ===
+Started UTC: 2026-12-11 22:25:00
+Failing output before (log 25_test_invoices.log, exit 1, 432.521s):
+  All 6 top level failures share one root cause, sqldb/postgres_fixture.go:70:
+    Error: dial unix /var/run/docker.sock: connect: no such file or directory
+    Messages: Could not start resource
+  - TestMigrateLegacyAMPInvoice (0.00s)
+  - TestMigrateSingleInvoiceRapid (173.64s, SQLite subtest PASSED 100 rapid
+    tests in 173.60s, Postgres subtest failed at 0.05s)
+  - TestBoat12SQLStore (7.26s, SQLite subtests PASSED)
+  - TestInvoiceRegistry (17.78s, 126 PASS subtests, 63 FAIL subtests, every
+    FAIL is a _Postgres subtest)
+  - TestInvoices (0.00s)
+  - TestMigrationWithChannelDB (0.00s)
+  No Postgres binary on host, no docker binary, no Docker socket. Every non
+  Postgres subtest passes. The fixture, sqldb/postgres_fixture.go
+  NewTestPgFixture, starts Postgres 11 in a Docker container via
+  ory/dockertest. That is the root cause: the tests cannot obtain a Postgres
+  server on this host.
+Fix, part 1, fixture env override (no test weakened, no expectation changed):
+  File sqldb/postgres_fixture.go:
+    - imports: added net/url and os.
+    - new const testPgExternalDsnEnv = "ANT_TEST_POSTGRES_DSN" with a
+      comment stating the DSN form and that unset keeps Docker behavior.
+    - NewTestPgFixture: when ANT_TEST_POSTGRES_DSN is set, returns
+      newExternalTestPgFixture(t, dsn) instead of starting Docker.
+    - new function newExternalTestPgFixture: parses the DSN, opens the
+      database with pgx, pings it, returns a fixture with db, host, port
+      set and no Docker pool. The server must accept test/test credentials
+      and allow the test role to create databases.
+    - TearDown: when f.pool is nil (external mode) it closes the database
+      connection instead of purging a Docker container.
+  File sqldb/v2/postgres_fixture.go: identical change, same env var, same
+  behavior. The v2 module also needed a local replace directive, mirroring
+  the earlier kvdb fix:
+    - go.mod: added replace github.com/novamailinc/ant/fn/v2 => ../../fn
+      (pre-existing gap: the module required fn/v2 v2.0.8 with no replace
+      and vet failed with unknown revision fn/v2.0.8).
+    - go mod tidy run, exit 0.
+  Verification of the fixture change before any Postgres server existed:
+    - go vet ./... in sqldb module: exit 0.
+    - go vet ./... in sqldb/v2 module: exit 0 after the replace fix.
+Fix, part 2, provide a real Postgres server on this host:
+  - apt-get update via the host mirror was too slow (12 minutes, still on
+    noble-security lists) and was killed. EDB binary tarball returns 403.
+  - Fallback used: built PostgreSQL 16.4 from the official source tarball
+    downloaded from ftp.postgresql.org (25 MB, verified reachable).
+    configure --prefix=/home/hatch/workspace/pg16 --without-readline
+    --without-icu --without-ldap --without-pam, exit 0.
+    make -j2 and make install into ~/workspace/pg16, so the install
+    survives a host reboot (the system layer is wiped on reboot, the
+    workspace persists).
+  - Server started with initdb in ~/workspace/pgdata, user test, password
+    test, database test, role test granted CREATEDB, listening on
+    127.0.0.1:5432. See log 38b_postgres_server.log for the exact commands
+    and the psql smoke test.
+  - Tests run with ANT_TEST_POSTGRES_DSN set to
+    postgres://test:test@127.0.0.1:5432/test?sslmode=disable
+  Rerun result: see log 40_test_invoices_postgres.log.

@@ -1,0 +1,306 @@
+2026-12-13 00:46:13.290 [WRN] ANT: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/ant.conf: no such file or directory
+2026-12-13 00:46:13.291 [INF] ANT: Version Info version=0.21.99-beta commit="" debuglevel=development logging=debug
+2026-12-13 00:46:13.291 [INF] ANT: Network Info active_chain=Bitcoin network=regtest
+2026-12-13 00:46:13.291 [INF] RPCS: Generating TLS certificates...
+2026-12-13 00:46:13.292 [INF] RPCS: Done generating TLS certificates
+2026-12-13 00:46:13.292 [DBG] ARPC: Autopilot RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] NTFR: ChainNotifier RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] NTFR: ChainKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] DRPC: DEV RPC server successfully registered with root the gRPC server
+2026-12-13 00:46:13.293 [DBG] IRPC: Invoices RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] NRPC: Neutrino RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] PRPC: Peers RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] RRPC: Router RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] SRPC: Switch RPC server successfully register with root gRPC server
+2026-12-13 00:46:13.293 [DBG] SGNR: Signer RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] VRPC: Versioner RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [DBG] WLKT: WalletKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:13.293 [INF] RPCS: RPC server listening on 127.0.0.1:27461
+2026-12-13 00:46:13.297 [DBG] ARPC: Autopilot REST server successfully registered with root REST server
+2026-12-13 00:46:13.297 [DBG] NTFR: ChainNotifier REST server successfully registered with root REST server
+2026-12-13 00:46:13.298 [DBG] NTFR: ChainKit REST server successfully registered with root REST server
+2026-12-13 00:46:13.298 [DBG] DRPC: DEV REST server successfully registered with the root REST server
+2026-12-13 00:46:13.299 [DBG] IRPC: Invoices REST server successfully registered with root REST server
+2026-12-13 00:46:13.299 [DBG] NRPC: Neutrino REST server successfully registered with root REST server
+2026-12-13 00:46:13.299 [DBG] PRPC: Peers REST server successfully registered with root REST server
+2026-12-13 00:46:13.300 [DBG] RRPC: Router REST server successfully registered with root REST server
+2026-12-13 00:46:13.300 [DBG] SRPC: Switch REST server successfully registered with root REST server
+2026-12-13 00:46:13.300 [DBG] SGNR: Signer REST server successfully registered with root REST server
+2026-12-13 00:46:13.300 [DBG] VRPC: Versioner REST server successfully registered with root REST server
+2026-12-13 00:46:13.300 [DBG] WLKT: WalletKit REST server successfully registered with root REST server
+2026-12-13 00:46:13.300 [INF] RPCS: gRPC proxy started at 127.0.0.1:27462
+2026-12-13 00:46:13.300 [INF] ANT: Opening the main database, this might take a few minutes...
+2026-12-13 00:46:13.301 [INF] ANT: Opening bbolt database, sync_freelist=false, auto_compact=false
+2026-12-13 00:46:13.389 [INF] ANT: Creating local graph and channel state DB instances
+2026-12-13 00:46:13.423 [INF] CHDB: Checking for schema update: latest_version=35, db_version=35
+2026-12-13 00:46:13.423 [INF] CHDB: Applying 2 optional migrations
+2026-12-13 00:46:13.423 [INF] CHDB: Checking for optional update: name=prune_revocation_log
+2026-12-13 00:46:13.423 [DBG] CHDB: Skipping optional migration: name=prune_revocation_log as it is not specified in the config
+2026-12-13 00:46:13.423 [INF] CHDB: Checking for optional update: name=gc_decayed_log
+2026-12-13 00:46:13.423 [INF] CHDB: Performing database optional migration: gc_decayed_log
+2026-12-13 00:46:13.423 [INF] CHDB: Migrating decayed log...
+2026-12-13 00:46:13.423 [DBG] CHDB: top level bucket batch-replay deleted
+2026-12-13 00:46:13.436 [INF] CHDB: Decayed log migrated successfully
+2026-12-13 00:46:13.485 [INF] CHDB: Successfully applied optional migration: gc_decayed_log
+2026-12-13 00:46:13.632 [INF] ANT: Database(s) now open (time_to_open=331.784014ms)!
+2026-12-13 00:46:13.696 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:13.696 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:13.696 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:13.722 [DBG] RPCC: Detected btcd version: 260000
+2026-12-13 00:46:13.722 [INF] CHRE: Using external fee estimator http://localhost:27450/fee-estimates.json: cached=false: min update timeout=5m0s, max update timeout=20m0s
+2026-12-13 00:46:13.722 [INF] LNWL: Starting Web API fee estimator...
+2026-12-13 00:46:13.723 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:13.731 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:13.890 [DBG] BTWL: Locating suitable block for birthday 2026-12-11 00:46:13 +0000 UTC between blocks 0-438
+2026-12-13 00:46:13.891 [DBG] BTWL: Checking candidate block: height=219, hash=11717ccb0f583c1b3fd02ac7ee3fb7e2d5e0ef15711bdd4a99c13e5564c27972, timestamp=2026-12-13 00:46:45 +0000 UTC
+2026-12-13 00:46:13.891 [DBG] BTWL: Checking candidate block: height=109, hash=0bacd68347d1f4c142f3919d99cba407b9d5e6a94e1929f7594bc35e91af34b7, timestamp=2026-12-13 00:46:26 +0000 UTC
+2026-12-13 00:46:13.892 [DBG] BTWL: Checking candidate block: height=54, hash=470c15794292f74ea808ad9813316a6de6c9abe979a4a7f292a4baf95ff6752b, timestamp=2026-12-13 00:46:17 +0000 UTC
+2026-12-13 00:46:13.893 [DBG] BTWL: Checking candidate block: height=27, hash=3b3fc5872569d787e351fa4b3b787142fe0df6f63e06b3a45a895ef918324405, timestamp=2026-12-13 00:46:13 +0000 UTC
+2026-12-13 00:46:13.896 [DBG] BTWL: Checking candidate block: height=13, hash=689a7b95d9e7e67181421d6bf8513e044657d9dd2f24d442951f87a89d3a963d, timestamp=2026-12-13 00:46:10 +0000 UTC
+2026-12-13 00:46:13.897 [DBG] BTWL: Checking candidate block: height=6, hash=6290972826ff2fb06793c6b7286f24f11b79ac4f3d23b95b770fae9edc949556, timestamp=2026-12-13 00:46:09 +0000 UTC
+2026-12-13 00:46:13.898 [DBG] BTWL: Checking candidate block: height=3, hash=45aba97f22abf3e1d086fbfbcabd7a4aa60f06d62e1566c8b077488595f8ff0a, timestamp=2026-12-13 00:46:08 +0000 UTC
+2026-12-13 00:46:13.898 [DBG] BTWL: Checking candidate block: height=1, hash=0289daaf8dcaaefd80992a4c463b0fae02567fafe91d7d73672c86e3edb15c6c, timestamp=2026-12-13 00:46:07 +0000 UTC
+2026-12-13 00:46:13.899 [DBG] BTWL: Checking candidate block: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, timestamp=2011-02-02 23:16:42 +0000 UTC
+2026-12-13 00:46:13.899 [DBG] BTWL: Found birthday block: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, timestamp=2011-02-02 23:16:42 +0000 UTC
+2026-12-13 00:46:13.992 [INF] BTWL: Wallet is in syncing mode: from height 1 to 438 (gap=438)
+2026-12-13 00:46:13.992 [DBG] BTWL: Performing header-only scan for 438 blocks
+2026-12-13 00:46:14.198 [INF] BTWL: Wallet is synced to chain tip: height=438
+2026-12-13 00:46:14.607 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:14.608 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:15.814 [INF] CHRE: AetherWallet opened
+2026-12-13 00:46:15.889 [INF] HSWC: Cleaning circuits from disk for closed channels
+2026-12-13 00:46:15.889 [DBG] HSWC: Found 0 closed channels
+2026-12-13 00:46:15.889 [INF] HSWC: Finished cleaning: no closed channels found, no actions taken.
+2026-12-13 00:46:15.889 [INF] HSWC: Restoring in-memory circuit state from disk
+2026-12-13 00:46:15.904 [INF] HSWC: Payment circuits loaded: num_pending=0, num_open=0
+2026-12-13 00:46:16.127 [DBG] CRTR: Instantiating mission control with config: maximum history: 1000, minimum failure relax interval: 1m0s, estimator type: apriori, penalty halflife time: 1h0m0s, apriori hop probability: 0.6, apriori weight: 0.5, previous success probability: 0.95, capacity fraction: 0.9999
+2026-12-13 00:46:16.171 [INF] CRTR: Loaded 0 mission control entries
+2026-12-13 00:46:16.171 [DBG] CRTR: [default]: Mission control state reconstruction started
+2026-12-13 00:46:16.171 [DBG] CRTR: [default]: Mission control state reconstruction finished: n=0, time=4.196µs
+2026-12-13 00:46:16.171 [DBG] SRVR: Instantiating payment session source with config: AttemptCost=100 + 0.1%, MinRouteProbability=0.01
+2026-12-13 00:46:16.198 [INF] ACSM: Access Manager initialized
+2026-12-13 00:46:16.198 [INF] SWPR: Migrating UTXO nursery finalized TXIDs
+2026-12-13 00:46:16.223 [DBG] SRVR: Using the dev config for the fundingMgr: &{0s 2016 false}, reservationTimeout=10m0s, zombieSweeperInterval=1m0s
+2026-12-13 00:46:16.223 [INF] ANT: Channel backup proxy channel notifier starting
+2026-12-13 00:46:16.224 [INF] CHIO: Registered queue=1 with 4 blockbeat consumers
+2026-12-13 00:46:16.224 [DBG] CHIO: Consumer [ChainArbitrator] registered in queue 1
+2026-12-13 00:46:16.224 [DBG] CHIO: Consumer [WalletBlockSync] registered in queue 1
+2026-12-13 00:46:16.224 [DBG] CHIO: Consumer [UtxoSweeper] registered in queue 1
+2026-12-13 00:46:16.224 [DBG] CHIO: Consumer [TxPublisher] registered in queue 1
+2026-12-13 00:46:16.224 [INF] ATPL: Instantiating autopilot with active=false, max_channels=5, allocation=0.600000, min_chan_size=20000, max_chan_size=16777215, private=false, min_confs=1, conf_target=3
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: SignRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: WalletKitRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: AutopilotRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: ChainRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: InvoicesRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: PeersRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: RouterRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: SwitchRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:16.224 [DBG] ANT: Populating dependencies for sub RPC server: DevRPC
+2026-12-13 00:46:16.224 [INF] NTFR: Baking macaroons for ChainNotifier RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/chainnotifier.macaroon
+2026-12-13 00:46:16.237 [INF] IRPC: Baking macaroons for invoices RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/invoices.macaroon
+2026-12-13 00:46:16.250 [INF] RRPC: Making macaroons for Router RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/router.macaroon
+2026-12-13 00:46:16.263 [INF] SRPC: Making macaroons for Switch RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/switch.macaroon
+2026-12-13 00:46:16.280 [INF] SGNR: Making macaroons for Signer RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/signer.macaroon
+2026-12-13 00:46:16.294 [INF] WLKT: Baking macaroons for WalletKit RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/walletkit.macaroon
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: AutopilotRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: ChainRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: DevRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: InvoicesRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: PeersRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: RouterRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: SwitchRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: SignRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: VersionRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: WalletKitRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: WatchtowerRPC
+2026-12-13 00:46:16.307 [DBG] RPCS: Starting sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:16.307 [INF] ANT: We're not running within systemd or the service type is not 'notify'
+2026-12-13 00:46:16.308 [INF] ANT: Waiting for chain backend to finish sync start_height=438
+2026-12-13 00:46:16.308 [INF] ANT: Chain backend is fully synced! end_height=438
+2026-12-13 00:46:16.309 [WRN] HLCK: check: disk space configured with 0 attempts, skipping it
+2026-12-13 00:46:16.309 [WRN] HLCK: check: tls configured with 0 attempts, skipping it
+2026-12-13 00:46:16.309 [DBG] RPWL: Using a No Op remote signer client due to the current watchonly config
+2026-12-13 00:46:16.309 [INF] LNWL: SigPool starting
+2026-12-13 00:46:16.309 [INF] NTFN: btcd notifier starting...
+2026-12-13 00:46:16.309 [DBG] HLCK: Monitoring: chain backend
+2026-12-13 00:46:16.316 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:16.317 [DBG] NTFN: btcd notifier started
+2026-12-13 00:46:16.317 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.317 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.317 [INF] CHNF: ChannelNotifier starting
+2026-12-13 00:46:16.317 [INF] PRNF: PeerNotifier starting
+2026-12-13 00:46:16.317 [INF] HSWC: HtlcNotifier starting
+2026-12-13 00:46:16.318 [INF] REPM: Reputation manager starting (log-only): resolution_period=1m30s revenue_window=336h0m0s reputation_multiplier=12 revenue_window_count=6
+2026-12-13 00:46:16.318 [INF] BTCN: Broadcaster now active
+2026-12-13 00:46:16.318 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.318 [INF] SRVR: Received initial block 0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011 at height 438
+2026-12-13 00:46:16.318 [INF] NTFN: Cancelling epoch notification, epoch_id=3
+2026-12-13 00:46:16.318 [INF] SWPR: TxPublisher starting...
+2026-12-13 00:46:16.318 [DBG] SWPR: TxPublisher started
+2026-12-13 00:46:16.318 [INF] SWPR: Sweeper starting
+2026-12-13 00:46:16.319 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:16.319 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:16.319 [INF] UTXN: UTXO nursery starting
+2026-12-13 00:46:16.319 [INF] BRAR: Breach arbiter starting
+2026-12-13 00:46:16.319 [DBG] BRAR: Found 0 closing channels, 0 retribution records
+2026-12-13 00:46:16.320 [INF] FNDG: Funding manager starting
+2026-12-13 00:46:16.320 [INF] HSWC: HTLC Switch starting
+2026-12-13 00:46:16.320 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.320 [INF] BRAR: Starting contract observer, watching for breaches.
+2026-12-13 00:46:16.320 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.320 [DBG] HSWC: Reforwarding 0 persisted responses
+2026-12-13 00:46:16.320 [INF] HSWC: InterceptableSwitch starting...
+2026-12-13 00:46:16.320 [DBG] HSWC: InterceptableSwitch started
+2026-12-13 00:46:16.320 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.320 [INF] INVC: HtlcModificationInterceptor starting...
+2026-12-13 00:46:16.320 [DBG] INVC: HtlcModificationInterceptor started
+2026-12-13 00:46:16.320 [DBG] HSWC: InterceptableSwitch running: height=438, requireInterceptor=false
+2026-12-13 00:46:16.320 [INF] CNCT: ChainArbitrator starting at height 438 with 0 chain watchers, 0 channel arbitrators, and budget config=[tolocal=0 BTC tolocalratio=0.5 anchorcpfp=0 BTC anchorcpfpratio=0.5 deadlinehtlc=0 BTC deadlinehtlcratio=0.5 nodeadlinehtlc=0 BTC nodeadlinehtlcratio=0.5]
+2026-12-13 00:46:16.321 [DBG] GRDB: ChannelGraph starting
+2026-12-13 00:46:16.321 [DBG] GRDB: ChannelGraph started
+2026-12-13 00:46:16.321 [INF] GRPH: Builder starting
+2026-12-13 00:46:16.321 [INF] GRDB: Populating in-memory channel graph, this might take a while...
+2026-12-13 00:46:16.321 [INF] GRDB: Finished populating in-memory channel graph (took 70.235µs, num_node_features=1, num_nodes=0, num_channels=0)
+2026-12-13 00:46:16.348 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:16.348 [INF] CRTR: FilteredChainView starting
+2026-12-13 00:46:16.380 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:16.381 [INF] GRPH: Filtering chain using 0 channels active
+2026-12-13 00:46:16.382 [INF] GRPH: Prune tip for Channel Graph: height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011
+2026-12-13 00:46:16.396 [DBG] GRPH: Builder started
+2026-12-13 00:46:16.396 [INF] CRTR: Channel Router starting
+2026-12-13 00:46:16.396 [DBG] CRTR: Scanning for inflight payments
+2026-12-13 00:46:16.396 [DBG] PYDB: Completed scanning for inflight payments: total_processed=0, found_inflight=0, elapsed=0s
+2026-12-13 00:46:16.396 [DBG] CRTR: Scanning finished, found 0 inflight payments
+2026-12-13 00:46:16.396 [INF] CRTR: Dispatcher attempt store cleanup disabled. Attempt information must be cleaned remotely.
+2026-12-13 00:46:16.396 [INF] DISC: Authenticated Gossiper starting
+2026-12-13 00:46:16.396 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.396 [INF] INVC: InvoiceRegistry starting...
+2026-12-13 00:46:16.396 [DBG] DISC: New block: height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011
+2026-12-13 00:46:16.396 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.397 [DBG] INVC: Adding 0 pending invoices to the expiry watcher
+2026-12-13 00:46:16.397 [DBG] INVC: InvoiceRegistry started
+2026-12-13 00:46:16.397 [INF] HSWC: Onion processor starting
+2026-12-13 00:46:16.425 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.425 [INF] NANN: Channel Status Manager starting
+2026-12-13 00:46:16.425 [INF] CHFT: ChannelEventStore starting...
+2026-12-13 00:46:16.425 [INF] CHFT: Adding 0 channels to event store
+2026-12-13 00:46:16.425 [DBG] CHFT: ChannelEventStore started
+2026-12-13 00:46:16.425 [INF] CHBU: chanbackup.SubSwapper starting
+2026-12-13 00:46:16.428 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:16.471 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:16.471 [DBG] CHBU: No old channel backup file to archive
+2026-12-13 00:46:16.471 [INF] SRVR: connMgr starting...
+2026-12-13 00:46:16.471 [DBG] CHBU: SubSwapper's backupUpdater is active!
+2026-12-13 00:46:16.471 [DBG] SRVR: connMgr started
+2026-12-13 00:46:16.471 [DBG] GRDB: New graph topology client subscription, client 1
+2026-12-13 00:46:16.471 [INF] CMGR: Server listening on 127.0.0.1:27460
+2026-12-13 00:46:16.471 [DBG] SRVR: Establishing 0 persistent connections on start
+2026-12-13 00:46:16.471 [INF] SRVR: Auto peer bootstrapping is disabled
+2026-12-13 00:46:16.471 [INF] CHIO: BlockbeatDispatcher is starting with 1 consumer queues
+2026-12-13 00:46:16.471 [DBG] CHIO: BlockbeatDispatcher started
+2026-12-13 00:46:16.471 [INF] WTWR: Starting watchtower
+2026-12-13 00:46:16.471 [INF] WTWR: Starting lookout
+2026-12-13 00:46:16.472 [INF] WTWR: Starting lookout from chain tip
+2026-12-13 00:46:16.472 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.472 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:16.472 [INF] WTWR: Lookout started successfully
+2026-12-13 00:46:16.472 [INF] WTWR: Starting watchtower server
+2026-12-13 00:46:16.472 [INF] WTWR: Watchtower server started successfully
+2026-12-13 00:46:16.472 [INF] WTWR: Watchtower started successfully
+2026-12-13 00:46:16.472 [DBG] WTWR: Fetching block for (height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011)
+2026-12-13 00:46:16.472 [INF] CMGR: Server listening on [::]:27459
+2026-12-13 00:46:16.472 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:16.472 [DBG] CHIO: Received new block 0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011 at height 438, notifying consumers...
+2026-12-13 00:46:16.472 [DBG] CHIO: Height[   438]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:16.472 [DBG] CHIO: Height[   438]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:16.472 [DBG] CHIO: Height[   438]: Consumer[ChainArbitrator] processed block in 43.695µs
+2026-12-13 00:46:16.472 [DBG] CHIO: Height[   438]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:16.473 [DBG] CHIO: Height[   438]: Consumer[WalletBlockSync] processed block in 113.641µs
+2026-12-13 00:46:16.473 [DBG] CHIO: Height[   438]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:16.473 [DBG] SWPR: Received new block: height=438, attempt sweeping 0 inputs:
+2026-12-13 00:46:16.473 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:16.473 [DBG] WTWR: Scanning 1 transaction in block (height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011) for breaches
+2026-12-13 00:46:16.473 [DBG] WTWR: No breaches found in (height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011)
+2026-12-13 00:46:16.474 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:16.474 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:16.474 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:16.474 [DBG] CHIO: Height[   438]: Consumer[UtxoSweeper] processed block in 1.82396ms
+2026-12-13 00:46:16.474 [DBG] CHIO: Height[   438]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:16.475 [DBG] SWPR: TxPublisher received new block: 438
+2026-12-13 00:46:16.475 [DBG] CHIO: Height[   438]: Consumer[TxPublisher] processed block in 36.364µs
+2026-12-13 00:46:16.475 [DBG] CHIO: Height[   438]: Notified queue=1
+2026-12-13 00:46:16.475 [DBG] CHIO: Height[   438]: Notified all consumers on new block in 2.25026ms
+2026-12-13 00:46:16.475 [DBG] CHIO: Responded current height: 438
+2026-12-13 00:46:16.476 [DBG] RPCS: [/lnrpc.AETHER/SubscribeChannelGraph] requested
+2026-12-13 00:46:16.477 [DBG] GRDB: New graph topology client subscription, client 2
+2026-12-13 00:46:16.678 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:16.679 [DBG] CHIO: Responded current height: 438
+2026-12-13 00:46:16.679 [DBG] RPCS: [/watchtowerrpc.Watchtower/GetInfo] requested
+2026-12-13 00:46:20.612 [INF] GRPH: Pruning channel graph using block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 (height=439)
+2026-12-13 00:46:20.613 [DBG] NTFN: Filtering 6 txns for 0 spend requests at height 439
+2026-12-13 00:46:20.613 [INF] NTFN: New block: height=439, sha=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63
+2026-12-13 00:46:20.613 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:20.613 [DBG] CHIO: Received new block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 at height 439, notifying consumers...
+2026-12-13 00:46:20.613 [DBG] CHIO: Height[   439]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Consumer[ChainArbitrator] processed block in 18.578µs
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:20.614 [DBG] UTXN: Attempting to graduate height=439: num_kids=0, num_babies=0
+2026-12-13 00:46:20.614 [DBG] DISC: New block: height=439, hash=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63
+2026-12-13 00:46:20.614 [DBG] WTWR: Fetching block for (height=439, hash=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63)
+2026-12-13 00:46:20.614 [DBG] WTWR: Scanning 6 transaction in block (height=439, hash=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63) for breaches
+2026-12-13 00:46:20.614 [DBG] WTWR: No breaches found in (height=439, hash=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63)
+2026-12-13 00:46:20.685 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:20.685 [INF] GRPH: Block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 (height=439) closed 0 channels
+2026-12-13 00:46:20.694 [DBG] CHIO: Height[   439]: Consumer[WalletBlockSync] processed block in 80.584862ms
+2026-12-13 00:46:20.694 [DBG] CHIO: Height[   439]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:20.694 [DBG] SWPR: Received new block: height=439, attempt sweeping 0 inputs:
+2026-12-13 00:46:20.694 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:20.697 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:20.697 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Consumer[UtxoSweeper] processed block in 2.456479ms
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:20.697 [DBG] SWPR: TxPublisher received new block: 439
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Consumer[TxPublisher] processed block in 31.417µs
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Notified queue=1
+2026-12-13 00:46:20.697 [DBG] CHIO: Height[   439]: Notified all consumers on new block in 83.417727ms
+2026-12-13 00:46:21.220 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:21.222 [DBG] CHIO: Responded current height: 439
+2026-12-13 00:46:24.002 [INF] GRPH: Pruning channel graph using block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 (height=440)
+2026-12-13 00:46:24.002 [DBG] NTFN: Filtering 2 txns for 0 spend requests at height 440
+2026-12-13 00:46:24.002 [INF] NTFN: New block: height=440, sha=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.002 [DBG] DISC: New block: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.002 [DBG] WTWR: Fetching block for (height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3)
+2026-12-13 00:46:24.002 [DBG] WTWR: Scanning 2 transaction in block (height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3) for breaches
+2026-12-13 00:46:24.002 [DBG] WTWR: No breaches found in (height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3)
+2026-12-13 00:46:24.002 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:24.002 [DBG] CHIO: Received new block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 at height 440, notifying consumers...
+2026-12-13 00:46:24.002 [DBG] CHIO: Height[   440]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:24.002 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:24.002 [DBG] CHIO: Height[   440]: Consumer[ChainArbitrator] processed block in 15.092µs
+2026-12-13 00:46:24.002 [DBG] CHIO: Height[   440]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:24.002 [DBG] UTXN: Attempting to graduate height=440: num_kids=0, num_babies=0
+2026-12-13 00:46:24.071 [DBG] CHIO: Height[   440]: Consumer[WalletBlockSync] processed block in 68.588794ms
+2026-12-13 00:46:24.071 [DBG] CHIO: Height[   440]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:24.071 [DBG] SWPR: Received new block: height=440, attempt sweeping 0 inputs:
+2026-12-13 00:46:24.071 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:24.074 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:24.074 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:24.074 [DBG] CHIO: Height[   440]: Consumer[UtxoSweeper] processed block in 2.824503ms
+2026-12-13 00:46:24.074 [DBG] CHIO: Height[   440]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:24.074 [DBG] SWPR: TxPublisher received new block: 440
+2026-12-13 00:46:24.074 [DBG] CHIO: Height[   440]: Consumer[TxPublisher] processed block in 29.454µs
+2026-12-13 00:46:24.074 [DBG] CHIO: Height[   440]: Notified queue=1
+2026-12-13 00:46:24.074 [DBG] CHIO: Height[   440]: Notified all consumers on new block in 71.752666ms
+2026-12-13 00:46:24.110 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:24.110 [INF] GRPH: Block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 (height=440) closed 0 channels
+2026-12-13 00:46:24.605 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:24.607 [DBG] CHIO: Responded current height: 440
+2026-12-13 00:47:16.311 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:48:16.311 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:49:16.310 [DBG] HLCK: Health check: chain backend invoking success callback

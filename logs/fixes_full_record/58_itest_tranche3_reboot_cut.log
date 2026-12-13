@@ -1,0 +1,66 @@
+=== STEP 58: itest tranche 3 of 8 ===
+Started UTC: 2026-12-12 21:12:51
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/58_itest_tranche3.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:24977 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche03/148-of-392/btcd/trackpayments_compatible
+    harness_node.go:395: Starting node (name=Alice) with PID=29916
+    harness_node.go:395: Starting node (name=Bob) with PID=29940
+    harness.go:416: finished test: trackpayments_compatible, start height=438, end height=445, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/149-of-392/btcd/custom_message
+    harness_node.go:395: Starting node (name=Alice) with PID=30001
+    harness_node.go:395: Starting node (name=Bob) with PID=30018
+    harness_node.go:395: Starting node (name=Bob) with PID=30048
+    harness.go:416: finished test: custom_message, start height=445, end height=445, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/150-of-392/btcd/onion_message
+    harness_node.go:395: Starting node (name=Alice) with PID=30067
+    harness_node.go:395: Starting node (name=Bob) with PID=30096
+    harness.go:416: finished test: onion_message, start height=445, end height=452, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding
+    harness_node.go:395: Starting node (name=Alice) with PID=30146
+    harness_node.go:395: Starting node (name=Bob) with PID=30168
+    harness_node.go:395: Starting node (name=Carol) with PID=30197
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_via_next_node_id
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_via_scid
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_concatenated_path
+=== NAME  TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding
+    harness.go:416: finished test: onion_message_forwarding, start height=452, end height=459, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/152-of-392/btcd/boat12_create_offer
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_create_offer, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/153-of-392/btcd/boat12_invoice_request
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_invoice_request, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/154-of-392/btcd/boat12_receive_and_settle
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_receive_and_settle, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/155-of-392/btcd/boat12_receive_over_multi-hop_paths
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_receive_over_multi-hop_paths, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/156-of-392/btcd/boat12_receive_with_a_blinded_offer
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_receive_with_a_blinded_offer, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/157-of-392/btcd/boat12_offer_management
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_offer_management, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/158-of-392/btcd/boat12_multi-part_settle
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_multi-part_settle, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/159-of-392/btcd/boat12_cancel_held_set
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_cancel_held_set, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/160-of-392/btcd/sign_verify_message_with_addr
+    harness_node.go:395: Starting node (name=Alice,) with PID=30307
+    harness_node.go:395: Starting node (name=Bob,) with PID=30334
+    harness.go:416: finished test: sign_verify_message_with_addr, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/161-of-392/btcd/zero_conf_reorg_edge_existence
+    harness_node.go:395: Starting node (name=Carol) with PID=30351
+    harness_node.go:395: Starting node (name=Dave) with PID=30377
+    harness.go:416: finished test: zero_conf_reorg_edge_existence, start height=459, end height=463, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche03/162-of-392/btcd/async_bidirectional_payments
+    harness_node.go:395: Starting node (name=Alice) with PID=30463
+    harness_node.go:395: Starting node (name=Bob) with PID=30487

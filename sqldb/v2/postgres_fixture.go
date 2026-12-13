@@ -7,6 +7,8 @@ import (
 	"database/sql"
 	"encoding/hex"
 	"fmt"
+	"net/url"
+	"os"
 	"strconv"
 	"strings"
 	"testing"
@@ -25,6 +27,14 @@ const (
 	PostgresTag  = "15"
 )
 
+// testPgExternalDsnEnv names the environment variable that points the
+// Postgres test fixture at an already running Postgres server instead of
+// starting one in a Docker container. Set it to a DSN of the form
+// postgres://test:test@127.0.0.1:5432/test?sslmode=disable to run the
+// Postgres backed tests on a host without Docker. When it is unset the
+// fixture keeps its original Docker behavior.
+const testPgExternalDsnEnv = "ANT_TEST_POSTGRES_DSN"
+
 // TestPgFixture is a test fixture that starts a Postgres 11 instance in a
 // docker container.
 type TestPgFixture struct {
@@ -39,6 +49,13 @@ type TestPgFixture struct {
 // container running Postgres 15. The started container will expire in after
 // the passed duration.
 func NewTestPgFixture(t testing.TB, expiry time.Duration) *TestPgFixture {
+	// If an external Postgres server is provided, use it instead of
+	// starting a Docker container. This keeps the tests running against
+	// real Postgres on hosts without Docker.
+	if dsn := os.Getenv(testPgExternalDsnEnv); dsn != "" {
+		return newExternalTestPgFixture(t, dsn)
+	}
+
 	// Use a sensible default on Windows (tcp/http) and linux/osx (socket)
 	// by specifying an empty endpoint.
 	pool, err := dockertest.NewPool("")
@@ -115,6 +132,31 @@ func NewTestPgFixture(t testing.TB, expiry time.Duration) *TestPgFixture {
 	return fixture
 }
 
+// newExternalTestPgFixture connects the fixture to an already running
+// Postgres server described by the given DSN. The server must accept the
+// test/test credentials and allow the test role to create databases.
+func newExternalTestPgFixture(t testing.TB, dsn string) *TestPgFixture {
+	t.Helper()
+
+	u, err := url.Parse(dsn)
+	require.NoError(t, err, "Could not parse "+testPgExternalDsnEnv)
+	require.NotEmpty(t, u.Hostname(), "Missing host in "+testPgExternalDsnEnv)
+	port, err := strconv.Atoi(u.Port())
+	require.NoError(t, err, "Could not parse port in "+testPgExternalDsnEnv)
+
+	testDB, err := sql.Open("pgx", dsn)
+	require.NoError(t, err, "Could not open external Postgres")
+	require.NoError(t, testDB.Ping(), "Could not connect to external Postgres")
+
+	log.Infof("Connecting to external Postgres fixture: %v\n", dsn)
+
+	return &TestPgFixture{
+		db:   testDB,
+		host: u.Hostname(),
+		port: port,
+	}
+}
+
 // sanitizeDockerName returns a Docker-safe container name.
 func sanitizeDockerName(name string) string {
 	sanitized := strings.Map(func(r rune) rune {
@@ -156,6 +198,13 @@ func (f *TestPgFixture) GetConfig(dbName string) *PostgresConfig {
 
 // TearDown stops the underlying docker container.
 func (f *TestPgFixture) TearDown(t testing.TB) {
+	// An external fixture has no Docker container to purge, only a
+	// database connection to close.
+	if f.pool == nil {
+		require.NoError(t, f.db.Close())
+		return
+	}
+
 	err := f.pool.Purge(f.resource)
 	require.NoError(t, err, "Could not purge resource")
 }

@@ -1,0 +1,50 @@
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:27469 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist
+=== RUN   TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/STATIC_REMOTE_KEY
+    harness_node.go:395: Starting node (name=Carol) with PID=22312
+    harness_node.go:395: Starting node (name=Willy) with PID=22329
+    harness_node.go:395: Starting node (name=Dave) with PID=22344
+    harness_node.go:395: Starting node (name=Carol) with PID=22407
+    harness_node.go:395: Starting node (name=Carol) with PID=22433
+    harness_node.go:395: Starting node (name=Dave) with PID=22460
+    harness.go:416: finished test: watchtower-revoked_close_retribution_altruist, start height=438, end height=442, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/ANCHORS
+    harness_node.go:395: Starting node (name=Carol) with PID=22475
+    harness_node.go:395: Starting node (name=Willy) with PID=22497
+    harness_node.go:395: Starting node (name=Dave) with PID=22511
+    harness_node.go:395: Starting node (name=Carol) with PID=22568
+    harness_node.go:395: Starting node (name=Carol) with PID=22593
+    harness_node.go:395: Starting node (name=Dave) with PID=22618
+    harness.go:416: finished test: watchtower-revoked_close_retribution_altruist, start height=442, end height=446, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/SIMPLE_TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=22642
+    harness_node.go:395: Starting node (name=Willy) with PID=22654
+    harness_node.go:395: Starting node (name=Dave) with PID=22682
+    harness_node.go:395: Starting node (name=Carol) with PID=22740
+    harness_node.go:395: Starting node (name=Carol) with PID=22761
+    harness_node.go:395: Starting node (name=Dave) with PID=22784
+    harness.go:416: finished test: watchtower-revoked_close_retribution_altruist, start height=446, end height=450, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=22818
+    harness_node.go:395: Starting node (name=Willy) with PID=22845
+    harness_node.go:395: Starting node (name=Dave) with PID=22855
+    harness_node.go:395: Starting node (name=Carol) with PID=22895
+    harness_node.go:395: Starting node (name=Carol) with PID=22928
+    harness_node.go:395: Starting node (name=Dave) with PID=22958
+    harness.go:416: finished test: watchtower-revoked_close_retribution_altruist, start height=450, end height=454, mined blocks=4
+=== NAME  TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist
+    harness.go:416: finished test: watchtower-revoked_close_retribution_altruist, start height=438, end height=454, mined blocks=16
+    harness.go:384: test already cleaned, skipped cleanup
+=========> tranche 5 finished, tested 49 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (113.13s)
+    --- PASS: TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist (110.15s)
+        --- PASS: TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/STATIC_REMOTE_KEY (27.25s)
+        --- PASS: TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/ANCHORS (26.38s)
+        --- PASS: TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/SIMPLE_TAPROOT (28.21s)
+        --- PASS: TestAetherNetworkDaemon/tranche05/284-of-392/btcd/watchtower-revoked_close_retribution_altruist/TAPROOT (28.32s)
+PASS
+ok  	github.com/novamailinc/ant/itest	113.212s

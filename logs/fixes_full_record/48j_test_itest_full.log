@@ -1,0 +1,6 @@
+=== STEP 48j: go test itest full run rerun after wumbo fix ===
+Started UTC: 2026-12-12 09:19:57
+Command: /home/hatch/workspace/ant_go/go/bin/go test -tags=integration -timeout 180m -count=1 ./itest/ -run TestAetherNetworkDaemon -antexec=/home/hatch/workspace/ant/itest/ant-itest -btcdexec=/home/hatch/workspace/ant/itest/btcd-itest
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/48j_test_itest_full.log
+

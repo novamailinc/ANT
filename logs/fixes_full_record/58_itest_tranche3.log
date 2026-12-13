@@ -1,0 +1,499 @@
+=== STEP 58: itest tranche 3 of 8 ===
+Started UTC: 2026-12-12 21:19:17
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/58_itest_tranche3.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:25044 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche03/148-of-392/btcd/trackpayments_compatible
+    harness_node.go:395: Starting node (name=Alice) with PID=2025
+    harness_node.go:395: Starting node (name=Bob) with PID=2067
+    harness.go:416: finished test: trackpayments_compatible, start height=438, end height=445, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/149-of-392/btcd/custom_message
+    harness_node.go:395: Starting node (name=Alice) with PID=2131
+    harness_node.go:395: Starting node (name=Bob) with PID=2153
+    harness_node.go:395: Starting node (name=Bob) with PID=2180
+    harness.go:416: finished test: custom_message, start height=445, end height=445, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/150-of-392/btcd/onion_message
+    harness_node.go:395: Starting node (name=Alice) with PID=2199
+    harness_node.go:395: Starting node (name=Bob) with PID=2226
+    harness.go:416: finished test: onion_message, start height=445, end height=452, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding
+    harness_node.go:395: Starting node (name=Alice) with PID=2263
+    harness_node.go:395: Starting node (name=Bob) with PID=2282
+    harness_node.go:395: Starting node (name=Carol) with PID=2300
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_via_next_node_id
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_via_scid
+=== RUN   TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_concatenated_path
+=== NAME  TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding
+    harness.go:416: finished test: onion_message_forwarding, start height=452, end height=459, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/152-of-392/btcd/boat12_create_offer
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_create_offer, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/153-of-392/btcd/boat12_invoice_request
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_invoice_request, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/154-of-392/btcd/boat12_receive_and_settle
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_receive_and_settle, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/155-of-392/btcd/boat12_receive_over_multi-hop_paths
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_receive_over_multi-hop_paths, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/156-of-392/btcd/boat12_receive_with_a_blinded_offer
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_receive_with_a_blinded_offer, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/157-of-392/btcd/boat12_offer_management
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_offer_management, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/158-of-392/btcd/boat12_multi-part_settle
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_multi-part_settle, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/159-of-392/btcd/boat12_cancel_held_set
+    ant_boat12_test.go:792: BOAT 12 needs --dbbackend=sqlite or postgres with --nativesql
+    harness.go:416: finished test: boat12_cancel_held_set, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/160-of-392/btcd/sign_verify_message_with_addr
+    harness_node.go:395: Starting node (name=Alice,) with PID=2516
+    harness_node.go:395: Starting node (name=Bob,) with PID=2545
+    harness.go:416: finished test: sign_verify_message_with_addr, start height=459, end height=459, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche03/161-of-392/btcd/zero_conf_reorg_edge_existence
+    harness_node.go:395: Starting node (name=Carol) with PID=2560
+    harness_node.go:395: Starting node (name=Dave) with PID=2585
+    harness.go:416: finished test: zero_conf_reorg_edge_existence, start height=459, end height=463, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche03/162-of-392/btcd/async_bidirectional_payments
+    harness_node.go:395: Starting node (name=Alice) with PID=2653
+    harness_node.go:395: Starting node (name=Bob) with PID=2688
+    harness.go:416: finished test: async_bidirectional_payments, start height=463, end height=470, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/163-of-392/btcd/lookup_htlc_resolution
+    harness_node.go:395: Starting node (name=Alice) with PID=3903
+    harness_node.go:395: Starting node (name=Carol) with PID=3945
+    harness.go:416: finished test: lookup_htlc_resolution, start height=470, end height=477, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error
+    harness_node.go:395: Starting node (name=Alice) with PID=4003
+    harness_node.go:395: Starting node (name=Bob) with PID=4026
+=== RUN   TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_is_dust
+=== RUN   TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_<_min_chan_size_(~18000sat)
+=== RUN   TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size
+=== RUN   TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size_-_1_000
+=== NAME  TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error
+    harness.go:416: finished test: channel_fundmax_error, start height=477, end height=486, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount
+    harness_node.go:395: Starting node (name=Alice) with PID=4100
+    harness_node.go:395: Starting node (name=Bob) with PID=4119
+=== RUN   TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_min_chan_size_(60000sat)
+=== RUN   TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size_(20000000sat)
+=== RUN   TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size,_push_amount_16766000
+=== NAME  TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount
+    harness.go:416: finished test: channel_fundmax_wallet_amount, start height=486, end height=513, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve
+    harness_node.go:395: Starting node (name=Alice) with PID=4259
+    harness_node.go:395: Starting node (name=Bob) with PID=4288
+=== RUN   TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve/anchor_reserved_value
+=== RUN   TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve/private_anchor_no_reserved_value
+=== NAME  TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve
+    harness.go:416: finished test: channel_fundmax_anchor_reserve, start height=513, end height=526, mined blocks=13
+=== RUN   TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize
+=== RUN   TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize/non-wumbo
+    harness_node.go:395: Starting node (name=Alice) with PID=4373
+    harness_node.go:395: Starting node (name=Bob) with PID=4391
+    harness.go:416: finished test: channel_fundmax_maxchansize, start height=526, end height=533, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize/wumbo
+    harness_node.go:395: Starting node (name=Alice) with PID=4453
+    harness_node.go:395: Starting node (name=Bob) with PID=4486
+    harness.go:416: finished test: channel_fundmax_maxchansize, start height=533, end height=540, mined blocks=7
+=== NAME  TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize
+    harness.go:416: finished test: channel_fundmax_maxchansize, start height=526, end height=540, mined blocks=14
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche03/168-of-392/btcd/htlc_timeout_resolver_extract_preimage_remote
+    harness_node.go:395: Starting node (name=Alice) with PID=4537
+    harness_node.go:395: Starting node (name=Bob) with PID=4568
+    harness_node.go:395: Starting node (name=Carol) with PID=4599
+    harness_node.go:395: Starting node (name=Bob) with PID=4718
+    harness_miner.go:210: Mined 0 blocks when cleanup the mempool
+    harness.go:416: finished test: htlc_timeout_resolver_extract_preimage_remote, start height=540, end height=576, mined blocks=36
+=== RUN   TestAetherNetworkDaemon/tranche03/169-of-392/btcd/htlc_timeout_resolver_extract_preimage_local
+    harness_node.go:395: Starting node (name=Alice) with PID=4765
+    harness_node.go:395: Starting node (name=Bob) with PID=4789
+    harness_node.go:395: Starting node (name=Carol) with PID=4815
+    harness_node.go:395: Starting node (name=Bob) with PID=4895
+    ant_htlc_timeout_resolver_test.go:327: Invoice expire height: 607, current: 588
+    harness_node.go:395: Starting node (name=Carol) with PID=4941
+    ant_htlc_timeout_resolver_test.go:359: Bob's timelock to_local output=-6, timelock on second stage htlc=16
+    harness_miner.go:210: Mined 1 blocks when cleanup the mempool
+    harness.go:416: finished test: htlc_timeout_resolver_extract_preimage_local, start height=576, end height=611, mined blocks=35
+=== RUN   TestAetherNetworkDaemon/tranche03/170-of-392/btcd/custom_features
+    harness_node.go:395: Starting node (name=Alice) with PID=4972
+    harness_node.go:395: Starting node (name=Bob) with PID=4996
+    harness.go:416: finished test: custom_features, start height=611, end height=618, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/171-of-392/btcd/update_pending_open_channels_on_funder_side
+    harness_node.go:395: Starting node (name=Alice) with PID=5054
+    harness_node.go:395: Starting node (name=Bob) with PID=5093
+    harness_node.go:395: Starting node (name=Alice) with PID=5117
+    harness.go:416: finished test: update_pending_open_channels_on_funder_side, start height=618, end height=620, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche03/172-of-392/btcd/update_pending_open_channels_on_fundee_side
+    harness_node.go:395: Starting node (name=Alice) with PID=5202
+    harness_node.go:395: Starting node (name=Bob) with PID=5229
+    harness_node.go:395: Starting node (name=Bob) with PID=5246
+    harness.go:416: finished test: update_pending_open_channels_on_fundee_side, start height=620, end height=622, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche03/173-of-392/btcd/blinded_payment_htlc_re-forward
+    harness_node.go:395: Starting node (name=Alice) with PID=5311
+    harness_node.go:395: Starting node (name=Bob) with PID=5328
+    harness_node.go:395: Starting node (name=Carol) with PID=5353
+    harness_node.go:395: Starting node (name=Dave) with PID=5381
+    harness_node.go:395: Starting node (name=Carol) with PID=5475
+    harness.go:416: finished test: blinded_payment_htlc_re-forward, start height=622, end height=629, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/174-of-392/btcd/blinded_route_next_node_id
+    harness_node.go:395: Starting node (name=Alice) with PID=5507
+    harness_node.go:395: Starting node (name=Bob) with PID=5524
+    harness_node.go:395: Starting node (name=Carol) with PID=5542
+    harness_node.go:395: Starting node (name=Dave) with PID=5570
+    harness.go:416: finished test: blinded_route_next_node_id, start height=629, end height=636, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/175-of-392/btcd/blinded_route_next_node_id_private_channel
+    harness_node.go:395: Starting node (name=Alice) with PID=5678
+    harness_node.go:395: Starting node (name=Bob) with PID=5696
+    harness_node.go:395: Starting node (name=Carol) with PID=5713
+    harness_node.go:395: Starting node (name=Dave) with PID=5739
+    harness.go:416: finished test: blinded_route_next_node_id_private_channel, start height=636, end height=645, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/176-of-392/btcd/blinded_route_next_node_id_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=5828
+    harness_node.go:395: Starting node (name=Bob) with PID=5845
+    harness_node.go:395: Starting node (name=Carol) with PID=5860
+    harness_node.go:395: Starting node (name=Dave) with PID=5886
+    harness_node.go:395: Starting node (name=Bob) with PID=6048
+    harness.go:416: finished test: blinded_route_next_node_id_restart, start height=645, end height=659, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche03/177-of-392/btcd/query_blinded_route
+    harness_node.go:395: Starting node (name=Alice) with PID=6070
+    harness_node.go:395: Starting node (name=Bob) with PID=6099
+    harness_node.go:395: Starting node (name=Carol) with PID=6144
+    harness.go:416: finished test: query_blinded_route, start height=659, end height=673, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche03/178-of-392/btcd/route_blinding_invoices
+    harness_node.go:395: Starting node (name=Alice) with PID=6188
+    harness_node.go:395: Starting node (name=Bob) with PID=6205
+    harness_node.go:395: Starting node (name=Carol) with PID=6222
+    harness_node.go:395: Starting node (name=Dave) with PID=6239
+    harness.go:416: finished test: route_blinding_invoices, start height=673, end height=680, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/179-of-392/btcd/receiver_blinded_error
+    harness_node.go:395: Starting node (name=Alice) with PID=6371
+    harness_node.go:395: Starting node (name=Bob) with PID=6403
+    harness_node.go:395: Starting node (name=Carol) with PID=6420
+    harness_node.go:395: Starting node (name=Dave) with PID=6448
+    harness.go:416: finished test: receiver_blinded_error, start height=680, end height=687, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/180-of-392/btcd/relayer_blinded_error
+    harness_node.go:395: Starting node (name=Alice) with PID=6593
+    harness_node.go:395: Starting node (name=Bob) with PID=6625
+    harness_node.go:395: Starting node (name=Carol) with PID=6649
+    harness_node.go:395: Starting node (name=Dave) with PID=6681
+    harness.go:416: finished test: relayer_blinded_error, start height=687, end height=694, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/181-of-392/btcd/introduction_blinded_error
+    harness_node.go:395: Starting node (name=Alice) with PID=6817
+    harness_node.go:395: Starting node (name=Bob) with PID=6840
+    harness_node.go:395: Starting node (name=Carol) with PID=6877
+    harness_node.go:395: Starting node (name=Dave) with PID=6898
+    harness.go:416: finished test: introduction_blinded_error, start height=694, end height=701, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/182-of-392/btcd/disable_introduction_node
+    harness_node.go:395: Starting node (name=Alice) with PID=7008
+    harness_node.go:395: Starting node (name=Bob) with PID=7027
+    harness_node.go:395: Starting node (name=Carol) with PID=7051
+    harness_node.go:395: Starting node (name=Dave) with PID=7073
+    harness_node.go:395: Starting node (name=Bob) with PID=7170
+    harness.go:416: finished test: disable_introduction_node, start height=701, end height=708, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche03/183-of-392/btcd/on_chain_to_blinded
+    harness_node.go:395: Starting node (name=Alice) with PID=7201
+    harness_node.go:395: Starting node (name=Bob) with PID=7216
+    harness_node.go:395: Starting node (name=Carol) with PID=7242
+    harness_node.go:395: Starting node (name=Dave) with PID=7263
+    harness_node.go:395: Starting node (name=Bob) with PID=7395
+    ant_route_blinding_test.go:898: 768 718 50
+    harness.go:416: finished test: on_chain_to_blinded, start height=708, end height=769, mined blocks=61
+    harness.go:438: !============================================!
+        Too many blocks (61) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche03/184-of-392/btcd/mpp_to_single_blinded_path
+    harness_node.go:395: Starting node (name=Alice) with PID=7525
+    harness_node.go:395: Starting node (name=Bob) with PID=7546
+    harness_node.go:395: Starting node (name=dave) with PID=7565
+    harness_node.go:395: Starting node (name=carol) with PID=7582
+    harness_node.go:395: Starting node (name=eve) with PID=7608
+    harness.go:416: finished test: mpp_to_single_blinded_path, start height=769, end height=777, mined blocks=8
+=== RUN   TestAetherNetworkDaemon/tranche03/185-of-392/btcd/mpp_to_multiple_blinded_paths
+    harness_node.go:395: Starting node (name=Alice) with PID=7766
+    harness_node.go:395: Starting node (name=Bob) with PID=7824
+    harness_node.go:395: Starting node (name=dave) with PID=7849
+    harness_node.go:395: Starting node (name=carol) with PID=7878
+    harness.go:416: finished test: mpp_to_multiple_blinded_paths, start height=777, end height=786, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/186-of-392/btcd/route_blinding_dummy_hops
+    harness_node.go:395: Starting node (name=Alice) with PID=8000
+    harness_node.go:395: Starting node (name=Bob) with PID=8035
+    harness_node.go:395: Starting node (name=carol) with PID=8067
+    harness_node.go:395: Starting node (name=dave) with PID=8091
+    harness_node.go:395: Starting node (name=carol) with PID=8215
+    harness.go:416: finished test: route_blinding_dummy_hops, start height=786, end height=795, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/187-of-392/btcd/removetx
+    harness_node.go:395: Starting node (name=Alice) with PID=8264
+    harness.go:416: finished test: removetx, start height=795, end height=797, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche03/188-of-392/btcd/listsweeps
+    harness_node.go:395: Starting node (name=Alice) with PID=8304
+    harness_node.go:395: Starting node (name=Bob) with PID=8333
+    harness_miner.go:254: Mined 0 blocks while waiting for force closed channel to be resolved
+    harness_miner.go:254: Mined 0 blocks while waiting for force closed channel to be resolved
+    harness.go:416: finished test: listsweeps, start height=797, end height=833, mined blocks=36
+=== RUN   TestAetherNetworkDaemon/tranche03/189-of-392/btcd/fail_funding_flow_psbt
+    harness_node.go:395: Starting node (name=Alice) with PID=8471
+    harness_node.go:395: Starting node (name=Bob) with PID=8488
+    harness_node.go:395: Starting node (name=Bob) with PID=8523
+    harness.go:416: finished test: fail_funding_flow_psbt, start height=833, end height=835, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs
+=== RUN   TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=true_is_taproot=true
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs
+    harness_node.go:395: Starting node (name=Alice) with PID=8553
+    harness_node.go:395: Starting node (name=bob) with PID=8579
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=true_is_taproot=true
+    harness.go:416: finished test: coop_close_with_htlcs, start height=835, end height=839, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=true_is_taproot=false
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs
+    harness_node.go:395: Starting node (name=Alice) with PID=8645
+    harness_node.go:395: Starting node (name=bob) with PID=8672
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=true_is_taproot=false
+    harness.go:416: finished test: coop_close_with_htlcs, start height=839, end height=848, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=false_is_taproot=true
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs
+    harness_node.go:395: Starting node (name=Alice) with PID=8747
+    harness_node.go:395: Starting node (name=bob) with PID=8779
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=false_is_taproot=true
+    harness.go:416: finished test: coop_close_with_htlcs, start height=848, end height=852, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=false_is_taproot=false
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs
+    harness_node.go:395: Starting node (name=Alice) with PID=8862
+    harness_node.go:395: Starting node (name=bob) with PID=8888
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=false_is_taproot=false
+    harness.go:416: finished test: coop_close_with_htlcs, start height=852, end height=861, mined blocks=9
+=== NAME  TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs
+    harness.go:416: finished test: coop_close_with_htlcs, start height=835, end height=861, mined blocks=26
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart
+=== RUN   TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=true_is_taproot=true
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=8963
+    harness_node.go:395: Starting node (name=bob) with PID=8989
+    harness_node.go:395: Starting node (name=Alice) with PID=9053
+    harness_node.go:395: Starting node (name=bob) with PID=9064
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=true_is_taproot=true
+    harness.go:416: finished test: coop_close_with_htlcs_restart, start height=861, end height=870, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=true_is_taproot=false
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=9098
+    harness_node.go:395: Starting node (name=bob) with PID=9127
+    harness_node.go:395: Starting node (name=Alice) with PID=9194
+    harness_node.go:395: Starting node (name=bob) with PID=9204
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=true_is_taproot=false
+    harness.go:416: finished test: coop_close_with_htlcs_restart, start height=870, end height=884, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=false_is_taproot=true
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=9239
+    harness_node.go:395: Starting node (name=bob) with PID=9274
+    harness_node.go:395: Starting node (name=Alice) with PID=9326
+    harness_node.go:395: Starting node (name=bob) with PID=9345
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=false_is_taproot=true
+    harness.go:416: finished test: coop_close_with_htlcs_restart, start height=884, end height=893, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=false_is_taproot=false
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart
+    harness_node.go:395: Starting node (name=Alice) with PID=9377
+    harness_node.go:395: Starting node (name=bob) with PID=9392
+    harness_node.go:395: Starting node (name=Alice) with PID=9454
+    harness_node.go:395: Starting node (name=bob) with PID=9465
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=false_is_taproot=false
+    harness.go:416: finished test: coop_close_with_htlcs_restart, start height=893, end height=907, mined blocks=14
+=== NAME  TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart
+    harness.go:416: finished test: coop_close_with_htlcs_restart, start height=861, end height=907, mined blocks=46
+    harness.go:438: !============================================!
+        Too many blocks (46) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche03/192-of-392/btcd/coop_close_exceeds_max_fee
+    harness_node.go:395: Starting node (name=Alice) with PID=9491
+    harness_node.go:395: Starting node (name=Bob) with PID=9524
+    harness.go:416: finished test: coop_close_exceeds_max_fee, start height=907, end height=915, mined blocks=8
+=== RUN   TestAetherNetworkDaemon/tranche03/193-of-392/btcd/open_channel_locked_balance
+    harness_node.go:395: Starting node (name=alice) with PID=9598
+    harness_node.go:395: Starting node (name=bob) with PID=9621
+    harness.go:416: finished test: open_channel_locked_balance, start height=915, end height=916, mined blocks=1
+=== RUN   TestAetherNetworkDaemon/tranche03/194-of-392/btcd/sweep_cpfp_anchor_outgoing_timeout
+    harness_node.go:395: Starting node (name=Alice) with PID=9662
+    harness_node.go:395: Starting node (name=Bob) with PID=9679
+    harness_node.go:395: Starting node (name=Carol) with PID=9709
+    ant_sweep_test.go:282: Bob(position=10): txWeight=722 wu, expected: [fee=3944, feerate=5463 sat/kw], got: [fee=3950, feerate=5463] in tx b9ede036e5fad34dd205ae362a0c6055207328d27afccde87b254b66aced42f5
+    ant_sweep_test.go:282: Bob(position=9): txWeight=722 wu, expected: [fee=6083, feerate=8425 sat/kw], got: [fee=6088, feerate=8432] in tx f9e640096c12597111df7a1b6b04905a625887750d5017c1193f90b1070fe4f8
+    ant_sweep_test.go:282: Bob(position=8): txWeight=722 wu, expected: [fee=8222, feerate=11388 sat/kw], got: [fee=8226, feerate=11393] in tx 1d0dab4db6a103806fa94f35a4f005553f40f6aace505a7837839a5a374f8573
+    ant_sweep_test.go:282: Bob(position=7): txWeight=722 wu, expected: [fee=10361, feerate=14350 sat/kw], got: [fee=10364, feerate=14355] in tx c321cfea5b593af3f8d36a30b6f1ab2a188224efd81323398eae2681f54278de
+    ant_sweep_test.go:282: Bob(position=6): txWeight=722 wu, expected: [fee=12500, feerate=17313 sat/kw], got: [fee=12502, feerate=17292] in tx 3715568cbc2fb5de86a3bc6576fcd861eab11083f949b3a545a1e56f8666c0b8
+    ant_sweep_test.go:282: Bob(position=5): txWeight=722 wu, expected: [fee=14639, feerate=20276 sat/kw], got: [fee=14639, feerate=20276] in tx 4ce8881528df1eded2aadc9981ab896c5ca33f97194f9da81c112774c47a4eb5
+    ant_sweep_test.go:282: Bob(position=4): txWeight=722 wu, expected: [fee=16778, feerate=23238 sat/kw], got: [fee=16777, feerate=23237] in tx 51839488f657a51887394b17b84ba0662382a0a6696f835ba95920101ed58168
+    ant_sweep_test.go:282: Bob(position=3): txWeight=722 wu, expected: [fee=18917, feerate=26201 sat/kw], got: [fee=18915, feerate=26162] in tx d407cd036c3021ff13681ff373dd3682f64c4bd5be666bdd55610d52ba4472b1
+    ant_sweep_test.go:282: Bob(position=2): txWeight=722 wu, expected: [fee=21056, feerate=29163 sat/kw], got: [fee=21054, feerate=29161] in tx a74fd81e647d15d537e45c993e7464a7bf4761f6b07749029c410392bad5bdd2
+    ant_sweep_test.go:282: Bob(position=1): txWeight=722 wu, expected: [fee=23195, feerate=32126 sat/kw], got: [fee=23192, feerate=32077] in tx 0ae05e8611e3b2f2602e0e36776380d11d8acaeafd2f17e8ed48f3cc7c3646d9
+    harness_miner.go:210: Mined 0 blocks when cleanup the mempool
+    harness.go:416: finished test: sweep_cpfp_anchor_outgoing_timeout, start height=916, end height=965, mined blocks=49
+    harness.go:438: !============================================!
+        Too many blocks (49) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche03/195-of-392/btcd/sweep_cpfp_anchor_incoming_timeout
+    harness_node.go:395: Starting node (name=Alice) with PID=9922
+    harness_node.go:395: Starting node (name=Bob) with PID=9941
+    harness_node.go:395: Starting node (name=Carol) with PID=9961
+    ant_sweep_test.go:608: Bob(position=6): txWeight=722 wu, expected: [fee=5166, feerate=7155 sat/kw], got: [fee=5172, feerate=7163] in tx 2004f106ef40cf51a779dc8f0b879612222f53cc40fc6dd438147c4b65d3cf2f
+    ant_sweep_test.go:608: Bob(position=5): txWeight=722 wu, expected: [fee=8527, feerate=11810 sat/kw], got: [fee=8531, feerate=11816] in tx 05ba014aaa2e24834336ea4567ae850ca25094060a660f3f44caf773d79d430a
+    ant_sweep_test.go:608: Bob(position=4): txWeight=722 wu, expected: [fee=11888, feerate=16465 sat/kw], got: [fee=11891, feerate=16470] in tx 1c1e51a8af22b66387f3db1e0239228cd641eddcdc34710dc0f9d8d1fc9fafce
+    ant_sweep_test.go:608: Bob(position=3): txWeight=722 wu, expected: [fee=15249, feerate=21120 sat/kw], got: [fee=15251, feerate=21094] in tx f04ff9d3eac6f813fa58ec80ecbf10ce6a4016fa2fd0fbb4425c794c8138e4fa
+    ant_sweep_test.go:608: Bob(position=2): txWeight=722 wu, expected: [fee=18610, feerate=25776 sat/kw], got: [fee=18610, feerate=25740] in tx 02e86179fafbd869a63b134a67b6de48b90cb45161b0c22f66dcdc020466e04c
+    ant_sweep_test.go:608: Bob(position=1): txWeight=722 wu, expected: [fee=21971, feerate=30431 sat/kw], got: [fee=21970, feerate=30429] in tx 411b2bd13742b414c184e2ef9c64b021b910d52d5794e68102c3e51856267d9d
+    harness_miner.go:210: Mined 0 blocks when cleanup the mempool
+    harness.go:416: finished test: sweep_cpfp_anchor_incoming_timeout, start height=965, end height=1018, mined blocks=53
+    harness.go:438: !============================================!
+        Too many blocks (53) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche03/196-of-392/btcd/sweep_htlcs
+    harness_node.go:395: Starting node (name=Alice) with PID=10162
+    harness_node.go:395: Starting node (name=Bob) with PID=10206
+    harness_node.go:395: Starting node (name=Carol) with PID=10241
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=22): txWeight=1065 wu, want feerate=4528 sat/kw, got feerate=4529 sat/kw, delta=2019 sat/kw in tx 1d565b172e0d89f0e221f8aa63a068e7681c2c24a2c8323f9f15973cbf74dc8b
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=21): txWeight=1065 wu, want feerate=6547 sat/kw, got feerate=6549 sat/kw, delta=2019 sat/kw in tx 2869ae90c052e422686955be6bc200c862b4629b4cec0bfc33d840d9c2c06553
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=20): txWeight=1065 wu, want feerate=8566 sat/kw, got feerate=8569 sat/kw, delta=2019 sat/kw in tx 0a2ea28450700ef7895b7085f2ce739f4266007dcc230fb9a0ff2f2f67a75541
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=19): txWeight=1065 wu, want feerate=10585 sat/kw, got feerate=10599 sat/kw, delta=2019 sat/kw in tx d4d2ef1fc8906b523bd81886c4dd3766abb29cab188e6df2afeff75ba589e483
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=18): txWeight=1065 wu, want feerate=12604 sat/kw, got feerate=12608 sat/kw, delta=2019 sat/kw in tx 9169a47542ff647771f9bb9a82ba82033ca8c7b6401d044484cdedae69966fb2
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=17): txWeight=1065 wu, want feerate=14623 sat/kw, got feerate=14642 sat/kw, delta=2019 sat/kw in tx 56a9d38605f96c570911dad75ab350d1a22a02b0d5137634ed5eeef51112671c
+    ant_sweep_test.go:1167: Bob has incoming sweep tx: 42af4a29ac6fb5b631a9880a8957ac25399e6b0f30b29562480a7a6d5f356309, outgoing sweep tx: d20bd04eac8ad949e093a9bc6a2980849efd0ff5b37c0a0ba3d3cf83824e31f5, blocksLeft=13, entering fee bumping now...
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=13): txWeight=1065 wu, want feerate=22699 sat/kw, got feerate=22730 sat/kw, delta=2019 sat/kw in tx ed5e720d87c643aeefdcdab7c0ad4f52c4996fd5a8d6870d6862a9299cb724c6
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=13): txWeight=1144 wu, want feerate=8828 sat/kw, got feerate=8836 sat/kw, delta=2906 sat/kw in tx 6ca35afa746837aba1174a68481372643f179e47b9ee971efe3f6c45f5158a36
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=12): txWeight=1065 wu, want feerate=24718 sat/kw, got feerate=24751 sat/kw, delta=2019 sat/kw in tx fc8aae32c6d2b047f7cc3fea8a4c05a8b9387c82e4f75ded116a62d36f83d0d0
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=12): txWeight=1144 wu, want feerate=11734 sat/kw, got feerate=11745 sat/kw, delta=2906 sat/kw in tx 6a5ca65390e5bcc6ce8aabb3539e97a6968d73c87396445a8537679b18fd5613
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=11): txWeight=1065 wu, want feerate=26737 sat/kw, got feerate=26773 sat/kw, delta=2019 sat/kw in tx 549870f6721b3907c6414c40b9bcf50877f87063b8afcff93b5410ecdd200006
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=11): txWeight=1144 wu, want feerate=14640 sat/kw, got feerate=14654 sat/kw, delta=2906 sat/kw in tx b73856597f7525ad935a07229102e4514afe556dfcaeb2983cc24b7c24493ff3
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=10): txWeight=1065 wu, want feerate=28756 sat/kw, got feerate=28795 sat/kw, delta=2019 sat/kw in tx d57844b6cda42d1571eea6396fe92b2eb24b20049262761c1e33c2d7cf91d890
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=10): txWeight=1144 wu, want feerate=17546 sat/kw, got feerate=17548 sat/kw, delta=2906 sat/kw in tx a43ff1d4b5895f113a368bbf3f59d5f16b7f686aaa8b8a8b2ca7f3ce5c2ed694
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=9): txWeight=1065 wu, want feerate=30775 sat/kw, got feerate=30789 sat/kw, delta=2019 sat/kw in tx 49ebe1cca6f1ff5c6d68713863c5a19fd5f9a2cea67ee71a591837df51227943
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=9): txWeight=1144 wu, want feerate=20452 sat/kw, got feerate=20455 sat/kw, delta=2906 sat/kw in tx b632680238d22048918528fe1eea1fdd9bc61534a7116b2edb9df33f5d75e076
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=8): txWeight=1065 wu, want feerate=32794 sat/kw, got feerate=32808 sat/kw, delta=2019 sat/kw in tx 8b15ad44df2c321dd923a0c0ac1d431ab8b4ae56da08c8936fb2795b9dd3ccb9
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=8): txWeight=1144 wu, want feerate=23358 sat/kw, got feerate=23360 sat/kw, delta=2906 sat/kw in tx 384e2f7e265d8d2892e1fe47a9715542ae05aed9a5e77850949b38c6ac0146df
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=7): txWeight=1065 wu, want feerate=34813 sat/kw, got feerate=34862 sat/kw, delta=2019 sat/kw in tx d5d44b0addec9ac81890a4e5034813ccd65005dcc4c25bd8998f3a3c963e7de2
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=7): txWeight=1144 wu, want feerate=26264 sat/kw, got feerate=26267 sat/kw, delta=2906 sat/kw in tx a103833d6cf2b2402a9dd25c8c285a73bd6d1ca4132156bff56002f6081f45b5
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=6): txWeight=1065 wu, want feerate=36832 sat/kw, got feerate=36849 sat/kw, delta=2019 sat/kw in tx ede664258ef0efea9c8118ab8e0cb21e2e91f0ba404b39eb06123d67fe02849e
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=6): txWeight=1144 wu, want feerate=29170 sat/kw, got feerate=29174 sat/kw, delta=2906 sat/kw in tx 08ef245e15a73d5de5ed58f337a4c538da8b05a1f1bbd95d76ea607602201eb3
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=5): txWeight=1065 wu, want feerate=38851 sat/kw, got feerate=38904 sat/kw, delta=2019 sat/kw in tx 62607d816d36874880eb8c93fad294ed918a7a7819f76e4febef73f218a200f1
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=5): txWeight=1144 wu, want feerate=32076 sat/kw, got feerate=32053 sat/kw, delta=2906 sat/kw in tx 1817574913d83bebee50f7a502766716755abdce42ff9ca9837a16ed43cb1e33
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=4): txWeight=1065 wu, want feerate=40870 sat/kw, got feerate=40927 sat/kw, delta=2019 sat/kw in tx 269e0d21fbeb1c3ee027f195692a8485f347284257b30c5a3104d2716aa228a8
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=4): txWeight=1144 wu, want feerate=34982 sat/kw, got feerate=34956 sat/kw, delta=2906 sat/kw in tx cedd2d0f955b8fec1aaecfd718f2198c623cba947a49e7d91040e24388891f75
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=3): txWeight=1065 wu, want feerate=42889 sat/kw, got feerate=42908 sat/kw, delta=2019 sat/kw in tx 07fba9cff1ddc78aba206ad81dbc6ba0eb2e1cc41c0719401e59f2904db1a16e
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=3): txWeight=1144 wu, want feerate=37888 sat/kw, got feerate=37860 sat/kw, delta=2906 sat/kw in tx 4d265c7ee499edae922b781fa75805e1942a04909535c22a82f46f77524cfe67
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=2): txWeight=1065 wu, want feerate=44908 sat/kw, got feerate=44929 sat/kw, delta=2019 sat/kw in tx 7fbe54d0f3631a9865d345b0a661fbc428d3517c3aecbb70f972e882891c3efb
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=2): txWeight=1144 wu, want feerate=40794 sat/kw, got feerate=40836 sat/kw, delta=2906 sat/kw in tx 058e5e1e4bbe66eee78de539908f469eeca7ee65a5719bdfb9b61c88cf9949d2
+    ant_sweep_test.go:974: Bob's Outgoing HTLC (deadline=1): txWeight=1065 wu, want feerate=46927 sat/kw, got feerate=46948 sat/kw, delta=2019 sat/kw in tx dad79fdca956480f625a7423623d4cc1f67560d4e842da88394b5ee97e9d1eda
+    ant_sweep_test.go:974: Bob's Incoming HTLC (deadline=1): txWeight=1144 wu, want feerate=43700 sat/kw, got feerate=43706 sat/kw, delta=2906 sat/kw in tx cfabe35b5c266b24459204a5de974748c044aacdd75126573ff5ca4d681a161d
+    harness.go:416: finished test: sweep_htlcs, start height=1018, end height=1078, mined blocks=60
+    harness.go:438: !============================================!
+        Too many blocks (60) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=========> tranche 3 finished, tested 49 cases, mined blocks: 580
+--- PASS: TestAetherNetworkDaemon (1831.53s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/148-of-392/btcd/trackpayments_compatible (23.45s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/149-of-392/btcd/custom_message (10.39s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/150-of-392/btcd/onion_message (14.16s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding (24.47s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_via_next_node_id (0.04s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_via_scid (0.46s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/151-of-392/btcd/onion_message_forwarding/forward_concatenated_path (0.02s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/152-of-392/btcd/boat12_create_offer (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/153-of-392/btcd/boat12_invoice_request (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/154-of-392/btcd/boat12_receive_and_settle (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/155-of-392/btcd/boat12_receive_over_multi-hop_paths (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/156-of-392/btcd/boat12_receive_with_a_blinded_offer (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/157-of-392/btcd/boat12_offer_management (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/158-of-392/btcd/boat12_multi-part_settle (0.00s)
+    --- SKIP: TestAetherNetworkDaemon/tranche03/159-of-392/btcd/boat12_cancel_held_set (0.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/160-of-392/btcd/sign_verify_message_with_addr (7.70s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/161-of-392/btcd/zero_conf_reorg_edge_existence (20.90s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/162-of-392/btcd/async_bidirectional_payments (304.92s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/163-of-392/btcd/lookup_htlc_resolution (18.21s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error (19.49s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_is_dust (3.67s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_<_min_chan_size_(~18000sat) (2.52s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size (2.52s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/164-of-392/btcd/channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size_-_1_000 (2.59s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount (39.33s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_min_chan_size_(60000sat) (10.08s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size_(20000000sat) (9.69s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/165-of-392/btcd/channel_fundmax_wallet_amount/wallet_amount_>_max_chan_size,_push_amount_16766000 (10.66s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve (25.88s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve/anchor_reserved_value (10.19s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/166-of-392/btcd/channel_fundmax_anchor_reserve/private_anchor_no_reserved_value (7.64s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize (32.48s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize/non-wumbo (16.25s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/167-of-392/btcd/channel_fundmax_maxchansize/wumbo (16.23s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/168-of-392/btcd/htlc_timeout_resolver_extract_preimage_remote (42.92s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/169-of-392/btcd/htlc_timeout_resolver_extract_preimage_local (46.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/170-of-392/btcd/custom_features (16.67s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/171-of-392/btcd/update_pending_open_channels_on_funder_side (25.80s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/172-of-392/btcd/update_pending_open_channels_on_fundee_side (24.12s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/173-of-392/btcd/blinded_payment_htlc_re-forward (44.48s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/174-of-392/btcd/blinded_route_next_node_id (40.02s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/175-of-392/btcd/blinded_route_next_node_id_private_channel (37.28s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/176-of-392/btcd/blinded_route_next_node_id_restart (54.35s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/177-of-392/btcd/query_blinded_route (29.93s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/178-of-392/btcd/route_blinding_invoices (39.15s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/179-of-392/btcd/receiver_blinded_error (49.22s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/180-of-392/btcd/relayer_blinded_error (44.96s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/181-of-392/btcd/introduction_blinded_error (42.70s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/182-of-392/btcd/disable_introduction_node (43.11s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/183-of-392/btcd/on_chain_to_blinded (80.19s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/184-of-392/btcd/mpp_to_single_blinded_path (61.24s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/185-of-392/btcd/mpp_to_multiple_blinded_paths (47.50s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/186-of-392/btcd/route_blinding_dummy_hops (49.56s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/187-of-392/btcd/removetx (7.20s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/188-of-392/btcd/listsweeps (38.43s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/189-of-392/btcd/fail_funding_flow_psbt (12.48s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs (88.14s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=true_is_taproot=true (20.10s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=true_is_taproot=false (23.20s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=false_is_taproot=true (23.37s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/190-of-392/btcd/coop_close_with_htlcs/is_rbf=false_is_taproot=false (21.46s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart (98.27s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=true_is_taproot=true (28.16s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=true_is_taproot=false (25.78s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=false_is_taproot=true (21.51s)
+        --- PASS: TestAetherNetworkDaemon/tranche03/191-of-392/btcd/coop_close_with_htlcs_restart/is_rbf=false_is_taproot=false (22.81s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/192-of-392/btcd/coop_close_exceeds_max_fee (17.55s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/193-of-392/btcd/open_channel_locked_balance (8.58s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/194-of-392/btcd/sweep_cpfp_anchor_outgoing_timeout (50.39s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/195-of-392/btcd/sweep_cpfp_anchor_incoming_timeout (55.39s)
+    --- PASS: TestAetherNetworkDaemon/tranche03/196-of-392/btcd/sweep_htlcs (89.65s)
+PASS
+ok  	github.com/novamailinc/ant/itest	1831.799s
+
+Finished UTC: 2026-12-12 21:50:33
+Exit code: 0
+Duration seconds: 1876

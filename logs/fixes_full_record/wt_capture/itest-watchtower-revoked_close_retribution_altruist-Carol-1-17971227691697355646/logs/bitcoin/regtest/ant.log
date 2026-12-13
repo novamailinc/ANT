@@ -1,0 +1,1072 @@
+2026-12-13 00:46:10.015 [WRN] ANT: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/ant.conf: no such file or directory
+2026-12-13 00:46:10.016 [INF] ANT: Version Info version=0.21.99-beta commit="" debuglevel=development logging=debug
+2026-12-13 00:46:10.016 [INF] ANT: Network Info active_chain=Bitcoin network=regtest
+2026-12-13 00:46:10.016 [INF] RPCS: Generating TLS certificates...
+2026-12-13 00:46:10.017 [INF] RPCS: Done generating TLS certificates
+2026-12-13 00:46:10.018 [DBG] PRPC: Peers RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] RRPC: Router RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] SRPC: Switch RPC server successfully register with root gRPC server
+2026-12-13 00:46:10.018 [DBG] VRPC: Versioner RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] ARPC: Autopilot RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] DRPC: DEV RPC server successfully registered with root the gRPC server
+2026-12-13 00:46:10.018 [DBG] IRPC: Invoices RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] SGNR: Signer RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] WLKT: WalletKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] NTFR: ChainNotifier RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] NTFR: ChainKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [DBG] NRPC: Neutrino RPC server successfully registered with root gRPC server
+2026-12-13 00:46:10.018 [INF] RPCS: RPC server listening on 127.0.0.1:27456
+2026-12-13 00:46:10.021 [DBG] PRPC: Peers REST server successfully registered with root REST server
+2026-12-13 00:46:10.023 [DBG] RRPC: Router REST server successfully registered with root REST server
+2026-12-13 00:46:10.071 [DBG] SRPC: Switch REST server successfully registered with root REST server
+2026-12-13 00:46:10.071 [DBG] VRPC: Versioner REST server successfully registered with root REST server
+2026-12-13 00:46:10.073 [DBG] ARPC: Autopilot REST server successfully registered with root REST server
+2026-12-13 00:46:10.073 [DBG] DRPC: DEV REST server successfully registered with the root REST server
+2026-12-13 00:46:10.073 [DBG] IRPC: Invoices REST server successfully registered with root REST server
+2026-12-13 00:46:10.073 [DBG] SGNR: Signer REST server successfully registered with root REST server
+2026-12-13 00:46:10.074 [DBG] WLKT: WalletKit REST server successfully registered with root REST server
+2026-12-13 00:46:10.074 [DBG] NTFR: ChainNotifier REST server successfully registered with root REST server
+2026-12-13 00:46:10.074 [DBG] NTFR: ChainKit REST server successfully registered with root REST server
+2026-12-13 00:46:10.074 [DBG] NRPC: Neutrino REST server successfully registered with root REST server
+2026-12-13 00:46:10.074 [INF] RPCS: gRPC proxy started at 127.0.0.1:27457
+2026-12-13 00:46:10.074 [INF] ANT: Opening the main database, this might take a few minutes...
+2026-12-13 00:46:10.074 [INF] ANT: Opening bbolt database, sync_freelist=false, auto_compact=false
+2026-12-13 00:46:10.115 [INF] ANT: Creating local graph and channel state DB instances
+2026-12-13 00:46:10.171 [INF] CHDB: Checking for schema update: latest_version=35, db_version=35
+2026-12-13 00:46:10.171 [INF] CHDB: Applying 2 optional migrations
+2026-12-13 00:46:10.171 [INF] CHDB: Checking for optional update: name=prune_revocation_log
+2026-12-13 00:46:10.171 [DBG] CHDB: Skipping optional migration: name=prune_revocation_log as it is not specified in the config
+2026-12-13 00:46:10.171 [INF] CHDB: Checking for optional update: name=gc_decayed_log
+2026-12-13 00:46:10.171 [INF] CHDB: Performing database optional migration: gc_decayed_log
+2026-12-13 00:46:10.171 [INF] CHDB: Migrating decayed log...
+2026-12-13 00:46:10.171 [DBG] CHDB: top level bucket batch-replay deleted
+2026-12-13 00:46:10.193 [INF] CHDB: Decayed log migrated successfully
+2026-12-13 00:46:10.219 [INF] CHDB: Successfully applied optional migration: gc_decayed_log
+2026-12-13 00:46:10.309 [INF] ANT: Database(s) now open (time_to_open=234.721341ms)!
+2026-12-13 00:46:10.371 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:10.371 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:10.371 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:10.401 [DBG] RPCC: Detected btcd version: 260000
+2026-12-13 00:46:10.401 [INF] CHRE: Using external fee estimator http://localhost:27450/fee-estimates.json: cached=false: min update timeout=5m0s, max update timeout=20m0s
+2026-12-13 00:46:10.401 [INF] LNWL: Starting Web API fee estimator...
+2026-12-13 00:46:10.402 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:10.408 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:10.571 [DBG] BTWL: Locating suitable block for birthday 2026-12-11 00:46:10 +0000 UTC between blocks 0-438
+2026-12-13 00:46:10.572 [DBG] BTWL: Checking candidate block: height=219, hash=11717ccb0f583c1b3fd02ac7ee3fb7e2d5e0ef15711bdd4a99c13e5564c27972, timestamp=2026-12-13 00:46:45 +0000 UTC
+2026-12-13 00:46:10.572 [DBG] BTWL: Checking candidate block: height=109, hash=0bacd68347d1f4c142f3919d99cba407b9d5e6a94e1929f7594bc35e91af34b7, timestamp=2026-12-13 00:46:26 +0000 UTC
+2026-12-13 00:46:10.573 [DBG] BTWL: Checking candidate block: height=54, hash=470c15794292f74ea808ad9813316a6de6c9abe979a4a7f292a4baf95ff6752b, timestamp=2026-12-13 00:46:17 +0000 UTC
+2026-12-13 00:46:10.573 [DBG] BTWL: Checking candidate block: height=27, hash=3b3fc5872569d787e351fa4b3b787142fe0df6f63e06b3a45a895ef918324405, timestamp=2026-12-13 00:46:13 +0000 UTC
+2026-12-13 00:46:10.573 [DBG] BTWL: Checking candidate block: height=13, hash=689a7b95d9e7e67181421d6bf8513e044657d9dd2f24d442951f87a89d3a963d, timestamp=2026-12-13 00:46:10 +0000 UTC
+2026-12-13 00:46:10.574 [DBG] BTWL: Checking candidate block: height=6, hash=6290972826ff2fb06793c6b7286f24f11b79ac4f3d23b95b770fae9edc949556, timestamp=2026-12-13 00:46:09 +0000 UTC
+2026-12-13 00:46:10.574 [DBG] BTWL: Checking candidate block: height=3, hash=45aba97f22abf3e1d086fbfbcabd7a4aa60f06d62e1566c8b077488595f8ff0a, timestamp=2026-12-13 00:46:08 +0000 UTC
+2026-12-13 00:46:10.574 [DBG] BTWL: Checking candidate block: height=1, hash=0289daaf8dcaaefd80992a4c463b0fae02567fafe91d7d73672c86e3edb15c6c, timestamp=2026-12-13 00:46:07 +0000 UTC
+2026-12-13 00:46:10.574 [DBG] BTWL: Checking candidate block: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, timestamp=2011-02-02 23:16:42 +0000 UTC
+2026-12-13 00:46:10.574 [DBG] BTWL: Found birthday block: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, timestamp=2011-02-02 23:16:42 +0000 UTC
+2026-12-13 00:46:10.673 [INF] BTWL: Wallet is in syncing mode: from height 1 to 438 (gap=438)
+2026-12-13 00:46:10.673 [DBG] BTWL: Performing header-only scan for 438 blocks
+2026-12-13 00:46:10.790 [INF] BTWL: Wallet is synced to chain tip: height=438
+2026-12-13 00:46:11.278 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:11.279 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:12.371 [INF] CHRE: AetherWallet opened
+2026-12-13 00:46:12.423 [INF] HSWC: Cleaning circuits from disk for closed channels
+2026-12-13 00:46:12.423 [DBG] HSWC: Found 0 closed channels
+2026-12-13 00:46:12.423 [INF] HSWC: Finished cleaning: no closed channels found, no actions taken.
+2026-12-13 00:46:12.423 [INF] HSWC: Restoring in-memory circuit state from disk
+2026-12-13 00:46:12.452 [INF] HSWC: Payment circuits loaded: num_pending=0, num_open=0
+2026-12-13 00:46:12.539 [DBG] CRTR: Instantiating mission control with config: maximum history: 1000, minimum failure relax interval: 1m0s, estimator type: apriori, penalty halflife time: 1h0m0s, apriori hop probability: 0.6, apriori weight: 0.5, previous success probability: 0.95, capacity fraction: 0.9999
+2026-12-13 00:46:12.588 [INF] CRTR: Loaded 0 mission control entries
+2026-12-13 00:46:12.588 [DBG] CRTR: [default]: Mission control state reconstruction started
+2026-12-13 00:46:12.588 [DBG] CRTR: [default]: Mission control state reconstruction finished: n=0, time=5.208µs
+2026-12-13 00:46:12.588 [DBG] SRVR: Instantiating payment session source with config: AttemptCost=100 + 0.1%, MinRouteProbability=0.01
+2026-12-13 00:46:12.616 [INF] ACSM: Access Manager initialized
+2026-12-13 00:46:12.616 [INF] SWPR: Migrating UTXO nursery finalized TXIDs
+2026-12-13 00:46:12.671 [DBG] SRVR: Using the dev config for the fundingMgr: &{0s 2016 true}, reservationTimeout=10m0s, zombieSweeperInterval=1m0s
+2026-12-13 00:46:12.671 [INF] ANT: Channel backup proxy channel notifier starting
+2026-12-13 00:46:12.671 [INF] CHIO: Registered queue=1 with 4 blockbeat consumers
+2026-12-13 00:46:12.671 [DBG] CHIO: Consumer [ChainArbitrator] registered in queue 1
+2026-12-13 00:46:12.671 [DBG] CHIO: Consumer [WalletBlockSync] registered in queue 1
+2026-12-13 00:46:12.671 [DBG] CHIO: Consumer [UtxoSweeper] registered in queue 1
+2026-12-13 00:46:12.671 [DBG] CHIO: Consumer [TxPublisher] registered in queue 1
+2026-12-13 00:46:12.671 [INF] ATPL: Instantiating autopilot with active=false, max_channels=5, allocation=0.600000, min_chan_size=20000, max_chan_size=16777215, private=false, min_confs=1, conf_target=3
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: SignRPC
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: WalletKitRPC
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: AutopilotRPC
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: ChainRPC
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: InvoicesRPC
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: PeersRPC
+2026-12-13 00:46:12.671 [DBG] ANT: Populating dependencies for sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:12.672 [DBG] ANT: Populating dependencies for sub RPC server: RouterRPC
+2026-12-13 00:46:12.672 [DBG] ANT: Populating dependencies for sub RPC server: SwitchRPC
+2026-12-13 00:46:12.672 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerRPC
+2026-12-13 00:46:12.672 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:12.672 [DBG] ANT: Populating dependencies for sub RPC server: DevRPC
+2026-12-13 00:46:12.672 [INF] RRPC: Making macaroons for Router RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/router.macaroon
+2026-12-13 00:46:12.687 [INF] SRPC: Making macaroons for Switch RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/switch.macaroon
+2026-12-13 00:46:12.708 [INF] IRPC: Baking macaroons for invoices RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/invoices.macaroon
+2026-12-13 00:46:12.720 [INF] SGNR: Making macaroons for Signer RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/signer.macaroon
+2026-12-13 00:46:12.744 [INF] WLKT: Baking macaroons for WalletKit RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/walletkit.macaroon
+2026-12-13 00:46:12.784 [INF] NTFR: Baking macaroons for ChainNotifier RPC Server at: /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/chainnotifier.macaroon
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: PeersRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: RouterRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: SwitchRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: VersionRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: WatchtowerRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: AutopilotRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: DevRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: InvoicesRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: SignRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: WalletKitRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: ChainRPC
+2026-12-13 00:46:12.798 [DBG] RPCS: Starting sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:12.798 [INF] ANT: We're not running within systemd or the service type is not 'notify'
+2026-12-13 00:46:12.799 [INF] ANT: Waiting for chain backend to finish sync start_height=438
+2026-12-13 00:46:12.799 [INF] ANT: Chain backend is fully synced! end_height=438
+2026-12-13 00:46:12.809 [WRN] HLCK: check: disk space configured with 0 attempts, skipping it
+2026-12-13 00:46:12.809 [WRN] HLCK: check: tls configured with 0 attempts, skipping it
+2026-12-13 00:46:12.810 [DBG] RPWL: Using a No Op remote signer client due to the current watchonly config
+2026-12-13 00:46:12.810 [DBG] HLCK: Monitoring: chain backend
+2026-12-13 00:46:12.810 [INF] LNWL: SigPool starting
+2026-12-13 00:46:12.810 [INF] NTFN: btcd notifier starting...
+2026-12-13 00:46:12.817 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:12.818 [DBG] NTFN: btcd notifier started
+2026-12-13 00:46:12.818 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.819 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.819 [INF] CHNF: ChannelNotifier starting
+2026-12-13 00:46:12.819 [INF] BTCN: Broadcaster now active
+2026-12-13 00:46:12.819 [INF] PRNF: PeerNotifier starting
+2026-12-13 00:46:12.819 [INF] HSWC: HtlcNotifier starting
+2026-12-13 00:46:12.819 [INF] REPM: Reputation manager starting (log-only): resolution_period=1m30s revenue_window=336h0m0s reputation_multiplier=12 revenue_window_count=6
+2026-12-13 00:46:12.819 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.819 [INF] SRVR: Received initial block 0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011 at height 438
+2026-12-13 00:46:12.819 [INF] NTFN: Cancelling epoch notification, epoch_id=3
+2026-12-13 00:46:12.819 [INF] SWPR: TxPublisher starting...
+2026-12-13 00:46:12.819 [DBG] SWPR: TxPublisher started
+2026-12-13 00:46:12.819 [INF] SWPR: Sweeper starting
+2026-12-13 00:46:12.820 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:12.820 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:12.820 [INF] UTXN: UTXO nursery starting
+2026-12-13 00:46:12.820 [INF] BRAR: Breach arbiter starting
+2026-12-13 00:46:12.820 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.820 [DBG] BRAR: Found 0 closing channels, 0 retribution records
+2026-12-13 00:46:12.820 [INF] FNDG: Funding manager starting
+2026-12-13 00:46:12.820 [INF] HSWC: HTLC Switch starting
+2026-12-13 00:46:12.820 [INF] BRAR: Starting contract observer, watching for breaches.
+2026-12-13 00:46:12.821 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.821 [DBG] HSWC: Reforwarding 0 persisted responses
+2026-12-13 00:46:12.821 [INF] HSWC: InterceptableSwitch starting...
+2026-12-13 00:46:12.821 [DBG] HSWC: InterceptableSwitch started
+2026-12-13 00:46:12.821 [INF] INVC: HtlcModificationInterceptor starting...
+2026-12-13 00:46:12.821 [DBG] INVC: HtlcModificationInterceptor started
+2026-12-13 00:46:12.821 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.821 [INF] CNCT: ChainArbitrator starting at height 438 with 0 chain watchers, 0 channel arbitrators, and budget config=[tolocal=0 BTC tolocalratio=0.5 anchorcpfp=0 BTC anchorcpfpratio=0.5 deadlinehtlc=0 BTC deadlinehtlcratio=0.5 nodeadlinehtlc=0 BTC nodeadlinehtlcratio=0.5]
+2026-12-13 00:46:12.821 [DBG] GRDB: ChannelGraph starting
+2026-12-13 00:46:12.821 [DBG] GRDB: ChannelGraph started
+2026-12-13 00:46:12.821 [INF] GRPH: Builder starting
+2026-12-13 00:46:12.821 [INF] GRDB: Populating in-memory channel graph, this might take a while...
+2026-12-13 00:46:12.821 [DBG] HSWC: InterceptableSwitch running: height=438, requireInterceptor=false
+2026-12-13 00:46:12.821 [INF] GRDB: Finished populating in-memory channel graph (took 50.866µs, num_node_features=1, num_nodes=0, num_channels=0)
+2026-12-13 00:46:12.888 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:12.888 [INF] CRTR: FilteredChainView starting
+2026-12-13 00:46:12.896 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:12.896 [INF] GRPH: Filtering chain using 0 channels active
+2026-12-13 00:46:12.897 [INF] GRPH: Prune tip for Channel Graph: height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011
+2026-12-13 00:46:12.910 [DBG] GRPH: Builder started
+2026-12-13 00:46:12.910 [INF] CRTR: Channel Router starting
+2026-12-13 00:46:12.910 [DBG] CRTR: Scanning for inflight payments
+2026-12-13 00:46:12.910 [DBG] PYDB: Completed scanning for inflight payments: total_processed=0, found_inflight=0, elapsed=0s
+2026-12-13 00:46:12.910 [DBG] CRTR: Scanning finished, found 0 inflight payments
+2026-12-13 00:46:12.910 [INF] CRTR: Dispatcher attempt store cleanup disabled. Attempt information must be cleaned remotely.
+2026-12-13 00:46:12.910 [INF] DISC: Authenticated Gossiper starting
+2026-12-13 00:46:12.910 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.910 [INF] INVC: InvoiceRegistry starting...
+2026-12-13 00:46:12.910 [DBG] INVC: Adding 0 pending invoices to the expiry watcher
+2026-12-13 00:46:12.910 [DBG] INVC: InvoiceRegistry started
+2026-12-13 00:46:12.910 [INF] HSWC: Onion processor starting
+2026-12-13 00:46:12.910 [DBG] DISC: New block: height=438, hash=0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011
+2026-12-13 00:46:12.910 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.934 [INF] NANN: Channel Status Manager starting
+2026-12-13 00:46:12.934 [INF] CHFT: ChannelEventStore starting...
+2026-12-13 00:46:12.934 [INF] CHFT: Adding 0 channels to event store
+2026-12-13 00:46:12.935 [DBG] CHFT: ChannelEventStore started
+2026-12-13 00:46:12.935 [INF] CHBU: chanbackup.SubSwapper starting
+2026-12-13 00:46:12.971 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.972 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:12.985 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:12.985 [DBG] CHBU: No old channel backup file to archive
+2026-12-13 00:46:12.985 [INF] SRVR: connMgr starting...
+2026-12-13 00:46:12.985 [DBG] CHBU: SubSwapper's backupUpdater is active!
+2026-12-13 00:46:12.985 [DBG] SRVR: connMgr started
+2026-12-13 00:46:12.986 [INF] CMGR: Server listening on 127.0.0.1:27455
+2026-12-13 00:46:12.986 [DBG] GRDB: New graph topology client subscription, client 1
+2026-12-13 00:46:12.986 [DBG] SRVR: Establishing 0 persistent connections on start
+2026-12-13 00:46:12.986 [INF] SRVR: Auto peer bootstrapping is disabled
+2026-12-13 00:46:12.986 [INF] CHIO: BlockbeatDispatcher is starting with 1 consumer queues
+2026-12-13 00:46:12.986 [DBG] CHIO: BlockbeatDispatcher started
+2026-12-13 00:46:12.986 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:12.986 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:12.986 [DBG] CHIO: Received new block 0cbc5814f6b0ddbf94c02a3cbbaca15b80e12a028a8bedbb74b91da97120d011 at height 438, notifying consumers...
+2026-12-13 00:46:12.986 [DBG] CHIO: Height[   438]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:12.986 [DBG] CHIO: Height[   438]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:12.986 [DBG] CHIO: Height[   438]: Consumer[ChainArbitrator] processed block in 38.648µs
+2026-12-13 00:46:12.986 [DBG] CHIO: Height[   438]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:12.986 [DBG] CHIO: Height[   438]: Consumer[WalletBlockSync] processed block in 94.302µs
+2026-12-13 00:46:12.986 [DBG] CHIO: Height[   438]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:12.986 [DBG] SWPR: Received new block: height=438, attempt sweeping 0 inputs:
+2026-12-13 00:46:12.986 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:12.987 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:12.987 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:12.987 [DBG] CHIO: Height[   438]: Consumer[UtxoSweeper] processed block in 1.382757ms
+2026-12-13 00:46:12.987 [DBG] CHIO: Height[   438]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:12.988 [DBG] SWPR: TxPublisher received new block: 438
+2026-12-13 00:46:12.988 [DBG] CHIO: Height[   438]: Consumer[TxPublisher] processed block in 35.573µs
+2026-12-13 00:46:12.988 [DBG] CHIO: Height[   438]: Notified queue=1
+2026-12-13 00:46:12.988 [DBG] CHIO: Height[   438]: Notified all consumers on new block in 1.713144ms
+2026-12-13 00:46:12.989 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:12.992 [DBG] CHIO: Responded current height: 438
+2026-12-13 00:46:12.993 [DBG] RPCS: [/lnrpc.AETHER/SubscribeChannelGraph] requested
+2026-12-13 00:46:12.994 [DBG] GRDB: New graph topology client subscription, client 2
+2026-12-13 00:46:13.195 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:13.196 [DBG] CHIO: Responded current height: 438
+2026-12-13 00:46:20.610 [INF] GRPH: Pruning channel graph using block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 (height=439)
+2026-12-13 00:46:20.614 [DBG] NTFN: Filtering 6 txns for 0 spend requests at height 439
+2026-12-13 00:46:20.614 [INF] NTFN: New block: height=439, sha=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63
+2026-12-13 00:46:20.614 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:20.614 [DBG] CHIO: Received new block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 at height 439, notifying consumers...
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Consumer[ChainArbitrator] processed block in 10.997µs
+2026-12-13 00:46:20.614 [DBG] CHIO: Height[   439]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:20.614 [DBG] UTXN: Attempting to graduate height=439: num_kids=0, num_babies=0
+2026-12-13 00:46:20.614 [DBG] DISC: New block: height=439, hash=010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63
+2026-12-13 00:46:20.671 [DBG] CHIO: Height[   439]: Consumer[WalletBlockSync] processed block in 57.064934ms
+2026-12-13 00:46:20.671 [DBG] CHIO: Height[   439]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:20.671 [DBG] SWPR: Received new block: height=439, attempt sweeping 0 inputs:
+2026-12-13 00:46:20.671 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:20.673 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:20.673 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:20.673 [DBG] CHIO: Height[   439]: Consumer[UtxoSweeper] processed block in 1.583298ms
+2026-12-13 00:46:20.673 [DBG] CHIO: Height[   439]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:20.673 [DBG] SWPR: TxPublisher received new block: 439
+2026-12-13 00:46:20.673 [DBG] CHIO: Height[   439]: Consumer[TxPublisher] processed block in 49.123µs
+2026-12-13 00:46:20.673 [DBG] CHIO: Height[   439]: Notified queue=1
+2026-12-13 00:46:20.673 [DBG] CHIO: Height[   439]: Notified all consumers on new block in 59.060411ms
+2026-12-13 00:46:20.685 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:20.685 [INF] GRPH: Block 010446b839f2c9e906d6181c078a820a9097337d5e2a621f057f2b7597a21a63 (height=439) closed 0 channels
+2026-12-13 00:46:21.017 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:21.019 [DBG] CHIO: Responded current height: 439
+2026-12-13 00:46:21.685 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:21.688 [DBG] CHIO: Responded current height: 439
+2026-12-13 00:46:21.693 [DBG] ACSM: Peer not found in counts, checking restricted slots peer=03415e9e7e6e
+2026-12-13 00:46:21.693 [DBG] ACSM: Restricted slot available, accepting  peer=03415e9e7e6e num_restricted=0 max_restricted=100
+2026-12-13 00:46:21.693 [INF] SRVR: New inbound connection from 127.0.0.1:44498
+2026-12-13 00:46:21.693 [DBG] ACSM: Assigning permissions peer=03415e9e7e6e
+2026-12-13 00:46:21.693 [DBG] ACSM: Peer has no channels, assigning restricted access peer=03415e9e7e6e
+2026-12-13 00:46:21.693 [INF] SRVR: Finalizing connection to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498, inbound=true
+2026-12-13 00:46:21.693 [DBG] ACSM: Adding peer access peer=03415e9e7e6e access=restricted
+2026-12-13 00:46:21.693 [DBG] ACSM: Incremented restricted slots peer=03415e9e7e6e old_restricted=0 new_restricted=1
+2026-12-13 00:46:21.693 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending Init to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.694 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received Init from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.694 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Loaded 0 active channels from database
+2026-12-13 00:46:21.694 [INF] MSGX: Starting Router
+2026-12-13 00:46:21.694 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Remote peer supports onion messages, spawning onion message actor
+2026-12-13 00:46:21.694 [DBG] OMSG: Spawned onion peer actor for peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:21.695 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498 is online
+2026-12-13 00:46:21.695 [DBG] PRNF: PeerNotifier notifying peer: 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 online
+2026-12-13 00:46:21.695 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Negotiated chan series queries
+2026-12-13 00:46:21.695 [INF] DISC: Creating new GossipSyncer for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:21.695 [DBG] DISC: Created new GossipSyncer[state=chansSynced type=PassiveSync] for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:21.695 [DBG] DISC: Starting GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6)
+2026-12-13 00:46:21.697 [DBG] DISC: Attempting initial historical sync with GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6)
+2026-12-13 00:46:21.697 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:21.697 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=syncingChans, type=PassiveSync
+2026-12-13 00:46:21.697 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): requesting new chans from height=0 and 439 blocks after
+2026-12-13 00:46:21.701 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=waitingQueryRangeReply, type=PassiveSync
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=438) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=438) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.QueryChannelRange
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): filtering chan range: start_height=0, num_blocks=439
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): sending final chan range chunk, size=0
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ReplyChannelRange(start_height=0, end_height=438, num_chans=0, encoding=0) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ReplyChannelRange(start_height=0, end_height=438, num_chans=0, encoding=0) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.701 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.ReplyChannelRange
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): buffering chan range reply of size=0
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): filtering through 0 chans
+2026-12-13 00:46:21.701 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): remote peer has no new chans
+2026-12-13 00:46:21.701 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:21.702 [DBG] DISC: Initial historical sync completed
+2026-12-13 00:46:21.702 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:21 +0000 UTC, stamp_range=4294967295) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.702 [DBG] DISC: Attempting to transition 1 passive GossipSyncers to active
+2026-12-13 00:46:21.702 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.GossipTimestampRange
+2026-12-13 00:46:21.702 [DBG] DISC: Transitioning passive GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6) to active
+2026-12-13 00:46:21.702 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): transitioning from PassiveSync to ActiveSync
+2026-12-13 00:46:21.702 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): applying gossipFilter(start=2026-12-13 00:41:21.702422545 +0000 UTC m=-287.895812735, end=2163-01-19 07:09:36.702422545 +0000 UTC)
+2026-12-13 00:46:21.702 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=chansSynced, type=ActiveSync
+2026-12-13 00:46:21.702 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:21 +0000 UTC, stamp_range=4294967295) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:21.702 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): applying new remote update horizon: start=2026-12-13 00:41:21 +0000 UTC, end=2163-01-19 07:09:36 +0000 UTC, has_updates=false
+2026-12-13 00:46:22.097 [DBG] RPCS: [/lnrpc.AETHER/ListPeers] requested
+2026-12-13 00:46:22.097 [DBG] RPCS: [listpeers] yielded [03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498] peers
+2026-12-13 00:46:22.502 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:22.504 [DBG] CHIO: Responded current height: 439
+2026-12-13 00:46:22.934 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received MsgOpenChannel(temp_chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, chain=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, csv=4, amt=0.12582909 BTC, push_amt=4194303000 mSAT, reserve=0.00125829 BTC, flags=0) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:22.935 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:22.935 [WRN] LNWL: Web API does not have a fee rate for target=3, using the fee rate for target=1 instead
+2026-12-13 00:46:22.935 [DBG] LNWL: Web API returning 12500 sat/kw for conf target of 3
+2026-12-13 00:46:22.971 [INF] FNDG: Recv'd fundingRequest(amt=0.12582909 BTC, push=4194303000 mSAT, delay=4, pendingId=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d) from peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6)
+2026-12-13 00:46:22.971 [INF] CHFD: Performing funding tx coin selection using 0 sat/kw as fee rate
+2026-12-13 00:46:22.971 [DBG] BTWL: ListUnspent using query: {default 1 2147483647}
+2026-12-13 00:46:22.972 [DBG] LNWL: Registered funding intent for PendingChanID: 98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d
+2026-12-13 00:46:23.372 [DBG] LNWL: Successfully handled funding reservation with pendingChanID: 98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, reservationID: 1
+2026-12-13 00:46:23.372 [DBG] FNDG: Initialized channel reservation: zeroConf=false, psbt=false, cannedShim=false
+2026-12-13 00:46:23.372 [INF] FNDG: Requiring 1 confirmations for pendingChan(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d): amt=0.12582909 BTC, push_amt=4194303000 mSAT, committype=tweakless, upfrontShutdown=
+2026-12-13 00:46:23.372 [INF] FNDG: Sending fundingResp for pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d)
+2026-12-13 00:46:23.372 [DBG] FNDG: Remote party accepted channel state space bounds: (chanstate.ChannelStateBounds) {
+ ChanReserve: (btcutil.Amount) 0.00125829 BTC,
+ MaxPendingAmount: (lnwire.MilliSatoshi) 12457080000 mSAT,
+ MinHTLC: (lnwire.MilliSatoshi) 1 mSAT,
+ MaxAcceptedHtlcs: (uint16) 483
+}
+
+2026-12-13 00:46:23.372 [DBG] FNDG: Remote party accepted commitment rendering params: (chanstate.CommitmentParams) {
+ DustLimit: (btcutil.Amount) 0.00000354 BTC,
+ CsvDelay: (uint16) 4
+}
+
+2026-12-13 00:46:23.372 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending MsgAcceptChannel(temp_chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, reserve=0.00125829 BTC, csv=4, num_confs=1) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:23.382 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received MsgFundingCreated(temp_chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d, chan_point=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:23.382 [INF] FNDG: completing pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d) with ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.385 [DBG] LNWL: Local commit tx for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): (*wire.MsgTx)(0x127bbbc9e380)({
+ Version: (int32) 2,
+ TxIn: ([]*wire.TxIn) (len=1 cap=15) {
+  (*wire.TxIn)(0x127bbba2f920)({
+   PreviousOutPoint: (wire.OutPoint) b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0,
+   SignatureScript: ([]uint8) <nil>,
+   Witness: (wire.TxWitness) <nil>,
+   Sequence: (uint32) 2161815707
+  })
+ },
+ TxOut: ([]*wire.TxOut) (len=2 cap=15) {
+  (*wire.TxOut)(0x127bbbc92820)({
+   Value: (int64) 4194303,
+   PkScript: ([]uint8) (len=34 cap=48) {
+    00000000  00 20 78 21 4f 8e 2a 74  bf a1 45 82 6a bf c9 70  |. x!O.*t..E.j..p|
+    00000010  98 23 9b ef d9 62 5f f4  fd 8a 2e 21 d1 e3 d7 04  |.#...b_....!....|
+    00000020  8c da                                             |..|
+   }
+  }),
+  (*wire.TxOut)(0x127bbbc92840)({
+   Value: (int64) 8379556,
+   PkScript: ([]uint8) (len=22 cap=24) {
+    00000000  00 14 75 fe c0 8c e3 72  71 57 42 1e d8 96 e5 dc  |..u....rqWB.....|
+    00000010  6e af bc 8e 0a fa                                 |n.....|
+   }
+  })
+ },
+ LockTime: (uint32) 537178886
+})
+
+2026-12-13 00:46:23.385 [DBG] LNWL: Remote commit tx for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): (*wire.MsgTx)(0x127bbbc9e4c0)({
+ Version: (int32) 2,
+ TxIn: ([]*wire.TxIn) (len=1 cap=15) {
+  (*wire.TxIn)(0x127bbba2fb60)({
+   PreviousOutPoint: (wire.OutPoint) b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0,
+   SignatureScript: ([]uint8) <nil>,
+   Witness: (wire.TxWitness) <nil>,
+   Sequence: (uint32) 2161815707
+  })
+ },
+ TxOut: ([]*wire.TxOut) (len=2 cap=15) {
+  (*wire.TxOut)(0x127bbbc92a20)({
+   Value: (int64) 4194303,
+   PkScript: ([]uint8) (len=22 cap=24) {
+    00000000  00 14 d7 1f 29 e5 3b d1  fd b7 12 e4 59 57 63 96  |....).;.....YWc.|
+    00000010  30 3e de 63 cc af                                 |0>.c..|
+   }
+  }),
+  (*wire.TxOut)(0x127bbbc92a00)({
+   Value: (int64) 8379556,
+   PkScript: ([]uint8) (len=34 cap=48) {
+    00000000  00 20 a1 65 cb f6 90 e0  a2 5b b9 3f cc b2 ee c8  |. .e.....[.?....|
+    00000010  f5 fb 66 39 ce 91 ca a2  40 d6 9a 0b c6 99 65 08  |..f9....@.....e.|
+    00000020  6e b2                                             |n.|
+   }
+  })
+ },
+ LockTime: (uint32) 537178886
+})
+
+2026-12-13 00:46:23.416 [DBG] FNDG: Creating chan barrier for ChanID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:23.416 [INF] FNDG: sending FundingSigned for pending_id(98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d) over ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.416 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending MsgFundingSigned(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:23.471 [INF] CNCT: Creating new chainWatcher and ChannelArbitrator for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.471 [DBG] NTFN: New spend subscription: spend_id=1, outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f, height_hint=439
+2026-12-13 00:46:23.471 [DBG] NTFN: Dispatching historical spend rescan for outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f, start=439, end=439
+2026-12-13 00:46:23.474 [DBG] CNCT: New ChainEventSubscription(id=0) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.474 [DBG] CNCT: Starting chain watcher for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.474 [DBG] ACSM: Processing new pending open channel peer=03415e9e7e6e
+2026-12-13 00:46:23.474 [INF] ACSM: Peer transitioned restricted -> temporary (pending open) peer=03415e9e7e6e old_restricted=1 new_restricted=0
+2026-12-13 00:46:23.474 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:23.474 [INF] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting state=StateDefault, trigger=chainTrigger, triggerHeight=439
+2026-12-13 00:46:23.474 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): attempting state step with trigger=chainTrigger from state=StateDefault at height=439
+2026-12-13 00:46:23.474 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): examining active HTLCs in block 439, confCommitSet: nil
+2026-12-13 00:46:23.474 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): checking commit chain actions at height=439, in_htlc_count=0, out_htlc_count=0
+2026-12-13 00:46:23.474 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): no actions for chain trigger, terminating
+2026-12-13 00:46:23.474 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): terminating at state=StateDefault
+2026-12-13 00:46:23.474 [INF] CNCT: Close observer for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) active
+2026-12-13 00:46:23.474 [DBG] CHBU: Adding channel b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0 to backup state
+2026-12-13 00:46:23.474 [DBG] CHBU: Crafting CloseTxInputs for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:23.474 [INF] CHBU: Updating on-disk multi SCB backup: num_old_chans=0, num_new_chans=1
+2026-12-13 00:46:23.474 [INF] NTFN: New confirmation subscription: conf_id=1, txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a, num_confs=1 height_hint=439
+2026-12-13 00:46:23.475 [DBG] NTFN: Dispatching historical confirmation rescan for txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a
+2026-12-13 00:46:23.475 [INF] FNDG: Waiting for funding tx (b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a) to reach 1 confirmations
+2026-12-13 00:46:23.475 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:23.475 [DBG] NTFN: Confirmation details for txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a not found during historical dispatch, waiting to dispatch at tip
+2026-12-13 00:46:23.492 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:23.492 [INF] CHBU: Archiving old channel backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/chan-backup-archives
+2026-12-13 00:46:24.000 [INF] GRPH: Pruning channel graph using block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 (height=440)
+2026-12-13 00:46:24.001 [DBG] NTFN: Filtering 2 txns for 1 spend requests at height 440
+2026-12-13 00:46:24.001 [DBG] NTFN: Found initial confirmation of txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.071 [DBG] GRDB: Pruned graph, cache now has num_node_features=1, num_nodes=0, num_channels=0
+2026-12-13 00:46:24.071 [INF] GRPH: Block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 (height=440) closed 0 channels
+2026-12-13 00:46:24.127 [INF] NTFN: New block: height=440, sha=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.127 [DBG] NTFN: Dispatching 1 confirmation notification for conf_id=1, txid=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a
+2026-12-13 00:46:24.127 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:24.127 [DBG] CHIO: Received new block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 at height 440, notifying consumers...
+2026-12-13 00:46:24.127 [DBG] FNDG: funding tx b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a received confirmation in block 440, 0 confirmations left
+2026-12-13 00:46:24.127 [DBG] CHIO: Height[   440]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:24.127 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:24.127 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] to process it
+2026-12-13 00:46:24.127 [DBG] UTXN: Attempting to graduate height=440: num_kids=0, num_babies=0
+2026-12-13 00:46:24.127 [DBG] CNCT: ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) received blockbeat 440
+2026-12-13 00:46:24.127 [DBG] CHIO: Height[   440]: Consumer[ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] processed block in 72.71µs
+2026-12-13 00:46:24.127 [DBG] CHIO: Height[   440]: Waiting for consumer[ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] to process it
+2026-12-13 00:46:24.127 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): received new block: height=440, processing...
+2026-12-13 00:46:24.127 [INF] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) no close event
+2026-12-13 00:46:24.127 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): attempting state step with trigger=chainTrigger from state=StateDefault at height=440
+2026-12-13 00:46:24.127 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): examining active HTLCs in block 440, confCommitSet: nil
+2026-12-13 00:46:24.128 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): checking commit chain actions at height=440, in_htlc_count=0, out_htlc_count=0
+2026-12-13 00:46:24.128 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): no actions for chain trigger, terminating
+2026-12-13 00:46:24.128 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): terminating at state=StateDefault
+2026-12-13 00:46:24.128 [DBG] CHIO: Height[   440]: Consumer[ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] processed block in 168.824µs
+2026-12-13 00:46:24.128 [DBG] CHIO: Height[   440]: Consumer[ChainArbitrator] processed block in 401.453µs
+2026-12-13 00:46:24.128 [DBG] CHIO: Height[   440]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:24.128 [DBG] CHIO: Height[   440]: Consumer[WalletBlockSync] processed block in 114.032µs
+2026-12-13 00:46:24.128 [DBG] CHIO: Height[   440]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:24.128 [DBG] SWPR: Received new block: height=440, attempt sweeping 0 inputs:
+2026-12-13 00:46:24.128 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:24.132 [DBG] DISC: New block: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:24.133 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:24.133 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:24.133 [DBG] CHIO: Height[   440]: Consumer[UtxoSweeper] processed block in 5.495304ms
+2026-12-13 00:46:24.133 [DBG] CHIO: Height[   440]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:24.133 [DBG] SWPR: TxPublisher received new block: 440
+2026-12-13 00:46:24.133 [DBG] CHIO: Height[   440]: Consumer[TxPublisher] processed block in 29.795µs
+2026-12-13 00:46:24.133 [DBG] CHIO: Height[   440]: Notified queue=1
+2026-12-13 00:46:24.133 [DBG] CHIO: Height[   440]: Notified all consumers on new block in 6.509237ms
+2026-12-13 00:46:24.213 [DBG] FNDG: funding tx b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) confirmed in block 440
+2026-12-13 00:46:24.213 [INF] FNDG: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) is now active: ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:24.213 [DBG] FNDG: ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) is now fully confirmed! (shortChanID=440:1:0)
+2026-12-13 00:46:24.216 [INF] NTFN: Cancelling epoch notification, epoch_id=11
+2026-12-13 00:46:24.216 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:24.216 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:24.373 [DBG] ACSM: Processing new open channel peer=03415e9e7e6e
+2026-12-13 00:46:24.373 [INF] ACSM: Peer transitioned temporary -> protected (channel opened) peer=03415e9e7e6e
+2026-12-13 00:46:24.376 [DBG] CHBU: Adding channel b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0 to backup state
+2026-12-13 00:46:24.376 [DBG] CHBU: Crafting CloseTxInputs for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:24.376 [INF] CHBU: Updating on-disk multi SCB backup: num_old_chans=1, num_new_chans=1
+2026-12-13 00:46:24.377 [WRN] CHBU: Replacing disk backup for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) w/ newer version
+2026-12-13 00:46:24.377 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:24.380 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:24.380 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:24.381 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state markedOpen
+2026-12-13 00:46:24.381 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.381 [INF] FNDG: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6) is online, sending ChannelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:24.381 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=0285016b9df8be2e3e66ebe26041c6650944b61cc0d442be48836a5623f56d0166) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:24.390 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:24.390 [INF] CHBU: Archiving old channel backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/chan-backup-archives
+2026-12-13 00:46:24.398 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:24.402 [DBG] CHIO: Responded current height: 440
+2026-12-13 00:46:24.487 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0: successfully sent ChannelReady
+2026-12-13 00:46:24.487 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.487 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.497 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.498 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.509 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.509 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.521 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.521 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.531 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.531 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.542 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.542 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.571 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.571 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.575 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=03df14036c56e80b42d8383f03c1bab37b8bbe2c19dc2beaa7e99be538ba6c6992) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:24.575 [DBG] FNDG: Received ChannelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) from peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:24.575 [WRN] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7): sleeping 0s before processing channel_ready
+2026-12-13 00:46:24.575 [WRN] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7): slept 0s before processing channel_ready
+2026-12-13 00:46:24.582 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.582 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.592 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.592 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.603 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.603 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.614 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.614 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.621 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:24.621 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:24.621 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): New channel active ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) with peer
+2026-12-13 00:46:24.621 [DBG] CNCT: New ChainEventSubscription(id=1) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:24.625 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.625 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.629 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting
+2026-12-13 00:46:24.629 [INF] HSWC: Trimming open circuits for chan_id=440:1:0, start_htlc_id=0
+2026-12-13 00:46:24.629 [INF] HSWC: Adding live link chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, short_chan_id=440:1:0
+2026-12-13 00:46:24.629 [INF] CNCT: Attempting to update ContractSignals for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:24.632 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): HTLC manager started, bandwidth=4068474000 mSAT
+2026-12-13 00:46:24.632 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): loaded 0 fwd pks
+2026-12-13 00:46:24.671 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state channelReadySent
+2026-12-13 00:46:24.671 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.672 [DBG] DISC: Processing ChannelAnnouncement1: peer=<nil>, short_chan_id=483785116286976
+2026-12-13 00:46:24.673 [DBG] DISC: Adding edge for short_chan_id: 483785116286976
+2026-12-13 00:46:24.674 [DBG] GRPH: Received ChannelEdgeInfo for channel 483785116286976
+2026-12-13 00:46:24.716 [DBG] GRPH: New channel discovered! Link connects 303334313565396537653665346262366638336462383565306232613636353666316433323934323238336432333762383266343333316161653032613234616136 and 303336383037346231366534366466316661616139616333643761613062646435376461336663316338376432623864663432366131373535346434373930326263 with ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): chan_id=483785116286976, capacity=0.12582909 BTC
+2026-12-13 00:46:24.716 [DBG] DISC: Finish adding edge for short_chan_id: 483785116286976
+2026-12-13 00:46:24.716 [DBG] DISC: Processed ChannelAnnouncement1: peer=<nil>, short_chan_id=483785116286976
+2026-12-13 00:46:24.716 [DBG] DISC: Processing ChannelUpdate: peer=<nil>, short_chan_id=483785116286976, 
+2026-12-13 00:46:24.716 [DBG] DISC: Validating ChannelUpdate: channel=483785116286976, for node=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, has edge policy=false
+2026-12-13 00:46:24.717 [DBG] GRPH: Received ChannelEdgePolicy for channel 483785116286976
+2026-12-13 00:46:24.717 [DBG] GRPH: Found edge1Timestamp=0001-01-01 00:00:00 +0000 UTC, edge2Timestamp=0001-01-01 00:00:00 +0000 UTC
+2026-12-13 00:46:24.771 [DBG] DISC: The message ChannelUpdate has no AuthProof, sending the update to remote peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:24.816 [DBG] DISC: Processed ChannelUpdate: peer=<nil>, short_chan_id=483785116286976, timestamp=2026-12-13 00:46:24 +0000 UTC
+2026-12-13 00:46:24.816 [DBG] DISC: Requesting online notification for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:24.816 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.816 [DBG] DISC: Peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is now online, proceeding to send pending messages
+2026-12-13 00:46:24.816 [DBG] DISC: Requesting offline notification for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:24.816 [DBG] DISC: Successfully sent ChannelUpdate message for channel=440:1:0 with peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 upon reconnection
+2026-12-13 00:46:24.816 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000001, update_time=2026-12-13 00:46:24 +0000 UTC) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:24.843 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0: successfully added to graph
+2026-12-13 00:46:24.843 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0 has opening state addedToGraph
+2026-12-13 00:46:24.843 [DBG] FNDG: Will not announce private channel 483785116286976.
+2026-12-13 00:46:24.843 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is online
+2026-12-13 00:46:24.843 [DBG] FNDG: Sending our NodeAnnouncement1 for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:24.844 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending NodeAnnouncement1(node=0368074b16e46df1faaa9ac3d7aa0bdd57da3fc1c87d2b8df426a17554d47902bc, update_time=2026-12-13 00:46:24 +0000 UTC) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:24.908 [DBG] FNDG: Channel(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) with ShortChanID 440:1:0: successfully announced
+2026-12-13 00:46:24.908 [DBG] FNDG: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) with chan_id=98a9d7f84f01683c393f390fcb2fbbdc73d51e25fd240fbdff4ede76093fd89d not found in opening database, assuming already announced to the network
+2026-12-13 00:46:24.972 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000000, update_time=2026-12-13 00:46:24 +0000 UTC) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:24.972 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.ChannelUpdate1
+2026-12-13 00:46:24.973 [DBG] DISC: Processing ChannelUpdate: peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498, short_chan_id=483785116286976, 
+2026-12-13 00:46:24.973 [DBG] DISC: Validating ChannelUpdate: channel=483785116286976, for node=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6, has edge policy=false
+2026-12-13 00:46:24.973 [DBG] GRPH: Received ChannelEdgePolicy for channel 483785116286976
+2026-12-13 00:46:24.973 [DBG] GRPH: Found edge1Timestamp=0001-01-01 00:00:00 +0000 UTC, edge2Timestamp=2026-12-13 00:46:24 +0000 UTC
+2026-12-13 00:46:25.006 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received NodeAnnouncement1(node=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6, update_time=2026-12-13 00:46:25 +0000 UTC) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:25.006 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.NodeAnnouncement1
+2026-12-13 00:46:25.007 [DBG] DISC: Processing NodeAnnouncement1: peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498, timestamp=2026-12-13 00:46:25 +0000 UTC, node=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6, source=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:25.015 [DBG] DISC: Processed ChannelUpdate: peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498, short_chan_id=483785116286976, timestamp=2026-12-13 00:46:24 +0000 UTC
+2026-12-13 00:46:25.053 [DBG] DISC: Processed NodeAnnouncement1: peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498, timestamp=2026-12-13 00:46:25 +0000 UTC, node=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6, source=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:25.611 [DBG] RPCS: [/lnrpc.AETHER/GetChanInfo] requested
+2026-12-13 00:46:25.814 [DBG] RPCS: [/lnrpc.AETHER/DescribeGraph] requested
+2026-12-13 00:46:26.219 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:26.220 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:26.221 [DBG] RPCS: [/lnrpc.AETHER/AddInvoice] requested
+2026-12-13 00:46:26.222 [DBG] INVC: Invoice(pay_hash=b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43): added with terms amt=10000000 mSAT, expiry=24h0m0s, final_cltv_delta=80
+2026-12-13 00:46:26.271 [DBG] INVC: Added 1 invoices to the expiry watcher
+2026-12-13 00:46:26.272 [DBG] RPCS: [/lnrpc.AETHER/AddInvoice] requested
+2026-12-13 00:46:26.273 [DBG] INVC: Invoice(pay_hash=60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862): added with terms amt=10000000 mSAT, expiry=24h0m0s, final_cltv_delta=80
+2026-12-13 00:46:26.307 [DBG] INVC: Added 1 invoices to the expiry watcher
+2026-12-13 00:46:26.308 [DBG] RPCS: [/lnrpc.AETHER/AddInvoice] requested
+2026-12-13 00:46:26.309 [DBG] INVC: Invoice(pay_hash=350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb): added with terms amt=10000000 mSAT, expiry=24h0m0s, final_cltv_delta=80
+2026-12-13 00:46:26.334 [DBG] INVC: Added 1 invoices to the expiry watcher
+2026-12-13 00:46:26.335 [DBG] RPCS: [/lnrpc.AETHER/AddInvoice] requested
+2026-12-13 00:46:26.336 [DBG] INVC: Invoice(pay_hash=762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f): added with terms amt=10000000 mSAT, expiry=24h0m0s, final_cltv_delta=80
+2026-12-13 00:46:26.385 [DBG] INVC: Added 1 invoices to the expiry watcher
+2026-12-13 00:46:26.386 [DBG] RPCS: [/lnrpc.AETHER/AddInvoice] requested
+2026-12-13 00:46:26.387 [DBG] INVC: Invoice(pay_hash=7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538): added with terms amt=10000000 mSAT, expiry=24h0m0s, final_cltv_delta=80
+2026-12-13 00:46:26.416 [DBG] INVC: Added 1 invoices to the expiry watcher
+2026-12-13 00:46:26.417 [DBG] RPCS: [/lnrpc.AETHER/AddInvoice] requested
+2026-12-13 00:46:26.418 [DBG] INVC: Invoice(pay_hash=d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487): added with terms amt=10000000 mSAT, expiry=24h0m0s, final_cltv_delta=80
+2026-12-13 00:46:26.471 [DBG] INVC: Added 1 invoices to the expiry watcher
+2026-12-13 00:46:26.673 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:26.674 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:26.876 [DBG] RPCS: [/lnrpc.AETHER/StopDaemon] requested
+2026-12-13 00:46:26.876 [INF] ANT: Received shutdown request.
+2026-12-13 00:46:26.876 [INF] ANT: Shutting down...
+2026-12-13 00:46:26.876 [INF] ANT: Gracefully shutting down with exit code 0 (stop requested).
+2026-12-13 00:46:26.876 [INF] CHIO: BlockbeatDispatcher is stopping
+2026-12-13 00:46:26.876 [DBG] CHIO: Height[   440]: BlockbeatDispatcher quit signal received
+2026-12-13 00:46:26.876 [INF] NTFN: Cancelling epoch notification, epoch_id=10
+2026-12-13 00:46:26.876 [DBG] CHIO: BlockbeatDispatcher stopped
+2026-12-13 00:46:26.876 [INF] NANN: Channel Status Manager shutting down...
+2026-12-13 00:46:26.876 [DBG] NANN: Channel Status Manager shutdown complete
+2026-12-13 00:46:26.876 [INF] HSWC: HTLC Switch shutting down...
+2026-12-13 00:46:26.876 [INF] NTFN: Cancelling epoch notification, epoch_id=5
+2026-12-13 00:46:26.876 [INF] HSWC: Removing channel link with ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7)
+2026-12-13 00:46:26.876 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): stopping
+2026-12-13 00:46:26.876 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): exited
+2026-12-13 00:46:26.881 [DBG] HSWC: HTLC Switch shutdown complete
+2026-12-13 00:46:26.881 [INF] HSWC: Onion processor shutting down...
+2026-12-13 00:46:26.881 [DBG] HSWC: DecayedLog shutting down...
+2026-12-13 00:46:26.881 [INF] HSWC: Decaying hash log received shutdown request
+2026-12-13 00:46:26.881 [INF] NTFN: Cancelling epoch notification, epoch_id=9
+2026-12-13 00:46:26.881 [DBG] HSWC: DecayedLog shutdown complete
+2026-12-13 00:46:26.881 [DBG] HSWC: Onion processor shutdown complete
+2026-12-13 00:46:26.881 [INF] INVC: InvoiceRegistry shutting down...
+2026-12-13 00:46:26.881 [INF] INVC: InvoiceRegistry shutting down...
+2026-12-13 00:46:26.881 [INF] NTFN: Cancelling epoch notification, epoch_id=8
+2026-12-13 00:46:26.881 [DBG] INVC: InvoiceRegistry shutdown complete
+2026-12-13 00:46:26.881 [DBG] INVC: InvoiceRegistry shutdown complete
+2026-12-13 00:46:26.881 [INF] HSWC: InterceptableSwitch shutting down...
+2026-12-13 00:46:26.881 [INF] NTFN: Cancelling epoch notification, epoch_id=6
+2026-12-13 00:46:26.881 [DBG] HSWC: InterceptableSwitch shutdown complete
+2026-12-13 00:46:26.881 [INF] INVC: HtlcModificationInterceptor stopping...
+2026-12-13 00:46:26.881 [DBG] INVC: HtlcModificationInterceptor stopped
+2026-12-13 00:46:26.881 [INF] CRTR: Channel Router shutting down...
+2026-12-13 00:46:26.881 [DBG] CRTR: Channel Router shutdown complete
+2026-12-13 00:46:26.881 [INF] GRPH: Builder shutting down...
+2026-12-13 00:46:26.881 [DBG] CRTR: BtcdFilteredChainView stopping
+2026-12-13 00:46:26.882 [DBG] CRTR: BtcdFilteredChainView stopped
+2026-12-13 00:46:26.882 [DBG] GRPH: Builder shutdown complete
+2026-12-13 00:46:26.882 [DBG] GRDB: ChannelGraph shutting down...
+2026-12-13 00:46:26.882 [DBG] GRDB: ChannelGraph shutdown complete
+2026-12-13 00:46:26.882 [INF] CNCT: ChainArbitrator shutting down...
+2026-12-13 00:46:26.882 [DBG] NTFN: Canceling spend notification: spend_id=1, outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f
+2026-12-13 00:46:26.882 [DBG] CNCT: Stopping ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:26.882 [DBG] CNCT: ChainArbitrator shutdown complete
+2026-12-13 00:46:26.882 [INF] FNDG: Funding manager shutting down...
+2026-12-13 00:46:26.882 [DBG] FNDG: Funding manager shutdown complete
+2026-12-13 00:46:26.882 [INF] BRAR: Breach arbiter shutting down...
+2026-12-13 00:46:26.882 [DBG] BRAR: Breach arbiter shutdown complete
+2026-12-13 00:46:26.882 [INF] UTXN: UTXO nursery shutting down...
+2026-12-13 00:46:26.882 [INF] NTFN: Cancelling epoch notification, epoch_id=4
+2026-12-13 00:46:26.882 [DBG] UTXN: UTXO nursery shutdown complete
+2026-12-13 00:46:26.882 [INF] DISC: Authenticated gossiper shutting down...
+2026-12-13 00:46:26.882 [DBG] DISC: Authenticated Gossiper is stopping
+2026-12-13 00:46:26.882 [INF] NTFN: Cancelling epoch notification, epoch_id=7
+2026-12-13 00:46:26.882 [DBG] DISC: SyncManager is stopping
+2026-12-13 00:46:26.882 [DBG] DISC: Stopping GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6)
+2026-12-13 00:46:26.882 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6) stopped
+2026-12-13 00:46:26.882 [DBG] DISC: SyncManager stopped
+2026-12-13 00:46:26.882 [DBG] DISC: reliableSender is stopping
+2026-12-13 00:46:26.882 [DBG] DISC: reliableSender stopped
+2026-12-13 00:46:26.882 [DBG] DISC: Authenticated Gossiper stopped
+2026-12-13 00:46:26.882 [DBG] DISC: Authenticated gossiper shutdown complete
+2026-12-13 00:46:26.882 [INF] SWPR: Sweeper shutting down...
+2026-12-13 00:46:26.882 [DBG] SWPR: Sweeper shutdown complete
+2026-12-13 00:46:26.882 [INF] SWPR: TxPublisher stopping...
+2026-12-13 00:46:26.882 [DBG] SWPR: Fee bumper stopped, exit monitor
+2026-12-13 00:46:26.882 [DBG] SWPR: TxPublisher stopped
+2026-12-13 00:46:26.882 [INF] CHNF: ChannelNotifier shutting down...
+2026-12-13 00:46:26.882 [DBG] CHNF: ChannelNotifier shutdown complete
+2026-12-13 00:46:26.882 [INF] PRNF: PeerNotifier shutting down...
+2026-12-13 00:46:26.882 [DBG] PRNF: PeerNotifier shutdown complete
+2026-12-13 00:46:26.882 [INF] HSWC: HtlcNotifier shutting down...
+2026-12-13 00:46:26.882 [DBG] HSWC: HtlcNotifier shutdown complete
+2026-12-13 00:46:26.882 [INF] REPM: Reputation manager stopped
+2026-12-13 00:46:26.883 [DBG] CHBU: Crafting backup for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:26.883 [DBG] CHBU: Crafting CloseTxInputs for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:26.883 [DBG] CHBU: Manual update of channel b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0
+2026-12-13 00:46:26.883 [INF] CHBU: Updating on-disk multi SCB backup: num_old_chans=1, num_new_chans=1
+2026-12-13 00:46:26.883 [WRN] CHBU: Replacing disk backup for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) w/ newer version
+2026-12-13 00:46:26.883 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:26.893 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:26.893 [INF] CHBU: Archiving old channel backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/chan-backup-archives
+2026-12-13 00:46:26.905 [INF] CHBU: chanbackup.SubSwapper shutting down...
+2026-12-13 00:46:26.905 [DBG] CHBU: chanbackup.SubSwapper shutdown complete
+2026-12-13 00:46:26.905 [INF] NTFN: btcd notifier shutting down...
+2026-12-13 00:46:26.905 [INF] NTFN: Stopping mempool notifier
+2026-12-13 00:46:26.905 [DBG] NTFN: mempool notifier stopped
+2026-12-13 00:46:26.905 [DBG] NTFN: btcd notifier shutdown complete
+2026-12-13 00:46:26.905 [ERR] NTFN: dead epoch stream in BestBlockTracker
+2026-12-13 00:46:26.905 [INF] CHFT: ChannelEventStore shutting down...
+2026-12-13 00:46:26.905 [DBG] CHFT: recording flap count for: 1 peers
+2026-12-13 00:46:26.933 [DBG] CHFT: ChannelEventStore shutdown complete
+2026-12-13 00:46:26.933 [DBG] CRTR: Stopping mission control store ticker
+2026-12-13 00:46:26.933 [DBG] CRTR: Mission control store ticker stopped
+2026-12-13 00:46:26.933 [INF] SRVR: Disconnecting from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:26.933 [INF] HLCK: Health monitor shutting down...
+2026-12-13 00:46:26.933 [DBG] HLCK: Health check: chain backend monitor quit
+2026-12-13 00:46:26.933 [DBG] HLCK: Health monitor shutdown complete
+2026-12-13 00:46:26.933 [DBG] SRVR: Waiting for server to shutdown...
+2026-12-13 00:46:26.933 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): disconnecting 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498, reason: server: DisconnectPeer called
+2026-12-13 00:46:26.933 [DBG] OMSG: Stopping onion peer actor for peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:26.933 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): unable to read message from peer: read next header: read tcp 127.0.0.1:27455->127.0.0.1:44498: use of closed network connection
+2026-12-13 00:46:26.933 [INF] MSGX: Stopping Router
+2026-12-13 00:46:27.034 [DBG] SRVR: Peer has been disconnected peer=03415e9e7e6e
+2026-12-13 00:46:27.034 [DBG] SRVR: Server quitting, exit early for peer peer=03415e9e7e6e
+2026-12-13 00:46:27.034 [DBG] SRVR: Stopping buffer pools...
+2026-12-13 00:46:27.034 [INF] RPCS: Stopping RPC Server
+2026-12-13 00:46:27.034 [INF] RPCS: Stopping PeersRPC Sub-RPC Server
+2026-12-13 00:46:27.034 [INF] RPCS: Stopping RouterRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping SwitchRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping VersionRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping WatchtowerRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping WatchtowerClientRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping AutopilotRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping DevRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping InvoicesRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping SignRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping WalletKitRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping ChainRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [INF] RPCS: Stopping NeutrinoKitRPC Sub-RPC Server
+2026-12-13 00:46:27.035 [DBG] BTWL: Subscriber already removed (err=context canceled)
+2026-12-13 00:46:27.035 [INF] BTWL: Chain sync loop exiting due to wallet shutdown
+2026-12-13 00:46:27.035 [INF] LNWL: Stopping web API fee estimator
+2026-12-13 00:46:27.035 [INF] ANT: Shutdown complete
+2026-12-13 00:46:27.108 [WRN] ANT: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/ant.conf: no such file or directory
+2026-12-13 00:46:27.111 [INF] ANT: Version Info version=0.21.99-beta commit="" debuglevel=development logging=debug
+2026-12-13 00:46:27.111 [INF] ANT: Network Info active_chain=Bitcoin network=regtest
+2026-12-13 00:46:27.112 [DBG] RRPC: Router RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.112 [DBG] SGNR: Signer RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.112 [DBG] SRPC: Switch RPC server successfully register with root gRPC server
+2026-12-13 00:46:27.112 [DBG] VRPC: Versioner RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.112 [DBG] WLKT: WalletKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.112 [DBG] NTFR: ChainNotifier RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.113 [DBG] NTFR: ChainKit RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.113 [DBG] NRPC: Neutrino RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.113 [DBG] PRPC: Peers RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.113 [DBG] ARPC: Autopilot RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.113 [DBG] DRPC: DEV RPC server successfully registered with root the gRPC server
+2026-12-13 00:46:27.113 [DBG] IRPC: Invoices RPC server successfully registered with root gRPC server
+2026-12-13 00:46:27.113 [INF] RPCS: RPC server listening on 127.0.0.1:27456
+2026-12-13 00:46:27.113 [DBG] RRPC: Router REST server successfully registered with root REST server
+2026-12-13 00:46:27.113 [DBG] SGNR: Signer REST server successfully registered with root REST server
+2026-12-13 00:46:27.113 [DBG] SRPC: Switch REST server successfully registered with root REST server
+2026-12-13 00:46:27.113 [DBG] VRPC: Versioner REST server successfully registered with root REST server
+2026-12-13 00:46:27.113 [DBG] WLKT: WalletKit REST server successfully registered with root REST server
+2026-12-13 00:46:27.113 [DBG] NTFR: ChainNotifier REST server successfully registered with root REST server
+2026-12-13 00:46:27.113 [DBG] NTFR: ChainKit REST server successfully registered with root REST server
+2026-12-13 00:46:27.114 [DBG] NRPC: Neutrino REST server successfully registered with root REST server
+2026-12-13 00:46:27.114 [DBG] PRPC: Peers REST server successfully registered with root REST server
+2026-12-13 00:46:27.114 [DBG] ARPC: Autopilot REST server successfully registered with root REST server
+2026-12-13 00:46:27.114 [DBG] DRPC: DEV REST server successfully registered with the root REST server
+2026-12-13 00:46:27.114 [DBG] IRPC: Invoices REST server successfully registered with root REST server
+2026-12-13 00:46:27.114 [INF] RPCS: gRPC proxy started at 127.0.0.1:27457
+2026-12-13 00:46:27.114 [INF] ANT: Opening the main database, this might take a few minutes...
+2026-12-13 00:46:27.114 [INF] ANT: Opening bbolt database, sync_freelist=false, auto_compact=false
+2026-12-13 00:46:27.114 [INF] ANT: Creating local graph and channel state DB instances
+2026-12-13 00:46:27.129 [INF] CHDB: Checking for schema update: latest_version=35, db_version=35
+2026-12-13 00:46:27.129 [INF] CHDB: Applying 2 optional migrations
+2026-12-13 00:46:27.129 [INF] CHDB: Checking for optional update: name=prune_revocation_log
+2026-12-13 00:46:27.129 [DBG] CHDB: Skipping optional migration: name=prune_revocation_log as it is not specified in the config
+2026-12-13 00:46:27.129 [INF] CHDB: Checking for optional update: name=gc_decayed_log
+2026-12-13 00:46:27.129 [DBG] CHDB: Skipping optional migration: name=gc_decayed_log as it has already been applied
+2026-12-13 00:46:27.200 [INF] ANT: Database(s) now open (time_to_open=85.476208ms)!
+2026-12-13 00:46:27.225 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:27.225 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:27.225 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:27.311 [DBG] RPCC: Detected btcd version: 260000
+2026-12-13 00:46:27.311 [INF] CHRE: Using external fee estimator http://localhost:27450/fee-estimates.json: cached=false: min update timeout=5m0s, max update timeout=20m0s
+2026-12-13 00:46:27.311 [INF] LNWL: Starting Web API fee estimator...
+2026-12-13 00:46:27.312 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:27.324 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:27.409 [INF] BTWL: Birthday block verified: height=0, hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206
+2026-12-13 00:46:27.479 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:27.480 [DBG] RPCS: [/lnrpc.State/SubscribeState] requested
+2026-12-13 00:46:27.909 [INF] BTWL: Wallet is synced to chain tip: height=440
+2026-12-13 00:46:28.015 [INF] CHRE: AetherWallet opened
+2026-12-13 00:46:28.040 [INF] HSWC: Cleaning circuits from disk for closed channels
+2026-12-13 00:46:28.040 [DBG] HSWC: Found 0 closed channels
+2026-12-13 00:46:28.040 [INF] HSWC: Finished cleaning: no closed channels found, no actions taken.
+2026-12-13 00:46:28.040 [INF] HSWC: Restoring in-memory circuit state from disk
+2026-12-13 00:46:28.071 [INF] HSWC: Payment circuits loaded: num_pending=0, num_open=0
+2026-12-13 00:46:28.071 [INF] HSWC: Trimming open circuits for chan_id=440:1:0, start_htlc_id=0
+2026-12-13 00:46:28.125 [DBG] CRTR: Instantiating mission control with config: maximum history: 1000, minimum failure relax interval: 1m0s, estimator type: apriori, penalty halflife time: 1h0m0s, apriori hop probability: 0.6, apriori weight: 0.5, previous success probability: 0.95, capacity fraction: 0.9999
+2026-12-13 00:46:28.148 [INF] CRTR: Loaded 0 mission control entries
+2026-12-13 00:46:28.148 [DBG] CRTR: [default]: Mission control state reconstruction started
+2026-12-13 00:46:28.148 [DBG] CRTR: [default]: Mission control state reconstruction finished: n=0, time=6.861µs
+2026-12-13 00:46:28.148 [DBG] SRVR: Instantiating payment session source with config: AttemptCost=100 + 0.1%, MinRouteProbability=0.01
+2026-12-13 00:46:28.162 [INF] ACSM: Access Manager initialized
+2026-12-13 00:46:28.177 [DBG] SRVR: Using the dev config for the fundingMgr: &{0s 2016 true}, reservationTimeout=10m0s, zombieSweeperInterval=1m0s
+2026-12-13 00:46:28.177 [DBG] CHBU: Crafting backup for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.177 [DBG] CHBU: Crafting CloseTxInputs for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.177 [INF] ANT: Channel backup proxy channel notifier starting
+2026-12-13 00:46:28.177 [INF] CHIO: Registered queue=1 with 4 blockbeat consumers
+2026-12-13 00:46:28.177 [DBG] CHIO: Consumer [ChainArbitrator] registered in queue 1
+2026-12-13 00:46:28.177 [DBG] CHIO: Consumer [WalletBlockSync] registered in queue 1
+2026-12-13 00:46:28.177 [DBG] CHIO: Consumer [UtxoSweeper] registered in queue 1
+2026-12-13 00:46:28.178 [DBG] CHIO: Consumer [TxPublisher] registered in queue 1
+2026-12-13 00:46:28.178 [INF] ATPL: Instantiating autopilot with active=false, max_channels=5, allocation=0.600000, min_chan_size=20000, max_chan_size=16777215, private=false, min_confs=1, conf_target=3
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: SignRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: WalletKitRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: AutopilotRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: ChainRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: InvoicesRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: PeersRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: RouterRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: SwitchRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:28.178 [DBG] ANT: Populating dependencies for sub RPC server: DevRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: RouterRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: SignRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: SwitchRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: VersionRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: WalletKitRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: ChainRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: NeutrinoKitRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: PeersRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: WatchtowerRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: WatchtowerClientRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: AutopilotRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: DevRPC
+2026-12-13 00:46:28.178 [DBG] RPCS: Starting sub RPC server: InvoicesRPC
+2026-12-13 00:46:28.178 [INF] ANT: We're not running within systemd or the service type is not 'notify'
+2026-12-13 00:46:28.179 [INF] ANT: Waiting for chain backend to finish sync start_height=440
+2026-12-13 00:46:28.180 [INF] ANT: Chain backend is fully synced! end_height=440
+2026-12-13 00:46:28.180 [WRN] HLCK: check: disk space configured with 0 attempts, skipping it
+2026-12-13 00:46:28.180 [WRN] HLCK: check: tls configured with 0 attempts, skipping it
+2026-12-13 00:46:28.180 [DBG] HLCK: Monitoring: chain backend
+2026-12-13 00:46:28.180 [DBG] RPWL: Using a No Op remote signer client due to the current watchonly config
+2026-12-13 00:46:28.180 [INF] LNWL: SigPool starting
+2026-12-13 00:46:28.180 [INF] NTFN: btcd notifier starting...
+2026-12-13 00:46:28.188 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:28.189 [DBG] NTFN: btcd notifier started
+2026-12-13 00:46:28.189 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.189 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.189 [INF] CHNF: ChannelNotifier starting
+2026-12-13 00:46:28.189 [INF] PRNF: PeerNotifier starting
+2026-12-13 00:46:28.189 [INF] HSWC: HtlcNotifier starting
+2026-12-13 00:46:28.190 [INF] REPM: Reputation manager starting (log-only): resolution_period=1m30s revenue_window=336h0m0s reputation_multiplier=12 revenue_window_count=6
+2026-12-13 00:46:28.190 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.190 [INF] SRVR: Received initial block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 at height 440
+2026-12-13 00:46:28.190 [INF] BTCN: Broadcaster now active
+2026-12-13 00:46:28.190 [INF] NTFN: Cancelling epoch notification, epoch_id=3
+2026-12-13 00:46:28.190 [INF] SWPR: TxPublisher starting...
+2026-12-13 00:46:28.190 [DBG] SWPR: TxPublisher started
+2026-12-13 00:46:28.190 [INF] SWPR: Sweeper starting
+2026-12-13 00:46:28.191 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:28.191 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:28.191 [INF] UTXN: UTXO nursery starting
+2026-12-13 00:46:28.191 [INF] BRAR: Breach arbiter starting
+2026-12-13 00:46:28.191 [DBG] BRAR: Found 0 closing channels, 0 retribution records
+2026-12-13 00:46:28.191 [INF] FNDG: Funding manager starting
+2026-12-13 00:46:28.192 [INF] HSWC: HTLC Switch starting
+2026-12-13 00:46:28.191 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.192 [INF] BRAR: Starting contract observer, watching for breaches.
+2026-12-13 00:46:28.195 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.195 [DBG] HSWC: Reforwarding 0 persisted responses
+2026-12-13 00:46:28.195 [INF] HSWC: InterceptableSwitch starting...
+2026-12-13 00:46:28.195 [DBG] HSWC: InterceptableSwitch started
+2026-12-13 00:46:28.195 [INF] INVC: HtlcModificationInterceptor starting...
+2026-12-13 00:46:28.195 [DBG] INVC: HtlcModificationInterceptor started
+2026-12-13 00:46:28.195 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.195 [DBG] HSWC: InterceptableSwitch running: height=440, requireInterceptor=false
+2026-12-13 00:46:28.196 [INF] CNCT: Creating ChannelArbitrators for 1 active channels
+2026-12-13 00:46:28.196 [DBG] NTFN: New spend subscription: spend_id=1, outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f, height_hint=440
+2026-12-13 00:46:28.196 [DBG] NTFN: Dispatching historical spend rescan for outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f, start=440, end=440
+2026-12-13 00:46:28.196 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:28.196 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:28.197 [DBG] FNDG: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) with chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7 not found in opening database, assuming already announced to the network
+2026-12-13 00:46:28.271 [DBG] NTFN: Updated spend hint to height=440 for unconfirmed spend request outpoint=b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0, script=0 aed02aa1fde59528feff51f62e336aacbdcf421836295963bf4269092b1ff19f
+2026-12-13 00:46:28.271 [DBG] CNCT: New ChainEventSubscription(id=0) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.271 [DBG] CNCT: Starting chain watcher for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.271 [INF] CNCT: Close observer for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) active
+2026-12-13 00:46:28.271 [INF] CNCT: ChainArbitrator starting at height 440 with 1 chain watchers, 1 channel arbitrators, and budget config=[tolocal=0 BTC tolocalratio=0.5 anchorcpfp=0 BTC anchorcpfpratio=0.5 deadlinehtlc=0 BTC deadlinehtlcratio=0.5 nodeadlinehtlc=0 BTC nodeadlinehtlcratio=0.5]
+2026-12-13 00:46:28.271 [DBG] GRDB: ChannelGraph starting
+2026-12-13 00:46:28.271 [DBG] GRDB: ChannelGraph started
+2026-12-13 00:46:28.271 [INF] GRPH: Builder starting
+2026-12-13 00:46:28.272 [INF] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting state=StateDefault, trigger=chainTrigger, triggerHeight=440
+2026-12-13 00:46:28.272 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): attempting state step with trigger=chainTrigger from state=StateDefault at height=440
+2026-12-13 00:46:28.272 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): examining active HTLCs in block 440, confCommitSet: nil
+2026-12-13 00:46:28.272 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): checking commit chain actions at height=440, in_htlc_count=0, out_htlc_count=0
+2026-12-13 00:46:28.272 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): no actions for chain trigger, terminating
+2026-12-13 00:46:28.272 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): terminating at state=StateDefault
+2026-12-13 00:46:28.272 [INF] GRDB: Populating in-memory channel graph, this might take a while...
+2026-12-13 00:46:28.272 [INF] GRDB: Finished populating in-memory channel graph (took 140.241µs, num_node_features=2, num_nodes=2, num_channels=2)
+2026-12-13 00:46:28.276 [INF] CRTR: FilteredChainView starting
+2026-12-13 00:46:28.290 [INF] RPCC: Established connection to RPC server 127.0.0.1:27454
+2026-12-13 00:46:28.292 [INF] GRPH: Filtering chain using 1 channels active
+2026-12-13 00:46:28.293 [INF] GRPH: Prune tip for Channel Graph: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:28.307 [DBG] GRPH: Builder started
+2026-12-13 00:46:28.307 [INF] CRTR: Channel Router starting
+2026-12-13 00:46:28.307 [DBG] CRTR: Scanning for inflight payments
+2026-12-13 00:46:28.307 [DBG] PYDB: Completed scanning for inflight payments: total_processed=0, found_inflight=0, elapsed=0s
+2026-12-13 00:46:28.307 [DBG] CRTR: Scanning finished, found 0 inflight payments
+2026-12-13 00:46:28.307 [INF] CRTR: Dispatcher attempt store cleanup disabled. Attempt information must be cleaned remotely.
+2026-12-13 00:46:28.307 [INF] DISC: Authenticated Gossiper starting
+2026-12-13 00:46:28.307 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.308 [INF] INVC: InvoiceRegistry starting...
+2026-12-13 00:46:28.308 [DBG] INVC: Adding 6 pending invoices to the expiry watcher
+2026-12-13 00:46:28.308 [DBG] DISC: Requesting online notification for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:28.308 [DBG] DISC: New block: height=440, hash=7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3
+2026-12-13 00:46:28.308 [DBG] DISC: Skipping retransmission of channel without AuthProof: 483785116286976
+2026-12-13 00:46:28.308 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.308 [DBG] INVC: Added 6 invoices to the expiry watcher
+2026-12-13 00:46:28.308 [DBG] INVC: InvoiceRegistry started
+2026-12-13 00:46:28.309 [INF] HSWC: Onion processor starting
+2026-12-13 00:46:28.322 [INF] NANN: Channel Status Manager starting
+2026-12-13 00:46:28.322 [INF] CHFT: ChannelEventStore starting...
+2026-12-13 00:46:28.323 [INF] CHFT: Adding 1 channels to event store
+2026-12-13 00:46:28.323 [DBG] CHFT: ChannelEventStore started
+2026-12-13 00:46:28.323 [INF] CHBU: chanbackup.SubSwapper starting
+2026-12-13 00:46:28.371 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.371 [WRN] CHBU: Replacing disk backup for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) w/ newer version
+2026-12-13 00:46:28.372 [INF] CHBU: Updating backup file at /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:28.384 [INF] CHBU: Swapping old multi backup file from /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/temp-dont-use.backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/channel.backup
+2026-12-13 00:46:28.384 [INF] CHBU: Archiving old channel backup to /home/hatch/workspace/ant_tmpbuild/tmp/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/data/chain/bitcoin/regtest/chan-backup-archives
+2026-12-13 00:46:28.395 [INF] SRVR: connMgr starting...
+2026-12-13 00:46:28.396 [DBG] SRVR: connMgr started
+2026-12-13 00:46:28.396 [DBG] GRDB: New graph topology client subscription, client 1
+2026-12-13 00:46:28.396 [INF] CMGR: Server listening on 127.0.0.1:27455
+2026-12-13 00:46:28.396 [DBG] SRVR: Establishing 1 persistent connections on start
+2026-12-13 00:46:28.396 [INF] SRVR: Auto peer bootstrapping is disabled
+2026-12-13 00:46:28.397 [INF] CHIO: BlockbeatDispatcher is starting with 1 consumer queues
+2026-12-13 00:46:28.397 [DBG] CHIO: BlockbeatDispatcher started
+2026-12-13 00:46:28.397 [DBG] SRVR: Attempting persistent connection to channel peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498
+2026-12-13 00:46:28.397 [DBG] CMGR: Attempting to connect to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498 (reqid 1)
+2026-12-13 00:46:28.397 [DBG] CHBU: SubSwapper's backupUpdater is active!
+2026-12-13 00:46:28.397 [INF] NTFN: New block epoch subscription
+2026-12-13 00:46:28.397 [DBG] CHIO: ================================================================================
+2026-12-13 00:46:28.397 [DBG] CHIO: Received new block 7652ab4a1b194a9be4b2cacea68b86cd7990623aec3cf1da2b25488598f25ee3 at height 440, notifying consumers...
+2026-12-13 00:46:28.397 [DBG] CHIO: Height[   440]: Notifying queue=1 with 4 consumers
+2026-12-13 00:46:28.397 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainArbitrator] to process it
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Waiting for consumer[ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] to process it
+2026-12-13 00:46:28.398 [DBG] CNCT: ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) received blockbeat 440
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Consumer[ChainWatcher(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] processed block in 37.616µs
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Waiting for consumer[ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] to process it
+2026-12-13 00:46:28.398 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): received new block: height=440, processing...
+2026-12-13 00:46:28.398 [INF] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0) no close event
+2026-12-13 00:46:28.398 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): attempting state step with trigger=chainTrigger from state=StateDefault at height=440
+2026-12-13 00:46:28.398 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): examining active HTLCs in block 440, confCommitSet: nil
+2026-12-13 00:46:28.398 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): checking commit chain actions at height=440, in_htlc_count=0, out_htlc_count=0
+2026-12-13 00:46:28.398 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): no actions for chain trigger, terminating
+2026-12-13 00:46:28.398 [DBG] CNCT: ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): terminating at state=StateDefault
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Consumer[ChannelArbitrator(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)] processed block in 188.132µs
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Consumer[ChainArbitrator] processed block in 401.703µs
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Waiting for consumer[WalletBlockSync] to process it
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Consumer[WalletBlockSync] processed block in 149.525µs
+2026-12-13 00:46:28.398 [DBG] CHIO: Height[   440]: Waiting for consumer[UtxoSweeper] to process it
+2026-12-13 00:46:28.398 [DBG] SWPR: Received new block: height=440, attempt sweeping 0 inputs:
+2026-12-13 00:46:28.398 [DBG] SWPR: Sweeping 0 inputs
+2026-12-13 00:46:28.401 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:28.404 [DBG] CMGR: Failed to connect to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498 (reqid 1): dial tcp 127.0.0.1:44498: connect: connection refused
+2026-12-13 00:46:28.404 [DBG] CMGR: Retrying connection to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498 (reqid 1) in 5s
+2026-12-13 00:46:28.404 [DBG] LNWL: Received response from source: {"fee_by_block_target":{"1":50000},"min_relay_feerate":1012}
+2026-12-13 00:46:28.405 [INF] LNWL: Web API returning 1012 sat/kvb for min relay feerate
+2026-12-13 00:46:28.405 [DBG] CHIO: Height[   440]: Consumer[UtxoSweeper] processed block in 6.455687ms
+2026-12-13 00:46:28.405 [DBG] CHIO: Height[   440]: Waiting for consumer[TxPublisher] to process it
+2026-12-13 00:46:28.405 [DBG] SWPR: TxPublisher received new block: 440
+2026-12-13 00:46:28.405 [DBG] CHIO: Height[   440]: Consumer[TxPublisher] processed block in 48.943µs
+2026-12-13 00:46:28.405 [DBG] CHIO: Height[   440]: Notified queue=1
+2026-12-13 00:46:28.405 [DBG] CHIO: Height[   440]: Notified all consumers on new block in 7.34342ms
+2026-12-13 00:46:28.405 [DBG] CHIO: Responded current height: 440
+2026-12-13 00:46:28.406 [DBG] RPCS: [/lnrpc.AETHER/SubscribeChannelGraph] requested
+2026-12-13 00:46:28.406 [DBG] GRDB: New graph topology client subscription, client 2
+2026-12-13 00:46:28.608 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:28.610 [DBG] CHIO: Responded current height: 440
+2026-12-13 00:46:28.610 [DBG] RPCS: [/lnrpc.AETHER/GetInfo] requested
+2026-12-13 00:46:28.612 [DBG] CHIO: Responded current height: 440
+2026-12-13 00:46:28.616 [DBG] ACSM: Peer found (protected/temporary), accepting peer=03415e9e7e6e
+2026-12-13 00:46:28.616 [INF] SRVR: New inbound connection from 127.0.0.1:44510
+2026-12-13 00:46:28.617 [DBG] ACSM: Assigning permissions peer=03415e9e7e6e
+2026-12-13 00:46:28.617 [DBG] ACSM: Peer has open/closed channel, assigning protected access peer=03415e9e7e6e
+2026-12-13 00:46:28.617 [INF] SRVR: Finalizing connection to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510, inbound=true
+2026-12-13 00:46:28.617 [DBG] ACSM: Adding peer access peer=03415e9e7e6e access=protected
+2026-12-13 00:46:28.617 [DBG] ACSM: Skipped taking restricted slot as peer already has access peer=03415e9e7e6e access=protected
+2026-12-13 00:46:28.617 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending Init to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.617 [DBG] CMGR: Canceling: 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498 (reqid 1)
+2026-12-13 00:46:28.618 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received Init from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.618 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Loaded 1 active channels from database
+2026-12-13 00:46:28.618 [INF] MSGX: Starting Router
+2026-12-13 00:46:28.621 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 dangling remote updates pending our sig
+2026-12-13 00:46:28.621 [DBG] LNWL: ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Restoring 0 local updates that the peer should sign
+2026-12-13 00:46:28.621 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Loading ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0), isPending=false
+2026-12-13 00:46:28.621 [DBG] CNCT: New ChainEventSubscription(id=1) for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.621 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): starting
+2026-12-13 00:46:28.622 [INF] HSWC: Trimming open circuits for chan_id=440:1:0, start_htlc_id=0
+2026-12-13 00:46:28.623 [INF] HSWC: Adding live link chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, short_chan_id=440:1:0
+2026-12-13 00:46:28.623 [INF] CNCT: Attempting to update ContractSignals for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0)
+2026-12-13 00:46:28.623 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Remote peer supports onion messages, spawning onion message actor
+2026-12-13 00:46:28.623 [DBG] OMSG: Spawned onion peer actor for peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:28.623 [DBG] SRVR: Notifying that peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510 is online
+2026-12-13 00:46:28.623 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): HTLC manager started, bandwidth=4068474000 mSAT
+2026-12-13 00:46:28.623 [DBG] DISC: Peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 is now online, proceeding to send pending messages
+2026-12-13 00:46:28.623 [DBG] DISC: Requesting offline notification for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:28.623 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): Attempting to re-synchronize channel: SCID=440:1:0, status=ChanStatusDefault, initiator=false, pending=false, local commitment has height=0, local_htlc_index=0, local_log_index=0, remote_htlc_index=0, remote_log_index=0, remote commitment has height=0, local_htlc_index=0, local_log_index=0, remote_htlc_index=0, remote_log_index=0
+2026-12-13 00:46:28.623 [INF] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Negotiated chan series queries
+2026-12-13 00:46:28.623 [INF] DISC: Creating new GossipSyncer for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:28.623 [DBG] DISC: Created new GossipSyncer[state=chansSynced type=PassiveSync] for peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:28.623 [DBG] DISC: Starting GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6)
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ChannelReestablish(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_local_height=1, remote_tail_height=0) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.623 [DBG] DISC: Attempting initial historical sync with GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6)
+2026-12-13 00:46:28.623 [DBG] PRNF: PeerNotifier notifying peer: 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 online
+2026-12-13 00:46:28.623 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:28.623 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=syncingChans, type=PassiveSync
+2026-12-13 00:46:28.623 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): requesting new chans from height=0 and 440 blocks after
+2026-12-13 00:46:28.623 [DBG] DISC: Successfully sent ChannelUpdate message for channel=440:1:0 with peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6 upon reconnection
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000001, update_time=2026-12-13 00:46:24 +0000 UTC) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending channel update for ChannelPoint(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0), scid=0x2327760
+2026-12-13 00:46:28.623 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=waitingQueryRangeReply, type=PassiveSync
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000001, update_time=2026-12-13 00:46:24 +0000 UTC) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.623 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=439) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.624 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ChannelReestablish(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_local_height=1, remote_tail_height=0) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.624 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): resending ChannelReady message to peer
+2026-12-13 00:46:28.624 [INF] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): received re-establishment message from remote side
+2026-12-13 00:46:28.624 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=0285016b9df8be2e3e66ebe26041c6650944b61cc0d442be48836a5623f56d0166) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.624 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000000, update_time=2026-12-13 00:46:24 +0000 UTC) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.624 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.ChannelUpdate1
+2026-12-13 00:46:28.624 [DBG] DISC: Processing ChannelUpdate: peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510, short_chan_id=483785116286976, 
+2026-12-13 00:46:28.624 [DBG] DISC: Ignored stale edge policy for short_chan_id(483785116286976): peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510, msg=ChannelUpdate, is_remote=true
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ChannelUpdate(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, short_chan_id=483785116286976, mflags=00000001, cflags=00000000, update_time=2026-12-13 00:46:24 +0000 UTC) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.ChannelUpdate1
+2026-12-13 00:46:28.626 [DBG] DISC: Processing ChannelUpdate: peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510, short_chan_id=483785116286976, 
+2026-12-13 00:46:28.626 [DBG] DISC: Ignored stale edge policy for short_chan_id(483785116286976): peer=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510, msg=ChannelUpdate, is_remote=true
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ChannelReady(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, next_point=03df14036c56e80b42d8383f03c1bab37b8bbe2c19dc2beaa7e99be538ba6c6992) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received QueryChannelRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, start_height=0, end_height=439) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received ReplyChannelRange(start_height=0, end_height=439, num_chans=0, encoding=0) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.626 [DBG] FNDG: Received ChannelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7) from peer 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.QueryChannelRange
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.ReplyChannelRange
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): filtering chan range: start_height=0, num_blocks=440
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): buffering chan range reply of size=0
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): sending final chan range chunk, size=0
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): filtering through 0 chans
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): remote peer has no new chans
+2026-12-13 00:46:28.626 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=chansSynced, type=PassiveSync
+2026-12-13 00:46:28.626 [DBG] DISC: Initial historical sync completed
+2026-12-13 00:46:28.626 [DBG] DISC: Attempting to transition 1 passive GossipSyncers to active
+2026-12-13 00:46:28.626 [DBG] DISC: Transitioning passive GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6) to active
+2026-12-13 00:46:28.626 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending ReplyChannelRange(start_height=0, end_height=439, num_chans=0, encoding=0) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.626 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): transitioning from PassiveSync to ActiveSync
+2026-12-13 00:46:28.626 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): applying gossipFilter(start=2026-12-13 00:41:28.62673096 +0000 UTC m=-298.450179493, end=2163-01-19 07:09:43.62673096 +0000 UTC)
+2026-12-13 00:46:28.627 [DBG] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): state=chansSynced, type=ActiveSync
+2026-12-13 00:46:28.627 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:28 +0000 UTC, stamp_range=4294967295) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.626 [INF] FNDG: Received duplicate channelReady for ChannelID(5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7), ignoring.
+2026-12-13 00:46:28.627 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Processing remote msg *lnwire.GossipTimestampRange
+2026-12-13 00:46:28.627 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending GossipTimestampRange(chain_hash=0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206, first_stamp=2026-12-13 00:41:28 +0000 UTC, stamp_range=4294967295) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:28.627 [INF] DISC: GossipSyncer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): applying new remote update horizon: start=2026-12-13 00:41:28 +0000 UTC, end=2163-01-19 07:09:43 +0000 UTC, has_updates=false
+2026-12-13 00:46:28.671 [DBG] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): loaded 0 fwd pks
+2026-12-13 00:46:29.073 [DBG] RPCS: [/lnrpc.AETHER/ListPeers] requested
+2026-12-13 00:46:29.074 [DBG] RPCS: [listpeers] yielded [03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510] peers
+2026-12-13 00:46:29.882 [DBG] RPCS: [/lnrpc.AETHER/ListChannels] requested
+2026-12-13 00:46:29.882 [DBG] RPCS: [listchannels] fetched 1 channels from DB
+2026-12-13 00:46:30.240 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=0, amt=10000000 mSAT, expiry=523, hash=d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487, blinding_point=, custom_records=map[106823:[0]]) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=1) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=1, amt=10000000 mSAT, expiry=523, hash=b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43, blinding_point=, custom_records=map[106823:[0]]) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=2, amt=10000000 mSAT, expiry=523, hash=60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862, blinding_point=, custom_records=map[106823:[0]]) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=3, amt=10000000 mSAT, expiry=523, hash=762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f, blinding_point=, custom_records=map[106823:[0]]) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=4, amt=10000000 mSAT, expiry=523, hash=7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538, blinding_point=, custom_records=map[106823:[0]]) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.560 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received UpdateAddHTLC(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, id=5, amt=10000000 mSAT, expiry=523, hash=350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb, blinding_point=, custom_records=map[106823:[0]]) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.591 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=64b4b17f9c35c155d93d25526146f12c574401a8d1c2a289dfd2e6fbfa6aeb0b, next_point=0322898b7ca3864b57344e7d708d7346e847390ed943961e3038ab55184d473b73) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.644 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=1) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.766 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=6) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.801 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=d948b96adb97f34ed350f42b2586bd452595ad12dcb529145c6427a5545d7a7b, next_point=03e5c682283b1640a3398a33689b3514399dea2c5d6fca5f5cf979276b3b28299a) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.809 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=a53cdeea8693da9c72d0b95ebcc58c296a75c3c85592622c42b5866e6bce1014, next_point=025410a4c3c73c467606018c950ef86724b43a4e4010307ac8ccee8d26273f0bc1) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.928 [WRN] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): ExitSettle mode enabled -- will not attempt to settle ADD with sender for htlc(rhash=d09fe7b3483a0afb18cd49d46a8284a633c2ff6729e6beb3f74c34390b1a6487,htlcIndex=0)
+2026-12-13 00:46:30.969 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending CommitSig(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, num_htlcs=6) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:30.999 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received RevokeAndAck(chan_id=5acfac4740727ff24b13577e0ca4afbd3030bc2c5b2fa1be22eab186941656b7, rev=cdf7541eef61bc95a12bcd6058f9f268bcf7b41a42a0456b539377dde5b48af0, next_point=03fa743f167202595361592e1adb8ba8912cd1b93a1e5463657ddb4a6bd36dfd3c) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:46:31.091 [WRN] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): ExitSettle mode enabled -- will not attempt to settle ADD with sender for htlc(rhash=b20efc5bc2ac3a7c9507a11f7fdc45f06867c8e6cba4b5e494ab92cdc7d38d43,htlcIndex=1)
+2026-12-13 00:46:31.091 [WRN] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): ExitSettle mode enabled -- will not attempt to settle ADD with sender for htlc(rhash=60c973f3c2e25ca25bb03c819fb24c167112de91f04b29696ff70fe8d8146862,htlcIndex=2)
+2026-12-13 00:46:31.091 [WRN] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): ExitSettle mode enabled -- will not attempt to settle ADD with sender for htlc(rhash=762cb89f06337965ac06deb5024f8876cc1b1df3fb713e2028fe70c8d412e15f,htlcIndex=3)
+2026-12-13 00:46:31.091 [WRN] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): ExitSettle mode enabled -- will not attempt to settle ADD with sender for htlc(rhash=7da741d5250f5774d49b482a38303f5ad2d9b648b0bb0ec4e8240825745f5538,htlcIndex=4)
+2026-12-13 00:46:31.091 [WRN] HSWC: ChannelLink(b756169486b1ea22bea12f5b2cbc3030bdafa40c7e57134bf27f724047accf5a:0): ExitSettle mode enabled -- will not attempt to settle ADD with sender for htlc(rhash=350df55be96f7591dbbf5c650fccf01b99745d4f519704b41b19659b577737eb,htlcIndex=5)
+2026-12-13 00:46:33.405 [DBG] CMGR: Ignoring connect for canceled connreq=03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44498 (reqid 1)
+2026-12-13 00:46:38.196 [DBG] HSWC: Sent 0 satoshis and received 0 satoshis in the last 10 seconds (0.200000 tx/sec)
+2026-12-13 00:47:28.183 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:48:28.182 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:49:28.181 [DBG] HLCK: Health check: chain backend invoking success callback
+2026-12-13 00:49:28.671 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending Ping(num_pong_bytes=363, len(ping_bytes)=80) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:49:28.672 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received Ping(num_pong_bytes=2994, len(ping_bytes)=80) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:49:28.672 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Sending Pong(len(pong_bytes)=2994) to 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510
+2026-12-13 00:49:28.673 [DBG] PEER: Peer(03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6): Received Pong(len(pong_bytes)=363) from 03415e9e7e6e4bb6f83db85e0b2a6656f1d32942283d237b82f4331aae02a24aa6@127.0.0.1:44510

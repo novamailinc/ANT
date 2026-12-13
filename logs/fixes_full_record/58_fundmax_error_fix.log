@@ -1,0 +1,53 @@
+=== STEP 58: FIX channel_fundmax_error FAILURE ===
+Started UTC: 2026-12-12 11:22:00
+
+Failing output, step 48k case 164 of 392, and alone in
+48k_fundmax_single.log, deterministic in both:
+  --- FAIL: channel_fundmax_error/wallet_amount_>_max_chan_size,_push_amount_==_max-chan-size
+      Messages: expected channel opening to fail
+  The channel opening succeeded, so Alice coins stayed locked in the
+  channel and the deferred wallet sweep then failed with insufficient
+  input, input_sum 0 BTC.
+
+Root cause:
+  The test cases are written against the non wumbo FundMax cap. With
+  a wallet of 20,000,000 satoshis and a push amount equal to
+  MaxFundingAmount, 16,777,215 satoshis, the open must fail because
+  the push amount has to be below the local funding amount, and the
+  local funding amount is capped at MaxFundingAmount.
+  In AETHER wumbo is on by default, so rpcserver.go sets the FundMax
+  cap to MaxBtcFundingAmountWumbo, 100 BTC. The local funding amount
+  becomes the whole wallet minus reserve and fees, about 19.9 million
+  satoshis, the push amount is below it, and the channel opens. The
+  node behavior is correct for AETHER. The test premise, a node
+  without wumbo, is not what the test creates.
+
+Fix, itest/ant_channel_funding_fund_max_test.go:
+  In testChannelFundMaxError, Alice and Bob opt out of wumbo with
+  --protocol.wumbo-channels=false, the opt out added in step 56.
+  That restores the non wumbo FundMax cap the four test cases are
+  written against. No assertion and no expected error changes.
+
+Proof plan:
+  1. Run the single subtest 164 of 392 alone.
+  2. Rerun the full itest. It must pass end to end with exit code 0.
+
+Single subtest proof, log 58b: PASS, all four cases, exit 0.
+Full itest rerun started as step 48l.
+
+Step 48l note: killed by a host reboot about 22 minutes in.
+Rerun as step 48m, same 180m timeout.
+
+Step 48m note: killed by a host reboot about 100 minutes in.
+Rerun as step 48n, same 180m timeout.
+
+Step 48n result: case 164 passed. Case 165 channel_fundmax_wallet_amount
+failed: balance got 19978293, want 16773745. Same root cause: the
+expected balance assumes the non wumbo FundMax cap, wumbo is on by
+default in AETHER. Fix three: testChannelFundMaxWalletAmount nodes
+opt out of wumbo. Fix four, found by reading ahead:
+testChannelFundMaxMaxChanSize non wumbo case also relies on wumbo
+being off by default, so its nodes opt out in that case too.
+
+Singles proof, log 58c: case 165 PASS 104.67s, case 167 PASS 58.62s.
+Full run rerun as step 48o.

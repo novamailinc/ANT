@@ -1,0 +1,55 @@
+=== STEP 46: go test migrations ===
+Started UTC: 2026-12-11 23:24:58
+Command: /home/hatch/workspace/ant_go/go/bin/go test -v -count=1 ./channeldb/migration13/ ./channeldb/migration23/ ./channeldb/migration_01_to_11/ ./graph/db/migration1/ ./payments/db/migration1/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/46_test_migrations.log
+
+=== RUN   TestMigrateMpp
+    migration_test.go:112: write /tmp/230292593.db: no space left on device
+--- FAIL: TestMigrateMpp (0.00s)
+FAIL
+FAIL	github.com/novamailinc/ant/channeldb/migration13	0.018s
+=== RUN   TestMigrateHtlcAttempts
+    migration_test.go:159: write /tmp/2915937624.db: no space left on device
+--- FAIL: TestMigrateHtlcAttempts (0.00s)
+FAIL
+FAIL	github.com/novamailinc/ant/channeldb/migration23	0.015s
+=== RUN   TestMigrateInvoices
+=== PAUSE TestMigrateInvoices
+=== RUN   TestMigrateInvoicesHodl
+=== PAUSE TestMigrateInvoicesHodl
+=== RUN   TestPaymentStatusesMigration
+=== PAUSE TestPaymentStatusesMigration
+=== RUN   TestMigrateOptionalChannelCloseSummaryFields
+=== PAUSE TestMigrateOptionalChannelCloseSummaryFields
+=== RUN   TestMigrateGossipMessageStoreKeys
+=== PAUSE TestMigrateGossipMessageStoreKeys
+=== RUN   TestOutgoingPaymentsMigration
+=== PAUSE TestOutgoingPaymentsMigration
+=== RUN   TestPaymentRouteSerialization
+=== PAUSE TestPaymentRouteSerialization
+=== RUN   TestNotCoveredMigrations
+--- PASS: TestNotCoveredMigrations (0.00s)
+=== CONT  TestMigrateInvoices
+=== CONT  TestMigrateGossipMessageStoreKeys
+=== CONT  TestPaymentRouteSerialization
+=== CONT  TestPaymentStatusesMigration
+=== CONT  TestMigrateInvoicesHodl
+--- PASS: TestMigrateGossipMessageStoreKeys (0.28s)
+--- PASS: TestPaymentRouteSerialization (0.28s)
+--- PASS: TestMigrateInvoices (0.29s)
+=== CONT  TestMigrateOptionalChannelCloseSummaryFields
+=== CONT  TestOutgoingPaymentsMigration
+--- PASS: TestPaymentStatusesMigration (0.31s)
+--- PASS: TestMigrateInvoicesHodl (0.16s)
+--- PASS: TestOutgoingPaymentsMigration (0.34s)
+--- PASS: TestMigrateOptionalChannelCloseSummaryFields (0.63s)
+PASS
+ok  	github.com/novamailinc/ant/channeldb/migration_01_to_11	1.012s
+?   	github.com/novamailinc/ant/graph/db/migration1	[no test files]
+?   	github.com/novamailinc/ant/payments/db/migration1	[no test files]
+FAIL
+
+Finished UTC: 2026-12-11 23:25:11
+Exit code: 1
+Duration seconds: 13

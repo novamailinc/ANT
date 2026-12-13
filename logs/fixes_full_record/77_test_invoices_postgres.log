@@ -1,0 +1,2376 @@
+=== STEP 77: go test invoices with local Postgres ===
+Started UTC: 2026-12-13 03:54:42
+Command: /home/hatch/workspace/ant_go/go/bin/go test -v -timeout 90m -count=1 ./invoices/
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/77_test_invoices_postgres.log
+
+=== RUN   TestFinalHtlcSourceLookup
+=== PAUSE TestFinalHtlcSourceLookup
+=== RUN   TestInvoiceExpiryWatcherStartStop
+--- PASS: TestInvoiceExpiryWatcherStartStop (0.00s)
+=== RUN   TestInvoiceExpiryWithNoInvoices
+=== PAUSE TestInvoiceExpiryWithNoInvoices
+=== RUN   TestInvoiceExpiryWithOnlyExpiredInvoices
+=== PAUSE TestInvoiceExpiryWithOnlyExpiredInvoices
+=== RUN   TestInvoiceExpiryWithPendingAndExpiredInvoices
+=== PAUSE TestInvoiceExpiryWithPendingAndExpiredInvoices
+=== RUN   TestInvoiceExpiryWhenAddingMultipleInvoices
+=== PAUSE TestInvoiceExpiryWhenAddingMultipleInvoices
+=== RUN   TestExpiredHodlInv
+=== PAUSE TestExpiredHodlInv
+=== RUN   TestAcceptedHodlNotExpired
+=== PAUSE TestAcceptedHodlNotExpired
+=== RUN   TestHeightAlreadyExpired
+=== PAUSE TestHeightAlreadyExpired
+=== RUN   TestExpiryHeightArrives
+--- PASS: TestExpiryHeightArrives (0.03s)
+=== RUN   TestHtlcModificationInterceptor
+--- PASS: TestHtlcModificationInterceptor (0.05s)
+=== RUN   TestInvoiceProcessingFailResolutionResults
+=== PAUSE TestInvoiceProcessingFailResolutionResults
+=== RUN   TestMigrateLegacyAMPInvoice
+=== RUN   TestMigrateLegacyAMPInvoice/SQLite
+    sql_migration_test.go:295: Creating new SQLite DB for testing
+=== RUN   TestMigrateLegacyAMPInvoice/Postgres
+    sql_migration_test.go:297: Creating new Postgres DB 'test_f0544a29758ed2c4' for testing
+--- PASS: TestMigrateLegacyAMPInvoice (9.40s)
+    --- PASS: TestMigrateLegacyAMPInvoice/SQLite (1.49s)
+    --- PASS: TestMigrateLegacyAMPInvoice/Postgres (7.70s)
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/accepted_and_canceled
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/settled_and_canceled
+=== RUN   TestReconstructLegacyAMPStateMixedHTLCStates/all_canceled
+--- PASS: TestReconstructLegacyAMPStateMixedHTLCStates (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/accepted_and_canceled (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/settled_and_canceled (0.00s)
+    --- PASS: TestReconstructLegacyAMPStateMixedHTLCStates/all_canceled (0.00s)
+=== RUN   TestMigrateSingleInvoiceRapid
+=== RUN   TestMigrateSingleInvoiceRapid/SQLite
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:585: Creating new SQLite DB for testing
+    sql_migration_test.go:582: [rapid] OK, passed 100 tests (2m46.39592744s)
+=== RUN   TestMigrateSingleInvoiceRapid/Postgres
+    sql_migration_test.go:587: Creating new Postgres DB 'test_93dd495f1fad8d17' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_fc675a886dc33888' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_c61cc95107abaa64' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_30b9856c22bd00c5' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_f1bf582ef6f589e4' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_4c7b4777b0014523' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_cdbb65f077445692' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_d600c8282fb70bfe' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_26dfec16056388f5' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_8de0b06e7f844c29' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_a42bea0772450e46' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_74452d7fa8b4c47b' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_9c04846aa13b506e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_0581cfedb8c10979' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_6214dd627725a505' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_d2fe83603e6f612b' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_337e70272deeae42' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_c2591b78e8664294' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_b414041e7e2bd7a0' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_5038161bc672e01c' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_900cbb50f7e4e61f' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_b288896253f2acce' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_500e1b4e87019681' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_cf39049e0cb35337' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_2eab2a7dd7f42056' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1c3c0486db1ab466' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_e4b4b5ba4082c8c6' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_8cd2ba45284821b9' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_f4065f30537c28f5' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_17b203b35b16ea9a' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_5c5511beb19a5360' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_bdf4d22e1b4217bc' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_a986bc216746185b' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_cea06b19dd95a082' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_7df6c3837d39180a' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_93c16596bbed4d7d' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1933b4e8684dfd9c' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_985c833e92863934' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_8669cb4edcd186d5' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_30d6382f5fa115a4' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_4fe8d6455c80dc91' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_e41426d3893183bb' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_340724d798466cbb' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_d7a3703e9e8addcf' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_4da0817efe13d677' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_9c6c8de34772a64b' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_bb411d58f4ecd7e8' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_ebcdc9b37d8e3a82' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_ce458f8f115c54dc' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_221fea7a519ed66e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_448f6e0919f1ff8e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_80b5dc9b6122c84c' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_8f754dbe5c2b8d2a' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_65514fd5e49cf81a' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_db2afb4169e22638' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_4ba04a0188c56c03' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_fe74e367da18a2db' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_2c003270cfc1c743' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_4f8affab524a2091' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1447de745b1bf5e6' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_2dcf75c424a2d339' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_4ac99b9a7da9c73e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_73a6113428e5d409' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_31825a12a92d5606' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_466effb44c6201f2' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_a2db7fc249b68b0a' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_f9f2a277bb4c0e6d' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_804d5e532a17513e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_da93655e0d9e05eb' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_2293816bd9466432' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_bedc82bd4df19546' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1a6e5e11c9b20fbc' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_6a9aaef69564ff07' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_95bfbdfd0f5c6a1d' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_adc2462973a05e1e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_c2e6db930516ac1f' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_ec0d88e95b7108ff' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_a4f1b641d425de60' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_6d2f09a3f7b93ef4' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_b195e77e0423660d' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1a7f5dae07be8829' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_29fb710ed1b5ef69' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_8163153da8a766d9' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_f35b4d2d03fe6bfa' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_98df9ebd8d461763' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_0002435a459ba446' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_6d539896a8867410' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1ff15d2a0c2b6927' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_c27d73cae11c686e' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_91fa8b122c35b17a' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_50a837a1fdb8c93b' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_efcc3fae8f4ca8fc' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_1b1dd74593f84a94' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_99b540f5e23bb599' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_ccf1600879b4abed' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_ebfadfa65d14dcd3' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_6dd4770813f20efe' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_b261d9d6bf96a261' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_a248a4a98a2960d3' for testing
+    sql_migration_test.go:587: Creating new Postgres DB 'test_11545f443cecd55c' for testing
+    sql_migration_test.go:582: [rapid] OK, passed 100 tests (12m30.88937823s)
+--- PASS: TestMigrateSingleInvoiceRapid (917.41s)
+    --- PASS: TestMigrateSingleInvoiceRapid/SQLite (166.45s)
+    --- PASS: TestMigrateSingleInvoiceRapid/Postgres (750.93s)
+=== RUN   TestInvoicesSettledSinceSingleConnection
+    sql_store_tx_test.go:17: Creating new SQLite DB for testing
+--- PASS: TestInvoicesSettledSinceSingleConnection (1.79s)
+=== RUN   TestUpdateHTLC
+=== PAUSE TestUpdateHTLC
+=== RUN   TestResolveReplayedHtlcSettled
+=== PAUSE TestResolveReplayedHtlcSettled
+=== RUN   TestUpdateInvoiceRejectsAmpWithoutMPP
+=== PAUSE TestUpdateInvoiceRejectsAmpWithoutMPP
+=== RUN   TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+=== PAUSE TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+=== RUN   TestUpdateMppRejectsStaleShard
+=== PAUSE TestUpdateMppRejectsStaleShard
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle
+=== RUN   TestUpdateLegacyValidatesKeysendRecord
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord
+=== RUN   TestUpdateMppRejectsSettledAmpSet
+=== PAUSE TestUpdateMppRejectsSettledAmpSet
+=== RUN   TestBoat12SQLStore
+=== RUN   TestBoat12SQLStore/SQLite
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip
+=== RUN   TestBoat12SQLStore/SQLite/Boat11Invoice
+=== PAUSE TestBoat12SQLStore/SQLite/Boat11Invoice
+=== RUN   TestBoat12SQLStore/SQLite/DeleteCascades
+=== PAUSE TestBoat12SQLStore/SQLite/DeleteCascades
+=== RUN   TestBoat12SQLStore/SQLite/RejectsAMP
+=== PAUSE TestBoat12SQLStore/SQLite/RejectsAMP
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/SQLite/ListPaths
+=== PAUSE TestBoat12SQLStore/SQLite/ListPaths
+=== RUN   TestBoat12SQLStore/SQLite/AddWithHtlcs
+=== PAUSE TestBoat12SQLStore/SQLite/AddWithHtlcs
+=== RUN   TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== PAUSE TestBoat12SQLStore/SQLite/AddHtlcRollback
+=== RUN   TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+=== PAUSE TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== CONT  TestBoat12SQLStore/SQLite/ListPaths
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+=== RUN   TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+=== PAUSE TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+=== NAME  TestBoat12SQLStore/SQLite/ListPaths
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/DeleteCascades
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+=== RUN   TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+=== PAUSE TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+=== CONT  TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== NAME  TestBoat12SQLStore/SQLite/RoundTrip/with_offer
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/AddHtlcRollback
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/AddWithHtlcs
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RejectsAMP
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/Boat11Invoice
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/RoundTrip/without_offer
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== CONT  TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode
+    boat12_invoice_test.go:99: Creating new SQLite DB for testing
+=== RUN   TestBoat12SQLStore/Postgres
+=== RUN   TestBoat12SQLStore/Postgres/RoundTrip
+=== PAUSE TestBoat12SQLStore/Postgres/RoundTrip
+=== RUN   TestBoat12SQLStore/Postgres/Boat11Invoice
+=== PAUSE TestBoat12SQLStore/Postgres/Boat11Invoice
+=== RUN   TestBoat12SQLStore/Postgres/DeleteCascades
+=== PAUSE TestBoat12SQLStore/Postgres/DeleteCascades
+=== RUN   TestBoat12SQLStore/Postgres/RejectsAMP
+=== PAUSE TestBoat12SQLStore/Postgres/RejectsAMP
+=== RUN   TestBoat12SQLStore/Postgres/EnvelopeChecks
+=== PAUSE TestBoat12SQLStore/Postgres/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/Postgres/ListPaths
+=== PAUSE TestBoat12SQLStore/Postgres/ListPaths
+=== RUN   TestBoat12SQLStore/Postgres/AddWithHtlcs
+=== PAUSE TestBoat12SQLStore/Postgres/AddWithHtlcs
+=== RUN   TestBoat12SQLStore/Postgres/AddHtlcRollback
+=== PAUSE TestBoat12SQLStore/Postgres/AddHtlcRollback
+=== RUN   TestBoat12SQLStore/Postgres/DeleteCanceledKeepsBoat12
+=== PAUSE TestBoat12SQLStore/Postgres/DeleteCanceledKeepsBoat12
+=== CONT  TestBoat12SQLStore/Postgres/RoundTrip
+=== RUN   TestBoat12SQLStore/Postgres/RoundTrip/with_offer
+=== PAUSE TestBoat12SQLStore/Postgres/RoundTrip/with_offer
+=== RUN   TestBoat12SQLStore/Postgres/RoundTrip/without_offer
+=== PAUSE TestBoat12SQLStore/Postgres/RoundTrip/without_offer
+=== RUN   TestBoat12SQLStore/Postgres/RoundTrip/without_quantity_and_payer_note
+=== PAUSE TestBoat12SQLStore/Postgres/RoundTrip/without_quantity_and_payer_note
+=== CONT  TestBoat12SQLStore/Postgres/RoundTrip/with_offer
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_5acf6d541d2b00bd' for testing
+=== CONT  TestBoat12SQLStore/Postgres/DeleteCanceledKeepsBoat12
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_68de02595022f442' for testing
+=== CONT  TestBoat12SQLStore/Postgres/AddHtlcRollback
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_c4fa676a25f7c9fb' for testing
+=== CONT  TestBoat12SQLStore/Postgres/AddWithHtlcs
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_d7886274a1921384' for testing
+=== CONT  TestBoat12SQLStore/Postgres/ListPaths
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_242203d6394b3c4c' for testing
+=== CONT  TestBoat12SQLStore/Postgres/EnvelopeChecks
+=== RUN   TestBoat12SQLStore/Postgres/EnvelopeChecks/no_envelope
+=== PAUSE TestBoat12SQLStore/Postgres/EnvelopeChecks/no_envelope
+=== RUN   TestBoat12SQLStore/Postgres/EnvelopeChecks/envelope_that_does_not_decode
+=== PAUSE TestBoat12SQLStore/Postgres/EnvelopeChecks/envelope_that_does_not_decode
+=== CONT  TestBoat12SQLStore/Postgres/RejectsAMP
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_129f6489f26f3c44' for testing
+=== CONT  TestBoat12SQLStore/Postgres/DeleteCascades
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_9ddf4143298f9a57' for testing
+=== CONT  TestBoat12SQLStore/Postgres/Boat11Invoice
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_f2f837fc0c2e55c5' for testing
+=== CONT  TestBoat12SQLStore/Postgres/RoundTrip/without_quantity_and_payer_note
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_1425da74f576a167' for testing
+=== CONT  TestBoat12SQLStore/Postgres/RoundTrip/without_offer
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_a92efb104c649a88' for testing
+=== CONT  TestBoat12SQLStore/Postgres/EnvelopeChecks/no_envelope
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_4334e1bf728b8a4d' for testing
+=== CONT  TestBoat12SQLStore/Postgres/EnvelopeChecks/envelope_that_does_not_decode
+    boat12_invoice_test.go:114: Creating new Postgres DB 'test_ca9b572624818287' for testing
+--- PASS: TestBoat12SQLStore (50.97s)
+    --- PASS: TestBoat12SQLStore/SQLite (0.00s)
+        --- PASS: TestBoat12SQLStore/SQLite/DeleteCanceledKeepsBoat12 (3.19s)
+        --- PASS: TestBoat12SQLStore/SQLite/DeleteCascades (3.28s)
+        --- PASS: TestBoat12SQLStore/SQLite/ListPaths (3.41s)
+        --- PASS: TestBoat12SQLStore/SQLite/AddHtlcRollback (3.02s)
+        --- PASS: TestBoat12SQLStore/SQLite/AddWithHtlcs (3.06s)
+        --- PASS: TestBoat12SQLStore/SQLite/RejectsAMP (3.12s)
+        --- PASS: TestBoat12SQLStore/SQLite/Boat11Invoice (3.55s)
+        --- PASS: TestBoat12SQLStore/SQLite/RoundTrip (0.00s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/with_offer (3.08s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/without_quantity_and_payer_note (3.14s)
+            --- PASS: TestBoat12SQLStore/SQLite/RoundTrip/without_offer (3.40s)
+        --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks (0.00s)
+            --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks/envelope_that_does_not_decode (3.24s)
+            --- PASS: TestBoat12SQLStore/SQLite/EnvelopeChecks/no_envelope (3.46s)
+    --- PASS: TestBoat12SQLStore/Postgres (0.08s)
+        --- PASS: TestBoat12SQLStore/Postgres/AddWithHtlcs (14.22s)
+        --- PASS: TestBoat12SQLStore/Postgres/AddHtlcRollback (14.40s)
+        --- PASS: TestBoat12SQLStore/Postgres/DeleteCanceledKeepsBoat12 (14.67s)
+        --- PASS: TestBoat12SQLStore/Postgres/ListPaths (13.77s)
+        --- PASS: TestBoat12SQLStore/Postgres/DeleteCascades (13.59s)
+        --- PASS: TestBoat12SQLStore/Postgres/RejectsAMP (13.90s)
+        --- PASS: TestBoat12SQLStore/Postgres/Boat11Invoice (13.58s)
+        --- PASS: TestBoat12SQLStore/Postgres/RoundTrip (0.00s)
+            --- PASS: TestBoat12SQLStore/Postgres/RoundTrip/with_offer (14.04s)
+            --- PASS: TestBoat12SQLStore/Postgres/RoundTrip/without_offer (12.64s)
+            --- PASS: TestBoat12SQLStore/Postgres/RoundTrip/without_quantity_and_payer_note (13.11s)
+        --- PASS: TestBoat12SQLStore/Postgres/EnvelopeChecks (0.00s)
+            --- PASS: TestBoat12SQLStore/Postgres/EnvelopeChecks/envelope_that_does_not_decode (12.66s)
+            --- PASS: TestBoat12SQLStore/Postgres/EnvelopeChecks/no_envelope (12.90s)
+=== RUN   TestBoat12SettlesWhileOfferActive
+=== PAUSE TestBoat12SettlesWhileOfferActive
+=== RUN   TestBoat12RefusesShardAfterOfferDisabled
+=== PAUSE TestBoat12RefusesShardAfterOfferDisabled
+=== RUN   TestBoat12SettlesInvoiceWithoutOffer
+=== PAUSE TestBoat12SettlesInvoiceWithoutOffer
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID
+=== RUN   TestBoat12SendsOpenAtWrite
+=== PAUSE TestBoat12SendsOpenAtWrite
+=== RUN   TestBoat12FailedFirstShardLeavesNoRow
+=== PAUSE TestBoat12FailedFirstShardLeavesNoRow
+=== RUN   TestBoat12MppTimeoutFreesSet
+=== PAUSE TestBoat12MppTimeoutFreesSet
+=== RUN   TestBoat12CancelSetFreesSet
+=== PAUSE TestBoat12CancelSetFreesSet
+=== RUN   TestBoat12PartSettlesOnchain
+=== PAUSE TestBoat12PartSettlesOnchain
+=== RUN   TestBoat12ReleasedPartLostOnchain
+=== PAUSE TestBoat12ReleasedPartLostOnchain
+=== RUN   TestBoat12InterceptorSeesMemorySet
+=== PAUSE TestBoat12InterceptorSeesMemorySet
+=== RUN   TestBoat12WriteFailKeepsPreimage
+=== PAUSE TestBoat12WriteFailKeepsPreimage
+=== RUN   TestBoat12LostWriteAckUsesRow
+=== PAUSE TestBoat12LostWriteAckUsesRow
+=== RUN   TestBoat12RefusesHtlcWithoutPathID
+=== PAUSE TestBoat12RefusesHtlcWithoutPathID
+=== RUN   TestBoat12RestartDuringAccumulation
+=== PAUSE TestBoat12RestartDuringAccumulation
+=== RUN   TestBoat12ReplayAfterWrite
+=== PAUSE TestBoat12ReplayAfterWrite
+=== RUN   TestBoat12ReplayRefusedAfterRestart
+=== PAUSE TestBoat12ReplayRefusedAfterRestart
+=== RUN   TestBoat12ReplayAfterExpiry
+=== PAUSE TestBoat12ReplayAfterExpiry
+=== RUN   TestBoat12CancelWritesCanceledRow
+=== PAUSE TestBoat12CancelWritesCanceledRow
+=== RUN   TestBoat12CancelUnknownHash
+=== PAUSE TestBoat12CancelUnknownHash
+=== RUN   TestInvoiceRegistry
+=== RUN   TestInvoiceRegistry/SettleInvoice_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoice_KV
+=== RUN   TestInvoiceRegistry/SettleInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoice_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+=== RUN   TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+=== PAUSE TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_KV
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_KV
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_SQLite
+=== RUN   TestInvoiceRegistry/SettleHoldInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/SettleHoldInvoice_Postgres
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_KV
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelHoldInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/CancelHoldInvoice_Postgres
+=== RUN   TestInvoiceRegistry/UnknownInvoice_KV
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_KV
+=== RUN   TestInvoiceRegistry/UnknownInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_SQLite
+=== RUN   TestInvoiceRegistry/UnknownInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/UnknownInvoice_Postgres
+=== RUN   TestInvoiceRegistry/KeySend_KV
+=== PAUSE TestInvoiceRegistry/KeySend_KV
+=== RUN   TestInvoiceRegistry/KeySend_SQLite
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite
+=== RUN   TestInvoiceRegistry/KeySend_Postgres
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres
+=== RUN   TestInvoiceRegistry/MppPayment_KV
+=== PAUSE TestInvoiceRegistry/MppPayment_KV
+=== RUN   TestInvoiceRegistry/MppPayment_SQLite
+=== PAUSE TestInvoiceRegistry/MppPayment_SQLite
+=== RUN   TestInvoiceRegistry/MppPayment_Postgres
+=== PAUSE TestInvoiceRegistry/MppPayment_Postgres
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+=== RUN   TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+=== PAUSE TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+=== PAUSE TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+=== RUN   TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+=== PAUSE TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+=== RUN   TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+=== RUN   TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+=== PAUSE TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+=== RUN   TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+=== PAUSE TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+=== RUN   TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+=== PAUSE TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+=== RUN   TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+=== PAUSE TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+=== RUN   TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+=== PAUSE TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+=== RUN   TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+=== PAUSE TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/ordinary_payment_uses_one_lookup
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/lookup_error_is_retryable
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_survives_lookup_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_survives_lookup_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/new_htlc_interceptor_error
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/canceled_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_KV/settled_AMP_replay_bypasses_interceptor
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/ordinary_payment_uses_one_lookup
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/lookup_error_is_retryable
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_survives_lookup_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_survives_lookup_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/new_htlc_interceptor_error
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/canceled_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_SQLite/settled_AMP_replay_bypasses_interceptor
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7ad8d06eca7022ae' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8ddc311aabe31da6' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_bfa86885530e2e65' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_284cd9eb4642c51a' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_209c368eb27b0c3f' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_55e7d10dd1b3501c' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_787cbd0ee1f105f2' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7cb816c4918d2539' for testing
+=== RUN   TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_bcc101d3cf75bed9' for testing
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimage_KV
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimage_KV
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite
+=== RUN   TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+=== PAUSE TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+=== RUN   TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV
+=== PAUSE TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV
+=== RUN   TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite
+=== RUN   TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+=== RUN   TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV
+=== PAUSE TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV
+=== RUN   TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite
+=== PAUSE TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite
+=== RUN   TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+=== PAUSE TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+=== CONT  TestInvoiceRegistry/SettleInvoice_KV
+=== CONT  TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f63eb32eb6879b3d' for testing
+=== CONT  TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_df425f9f65215d05' for testing
+=== CONT  TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV
+=== CONT  TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8cc95b0ffb987c9c' for testing
+=== CONT  TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d57c5077f6ccbc74' for testing
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_4fedfdb42c2ec19a' for testing
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/LookupAMPHtlcPreimage_KV
+=== CONT  TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_60b40f1fd30744a9' for testing
+=== CONT  TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV
+=== CONT  TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_25e084fa163b3d13' for testing
+=== CONT  TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV
+=== CONT  TestInvoiceRegistry/FailPartialAMPPayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_e68ff423f7ba7ef4' for testing
+=== CONT  TestInvoiceRegistry/FailPartialAMPPayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/FailPartialAMPPayment_KV
+=== CONT  TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_17b9bfe418a9382a' for testing
+=== CONT  TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/CancelInvoice_SQLite
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect
+=== RUN   TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect
+=== CONT  TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV
+=== CONT  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_ea57e1991bf75fd9' for testing
+=== CONT  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MppPaymentWithOverpayment_KV
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MppPayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_76283919f7df2a38' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c11a41605a902593' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MppPayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MppPayment_KV
+=== CONT  TestInvoiceRegistry/HoldKeysend_Postgres
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres/settle
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres/settle
+=== RUN   TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+=== PAUSE TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+=== CONT  TestInvoiceRegistry/HoldKeysend_SQLite
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite/settle
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite/settle
+=== RUN   TestInvoiceRegistry/HoldKeysend_SQLite/timeout
+=== PAUSE TestInvoiceRegistry/HoldKeysend_SQLite/timeout
+=== CONT  TestInvoiceRegistry/HoldKeysend_KV
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV/settle
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV/settle
+=== RUN   TestInvoiceRegistry/HoldKeysend_KV/timeout
+=== PAUSE TestInvoiceRegistry/HoldKeysend_KV/timeout
+=== CONT  TestInvoiceRegistry/KeySend_Postgres
+=== RUN   TestInvoiceRegistry/KeySend_Postgres/enabled
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres/enabled
+=== RUN   TestInvoiceRegistry/KeySend_Postgres/disabled
+=== PAUSE TestInvoiceRegistry/KeySend_Postgres/disabled
+=== CONT  TestInvoiceRegistry/KeySend_SQLite
+=== RUN   TestInvoiceRegistry/KeySend_SQLite/enabled
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite/enabled
+=== RUN   TestInvoiceRegistry/KeySend_SQLite/disabled
+=== PAUSE TestInvoiceRegistry/KeySend_SQLite/disabled
+=== CONT  TestInvoiceRegistry/KeySend_KV
+=== RUN   TestInvoiceRegistry/KeySend_KV/enabled
+=== PAUSE TestInvoiceRegistry/KeySend_KV/enabled
+=== RUN   TestInvoiceRegistry/KeySend_KV/disabled
+=== PAUSE TestInvoiceRegistry/KeySend_KV/disabled
+=== CONT  TestInvoiceRegistry/UnknownInvoice_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_58e0bbb519172403' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_888ec4197f9b85c6' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/UnknownInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_e026459257aa3a83' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/UnknownInvoice_KV
+=== CONT  TestInvoiceRegistry/CancelHoldInvoice_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_ec0afe60a4b85dfd' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelHoldInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_21b382f2922bb941' for testing
+=== CONT  TestInvoiceRegistry/CancelHoldInvoice_KV
+=== CONT  TestInvoiceRegistry/SettleHoldInvoice_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d1b3ab512424402c' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleHoldInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleHoldInvoice_KV
+=== CONT  TestInvoiceRegistry/CancelInvoice_Postgres
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+=== RUN   TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards
+=== RUN   TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards
+=== PAUSE TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_bf64a5ca03bb7b55' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_ca6ada0ec7b453df' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d75da08590af0859' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_3898748b3e5980cf' for testing
+=== CONT  TestInvoiceRegistry/AMPWithoutMPPPayload_KV
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_894963444bcbd17e' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_b498e70773a9deb2' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_a3017c861c6fe7ec' for testing
+=== CONT  TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_KV
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV/garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV/garbage_collect
+=== RUN   TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect
+=== PAUSE TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails
+=== RUN   TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome
+=== PAUSE TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_Postgres
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_SQLite
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_KV
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence
+=== RUN   TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence
+=== PAUSE TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f56940cc190025a8' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_47bb5e8fb4483c77' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV
+=== CONT  TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_17a550f5a4f39120' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV
+=== CONT  TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_3cd4d6ff5891518b' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_e2211f8ad28a3f49' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleMixedRecovery_KV
+=== CONT  TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_eb841dba414d4e44' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_b8f274d8ac28945c' for testing
+=== CONT  TestInvoiceRegistry/PendingSettleOnChainLoss_KV
+=== CONT  TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_14c0c131b0e51d31' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires
+=== CONT  TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV
+=== CONT  TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_be6b6f914170bdd3' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_941f2cae2bc684fb' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/MultipleSetHeightExpiry_KV
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+=== CONT  TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry
+=== RUN   TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires
+=== PAUSE TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires
+=== CONT  TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_45394fdf91dc0557' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV
+=== CONT  TestInvoiceRegistry/SettleInvoice_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_0ee753777b29b1e0' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_221ba625ba83ed45' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV
+=== CONT  TestInvoiceRegistry/SettleInvoice_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_a76dc481049761a9' for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_cd9b9235e54e8f5b' for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7ea46f1fbb3be840' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d131482a328fe6e0' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_617b862afc83e354' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_5ea204ba2ec85199' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d32923153126e742' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f84f578995588671' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_ad3f8399eae8ce29' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_Postgres/settle
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_35b8c77e5ed795bb' for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_SQLite/settle
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_Postgres/timeout
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_2af5a2579700710a' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_059253cc06223454' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_KV/settle
+=== CONT  TestInvoiceRegistry/HoldKeysend_SQLite/timeout
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_Postgres/enabled
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_bb06d5d689b54dc1' for testing
+=== CONT  TestInvoiceRegistry/HoldKeysend_KV/timeout
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d0d37c08cb228713' for testing
+=== CONT  TestInvoiceRegistry/KeySend_SQLite/enabled
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_Postgres/disabled
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_14db69d972c85c16' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_KV/enabled
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_841a376ee03e1256' for testing
+=== CONT  TestInvoiceRegistry/KeySend_SQLite/disabled
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/KeySend_KV/disabled
+=== CONT  TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8bd3b298c7ab5095' for testing
+=== CONT  TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_2132e8c5c44dc1e4' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c268b7f1383a3be6' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d03459e4ff93c085' for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_389d902e66795feb' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_58626f9a15f691e0' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c3478e16a7659fdd' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_a3cf4235b0e6b881' for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7fbe9585400a3984' for testing
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome
+=== CONT  TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_57e20b386193e0ca' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_9d27e3e1e02301a5' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence
+=== CONT  TestInvoiceRegistry/CancelInvoice_KV/garbage_collect
+=== CONT  TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_3db2d19ffbd52fb1' for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_4192f03849ab6fc1' for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_3dc36505f3de03bf' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_a007b746d05c95a1' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_89fe5e8ea515b87f' for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_4e5ae78e8333a829' for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+    invoiceregistry_test.go:677: Creating new SQLite DB for testing
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_dc16ce1794803d15' for testing
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry
+=== CONT  TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires
+=== NAME  TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_6e89b09ff9ad5016' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_49048a60dd970211' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_429ed86bd86e668a' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d5a9fee5e9b541ce' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_24a959c39d09c0ed' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_6f9a711c55825e08' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_848d7f36240e4d4a' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_24ff9382689cca06' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_53881ad80174d1ab' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7a019abc0def3d23' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_213581c9c641f83e' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c2d5c10a1bea3b75' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_cda1048d62514793' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_82041e2902154633' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_db2f2a9c90c53601' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8b355a253918f29d' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f3467a319f938e0d' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_2afb477657a5ca64' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_439d0ed9fc2da9de' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7cef52ca6a611a1b' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_02fb8f6c11f60390' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_1aa86ee47893b717' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_684a4bc55a132f2b' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_148de4add8dd5cda' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_6d2ce0c342429ff3' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_de4a3c50a1af4c55' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7c9c701fa60e4d16' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_528796ccb5f552a8' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_578cac597d7c9aa5' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_e6418b0d09e15158' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_22059bb1c29cb9b5' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8f332f54225c064d' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c0f7e995bfb5d5a1' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_535a5bb88a773b7c' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_31c631ace9c74240' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f84ab466b7831854' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_79d37ec4c3871243' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_85c237102c6f1e60' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_6da9457ee6294e8d' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f2aefa88e610dc09' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_2f8f5d0d7af247b5' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_014bcaa7a673d506' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c8e38ee0fc2ce6fc' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_0d7dc54a4f8009d6' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_95a178e594d0aada' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_b21580b2a55eb748' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8ef80c74b63ddb2f' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_185f2fc5cfc5a3e8' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_36725ddc038f350f' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_3cd0423eae6dfebd' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_1aec9a8032c9c0e9' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_a72290841b5cefb1' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_35fd0e25eeb6fb85' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7b0c3eaf8de0e06d' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_7c4c922605e51c54' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f92636f21ad70fac' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_e8b586ca91dc81f4' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_66b4d37f2370c72f' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_ef8f031d45722ae2' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f0cd93e48ac5244b' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_82d16ee6236e800a' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_8a36feed27cca4d5' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_ca61b84222394275' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_35bbf9535dccc9f3' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_a993a16564c8cbd5' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_c8cd4f002b63ab49' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_805238603bedaf22' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_d431581ab45aa007' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_18c2fa366de8f69f' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_4c3822a9fe173342' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_f3bb8d42e606916f' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_249d1f28961a479a' for testing
+    invoiceregistry_test.go:679: Creating new Postgres DB 'test_059674fa3f7770be' for testing
+--- PASS: TestInvoiceRegistry (97.62s)
+    --- PASS: TestInvoiceRegistry/ProcessingErrors_KV (1.82s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/ordinary_payment_uses_one_lookup (0.22s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/lookup_error_is_retryable (0.07s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_survives_lookup_error (0.20s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_survives_lookup_error (0.21s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/new_htlc_interceptor_error (0.13s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/settled_replay_bypasses_interceptor (0.18s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/accepted_replay_bypasses_interceptor (0.29s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/canceled_replay_bypasses_interceptor (0.37s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_KV/settled_AMP_replay_bypasses_interceptor (0.14s)
+    --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite (16.65s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/ordinary_payment_uses_one_lookup (2.28s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/lookup_error_is_retryable (1.89s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_survives_lookup_error (2.00s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_survives_lookup_error (1.39s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/new_htlc_interceptor_error (2.12s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/settled_replay_bypasses_interceptor (1.82s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/accepted_replay_bypasses_interceptor (1.51s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/canceled_replay_bypasses_interceptor (1.88s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_SQLite/settled_AMP_replay_bypasses_interceptor (1.76s)
+    --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres (79.14s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/ordinary_payment_uses_one_lookup (7.33s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/lookup_error_is_retryable (6.00s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_survives_lookup_error (5.44s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_survives_lookup_error (6.43s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/new_htlc_interceptor_error (9.83s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_replay_bypasses_interceptor (15.31s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/accepted_replay_bypasses_interceptor (12.70s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/canceled_replay_bypasses_interceptor (8.32s)
+        --- PASS: TestInvoiceRegistry/ProcessingErrors_Postgres/settled_AMP_replay_bypasses_interceptor (7.77s)
+    --- PASS: TestInvoiceRegistry/SettleInvoice_KV (0.70s)
+    --- PASS: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_KV (0.36s)
+    --- PASS: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_SQLite (4.02s)
+    --- PASS: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_SQLite (3.81s)
+    --- PASS: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_KV (0.45s)
+    --- PASS: TestInvoiceRegistry/ReplayedHoldKeysendNearExpiry_Postgres (14.77s)
+    --- PASS: TestInvoiceRegistry/ReplayedAMPHtlcNearExpiry_Postgres (15.20s)
+    --- PASS: TestInvoiceRegistry/InvoiceExpiryWithRegistry_Postgres (16.38s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_KV (0.56s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_SQLite (3.08s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimage_KV (0.25s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimage_SQLite (3.14s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimageSetIsolation_Postgres (13.37s)
+    --- PASS: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_KV (0.47s)
+    --- PASS: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_SQLite (3.22s)
+    --- PASS: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_SQLite (3.00s)
+    --- PASS: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_KV (0.47s)
+    --- PASS: TestInvoiceRegistry/LookupAMPHtlcPreimage_Postgres (12.39s)
+    --- PASS: TestInvoiceRegistry/AmpReconstructionFailCancelsSetOnly_Postgres (12.87s)
+    --- PASS: TestInvoiceRegistry/FailPartialAMPPayment_KV (0.64s)
+    --- PASS: TestInvoiceRegistry/FailPartialAMPPayment_SQLite (3.12s)
+    --- PASS: TestInvoiceRegistry/CancelAMPInvoicePendingHTLCs_Postgres (12.45s)
+    --- PASS: TestInvoiceRegistry/FailPartialMPPPaymentExternal_KV (0.42s)
+    --- PASS: TestInvoiceRegistry/FailPartialMPPPaymentExternal_SQLite (3.62s)
+    --- PASS: TestInvoiceRegistry/InvoiceExpiryWithRegistry_KV (1.89s)
+    --- PASS: TestInvoiceRegistry/InvoiceExpiryWithRegistry_SQLite (3.71s)
+    --- PASS: TestInvoiceRegistry/FailPartialAMPPayment_Postgres (12.15s)
+    --- PASS: TestInvoiceRegistry/FailPartialMPPPaymentExternal_Postgres (12.00s)
+    --- PASS: TestInvoiceRegistry/MppPayment_Postgres (11.45s)
+    --- PASS: TestInvoiceRegistry/MppPayment_SQLite (2.48s)
+    --- PASS: TestInvoiceRegistry/MppPayment_KV (0.49s)
+    --- PASS: TestInvoiceRegistry/UnknownInvoice_Postgres (10.63s)
+    --- PASS: TestInvoiceRegistry/UnknownInvoice_SQLite (2.79s)
+    --- PASS: TestInvoiceRegistry/UnknownInvoice_KV (0.10s)
+    --- PASS: TestInvoiceRegistry/MppPaymentWithOverpayment_KV (42.29s)
+    --- PASS: TestInvoiceRegistry/CancelHoldInvoice_Postgres (12.84s)
+    --- PASS: TestInvoiceRegistry/CancelHoldInvoice_SQLite (3.46s)
+    --- PASS: TestInvoiceRegistry/CancelHoldInvoice_KV (0.28s)
+    --- PASS: TestInvoiceRegistry/SettleHoldInvoice_SQLite (3.88s)
+    --- PASS: TestInvoiceRegistry/SettleHoldInvoice_KV (0.60s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_SQLite (3.80s)
+    --- PASS: TestInvoiceRegistry/SettleHoldInvoice_Postgres (15.03s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_SQLite (3.08s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_KV (0.41s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPExistingInvoice_Postgres (13.71s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPPayload_SQLite (2.90s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPPayload_KV (0.09s)
+    --- PASS: TestInvoiceRegistry/AMPWithoutMPPPayload_Postgres (12.20s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_SQLite (2.71s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_KV (0.39s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequiredOptionalGrace_Postgres (12.94s)
+    --- PASS: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_SQLite (3.06s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_Postgres (13.18s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRetryFailedWrite_SQLite (4.50s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRetryFailedWrite_KV (1.27s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRetryFailedWrite_Postgres (13.43s)
+    --- PASS: TestInvoiceRegistry/PendingSettleOnChainLoss_SQLite (3.41s)
+    --- PASS: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_KV (0.56s)
+    --- PASS: TestInvoiceRegistry/PendingSettleDuplicateReconcileOnStart_Postgres (13.25s)
+    --- PASS: TestInvoiceRegistry/PendingSettleMixedRecovery_SQLite (3.63s)
+    --- PASS: TestInvoiceRegistry/PendingSettleMixedRecovery_KV (0.47s)
+    --- PASS: TestInvoiceRegistry/PendingSettleMixedRecovery_Postgres (14.33s)
+    --- PASS: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_SQLite (3.72s)
+    --- PASS: TestInvoiceRegistry/PendingSettleOnChainLoss_KV (0.37s)
+    --- PASS: TestInvoiceRegistry/PendingSettleOnChainLoss_Postgres (12.97s)
+    --- PASS: TestInvoiceRegistry/SettleInvoicePaymentAddrRequired_KV (0.26s)
+    --- PASS: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_Postgres (13.32s)
+    --- PASS: TestInvoiceRegistry/MultipleSetHeightExpiry_SQLite (3.31s)
+    --- PASS: TestInvoiceRegistry/MultipleSetHeightExpiry_KV (0.55s)
+    --- PASS: TestInvoiceRegistry/MultipleSetHeightExpiry_Postgres (11.91s)
+    --- PASS: TestInvoiceRegistry/OldInvoiceRemovalOnStart_SQLite (2.92s)
+    --- PASS: TestInvoiceRegistry/OldInvoiceRemovalOnStart_KV (1.00s)
+    --- PASS: TestInvoiceRegistry/OldInvoiceRemovalOnStart_Postgres (12.43s)
+    --- PASS: TestInvoiceRegistry/SubscribeBacklogNoDuplicate_KV (1.03s)
+    --- PASS: TestInvoiceRegistry/SettleInvoice_Postgres (12.38s)
+    --- PASS: TestInvoiceRegistry/SettleInvoice_SQLite (2.91s)
+    --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_one_shard (2.60s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/disabled_valid_multiple_shards (3.70s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_multiple_shards (5.49s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_valid_multiple_shards (3.10s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_SQLite/enabled_invalid_one_shard (4.93s)
+    --- PASS: TestInvoiceRegistry/CancelInvoice_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_SQLite/garbage_collect (2.68s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_SQLite/no_garbage_collect (3.10s)
+    --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_one_shard (14.18s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_multiple_shards (16.57s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/disabled_valid_multiple_shards (13.21s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_invalid_one_shard (15.22s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_Postgres/enabled_valid_multiple_shards (12.64s)
+    --- PASS: TestInvoiceRegistry/HoldKeysend_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_SQLite/settle (2.75s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_SQLite/timeout (3.43s)
+    --- PASS: TestInvoiceRegistry/HoldKeysend_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_Postgres/settle (12.52s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_Postgres/timeout (13.21s)
+    --- PASS: TestInvoiceRegistry/HoldKeysend_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_KV/settle (0.45s)
+        --- PASS: TestInvoiceRegistry/HoldKeysend_KV/timeout (0.39s)
+    --- PASS: TestInvoiceRegistry/KeySend_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/KeySend_Postgres/enabled (13.32s)
+        --- PASS: TestInvoiceRegistry/KeySend_Postgres/disabled (11.39s)
+    --- PASS: TestInvoiceRegistry/KeySend_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/KeySend_KV/enabled (1.59s)
+        --- PASS: TestInvoiceRegistry/KeySend_KV/disabled (0.18s)
+    --- PASS: TestInvoiceRegistry/KeySend_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/KeySend_SQLite/enabled (4.23s)
+        --- PASS: TestInvoiceRegistry/KeySend_SQLite/disabled (3.39s)
+    --- PASS: TestInvoiceRegistry/CancelInvoice_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_Postgres/garbage_collect (14.01s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_Postgres/no_garbage_collect (13.42s)
+    --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_one_shard (0.28s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/disabled_valid_multiple_shards (0.12s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_multiple_shards (2.35s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_valid_multiple_shards (0.49s)
+        --- PASS: TestInvoiceRegistry/SpontaneousAmpPayment_KV/enabled_invalid_one_shard (2.22s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/failure_recorded_during_scan (3.09s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/no_recorded_outcome (3.21s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_SQLite/record_recheck_fails (4.16s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/failure_recorded_during_scan (13.36s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/no_recorded_outcome (14.55s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_Postgres/record_recheck_fails (13.58s)
+    --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/failure_recorded_during_scan (0.43s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/no_recorded_outcome (0.34s)
+        --- PASS: TestInvoiceRegistry/PendingSettleRecordedOutcomeWins_KV/record_recheck_fails (0.32s)
+    --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/empty_startup_evidence (3.57s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_SQLite/failed_startup_evidence (3.28s)
+    --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_KV/empty_startup_evidence (0.28s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_KV/failed_startup_evidence (0.26s)
+    --- PASS: TestInvoiceRegistry/CancelInvoice_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_KV/garbage_collect (0.21s)
+        --- PASS: TestInvoiceRegistry/CancelInvoice_KV/no_garbage_collect (0.20s)
+    --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/empty_startup_evidence (12.45s)
+        --- PASS: TestInvoiceRegistry/PendingSettleInferOnTick_Postgres/failed_startup_evidence (11.57s)
+    --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite (0.00s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_settled_before_expiry (4.02s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_settled_before_expiry (4.43s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/mpp_expires (3.75s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_SQLite/single_shot_expires (3.28s)
+    --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres (0.00s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_settled_before_expiry (15.29s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_expires (15.56s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/mpp_settled_before_expiry (15.27s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_Postgres/single_shot_expires (14.61s)
+    --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV (0.00s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_settled_before_expiry (0.40s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_expires (0.44s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/single_shot_expires (0.45s)
+        --- PASS: TestInvoiceRegistry/HeightExpiryWithRegistry_KV/mpp_settled_before_expiry (0.72s)
+    --- PASS: TestInvoiceRegistry/MppPaymentWithOverpayment_SQLite (345.39s)
+    --- PASS: TestInvoiceRegistry/MppPaymentWithOverpayment_Postgres (1029.59s)
+=== RUN   TestInvoices
+=== RUN   TestInvoices/InvoiceWorkflow_KV
+=== PAUSE TestInvoices/InvoiceWorkflow_KV
+=== RUN   TestInvoices/InvoiceWorkflow_SQLite
+=== PAUSE TestInvoices/InvoiceWorkflow_SQLite
+=== RUN   TestInvoices/InvoiceWorkflow_Postgres
+=== PAUSE TestInvoices/InvoiceWorkflow_Postgres
+=== RUN   TestInvoices/AddDuplicatePayAddr_KV
+=== PAUSE TestInvoices/AddDuplicatePayAddr_KV
+=== RUN   TestInvoices/AddDuplicatePayAddr_SQLite
+=== PAUSE TestInvoices/AddDuplicatePayAddr_SQLite
+=== RUN   TestInvoices/AddDuplicatePayAddr_Postgres
+=== PAUSE TestInvoices/AddDuplicatePayAddr_Postgres
+=== RUN   TestInvoices/AddDuplicateKeysendPayAddr_KV
+=== PAUSE TestInvoices/AddDuplicateKeysendPayAddr_KV
+=== RUN   TestInvoices/AddDuplicateKeysendPayAddr_SQLite
+=== PAUSE TestInvoices/AddDuplicateKeysendPayAddr_SQLite
+=== RUN   TestInvoices/AddDuplicateKeysendPayAddr_Postgres
+=== PAUSE TestInvoices/AddDuplicateKeysendPayAddr_Postgres
+=== RUN   TestInvoices/FailInvoiceLookupMPPPayAddrOnly_KV
+=== PAUSE TestInvoices/FailInvoiceLookupMPPPayAddrOnly_KV
+=== RUN   TestInvoices/FailInvoiceLookupMPPPayAddrOnly_SQLite
+=== PAUSE TestInvoices/FailInvoiceLookupMPPPayAddrOnly_SQLite
+=== RUN   TestInvoices/FailInvoiceLookupMPPPayAddrOnly_Postgres
+=== PAUSE TestInvoices/FailInvoiceLookupMPPPayAddrOnly_Postgres
+=== RUN   TestInvoices/InvRefEquivocation_KV
+=== PAUSE TestInvoices/InvRefEquivocation_KV
+=== RUN   TestInvoices/InvRefEquivocation_SQLite
+=== PAUSE TestInvoices/InvRefEquivocation_SQLite
+=== RUN   TestInvoices/InvRefEquivocation_Postgres
+=== PAUSE TestInvoices/InvRefEquivocation_Postgres
+=== RUN   TestInvoices/InvoiceCancelSingleHtlc_KV
+=== PAUSE TestInvoices/InvoiceCancelSingleHtlc_KV
+=== RUN   TestInvoices/InvoiceCancelSingleHtlc_SQLite
+=== PAUSE TestInvoices/InvoiceCancelSingleHtlc_SQLite
+=== RUN   TestInvoices/InvoiceCancelSingleHtlc_Postgres
+=== PAUSE TestInvoices/InvoiceCancelSingleHtlc_Postgres
+=== RUN   TestInvoices/InvoiceCancelSingleHtlcAMP_KV
+=== PAUSE TestInvoices/InvoiceCancelSingleHtlcAMP_KV
+=== RUN   TestInvoices/InvoiceCancelSingleHtlcAMP_SQLite
+=== PAUSE TestInvoices/InvoiceCancelSingleHtlcAMP_SQLite
+=== RUN   TestInvoices/InvoiceCancelSingleHtlcAMP_Postgres
+=== PAUSE TestInvoices/InvoiceCancelSingleHtlcAMP_Postgres
+=== RUN   TestInvoices/InvoiceAddTimeSeries_KV
+=== PAUSE TestInvoices/InvoiceAddTimeSeries_KV
+=== RUN   TestInvoices/InvoiceAddTimeSeries_SQLite
+=== PAUSE TestInvoices/InvoiceAddTimeSeries_SQLite
+=== RUN   TestInvoices/InvoiceAddTimeSeries_Postgres
+=== PAUSE TestInvoices/InvoiceAddTimeSeries_Postgres
+=== RUN   TestInvoices/SettleIndexAmpPayments_KV
+=== PAUSE TestInvoices/SettleIndexAmpPayments_KV
+=== RUN   TestInvoices/SettleIndexAmpPayments_SQLite
+=== PAUSE TestInvoices/SettleIndexAmpPayments_SQLite
+=== RUN   TestInvoices/SettleIndexAmpPayments_Postgres
+=== PAUSE TestInvoices/SettleIndexAmpPayments_Postgres
+=== RUN   TestInvoices/FetchPendingInvoices_KV
+=== PAUSE TestInvoices/FetchPendingInvoices_KV
+=== RUN   TestInvoices/FetchPendingInvoices_SQLite
+=== PAUSE TestInvoices/FetchPendingInvoices_SQLite
+=== RUN   TestInvoices/FetchPendingInvoices_Postgres
+=== PAUSE TestInvoices/FetchPendingInvoices_Postgres
+=== RUN   TestInvoices/FetchPendingInvoicesAccepted_KV
+=== PAUSE TestInvoices/FetchPendingInvoicesAccepted_KV
+=== RUN   TestInvoices/FetchPendingInvoicesAccepted_SQLite
+=== PAUSE TestInvoices/FetchPendingInvoicesAccepted_SQLite
+=== RUN   TestInvoices/FetchPendingInvoicesAccepted_Postgres
+=== PAUSE TestInvoices/FetchPendingInvoicesAccepted_Postgres
+=== RUN   TestInvoices/DuplicateSettleInvoice_KV
+=== PAUSE TestInvoices/DuplicateSettleInvoice_KV
+=== RUN   TestInvoices/DuplicateSettleInvoice_SQLite
+=== PAUSE TestInvoices/DuplicateSettleInvoice_SQLite
+=== RUN   TestInvoices/DuplicateSettleInvoice_Postgres
+=== PAUSE TestInvoices/DuplicateSettleInvoice_Postgres
+=== RUN   TestInvoices/QueryInvoices_KV
+=== PAUSE TestInvoices/QueryInvoices_KV
+=== RUN   TestInvoices/QueryInvoices_SQLite
+=== PAUSE TestInvoices/QueryInvoices_SQLite
+=== RUN   TestInvoices/QueryInvoices_Postgres
+=== PAUSE TestInvoices/QueryInvoices_Postgres
+=== RUN   TestInvoices/OutWireCustomRecords_KV
+=== PAUSE TestInvoices/OutWireCustomRecords_KV
+=== RUN   TestInvoices/OutWireCustomRecords_SQLite
+=== PAUSE TestInvoices/OutWireCustomRecords_SQLite
+=== RUN   TestInvoices/OutWireCustomRecords_Postgres
+=== PAUSE TestInvoices/OutWireCustomRecords_Postgres
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_KV
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_KV
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_SQLite
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_SQLite
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_Postgres
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_Postgres
+=== RUN   TestInvoices/AddInvoiceWithHTLCs_KV
+=== PAUSE TestInvoices/AddInvoiceWithHTLCs_KV
+=== RUN   TestInvoices/AddInvoiceWithHTLCs_SQLite
+=== PAUSE TestInvoices/AddInvoiceWithHTLCs_SQLite
+=== RUN   TestInvoices/AddInvoiceWithHTLCs_Postgres
+=== PAUSE TestInvoices/AddInvoiceWithHTLCs_Postgres
+=== RUN   TestInvoices/SetIDIndex_KV
+=== PAUSE TestInvoices/SetIDIndex_KV
+=== RUN   TestInvoices/SetIDIndex_SQLite
+=== PAUSE TestInvoices/SetIDIndex_SQLite
+=== RUN   TestInvoices/SetIDIndex_Postgres
+=== PAUSE TestInvoices/SetIDIndex_Postgres
+=== RUN   TestInvoices/UnexpectedInvoicePreimage_KV
+=== PAUSE TestInvoices/UnexpectedInvoicePreimage_KV
+=== RUN   TestInvoices/UnexpectedInvoicePreimage_SQLite
+=== PAUSE TestInvoices/UnexpectedInvoicePreimage_SQLite
+=== RUN   TestInvoices/UnexpectedInvoicePreimage_Postgres
+=== PAUSE TestInvoices/UnexpectedInvoicePreimage_Postgres
+=== RUN   TestInvoices/UpdateHTLCPreimages_KV
+=== PAUSE TestInvoices/UpdateHTLCPreimages_KV
+=== RUN   TestInvoices/UpdateHTLCPreimages_SQLite
+=== PAUSE TestInvoices/UpdateHTLCPreimages_SQLite
+=== RUN   TestInvoices/UpdateHTLCPreimages_Postgres
+=== PAUSE TestInvoices/UpdateHTLCPreimages_Postgres
+=== RUN   TestInvoices/DeleteInvoices_KV
+=== PAUSE TestInvoices/DeleteInvoices_KV
+=== RUN   TestInvoices/DeleteInvoices_SQLite
+=== PAUSE TestInvoices/DeleteInvoices_SQLite
+=== RUN   TestInvoices/DeleteInvoices_Postgres
+=== PAUSE TestInvoices/DeleteInvoices_Postgres
+=== RUN   TestInvoices/DeleteCanceledInvoices_KV
+=== PAUSE TestInvoices/DeleteCanceledInvoices_KV
+=== RUN   TestInvoices/DeleteCanceledInvoices_SQLite
+=== PAUSE TestInvoices/DeleteCanceledInvoices_SQLite
+=== RUN   TestInvoices/DeleteCanceledInvoices_Postgres
+=== PAUSE TestInvoices/DeleteCanceledInvoices_Postgres
+=== RUN   TestInvoices/AddInvoiceInvalidFeatureDeps_KV
+=== PAUSE TestInvoices/AddInvoiceInvalidFeatureDeps_KV
+=== RUN   TestInvoices/AddInvoiceInvalidFeatureDeps_SQLite
+=== PAUSE TestInvoices/AddInvoiceInvalidFeatureDeps_SQLite
+=== RUN   TestInvoices/AddInvoiceInvalidFeatureDeps_Postgres
+=== PAUSE TestInvoices/AddInvoiceInvalidFeatureDeps_Postgres
+=== RUN   TestInvoices/FinalizeHtlcs_KV
+=== PAUSE TestInvoices/FinalizeHtlcs_KV
+=== RUN   TestInvoices/FinalizeHtlcs_SQLite
+=== PAUSE TestInvoices/FinalizeHtlcs_SQLite
+=== RUN   TestInvoices/FinalizeHtlcs_Postgres
+=== PAUSE TestInvoices/FinalizeHtlcs_Postgres
+=== RUN   TestInvoices/SettleCollection_KV
+=== PAUSE TestInvoices/SettleCollection_KV
+=== RUN   TestInvoices/SettleCollection_SQLite
+=== PAUSE TestInvoices/SettleCollection_SQLite
+=== RUN   TestInvoices/SettleCollection_Postgres
+=== PAUSE TestInvoices/SettleCollection_Postgres
+=== CONT  TestInvoices/InvoiceWorkflow_KV
+=== RUN   TestInvoices/InvoiceWorkflow_KV/unknown
+=== PAUSE TestInvoices/InvoiceWorkflow_KV/unknown
+=== RUN   TestInvoices/InvoiceWorkflow_KV/only_payhash_known
+=== PAUSE TestInvoices/InvoiceWorkflow_KV/only_payhash_known
+=== RUN   TestInvoices/InvoiceWorkflow_KV/payaddr_and_payhash_known
+=== PAUSE TestInvoices/InvoiceWorkflow_KV/payaddr_and_payhash_known
+=== CONT  TestInvoices/InvoiceWorkflow_KV/unknown
+=== CONT  TestInvoices/DuplicateSettleInvoice_Postgres
+=== CONT  TestInvoices/UpdateHTLCPreimages_KV
+=== RUN   TestInvoices/UpdateHTLCPreimages_KV/same_preimage_on_settle
+=== PAUSE TestInvoices/UpdateHTLCPreimages_KV/same_preimage_on_settle
+=== RUN   TestInvoices/UpdateHTLCPreimages_KV/diff_preimage_on_settle
+=== PAUSE TestInvoices/UpdateHTLCPreimages_KV/diff_preimage_on_settle
+=== NAME  TestInvoices/DuplicateSettleInvoice_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_ac5e2e864589d6f7' for testing
+=== CONT  TestInvoices/UnexpectedInvoicePreimage_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/UnexpectedInvoicePreimage_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_c89c80fab15e0bf9' for testing
+=== CONT  TestInvoices/UnexpectedInvoicePreimage_KV
+=== CONT  TestInvoices/SetIDIndex_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_cc23d9bf9bbdf033' for testing
+=== CONT  TestInvoices/SetIDIndex_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SetIDIndex_KV
+=== CONT  TestInvoices/AddInvoiceWithHTLCs_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_91ffef01624dc06b' for testing
+=== CONT  TestInvoices/AddInvoiceWithHTLCs_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/AddInvoiceWithHTLCs_KV
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_Postgres
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_Postgres/amp
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_Postgres/amp
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_Postgres/no_amp
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_Postgres/no_amp
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_SQLite
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_SQLite/amp
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_SQLite/amp
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_SQLite/no_amp
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_SQLite/no_amp
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_KV
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_KV/amp
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_KV/amp
+=== RUN   TestInvoices/InvoiceHtlcAMPFields_KV/no_amp
+=== PAUSE TestInvoices/InvoiceHtlcAMPFields_KV/no_amp
+=== CONT  TestInvoices/OutWireCustomRecords_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_9b85858ab99f9652' for testing
+=== CONT  TestInvoices/OutWireCustomRecords_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/OutWireCustomRecords_KV
+=== CONT  TestInvoices/QueryInvoices_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_c4edbc6f549b54f7' for testing
+=== CONT  TestInvoices/QueryInvoices_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/QueryInvoices_KV
+=== CONT  TestInvoices/AddInvoiceInvalidFeatureDeps_KV
+=== CONT  TestInvoices/SettleCollection_Postgres
+=== RUN   TestInvoices/SettleCollection_Postgres/failure_first
+=== PAUSE TestInvoices/SettleCollection_Postgres/failure_first
+=== RUN   TestInvoices/SettleCollection_Postgres/all_success
+=== PAUSE TestInvoices/SettleCollection_Postgres/all_success
+=== RUN   TestInvoices/SettleCollection_Postgres/all_failed
+=== PAUSE TestInvoices/SettleCollection_Postgres/all_failed
+=== RUN   TestInvoices/SettleCollection_Postgres/mixed_batch
+=== PAUSE TestInvoices/SettleCollection_Postgres/mixed_batch
+=== RUN   TestInvoices/SettleCollection_Postgres/overpayment_with_loss
+=== PAUSE TestInvoices/SettleCollection_Postgres/overpayment_with_loss
+=== RUN   TestInvoices/SettleCollection_Postgres/prior_canceled_attempt
+=== PAUSE TestInvoices/SettleCollection_Postgres/prior_canceled_attempt
+=== CONT  TestInvoices/SettleCollection_SQLite
+=== RUN   TestInvoices/SettleCollection_SQLite/failure_first
+=== PAUSE TestInvoices/SettleCollection_SQLite/failure_first
+=== RUN   TestInvoices/SettleCollection_SQLite/all_success
+=== PAUSE TestInvoices/SettleCollection_SQLite/all_success
+=== RUN   TestInvoices/SettleCollection_SQLite/all_failed
+=== PAUSE TestInvoices/SettleCollection_SQLite/all_failed
+=== RUN   TestInvoices/SettleCollection_SQLite/mixed_batch
+=== PAUSE TestInvoices/SettleCollection_SQLite/mixed_batch
+=== RUN   TestInvoices/SettleCollection_SQLite/overpayment_with_loss
+=== PAUSE TestInvoices/SettleCollection_SQLite/overpayment_with_loss
+=== RUN   TestInvoices/SettleCollection_SQLite/prior_canceled_attempt
+=== PAUSE TestInvoices/SettleCollection_SQLite/prior_canceled_attempt
+=== CONT  TestInvoices/SettleCollection_KV
+=== RUN   TestInvoices/SettleCollection_KV/failure_first
+=== PAUSE TestInvoices/SettleCollection_KV/failure_first
+=== RUN   TestInvoices/SettleCollection_KV/all_success
+=== PAUSE TestInvoices/SettleCollection_KV/all_success
+=== RUN   TestInvoices/SettleCollection_KV/all_failed
+=== PAUSE TestInvoices/SettleCollection_KV/all_failed
+=== RUN   TestInvoices/SettleCollection_KV/mixed_batch
+=== PAUSE TestInvoices/SettleCollection_KV/mixed_batch
+=== RUN   TestInvoices/SettleCollection_KV/overpayment_with_loss
+=== PAUSE TestInvoices/SettleCollection_KV/overpayment_with_loss
+=== RUN   TestInvoices/SettleCollection_KV/prior_canceled_attempt
+=== PAUSE TestInvoices/SettleCollection_KV/prior_canceled_attempt
+=== CONT  TestInvoices/FinalizeHtlcs_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_5f7f91729417a1f4' for testing
+=== CONT  TestInvoices/FinalizeHtlcs_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/UpdateHTLCPreimages_KV/same_preimage_on_settle
+=== CONT  TestInvoices/DeleteCanceledInvoices_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_ea69af32684383c9' for testing
+=== CONT  TestInvoices/FinalizeHtlcs_KV
+=== CONT  TestInvoices/AddInvoiceInvalidFeatureDeps_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_78f71d80ca2685a7' for testing
+=== CONT  TestInvoices/AddInvoiceInvalidFeatureDeps_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/DeleteCanceledInvoices_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/UpdateHTLCPreimages_SQLite
+=== RUN   TestInvoices/UpdateHTLCPreimages_SQLite/same_preimage_on_settle
+=== PAUSE TestInvoices/UpdateHTLCPreimages_SQLite/same_preimage_on_settle
+=== RUN   TestInvoices/UpdateHTLCPreimages_SQLite/diff_preimage_on_settle
+=== PAUSE TestInvoices/UpdateHTLCPreimages_SQLite/diff_preimage_on_settle
+=== CONT  TestInvoices/UpdateHTLCPreimages_Postgres
+=== RUN   TestInvoices/UpdateHTLCPreimages_Postgres/same_preimage_on_settle
+=== PAUSE TestInvoices/UpdateHTLCPreimages_Postgres/same_preimage_on_settle
+=== RUN   TestInvoices/UpdateHTLCPreimages_Postgres/diff_preimage_on_settle
+=== PAUSE TestInvoices/UpdateHTLCPreimages_Postgres/diff_preimage_on_settle
+=== CONT  TestInvoices/DeleteCanceledInvoices_KV
+=== CONT  TestInvoices/DeleteInvoices_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_88cc14f46a22ec0c' for testing
+=== CONT  TestInvoices/DeleteInvoices_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/DeleteInvoices_KV
+=== CONT  TestInvoices/InvoiceCancelSingleHtlc_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_9f0272f940be90c0' for testing
+=== CONT  TestInvoices/DuplicateSettleInvoice_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/DuplicateSettleInvoice_KV
+=== CONT  TestInvoices/FetchPendingInvoicesAccepted_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_53367b451db320d5' for testing
+=== CONT  TestInvoices/FetchPendingInvoicesAccepted_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/FetchPendingInvoicesAccepted_KV
+=== CONT  TestInvoices/FetchPendingInvoices_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_e8c6d77bf707cce5' for testing
+=== CONT  TestInvoices/FetchPendingInvoices_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/FetchPendingInvoices_KV
+=== CONT  TestInvoices/SettleIndexAmpPayments_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_5f2a739012a48c2c' for testing
+=== CONT  TestInvoices/SettleIndexAmpPayments_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleIndexAmpPayments_KV
+=== CONT  TestInvoices/InvoiceAddTimeSeries_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_a5c22f1cbefe14d0' for testing
+=== CONT  TestInvoices/InvoiceAddTimeSeries_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceAddTimeSeries_KV
+=== CONT  TestInvoices/InvoiceCancelSingleHtlcAMP_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_201193cb0c42d38e' for testing
+=== CONT  TestInvoices/InvoiceCancelSingleHtlcAMP_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceCancelSingleHtlcAMP_KV
+=== CONT  TestInvoices/UpdateHTLCPreimages_KV/diff_preimage_on_settle
+=== CONT  TestInvoices/AddDuplicateKeysendPayAddr_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_aaa45fcfbdd77f66' for testing
+=== CONT  TestInvoices/InvoiceCancelSingleHtlc_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceCancelSingleHtlc_KV
+=== CONT  TestInvoices/InvRefEquivocation_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_2ab6dedd84de4a94' for testing
+=== CONT  TestInvoices/InvRefEquivocation_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvRefEquivocation_KV
+=== CONT  TestInvoices/FailInvoiceLookupMPPPayAddrOnly_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_d5b6ed9a139cc1de' for testing
+=== CONT  TestInvoices/FailInvoiceLookupMPPPayAddrOnly_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/FailInvoiceLookupMPPPayAddrOnly_KV
+=== CONT  TestInvoices/AddDuplicatePayAddr_KV
+=== CONT  TestInvoices/AddDuplicateKeysendPayAddr_KV
+=== CONT  TestInvoices/AddDuplicatePayAddr_Postgres
+    invoices_test.go:252: Creating new Postgres DB 'test_09ae669e252e5182' for testing
+=== CONT  TestInvoices/AddDuplicateKeysendPayAddr_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/AddDuplicatePayAddr_SQLite
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceWorkflow_SQLite
+=== RUN   TestInvoices/InvoiceWorkflow_SQLite/unknown
+=== PAUSE TestInvoices/InvoiceWorkflow_SQLite/unknown
+=== RUN   TestInvoices/InvoiceWorkflow_SQLite/only_payhash_known
+=== PAUSE TestInvoices/InvoiceWorkflow_SQLite/only_payhash_known
+=== RUN   TestInvoices/InvoiceWorkflow_SQLite/payaddr_and_payhash_known
+=== PAUSE TestInvoices/InvoiceWorkflow_SQLite/payaddr_and_payhash_known
+=== CONT  TestInvoices/InvoiceWorkflow_Postgres
+=== RUN   TestInvoices/InvoiceWorkflow_Postgres/unknown
+=== PAUSE TestInvoices/InvoiceWorkflow_Postgres/unknown
+=== RUN   TestInvoices/InvoiceWorkflow_Postgres/only_payhash_known
+=== PAUSE TestInvoices/InvoiceWorkflow_Postgres/only_payhash_known
+=== RUN   TestInvoices/InvoiceWorkflow_Postgres/payaddr_and_payhash_known
+=== PAUSE TestInvoices/InvoiceWorkflow_Postgres/payaddr_and_payhash_known
+=== CONT  TestInvoices/InvoiceWorkflow_KV/payaddr_and_payhash_known
+=== CONT  TestInvoices/InvoiceWorkflow_KV/only_payhash_known
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_Postgres/amp
+    invoices_test.go:252: Creating new Postgres DB 'test_3b196e70be0febb9' for testing
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_SQLite/amp
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_Postgres/no_amp
+    invoices_test.go:252: Creating new Postgres DB 'test_c34b7d443de97bd4' for testing
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_KV/amp
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_SQLite/no_amp
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceHtlcAMPFields_KV/no_amp
+=== CONT  TestInvoices/SettleCollection_Postgres/failure_first
+    invoices_test.go:252: Creating new Postgres DB 'test_3df115eb4facff9b' for testing
+=== CONT  TestInvoices/SettleCollection_Postgres/mixed_batch
+    invoices_test.go:252: Creating new Postgres DB 'test_2a011d0b58be9501' for testing
+=== CONT  TestInvoices/SettleCollection_Postgres/prior_canceled_attempt
+    invoices_test.go:252: Creating new Postgres DB 'test_240976a51eb29756' for testing
+=== CONT  TestInvoices/SettleCollection_Postgres/overpayment_with_loss
+    invoices_test.go:252: Creating new Postgres DB 'test_3ccddfaf8b85a4c6' for testing
+=== CONT  TestInvoices/SettleCollection_Postgres/all_failed
+    invoices_test.go:252: Creating new Postgres DB 'test_a29a50c80cff27d6' for testing
+=== CONT  TestInvoices/SettleCollection_Postgres/all_success
+    invoices_test.go:252: Creating new Postgres DB 'test_15d72ca33c9c2f25' for testing
+=== CONT  TestInvoices/SettleCollection_SQLite/failure_first
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleCollection_SQLite/mixed_batch
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleCollection_SQLite/prior_canceled_attempt
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleCollection_SQLite/overpayment_with_loss
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleCollection_SQLite/all_failed
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleCollection_SQLite/all_success
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/SettleCollection_KV/failure_first
+=== CONT  TestInvoices/SettleCollection_KV/mixed_batch
+=== CONT  TestInvoices/SettleCollection_KV/prior_canceled_attempt
+=== CONT  TestInvoices/SettleCollection_KV/overpayment_with_loss
+=== CONT  TestInvoices/SettleCollection_KV/all_failed
+=== CONT  TestInvoices/SettleCollection_KV/all_success
+=== CONT  TestInvoices/UpdateHTLCPreimages_SQLite/same_preimage_on_settle
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/UpdateHTLCPreimages_SQLite/diff_preimage_on_settle
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/UpdateHTLCPreimages_Postgres/same_preimage_on_settle
+    invoices_test.go:252: Creating new Postgres DB 'test_1f6f82ed657818f1' for testing
+=== CONT  TestInvoices/UpdateHTLCPreimages_Postgres/diff_preimage_on_settle
+    invoices_test.go:252: Creating new Postgres DB 'test_3bcf67645776b770' for testing
+=== CONT  TestInvoices/InvoiceWorkflow_SQLite/unknown
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceWorkflow_SQLite/payaddr_and_payhash_known
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceWorkflow_SQLite/only_payhash_known
+    invoices_test.go:250: Creating new SQLite DB for testing
+=== CONT  TestInvoices/InvoiceWorkflow_Postgres/unknown
+    invoices_test.go:252: Creating new Postgres DB 'test_6ec4196196ee2f6e' for testing
+=== CONT  TestInvoices/InvoiceWorkflow_Postgres/only_payhash_known
+    invoices_test.go:252: Creating new Postgres DB 'test_41dee1ab12a3050c' for testing
+=== CONT  TestInvoices/InvoiceWorkflow_Postgres/payaddr_and_payhash_known
+    invoices_test.go:252: Creating new Postgres DB 'test_be977e260b574411' for testing
+--- PASS: TestInvoices (0.08s)
+    --- PASS: TestInvoices/UnexpectedInvoicePreimage_KV (0.16s)
+    --- PASS: TestInvoices/UnexpectedInvoicePreimage_SQLite (3.73s)
+    --- PASS: TestInvoices/SetIDIndex_SQLite (3.70s)
+    --- PASS: TestInvoices/SetIDIndex_KV (0.44s)
+    --- PASS: TestInvoices/UnexpectedInvoicePreimage_Postgres (14.42s)
+    --- PASS: TestInvoices/DuplicateSettleInvoice_Postgres (14.74s)
+    --- PASS: TestInvoices/AddInvoiceWithHTLCs_KV (0.09s)
+    --- PASS: TestInvoices/SetIDIndex_Postgres (14.85s)
+    --- PASS: TestInvoices/AddInvoiceWithHTLCs_SQLite (2.90s)
+    --- PASS: TestInvoices/OutWireCustomRecords_KV (0.40s)
+    --- PASS: TestInvoices/OutWireCustomRecords_SQLite (3.63s)
+    --- PASS: TestInvoices/AddInvoiceWithHTLCs_Postgres (13.63s)
+    --- PASS: TestInvoices/QueryInvoices_SQLite (6.99s)
+    --- PASS: TestInvoices/AddInvoiceInvalidFeatureDeps_KV (0.17s)
+    --- PASS: TestInvoices/OutWireCustomRecords_Postgres (12.40s)
+    --- PASS: TestInvoices/QueryInvoices_KV (7.11s)
+    --- PASS: TestInvoices/FinalizeHtlcs_SQLite (2.63s)
+    --- PASS: TestInvoices/FinalizeHtlcs_KV (0.46s)
+    --- PASS: TestInvoices/QueryInvoices_Postgres (18.49s)
+    --- PASS: TestInvoices/FinalizeHtlcs_Postgres (12.61s)
+    --- PASS: TestInvoices/AddInvoiceInvalidFeatureDeps_SQLite (3.53s)
+    --- PASS: TestInvoices/DeleteCanceledInvoices_KV (1.39s)
+    --- PASS: TestInvoices/DeleteCanceledInvoices_SQLite (3.40s)
+    --- PASS: TestInvoices/DeleteCanceledInvoices_Postgres (13.35s)
+    --- PASS: TestInvoices/AddInvoiceInvalidFeatureDeps_Postgres (12.40s)
+    --- PASS: TestInvoices/DeleteInvoices_KV (0.62s)
+    --- PASS: TestInvoices/DeleteInvoices_SQLite (3.64s)
+    --- PASS: TestInvoices/DuplicateSettleInvoice_KV (0.49s)
+    --- PASS: TestInvoices/DuplicateSettleInvoice_SQLite (4.03s)
+    --- PASS: TestInvoices/FetchPendingInvoicesAccepted_SQLite (3.22s)
+    --- PASS: TestInvoices/FetchPendingInvoicesAccepted_KV (0.56s)
+    --- PASS: TestInvoices/DeleteInvoices_Postgres (12.87s)
+    --- PASS: TestInvoices/InvoiceCancelSingleHtlc_Postgres (13.14s)
+    --- PASS: TestInvoices/FetchPendingInvoicesAccepted_Postgres (11.71s)
+    --- PASS: TestInvoices/FetchPendingInvoices_SQLite (4.30s)
+    --- PASS: TestInvoices/FetchPendingInvoices_KV (2.88s)
+    --- PASS: TestInvoices/SettleIndexAmpPayments_KV (0.78s)
+    --- PASS: TestInvoices/SettleIndexAmpPayments_SQLite (3.84s)
+    --- PASS: TestInvoices/FetchPendingInvoices_Postgres (14.69s)
+    --- PASS: TestInvoices/InvoiceAddTimeSeries_SQLite (4.29s)
+    --- PASS: TestInvoices/InvoiceAddTimeSeries_KV (3.09s)
+    --- PASS: TestInvoices/SettleIndexAmpPayments_Postgres (13.06s)
+    --- PASS: TestInvoices/InvoiceCancelSingleHtlcAMP_KV (0.70s)
+    --- PASS: TestInvoices/InvoiceCancelSingleHtlcAMP_SQLite (3.40s)
+    --- PASS: TestInvoices/UpdateHTLCPreimages_KV (0.00s)
+        --- PASS: TestInvoices/UpdateHTLCPreimages_KV/same_preimage_on_settle (0.22s)
+        --- PASS: TestInvoices/UpdateHTLCPreimages_KV/diff_preimage_on_settle (0.31s)
+    --- PASS: TestInvoices/InvoiceAddTimeSeries_Postgres (15.06s)
+    --- PASS: TestInvoices/InvoiceCancelSingleHtlc_KV (0.26s)
+    --- PASS: TestInvoices/InvoiceCancelSingleHtlc_SQLite (3.19s)
+    --- PASS: TestInvoices/InvRefEquivocation_SQLite (2.80s)
+    --- PASS: TestInvoices/InvRefEquivocation_KV (0.31s)
+    --- PASS: TestInvoices/InvoiceCancelSingleHtlcAMP_Postgres (13.01s)
+    --- PASS: TestInvoices/FailInvoiceLookupMPPPayAddrOnly_SQLite (3.83s)
+    --- PASS: TestInvoices/FailInvoiceLookupMPPPayAddrOnly_KV (0.26s)
+    --- PASS: TestInvoices/AddDuplicatePayAddr_KV (0.18s)
+    --- PASS: TestInvoices/AddDuplicateKeysendPayAddr_KV (0.22s)
+    --- PASS: TestInvoices/AddDuplicateKeysendPayAddr_Postgres (13.12s)
+    --- PASS: TestInvoices/InvRefEquivocation_Postgres (13.49s)
+    --- PASS: TestInvoices/AddDuplicateKeysendPayAddr_SQLite (3.50s)
+    --- PASS: TestInvoices/InvoiceWorkflow_KV (0.00s)
+        --- PASS: TestInvoices/InvoiceWorkflow_KV/unknown (0.20s)
+        --- PASS: TestInvoices/InvoiceWorkflow_KV/payaddr_and_payhash_known (1.24s)
+        --- PASS: TestInvoices/InvoiceWorkflow_KV/only_payhash_known (3.27s)
+    --- PASS: TestInvoices/AddDuplicatePayAddr_SQLite (5.60s)
+    --- PASS: TestInvoices/FailInvoiceLookupMPPPayAddrOnly_Postgres (16.22s)
+    --- PASS: TestInvoices/AddDuplicatePayAddr_Postgres (15.99s)
+    --- PASS: TestInvoices/InvoiceHtlcAMPFields_KV (0.00s)
+        --- PASS: TestInvoices/InvoiceHtlcAMPFields_KV/amp (0.36s)
+        --- PASS: TestInvoices/InvoiceHtlcAMPFields_KV/no_amp (0.31s)
+    --- PASS: TestInvoices/InvoiceHtlcAMPFields_SQLite (0.00s)
+        --- PASS: TestInvoices/InvoiceHtlcAMPFields_SQLite/amp (3.34s)
+        --- PASS: TestInvoices/InvoiceHtlcAMPFields_SQLite/no_amp (3.44s)
+    --- PASS: TestInvoices/InvoiceHtlcAMPFields_Postgres (0.00s)
+        --- PASS: TestInvoices/InvoiceHtlcAMPFields_Postgres/amp (14.20s)
+        --- PASS: TestInvoices/InvoiceHtlcAMPFields_Postgres/no_amp (13.47s)
+    --- PASS: TestInvoices/SettleCollection_Postgres (0.00s)
+        --- PASS: TestInvoices/SettleCollection_Postgres/failure_first (13.81s)
+        --- PASS: TestInvoices/SettleCollection_Postgres/mixed_batch (13.36s)
+        --- PASS: TestInvoices/SettleCollection_Postgres/prior_canceled_attempt (14.59s)
+        --- PASS: TestInvoices/SettleCollection_Postgres/overpayment_with_loss (13.89s)
+        --- PASS: TestInvoices/SettleCollection_Postgres/all_success (14.02s)
+        --- PASS: TestInvoices/SettleCollection_Postgres/all_failed (14.47s)
+    --- PASS: TestInvoices/SettleCollection_KV (0.00s)
+        --- PASS: TestInvoices/SettleCollection_KV/mixed_batch (0.43s)
+        --- PASS: TestInvoices/SettleCollection_KV/failure_first (0.64s)
+        --- PASS: TestInvoices/SettleCollection_KV/overpayment_with_loss (0.51s)
+        --- PASS: TestInvoices/SettleCollection_KV/prior_canceled_attempt (0.87s)
+        --- PASS: TestInvoices/SettleCollection_KV/all_failed (0.50s)
+        --- PASS: TestInvoices/SettleCollection_KV/all_success (0.63s)
+    --- PASS: TestInvoices/SettleCollection_SQLite (0.00s)
+        --- PASS: TestInvoices/SettleCollection_SQLite/mixed_batch (4.40s)
+        --- PASS: TestInvoices/SettleCollection_SQLite/failure_first (4.48s)
+        --- PASS: TestInvoices/SettleCollection_SQLite/overpayment_with_loss (4.30s)
+        --- PASS: TestInvoices/SettleCollection_SQLite/prior_canceled_attempt (4.50s)
+        --- PASS: TestInvoices/SettleCollection_SQLite/all_failed (4.32s)
+        --- PASS: TestInvoices/SettleCollection_SQLite/all_success (4.71s)
+    --- PASS: TestInvoices/UpdateHTLCPreimages_SQLite (0.00s)
+        --- PASS: TestInvoices/UpdateHTLCPreimages_SQLite/same_preimage_on_settle (4.09s)
+        --- PASS: TestInvoices/UpdateHTLCPreimages_SQLite/diff_preimage_on_settle (3.97s)
+    --- PASS: TestInvoices/InvoiceWorkflow_SQLite (0.00s)
+        --- PASS: TestInvoices/InvoiceWorkflow_SQLite/unknown (3.67s)
+        --- PASS: TestInvoices/InvoiceWorkflow_SQLite/payaddr_and_payhash_known (4.39s)
+        --- PASS: TestInvoices/InvoiceWorkflow_SQLite/only_payhash_known (3.63s)
+    --- PASS: TestInvoices/UpdateHTLCPreimages_Postgres (0.00s)
+        --- PASS: TestInvoices/UpdateHTLCPreimages_Postgres/diff_preimage_on_settle (14.50s)
+        --- PASS: TestInvoices/UpdateHTLCPreimages_Postgres/same_preimage_on_settle (15.15s)
+    --- PASS: TestInvoices/InvoiceWorkflow_Postgres (0.00s)
+        --- PASS: TestInvoices/InvoiceWorkflow_Postgres/unknown (12.24s)
+        --- PASS: TestInvoices/InvoiceWorkflow_Postgres/only_payhash_known (12.08s)
+        --- PASS: TestInvoices/InvoiceWorkflow_Postgres/payaddr_and_payhash_known (10.49s)
+=== RUN   TestInvoiceIsPending
+=== PAUSE TestInvoiceIsPending
+=== RUN   TestInvoiceRef
+=== PAUSE TestInvoiceRef
+=== RUN   TestHTLCSet
+=== PAUSE TestHTLCSet
+=== RUN   TestInvoiceIsKeysend
+=== PAUSE TestInvoiceIsKeysend
+=== RUN   TestCopyInvoiceBoat12
+=== PAUSE TestCopyInvoiceBoat12
+=== RUN   TestMigrationWithChannelDB
+=== RUN   TestMigrationWithChannelDB/empty
+=== RUN   TestMigrationWithChannelDB/empty/Postgres
+    kv_sql_migration_test.go:44: Creating new Postgres DB 'test_8150107518557dc7' for testing
+=== RUN   TestMigrationWithChannelDB/empty/SQLite
+    kv_sql_migration_test.go:42: Creating new SQLite DB for testing
+=== RUN   TestMigrationWithChannelDB/testdata
+=== RUN   TestMigrationWithChannelDB/testdata/Postgres
+    kv_sql_migration_test.go:44: Creating new Postgres DB 'test_b94c05d14e4e3c56' for testing
+=== RUN   TestMigrationWithChannelDB/testdata/SQLite
+    kv_sql_migration_test.go:42: Creating new SQLite DB for testing
+--- PASS: TestMigrationWithChannelDB (20.40s)
+    --- PASS: TestMigrationWithChannelDB/empty (10.69s)
+        --- PASS: TestMigrationWithChannelDB/empty/Postgres (8.61s)
+        --- PASS: TestMigrationWithChannelDB/empty/SQLite (1.98s)
+    --- PASS: TestMigrationWithChannelDB/testdata (9.61s)
+        --- PASS: TestMigrationWithChannelDB/testdata/Postgres (7.29s)
+        --- PASS: TestMigrationWithChannelDB/testdata/SQLite (2.29s)
+=== CONT  TestFinalHtlcSourceLookup
+=== CONT  TestBoat12SendsOpenAtWrite
+    boat12_registry_test.go:467: Creating new SQLite DB for testing
+=== CONT  TestCopyInvoiceBoat12
+--- PASS: TestCopyInvoiceBoat12 (0.00s)
+=== CONT  TestHTLCSet
+--- PASS: TestHTLCSet (0.00s)
+=== CONT  TestInvoiceRef
+--- PASS: TestInvoiceRef (0.00s)
+=== CONT  TestInvoiceIsPending
+--- PASS: TestInvoiceIsPending (0.00s)
+=== CONT  TestBoat12CancelUnknownHash
+    boat12_registry_test.go:1193: Creating new SQLite DB for testing
+=== CONT  TestInvoiceIsKeysend
+=== RUN   TestInvoiceIsKeysend/no_payment_request
+=== PAUSE TestInvoiceIsKeysend/no_payment_request
+=== RUN   TestInvoiceIsKeysend/payment_request
+=== PAUSE TestInvoiceIsKeysend/payment_request
+=== RUN   TestInvoiceIsKeysend/AMP
+=== PAUSE TestInvoiceIsKeysend/AMP
+=== RUN   TestInvoiceIsKeysend/BOAT_12
+=== PAUSE TestInvoiceIsKeysend/BOAT_12
+=== CONT  TestBoat12CancelWritesCanceledRow
+=== RUN   TestBoat12CancelWritesCanceledRow/gc=false
+=== PAUSE TestBoat12CancelWritesCanceledRow/gc=false
+=== RUN   TestBoat12CancelWritesCanceledRow/gc=true
+=== PAUSE TestBoat12CancelWritesCanceledRow/gc=true
+=== CONT  TestBoat12ReplayAfterExpiry
+=== RUN   TestBoat12ReplayAfterExpiry/expired_invoice
+=== PAUSE TestBoat12ReplayAfterExpiry/expired_invoice
+=== RUN   TestBoat12ReplayAfterExpiry/disabled_offer
+=== PAUSE TestBoat12ReplayAfterExpiry/disabled_offer
+=== CONT  TestBoat12ReplayRefusedAfterRestart
+=== RUN   TestBoat12ReplayRefusedAfterRestart/disabled_offer
+=== PAUSE TestBoat12ReplayRefusedAfterRestart/disabled_offer
+=== RUN   TestBoat12ReplayRefusedAfterRestart/expired_invoice
+=== PAUSE TestBoat12ReplayRefusedAfterRestart/expired_invoice
+=== CONT  TestBoat12ReplayAfterWrite
+    boat12_registry_test.go:965: Creating new SQLite DB for testing
+--- PASS: TestFinalHtlcSourceLookup (0.02s)
+=== CONT  TestBoat12RestartDuringAccumulation
+    boat12_registry_test.go:934: Creating new SQLite DB for testing
+--- PASS: TestBoat12RestartDuringAccumulation (2.95s)
+=== CONT  TestBoat12RefusesHtlcWithoutPathID
+    boat12_registry_test.go:907: Creating new SQLite DB for testing
+--- PASS: TestBoat12ReplayAfterWrite (2.97s)
+=== CONT  TestBoat12LostWriteAckUsesRow
+    boat12_registry_test.go:856: Creating new SQLite DB for testing
+=== CONT  TestBoat12WriteFailKeepsPreimage
+    boat12_registry_test.go:797: Creating new SQLite DB for testing
+--- PASS: TestBoat12CancelUnknownHash (3.15s)
+--- PASS: TestBoat12SendsOpenAtWrite (3.22s)
+=== CONT  TestBoat12InterceptorSeesMemorySet
+    boat12_registry_test.go:742: Creating new SQLite DB for testing
+--- PASS: TestBoat12RefusesHtlcWithoutPathID (2.96s)
+=== CONT  TestBoat12ReleasedPartLostOnchain
+    boat12_registry_test.go:700: Creating new SQLite DB for testing
+--- PASS: TestBoat12LostWriteAckUsesRow (2.96s)
+=== CONT  TestBoat12PartSettlesOnchain
+    boat12_registry_test.go:669: Creating new SQLite DB for testing
+--- PASS: TestBoat12WriteFailKeepsPreimage (2.97s)
+=== CONT  TestBoat12CancelSetFreesSet
+    boat12_registry_test.go:596: Creating new SQLite DB for testing
+--- PASS: TestBoat12InterceptorSeesMemorySet (3.02s)
+=== CONT  TestBoat12MppTimeoutFreesSet
+    boat12_registry_test.go:551: Creating new SQLite DB for testing
+--- PASS: TestBoat12PartSettlesOnchain (2.89s)
+=== CONT  TestBoat12FailedFirstShardLeavesNoRow
+    boat12_registry_test.go:531: Creating new SQLite DB for testing
+--- PASS: TestBoat12CancelSetFreesSet (2.84s)
+=== CONT  TestUpdateInvoiceRejectsAmpWithoutMPP
+--- PASS: TestUpdateInvoiceRejectsAmpWithoutMPP (0.00s)
+=== CONT  TestBoat12RebuildNeedsEnvelopeAndPathID
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope
+=== RUN   TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id
+=== PAUSE TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id
+=== CONT  TestBoat12SettlesInvoiceWithoutOffer
+    boat12_registry_test.go:386: Creating new SQLite DB for testing
+--- PASS: TestBoat12ReleasedPartLostOnchain (3.16s)
+=== CONT  TestBoat12RefusesShardAfterOfferDisabled
+    boat12_registry_test.go:359: Creating new SQLite DB for testing
+--- PASS: TestBoat12MppTimeoutFreesSet (2.88s)
+=== CONT  TestBoat12SettlesWhileOfferActive
+    boat12_registry_test.go:335: Creating new SQLite DB for testing
+--- PASS: TestBoat12FailedFirstShardLeavesNoRow (3.06s)
+=== CONT  TestUpdateMppRejectsSettledAmpSet
+--- PASS: TestUpdateMppRejectsSettledAmpSet (0.00s)
+=== CONT  TestUpdateLegacyValidatesKeysendRecord
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/missing_keysend
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/missing_keysend
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage
+=== RUN   TestUpdateLegacyValidatesKeysendRecord/valid_keysend
+=== PAUSE TestUpdateLegacyValidatesKeysendRecord/valid_keysend
+=== CONT  TestUpdateLegacyRejectsNilPreimageSettle
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle/new_settle
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle/new_settle
+=== RUN   TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled
+=== PAUSE TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled
+=== CONT  TestUpdateMppRejectsStaleShard
+=== RUN   TestUpdateMppRejectsStaleShard/mpp_invoice_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/mpp_invoice_delta
+=== RUN   TestUpdateMppRejectsStaleShard/amp_invoice_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/amp_invoice_delta
+=== RUN   TestUpdateMppRejectsStaleShard/mpp_reject_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/mpp_reject_delta
+=== RUN   TestUpdateMppRejectsStaleShard/amp_reject_delta
+=== PAUSE TestUpdateMppRejectsStaleShard/amp_reject_delta
+=== CONT  TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath
+--- PASS: TestUpdateInvoiceRejectsAmpInvoiceInLegacyPath (0.00s)
+=== CONT  TestAcceptedHodlNotExpired
+--- PASS: TestAcceptedHodlNotExpired (0.04s)
+=== CONT  TestResolveReplayedHtlcSettled
+=== RUN   TestResolveReplayedHtlcSettled/regular_invoice
+=== PAUSE TestResolveReplayedHtlcSettled/regular_invoice
+=== RUN   TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage
+=== PAUSE TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage
+=== RUN   TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch
+=== PAUSE TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch
+=== RUN   TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch
+=== PAUSE TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch
+=== CONT  TestUpdateHTLC
+=== RUN   TestUpdateHTLC/MPP_accept
+=== RUN   TestUpdateHTLC/MPP_accept,_copy_custom_records
+=== RUN   TestUpdateHTLC/MPP_settle
+=== RUN   TestUpdateHTLC/MPP_cancel
+=== RUN   TestUpdateHTLC/AMP_accept_missing_preimage
+=== RUN   TestUpdateHTLC/AMP_accept_invalid_preimage
+=== RUN   TestUpdateHTLC/AMP_accept_valid_preimage
+=== RUN   TestUpdateHTLC/AMP_accept_valid_preimage_different_htlc_set
+=== RUN   TestUpdateHTLC/AMP_settle_missing_preimage
+=== RUN   TestUpdateHTLC/AMP_settle_invalid_preimage
+=== RUN   TestUpdateHTLC/AMP_settle_valid_preimage
+=== RUN   TestUpdateHTLC/AMP_settle_valid_preimage_different_htlc_set
+=== RUN   TestUpdateHTLC/accept_invoice_htlc_already_settled
+=== RUN   TestUpdateHTLC/cancel_invoice_htlc_already_settled
+=== RUN   TestUpdateHTLC/settle_invoice_htlc_already_settled
+=== RUN   TestUpdateHTLC/cancel_invoice
+=== RUN   TestUpdateHTLC/accept_invoice_htlc_already_canceled
+=== RUN   TestUpdateHTLC/cancel_invoice_htlc_already_canceled
+=== RUN   TestUpdateHTLC/settle_invoice_htlc_already_canceled
+--- PASS: TestUpdateHTLC (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_accept (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_accept,_copy_custom_records (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_settle (0.00s)
+    --- PASS: TestUpdateHTLC/MPP_cancel (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_missing_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_invalid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_valid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_accept_valid_preimage_different_htlc_set (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_missing_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_invalid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_valid_preimage (0.00s)
+    --- PASS: TestUpdateHTLC/AMP_settle_valid_preimage_different_htlc_set (0.00s)
+    --- PASS: TestUpdateHTLC/accept_invoice_htlc_already_settled (0.00s)
+    --- PASS: TestUpdateHTLC/cancel_invoice_htlc_already_settled (0.00s)
+    --- PASS: TestUpdateHTLC/settle_invoice_htlc_already_settled (0.00s)
+    --- PASS: TestUpdateHTLC/cancel_invoice (0.00s)
+    --- PASS: TestUpdateHTLC/accept_invoice_htlc_already_canceled (0.00s)
+    --- PASS: TestUpdateHTLC/cancel_invoice_htlc_already_canceled (0.00s)
+    --- PASS: TestUpdateHTLC/settle_invoice_htlc_already_canceled (0.00s)
+=== CONT  TestInvoiceProcessingFailResolutionResults
+--- PASS: TestInvoiceProcessingFailResolutionResults (0.00s)
+=== CONT  TestHeightAlreadyExpired
+--- PASS: TestHeightAlreadyExpired (0.00s)
+=== CONT  TestInvoiceExpiryWithPendingAndExpiredInvoices
+--- PASS: TestInvoiceExpiryWithPendingAndExpiredInvoices (0.00s)
+=== CONT  TestExpiredHodlInv
+--- PASS: TestExpiredHodlInv (0.00s)
+=== CONT  TestInvoiceExpiryWhenAddingMultipleInvoices
+--- PASS: TestInvoiceExpiryWhenAddingMultipleInvoices (0.00s)
+=== CONT  TestInvoiceExpiryWithOnlyExpiredInvoices
+--- PASS: TestInvoiceExpiryWithOnlyExpiredInvoices (0.00s)
+=== CONT  TestInvoiceExpiryWithNoInvoices
+--- PASS: TestInvoiceExpiryWithNoInvoices (0.00s)
+=== CONT  TestInvoiceIsKeysend/no_payment_request
+=== CONT  TestBoat12CancelWritesCanceledRow/gc=false
+    boat12_registry_test.go:1123: Creating new SQLite DB for testing
+--- PASS: TestBoat12RefusesShardAfterOfferDisabled (3.15s)
+=== CONT  TestInvoiceIsKeysend/BOAT_12
+=== CONT  TestInvoiceIsKeysend/AMP
+=== CONT  TestInvoiceIsKeysend/payment_request
+--- PASS: TestInvoiceIsKeysend (0.00s)
+    --- PASS: TestInvoiceIsKeysend/no_payment_request (0.00s)
+    --- PASS: TestInvoiceIsKeysend/BOAT_12 (0.00s)
+    --- PASS: TestInvoiceIsKeysend/AMP (0.00s)
+    --- PASS: TestInvoiceIsKeysend/payment_request (0.00s)
+=== CONT  TestBoat12ReplayAfterExpiry/expired_invoice
+    boat12_registry_test.go:1077: Creating new SQLite DB for testing
+--- PASS: TestBoat12SettlesInvoiceWithoutOffer (3.37s)
+=== CONT  TestBoat12CancelWritesCanceledRow/gc=true
+    boat12_registry_test.go:1123: Creating new SQLite DB for testing
+--- PASS: TestBoat12SettlesWhileOfferActive (3.58s)
+=== CONT  TestBoat12ReplayRefusedAfterRestart/disabled_offer
+    boat12_registry_test.go:1025: Creating new SQLite DB for testing
+=== CONT  TestBoat12ReplayAfterExpiry/disabled_offer
+    boat12_registry_test.go:1077: Creating new SQLite DB for testing
+=== CONT  TestBoat12ReplayRefusedAfterRestart/expired_invoice
+    boat12_registry_test.go:1025: Creating new SQLite DB for testing
+--- PASS: TestBoat12CancelWritesCanceledRow (0.00s)
+    --- PASS: TestBoat12CancelWritesCanceledRow/gc=false (3.36s)
+    --- PASS: TestBoat12CancelWritesCanceledRow/gc=true (3.04s)
+=== CONT  TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope
+    boat12_registry_test.go:438: Creating new SQLite DB for testing
+=== CONT  TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id
+    boat12_registry_test.go:438: Creating new SQLite DB for testing
+--- PASS: TestBoat12ReplayAfterExpiry (0.00s)
+    --- PASS: TestBoat12ReplayAfterExpiry/expired_invoice (3.13s)
+    --- PASS: TestBoat12ReplayAfterExpiry/disabled_offer (2.90s)
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/missing_keysend
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/valid_keysend
+=== CONT  TestUpdateLegacyRejectsNilPreimageSettle/new_settle
+=== CONT  TestUpdateMppRejectsStaleShard/mpp_invoice_delta
+=== CONT  TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage
+=== CONT  TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length
+--- PASS: TestUpdateLegacyValidatesKeysendRecord (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/missing_keysend (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/valid_keysend (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/wrong_keysend_preimage (0.00s)
+    --- PASS: TestUpdateLegacyValidatesKeysendRecord/invalid_keysend_length (0.00s)
+=== CONT  TestUpdateMppRejectsStaleShard/mpp_reject_delta
+=== CONT  TestUpdateMppRejectsStaleShard/amp_reject_delta
+=== CONT  TestUpdateMppRejectsStaleShard/amp_invoice_delta
+--- PASS: TestUpdateMppRejectsStaleShard (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/mpp_invoice_delta (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/mpp_reject_delta (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/amp_reject_delta (0.00s)
+    --- PASS: TestUpdateMppRejectsStaleShard/amp_invoice_delta (0.00s)
+=== CONT  TestResolveReplayedHtlcSettled/regular_invoice
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data
+=== CONT  TestResolveReplayedHtlcSettled/AMP_invoice
+=== CONT  TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch
+=== CONT  TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage
+--- PASS: TestResolveReplayedHtlcSettled (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/regular_invoice (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_hash_mismatch (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_preimage_mismatch (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_missing_preimage (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice_missing_HTLC_data (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/AMP_invoice (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/regular_invoice_preimage_mismatch (0.00s)
+    --- PASS: TestResolveReplayedHtlcSettled/regular_invoice_missing_preimage (0.00s)
+--- PASS: TestUpdateLegacyRejectsNilPreimageSettle (0.00s)
+    --- PASS: TestUpdateLegacyRejectsNilPreimageSettle/new_settle (0.00s)
+    --- PASS: TestUpdateLegacyRejectsNilPreimageSettle/duplicate_settled (0.00s)
+--- PASS: TestBoat12ReplayRefusedAfterRestart (0.00s)
+    --- PASS: TestBoat12ReplayRefusedAfterRestart/disabled_offer (3.03s)
+    --- PASS: TestBoat12ReplayRefusedAfterRestart/expired_invoice (2.83s)
+--- PASS: TestBoat12RebuildNeedsEnvelopeAndPathID (0.00s)
+    --- PASS: TestBoat12RebuildNeedsEnvelopeAndPathID/no_envelope (2.86s)
+    --- PASS: TestBoat12RebuildNeedsEnvelopeAndPathID/no_path_id (2.90s)
+PASS
+ok  	github.com/novamailinc/ant/invoices	2341.897s
+
+Finished UTC: 2026-12-13 04:34:14
+Exit code: 0
+Duration seconds: 2372

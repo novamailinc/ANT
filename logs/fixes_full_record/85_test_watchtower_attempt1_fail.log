@@ -1,0 +1,96 @@
+=== STEP 85: go test watchtower packages ===
+Started UTC: 2026-12-13 04:41:59
+Command: /home/hatch/workspace/ant_go/go/bin/go test -count=1 -timeout 30m ./watchtower/...
+Working dir: /home/hatch/workspace/ant
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/85_test_watchtower.log
+
+ok  	github.com/novamailinc/ant/watchtower	0.326s [no tests to run]
+ok  	github.com/novamailinc/ant/watchtower/blob	0.310s
+ok  	github.com/novamailinc/ant/watchtower/lookout	0.216s
+--- FAIL: TestClient (0.00s)
+    --- FAIL: TestClient/multiple_link_backup (18.10s)
+        client_test.go:1452: Received 0/50
+        client_test.go:1452: Received 0/50
+        client_test.go:1452: Received 0/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: Received 1/50
+        client_test.go:1452: 
+            	Error Trace:	/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:1078
+            	            				/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:1452
+            	            				/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:2933
+            	Error:      	Should be true
+            	Test:       	TestClient/multiple_link_backup
+            	Messages:   	breach hints not received, only got 1/50
+    --- FAIL: TestClient/send_and_recv (15.52s)
+        client_test.go:1410: Received 1/200
+        client_test.go:1410: Received 3/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 4/200
+        client_test.go:1410: Received 5/200
+        client_test.go:1410: Received 5/200
+        client_test.go:1410: Received 6/200
+        client_test.go:1410: Received 7/200
+        client_test.go:1410: Received 7/200
+        client_test.go:1410: 
+            	Error Trace:	/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:1078
+            	            				/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:1410
+            	            				/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:2933
+            	Error:      	Should be true
+            	Test:       	TestClient/send_and_recv
+            	Messages:   	breach hints not received, only got 8/200
+    --- FAIL: TestClient/no_ack_from_server (17.21s)
+        client_test.go:1359: Received 2/100
+        client_test.go:1359: Received 4/100
+        client_test.go:1359: Received 5/100
+        client_test.go:1359: Received 5/100
+        client_test.go:1359: Received 6/100
+        client_test.go:1359: Received 6/100
+        client_test.go:1359: Received 6/100
+        client_test.go:1359: Received 6/100
+        client_test.go:1359: Received 7/100
+        client_test.go:1359: Received 7/100
+        client_test.go:1359: Received 7/100
+        client_test.go:1359: Received 7/100
+        client_test.go:1359: Received 7/100
+        client_test.go:1359: Received 7/100
+        client_test.go:1359: 
+            	Error Trace:	/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:1078
+            	            				/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:1359
+            	            				/home/hatch/workspace/ant/watchtower/wtclient/client_test.go:2933
+            	Error:      	Should be true
+            	Test:       	TestClient/no_ack_from_server
+            	Messages:   	breach hints not received, only got 7/100
+FAIL
+FAIL	github.com/novamailinc/ant/watchtower/wtclient	78.577s
+ok  	github.com/novamailinc/ant/watchtower/wtdb	23.221s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration1	1.077s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration2	0.596s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration3	0.428s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration4	0.766s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration5	0.220s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration6	0.269s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration7	0.301s
+ok  	github.com/novamailinc/ant/watchtower/wtdb/migration8	0.408s
+?   	github.com/novamailinc/ant/watchtower/wtmock	[no test files]
+ok  	github.com/novamailinc/ant/watchtower/wtpolicy	0.196s
+ok  	github.com/novamailinc/ant/watchtower/wtserver	1.391s
+ok  	github.com/novamailinc/ant/watchtower/wtwire	0.792s
+FAIL
+
+Finished UTC: 2026-12-13 04:43:39
+Exit code: 1
+Duration seconds: 100
