@@ -1,0 +1,23 @@
+=== TASK1A skipped case 133 submit_package backend postgres ===
+Started UTC: 2026-12-13 07:27:51
+Tags: integration bitcoind kvdb_sqlite kvdb_postgres
+Extra flags: -dbbackend=postgres -minerbackend=bitcoind
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case133_submit_package_postgres.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29862 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche132/133-of-392/bitcoind/submit_package
+    harness_node.go:395: Starting node (name=Alice) with PID=6834
+    harness.go:416: finished test: submit_package, start height=438, end height=441, mined blocks=3
+=========> tranche 132 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (188.17s)
+    --- PASS: TestAetherNetworkDaemon/tranche132/133-of-392/bitcoind/submit_package (17.94s)
+PASS
+ok  	github.com/novamailinc/ant/itest	188.303s
+
+Finished UTC: 2026-12-13 07:32:02
+Exit code: 0
+Duration seconds: 251

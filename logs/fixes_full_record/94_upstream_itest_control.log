@@ -1,0 +1,42 @@
+=== STEP 94: upstream LND itest control cases, original waits ===
+Head: 40c563faa7c08156e11b64cbdd635981b78c52ab
+Waits file:
+	MinerMempoolTimeout = time.Minute
+	ChannelOpenTimeout = time.Second * 30
+	ChannelCloseTimeout = time.Second * 30
+	DefaultTimeout = time.Second * 30
+	AsyncBenchmarkTimeout = time.Minute * 2
+	NodeStartTimeout = time.Minute * 2
+	SqliteBusyTimeout = time.Second * 10
+	PaymentTimeout = time.Second * 60
+Started UTC: 2026-12-13 21:47:49
+
+Building upstream lnd itest binary outside the tree
+go: downloading github.com/lightningnetwork/lnd/cert v1.3.0
+Build exit code: 0
+
+Running upstream case data_loss_protection with bitcoind miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind
+    miner.go:285: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/lntest/miner/miner.go:285
+        	            				/home/hatch/workspace/aether/foundations/lnd/lntest/harness_setup.go:141
+        	            				/home/hatch/workspace/aether/foundations/lnd/lntest/harness_setup.go:53
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_test.go:124
+        	Error:      	Received unexpected error:
+        	            	Post "http://127.0.0.1:36152": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+        	Test:       	TestLightningNetworkDaemon
+        	Messages:   	unable to generate blocks
+--- FAIL: TestLightningNetworkDaemon (682.61s)
+FAIL
+FAIL	github.com/lightningnetwork/lnd/itest	682.808s
+FAIL
+Case data_loss_protection exit code: 1 duration seconds: 1752
+
+Running upstream case async_bidirectional_payments with bitcoind miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind

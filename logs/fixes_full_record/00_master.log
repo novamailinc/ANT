@@ -162,3 +162,110 @@ STEP 85: go test watchtower packages | Started 2026-12-13 04:43:39 | Exit code: 
 FINAL VERIFICATION finished UTC: 2026-12-13 04:43:39
 FIX step 85: watchtower wtclient waitTime 15s to 120s in watchtower/wtclient/client_test.go line 78 area, wait only, assertions unchanged. Attempt 1 log preserved.
 STEP 85: go test watchtower packages rerun | Exit code: 0 | Duration seconds: 379
+STEP 86: stamped build final head | Exit code: 126 | Duration seconds: 61
+PUSH final: commit de3ee688afb8d8e3c061be478bf5f7161e537b25 files 6054 verified live, parent 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6, tree entries 6541 not truncated
+STEP 86: stamped build final head rerun | Exit code: 0 | Duration seconds: 88
+
+TASK1A inventory step 90 written, driver starting UTC: 2026-12-13 05:27:17
+
+TASK1A SKIPPED15 DRIVER START UTC: 2026-12-13 05:27:17
+building itest binaries UTC: 2026-12-13 05:27:19
+
+TASK1A SKIPPED15 DRIVER START UTC: 2026-12-13 05:28:03
+
+TASK1A SKIPPED15 DRIVER START UTC: 2026-12-13 05:31:38
+building itest binaries UTC: 2026-12-13 05:31:41
+STEP 91: skipped15 case 60 neutrino_kit sqlite | Exit code: 1 | Duration seconds: 318 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case60_neutrino_kit_sqlite.log
+TASK1A note UTC: 2026-12-13 05:51:31 first ant-itest rebuild lacked kvdb_sqlite tag, node error unknown database type, rebuilding with full tags
+
+TASK1A SKIPPED15 DRIVER START UTC: 2026-12-13 05:51:35
+building itest binaries UTC: 2026-12-13 05:51:37
+STEP 91: skipped15 case 60 neutrino_kit sqlite | Exit code: 0 | Duration seconds: 71 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case60_neutrino_kit_sqlite.log
+STEP 91: skipped15 case 60 neutrino_kit postgres | Exit code: 0 | Duration seconds: 100 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case60_neutrino_kit_postgres.log
+STEP 91: skipped15 case 61 neutrino_headers_import sqlite | Exit code: 0 | Duration seconds: 80 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case61_neutrino_headers_import_sqlite.log
+STEP 91: skipped15 case 61 neutrino_headers_import postgres | Exit code: 0 | Duration seconds: 187 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case61_neutrino_headers_import_postgres.log
+STEP 91: skipped15 case 133 submit_package sqlite | Exit code: 1 | Duration seconds: 766 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case133_submit_package_sqlite.log
+STEP 91: skipped15 case 133 submit_package postgres | Exit code: 1 | Duration seconds: 698 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case133_submit_package_postgres.log
+STEP 91: skipped15 case 152 boat12_create_offer sqlite | Exit code: 0 | Duration seconds: 163 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case152_boat12_create_offer_sqlite.log
+STEP 91: skipped15 case 152 boat12_create_offer postgres | Exit code: 0 | Duration seconds: 60 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case152_boat12_create_offer_postgres.log
+STEP 91: skipped15 case 153 boat12_invoice_request sqlite | Exit code: 0 | Duration seconds: 62 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case153_boat12_invoice_request_sqlite.log
+STEP 91: skipped15 case 153 boat12_invoice_request postgres | Exit code: 0 | Duration seconds: 89 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case153_boat12_invoice_request_postgres.log
+STEP 91: skipped15 case 154 boat12_receive_and_settle sqlite | Exit code: 0 | Duration seconds: 102 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case154_boat12_receive_and_settle_sqlite.log
+STEP 91: skipped15 case 154 boat12_receive_and_settle postgres | Exit code: 0 | Duration seconds: 147 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case154_boat12_receive_and_settle_postgres.log
+STEP 91: skipped15 case 155 boat12_receive_over_multi-hop_paths sqlite | Exit code: 0 | Duration seconds: 92 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case155_boat12_receive_over_multi-hop_paths_sqlite.log
+STEP 91: skipped15 case 155 boat12_receive_over_multi-hop_paths postgres | Exit code: 0 | Duration seconds: 141 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case155_boat12_receive_over_multi-hop_paths_postgres.log
+STEP 91: skipped15 case 156 boat12_receive_with_a_blinded_offer sqlite | Exit code: 0 | Duration seconds: 100 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case156_boat12_receive_with_a_blinded_offer_sqlite.log
+STEP 91: skipped15 case 156 boat12_receive_with_a_blinded_offer postgres | Exit code: 0 | Duration seconds: 150 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case156_boat12_receive_with_a_blinded_offer_postgres.log
+STEP 91: skipped15 case 157 boat12_offer_management sqlite | Exit code: 0 | Duration seconds: 96 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case157_boat12_offer_management_sqlite.log
+STEP 91: skipped15 case 157 boat12_offer_management postgres | Exit code: 0 | Duration seconds: 137 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case157_boat12_offer_management_postgres.log
+STEP 91: skipped15 case 158 boat12_multi-part_settle sqlite | Exit code: 0 | Duration seconds: 101 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case158_boat12_multi-part_settle_sqlite.log
+STEP 91: skipped15 case 158 boat12_multi-part_settle postgres | Exit code: 0 | Duration seconds: 127 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case158_boat12_multi-part_settle_postgres.log
+STEP 91: skipped15 case 159 boat12_cancel_held_set sqlite | Exit code: 0 | Duration seconds: 84 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case159_boat12_cancel_held_set_sqlite.log
+STEP 91: skipped15 case 159 boat12_cancel_held_set postgres | Exit code: 0 | Duration seconds: 117 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case159_boat12_cancel_held_set_postgres.log
+STEP 91: skipped15 case 206 invoice_migration sqlite | Exit code: 1 | Duration seconds: 91 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case206_invoice_migration_sqlite.log
+STEP 91: skipped15 case 206 invoice_migration postgres | Exit code: 1 | Duration seconds: 131 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case206_invoice_migration_postgres.log
+
+TASK1A SKIPPED15 DRIVER START UTC: 2026-12-13 07:11:12
+
+TASK1A SKIPPED15 DRIVER START UTC: 2026-12-13 07:13:36
+STEP 91: skipped15 case 133 submit_package sqlite | Exit code: 0 | Duration seconds: 845 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case133_submit_package_sqlite.log
+STEP 91: skipped15 case 133 submit_package postgres | Exit code: 0 | Duration seconds: 251 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case133_submit_package_postgres.log
+STEP 91: skipped15 case 206 invoice_migration sqlite | Exit code: 0 | Duration seconds: 170 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case206_invoice_migration_sqlite.log
+STEP 91: skipped15 case 206 invoice_migration postgres | Exit code: 0 | Duration seconds: 115 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case206_invoice_migration_postgres.log
+STEP 91: skipped15 case 207 graph_migration sqlite | Exit code: 0 | Duration seconds: 73 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case207_graph_migration_sqlite.log
+STEP 91: skipped15 case 207 graph_migration postgres | Exit code: 0 | Duration seconds: 102 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case207_graph_migration_postgres.log
+STEP 91: skipped15 case 208 payment_migration sqlite | Exit code: 0 | Duration seconds: 80 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case208_payment_migration_sqlite.log
+STEP 91: skipped15 case 208 payment_migration postgres | Exit code: 0 | Duration seconds: 86 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case208_payment_migration_postgres.log
+STEP 91: skipped15 case 223 postgres_network_separation postgres | Exit code: 0 | Duration seconds: 49 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case223_postgres_network_separation_postgres.log
+STEP 91: skipped15 case 223 postgres_network_separation sqlite | Exit code: 0 | Duration seconds: 26 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case223_postgres_network_separation_sqlite.log
+TASK1A SKIPPED15 DRIVER DONE UTC: 2026-12-13 07:43:46
+TASK1A DONE UTC: 2026-12-13 07:44:25 29 PASS 1 SKIP by design, case 223 sqlite
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 07:44:25
+STEP 92: bitcoind itest tranche 0 of 8 | Exit code: 0 | Duration seconds: 2484 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche0.log
+STEP 92: bitcoind itest tranche 1 of 8 | Exit code: 0 | Duration seconds: 2540 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche1.log
+STEP 92: bitcoind itest tranche 2 of 8 | Exit code: 0 | Duration seconds: 2857 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche2.log
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 10:02:22
+STEP 92: bitcoind itest tranche 3 of 8 | Exit code: 1 | Duration seconds: 1578 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche3.log
+BITCOIND TRANCHE 3 FAILED exit 1, stopping driver
+STEP 92b: bitcoind case 162 rerun | Exit code: 1 | Duration seconds: 1318 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92b_bitcoind_case162_rerun.log
+STEP 92b: bitcoind case 162 rerun | Exit code: 0 | Duration seconds: 1582 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92b_bitcoind_case162_rerun.log
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 11:48:01
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 11:54:49
+STEP 92: bitcoind itest tranche 3 of 8 | Exit code: 1 | Duration seconds: 3968 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche3.log
+BITCOIND TRANCHE 3 FAILED exit 1, stopping driver
+STEP 92c: bitcoind case 188 rerun | Exit code: 0 | Duration seconds: 816 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92c_bitcoind_case188_rerun.log
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 13:27:15
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 14:05:05
+STEP 92: bitcoind itest tranche 3 of 8 | Exit code: 0 | Duration seconds: 2640 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche3.log
+STEP 92: bitcoind itest tranche 4 of 8 | Exit code: 1 | Duration seconds: 1222 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche4.log
+BITCOIND TRANCHE 4 FAILED exit 1, stopping driver
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 15:45:30
+STEP 92: bitcoind itest tranche 4 of 8 | Exit code: 0 | Duration seconds: 2585 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche4.log
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 17:01:32
+STEP 92: bitcoind itest tranche 5 of 8 | Exit code: 1 | Duration seconds: 1972 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche5.log
+BITCOIND TRANCHE 5 FAILED exit 1, stopping driver
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 17:51:56
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 18:32:07
+STEP 92: bitcoind itest tranche 5 of 8 | Exit code: 0 | Duration seconds: 4007 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche5.log
+STEP 92: bitcoind itest tranche 6 of 8 | Exit code: 0 | Duration seconds: 3549 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche6.log
+
+TASK1B BITCOIND TRANCHE DRIVER START UTC: 2026-12-13 20:39:25
+STEP 92: bitcoind itest tranche 7 of 8 | Exit code: 0 | Duration seconds: 2323 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche7.log
+ALL 8 BITCOIND TRANCHES PASS UTC: 2026-12-13 21:18:08
+STEP 93: upstream wtclient control | Exit code: 1 | Duration seconds: 524 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/93_upstream_wtclient.log
+STEP 94b: upstream itest control rerun | Duration seconds: 1420 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/94b_upstream_itest_control_rerun.log
+STEP 94c: upstream itest control btcd | Duration seconds: 271 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/94c_upstream_itest_control_btcd.log
+STEP 94d: upstream itest control btcd | Duration seconds: 346 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/94d_upstream_itest_control_btcd.log
+STEP 95: host clock check, about 1.44 seconds behind, cannot fix from inside, EPERM proof in log | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/95_clock_check.log
+STEP 96: task 4 ant HRP tests | Duration seconds: 521 | Log file: /home/hatch/workspace/ant/logs/fixes_full_record/96_task4_ant_hrp_tests.log
+STEP 97: tree diff against de3ee688afb8d8e3c061be478bf5f7161e537b25 recorded in 97_tree_diff.log. Changed source files are the task fixes only. Binary image and database files differ in hash from the remote tree and are excluded from the push so they are not corrupted or churned.

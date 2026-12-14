@@ -1,0 +1,31 @@
+=== TASK1A skipped case 208 payment_migration backend sqlite ===
+Started UTC: 2026-12-13 07:39:44
+Tags: integration kvdb_sqlite kvdb_postgres
+Extra flags: -dbbackend=sqlite
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case208_payment_migration_sqlite.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29949 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche207/208-of-392/btcd/payment_migration
+    harness_node.go:395: Starting node (name=Alice) with PID=9805
+    harness_node.go:395: Starting node (name=Bob) with PID=9835
+    harness_node.go:395: Starting node (name=Alice) with PID=9915
+    harness_node.go:395: Starting node (name=Alice) with PID=9941
+    harness_node.go:395: Starting node (name=Alice) with PID=9954
+    harness_node.go:395: Starting node (name=Alice) with PID=9971
+    harness_node.go:395: Starting node (name=Alice) with PID=10025
+2026-12-13 07:41:01.973228948 +0000 UTC: itest error from [payment_migration:Alice]: wait process exit got err: exit status 1
+    harness_node.go:395: Starting node (name=Alice) with PID=10035
+    harness.go:416: finished test: payment_migration, start height=438, end height=454, mined blocks=16
+=========> tranche 207 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (52.41s)
+    --- PASS: TestAetherNetworkDaemon/tranche207/208-of-392/btcd/payment_migration (47.33s)
+PASS
+ok  	github.com/novamailinc/ant/itest	52.584s
+
+Finished UTC: 2026-12-13 07:41:04
+Exit code: 0
+Duration seconds: 80

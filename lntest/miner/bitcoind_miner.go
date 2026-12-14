@@ -285,7 +285,23 @@ func (b *BitcoindMinerBackend) Start(setupChain bool,
 	}
 
 	initialBlocks := int64(100 + numMatureOutputs)
-	_, err = b.rpcClient.GenerateToAddress(initialBlocks, addr, nil)
+
+	// Generate in small batches. One RPC call for every initial block
+	// can exceed the RPC client timeout on a slow shared host, which
+	// failed step 91 case 133 with a context deadline exceeded error
+	// while bitcoind was still mining.
+	const batchSize = int64(10)
+	for generated := int64(0); generated < initialBlocks; {
+		batch := batchSize
+		if remaining := initialBlocks - generated; remaining < batch {
+			batch = remaining
+		}
+		_, err = b.rpcClient.GenerateToAddress(batch, addr, nil)
+		if err != nil {
+			break
+		}
+		generated += batch
+	}
 	if err != nil {
 		_ = b.stopProcess()
 		_ = b.cleanup()
@@ -453,7 +469,27 @@ func (b *BitcoindMinerBackend) Generate(blocks uint32) ([]*chainhash.Hash,
 		return nil, fmt.Errorf("unable to get new address: %w", err)
 	}
 
-	return b.rpcClient.GenerateToAddress(int64(blocks), addr, nil)
+	// Generate in small batches for the same reason as the initial
+	// blocks in Start: one RPC call for many blocks can exceed the
+	// RPC client timeout on a slow shared host.
+	const batchSize = int64(10)
+	var hashes []*chainhash.Hash
+	for generated := int64(0); generated < int64(blocks); {
+		batch := batchSize
+		if remaining := int64(blocks) - generated; remaining < batch {
+			batch = remaining
+		}
+		batchHashes, err := b.rpcClient.GenerateToAddress(
+			batch, addr, nil,
+		)
+		if err != nil {
+			return nil, err
+		}
+		hashes = append(hashes, batchHashes...)
+		generated += batch
+	}
+
+	return hashes, nil
 }
 
 // GetBlock returns the block for the given block hash.

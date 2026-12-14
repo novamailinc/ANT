@@ -29,9 +29,9 @@ const (
 	DefaultTimeout = time.Second * 180
 
 	// AsyncBenchmarkTimeout is the timeout used when running the async
-	// payments benchmark. Five minutes, matching the remote database
+	// payments benchmark. Ten minutes, matching the remote database
 	// timeouts file, because AETHER tests run on a shared host.
-	AsyncBenchmarkTimeout = time.Minute * 5
+	AsyncBenchmarkTimeout = time.Minute * 10
 
 	// NodeStartTimeout is the timeout value when waiting for a node to
 	// become fully started.

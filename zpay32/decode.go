@@ -124,15 +124,16 @@ func decode(invoice string, net *chaincfg.Params,
 		return nil, err
 	}
 
-	// We expect the human-readable part to at least have ln + one char
+	// We expect the human readable part to at least have ant + one char
 	// encoding the network.
-	if len(hrp) < 3 {
+	if len(hrp) < 4 {
 		return nil, fmt.Errorf("hrp too short")
 	}
 
-	// First two characters of HRP should be "ln".
-	if hrp[:2] != "ln" {
-		return nil, fmt.Errorf("prefix should be \"ln\"")
+	// First three characters of HRP should be "ant". Old ln style
+	// invoices are refused: ANT invoices are their own format.
+	if hrp[:3] != "ant" {
+		return nil, fmt.Errorf("prefix should be \"ant\"")
 	}
 
 	// The next characters should be a valid prefix for a segwit BIP173
@@ -146,15 +147,15 @@ func decode(invoice string, net *chaincfg.Params,
 	if net.Name == chaincfg.SigNetParams.Name {
 		expectedPrefix = "tbs"
 	}
-	if !strings.HasPrefix(hrp[2:], expectedPrefix) {
+	if !strings.HasPrefix(hrp[3:], expectedPrefix) {
 		return nil, fmt.Errorf(
 			"invoice not for current active network '%s'", net.Name)
 	}
 	decodedInvoice.Net = net
 
-	// Optionally, if there's anything left of the HRP after ln + the segwit
+	// Optionally, if there is anything left of the HRP after ant + the segwit
 	// prefix, we try to decode this as the payment amount.
-	var netPrefixLength = len(expectedPrefix) + 2
+	var netPrefixLength = len(expectedPrefix) + 3
 	if len(hrp) > netPrefixLength {
 		amount, err := decodeAmount(hrp[netPrefixLength:])
 		if err != nil {

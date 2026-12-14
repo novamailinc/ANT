@@ -1,0 +1,31 @@
+=== TASK1A skipped case 206 invoice_migration backend postgres ===
+Started UTC: 2026-12-13 07:34:53
+Tags: integration kvdb_sqlite kvdb_postgres
+Extra flags: -dbbackend=postgres
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case206_invoice_migration_postgres.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29886 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche205/206-of-392/btcd/invoice_migration
+    harness_node.go:395: Starting node (name=Alice) with PID=7974
+    harness_node.go:395: Starting node (name=Bob) with PID=8009
+    harness_node.go:395: Starting node (name=Bob) with PID=8293
+    harness_node.go:395: Starting node (name=Bob) with PID=8378
+    harness_node.go:395: Starting node (name=Bob) with PID=8403
+2026-12-13 07:36:45.769295455 +0000 UTC: itest error from [invoice_migration:Bob]: found nil RPC clients
+    harness_node.go:395: Starting node (name=Bob) with PID=8425
+2026-12-13 07:36:45.958413147 +0000 UTC: itest error from [invoice_migration:Bob]: wait process exit got err: exit status 1
+    harness_node.go:395: Starting node (name=Bob) with PID=8438
+    harness.go:416: finished test: invoice_migration, start height=438, end height=447, mined blocks=9
+=========> tranche 205 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (81.20s)
+    --- PASS: TestAetherNetworkDaemon/tranche205/206-of-392/btcd/invoice_migration (77.35s)
+PASS
+ok  	github.com/novamailinc/ant/itest	81.366s
+
+Finished UTC: 2026-12-13 07:36:48
+Exit code: 0
+Duration seconds: 115

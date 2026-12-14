@@ -1,0 +1,33 @@
+=== TASK1A skipped case 157 boat12_offer_management backend sqlite ===
+Started UTC: 2026-12-13 06:56:20
+Tags: integration
+Extra flags: -dbbackend=sqlite -nativesql
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case157_boat12_offer_management_sqlite.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29721 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche156/157-of-392/btcd/boat12_offer_management
+    harness_node.go:395: Starting node (name=Alice) with PID=24713
+    harness_node.go:395: Starting node (name=Bob) with PID=24754
+    harness_node.go:395: Starting node (name=Carol) with PID=24805
+    ant_boat12_test.go:580: Signed invreq: 248 bytes
+    ant_boat12_test.go:641: Payer sent invoice request with a 1-hop reply path
+    ant_boat12_test.go:580: Signed invreq: 248 bytes
+    ant_boat12_test.go:641: Payer sent invoice request with a 1-hop reply path
+    ant_boat12_test.go:580: Signed invreq: 245 bytes
+    ant_boat12_test.go:641: Payer sent invoice request with a 1-hop reply path
+    ant_boat12_test.go:580: Signed invreq: 248 bytes
+    ant_boat12_test.go:641: Payer sent invoice request with a 1-hop reply path
+    harness.go:416: finished test: boat12_offer_management, start height=438, end height=454, mined blocks=16
+=========> tranche 156 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (62.31s)
+    --- PASS: TestAetherNetworkDaemon/tranche156/157-of-392/btcd/boat12_offer_management (54.39s)
+PASS
+ok  	github.com/novamailinc/ant/itest	62.718s
+
+Finished UTC: 2026-12-13 06:57:56
+Exit code: 0
+Duration seconds: 96

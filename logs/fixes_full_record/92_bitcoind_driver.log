@@ -1,0 +1,54 @@
+bitcoind tranche 0 PASS
+bitcoind tranche 1 PASS
+bitcoind tranche 2 PASS
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 FAILED
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 FAILED
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 PASS
+bitcoind tranche 4 FAILED
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 already PASS, skipping
+bitcoind tranche 4 PASS
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 already PASS, skipping
+bitcoind tranche 4 already PASS, skipping
+bitcoind tranche 5 FAILED
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 already PASS, skipping
+bitcoind tranche 4 already PASS, skipping
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 already PASS, skipping
+bitcoind tranche 4 already PASS, skipping
+bitcoind tranche 5 PASS
+bitcoind tranche 6 PASS
+bitcoind tranche 0 already PASS, skipping
+bitcoind tranche 1 already PASS, skipping
+bitcoind tranche 2 already PASS, skipping
+bitcoind tranche 3 already PASS, skipping
+bitcoind tranche 4 already PASS, skipping
+bitcoind tranche 5 already PASS, skipping
+bitcoind tranche 6 already PASS, skipping
+bitcoind tranche 7 PASS
+ALL_BITCOIND_TRANCHES_PASS

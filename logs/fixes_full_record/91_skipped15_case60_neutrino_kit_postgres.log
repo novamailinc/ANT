@@ -1,0 +1,23 @@
+=== TASK1A skipped case 60 neutrino_kit backend postgres ===
+Started UTC: 2026-12-13 06:07:23
+Tags: integration neutrino
+Extra flags: -dbbackend=postgres
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case60_neutrino_kit_postgres.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29540 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche59/60-of-392/neutrino/neutrino_kit
+    harness_node.go:395: Starting node (name=Alice) with PID=10605
+    harness.go:416: finished test: neutrino_kit, start height=438, end height=438, mined blocks=0
+=========> tranche 59 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (80.75s)
+    --- PASS: TestAetherNetworkDaemon/tranche59/60-of-392/neutrino/neutrino_kit (77.86s)
+PASS
+ok  	github.com/novamailinc/ant/itest	80.897s
+
+Finished UTC: 2026-12-13 06:09:03
+Exit code: 0
+Duration seconds: 100

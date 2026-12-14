@@ -107,8 +107,7 @@ func TestUnmarshallRouteBlindedTotalAmountFinalHop(t *testing.T) {
 			hops: []*lnrpc.Hop{
 				blindedHop(), regularHop(),
 			},
-			errText: "blinded total amount can only be provided " +
-				"for the final hop",
+			errText: "blinded total amount can only be provided for the final hop",
 		},
 		{
 			name: "final hop",
@@ -319,8 +318,7 @@ func testQueryRoutes(t *testing.T, useMissionControl bool, useMsat bool,
 			route.Vertex, error) {
 
 			if chanID != 555 {
-				t.Fatalf("expected endpoints to be fetched for "+
-					"channel 555, but got %v instead",
+				t.Fatalf("expected endpoints to be fetched for channel 555, but got %v instead",
 					chanID)
 			}
 			return route.Vertex{1}, route.Vertex{2}, nil
@@ -602,18 +600,9 @@ type extractIntentTestCase struct {
 func TestExtractIntentFromSendRequest(t *testing.T) {
 	const paymentAmount = btcutil.Amount(300_000)
 
-	const paymentReq = "lnbcrt500u1pnh0xflpp56w08q26t896vg2e9mtdkrem320tp" +
-		"wws9z9sfr7dw86dx97d90u4sdqqcqzzsxqyz5vqsp5z9945kvfy5g9afmakz" +
-		"yrur2t4hhn2tr87un8j0r0e6l5m5zm0fus9qxpqysgqk98c6j7qefdpdmzt4" +
-		"g6aykds4ydvf2x9lpngqcfux3hv8qlraan9v3s9296r5w5eh959yzadgh5ck" +
-		"gjydgyfxdpumxtuk3p3caugmlqpz5necs"
+	const paymentReq = "antbcrt500u1pnh0xflpp56w08q26t896vg2e9mtdkrem320tpwws9z9sfr7dw86dx97d90u4sdqqcqzzsxqyz5vqsp5z9945kvfy5g9afmakzyrur2t4hhn2tr87un8j0r0e6l5m5zm0fus9qxpqysgqn5j5gez5hmfgyk2m723cc3cyecmrzn5sd6kuy93n4eustncjh4zscc7twj3zt4cx7qsmlc248gasyywtu2ju65pn70agn0djd2875ccqzf5v20"
 
-	const paymentReqMissingAddr = "lnbcrt100p1p70xwfzpp5qqqsyqcyq5rqwzqfq" +
-		"qqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqdpl2pkx2ctnv5sxxmmwwd5kge" +
-		"tjypeh2ursdae8g6twvus8g6rfwvs8qun0dfjkxaqnp4q0n326hr8v9zprg8" +
-		"gsvezcch06gfaqqhde2aj730yg0durunfhv669qypqqqz3uu8wnr7883qzxr" +
-		"566nuhled49fx6e6q0jn06w6gpgyznwzxwf8xdmye87kpx0y8lqtcgwywsau" +
-		"0jkm66evelkw7cggwlegp4anv3cq62wusm"
+	const paymentReqMissingAddr = "antbcrt100p1p70xwfzpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypqdpl2pkx2ctnv5sxxmmwwd5kgetjypeh2ursdae8g6twvus8g6rfwvs8qun0dfjkxaqnp4q0n326hr8v9zprg8gsvezcch06gfaqqhde2aj730yg0durunfhv669qypqqqvtkm7qax984ycj94p988drcmd64m6x45kg3kudkws4zfxew3eax9jtu3cq2mhpylk9lk0uckp8gfur80ce3aajd89ded70uwhgvfltspstgupd"
 
 	destNodeBytes, err := hex.DecodeString(destKey)
 	require.NoError(t, err)
@@ -652,8 +641,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				CltvLimit: 1001,
 			},
 			valid: false,
-			expectedErrorMsg: "total time lock of 1001 exceeds " +
-				"max allowed 1000",
+			expectedErrorMsg: "total time lock of 1001 exceeds max allowed 1000",
 		},
 		{
 			name:    "Max parts exceed allowed limit",
@@ -663,20 +651,17 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				MaxShardSizeMsat: 300_000,
 			},
 			valid: false,
-			expectedErrorMsg: "requested max_parts (1001) exceeds" +
-				" the allowed upper limit",
+			expectedErrorMsg: "requested max_parts (1001) exceeds the allowed upper limit",
 		},
 		{
-			name: "Fee limit conflict, both sat and msat " +
-				"specified",
+			name: "Fee limit conflict, both sat and msat specified",
 			backend: &RouterBackend{},
 			sendReq: &SendPaymentRequest{
 				FeeLimitSat:  1000000,
 				FeeLimitMsat: 1000000000,
 			},
 			valid: false,
-			expectedErrorMsg: "sat and msat arguments are " +
-				"mutually exclusive",
+			expectedErrorMsg: "sat and msat arguments are mutually exclusive",
 		},
 		{
 			name:    "Fee limit cannot be negative",
@@ -688,8 +673,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 			expectedErrorMsg: "amount cannot be negative",
 		},
 		{
-			name: "Dest custom records with type below minimum" +
-				" range",
+			name: "Dest custom records with type below minimum range",
 			backend: &RouterBackend{},
 			sendReq: &SendPaymentRequest{
 				DestCustomRecords: map[uint64][]byte{
@@ -709,12 +693,10 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				MaxShardSizeMsat: 300_000,
 			},
 			valid: false,
-			expectedErrorMsg: "MPP not supported with keysend " +
-				"payments",
+			expectedErrorMsg: "MPP not supported with keysend payments",
 		},
 		{
-			name: "Custom record entry with TLV type below " +
-				"minimum range",
+			name: "Custom record entry with TLV type below minimum range",
 			backend: &RouterBackend{},
 			sendReq: &SendPaymentRequest{
 				FirstHopCustomRecords: map[uint64][]byte{
@@ -736,8 +718,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				AmtMsat: int64(paymentAmount) * 1000,
 			},
 			valid: false,
-			expectedErrorMsg: "sat and msat arguments are " +
-				"mutually exclusive",
+			expectedErrorMsg: "sat and msat arguments are mutually exclusive",
 		},
 		{
 			name: "Both dest and payment_request provided",
@@ -752,8 +733,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				Dest:           destNodeBytes,
 			},
 			valid: false,
-			expectedErrorMsg: "dest and payment_request " +
-				"cannot appear together",
+			expectedErrorMsg: "dest and payment_request cannot appear together",
 		},
 		{
 			name: "Both payment_hash and payment_request provided",
@@ -768,12 +748,10 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				PaymentHash:    make([]byte, 32),
 			},
 			valid: false,
-			expectedErrorMsg: "payment_hash and payment_request " +
-				"cannot appear together",
+			expectedErrorMsg: "payment_hash and payment_request cannot appear together",
 		},
 		{
-			name: "Both final_cltv_delta and payment_request " +
-				"provided",
+			name: "Both final_cltv_delta and payment_request provided",
 			backend: &RouterBackend{
 				ShouldSetExpAccountability: func() bool {
 					return false
@@ -785,8 +763,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				FinalCltvDelta: 100,
 			},
 			valid: false,
-			expectedErrorMsg: "final_cltv_delta and " +
-				"payment_request cannot appear together",
+			expectedErrorMsg: "final_cltv_delta and payment_request cannot appear together",
 		},
 		{
 			name: "Invalid payment request length",
@@ -833,8 +810,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				PaymentRequest: paymentReqMissingAddr,
 			},
 			valid: false,
-			expectedErrorMsg: "payment request must contain " +
-				"either a payment address or blinded paths",
+			expectedErrorMsg: "payment request must contain either a payment address or blinded paths",
 		},
 		{
 			name: "Invalid dest vertex length",
@@ -878,8 +854,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				DestFeatures: []lnrpc.FeatureBit{},
 			},
 			valid: false,
-			expectedErrorMsg: "destination doesn't " +
-				"support AMP payments",
+			expectedErrorMsg: "destination doesn't support AMP payments",
 		},
 		{
 			name: "Invalid payment hash length",
@@ -911,8 +886,7 @@ func TestExtractIntentFromSendRequest(t *testing.T) {
 				MaxShardSizeMsat: 300_000,
 			},
 			valid: false,
-			expectedErrorMsg: "payment amount 300000000 mSAT " +
-				"exceeds maximum possible amount",
+			expectedErrorMsg: "payment amount 300000000 mSAT exceeds maximum possible amount",
 		},
 		{
 			name: "Reject self-payments if not permitted",

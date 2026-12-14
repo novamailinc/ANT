@@ -1,0 +1,19 @@
+=== STEP 90: skipped 15 inventory ===
+Started UTC: 2026-12-13 05:30:00
+Source: tranche logs 55 to 62, grep SKIP. Total skipped 15. Total cases 392.
+1. Case 60 neutrino_kit. Skipped because the chain backend was btcd. Code itest/ant_neutrino_test.go line 13 skips for non neutrino backends. Rerun with the neutrino build tag on SQLite and on Postgres.
+2. Case 61 neutrino_headers_import. Skipped because the chain backend was btcd. Code itest/ant_neutrino_headers_import_test.go line 23. Rerun with the neutrino build tag on SQLite and on Postgres.
+3. Case 133 submit_package. Skipped because submitpackage is a bitcoind RPC and btcd has no equivalent. Code itest/ant_submit_package_test.go lines 32 and 42 also require a bitcoind miner. Rerun with the bitcoind build tag and bitcoind miner on SQLite and on Postgres.
+4. Case 152 boat12_create_offer. Skipped because BOAT 12 needs native SQL. Code itest/ant_boat12_test.go line 792. Rerun on SQLite with native SQL and on Postgres with native SQL.
+5. Case 153 boat12_invoice_request. Same reason and code as case 152.
+6. Case 154 boat12_receive_and_settle. Same reason and code as case 152.
+7. Case 155 boat12_receive_over_multi-hop_paths. Same reason and code as case 152.
+8. Case 156 boat12_receive_with_a_blinded_offer. Same reason and code as case 152.
+9. Case 157 boat12_offer_management. Same reason and code as case 152.
+10. Case 158 boat12_multi-part_settle. Same reason and code as case 152.
+11. Case 159 boat12_cancel_held_set. Same reason and code as case 152.
+12. Case 206 invoice_migration. Skipped because the node was not running with SQLite or Postgres. Code itest/ant_invoice_migration_test.go lines 154 and 159. It also skips when native SQL is already on, because it tests migration into native SQL. Rerun on SQLite and on Postgres without native SQL at start.
+13. Case 207 graph_migration. Same reason. Code itest/ant_graph_migration_test.go lines 26 and 31.
+14. Case 208 payment_migration. Same reason. Code itest/ant_payment_migration_test.go lines 60 and 65.
+15. Case 223 postgres_network_separation. Skipped because the node was not running with the postgres backend. Code itest/ant_postgres_network_separation_test.go line 33. The SQLite equivalent is covered at unit test level by design, so SQLite cannot run this case. Rerun on Postgres, and record the SQLite skip plainly.
+Postgres for the harness listens on port 6432 with its data dir on the workspace disk at pgdata6432. The invoices fixture server on port 5432 keeps its data dir at pgdata on the workspace disk. Neither uses tmp for data.

@@ -1,0 +1,496 @@
+=== STEP 93: upstream LND wtclient control, original waits ===
+Head: 40c563faa7c08156e11b64cbdd635981b78c52ab
+waitTime line:
+78:	waitTime = 15 * time.Second
+Command: go test -count=1 -timeout 30m -v ./watchtower/wtclient/
+Started UTC: 2026-12-13 21:30:08
+
+go: downloading github.com/lightningnetwork/lnd/fn/v2 v2.0.10
+go: downloading github.com/lightningnetwork/lnd/queue v1.3.0
+go: downloading github.com/lightningnetwork/lnd/tor v1.2.1
+go: downloading github.com/lightningnetwork/lnd/tlv v1.4.1
+go: downloading github.com/lightningnetwork/lnd/clock v1.2.0
+go: downloading github.com/lightningnetwork/lnd/healthcheck v1.3.0
+go: downloading github.com/lightningnetwork/lnd/sqldb v1.1.0
+go: downloading github.com/lightningnetwork/lnd/ticker v1.2.0
+go: downloading github.com/lightningnetwork/lnd/actor v0.0.9
+=== RUN   TestAddrIterator
+=== PAUSE TestAddrIterator
+=== RUN   TestBackupTask
+=== PAUSE TestBackupTask
+=== RUN   TestTowerCandidateIterator
+=== PAUSE TestTowerCandidateIterator
+=== RUN   TestNewTowerFromDBTowerFiltersV2Onion
+=== PAUSE TestNewTowerFromDBTowerFiltersV2Onion
+=== RUN   TestDiskOverflowQueue
+=== PAUSE TestDiskOverflowQueue
+=== RUN   TestSessionCloseMinHeap
+=== PAUSE TestSessionCloseMinHeap
+=== RUN   TestClient
+=== RUN   TestClient/backup_unregistered_channel
+=== PAUSE TestClient/backup_unregistered_channel
+=== RUN   TestClient/backup_after_stop
+=== PAUSE TestClient/backup_after_stop
+=== RUN   TestClient/backup_reliable_flush
+=== PAUSE TestClient/backup_reliable_flush
+=== RUN   TestClient/backup_dust_ineligible
+=== PAUSE TestClient/backup_dust_ineligible
+=== RUN   TestClient/committed_update_restart
+=== PAUSE TestClient/committed_update_restart
+=== RUN   TestClient/no_ack_from_server
+=== PAUSE TestClient/no_ack_from_server
+=== RUN   TestClient/send_and_recv
+=== PAUSE TestClient/send_and_recv
+=== RUN   TestClient/multiple_link_backup
+=== PAUSE TestClient/multiple_link_backup
+=== RUN   TestClient/create_session_no_ack
+=== PAUSE TestClient/create_session_no_ack
+=== RUN   TestClient/create_session_no_ack_change_policy
+=== PAUSE TestClient/create_session_no_ack_change_policy
+=== RUN   TestClient/create_session_change_policy_same_txpolicy
+=== PAUSE TestClient/create_session_change_policy_same_txpolicy
+=== RUN   TestClient/dedup_backups
+=== PAUSE TestClient/dedup_backups
+=== RUN   TestClient/re-add_removed_tower
+=== PAUSE TestClient/re-add_removed_tower
+=== RUN   TestClient/change_address_of_existing_session
+=== PAUSE TestClient/change_address_of_existing_session
+=== RUN   TestClient/removing_a_tower_during_session_negotiation
+=== PAUSE TestClient/removing_a_tower_during_session_negotiation
+=== RUN   TestClient/assert_that_sessions_are_correctly_marked_as_closable
+=== PAUSE TestClient/assert_that_sessions_are_correctly_marked_as_closable
+=== RUN   TestClient/continue_after_client_database_deletion
+=== PAUSE TestClient/continue_after_client_database_deletion
+=== RUN   TestClient/in-mem_updates_not_lost_on_restart
+=== PAUSE TestClient/in-mem_updates_not_lost_on_restart
+=== RUN   TestClient/switch_to_new_tower
+=== PAUSE TestClient/switch_to_new_tower
+=== RUN   TestClient/switch_to_new_tower_after_tasks_are_bound
+=== PAUSE TestClient/switch_to_new_tower_after_tasks_are_bound
+=== RUN   TestClient/can_remove_due_to_un-acked_updates_(no_client_restart)
+=== PAUSE TestClient/can_remove_due_to_un-acked_updates_(no_client_restart)
+=== RUN   TestClient/can_remove_tower_with_un-acked_updates_(with_restart)
+=== PAUSE TestClient/can_remove_tower_with_un-acked_updates_(with_restart)
+=== RUN   TestClient/can_remove_tower_with_an_un-acked_update_in_an_exhausted_session_after_a_restart
+=== PAUSE TestClient/can_remove_tower_with_an_un-acked_update_in_an_exhausted_session_after_a_restart
+=== RUN   TestClient/channel_closed_while_update_is_un-acked
+=== PAUSE TestClient/channel_closed_while_update_is_un-acked
+=== RUN   TestClient/de-activate_a_tower
+=== PAUSE TestClient/de-activate_a_tower
+=== RUN   TestClient/terminate_session
+=== PAUSE TestClient/terminate_session
+=== CONT  TestClient/can_remove_tower_with_an_un-acked_update_in_an_exhausted_session_after_a_restart
+=== CONT  TestClient/backup_unregistered_channel
+=== CONT  TestClient/de-activate_a_tower
+=== CONT  TestClient/switch_to_new_tower
+=== CONT  TestClient/in-mem_updates_not_lost_on_restart
+=== NAME  TestClient/de-activate_a_tower
+    client_test.go:2744: Received 2/5
+=== NAME  TestClient/in-mem_updates_not_lost_on_restart
+    client_test.go:2191: Received 4/5
+=== CONT  TestClient/continue_after_client_database_deletion
+=== CONT  TestClient/assert_that_sessions_are_correctly_marked_as_closable
+=== CONT  TestClient/removing_a_tower_during_session_negotiation
+=== NAME  TestClient/assert_that_sessions_are_correctly_marked_as_closable
+    client_test.go:1923: Received 1/5
+=== CONT  TestClient/change_address_of_existing_session
+=== CONT  TestClient/re-add_removed_tower
+=== NAME  TestClient/continue_after_client_database_deletion
+    client_test.go:2146: Received 2/3
+=== CONT  TestClient/dedup_backups
+=== NAME  TestClient/assert_that_sessions_are_correctly_marked_as_closable
+    client_test.go:1963: Received 4/5
+=== CONT  TestClient/create_session_change_policy_same_txpolicy
+=== CONT  TestClient/create_session_no_ack_change_policy
+=== CONT  TestClient/create_session_no_ack
+=== NAME  TestClient/assert_that_sessions_are_correctly_marked_as_closable
+    client_test.go:2020: Received 3/5
+=== CONT  TestClient/multiple_link_backup
+    client_test.go:1452: Received 4/50
+    client_test.go:1452: Received 6/50
+    client_test.go:1452: Received 12/50
+    client_test.go:1452: Received 15/50
+    client_test.go:1452: Received 16/50
+    client_test.go:1452: Received 17/50
+    client_test.go:1452: Received 19/50
+    client_test.go:1452: Received 21/50
+    client_test.go:1452: Received 21/50
+    client_test.go:1452: Received 26/50
+    client_test.go:1452: Received 31/50
+    client_test.go:1452: Received 35/50
+=== CONT  TestClient/send_and_recv
+=== NAME  TestClient/multiple_link_backup
+    client_test.go:1452: Received 38/50
+=== CONT  TestClient/no_ack_from_server
+=== NAME  TestClient/multiple_link_backup
+    client_test.go:1452: Received 42/50
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 1/200
+=== NAME  TestClient/multiple_link_backup
+    client_test.go:1452: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:1078
+        	            				/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:1452
+        	            				/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:2933
+        	Error:      	Should be true
+        	Test:       	TestClient/multiple_link_backup
+        	Messages:   	breach hints not received, only got 46/50
+=== CONT  TestClient/committed_update_restart
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 3/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 2/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 3/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 4/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 4/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 5/200
+=== CONT  TestClient/backup_dust_ineligible
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 6/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 6/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 7/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 7/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 7/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 6/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 7/200
+=== CONT  TestClient/backup_reliable_flush
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 9/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 8/200
+=== NAME  TestClient/backup_reliable_flush
+    client_test.go:1210: Received 3/5
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 9/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 8/200
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 9/100
+=== CONT  TestClient/backup_after_stop
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: Received 8/200
+=== CONT  TestClient/can_remove_due_to_un-acked_updates_(no_client_restart)
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 9/100
+=== NAME  TestClient/send_and_recv
+    client_test.go:1410: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:1078
+        	            				/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:1410
+        	            				/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:2933
+        	Error:      	Should be true
+        	Test:       	TestClient/send_and_recv
+        	Messages:   	breach hints not received, only got 8/200
+=== CONT  TestClient/can_remove_tower_with_un-acked_updates_(with_restart)
+=== NAME  TestClient/no_ack_from_server
+    client_test.go:1359: Received 9/100
+    client_test.go:1359: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:1078
+        	            				/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:1359
+        	            				/home/hatch/workspace/aether/foundations/lnd/watchtower/wtclient/client_test.go:2933
+        	Error:      	Should be true
+        	Test:       	TestClient/no_ack_from_server
+        	Messages:   	breach hints not received, only got 9/100
+=== CONT  TestClient/channel_closed_while_update_is_un-acked
+=== CONT  TestClient/switch_to_new_tower_after_tasks_are_bound
+=== NAME  TestClient/channel_closed_while_update_is_un-acked
+    client_test.go:2618: Received 3/5
+=== CONT  TestClient/terminate_session
+--- FAIL: TestClient (0.00s)
+    --- PASS: TestClient/backup_unregistered_channel (0.32s)
+    --- PASS: TestClient/switch_to_new_tower (2.59s)
+    --- PASS: TestClient/in-mem_updates_not_lost_on_restart (2.80s)
+    --- PASS: TestClient/can_remove_tower_with_an_un-acked_update_in_an_exhausted_session_after_a_restart (3.14s)
+    --- PASS: TestClient/de-activate_a_tower (4.84s)
+    --- PASS: TestClient/removing_a_tower_during_session_negotiation (1.90s)
+    --- PASS: TestClient/continue_after_client_database_deletion (4.14s)
+    --- PASS: TestClient/change_address_of_existing_session (2.66s)
+    --- PASS: TestClient/dedup_backups (2.68s)
+    --- PASS: TestClient/create_session_change_policy_same_txpolicy (2.51s)
+    --- PASS: TestClient/assert_that_sessions_are_correctly_marked_as_closable (9.28s)
+    --- PASS: TestClient/create_session_no_ack_change_policy (16.69s)
+    --- PASS: TestClient/create_session_no_ack (16.71s)
+    --- FAIL: TestClient/multiple_link_backup (16.01s)
+    --- PASS: TestClient/committed_update_restart (3.73s)
+    --- PASS: TestClient/re-add_removed_tower (32.87s)
+    --- PASS: TestClient/backup_reliable_flush (2.36s)
+    --- PASS: TestClient/backup_after_stop (0.69s)
+    --- FAIL: TestClient/send_and_recv (16.08s)
+    --- FAIL: TestClient/no_ack_from_server (16.97s)
+    --- PASS: TestClient/can_remove_due_to_un-acked_updates_(no_client_restart) (3.58s)
+    --- PASS: TestClient/can_remove_tower_with_un-acked_updates_(with_restart) (3.49s)
+    --- PASS: TestClient/channel_closed_while_update_is_un-acked (3.73s)
+    --- PASS: TestClient/switch_to_new_tower_after_tasks_are_bound (2.86s)
+    --- PASS: TestClient/backup_dust_ineligible (15.45s)
+    --- PASS: TestClient/terminate_session (2.64s)
+=== CONT  TestAddrIterator
+=== CONT  TestTowerCandidateIterator
+=== CONT  TestSessionCloseMinHeap
+--- PASS: TestSessionCloseMinHeap (0.00s)
+=== CONT  TestDiskOverflowQueue
+=== RUN   TestDiskOverflowQueue/overflow_to_disk
+=== PAUSE TestDiskOverflowQueue/overflow_to_disk
+=== RUN   TestDiskOverflowQueue/startup_with_smaller_buffer_size
+=== PAUSE TestDiskOverflowQueue/startup_with_smaller_buffer_size
+=== RUN   TestDiskOverflowQueue/start_stop_queue
+=== PAUSE TestDiskOverflowQueue/start_stop_queue
+=== CONT  TestBackupTask
+=== CONT  TestNewTowerFromDBTowerFiltersV2Onion
+=== RUN   TestNewTowerFromDBTowerFiltersV2Onion/mixed_addresses_keep_v3/tcp
+=== PAUSE TestNewTowerFromDBTowerFiltersV2Onion/mixed_addresses_keep_v3/tcp
+=== RUN   TestNewTowerFromDBTowerFiltersV2Onion/only_v2_addresses_returns_sentinel
+=== PAUSE TestNewTowerFromDBTowerFiltersV2Onion/only_v2_addresses_returns_sentinel
+=== CONT  TestDiskOverflowQueue/overflow_to_disk
+=== RUN   TestAddrIterator/always_at_least_one_address
+=== PAUSE TestAddrIterator/always_at_least_one_address
+=== RUN   TestAddrIterator/address_iteration
+=== PAUSE TestAddrIterator/address_iteration
+=== RUN   TestAddrIterator/address_locking
+=== PAUSE TestAddrIterator/address_locking
+=== RUN   TestAddrIterator/calling_Next_twice_without_Reset_is_safe
+=== PAUSE TestAddrIterator/calling_Next_twice_without_Reset_is_safe
+=== CONT  TestDiskOverflowQueue/start_stop_queue
+--- PASS: TestTowerCandidateIterator (0.01s)
+=== CONT  TestNewTowerFromDBTowerFiltersV2Onion/mixed_addresses_keep_v3/tcp
+=== CONT  TestNewTowerFromDBTowerFiltersV2Onion/only_v2_addresses_returns_sentinel
+--- PASS: TestNewTowerFromDBTowerFiltersV2Onion (0.00s)
+    --- PASS: TestNewTowerFromDBTowerFiltersV2Onion/mixed_addresses_keep_v3/tcp (0.00s)
+    --- PASS: TestNewTowerFromDBTowerFiltersV2Onion/only_v2_addresses_returns_sentinel (0.00s)
+=== CONT  TestAddrIterator/always_at_least_one_address
+=== CONT  TestAddrIterator/calling_Next_twice_without_Reset_is_safe
+=== CONT  TestAddrIterator/address_locking
+=== CONT  TestAddrIterator/address_iteration
+--- PASS: TestAddrIterator (0.00s)
+    --- PASS: TestAddrIterator/always_at_least_one_address (0.00s)
+    --- PASS: TestAddrIterator/calling_Next_twice_without_Reset_is_safe (0.00s)
+    --- PASS: TestAddrIterator/address_locking (0.00s)
+    --- PASS: TestAddrIterator/address_iteration (0.00s)
+=== CONT  TestDiskOverflowQueue/startup_with_smaller_buffer_size
+=== RUN   TestBackupTask/commit_no-reward,_both_outputs
+=== PAUSE TestBackupTask/commit_no-reward,_both_outputs
+=== RUN   TestBackupTask/commit_no-reward,_to-local_output_only
+=== PAUSE TestBackupTask/commit_no-reward,_to-local_output_only
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust
+=== RUN   TestBackupTask/commit_reward,_both_outputs
+=== PAUSE TestBackupTask/commit_reward,_both_outputs
+=== RUN   TestBackupTask/commit_reward,_to-local_output_only
+=== PAUSE TestBackupTask/commit_reward,_to-local_output_only
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust
+=== RUN   TestBackupTask/commit_no-reward,_both_outputs#01
+=== PAUSE TestBackupTask/commit_no-reward,_both_outputs#01
+=== RUN   TestBackupTask/commit_no-reward,_to-local_output_only#01
+=== PAUSE TestBackupTask/commit_no-reward,_to-local_output_only#01
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only#01
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only#01
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#01
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#01
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#01
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#01
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#01
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#01
+=== RUN   TestBackupTask/commit_reward,_both_outputs#01
+=== PAUSE TestBackupTask/commit_reward,_both_outputs#01
+=== RUN   TestBackupTask/commit_reward,_to-local_output_only#01
+=== PAUSE TestBackupTask/commit_reward,_to-local_output_only#01
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only#01
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only#01
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#01
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#01
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#01
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#01
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#01
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#01
+=== RUN   TestBackupTask/commit_no-reward,_both_outputs#02
+=== PAUSE TestBackupTask/commit_no-reward,_both_outputs#02
+=== RUN   TestBackupTask/commit_no-reward,_to-local_output_only#02
+=== PAUSE TestBackupTask/commit_no-reward,_to-local_output_only#02
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only#02
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only#02
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#02
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#02
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#02
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#02
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#02
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#02
+=== RUN   TestBackupTask/commit_reward,_both_outputs#02
+=== PAUSE TestBackupTask/commit_reward,_both_outputs#02
+=== RUN   TestBackupTask/commit_reward,_to-local_output_only#02
+=== PAUSE TestBackupTask/commit_reward,_to-local_output_only#02
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only#02
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only#02
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#02
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#02
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#02
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#02
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#02
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#02
+=== RUN   TestBackupTask/commit_no-reward,_both_outputs#03
+=== PAUSE TestBackupTask/commit_no-reward,_both_outputs#03
+=== RUN   TestBackupTask/commit_no-reward,_to-local_output_only#03
+=== PAUSE TestBackupTask/commit_no-reward,_to-local_output_only#03
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only#03
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only#03
+=== RUN   TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#03
+=== PAUSE TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#03
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#03
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#03
+=== RUN   TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#03
+=== PAUSE TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#03
+=== RUN   TestBackupTask/commit_reward,_both_outputs#03
+=== PAUSE TestBackupTask/commit_reward,_both_outputs#03
+=== RUN   TestBackupTask/commit_reward,_to-local_output_only#03
+=== PAUSE TestBackupTask/commit_reward,_to-local_output_only#03
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only#03
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only#03
+=== RUN   TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#03
+=== PAUSE TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#03
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#03
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#03
+=== RUN   TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#03
+=== PAUSE TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#03
+=== CONT  TestBackupTask/commit_no-reward,_both_outputs
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#03
+=== CONT  TestBackupTask/commit_no-reward,_both_outputs#02
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#03
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#03
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only#03
+=== CONT  TestBackupTask/commit_reward,_to-local_output_only#03
+=== CONT  TestBackupTask/commit_reward,_both_outputs#03
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#03
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#03
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#03
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only#03
+=== CONT  TestBackupTask/commit_no-reward,_to-local_output_only#03
+=== CONT  TestBackupTask/commit_no-reward,_both_outputs#03
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#02
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#02
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#02
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only#02
+=== CONT  TestBackupTask/commit_reward,_to-local_output_only#02
+=== CONT  TestBackupTask/commit_reward,_both_outputs#02
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#02
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#02
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#02
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only#02
+=== CONT  TestBackupTask/commit_no-reward,_to-local_output_only#02
+=== CONT  TestBackupTask/commit_no-reward,_both_outputs#01
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#01
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#01
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#01
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only#01
+=== CONT  TestBackupTask/commit_reward,_to-local_output_only#01
+=== CONT  TestBackupTask/commit_reward,_both_outputs#01
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#01
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#01
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#01
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only#01
+=== CONT  TestBackupTask/commit_no-reward,_to-local_output_only#01
+=== CONT  TestBackupTask/commit_reward,_both_outputs
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust
+=== CONT  TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust
+=== CONT  TestBackupTask/commit_reward,_to-remote_output_only
+=== CONT  TestBackupTask/commit_reward,_to-local_output_only
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust
+=== CONT  TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs
+=== CONT  TestBackupTask/commit_no-reward,_to-remote_output_only
+=== CONT  TestBackupTask/commit_no-reward,_to-local_output_only
+--- PASS: TestBackupTask (0.06s)
+    --- PASS: TestBackupTask/commit_no-reward,_both_outputs (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_both_outputs#02 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#03 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#03 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only#03 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-local_output_only#03 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_both_outputs#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_both_outputs#03 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#02 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#02 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#02 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only#02 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-local_output_only#02 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_both_outputs#02 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#02 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-local_output_only#03 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#02 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#02 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only#02 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-local_output_only#02 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_both_outputs#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-local_output_only#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_both_outputs#01 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust#01 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs#01 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust#01 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only#01 (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-local_output_only#01 (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_both_outputs (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_of_0_creates_dust (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_no_outputs,_fee_rate_exceeds_inputs (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only,_creates_dust (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-remote_output_only (0.00s)
+    --- PASS: TestBackupTask/commit_reward,_to-local_output_only (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only,_creates_dust (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_of_0_creates_dust (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_no_outputs,_fee_rate_exceeds_inputs (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-remote_output_only (0.00s)
+    --- PASS: TestBackupTask/commit_no-reward,_to-local_output_only (0.00s)
+=== NAME  TestDiskOverflowQueue/start_stop_queue
+    queue_test.go:252: Restarted queue 118 times
+--- PASS: TestDiskOverflowQueue (0.01s)
+    --- PASS: TestDiskOverflowQueue/overflow_to_disk (0.79s)
+    --- PASS: TestDiskOverflowQueue/startup_with_smaller_buffer_size (1.95s)
+    --- PASS: TestDiskOverflowQueue/start_stop_queue (40.39s)
+=== RUN   FuzzAddressIterator
+--- PASS: FuzzAddressIterator (0.00s)
+FAIL
+FAIL	github.com/lightningnetwork/lnd/watchtower/wtclient	88.867s
+FAIL
+
+Finished UTC: 2026-12-13 21:38:52
+Exit code: 1
+Duration seconds: 524

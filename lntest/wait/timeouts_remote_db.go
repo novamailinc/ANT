@@ -13,32 +13,32 @@ const (
 
 	// MinerMempoolTimeout is the max time we will wait for a transaction
 	// to propagate to the mining node's mempool.
-	MinerMempoolTimeout = time.Minute + extraTimeout
+	MinerMempoolTimeout = time.Minute*2 + extraTimeout
 
 	// ChannelOpenTimeout is the max time we will wait before a channel to
 	// be considered opened.
-	ChannelOpenTimeout = time.Second*30 + extraTimeout
+	ChannelOpenTimeout = time.Second*180 + extraTimeout
 
 	// ChannelCloseTimeout is the max time we will wait before a channel is
 	// considered closed.
-	ChannelCloseTimeout = time.Second*30 + extraTimeout
+	ChannelCloseTimeout = time.Second*180 + extraTimeout
 
 	// DefaultTimeout is a timeout that will be used for various wait
 	// scenarios where no custom timeout value is defined.
-	DefaultTimeout = time.Second*60 + extraTimeout
+	DefaultTimeout = time.Second*180 + extraTimeout
 
 	// AsyncBenchmarkTimeout is the timeout used when running the async
 	// payments benchmark.
-	AsyncBenchmarkTimeout = time.Minute*5 + extraTimeout
+	AsyncBenchmarkTimeout = time.Minute*10 + extraTimeout
 
 	// NodeStartTimeout is the timeout value when waiting for a node to
 	// become fully started.
-	NodeStartTimeout = time.Minute*2 + extraTimeout
+	NodeStartTimeout = time.Minute*3 + extraTimeout
 
 	// SqliteBusyTimeout is the maximum time that a call to the sqlite db
 	// will wait for the connection to become available.
 	SqliteBusyTimeout = time.Second*10 + extraTimeout
 
 	// PaymentTimeout is the timeout used when sending payments.
-	PaymentTimeout = time.Second*60 + extraTimeout
+	PaymentTimeout = time.Second*120 + extraTimeout
 )

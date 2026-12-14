@@ -1,0 +1,7 @@
+=== STEP 86 rerun: stamped build from final head ===
+Note: first attempt built the root package archive by mistake, main package is cmd/ant. Rerun below.
+ant version 0.21.99-beta commit=de3ee688afb8d8e3c061be478bf5f7161e537b25
+antcli version 0.21.99-beta commit=de3ee688afb8d8e3c061be478bf5f7161e537b25
+-rwxrwx--- 1 root nogroup 117538236 Dec 13 05:13 /home/hatch/workspace/ant_build/ant
+-rwxrwx--- 1 root nogroup  98953578 Dec 13 05:13 /home/hatch/workspace/ant_build/antcli
+Exit code: 0 Duration seconds: 88

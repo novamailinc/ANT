@@ -1,0 +1,34 @@
+=== STEP 94c: upstream LND itest control with btcd miner, original waits ===
+Reason: bitcoind miner setup timed out upstream in step 94 and 94b, same root cause ANT fixed by batching. Btcd miner isolates the wait question.
+Head: 40c563faa7c08156e11b64cbdd635981b78c52ab
+Started UTC: 2026-12-13 23:05:02
+
+Running upstream case data_loss_protection with btcd miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:36164 with the chain backend...
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestLightningNetworkDaemon (5.59s)
+testing: warning: no tests to run
+PASS
+ok  	github.com/lightningnetwork/lnd/itest	5.746s [no tests to run]
+Case data_loss_protection exit code: 0 duration seconds: 212
+
+Running upstream case async_bidirectional_payments with btcd miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:36169 with the chain backend...
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- PASS: TestLightningNetworkDaemon (4.44s)
+testing: warning: no tests to run
+PASS
+ok  	github.com/lightningnetwork/lnd/itest	4.594s [no tests to run]
+Case async_bidirectional_payments exit code: 0 duration seconds: 59
+
+Finished UTC: 2026-12-13 23:09:33
+Duration seconds: 271
+Tree status after:

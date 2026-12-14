@@ -202,7 +202,7 @@ func TestMigrationLegacyPayloadNormalized(t *testing.T) {
 			PaymentIdentifier: paymentID,
 			Value:             lnwire.MilliSatoshi(1000000),
 			CreationTime:      time.Now().Add(-24 * time.Hour),
-			PaymentRequest:    []byte("lnbc1test"),
+			PaymentRequest:    []byte("antbc1test"),
 		}
 
 		var b bytes.Buffer
@@ -1276,7 +1276,7 @@ func TestMigratePaymentWithFailureMessage(t *testing.T) {
 			PaymentIdentifier: paymentID,
 			Value:             lnwire.MilliSatoshi(1000000),
 			CreationTime:      time.Now().Add(-24 * time.Hour),
-			PaymentRequest:    []byte("lnbc10utest"),
+			PaymentRequest:    []byte("antbc10utest"),
 		}
 
 		// Use a separate buffer for payment creation info to avoid
@@ -1563,7 +1563,7 @@ func createTestPaymentInKVWithAttemptID(t *testing.T, paymentsBucket,
 		PaymentIdentifier: paymentID,
 		Value:             lnwire.MilliSatoshi(1000000 + seqNum*1000),
 		CreationTime:      time.Now().Add(-24 * time.Hour),
-		PaymentRequest:    []byte("lnbc1test"),
+		PaymentRequest:    []byte("antbc1test"),
 	}
 
 	// Serialize and write creation info.
@@ -1775,7 +1775,7 @@ func createTestDuplicatePayment(t *testing.T,
 		PaymentIdentifier: paymentID,
 		Value:             lnwire.MilliSatoshi(2000000 + seqNum*1000),
 		CreationTime:      time.Now().Add(-48 * time.Hour),
-		PaymentRequest:    []byte("lnbc1duplicate"),
+		PaymentRequest:    []byte("antbc1duplicate"),
 	}
 
 	var b bytes.Buffer
@@ -1905,7 +1905,7 @@ func createDuplicateWithoutAttemptInfo(t *testing.T,
 		PaymentIdentifier: paymentID,
 		Value:             lnwire.MilliSatoshi(2000000 + seqNum*1000),
 		CreationTime:      time.Now().Add(-48 * time.Hour),
-		PaymentRequest:    []byte("lnbc1duplicate"),
+		PaymentRequest:    []byte("antbc1duplicate"),
 	}
 
 	var b bytes.Buffer
@@ -2326,7 +2326,7 @@ func createPaymentWithMPP(t *testing.T, paymentsBucket,
 			creationTime: time.Date(
 				2024, 1, 1, 12, 0, 0, 0, time.UTC,
 			),
-			paymentRequest: "lnbc500n1test_mpp",
+			paymentRequest: "antbc500n1test_mpp",
 			attemptID:      1,
 			numHops:        3,
 			baseChannelID:  100000,
@@ -2379,7 +2379,7 @@ func createPaymentWithAMPChildIndex(t *testing.T, paymentsBucket,
 			creationTime: time.Date(
 				2024, 2, 1, 10, 0, 0, 0, time.UTC,
 			),
-			paymentRequest: "lnbc750n1test_amp",
+			paymentRequest: "antbc750n1test_amp",
 			attemptID:      1,
 			numHops:        2,
 			baseChannelID:  200000,
@@ -2429,7 +2429,7 @@ func createPaymentWithCustomRecords(t *testing.T, paymentsBucket,
 			creationTime: time.Date(
 				2024, 3, 1, 14, 0, 0, 0, time.UTC,
 			),
-			paymentRequest: "lnbc1m1test_custom",
+			paymentRequest: "antbc1m1test_custom",
 			attemptID:      1,
 			numHops:        3,
 			baseChannelID:  300000,
@@ -2473,7 +2473,7 @@ func createPaymentWithBlindedRoute(t *testing.T, paymentsBucket,
 			creationTime: time.Date(
 				2024, 4, 1, 16, 0, 0, 0, time.UTC,
 			),
-			paymentRequest: "lnbc1200n1test_blinded",
+			paymentRequest: "antbc1200n1test_blinded",
 			attemptID:      1,
 			numHops:        4,
 			baseChannelID:  400000,
@@ -2516,7 +2516,7 @@ func createPaymentWithMetadata(t *testing.T, paymentsBucket,
 			creationTime: time.Date(
 				2024, 5, 1, 18, 0, 0, 0, time.UTC,
 			),
-			paymentRequest: "lnbc800n1test_metadata",
+			paymentRequest: "antbc800n1test_metadata",
 			attemptID:      1,
 			numHops:        3,
 			baseChannelID:  500000,
@@ -2550,7 +2550,7 @@ func createPaymentWithAllFeatures(t *testing.T, paymentsBucket,
 			creationTime: time.Date(
 				2024, 6, 1, 20, 0, 0, 0, time.UTC,
 			),
-			paymentRequest: "lnbc1500n1test_all_features",
+			paymentRequest: "antbc1500n1test_all_features",
 			attemptID:      1,
 			numHops:        4,
 			baseChannelID:  600000,
@@ -2695,7 +2695,7 @@ func createLegacyPaymentWithNilHash(t *testing.T, paymentsBucket,
 		PaymentIdentifier: paymentID,
 		Value:             lnwire.MilliSatoshi(50000),
 		CreationTime:      time.Now().Add(-24 * time.Hour),
-		PaymentRequest:    []byte("lnbc500n1legacy_payment"),
+		PaymentRequest:    []byte("antbc500n1legacy_payment"),
 	}
 
 	var creationBuf bytes.Buffer
@@ -2827,7 +2827,7 @@ func createPaymentWithFeatureSet(t *testing.T, paymentsBucket,
 		Value:             lnwire.MilliSatoshi(100000),
 		CreationTime:      creationTime,
 		PaymentRequest: []byte(
-			fmt.Sprintf("lnbc_test_%s", features.name),
+			fmt.Sprintf("antbc_test_%s", features.name),
 		),
 	}
 	if features.customRecords {
@@ -3086,7 +3086,7 @@ func createInFlightPaymentWithAttemptID(t *testing.T, paymentsBucket,
 		PaymentIdentifier: paymentID,
 		Value:             lnwire.MilliSatoshi(100000),
 		CreationTime:      time.Now().Add(-1 * time.Hour),
-		PaymentRequest:    []byte("lnbc1inflight_payment"),
+		PaymentRequest:    []byte("antbc1inflight_payment"),
 	}
 
 	err = serializeAndPut(

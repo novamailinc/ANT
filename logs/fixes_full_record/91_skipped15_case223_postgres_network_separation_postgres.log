@@ -1,0 +1,27 @@
+=== TASK1A skipped case 223 postgres_network_separation backend postgres ===
+Started UTC: 2026-12-13 07:42:31
+Tags: integration kvdb_sqlite kvdb_postgres
+Extra flags: -dbbackend=postgres -nativesql
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case223_postgres_network_separation_postgres.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29975 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche222/223-of-392/btcd/postgres_network_separation
+    harness_node.go:395: Starting node (name=Alice) with PID=10857
+    harness_node.go:395: Starting node (name=Alice) with PID=10948
+    harness_node.go:395: Starting node (name=Alice) with PID=10976
+2026-12-13 07:43:19.178965852 +0000 UTC: itest error from [postgres_network_separation:Alice]: wait process exit got err: exit status 1
+    harness.go:416: finished test: postgres_network_separation, start height=438, end height=439, mined blocks=1
+2026-12-13 07:43:19.182346899 +0000 UTC: itest error from [postgres_network_separation:Alice]: found nil RPC clients
+=========> tranche 222 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (21.93s)
+    --- PASS: TestAetherNetworkDaemon/tranche222/223-of-392/btcd/postgres_network_separation (17.35s)
+PASS
+ok  	github.com/novamailinc/ant/itest	22.059s
+
+Finished UTC: 2026-12-13 07:43:20
+Exit code: 0
+Duration seconds: 49

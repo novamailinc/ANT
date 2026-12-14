@@ -1,0 +1,74 @@
+=== STEP 94d: upstream LND itest control with btcd miner, original waits ===
+Reason: bitcoind miner setup timed out upstream in step 94 and 94b, same root cause ANT fixed by batching. Btcd miner isolates the wait question.
+Head: 40c563faa7c08156e11b64cbdd635981b78c52ab
+Started UTC: 2026-12-13 23:30:12
+
+Running upstream case data_loss_protection with btcd miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:36174 with the chain backend...
+=== RUN   TestLightningNetworkDaemon/tranche00/08-of-392/btcd/data_loss_protection
+=== RUN   TestLightningNetworkDaemon/tranche00/08-of-392/btcd/data_loss_protection/STATIC_REMOTE_KEY
+    harness_node.go:395: Starting node (name=Carol) with PID=12973
+    harness.go:529: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/lntest/harness.go:529
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_channel_backup_test.go:1232
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_channel_backup_test.go:1207
+        	Error:      	Received unexpected error:
+        	            	ConnectRPC err: error reading macaroon file: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-data_loss_protection-Carol-1-17972047232914195555/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+        	Test:       	TestLightningNetworkDaemon/tranche00/08-of-392/btcd/data_loss_protection/STATIC_REMOTE_KEY
+        	Messages:   	failed to start node Carol
+    harness.go:416: finished test: data_loss_protection, start height=438, end height=438, mined blocks=0
+    harness.go:375: test failed, skipped cleanup
+2026-12-13 23:33:33.717664202 +0000 UTC: itest error from [data_loss_protection:Carol]: found nil RPC clients
+2026-12-13 23:33:33.717836941 +0000 UTC: itest error from [data_loss_protection:Carol]: wait process exit got err: exit status 1
+=== NAME  TestLightningNetworkDaemon/tranche00/08-of-392/btcd/data_loss_protection
+    harness.go:416: finished test: data_loss_protection, start height=438, end height=438, mined blocks=0
+    harness.go:375: test failed, skipped cleanup
+=== NAME  TestLightningNetworkDaemon
+    lnd_test.go:155: Failure time: 2026-12-13 23:33:33.719
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- FAIL: TestLightningNetworkDaemon (96.02s)
+    --- FAIL: TestLightningNetworkDaemon/tranche00/08-of-392/btcd/data_loss_protection (90.18s)
+        --- FAIL: TestLightningNetworkDaemon/tranche00/08-of-392/btcd/data_loss_protection/STATIC_REMOTE_KEY (90.18s)
+FAIL
+FAIL	github.com/lightningnetwork/lnd/itest	96.120s
+FAIL
+Case data_loss_protection exit code: 1 duration seconds: 202
+
+Running upstream case async_bidirectional_payments with btcd miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:36183 with the chain backend...
+=== RUN   TestLightningNetworkDaemon/tranche00/162-of-392/btcd/async_bidirectional_payments
+    harness_node.go:395: Starting node (name=Alice) with PID=13570
+    harness.go:529: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/lntest/harness.go:529
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_payment_test.go:813
+        	            				/home/hatch/workspace/aether/foundations/lnd/lntest/harness.go:338
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_test.go:147
+        	Error:      	Received unexpected error:
+        	            	ConnectRPC err: error reading macaroon file: open /home/hatch/workspace/ant_tmpbuild/tmp/itest-async_bidirectional_payments-Alice-1-17972048671939359961/data/chain/bitcoin/regtest/admin.macaroon: no such file or directory
+        	Test:       	TestLightningNetworkDaemon/tranche00/162-of-392/btcd/async_bidirectional_payments
+        	Messages:   	failed to start node Alice
+    harness.go:416: finished test: async_bidirectional_payments, start height=438, end height=438, mined blocks=0
+    harness.go:375: test failed, skipped cleanup
+2026-12-13 23:35:57.661967202 +0000 UTC: itest error from [async_bidirectional_payments:Alice]: found nil RPC clients
+2026-12-13 23:35:57.662137458 +0000 UTC: itest error from [async_bidirectional_payments:Alice]: wait process exit got err: exit status 1
+=== NAME  TestLightningNetworkDaemon
+    lnd_test.go:155: Failure time: 2026-12-13 23:35:57.662
+=========> tranche 0 finished, tested 392 cases, mined blocks: 0
+--- FAIL: TestLightningNetworkDaemon (93.79s)
+    --- FAIL: TestLightningNetworkDaemon/tranche00/162-of-392/btcd/async_bidirectional_payments (90.18s)
+FAIL
+FAIL	github.com/lightningnetwork/lnd/itest	94.015s
+FAIL
+Case async_bidirectional_payments exit code: 1 duration seconds: 144
+
+Finished UTC: 2026-12-13 23:35:58
+Duration seconds: 346
+Tree status after:

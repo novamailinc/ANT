@@ -1,0 +1,16 @@
+head: de3ee688afb8d8e3c061be478bf5f7161e537b25
+head message: ANT fix every failed test: full itest 392 cases pass in 8 tranches, fundmax wumbo opt out, watchtower loopback listen, harness waits widened, final verification logs
+head date: 2026-12-13T05:07:46Z
+parent: 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6
+tree truncated: False entries: 6541
+blobs: 6054 trees: 487
+itest/ant_channel_funding_fund_max_test.go size 14892 sha 292883c79f5e needle_found: True
+itest/ant_watchtower_test.go size 25020 sha 3f10f56859f2 needle_found: True
+lntest/wait/timeouts.go size 1827 sha 1391260b4900 needle_found: True
+watchtower/wtclient/client_test.go size 80623 sha 6b510e9f84e0 needle_found: True
+reports/ANT_FIXES_FULL_TEST_REPORT.md size 32498 sha 01f510d7ddc2 needle_found: True
+logs/fixes_full_record/62_itest_tranche7.log size 34569 sha edfa610030fa needle_found: True
+logs/fixes_full_record/00_master.log size 19145 sha 35af86a1fe5a needle_found: True
+reports/ANT_BOAT_SPECIFICATION.md size 11807 sha 5c4d56ffef96 needle_found: True
+aether/identity.go size 2675 sha de14f6e0a8fb needle_found: True
+verify.json written

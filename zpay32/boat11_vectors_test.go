@@ -76,7 +76,7 @@ func TestBOAT11Vectors(t *testing.T) {
 
 			net := &chaincfg.MainNetParams
 			hrp := strings.ToLower(v.Invoice)
-			if strings.HasPrefix(hrp, "lntb") {
+			if strings.HasPrefix(hrp, "anttb") {
 				net = &chaincfg.TestNet3Params
 			}
 

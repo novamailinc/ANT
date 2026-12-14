@@ -1,0 +1,32 @@
+=== TASK1A skipped case 61 neutrino_headers_import backend sqlite ===
+Started UTC: 2026-12-13 06:09:03
+Tags: integration neutrino
+Extra flags: -dbbackend=sqlite
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case61_neutrino_headers_import_sqlite.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29547 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche60/61-of-392/neutrino/neutrino_headers_import
+    harness_node.go:395: Starting node (name=Reference) with PID=11062
+    harness_node.go:395: Starting node (name=Import) with PID=11139
+    harness.go:416: finished test: neutrino_headers_import, start height=438, end height=498, mined blocks=60
+    harness.go:438: !============================================!
+        Too many blocks (60) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=========> tranche 60 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (52.31s)
+    --- PASS: TestAetherNetworkDaemon/tranche60/61-of-392/neutrino/neutrino_headers_import (48.11s)
+PASS
+ok  	github.com/novamailinc/ant/itest	52.455s
+
+Finished UTC: 2026-12-13 06:10:23
+Exit code: 0
+Duration seconds: 80

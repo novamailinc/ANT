@@ -1,0 +1,8 @@
+bitcoind_tranche0 PASS
+bitcoind_tranche1 PASS
+bitcoind_tranche2 PASS
+bitcoind_tranche3 PASS
+bitcoind_tranche4 PASS
+bitcoind_tranche5 PASS
+bitcoind_tranche6 PASS
+bitcoind_tranche7 PASS

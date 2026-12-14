@@ -1,0 +1,472 @@
+=== STEP 92: bitcoind itest tranche 4 of 8 ===
+Started UTC: 2026-12-13 15:45:30
+Tags: integration bitcoind kvdb_sqlite kvdb_postgres
+Miner backend: bitcoind
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche4.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:33214 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche04/197-of-392/bitcoind/sweep_commit_output_and_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=26816
+    harness_node.go:395: Starting node (name=Bob) with PID=26844
+    ant_sweep_test.go:1562: Alice(deadline=1000): txWeight=528, want feerate=502 sat/kw, got feerate=507 sat/kw, delta=249 sat/kw in tx acc48b2789c78578807211c2d5b4553b24f2a56000994b49390ef9e0d3795407
+    ant_sweep_test.go:1588: Bob(deadline=999): txWeight=489 wu, want feerate=254 sat/kw, got feerate=254 sat/kw, delta=101 sat/kw in tx 9c23dd0361aef7ff929012b02b3a9ab6e86cd0d8ef5867f7082dcd0e43882f86
+    ant_sweep_test.go:1562: Alice(deadline=999): txWeight=528, want feerate=751 sat/kw, got feerate=758 sat/kw, delta=249 sat/kw in tx 478b2d66b13a636722b3179b56c0bcff93c9de4ff0d33a5aa143d880446c3c5f
+    ant_sweep_test.go:1588: Bob(deadline=998): txWeight=489 wu, want feerate=557 sat/kw, got feerate=558 sat/kw, delta=101 sat/kw in tx 02c0483818d8193b18d5e9b3810b7682fefd0d3003ed2f337a11a6d8cb905539
+    ant_sweep_test.go:1562: Alice(deadline=998): txWeight=528, want feerate=1000 sat/kw, got feerate=1013 sat/kw, delta=249 sat/kw in tx 47178d174659ea5a43a37ac81cf3e0e7cc8796710c9aed9808721f54127c0ad7
+    ant_sweep_test.go:1588: Bob(deadline=997): txWeight=489 wu, want feerate=557 sat/kw, got feerate=558 sat/kw, delta=101 sat/kw in tx 02c0483818d8193b18d5e9b3810b7682fefd0d3003ed2f337a11a6d8cb905539
+    ant_sweep_test.go:1562: Alice(deadline=997): txWeight=528, want feerate=1249 sat/kw, got feerate=1265 sat/kw, delta=249 sat/kw in tx 70d73868b80d080cd2fc1a0cc5b1f1cce9ea338b4b3f640e043251142220b0d7
+    ant_sweep_test.go:1588: Bob(deadline=996): txWeight=489 wu, want feerate=557 sat/kw, got feerate=558 sat/kw, delta=101 sat/kw in tx 02c0483818d8193b18d5e9b3810b7682fefd0d3003ed2f337a11a6d8cb905539
+    ant_sweep_test.go:1562: Alice(deadline=996): txWeight=528, want feerate=1498 sat/kw, got feerate=1516 sat/kw, delta=249 sat/kw in tx 9fde68592d9c7dd031bec60dd781bf373ec0391a5099f732580cc794b20a2857
+    ant_sweep_test.go:1588: Bob(deadline=995): txWeight=489 wu, want feerate=860 sat/kw, got feerate=863 sat/kw, delta=101 sat/kw in tx 767371338af96412aaa4b91d33648151f592439c538dc6e212c16efe41d6c700
+    ant_sweep_test.go:1562: Alice(deadline=995): txWeight=528, want feerate=1747 sat/kw, got feerate=1767 sat/kw, delta=249 sat/kw in tx 4476029e2e778857d845981ef870c7a4d9320b9f1e6cd3f5b4f76d2511cb8c76
+    ant_sweep_test.go:1588: Bob(deadline=994): txWeight=489 wu, want feerate=860 sat/kw, got feerate=863 sat/kw, delta=101 sat/kw in tx 767371338af96412aaa4b91d33648151f592439c538dc6e212c16efe41d6c700
+    ant_sweep_test.go:1562: Alice(deadline=994): txWeight=528, want feerate=1996 sat/kw, got feerate=2019 sat/kw, delta=249 sat/kw in tx 12b26b852da68a55141f1e258361b17e621a228f4d9cdf7153ae55cfad9ad4d6
+    ant_sweep_test.go:1588: Bob(deadline=993): txWeight=489 wu, want feerate=860 sat/kw, got feerate=863 sat/kw, delta=101 sat/kw in tx 767371338af96412aaa4b91d33648151f592439c538dc6e212c16efe41d6c700
+    ant_sweep_test.go:1562: Alice(deadline=993): txWeight=528, want feerate=2245 sat/kw, got feerate=2272 sat/kw, delta=249 sat/kw in tx ef6291f4d44a93ca5435d98f011750107abe86d492b0af852549415b74a7e952
+    ant_sweep_test.go:1588: Bob(deadline=992): txWeight=489 wu, want feerate=1163 sat/kw, got feerate=1167 sat/kw, delta=101 sat/kw in tx 857e6161b1aa901453a3ce4990dd0ceb423a3745b638d5f181fe0d9ecbd05f2b
+    harness.go:416: finished test: sweep_commit_output_and_anchor, start height=438, end height=456, mined blocks=18
+=== RUN   TestAetherNetworkDaemon/tranche04/198-of-392/bitcoind/payment_failed_htlc_local_swept
+    harness_node.go:395: Starting node (name=Alice) with PID=27042
+    harness_node.go:395: Starting node (name=Bob) with PID=27068
+    harness.go:416: finished test: payment_failed_htlc_local_swept, start height=456, end height=492, mined blocks=36
+=== RUN   TestAetherNetworkDaemon/tranche04/199-of-392/bitcoind/payment_failed_htlc_local_swept_resumed
+    harness_node.go:395: Starting node (name=Alice) with PID=27229
+    harness_node.go:395: Starting node (name=Bob) with PID=27248
+    harness_node.go:395: Starting node (name=Alice) with PID=27400
+    harness.go:416: finished test: payment_failed_htlc_local_swept_resumed, start height=492, end height=528, mined blocks=36
+=== RUN   TestAetherNetworkDaemon/tranche04/200-of-392/bitcoind/payment_succeeded_htlc_remote_swept
+    harness_node.go:395: Starting node (name=Alice) with PID=27446
+    harness_node.go:395: Starting node (name=Bob) with PID=27469
+    harness_node.go:395: Starting node (name=Bob) with PID=27567
+    harness_node.go:395: Starting node (name=Alice) with PID=27583
+    harness.go:416: finished test: payment_succeeded_htlc_remote_swept, start height=528, end height=538, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche04/201-of-392/bitcoind/send_to_route_failed_htlc_timeout
+    harness_node.go:395: Starting node (name=Alice) with PID=27620
+    harness_node.go:395: Starting node (name=Bob) with PID=27641
+    harness.go:416: finished test: send_to_route_failed_htlc_timeout, start height=538, end height=574, mined blocks=36
+=== RUN   TestAetherNetworkDaemon/tranche04/202-of-392/bitcoind/send_to_route_failed_htlc_timeout_resumed
+    harness_node.go:395: Starting node (name=Alice) with PID=27797
+    harness_node.go:395: Starting node (name=Bob) with PID=27820
+    harness_node.go:395: Starting node (name=Alice) with PID=27942
+    harness.go:416: finished test: send_to_route_failed_htlc_timeout_resumed, start height=574, end height=610, mined blocks=36
+=== RUN   TestAetherNetworkDaemon/tranche04/203-of-392/bitcoind/debuglevel_show
+    harness.go:416: finished test: debuglevel_show, start height=610, end height=610, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche04/204-of-392/bitcoind/experimental_accountability
+    harness_node.go:395: Starting node (name=Alice) with PID=27985
+    harness_node.go:395: Starting node (name=Bob) with PID=28007
+    harness_node.go:395: Starting node (name=Carol) with PID=28029
+    harness_node.go:395: Starting node (name=Dave) with PID=28048
+    harness_node.go:395: Starting node (name=Eve) with PID=28077
+    harness_node.go:395: Starting node (name=Alice) with PID=28232
+    harness_node.go:395: Starting node (name=Bob) with PID=28255
+    harness_node.go:395: Starting node (name=Carol) with PID=28278
+    harness_node.go:395: Starting node (name=Dave) with PID=28293
+    harness_node.go:395: Starting node (name=Eve) with PID=28339
+    harness.go:416: finished test: experimental_accountability, start height=610, end height=624, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche04/205-of-392/bitcoind/quiescence
+    harness_node.go:395: Starting node (name=Alice) with PID=28524
+    harness_node.go:395: Starting node (name=Bob) with PID=28550
+    harness_node.go:395: Starting node (name=Alice) with PID=28615
+    harness.go:416: finished test: quiescence, start height=624, end height=631, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/206-of-392/bitcoind/invoice_migration
+    harness_node.go:395: Starting node (name=Alice) with PID=28649
+    harness_node.go:395: Starting node (name=Bob) with PID=28682
+    ant_invoice_migration_test.go:154: node not running with SQLite or Postgres
+    harness.go:416: finished test: invoice_migration, start height=631, end height=633, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche04/207-of-392/bitcoind/graph_migration
+    harness_node.go:395: Starting node (name=Alice) with PID=28709
+    ant_graph_migration_test.go:26: node not running with SQLite or Postgres
+    harness.go:416: finished test: graph_migration, start height=633, end height=634, mined blocks=1
+=== RUN   TestAetherNetworkDaemon/tranche04/208-of-392/bitcoind/payment_migration
+    harness_node.go:395: Starting node (name=Alice) with PID=28745
+    harness_node.go:395: Starting node (name=Bob) with PID=28770
+    ant_payment_migration_test.go:60: node not running with SQLite or Postgres
+    harness.go:416: finished test: payment_migration, start height=634, end height=636, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche04/209-of-392/bitcoind/payment_address_mismatch
+    harness_node.go:395: Starting node (name=Alice) with PID=28808
+    harness_node.go:395: Starting node (name=Bob) with PID=28827
+    harness.go:416: finished test: payment_address_mismatch, start height=636, end height=643, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/210-of-392/bitcoind/fee_replacement
+    harness_node.go:395: Starting node (name=Alice) with PID=28893
+    harness_node.go:395: Starting node (name=Bob) with PID=28917
+    harness_node.go:395: Starting node (name=Carol) with PID=28933
+    harness_node.go:395: Starting node (name=Bob) with PID=29031
+    harness_node.go:395: Starting node (name=Carol) with PID=29141
+    harness.go:416: finished test: fee_replacement, start height=643, end height=683, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/211-of-392/bitcoind/funding_manager_funding_timeout
+    harness_node.go:395: Starting node (name=Alice) with PID=29168
+    harness_node.go:395: Starting node (name=Bob) with PID=29193
+    harness_node.go:395: Starting node (name=Bob) with PID=29221
+    harness.go:416: finished test: funding_manager_funding_timeout, start height=683, end height=700, mined blocks=17
+=== RUN   TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close
+=== RUN   TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close/anchors
+    harness_node.go:395: Starting node (name=Alice) with PID=29269
+    harness_node.go:395: Starting node (name=Bob) with PID=29286
+    harness.go:1374: Test: rbf_coop_close, close channel got error: received err from close channel stream: rpc error: code = Unknown desc = cannot pay for fee of 0.19300000 BTC, only have 0.00499056 BTC local balance
+    harness.go:416: finished test: rbf_coop_close, start height=700, end height=708, mined blocks=8
+=== RUN   TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close/taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=29371
+    harness_node.go:395: Starting node (name=Bob) with PID=29405
+    harness.go:1374: Test: rbf_coop_close, close channel got error: received err from close channel stream: rpc error: code = Unknown desc = cannot pay for fee of 0.15400000 BTC, only have 0.00499096 BTC local balance
+    harness.go:416: finished test: rbf_coop_close, start height=708, end height=716, mined blocks=8
+=== NAME  TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close
+    harness.go:416: finished test: rbf_coop_close, start height=700, end height=716, mined blocks=16
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche04/213-of-392/bitcoind/rbf_coop_close_disconnect
+    harness_node.go:395: Starting node (name=Alice) with PID=29504
+    harness_node.go:395: Starting node (name=Bob) with PID=29531
+    harness.go:416: finished test: rbf_coop_close_disconnect, start height=716, end height=723, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/214-of-392/bitcoind/coop_close_rbf_with_reorg
+    harness_node.go:395: Starting node (name=Alice) with PID=29626
+    harness_node.go:395: Starting node (name=Bob) with PID=29646
+    ant_coop_close_rbf_test.go:313: Current block height: 730
+    ant_coop_close_rbf_test.go:321: Mined block 731 with first RBF tx
+    ant_coop_close_rbf_test.go:325: Mined block 732
+    ant_coop_close_rbf_test.go:327: Re-orging two blocks to remove first RBF tx
+    ant_coop_close_rbf_test.go:341: Re-orged to block height: 730
+    ant_coop_close_rbf_test.go:343: Mining blocks to surpass previous chain
+    ant_coop_close_rbf_test.go:349: Mined blocks to reach height: 732
+    ant_coop_close_rbf_test.go:414: Successfully verified closing txid: c0d31bff4ee07f4c5a98f213563d168a72199bdd21dca59091b98a4a1cd01bb0
+    harness.go:416: finished test: coop_close_rbf_with_reorg, start height=723, end height=735, mined blocks=12
+=== RUN   TestAetherNetworkDaemon/tranche04/215-of-392/bitcoind/bump_fee_low_budget
+    harness_node.go:395: Starting node (name=Alice) with PID=29768
+    ant_bump_fee.go:50: Alice's expected final balance=0.00191750 BTC, fee=0.00008250 BTC
+    harness.go:416: finished test: bump_fee_low_budget, start height=735, end height=742, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/216-of-392/bitcoind/partially_specified_route_blinded_invoice
+    harness_node.go:395: Starting node (name=Alice) with PID=29871
+    harness_node.go:395: Starting node (name=Bob) with PID=29896
+    harness_node.go:395: Starting node (name=Carol) with PID=29917
+    harness_node.go:395: Starting node (name=Dave) with PID=29939
+    harness_node.go:395: Starting node (name=Eve) with PID=29957
+    harness_node.go:395: Starting node (name=Frank) with PID=29977
+    harness.go:416: finished test: partially_specified_route_blinded_invoice, start height=742, end height=749, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/217-of-392/bitcoind/peer_bootstrapping
+    harness_node.go:395: Starting node (name=Alice) with PID=30142
+    harness_node.go:395: Starting node (name=Bob) with PID=30164
+    harness_node.go:395: Starting node (name=Carol) with PID=30178
+    harness_node.go:395: Starting node (name=Dave) with PID=30257
+    harness_node.go:395: Starting node (name=Dave) with PID=30280
+    harness_node.go:395: Starting node (name=Dave) with PID=30313
+    harness.go:416: finished test: peer_bootstrapping, start height=749, end height=756, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/218-of-392/bitcoind/grpc_not_found
+    harness_node.go:395: Starting node (name=Alice) with PID=30331
+    harness.go:416: finished test: grpc_not_found, start height=756, end height=756, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche04/219-of-392/bitcoind/delete_canceled_invoice
+    harness_node.go:395: Starting node (name=bob) with PID=30352
+    harness.go:416: finished test: delete_canceled_invoice, start height=756, end height=756, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee
+    harness_node.go:395: Starting node (name=Alice) with PID=30367
+=== RUN   TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee/conf_target_1
+=== RUN   TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee/conf_target_0
+=== RUN   TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee/conf_target_-1
+=== NAME  TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee
+    harness.go:416: finished test: estimate_fee, start height=756, end height=756, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche04/221-of-392/bitcoind/estimate_on_chain_fee_with_selected_inputs
+    harness_node.go:395: Starting node (name=Alice) with PID=30394
+    ant_estimate_on_chain_fee_test.go:78: Fee estimate: 11050 sats, fee rate: 50 sat/vbyte
+    ant_estimate_on_chain_fee_test.go:111: Transaction sent with txid: a0079e031fffbe41d92b809b73fb66d6670f062dd501d1d7744297e666fe74a9
+    ant_estimate_on_chain_fee_test.go:128: Actual fee paid: 11050 sats
+    harness.go:416: finished test: estimate_on_chain_fee_with_selected_inputs, start height=756, end height=760, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche04/222-of-392/bitcoind/estimate_on_chain_fee_auto_selected_inputs
+    harness_node.go:395: Starting node (name=Alice) with PID=30435
+    ant_estimate_on_chain_fee_test.go:183: Fee estimate (auto-select): 7650 sats, fee rate: 50 sat/vbyte, inputs selected: 1
+    ant_estimate_on_chain_fee_test.go:202: Transaction sent with txid: d8bfbf4c0579ff20e43c8b42b040037062ad8b80a2ab5bf6faae5753568f3931
+    ant_estimate_on_chain_fee_test.go:218: Actual fee paid: 7650 sats
+    harness.go:416: finished test: estimate_on_chain_fee_auto_selected_inputs, start height=760, end height=764, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche04/223-of-392/bitcoind/postgres_network_separation
+    ant_postgres_network_separation_test.go:33: node not running with postgres backend
+    harness.go:416: finished test: postgres_network_separation, start height=764, end height=764, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche04/224-of-392/bitcoind/send_onion
+    harness_node.go:395: Starting node (name=Alice) with PID=30474
+    harness_node.go:395: Starting node (name=Bob) with PID=30490
+    harness_node.go:395: Starting node (name=Carol) with PID=30505
+    harness_node.go:395: Starting node (name=Dave) with PID=30533
+    harness.go:416: finished test: send_onion, start height=764, end height=774, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche04/225-of-392/bitcoind/send_onion_twice
+    harness_node.go:395: Starting node (name=Alice) with PID=30690
+    harness_node.go:395: Starting node (name=Bob) with PID=30701
+    harness_node.go:395: Starting node (name=Carol) with PID=30730
+    harness_node.go:395: Starting node (name=Dave) with PID=30749
+    harness.go:416: finished test: send_onion_twice, start height=774, end height=784, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche04/226-of-392/bitcoind/send_onion_concurrency
+    harness_node.go:395: Starting node (name=Alice) with PID=30945
+    harness_node.go:395: Starting node (name=Bob) with PID=30966
+    harness.go:416: finished test: send_onion_concurrency, start height=784, end height=791, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche04/227-of-392/bitcoind/track_onion
+    harness_node.go:395: Starting node (name=Alice) with PID=31041
+    harness_node.go:395: Starting node (name=Bob) with PID=31051
+    harness_node.go:395: Starting node (name=Carol) with PID=31073
+    harness_node.go:395: Starting node (name=Dave) with PID=31090
+    harness.go:416: finished test: track_onion, start height=791, end height=801, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche04/228-of-392/bitcoind/multihop-local_claim_outgoing_htlc_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=31251
+    harness_node.go:395: Starting node (name=Bob) with PID=31273
+    harness_node.go:395: Starting node (name=Carol) with PID=31288
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=3, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_anchor, start height=801, end height=841, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/229-of-392/bitcoind/multihop-local_claim_outgoing_htlc_anchor_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=31585
+    harness_node.go:395: Starting node (name=Bob) with PID=31608
+    harness_node.go:395: Starting node (name=Carol) with PID=31625
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=3, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_anchor_zero_conf, start height=841, end height=881, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/230-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=31870
+    harness_node.go:395: Starting node (name=Bob) with PID=31896
+    harness_node.go:395: Starting node (name=Carol) with PID=31911
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=3, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_simple_taproot, start height=881, end height=921, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/231-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=32148
+    harness_node.go:395: Starting node (name=Bob) with PID=32176
+    harness_node.go:395: Starting node (name=Carol) with PID=32192
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=3, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_simple_taproot_zero_conf, start height=921, end height=961, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/232-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot_final
+    harness_node.go:395: Starting node (name=Alice) with PID=32398
+    harness_node.go:395: Starting node (name=Bob) with PID=32413
+    harness_node.go:395: Starting node (name=Carol) with PID=32435
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=3, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_simple_taproot_final, start height=961, end height=1001, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/233-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot_final_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=32619
+    harness_node.go:395: Starting node (name=Bob) with PID=32643
+    harness_node.go:395: Starting node (name=Carol) with PID=32664
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=3, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_simple_taproot_final_zero_conf, start height=1001, end height=1041, mined blocks=40
+    harness.go:438: !============================================!
+        Too many blocks (40) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/234-of-392/bitcoind/multihop-local_claim_outgoing_htlc_leased
+    harness_node.go:395: Starting node (name=Alice) with PID=32897
+    harness_node.go:395: Starting node (name=Bob) with PID=32922
+    harness_node.go:395: Starting node (name=Carol) with PID=32944
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=13, timelock on second stage htlc=13
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_leased, start height=1041, end height=1091, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/235-of-392/bitcoind/multihop-local_claim_outgoing_htlc_leased_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=33300
+    harness_node.go:395: Starting node (name=Bob) with PID=33413
+    harness_node.go:395: Starting node (name=Carol) with PID=33441
+    ant_multi-hop_force_close_test.go:575: Bob's timelock to_local output=13, timelock on second stage htlc=13
+    harness.go:416: finished test: multihop-local_claim_outgoing_htlc_leased_zero_conf, start height=1091, end height=1141, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/236-of-392/bitcoind/multihop-receiver_preimage_claim_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=33705
+    harness_node.go:395: Starting node (name=Bob) with PID=33721
+    harness_node.go:395: Starting node (name=Carol) with PID=33743
+    ant_multi-hop_force_close_test.go:964: Current height 1161
+    harness_node.go:395: Starting node (name=Bob) with PID=33884
+    harness.go:416: finished test: multihop-receiver_preimage_claim_anchor, start height=1141, end height=1166, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche04/237-of-392/bitcoind/multihop-receiver_preimage_claim_anchor_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=33930
+    harness_node.go:395: Starting node (name=Bob) with PID=33951
+    harness_node.go:395: Starting node (name=Carol) with PID=33975
+    ant_multi-hop_force_close_test.go:964: Current height 1186
+    harness_node.go:395: Starting node (name=Bob) with PID=34107
+    harness.go:416: finished test: multihop-receiver_preimage_claim_anchor_zero_conf, start height=1166, end height=1191, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche04/238-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=34173
+    harness_node.go:395: Starting node (name=Bob) with PID=34202
+    harness_node.go:395: Starting node (name=Carol) with PID=34235
+    ant_multi-hop_force_close_test.go:964: Current height 1211
+    harness_node.go:395: Starting node (name=Bob) with PID=34376
+    harness.go:416: finished test: multihop-receiver_preimage_claim_simple_taproot, start height=1191, end height=1216, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche04/239-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=34426
+    harness_node.go:395: Starting node (name=Bob) with PID=34440
+    harness_node.go:395: Starting node (name=Carol) with PID=34464
+    ant_multi-hop_force_close_test.go:964: Current height 1236
+    harness_node.go:395: Starting node (name=Bob) with PID=34618
+    harness.go:416: finished test: multihop-receiver_preimage_claim_simple_taproot_zero_conf, start height=1216, end height=1241, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche04/240-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot_final
+    harness_node.go:395: Starting node (name=Alice) with PID=34682
+    harness_node.go:395: Starting node (name=Bob) with PID=34729
+    harness_node.go:395: Starting node (name=Carol) with PID=34770
+    ant_multi-hop_force_close_test.go:964: Current height 1261
+    harness_node.go:395: Starting node (name=Bob) with PID=34980
+    harness.go:416: finished test: multihop-receiver_preimage_claim_simple_taproot_final, start height=1241, end height=1266, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche04/241-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot_final_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=35030
+    harness_node.go:395: Starting node (name=Bob) with PID=35054
+    harness_node.go:395: Starting node (name=Carol) with PID=35073
+    ant_multi-hop_force_close_test.go:964: Current height 1286
+    harness_node.go:395: Starting node (name=Bob) with PID=35210
+    harness.go:416: finished test: multihop-receiver_preimage_claim_simple_taproot_final_zero_conf, start height=1266, end height=1291, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche04/242-of-392/bitcoind/multihop-receiver_preimage_claim_leased
+    harness_node.go:395: Starting node (name=Alice) with PID=35273
+    harness_node.go:395: Starting node (name=Bob) with PID=35307
+    harness_node.go:395: Starting node (name=Carol) with PID=35322
+    ant_multi-hop_force_close_test.go:964: Current height 1311
+    harness_node.go:395: Starting node (name=Bob) with PID=35478
+    harness.go:416: finished test: multihop-receiver_preimage_claim_leased, start height=1291, end height=1341, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/243-of-392/bitcoind/multihop-receiver_preimage_claim_leased_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=35606
+    harness_node.go:395: Starting node (name=Bob) with PID=35630
+    harness_node.go:395: Starting node (name=Carol) with PID=35651
+    ant_multi-hop_force_close_test.go:964: Current height 1361
+    harness_node.go:395: Starting node (name=Bob) with PID=35807
+    harness.go:416: finished test: multihop-receiver_preimage_claim_leased_zero_conf, start height=1341, end height=1391, mined blocks=50
+    harness.go:438: !============================================!
+        Too many blocks (50) mined in one test! Tips:
+        1. break test into smaller individual tests, especially if this is a table-drive test.
+        2. use smaller CSV via `--bitcoin.defaultremotedelay=1.`
+        3. use smaller CLTV via `--bitcoin.timelockdelta=24.`
+        4. remove unnecessary CloseChannel when test ends.
+        5. use `CreateSimpleNetwork` for efficient channel creation.
+        
+=== RUN   TestAetherNetworkDaemon/tranche04/244-of-392/bitcoind/multihop-local_force_close_before_timeout_anchor
+    harness_node.go:395: Starting node (name=Alice) with PID=35932
+    harness_node.go:395: Starting node (name=Bob) with PID=35959
+    harness_node.go:395: Starting node (name=Carol) with PID=35978
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=0, timelock on second stage htlc=22
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=-23, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_anchor, start height=1391, end height=1430, mined blocks=39
+=== RUN   TestAetherNetworkDaemon/tranche04/245-of-392/bitcoind/multihop-local_force_close_before_timeout_anchor_zero_conf
+    harness_node.go:395: Starting node (name=Alice) with PID=36212
+    harness_node.go:395: Starting node (name=Bob) with PID=36231
+    harness_node.go:395: Starting node (name=Carol) with PID=36246
+    ant_multi-hop_force_close_test.go:1367: Bob's timelock to_local output=0, timelock on second stage htlc=22
+    ant_multi-hop_force_close_test.go:1406: Bob's timelock to_local output=-23, timelock on second stage htlc=3
+    harness.go:416: finished test: multihop-local_force_close_before_timeout_anchor_zero_conf, start height=1430, end height=1469, mined blocks=39
+=========> tranche 4 finished, tested 49 cases, mined blocks: 992
+--- PASS: TestAetherNetworkDaemon (2542.33s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/197-of-392/bitcoind/sweep_commit_output_and_anchor (56.40s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/198-of-392/bitcoind/payment_failed_htlc_local_swept (47.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/199-of-392/bitcoind/payment_failed_htlc_local_swept_resumed (49.39s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/200-of-392/bitcoind/payment_succeeded_htlc_remote_swept (35.11s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/201-of-392/bitcoind/send_to_route_failed_htlc_timeout (44.52s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/202-of-392/bitcoind/send_to_route_failed_htlc_timeout_resumed (47.25s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/203-of-392/bitcoind/debuglevel_show (0.04s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/204-of-392/bitcoind/experimental_accountability (114.75s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/205-of-392/bitcoind/quiescence (26.93s)
+    --- SKIP: TestAetherNetworkDaemon/tranche04/206-of-392/bitcoind/invoice_migration (13.10s)
+    --- SKIP: TestAetherNetworkDaemon/tranche04/207-of-392/bitcoind/graph_migration (6.19s)
+    --- SKIP: TestAetherNetworkDaemon/tranche04/208-of-392/bitcoind/payment_migration (13.38s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/209-of-392/bitcoind/payment_address_mismatch (22.86s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/210-of-392/bitcoind/fee_replacement (76.38s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/211-of-392/bitcoind/funding_manager_funding_timeout (24.56s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close (55.25s)
+        --- PASS: TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close/anchors (27.73s)
+        --- PASS: TestAetherNetworkDaemon/tranche04/212-of-392/bitcoind/rbf_coop_close/taproot (27.50s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/213-of-392/bitcoind/rbf_coop_close_disconnect (22.14s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/214-of-392/bitcoind/coop_close_rbf_with_reorg (35.04s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/215-of-392/bitcoind/bump_fee_low_budget (26.68s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/216-of-392/bitcoind/partially_specified_route_blinded_invoice (69.85s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/217-of-392/bitcoind/peer_bootstrapping (44.71s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/218-of-392/bitcoind/grpc_not_found (3.95s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/219-of-392/bitcoind/delete_canceled_invoice (3.05s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee (4.23s)
+        --- PASS: TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee/conf_target_1 (0.00s)
+        --- PASS: TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee/conf_target_0 (0.00s)
+        --- PASS: TestAetherNetworkDaemon/tranche04/220-of-392/bitcoind/estimate_fee/conf_target_-1 (0.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/221-of-392/bitcoind/estimate_on_chain_fee_with_selected_inputs (9.83s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/222-of-392/bitcoind/estimate_on_chain_fee_auto_selected_inputs (9.89s)
+    --- SKIP: TestAetherNetworkDaemon/tranche04/223-of-392/bitcoind/postgres_network_separation (0.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/224-of-392/bitcoind/send_onion (54.99s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/225-of-392/bitcoind/send_onion_twice (56.84s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/226-of-392/bitcoind/send_onion_concurrency (18.19s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/227-of-392/bitcoind/track_onion (60.79s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/228-of-392/bitcoind/multihop-local_claim_outgoing_htlc_anchor (83.19s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/229-of-392/bitcoind/multihop-local_claim_outgoing_htlc_anchor_zero_conf (81.16s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/230-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot (76.64s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/231-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot_zero_conf (72.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/232-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot_final (67.70s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/233-of-392/bitcoind/multihop-local_claim_outgoing_htlc_simple_taproot_final_zero_conf (82.06s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/234-of-392/bitcoind/multihop-local_claim_outgoing_htlc_leased (95.27s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/235-of-392/bitcoind/multihop-local_claim_outgoing_htlc_leased_zero_conf (94.79s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/236-of-392/bitcoind/multihop-receiver_preimage_claim_anchor (59.89s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/237-of-392/bitcoind/multihop-receiver_preimage_claim_anchor_zero_conf (61.10s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/238-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot (59.52s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/239-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot_zero_conf (56.92s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/240-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot_final (56.45s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/241-of-392/bitcoind/multihop-receiver_preimage_claim_simple_taproot_final_zero_conf (62.09s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/242-of-392/bitcoind/multihop-receiver_preimage_claim_leased (86.89s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/243-of-392/bitcoind/multihop-receiver_preimage_claim_leased_zero_conf (90.33s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/244-of-392/bitcoind/multihop-local_force_close_before_timeout_anchor (73.18s)
+    --- PASS: TestAetherNetworkDaemon/tranche04/245-of-392/bitcoind/multihop-local_force_close_before_timeout_anchor_zero_conf (85.74s)
+PASS
+ok  	github.com/novamailinc/ant/itest	2542.539s
+
+Finished UTC: 2026-12-13 16:28:35
+Exit code: 0
+Duration seconds: 2585

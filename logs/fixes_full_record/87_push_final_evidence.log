@@ -1,0 +1,1170 @@
+2026-12-13T04:53:56Z call 1 GET /repos/novamailinc/ANT/commits?per_page=1&sha=main -> 200 remaining=4999 body_bytes=0
+2026-12-13T04:53:56Z live main head: 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6 date=2026-12-11T22:19:03Z msg='ANT fixes rerun: full Phase 1 and Phase 2 logs, master report, itest max channel size fix, live negative handshake'
+2026-12-13T04:53:58Z inventory: 6054 files, 108501154 bytes total
+2026-12-13T04:53:59Z call 2 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4998 body_bytes=86898
+2026-12-13T04:53:59Z tree bitcoin_core/src/ipc/libmultiprocess/test/mp/test -> d88f8bf9c650157774151d948f28e80c77dc6454 (9 entries)
+2026-12-13T04:54:00Z call 3 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4997 body_bytes=174837
+2026-12-13T04:54:01Z call 4 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4996 body_bytes=116
+2026-12-13T04:54:01Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/logs/bitcoin/regtest -> fdbb1d57679dbccb252480c26916a8c3ec452b3b (1 entries)
+2026-12-13T04:54:02Z call 5 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4995 body_bytes=260561
+2026-12-13T04:54:03Z call 6 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4994 body_bytes=116
+2026-12-13T04:54:03Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/logs/bitcoin/regtest -> 79ef2578c86b5289dfd07c79f2e1af7a37af9dff (1 entries)
+2026-12-13T04:54:04Z call 7 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4993 body_bytes=30996
+2026-12-13T04:54:04Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/logs/bitcoin/regtest -> 9401bbc0d74055384d18bcd5f49032c69b13294c (1 entries)
+2026-12-13T04:54:05Z call 8 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4992 body_bytes=1612
+2026-12-13T04:54:05Z tree bitcoin_core/.github/actions/cache/restore/internal -> 8f81c6eb0f0d6b05f74c2457810591453f085edf (1 entries)
+2026-12-13T04:54:06Z call 9 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4991 body_bytes=944
+2026-12-13T04:54:06Z tree bitcoin_core/.github/actions/cache/save/internal -> feb4a98870d5a920a3c5febfe803082ebf1a3f49 (1 entries)
+2026-12-13T04:54:07Z call 10 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4990 body_bytes=18072
+2026-12-13T04:54:07Z tree bitcoin_core/src/ipc/libmultiprocess/.github/workflows -> 74d8a593f33c24b0b33f1e8edad8ae248167ed61 (2 entries)
+2026-12-13T04:54:08Z call 11 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4989 body_bytes=4565
+2026-12-13T04:54:08Z tree bitcoin_core/src/ipc/libmultiprocess/ci/configs -> 8bffa7c4851d8f8e6b9b6d87cb20883b7d258c63 (10 entries)
+2026-12-13T04:54:09Z call 12 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4988 body_bytes=1383
+2026-12-13T04:54:09Z tree bitcoin_core/src/ipc/libmultiprocess/ci/patches -> 92471ff24d6d6c77a282febb63005e18472865a3 (1 entries)
+2026-12-13T04:54:10Z call 13 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4987 body_bytes=12857
+2026-12-13T04:54:10Z tree bitcoin_core/src/ipc/libmultiprocess/ci/scripts -> 43684edb533fd05974cbfde2d0875becf89ed4e4 (5 entries)
+2026-12-13T04:54:11Z call 14 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4986 body_bytes=200550
+2026-12-13T04:54:11Z tree bitcoin_core/src/ipc/libmultiprocess/include/mp -> b0350e81b959ce502a65f9ed6fa03835ac8657a0 (29 entries)
+2026-12-13T04:54:12Z call 15 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4985 body_bytes=72169
+2026-12-13T04:54:12Z tree bitcoin_core/src/ipc/libmultiprocess/src/mp -> ad1b2f33e593503593d737b46c19946f9c211c40 (3 entries)
+2026-12-13T04:54:13Z call 16 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4984 body_bytes=113
+2026-12-13T04:54:13Z tree bitcoin_core/src/ipc/libmultiprocess/test/mp -> 3219e266a471bd4cebf4c61c42fb34059f6a0ad3 (1 entries)
+2026-12-13T04:54:14Z call 17 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4983 body_bytes=1228
+2026-12-13T04:54:14Z tree bitcoin_core/src/secp256k1/.github/actions/install-homebrew-valgrind -> 760c01e8b1c49e5c9dcbce88d4b66e579241af68 (1 entries)
+2026-12-13T04:54:15Z call 18 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4982 body_bytes=858
+2026-12-13T04:54:15Z tree bitcoin_core/src/secp256k1/.github/actions/print-logs -> 1d9a82d7e2620a058af04c2d8c62d63a4323ba78 (1 entries)
+2026-12-13T04:54:16Z call 19 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4981 body_bytes=1951
+2026-12-13T04:54:16Z tree bitcoin_core/src/secp256k1/.github/actions/run-in-docker-action -> dba6c533d77c39ca33caaffa596144e8d0798c1b (1 entries)
+2026-12-13T04:54:17Z call 20 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4980 body_bytes=16711
+2026-12-13T04:54:17Z tree bitcoin_core/src/secp256k1/src/modules/ecdh -> 281e44167828deff667bbed1c791d575115d1c4b (5 entries)
+2026-12-13T04:54:18Z call 21 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4979 body_bytes=127966
+2026-12-13T04:54:18Z tree bitcoin_core/src/secp256k1/src/modules/ellswift -> 88b8df03a4998cedbdcd332ab17d33b3cd74128b (5 entries)
+2026-12-13T04:54:19Z call 22 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4978 body_bytes=38385
+2026-12-13T04:54:19Z tree bitcoin_core/src/secp256k1/src/modules/extrakeys -> fb4818c75333445039f12d3d8dfd081676254c31 (4 entries)
+2026-12-13T04:54:20Z call 23 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4977 body_bytes=151691
+2026-12-13T04:54:20Z tree bitcoin_core/src/secp256k1/src/modules/musig -> 3e57a72ab0a412bc3386ad037903a608876348f9 (8 entries)
+2026-12-13T04:54:22Z call 24 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4976 body_bytes=35884
+2026-12-13T04:54:22Z tree bitcoin_core/src/secp256k1/src/modules/recovery -> a16acc751c20350e044ee400a2acd1187471c280 (5 entries)
+2026-12-13T04:54:23Z call 25 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4975 body_bytes=74256
+2026-12-13T04:54:23Z tree bitcoin_core/src/secp256k1/src/modules/schnorrsig -> 656eaa5450dd27027f1eae261109c65359d066ba (5 entries)
+2026-12-13T04:54:25Z call 26 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4974 body_bytes=558237
+2026-12-13T04:54:26Z call 27 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4973 body_bytes=719313
+2026-12-13T04:54:28Z call 28 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4972 body_bytes=105579
+2026-12-13T04:54:28Z tree bitcoin_core/src/secp256k1/src/modules/silentpayments -> bf0c28211bb046c56ae59018f44b96073a1c8c2d (6 entries)
+2026-12-13T04:54:29Z call 29 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4971 body_bytes=116
+2026-12-13T04:54:29Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/logs/bitcoin -> c1c110e60a74c82bdb0d81383416cdc6601371aa (1 entries)
+2026-12-13T04:54:30Z call 30 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4970 body_bytes=116
+2026-12-13T04:54:30Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/logs/bitcoin -> 1fb33a0c8486fe669b210360f52d8274e166a0d9 (1 entries)
+2026-12-13T04:54:31Z call 31 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4969 body_bytes=116
+2026-12-13T04:54:31Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/logs/bitcoin -> bb59ada6e2f25e13cd385d048be15efce51afc9d (1 entries)
+2026-12-13T04:54:31Z call 32 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4968 body_bytes=2316
+2026-12-13T04:54:31Z tree bitcoin_core/.github/actions/cache/restore -> 5ca926458d3813c9429cfc014f44ae754fafb589 (2 entries)
+2026-12-13T04:54:32Z call 33 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4967 body_bytes=2452
+2026-12-13T04:54:32Z tree bitcoin_core/.github/actions/cache/save -> b03cbccd1b801466c72ae8ea307ed6d7cf3d6cf7 (2 entries)
+2026-12-13T04:54:33Z call 34 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4966 body_bytes=11836
+2026-12-13T04:54:33Z tree bitcoin_core/contrib/devtools/deterministic-fuzz-coverage/src -> 0fb35e5253f3b9849f8470e8f4066b60a8946067 (1 entries)
+2026-12-13T04:54:34Z call 35 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4965 body_bytes=5100
+2026-12-13T04:54:34Z tree bitcoin_core/contrib/devtools/deterministic-unittest-coverage/src -> 01905005768a841f7dfc01d80b1488c7fb5ba4b7 (1 entries)
+2026-12-13T04:54:35Z call 36 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4964 body_bytes=3415
+2026-12-13T04:54:35Z tree bitcoin_core/src/crc32c/.github/workflows -> ff6e091b4ddb56507fda9b667c2aefd222d0946c (1 entries)
+2026-12-13T04:54:36Z call 37 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4963 body_bytes=2504
+2026-12-13T04:54:36Z tree bitcoin_core/src/crc32c/include/crc32c -> 28830bac56db035e293de784a08179039873b055 (1 entries)
+2026-12-13T04:54:37Z call 38 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4962 body_bytes=118
+2026-12-13T04:54:37Z tree bitcoin_core/src/ipc/libmultiprocess/.github -> b41d5c9e2dd80c0be8186306b8a1706ae09a283d (1 entries)
+2026-12-13T04:54:38Z call 39 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4961 body_bytes=2353
+2026-12-13T04:54:38Z tree bitcoin_core/src/ipc/libmultiprocess/ci -> 99b37c09fd2039edbb762154b59e80f0d01c93a0 (4 entries)
+2026-12-13T04:54:39Z call 40 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4960 body_bytes=13702
+2026-12-13T04:54:39Z tree bitcoin_core/src/ipc/libmultiprocess/cmake -> a67847d8a754916d5c8f2a7aa0a8e3c6ef7e3c80 (6 entries)
+2026-12-13T04:54:40Z call 41 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4959 body_bytes=40749
+2026-12-13T04:54:40Z tree bitcoin_core/src/ipc/libmultiprocess/doc -> c817a4825bbcf010090cb14a5748d51a937a5f46 (4 entries)
+2026-12-13T04:54:41Z call 42 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4958 body_bytes=12169
+2026-12-13T04:54:41Z tree bitcoin_core/src/ipc/libmultiprocess/example -> 576f368a12b807a0bc9f6ba061b842db3d55fdf8 (11 entries)
+2026-12-13T04:54:42Z call 43 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4957 body_bytes=457
+2026-12-13T04:54:42Z tree bitcoin_core/src/ipc/libmultiprocess/include -> 86b3db7e4bbfa8c9162eb238054b1dfc297259ba (2 entries)
+2026-12-13T04:54:44Z call 44 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4956 body_bytes=539
+2026-12-13T04:54:44Z tree bitcoin_core/src/ipc/libmultiprocess/pkgconfig -> ef50ece39f324dca259781fef6787505afb25874 (1 entries)
+2026-12-13T04:54:45Z call 45 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4955 body_bytes=111
+2026-12-13T04:54:45Z tree bitcoin_core/src/ipc/libmultiprocess/src -> 6c8ae942d8fbfeabac3c5d575b9e488e4f418a05 (1 entries)
+2026-12-13T04:54:46Z call 46 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4954 body_bytes=1925
+2026-12-13T04:54:46Z tree bitcoin_core/src/ipc/libmultiprocess/test -> 5afd5e9a4bd6aa46a4d4101176f9c1aa34ac9626 (2 entries)
+2026-12-13T04:54:47Z call 47 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4953 body_bytes=9033
+2026-12-13T04:54:47Z tree bitcoin_core/src/ipc/test/fuzz -> 662c32cee850825df32bfa14e9ab3a76a2a5a3c4 (5 entries)
+2026-12-13T04:54:48Z call 48 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4952 body_bytes=448
+2026-12-13T04:54:48Z tree bitcoin_core/src/leveldb/.github/workflows -> 952b103cf976f1923a5143fa604117231fcf7c3a (1 entries)
+2026-12-13T04:54:49Z call 49 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4951 body_bytes=19906
+2026-12-13T04:54:49Z tree bitcoin_core/src/leveldb/helpers/memenv -> 7df274fad39d594841167f61d011f8461f2d4ab6 (3 entries)
+2026-12-13T04:54:50Z call 50 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4950 body_bytes=76472
+2026-12-13T04:54:51Z tree bitcoin_core/src/leveldb/include/leveldb -> 0a772629a86748a6a355cce299ff14294a94116e (15 entries)
+2026-12-13T04:54:51Z call 51 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4949 body_bytes=2522
+2026-12-13T04:54:51Z tree bitcoin_core/src/minisketch/.github/workflows -> 20ebf69ef59a62d065192cc27ab00bfce454ccf3 (1 entries)
+2026-12-13T04:54:52Z call 52 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4948 body_bytes=27629
+2026-12-13T04:54:52Z tree bitcoin_core/src/minisketch/build-aux/m4 -> 2d3b27d1fe9b79d54369c26542ac4fcc8b7ed6fc (4 entries)
+2026-12-13T04:54:54Z call 53 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4947 body_bytes=316411
+2026-12-13T04:54:54Z tree bitcoin_core/src/minisketch/src/fields -> 78654fc28cc16e1714322a559de5fea0d7665bcb (18 entries)
+2026-12-13T04:54:55Z call 54 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4946 body_bytes=114303
+2026-12-13T04:54:55Z tree bitcoin_core/src/qt/res/animation -> 8ae7546953544766b2c09194d9fef6dac39d494b (37 entries)
+2026-12-13T04:54:56Z call 55 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4945 body_bytes=116126
+2026-12-13T04:54:56Z tree bitcoin_core/src/qt/res/fonts -> 73798bc56057f242e577d912304e11e3eb4c41a3 (1 entries)
+2026-12-13T04:54:58Z call 56 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4944 body_bytes=1225737
+2026-12-13T04:54:59Z call 57 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4943 body_bytes=417297
+2026-12-13T04:55:01Z call 58 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4942 body_bytes=318048
+2026-12-13T04:55:01Z tree bitcoin_core/src/qt/res/icons -> c3a670fb2da6b0a26de24ee561ee977745ad88b9 (48 entries)
+2026-12-13T04:55:02Z call 59 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4941 body_bytes=80885
+2026-12-13T04:55:02Z tree bitcoin_core/src/qt/res/src -> 2f02f76734b13eb2e89cfba7b2e82245bc810d3f (21 entries)
+2026-12-13T04:55:03Z call 60 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4940 body_bytes=362
+2026-12-13T04:55:03Z tree bitcoin_core/src/secp256k1/.github/actions -> a9e2dcc5dec002683fc723f6a7962b4ef5e7b4d9 (3 entries)
+2026-12-13T04:55:04Z call 61 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4939 body_bytes=20961
+2026-12-13T04:55:04Z tree bitcoin_core/src/secp256k1/.github/workflows -> 8696f0ea4d7713333a40e1279e3c1feaeb0b1f70 (1 entries)
+2026-12-13T04:55:05Z call 62 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4938 body_bytes=2988
+2026-12-13T04:55:05Z tree bitcoin_core/src/secp256k1/autotools-aux/m4 -> c1d2269928db08f4573c14bc100fef1665da94d4 (1 entries)
+2026-12-13T04:55:06Z call 63 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4937 body_bytes=31836
+2026-12-13T04:55:06Z tree bitcoin_core/src/secp256k1/src/asm -> f70333be6700754689755b7dafc92f627a1554e1 (1 entries)
+2026-12-13T04:55:07Z call 64 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4936 body_bytes=761
+2026-12-13T04:55:07Z tree bitcoin_core/src/secp256k1/src/modules -> 5ad3876cd8cec20c94e207671d7e269104900760 (7 entries)
+2026-12-13T04:55:08Z call 65 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4935 body_bytes=404817
+2026-12-13T04:55:10Z call 66 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4934 body_bytes=675613
+2026-12-13T04:55:11Z call 67 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4933 body_bytes=359653
+2026-12-13T04:55:12Z call 68 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4932 body_bytes=398721
+2026-12-13T04:55:14Z call 69 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4931 body_bytes=13228
+2026-12-13T04:55:14Z tree bitcoin_core/src/secp256k1/src/wycheproof -> a6a31ca96049e8da0fa36281afd35c57ff0fb85b (5 entries)
+2026-12-13T04:55:15Z call 70 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4930 body_bytes=61482
+2026-12-13T04:55:15Z tree bitcoin_core/src/test/fuzz/util -> fa28f348ddad4750f1d357748bc825d014756a54 (14 entries)
+2026-12-13T04:55:16Z call 71 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4929 body_bytes=68138
+2026-12-13T04:55:16Z tree bitcoin_core/src/wallet/test/fuzz -> 3e9f11e18fc93b0f110333eeca2de07ef354dd8d (8 entries)
+2026-12-13T04:55:17Z call 72 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4928 body_bytes=175743
+2026-12-13T04:55:17Z tree bitcoin_core/test/functional/data/util -> 8cbde244b22591dd2da0cce5e745bb2408d08ee8 (63 entries)
+2026-12-13T04:55:19Z call 73 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4927 body_bytes=89354
+2026-12-13T04:55:19Z tree bitcoin_core/test/functional/test_framework/crypto -> 57a6c8e32cc84823918cf263973f815ae4b74b98 (11 entries)
+2026-12-13T04:55:20Z call 74 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4926 body_bytes=32854
+2026-12-13T04:55:20Z tree bitcoin_core/test/lint/test_runner/src -> 0c34c86bb3bb13ae26643d19d659efa81d478037 (7 entries)
+2026-12-13T04:55:21Z call 75 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4925 body_bytes=116
+2026-12-13T04:55:21Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646/logs -> 9e2a21bfb43236efedce13090fe6017c2051551e (1 entries)
+2026-12-13T04:55:21Z call 76 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4924 body_bytes=116
+2026-12-13T04:55:22Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054/logs -> c7200571b7532cf2af3b484f4d58c660bdb9c63c (1 entries)
+2026-12-13T04:55:22Z call 77 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4923 body_bytes=116
+2026-12-13T04:55:22Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156/logs -> 9baa5d7a5eb6e46bdd6b84ff12bef8f6584e7496 (1 entries)
+2026-12-13T04:55:23Z call 78 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4922 body_bytes=2713
+2026-12-13T04:55:23Z tree tools/linters/testdata/src/txscope -> 447eca927d5aa45402ec6d3b5c232c76e8e6975e (1 entries)
+2026-12-13T04:55:24Z call 79 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4921 body_bytes=219
+2026-12-13T04:55:24Z tree bitcoin_core/.github/actions/cache -> 5feac7ab183488949f3735714dace3498e2791f5 (2 entries)
+2026-12-13T04:55:25Z call 80 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4920 body_bytes=611
+2026-12-13T04:55:25Z tree bitcoin_core/.github/actions/clear-files -> 5759f516e69b68dc2a75c130e421e571d5e36bd0 (1 entries)
+2026-12-13T04:55:26Z call 81 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4919 body_bytes=2478
+2026-12-13T04:55:26Z tree bitcoin_core/.github/actions/configure-docker -> faabc6608227584d152697daa8b0985931b7727a (1 entries)
+2026-12-13T04:55:27Z call 82 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4918 body_bytes=1539
+2026-12-13T04:55:27Z tree bitcoin_core/.github/actions/configure-environment -> e1998fef7c61c5608aa8b7bea8cfd5a8265cf9ad (1 entries)
+2026-12-13T04:55:28Z call 83 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4917 body_bytes=11203
+2026-12-13T04:55:28Z tree bitcoin_core/contrib/completions/bash -> 8a6bcf712a64e4cd9156831bea7bd0e23d972738 (4 entries)
+2026-12-13T04:55:29Z call 84 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4916 body_bytes=11431
+2026-12-13T04:55:29Z tree bitcoin_core/contrib/completions/fish -> 9b6517990a112800b2e6836d05f6f8669c9e8abf (6 entries)
+2026-12-13T04:55:30Z call 85 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4915 body_bytes=7009
+2026-12-13T04:55:30Z tree bitcoin_core/contrib/devtools/bitcoin-tidy -> c0829a8f0a240112bf4811a59fec09f66a674873 (6 entries)
+2026-12-13T04:55:31Z call 86 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4914 body_bytes=592
+2026-12-13T04:55:31Z tree bitcoin_core/contrib/devtools/deterministic-fuzz-coverage -> 34f93e0a435a6c23dd40e5facce20b64359cf7b6 (3 entries)
+2026-12-13T04:55:32Z call 87 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4913 body_bytes=600
+2026-12-13T04:55:32Z tree bitcoin_core/contrib/devtools/deterministic-unittest-coverage -> 090b59bc701911fab9700a4e4bb32c4b56e1ac57 (3 entries)
+2026-12-13T04:55:32Z call 88 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4912 body_bytes=136
+2026-12-13T04:55:32Z tree bitcoin_core/contrib/devtools/iwyu -> 20fc28d026b223f07c584cfd5d7177b643e06227 (1 entries)
+2026-12-13T04:55:34Z call 89 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4911 body_bytes=40891
+2026-12-13T04:55:34Z tree bitcoin_core/contrib/guix/libexec -> d1d6fe332d0b98e58271e221d229d54a5e3acafa (10 entries)
+2026-12-13T04:55:35Z call 90 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4910 body_bytes=10040
+2026-12-13T04:55:35Z tree bitcoin_core/contrib/guix/patches -> 6eb37c83ce909488d7050498c8c827402d26e360 (7 entries)
+2026-12-13T04:55:36Z call 91 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4909 body_bytes=1882
+2026-12-13T04:55:36Z tree bitcoin_core/depends/patches/boost -> 00c7ef4e3efb1d3b28f240b4a266826edf210909 (2 entries)
+2026-12-13T04:55:37Z call 92 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4908 body_bytes=17799
+2026-12-13T04:55:37Z tree bitcoin_core/depends/patches/capnp -> 48584e73e66f5e8830325808a57b8aabbc8a42b8 (3 entries)
+2026-12-13T04:55:38Z call 93 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4907 body_bytes=907
+2026-12-13T04:55:38Z tree bitcoin_core/depends/patches/fontconfig -> 0af3ec1ddcfc6a6006d49cbde78a16d230e4e7f0 (1 entries)
+2026-12-13T04:55:39Z call 94 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4906 body_bytes=1851
+2026-12-13T04:55:39Z tree bitcoin_core/depends/patches/freetype -> d6964b22f988d8539ad17cca967badc2b7d78edd (2 entries)
+2026-12-13T04:55:40Z call 95 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4905 body_bytes=431
+2026-12-13T04:55:40Z tree bitcoin_core/depends/patches/libxcb -> a10e0d157a2b3c973a4839f8cb39fe8e698daf19 (1 entries)
+2026-12-13T04:55:41Z call 96 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4904 body_bytes=743
+2026-12-13T04:55:41Z tree bitcoin_core/depends/patches/qrencode -> b53e87e4b54de90edd37cf0283ea0da20f9dc1b6 (1 entries)
+2026-12-13T04:55:42Z call 97 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4903 body_bytes=42253
+2026-12-13T04:55:42Z tree bitcoin_core/depends/patches/qt -> f4b382c9354f3f37fd0e16a936e23171b14e61d1 (18 entries)
+2026-12-13T04:55:43Z call 98 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4902 body_bytes=1010
+2026-12-13T04:55:43Z tree bitcoin_core/depends/patches/sqlite -> 52e45d9b7f7dcfb0936ee789393ac1b2280ad445 (1 entries)
+2026-12-13T04:55:44Z call 99 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4901 body_bytes=1255
+2026-12-13T04:55:44Z tree bitcoin_core/depends/patches/systemtap -> 2944091438546da8a053088c15af24a16682216c (1 entries)
+2026-12-13T04:55:45Z call 100 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4900 body_bytes=9914
+2026-12-13T04:55:45Z tree bitcoin_core/depends/patches/zeromq -> d00b50b2e487fa8fc05da00054ee88e7672b2102 (8 entries)
+2026-12-13T04:55:47Z call 101 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4899 body_bytes=1333221
+2026-12-13T04:55:48Z call 102 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4898 body_bytes=185601
+2026-12-13T04:55:49Z call 103 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4897 body_bytes=243
+2026-12-13T04:55:49Z tree bitcoin_core/src/bench/data -> 643792a7f004d2f5f9f89fed7db6037ad83f30d0 (2 entries)
+2026-12-13T04:55:50Z call 104 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4896 body_bytes=118
+2026-12-13T04:55:50Z tree bitcoin_core/src/crc32c/.github -> ab5382921b51658b31a22d643ae254e21a83d939 (1 entries)
+2026-12-13T04:55:51Z call 105 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4895 body_bytes=115
+2026-12-13T04:55:51Z tree bitcoin_core/src/crc32c/include -> 094f283c0eb473c5ca8d18d6bd69a323afdce24d (1 entries)
+2026-12-13T04:55:52Z call 106 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4894 body_bytes=71112
+2026-12-13T04:55:52Z tree bitcoin_core/src/crc32c/src -> 5fdf87974d9d5ff6f7a0ca0c7bf1eb91cb4baead (24 entries)
+2026-12-13T04:55:53Z call 107 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4893 body_bytes=33687
+2026-12-13T04:55:53Z tree bitcoin_core/src/crypto/ctaes -> 1b6c31139a71f80245c09597c343936a8e41d021 (6 entries)
+2026-12-13T04:55:55Z call 108 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4892 body_bytes=24082
+2026-12-13T04:55:55Z tree bitcoin_core/src/ipc/capnp -> a3efa8a9509e205d11d245d43ea0c9ef23099f6c (14 entries)
+2026-12-13T04:55:56Z call 109 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4891 body_bytes=23782
+2026-12-13T04:55:56Z tree bitcoin_core/src/ipc/libmultiprocess -> 490bc823bade151aa772a547919afb05ad7e58ec (15 entries)
+2026-12-13T04:55:57Z call 110 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4890 body_bytes=20067
+2026-12-13T04:55:57Z tree bitcoin_core/src/ipc/test -> 9aeebd319bb52590d523dc5efc748dd0404c0ae4 (6 entries)
+2026-12-13T04:55:58Z call 111 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4889 body_bytes=118
+2026-12-13T04:55:58Z tree bitcoin_core/src/leveldb/.github -> b4509aa9c2670295b3cfe37af58a5af4af5b4a18 (1 entries)
+2026-12-13T04:56:00Z call 112 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4888 body_bytes=71635
+2026-12-13T04:56:00Z tree bitcoin_core/src/leveldb/benchmarks -> 2be6024786649efeb9a16fab2770586a06a9bd1b (3 entries)
+2026-12-13T04:56:00Z call 113 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4887 body_bytes=174
+2026-12-13T04:56:00Z tree bitcoin_core/src/leveldb/cmake -> 30b47ea017201df2fff240b5f97adffe8446416c (1 entries)
+2026-12-13T04:56:02Z call 114 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4886 body_bytes=443716
+2026-12-13T04:56:02Z tree bitcoin_core/src/leveldb/db -> bb7929dc703402b723b992a2f4a65eff6e07253c (44 entries)
+2026-12-13T04:56:03Z call 115 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4885 body_bytes=57028
+2026-12-13T04:56:03Z tree bitcoin_core/src/leveldb/doc -> f1f19a74a55f197754940d0f2a31a280ddb20d30 (5 entries)
+2026-12-13T04:56:04Z call 116 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4884 body_bytes=115
+2026-12-13T04:56:04Z tree bitcoin_core/src/leveldb/helpers -> bbca907a3afd96463a29a948323f55ba0b85ddb1 (1 entries)
+2026-12-13T04:56:05Z call 117 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4883 body_bytes=116
+2026-12-13T04:56:05Z tree bitcoin_core/src/leveldb/include -> 1201dbbcfed0a9310acace753f3f46c72eb9f1c2 (1 entries)
+2026-12-13T04:56:06Z call 118 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4882 body_bytes=8572
+2026-12-13T04:56:06Z tree bitcoin_core/src/leveldb/issues -> 4b9ea2b6c7db9985a147dc0825c59c58fce60c8e (3 entries)
+2026-12-13T04:56:07Z call 119 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4881 body_bytes=13814
+2026-12-13T04:56:07Z tree bitcoin_core/src/leveldb/port -> df127c4cae1edbd755532da187b028eb4326840d (6 entries)
+2026-12-13T04:56:08Z call 120 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4880 body_bytes=93457
+2026-12-13T04:56:09Z tree bitcoin_core/src/leveldb/table -> 1ce7c63b7b9ae3d0b4a2230b33b1630861815296 (18 entries)
+2026-12-13T04:56:09Z call 121 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4879 body_bytes=209549
+2026-12-13T04:56:09Z tree bitcoin_core/src/leveldb/util -> dfa23ff2f91af825b912ad4bcb48fc660b532d7b (44 entries)
+2026-12-13T04:56:10Z call 122 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4878 body_bytes=118
+2026-12-13T04:56:10Z tree bitcoin_core/src/minisketch/.github -> 013c4273bf2eed35336851da31288c9ce54d50e2 (1 entries)
+2026-12-13T04:56:11Z call 123 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4877 body_bytes=111
+2026-12-13T04:56:11Z tree bitcoin_core/src/minisketch/build-aux -> 5ff59d259098a1c21fb6c015255a0b51d4cf8036 (1 entries)
+2026-12-13T04:56:12Z call 124 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4876 body_bytes=1686
+2026-12-13T04:56:12Z tree bitcoin_core/src/minisketch/ci -> 17eca0f6f4c4a34ad1f89c040e9f295c57823eb9 (2 entries)
+2026-12-13T04:56:13Z call 125 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4875 body_bytes=5850
+2026-12-13T04:56:13Z tree bitcoin_core/src/minisketch/cmake -> b02b28eccbfba80e6a4e5af2eb7017f5515e069b (2 entries)
+2026-12-13T04:56:14Z call 126 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4874 body_bytes=423584
+2026-12-13T04:56:14Z tree bitcoin_core/src/minisketch/doc -> 1a1cc003cfee0da451a40c46d29175c9f3f715ee (12 entries)
+2026-12-13T04:56:15Z call 127 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4873 body_bytes=15631
+2026-12-13T04:56:15Z tree bitcoin_core/src/minisketch/include -> 78e3e5972f932ba23ac412178896e3619f5cc4ba (1 entries)
+2026-12-13T04:56:16Z call 128 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4872 body_bytes=108435
+2026-12-13T04:56:16Z tree bitcoin_core/src/minisketch/src -> f0f0aa82607d965982b3f51e6def88cae3a8ac68 (12 entries)
+2026-12-13T04:56:18Z call 129 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4871 body_bytes=20557
+2026-12-13T04:56:18Z tree bitcoin_core/src/minisketch/tests -> 4fab0792b0c1510e1952f7d963c6447964feee94 (1 entries)
+2026-12-13T04:56:20Z call 130 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4870 body_bytes=2109649
+2026-12-13T04:56:21Z call 131 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4869 body_bytes=119
+2026-12-13T04:56:21Z tree bitcoin_core/src/node/data -> 8e48e7f83034c9ffee1d03c9b358aa12f9dc33f6 (1 entries)
+2026-12-13T04:56:22Z call 132 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4868 body_bytes=105427
+2026-12-13T04:56:22Z tree bitcoin_core/src/policy/fees -> 9b1cef21c9addfacf9d13630844fa4dc82e243ab (8 entries)
+2026-12-13T04:56:24Z call 133 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4867 body_bytes=287782
+2026-12-13T04:56:24Z tree bitcoin_core/src/qt/forms -> 764e933211b64c5e754d68bdc284b1c5890ba16a (19 entries)
+2026-12-13T04:56:25Z call 134 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4866 body_bytes=220313
+2026-12-13T04:56:26Z call 135 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4865 body_bytes=175829
+2026-12-13T04:56:28Z call 136 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4864 body_bytes=256033
+2026-12-13T04:56:29Z call 137 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4863 body_bytes=174537
+2026-12-13T04:56:30Z call 138 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4862 body_bytes=303477
+2026-12-13T04:56:32Z call 139 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4861 body_bytes=216793
+2026-12-13T04:56:33Z call 140 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4860 body_bytes=165757
+2026-12-13T04:56:34Z call 141 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4859 body_bytes=311077
+2026-12-13T04:56:35Z call 142 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4858 body_bytes=287145
+2026-12-13T04:56:36Z call 143 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4857 body_bytes=187989
+2026-12-13T04:56:38Z call 144 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4856 body_bytes=324865
+2026-12-13T04:56:39Z call 145 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4855 body_bytes=196589
+2026-12-13T04:56:41Z call 146 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4854 body_bytes=264953
+2026-12-13T04:56:43Z call 147 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4853 body_bytes=158981
+2026-12-13T04:56:44Z call 148 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4852 body_bytes=326053
+2026-12-13T04:56:45Z call 149 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4851 body_bytes=339309
+2026-12-13T04:56:46Z call 150 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4850 body_bytes=333461
+2026-12-13T04:56:48Z call 151 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4849 body_bytes=334641
+2026-12-13T04:56:49Z call 152 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4848 body_bytes=217909
+2026-12-13T04:56:50Z call 153 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4847 body_bytes=173869
+2026-12-13T04:56:52Z call 154 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4846 body_bytes=233901
+2026-12-13T04:56:53Z call 155 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4845 body_bytes=234637
+2026-12-13T04:56:54Z call 156 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4844 body_bytes=323661
+2026-12-13T04:56:55Z call 157 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4843 body_bytes=227697
+2026-12-13T04:56:56Z call 158 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4842 body_bytes=311361
+2026-12-13T04:56:58Z call 159 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4841 body_bytes=352521
+2026-12-13T04:56:59Z call 160 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4840 body_bytes=181533
+2026-12-13T04:57:01Z call 161 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4839 body_bytes=202317
+2026-12-13T04:57:02Z call 162 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4838 body_bytes=329709
+2026-12-13T04:57:03Z call 163 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4837 body_bytes=147653
+2026-12-13T04:57:05Z call 164 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4836 body_bytes=213281
+2026-12-13T04:57:06Z call 165 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4835 body_bytes=278097
+2026-12-13T04:57:07Z call 166 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4834 body_bytes=328089
+2026-12-13T04:57:08Z call 167 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4833 body_bytes=314285
+2026-12-13T04:57:10Z call 168 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4832 body_bytes=288813
+2026-12-13T04:57:11Z call 169 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4831 body_bytes=205205
+2026-12-13T04:57:12Z call 170 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4830 body_bytes=302001
+2026-12-13T04:57:13Z call 171 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4829 body_bytes=326217
+2026-12-13T04:57:14Z call 172 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4828 body_bytes=264321
+2026-12-13T04:57:16Z call 173 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4827 body_bytes=249585
+2026-12-13T04:57:17Z call 174 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4826 body_bytes=247477
+2026-12-13T04:57:18Z call 175 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4825 body_bytes=245453
+2026-12-13T04:57:19Z call 176 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4824 body_bytes=213857
+2026-12-13T04:57:20Z call 177 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4823 body_bytes=218005
+2026-12-13T04:57:21Z call 178 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4822 body_bytes=175105
+2026-12-13T04:57:23Z call 179 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4821 body_bytes=141325
+2026-12-13T04:57:24Z call 180 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4820 body_bytes=237933
+2026-12-13T04:57:25Z call 181 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4819 body_bytes=391741
+2026-12-13T04:57:27Z call 182 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4818 body_bytes=172357
+2026-12-13T04:57:28Z call 183 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4817 body_bytes=157065
+2026-12-13T04:57:29Z call 184 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4816 body_bytes=156917
+2026-12-13T04:57:30Z call 185 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4815 body_bytes=156289
+2026-12-13T04:57:31Z call 186 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4814 body_bytes=173865
+2026-12-13T04:57:32Z call 187 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4813 body_bytes=179341
+2026-12-13T04:57:34Z call 188 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4812 body_bytes=173873
+2026-12-13T04:57:35Z call 189 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4811 body_bytes=284525
+2026-12-13T04:57:36Z call 190 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4810 body_bytes=177485
+2026-12-13T04:57:37Z call 191 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4809 body_bytes=276137
+2026-12-13T04:57:40Z call 192 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4808 body_bytes=2926933
+2026-12-13T04:57:40Z tree bitcoin_core/src/qt/locale -> 0d5332cc40bea8577ec59146c9dfc0c8bf1ecafd (103 entries)
+2026-12-13T04:57:41Z call 193 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4807 body_bytes=2551
+2026-12-13T04:57:41Z tree bitcoin_core/src/qt/res -> 11aa5c152e4a749f78ca88c8771385658f252c69 (5 entries)
+2026-12-13T04:57:42Z call 194 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4806 body_bytes=65241
+2026-12-13T04:57:42Z tree bitcoin_core/src/qt/test -> 3f52c35ff211a49c7ec35262270d1bd0f6a8b52b (16 entries)
+2026-12-13T04:57:43Z call 195 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4805 body_bytes=224
+2026-12-13T04:57:43Z tree bitcoin_core/src/secp256k1/.github -> 0952c2ef05f080f3cb2b8eb7db9168a44854e1b0 (2 entries)
+2026-12-13T04:57:44Z call 196 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4804 body_bytes=111
+2026-12-13T04:57:44Z tree bitcoin_core/src/secp256k1/autotools-aux -> ed356ac56fd26fbc851088af493473d482d01de8 (1 entries)
+2026-12-13T04:57:45Z call 197 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4803 body_bytes=9579
+2026-12-13T04:57:45Z tree bitcoin_core/src/secp256k1/ci -> c2dca2836236db9304dd8155501604c79760bece (2 entries)
+2026-12-13T04:57:46Z call 198 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4802 body_bytes=11078
+2026-12-13T04:57:46Z tree bitcoin_core/src/secp256k1/cmake -> aa3edfad7144504d118a48b867ece33dae74de4e (13 entries)
+2026-12-13T04:57:47Z call 199 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4801 body_bytes=17851
+2026-12-13T04:57:47Z tree bitcoin_core/src/secp256k1/contrib -> 51e4b1b52bf260aff5f18840ec78f144012d6d43 (4 entries)
+2026-12-13T04:57:48Z call 200 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4800 body_bytes=75551
+2026-12-13T04:57:48Z tree bitcoin_core/src/secp256k1/doc -> d61b8c7721ad057639dd03d62382167bfdb26bb1 (4 entries)
+2026-12-13T04:57:49Z call 201 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4799 body_bytes=70791
+2026-12-13T04:57:49Z tree bitcoin_core/src/secp256k1/examples -> cdc0410d02c7cf36d9baf2192afbaa46b3dd400c (9 entries)
+2026-12-13T04:57:50Z call 202 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4798 body_bytes=139112
+2026-12-13T04:57:51Z tree bitcoin_core/src/secp256k1/include -> c626a19b36cac920314878e031cc17ecbff3da1f (9 entries)
+2026-12-13T04:57:52Z call 203 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4797 body_bytes=45202
+2026-12-13T04:57:52Z tree bitcoin_core/src/secp256k1/sage -> 68c83c203effc0ff7ba43f8523873cc1ceda9e24 (6 entries)
+2026-12-13T04:57:55Z call 204 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4796 body_bytes=3212261
+2026-12-13T04:57:56Z call 205 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4795 body_bytes=346325
+2026-12-13T04:57:58Z call 206 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4794 body_bytes=517141
+2026-12-13T04:58:00Z call 207 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4793 body_bytes=719090
+2026-12-13T04:58:00Z tree bitcoin_core/src/secp256k1/src -> bdae4eeed5603aa76720b5df0d7bff982af4dbba (76 entries)
+2026-12-13T04:58:00Z call 208 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4792 body_bytes=49812
+2026-12-13T04:58:00Z tree bitcoin_core/src/secp256k1/tools -> 58c3a2f3f2f1596495206eaf1d314a56f02002c9 (7 entries)
+2026-12-13T04:58:02Z call 209 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4791 body_bytes=19468
+2026-12-13T04:58:02Z tree bitcoin_core/src/support/allocators -> 08c291ca1c6118da6552221b9673498a328661e4 (3 entries)
+2026-12-13T04:58:04Z call 210 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4790 body_bytes=558233
+2026-12-13T04:58:05Z call 211 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4789 body_bytes=323261
+2026-12-13T04:58:06Z call 212 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4788 body_bytes=280681
+2026-12-13T04:58:07Z call 213 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4787 body_bytes=259321
+2026-12-13T04:58:07Z tree bitcoin_core/src/test/data -> af0e77a3a5238070581bb255cd3c1b7446a83373 (13 entries)
+2026-12-13T04:58:09Z call 214 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4786 body_bytes=1112200
+2026-12-13T04:58:09Z tree bitcoin_core/src/test/fuzz -> f59a6f8d896702a0d9932254c76c15d57078a79a (144 entries)
+2026-12-13T04:58:10Z call 215 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4785 body_bytes=173841
+2026-12-13T04:58:12Z call 216 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4784 body_bytes=77235
+2026-12-13T04:58:12Z tree bitcoin_core/src/test/kernel -> 82b98c9e4ef241bc5e25ef397a391ea1371985cb (3 entries)
+2026-12-13T04:58:13Z call 217 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4783 body_bytes=176802
+2026-12-13T04:58:13Z tree bitcoin_core/src/test/util -> dbf3442931c952101f40d06d244643817afe48b8 (37 entries)
+2026-12-13T04:58:14Z call 218 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4782 body_bytes=16209
+2026-12-13T04:58:14Z tree bitcoin_core/src/univalue/include -> 38cd8de2fa910062e5355019516875947a9f150c (3 entries)
+2026-12-13T04:58:15Z call 219 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4781 body_bytes=23707
+2026-12-13T04:58:15Z tree bitcoin_core/src/univalue/lib -> 5e7c00131c1a7a319c6f0549a61c53285d1d5e95 (4 entries)
+2026-12-13T04:58:16Z call 220 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4780 body_bytes=35070
+2026-12-13T04:58:16Z tree bitcoin_core/src/univalue/test -> 3bde6a20dfdf339272f3d182ef4acd8f74dc62ea (58 entries)
+2026-12-13T04:58:18Z call 221 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4779 body_bytes=152933
+2026-12-13T04:58:19Z call 222 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4778 body_bytes=232616
+2026-12-13T04:58:19Z tree bitcoin_core/src/wallet/rpc -> f0619a3c45764235d7050f005356ff01e1979df4 (11 entries)
+2026-12-13T04:58:20Z call 223 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4777 body_bytes=262805
+2026-12-13T04:58:20Z tree bitcoin_core/src/wallet/test -> c7ed81c1cd108d7ad433c948c3e26612f07e75f8 (26 entries)
+2026-12-13T04:58:21Z call 224 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4776 body_bytes=175941
+2026-12-13T04:58:23Z call 225 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4775 body_bytes=155912
+2026-12-13T04:58:23Z tree bitcoin_core/test/functional/data -> 95faa8e4525ab4d9b011decf60a0ebe7aba71d55 (9 entries)
+2026-12-13T04:58:23Z call 226 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4774 body_bytes=9976
+2026-12-13T04:58:23Z tree bitcoin_core/test/functional/mocks -> bc02fa3b6ec224ab11ab0cc7e403a23b2cfef957 (4 entries)
+2026-12-13T04:58:25Z call 227 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4773 body_bytes=468802
+2026-12-13T04:58:25Z tree bitcoin_core/test/functional/test_framework -> 0620a3e47e55b5f8e133876b9fae96d4bd2364f9 (31 entries)
+2026-12-13T04:58:26Z call 228 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4772 body_bytes=831
+2026-12-13T04:58:26Z tree bitcoin_core/test/lint/test_runner -> 750430d7288b52898fa74ea2116639b0354ad328 (3 entries)
+2026-12-13T04:58:26Z call 229 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4771 body_bytes=895
+2026-12-13T04:58:27Z tree contractcourt/testdata/rapid/TestHtlcAuxBlobEncodeDecode -> 25c6b45a92b5284ee3c1e59379bf530eff66910b (1 entries)
+2026-12-13T04:58:27Z call 230 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4770 body_bytes=13064
+2026-12-13T04:58:27Z tree graph/db/migration1/models -> 9b922ae45276c301f70ada5296f9b5b023d7fa97 (4 entries)
+2026-12-13T04:58:28Z call 231 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4769 body_bytes=154421
+2026-12-13T04:58:30Z call 232 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4768 body_bytes=8512
+2026-12-13T04:58:30Z tree graph/db/migration1/sqlc -> 1e732c3d0949041c5dc5ca80ab1742089abe2dee (4 entries)
+2026-12-13T04:58:30Z call 233 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4767 body_bytes=113
+2026-12-13T04:58:30Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Carol-1-17971227691697355646 -> 4cb9e5fb5394c949c19c678490457d95bd451b3b (1 entries)
+2026-12-13T04:58:31Z call 234 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4766 body_bytes=113
+2026-12-13T04:58:31Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Dave-3-17971227762261228054 -> 81bf8856a75ebe81d78b848410cdccf80ffd7a9c (1 entries)
+2026-12-13T04:58:32Z call 235 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4765 body_bytes=113
+2026-12-13T04:58:32Z tree logs/fixes_full_record/wt_capture/itest-watchtower-revoked_close_retribution_altruist-Willy-2-17971227733043608156 -> 4641666853781a3e94fe1b5b20728eaf13981e5c (1 entries)
+2026-12-13T04:58:33Z call 236 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4764 body_bytes=182468
+2026-12-13T04:58:33Z tree payments/db/migration1/lnwire -> c365287794ac58d7cfc105598c7208781e52c49b (16 entries)
+2026-12-13T04:58:35Z call 237 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4763 body_bytes=25177
+2026-12-13T04:58:35Z tree payments/db/migration1/record -> 52a85b92c7d3eacca502d238eab35ad64d6b465f (6 entries)
+2026-12-13T04:58:37Z call 238 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4762 body_bytes=43535
+2026-12-13T04:58:37Z tree payments/db/migration1/sqlc -> 4576aae1ba83b95e20b8f3b308674af846a5c6e5 (4 entries)
+2026-12-13T04:58:38Z call 239 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4761 body_bytes=1550
+2026-12-13T04:58:38Z tree payments/db/migration1/testdata -> d151f83b4e2064a35ce95668a95c5bce42bb9f2e (1 entries)
+2026-12-13T04:58:39Z call 240 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4760 body_bytes=116
+2026-12-13T04:58:39Z tree tools/linters/testdata/src -> 19b9aa12cdc212e1a5efffb9602b04cb7a36296c (1 entries)
+2026-12-13T04:58:39Z call 241 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4759 body_bytes=2281
+2026-12-13T04:58:40Z tree .github/actions/check-label -> d20acd24b74d085c7a1a8ac573e1c3d2ef11ef93 (1 entries)
+2026-12-13T04:58:41Z call 242 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4758 body_bytes=1955
+2026-12-13T04:58:41Z tree .github/actions/cleanup-space -> 800e84dbe122093cb58c651c3829ba817192b446 (1 entries)
+2026-12-13T04:58:42Z call 243 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4757 body_bytes=720
+2026-12-13T04:58:42Z tree .github/actions/rebase -> ccf5eb0438236c5d665122ae9ca673c77ae54dfc (1 entries)
+2026-12-13T04:58:43Z call 244 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4756 body_bytes=4500
+2026-12-13T04:58:43Z tree .github/actions/setup-go -> 3a8224bdeb8e823ee7353f6c25403c30c1f500de (1 entries)
+2026-12-13T04:58:44Z call 245 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4755 body_bytes=6046
+2026-12-13T04:58:44Z tree bitcoin_core/.github/ISSUE_TEMPLATE -> 867a17678a27e7ae762c4f05acc76798d6565f87 (4 entries)
+2026-12-13T04:58:45Z call 246 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4754 body_bytes=459
+2026-12-13T04:58:45Z tree bitcoin_core/.github/actions -> 72ff1a0c0c393887ad4eb399ee1507ef947abc07 (4 entries)
+2026-12-13T04:58:46Z call 247 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4753 body_bytes=27996
+2026-12-13T04:58:46Z tree bitcoin_core/.github/workflows -> 8e3dd27590ebb9bb6b779bd54c1b11652e6edbe1 (1 entries)
+2026-12-13T04:58:47Z call 248 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4752 body_bytes=3233
+2026-12-13T04:58:47Z tree bitcoin_core/ci/lint -> a0eb78864ff25b40af8a1cb9b69f6f2b518e6a74 (3 entries)
+2026-12-13T04:58:48Z call 249 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4751 body_bytes=5470
+2026-12-13T04:58:48Z tree bitcoin_core/ci/retry -> b96b08dd4b24b24fe7a68a9b31f2f8fd1a94b11b (2 entries)
+2026-12-13T04:58:49Z call 250 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4750 body_bytes=69551
+2026-12-13T04:58:49Z tree bitcoin_core/ci/test -> 0e3f65d1f953a0d8c305199242e49159f956e1c3 (33 entries)
+2026-12-13T04:58:50Z call 251 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4749 body_bytes=47704
+2026-12-13T04:58:50Z tree bitcoin_core/cmake/module -> b1d120964fcf8eb25e0d7725a86cb950a27fc78d (19 entries)
+2026-12-13T04:58:51Z call 252 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4748 body_bytes=15607
+2026-12-13T04:58:51Z tree bitcoin_core/cmake/script -> 7bb77479bdfbb1bd056bef991b7c35eb86efd8a4 (9 entries)
+2026-12-13T04:58:53Z call 253 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4747 body_bytes=52348
+2026-12-13T04:58:53Z tree bitcoin_core/contrib/asmap -> cc64c1bf954897945f50563b566f3dc51cfdad73 (3 entries)
+2026-12-13T04:58:53Z call 254 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4746 body_bytes=216
+2026-12-13T04:58:53Z tree bitcoin_core/contrib/completions -> 0faf3b93e52335b509fe219114a1830d895f6bd4 (2 entries)
+2026-12-13T04:58:54Z call 255 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4745 body_bytes=5397
+2026-12-13T04:58:54Z tree bitcoin_core/contrib/debian -> 6157460da63f493f710299229ed756db90564191 (1 entries)
+2026-12-13T04:58:55Z call 256 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4744 body_bytes=50097
+2026-12-13T04:58:55Z tree bitcoin_core/contrib/devtools -> a607d803aee29c5047a523673966dfb1589671a1 (13 entries)
+2026-12-13T04:58:57Z call 257 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4743 body_bytes=145195
+2026-12-13T04:58:57Z tree bitcoin_core/contrib/guix -> 9edd4f320abade87747f4ac7b49225c5fef77f06 (16 entries)
+2026-12-13T04:58:58Z call 258 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4742 body_bytes=11919
+2026-12-13T04:58:58Z tree bitcoin_core/contrib/init -> 6860b9efb1389b42888d58ab08a6b129814511ba (7 entries)
+2026-12-13T04:58:59Z call 259 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4741 body_bytes=23114
+2026-12-13T04:58:59Z tree bitcoin_core/contrib/linearize -> e4e9ac8a7ff0f11b25e78ce7e9845b50fe142265 (4 entries)
+2026-12-13T04:59:01Z call 260 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4740 body_bytes=67067
+2026-12-13T04:59:01Z tree bitcoin_core/contrib/macdeploy -> 1c3acefa8726eff59e11805fec0b3723f2e2bc48 (5 entries)
+2026-12-13T04:59:02Z call 261 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4739 body_bytes=9514
+2026-12-13T04:59:02Z tree bitcoin_core/contrib/message-capture -> 931b3874066657a127788fc5446428f3fc0ae241 (2 entries)
+2026-12-13T04:59:03Z call 262 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4738 body_bytes=3426
+2026-12-13T04:59:03Z tree bitcoin_core/contrib/qos -> ed7124af57059d3e6a22c3f646c4c549143c952c (2 entries)
+2026-12-13T04:59:04Z call 263 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4737 body_bytes=142345
+2026-12-13T04:59:05Z call 264 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4736 body_bytes=50897
+2026-12-13T04:59:05Z tree bitcoin_core/contrib/seeds -> 2a8bdc993c28b5c6947da5eedf0c106282f7aaa8 (8 entries)
+2026-12-13T04:59:07Z call 265 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4735 body_bytes=2104
+2026-12-13T04:59:07Z tree bitcoin_core/contrib/shell -> d629980d7c159e249c86b23035ef44f63752cbec (2 entries)
+2026-12-13T04:59:08Z call 266 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4734 body_bytes=39048
+2026-12-13T04:59:08Z tree bitcoin_core/contrib/signet -> 56eec958f7a8bbeae07f7101fb0a3a3571d7929d (3 entries)
+2026-12-13T04:59:09Z call 267 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4733 body_bytes=11793
+2026-12-13T04:59:09Z tree bitcoin_core/contrib/testgen -> 7c1629123a622aaed8fb4db36c70dc96dfa6159f (2 entries)
+2026-12-13T04:59:10Z call 268 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4732 body_bytes=70235
+2026-12-13T04:59:10Z tree bitcoin_core/contrib/tracing -> c8a687dea899b7e7996821106b958dd0ad9407eb (9 entries)
+2026-12-13T04:59:11Z call 269 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4731 body_bytes=8466
+2026-12-13T04:59:11Z tree bitcoin_core/contrib/utxo-tools -> 07b0414718a3f5bb91d657f479c768398a997088 (1 entries)
+2026-12-13T04:59:11Z call 270 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4730 body_bytes=38979
+2026-12-13T04:59:11Z tree bitcoin_core/contrib/verify-binaries -> dcf85ee722452c51f76fef24ab548dcc9a912700 (3 entries)
+2026-12-13T04:59:12Z call 271 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4729 body_bytes=16574
+2026-12-13T04:59:12Z tree bitcoin_core/contrib/verify-commits -> 80e9e4efcfb5e0d478a6cc8363082efcb8f6ae02 (9 entries)
+2026-12-13T04:59:14Z call 272 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4728 body_bytes=8926
+2026-12-13T04:59:14Z tree bitcoin_core/contrib/windeploy -> 2c50bc7ebabc0bbcdface6f1706f4dd90bfd8a60 (2 entries)
+2026-12-13T04:59:15Z call 273 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4727 body_bytes=3277
+2026-12-13T04:59:15Z tree bitcoin_core/contrib/zmq -> 23e84db2402430635387b6744b529f22b0bce173 (1 entries)
+2026-12-13T04:59:16Z call 274 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4726 body_bytes=3758
+2026-12-13T04:59:16Z tree bitcoin_core/depends/builders -> 6aaac6204d6ffb108b6555d22049d37052943044 (6 entries)
+2026-12-13T04:59:17Z call 275 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4725 body_bytes=9217
+2026-12-13T04:59:17Z tree bitcoin_core/depends/hosts -> 7df2c8d08744606957d84990c649497901adcaab (7 entries)
+2026-12-13T04:59:18Z call 276 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4724 body_bytes=56881
+2026-12-13T04:59:18Z tree bitcoin_core/depends/packages -> b725f1a55f52c6d15ae62d6e40cfefb21f6d4bbf (26 entries)
+2026-12-13T04:59:20Z call 277 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4723 body_bytes=1065
+2026-12-13T04:59:20Z tree bitcoin_core/depends/patches -> 015417a718f6b5a654fb0c0133f19491f28cf3fc (10 entries)
+2026-12-13T04:59:21Z call 278 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4722 body_bytes=37787
+2026-12-13T04:59:21Z tree bitcoin_core/doc/design -> 9462eda67d53af1c3510e3ba1eafb954889dba00 (3 entries)
+2026-12-13T04:59:22Z call 279 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4721 body_bytes=2237
+2026-12-13T04:59:22Z tree bitcoin_core/doc/man -> 2eaf723e73b14c9bf9166e6e346d1eea6f23a1c7 (7 entries)
+2026-12-13T04:59:23Z call 280 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4720 body_bytes=19690
+2026-12-13T04:59:23Z tree bitcoin_core/doc/policy -> 407f20f51d41bb0304f49b613eefa02d08d2f41e (5 entries)
+2026-12-13T04:59:25Z call 281 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4719 body_bytes=1247215
+2026-12-13T04:59:25Z tree bitcoin_core/doc/release-notes -> a0d5b8c99f86bd28b24f6d919f600c304d9f9115 (128 entries)
+2026-12-13T04:59:26Z call 282 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4718 body_bytes=233
+2026-12-13T04:59:26Z tree bitcoin_core/share/examples -> bd6c1c9ec138e56c63489c0a04bbd4f65541f8ce (1 entries)
+2026-12-13T04:59:27Z call 283 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4717 body_bytes=180645
+2026-12-13T04:59:29Z call 284 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4716 body_bytes=206097
+2026-12-13T04:59:30Z call 285 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4715 body_bytes=247697
+2026-12-13T04:59:30Z tree bitcoin_core/share/pixmaps -> b551d85b2192372ab37f946dd1752a74ebcaf137 (13 entries)
+2026-12-13T04:59:31Z call 286 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4714 body_bytes=5578
+2026-12-13T04:59:31Z tree bitcoin_core/share/qt -> 22a7f622c5e1061afb451390c35b27b2a602505c (2 entries)
+2026-12-13T04:59:32Z call 287 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4713 body_bytes=2508
+2026-12-13T04:59:32Z tree bitcoin_core/share/rpcauth -> 681a8bbeb0b11f1bb7032bd678c7a6b9fe751ab6 (2 entries)
+2026-12-13T04:59:33Z call 288 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4712 body_bytes=173861
+2026-12-13T04:59:35Z call 289 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4711 body_bytes=250875
+2026-12-13T04:59:35Z tree bitcoin_core/src/bench -> 989e9d98ccf1a880ff313181acf85199922452d1 (65 entries)
+2026-12-13T04:59:36Z call 290 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4710 body_bytes=221025
+2026-12-13T04:59:36Z tree bitcoin_core/src/common -> a2e5571a151dcf1d4277d58a53329ee1d488b4c0 (29 entries)
+2026-12-13T04:59:37Z call 291 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4709 body_bytes=15182
+2026-12-13T04:59:37Z tree bitcoin_core/src/compat -> 2bdd5caebd4ade6c0355d3e19611690be24d5391 (7 entries)
+2026-12-13T04:59:38Z call 292 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4708 body_bytes=43461
+2026-12-13T04:59:38Z tree bitcoin_core/src/consensus -> b1b87131c938d1788c6900a3a45aa4e603057ca3 (10 entries)
+2026-12-13T04:59:39Z call 293 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4707 body_bytes=28837
+2026-12-13T04:59:39Z tree bitcoin_core/src/crc32c -> 9a95753d6d96485ea68a7d20a9092ccf62112fa5 (14 entries)
+2026-12-13T04:59:41Z call 294 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4706 body_bytes=319177
+2026-12-13T04:59:41Z tree bitcoin_core/src/crypto -> 57be42aa958f2ce6aa064fb10751ec3d4a495c97 (38 entries)
+2026-12-13T04:59:42Z call 295 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4705 body_bytes=97129
+2026-12-13T04:59:42Z tree bitcoin_core/src/index -> 0db9af85e302856050d0e828952618c92cf5b1eb (13 entries)
+2026-12-13T04:59:43Z call 296 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4704 body_bytes=21171
+2026-12-13T04:59:43Z tree bitcoin_core/src/init -> 7929ed792093c34073691f1c291203b2136be741 (8 entries)
+2026-12-13T04:59:45Z call 297 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4703 body_bytes=72013
+2026-12-13T04:59:45Z tree bitcoin_core/src/interfaces -> 3d5692b2043a93594e6cdf2723036f11b6a48e31 (11 entries)
+2026-12-13T04:59:46Z call 298 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4702 body_bytes=26359
+2026-12-13T04:59:46Z tree bitcoin_core/src/ipc -> 9c150bc79bd313868824f45c014dabbc228505cd (14 entries)
+2026-12-13T04:59:47Z call 299 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4701 body_bytes=306351
+2026-12-13T04:59:47Z tree bitcoin_core/src/kernel -> fdb033f11e5cf8a527624498ddef1212f9616e05 (31 entries)
+2026-12-13T04:59:49Z call 300 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4700 body_bytes=32275
+2026-12-13T04:59:49Z tree bitcoin_core/src/leveldb -> bacb245d25dc23e0c28bb5e2b5361c3283b21315 (20 entries)
+2026-12-13T04:59:50Z call 301 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4699 body_bytes=5984
+2026-12-13T04:59:50Z tree bitcoin_core/src/logging -> 4940e182b159b6c48eafeeb9288813e02b21b653 (2 entries)
+2026-12-13T04:59:51Z call 302 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4698 body_bytes=44384
+2026-12-13T04:59:51Z tree bitcoin_core/src/minisketch -> fecf18104a73962236fb298e0ab757a5ffe728db (17 entries)
+2026-12-13T04:59:52Z call 303 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4697 body_bytes=451288
+2026-12-13T04:59:52Z tree bitcoin_core/src/node -> d68828fbe3f4f1a0230ee4ade288335c482d138e (72 entries)
+2026-12-13T04:59:54Z call 304 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4696 body_bytes=85272
+2026-12-13T04:59:54Z tree bitcoin_core/src/policy -> df5116feee5b268929c6d1ae6f6a07eea568c28d (15 entries)
+2026-12-13T04:59:55Z call 305 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4695 body_bytes=27730
+2026-12-13T04:59:55Z tree bitcoin_core/src/primitives -> 5e922703e7e4e943f376e98389ad79342f132f36 (5 entries)
+2026-12-13T04:59:57Z call 306 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4694 body_bytes=951073
+2026-12-13T04:59:57Z tree bitcoin_core/src/qt -> 4fe04bbabfe662548b5b31dc5387bd77c685ea83 (132 entries)
+2026-12-13T04:59:58Z call 307 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4693 body_bytes=230473
+2026-12-13T04:59:59Z call 308 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4692 body_bytes=139497
+2026-12-13T05:00:00Z call 309 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4691 body_bytes=483509
+2026-12-13T05:00:00Z tree bitcoin_core/src/rpc -> b6e4c3d89dbf7780b50b5faea6a2af60822f022c (28 entries)
+2026-12-13T05:00:02Z call 310 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4690 body_bytes=177601
+2026-12-13T05:00:03Z call 311 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4689 body_bytes=186369
+2026-12-13T05:00:04Z call 312 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4688 body_bytes=334508
+2026-12-13T05:00:04Z tree bitcoin_core/src/script -> abb478ee1bcfaa9515fb5b888035aec5b157cf4d (22 entries)
+2026-12-13T05:00:06Z call 313 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4687 body_bytes=96596
+2026-12-13T05:00:06Z tree bitcoin_core/src/secp256k1 -> 86bfdcada5411e2a4c23da4b4d8e162985d339b5 (24 entries)
+2026-12-13T05:00:07Z call 314 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4686 body_bytes=24047
+2026-12-13T05:00:07Z tree bitcoin_core/src/support -> 0dabbb36c66817d8e55d136042d7063ca3612c8f (5 entries)
+2026-12-13T05:00:08Z call 315 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4685 body_bytes=218269
+2026-12-13T05:00:10Z call 316 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4684 body_bytes=146717
+2026-12-13T05:00:11Z call 317 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4683 body_bytes=312961
+2026-12-13T05:00:12Z call 318 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4682 body_bytes=152833
+2026-12-13T05:00:15Z call 319 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4681 body_bytes=2202557
+2026-12-13T05:00:15Z tree bitcoin_core/src/test -> afda18370552dd10c985bda0252acb202364b07b (145 entries)
+2026-12-13T05:00:16Z call 320 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4680 body_bytes=2599
+2026-12-13T05:00:16Z tree bitcoin_core/src/univalue -> 0da6fd0bebacd5d09bee393da25e9497a75d4192 (4 entries)
+2026-12-13T05:00:18Z call 321 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4679 body_bytes=376694
+2026-12-13T05:00:18Z tree bitcoin_core/src/util -> 1282bab86f6f63948e894020953c0fa42e1bbd48 (84 entries)
+2026-12-13T05:00:19Z call 322 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4678 body_bytes=193401
+2026-12-13T05:00:21Z call 323 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4677 body_bytes=747620
+2026-12-13T05:00:21Z tree bitcoin_core/src/wallet -> 16596b0e4ad0a87ea5c6b88175d998a39798d83a (54 entries)
+2026-12-13T05:00:22Z call 324 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4676 body_bytes=30785
+2026-12-13T05:00:22Z tree bitcoin_core/src/zmq -> 8e8aca58cef05cccfda898155f5944f57bb08410 (11 entries)
+2026-12-13T05:00:23Z call 325 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4675 body_bytes=145853
+2026-12-13T05:00:25Z call 326 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4674 body_bytes=142397
+2026-12-13T05:00:26Z call 327 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4673 body_bytes=132641
+2026-12-13T05:00:27Z call 328 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4672 body_bytes=128477
+2026-12-13T05:00:29Z call 329 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4671 body_bytes=115281
+2026-12-13T05:00:30Z call 330 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4670 body_bytes=91237
+2026-12-13T05:00:31Z call 331 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4669 body_bytes=82105
+2026-12-13T05:00:33Z call 332 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4668 body_bytes=73829
+2026-12-13T05:00:36Z call 333 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4667 body_bytes=3112906
+2026-12-13T05:00:36Z tree bitcoin_core/test/functional -> c1e5a51aed9c20369727b1f500d4f060e2fce448 (295 entries)
+2026-12-13T05:00:37Z call 334 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4666 body_bytes=15197
+2026-12-13T05:00:37Z tree bitcoin_core/test/fuzz -> 8388fd526c8ddcfa741136514facdca4f291bb45 (1 entries)
+2026-12-13T05:00:38Z call 335 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4665 body_bytes=55568
+2026-12-13T05:00:38Z tree bitcoin_core/test/lint -> cb9e1cb28813f0051953b7f71c6334971809665b (17 entries)
+2026-12-13T05:00:39Z call 336 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4664 body_bytes=6597
+2026-12-13T05:00:39Z tree bitcoin_core/test/sanitizer_suppressions -> cbf58f7185130956d569ad6feb60e60e874903af (4 entries)
+2026-12-13T05:00:40Z call 337 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4663 body_bytes=731
+2026-12-13T05:00:40Z tree chainntnfs/test/bitcoind -> cb49debfb3b678a200599dc1eea74062b783fe93 (1 entries)
+2026-12-13T05:00:41Z call 338 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4662 body_bytes=446
+2026-12-13T05:00:41Z tree chainntnfs/test/btcd -> d2d436430843f5b85aba6efd2216055bb66a7f4d (1 entries)
+2026-12-13T05:00:41Z call 339 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4661 body_bytes=462
+2026-12-13T05:00:42Z tree chainntnfs/test/neutrino -> 8e86ecc51b9637e4a1d51e1b8aa44c788d08f1a7 (1 entries)
+2026-12-13T05:00:43Z call 340 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4660 body_bytes=236782
+2026-12-13T05:00:43Z tree channeldb/migration/lnwire21 -> ae7a9a9ab0628a60d1888febff2ec83103c79723 (39 entries)
+2026-12-13T05:00:44Z call 341 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4659 body_bytes=26980
+2026-12-13T05:00:44Z tree channeldb/migration21/common -> ea7abd0dd8dd0bee62af304ad1f52ba9a93675bb (1 entries)
+2026-12-13T05:00:45Z call 342 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4658 body_bytes=31488
+2026-12-13T05:00:45Z tree channeldb/migration21/current -> 3f7461ef55caf3fd6eb3a27986a728ab2a3ed188 (2 entries)
+2026-12-13T05:00:46Z call 343 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4657 body_bytes=30004
+2026-12-13T05:00:46Z tree channeldb/migration21/legacy -> 840d0e32fa341c1794f57c8ad3a2069a0efee51d (2 entries)
+2026-12-13T05:00:47Z call 344 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4656 body_bytes=40017
+2026-12-13T05:00:47Z tree channeldb/migration_01_to_11/zpay32 -> af40715177a817b9ddd5fdc6514b76e1e4b85ecc (5 entries)
+2026-12-13T05:00:48Z call 345 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4655 body_bytes=136
+2026-12-13T05:00:48Z tree contractcourt/testdata/rapid -> 993c144ce3fcca810c67b6af4c77a482ccd9a4f7 (1 entries)
+2026-12-13T05:00:50Z call 346 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4654 body_bytes=180797
+2026-12-13T05:00:51Z call 347 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4653 body_bytes=64113
+2026-12-13T05:00:51Z tree docs/alloy-models/linear-fee-function -> 8c0b2ca3d2fe9eb18d828df6f665fc8e771e7ae9 (5 entries)
+2026-12-13T05:00:53Z call 348 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4652 body_bytes=68343
+2026-12-13T05:00:53Z tree docs/release-notes/unreleased -> 24401db6d511e372c9a946ee1813cfa5d8688a72 (61 entries)
+2026-12-13T05:00:54Z call 349 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4651 body_bytes=96098
+2026-12-13T05:00:54Z tree docs/testing-guides/v0.21.0 -> 28f2a845f96f81d73dd63a8f49f3f5446e868ad0 (12 entries)
+2026-12-13T05:00:55Z call 350 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4650 body_bytes=279691
+2026-12-13T05:00:55Z tree graph/db/migration1 -> d27d9901dfbe219c86f1dc506de6eef94f2bd8a9 (17 entries)
+2026-12-13T05:00:56Z call 351 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4649 body_bytes=63907
+2026-12-13T05:00:56Z tree graph/db/models -> af59e1ca3cbd7c1bcf1f07c093492e00a0df38f5 (11 entries)
+2026-12-13T05:00:58Z call 352 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4648 body_bytes=5608
+2026-12-13T05:00:58Z tree lnrpc/walletrpc/testdata -> 5a9cefd04a6bbe78b4ec36f16234017497c90303 (1 entries)
+2026-12-13T05:00:59Z call 353 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4647 body_bytes=3607
+2026-12-13T05:00:59Z tree lnwallet/btcwallet/testutil -> ea1af1df450d78aa1cb460e814417165164cbb3a (1 entries)
+2026-12-13T05:00:59Z call 354 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4646 body_bytes=740
+2026-12-13T05:00:59Z tree lnwallet/test/bitcoind -> f4cd3ca5362b124d7b2afee2ef15aaebda9b5090 (1 entries)
+2026-12-13T05:01:01Z call 355 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4645 body_bytes=406
+2026-12-13T05:01:01Z tree lnwallet/test/btcd -> 696a998a7e6b9e337c7da676b0efa05a45d52f83 (1 entries)
+2026-12-13T05:01:01Z call 356 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4644 body_bytes=422
+2026-12-13T05:01:01Z tree lnwallet/test/neutrino -> 771a6f37153ee0a21a2fb193497148f9f5892a42 (1 entries)
+2026-12-13T05:01:03Z call 357 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4643 body_bytes=802869
+2026-12-13T05:01:04Z call 358 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4642 body_bytes=179413
+2026-12-13T05:01:05Z call 359 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4641 body_bytes=139201
+2026-12-13T05:01:07Z call 360 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4640 body_bytes=141544
+2026-12-13T05:01:07Z tree logs/fixes_full_record/pkgtests -> 166ea559c551c0e9d05dfa357aada928119ad617 (13 entries)
+2026-12-13T05:01:08Z call 361 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4639 body_bytes=546
+2026-12-13T05:01:08Z tree logs/fixes_full_record/wt_capture -> 8e3e452642532284b799451065890f7c8a5175e8 (3 entries)
+2026-12-13T05:01:10Z call 362 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4638 body_bytes=1510593
+2026-12-13T05:01:12Z call 363 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4637 body_bytes=2232365
+2026-12-13T05:01:13Z call 364 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4636 body_bytes=257
+2026-12-13T05:01:13Z tree logs/fixes_full_record/wt_node_logs -> 3e0f2e15986931458d43d1084eedcebfbd53745a (2 entries)
+2026-12-13T05:01:14Z call 365 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4635 body_bytes=369189
+2026-12-13T05:01:14Z tree payments/db/migration1 -> 811c6acc6ed31d9f8f472227979481aca68d4f7f (25 entries)
+2026-12-13T05:01:16Z call 366 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4634 body_bytes=88534
+2026-12-13T05:01:16Z tree sqldb/sqlc/migrations -> 0ec6a9308df0d6b9590935e98316937f6a8ffc04 (36 entries)
+2026-12-13T05:01:17Z call 367 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4633 body_bytes=90307
+2026-12-13T05:01:17Z tree sqldb/sqlc/queries -> f597430877d41d1977850d9d0dc46bac5ed50e88 (9 entries)
+2026-12-13T05:01:19Z call 368 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4632 body_bytes=2643
+2026-12-13T05:01:19Z tree tlv/internal/gen -> 03ffdb11b665b8ef3eb5f658195fd7939411c980 (1 entries)
+2026-12-13T05:01:20Z call 369 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4631 body_bytes=112
+2026-12-13T05:01:20Z tree tools/linters/testdata -> 51538d8e51cf9ac22fd391077946cdbc7155f845 (1 entries)
+2026-12-13T05:01:21Z call 370 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4630 body_bytes=15329
+2026-12-13T05:01:21Z tree watchtower/wtdb/migration1 -> c71d9eda4c841c78083b3fca231887256a5610bc (4 entries)
+2026-12-13T05:01:22Z call 371 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4629 body_bytes=7707
+2026-12-13T05:01:22Z tree watchtower/wtdb/migration2 -> 9b7bbb6b8f7690170bb7d8a4ace69e2b27c48516 (4 entries)
+2026-12-13T05:01:23Z call 372 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4628 body_bytes=8921
+2026-12-13T05:01:23Z tree watchtower/wtdb/migration3 -> 5a73a33b03bd5d084055aedd09a697b01ee6674e (4 entries)
+2026-12-13T05:01:24Z call 373 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4627 body_bytes=50650
+2026-12-13T05:01:24Z tree watchtower/wtdb/migration4 -> ee86f993a528dcced2de577f1eb417707cbf3ec1 (5 entries)
+2026-12-13T05:01:25Z call 374 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4626 body_bytes=8976
+2026-12-13T05:01:25Z tree watchtower/wtdb/migration5 -> 9a088ce6006d233667a2a6f1cc7184bb5c5178be (4 entries)
+2026-12-13T05:01:26Z call 375 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4625 body_bytes=8898
+2026-12-13T05:01:26Z tree watchtower/wtdb/migration6 -> 1a73cc5a6ca512f558e5062dbf8c7620504ca2a2 (4 entries)
+2026-12-13T05:01:27Z call 376 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4624 body_bytes=12844
+2026-12-13T05:01:27Z tree watchtower/wtdb/migration7 -> 99b46a1f93c5594be31061987303a8bdc05e9024 (4 entries)
+2026-12-13T05:01:28Z call 377 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4623 body_bytes=37999
+2026-12-13T05:01:28Z tree watchtower/wtdb/migration8 -> d94193c8e2b0e382474eba25abfb15814e7369cd (5 entries)
+2026-12-13T05:01:29Z call 378 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4622 body_bytes=1570
+2026-12-13T05:01:29Z tree .claude/commands -> 233547b5a21f6f0a3e610315376f55cc7043e16b (1 entries)
+2026-12-13T05:01:30Z call 379 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4621 body_bytes=5706
+2026-12-13T05:01:30Z tree .github/ISSUE_TEMPLATE -> ca588dd8adaaaa133b464d189f020f365c3b190b (3 entries)
+2026-12-13T05:01:31Z call 380 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4620 body_bytes=444
+2026-12-13T05:01:31Z tree .github/actions -> 07ec686dc23aa8df0bcdb2ff9ab71d4267dcd162 (4 entries)
+2026-12-13T05:01:32Z call 381 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4619 body_bytes=105331
+2026-12-13T05:01:32Z tree .github/workflows -> 67685ffb268cfb6c7f95e9f830f380f39b72506a (13 entries)
+2026-12-13T05:01:33Z call 382 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4618 body_bytes=23413
+2026-12-13T05:01:33Z tree bitcoin_core/.github -> b80a42c42f50d840af8de97daa5a332ae3bffd2d (8 entries)
+2026-12-13T05:01:34Z call 383 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4617 body_bytes=297
+2026-12-13T05:01:34Z tree bitcoin_core/.tx -> f46aab3dda9883363cd16c3069f680376e302f2a (1 entries)
+2026-12-13T05:01:35Z call 384 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4616 body_bytes=10384
+2026-12-13T05:01:35Z tree bitcoin_core/ci -> 1f1e2bffbb723a714f7d50c7029e18a227e2e964 (8 entries)
+2026-12-13T05:01:37Z call 385 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4615 body_bytes=26005
+2026-12-13T05:01:37Z tree bitcoin_core/cmake -> 0b24d128c3044288345722616b0f2a789c138748 (11 entries)
+2026-12-13T05:01:38Z call 386 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4614 body_bytes=5771
+2026-12-13T05:01:38Z tree bitcoin_core/contrib -> 0564c2504b4901b59d3220ab72052d5495001321 (22 entries)
+2026-12-13T05:01:40Z call 387 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4613 body_bytes=162047
+2026-12-13T05:01:40Z tree bitcoin_core/depends -> cca96ab82767a31a1c39d1d481961fb24c31c732 (14 entries)
+2026-12-13T05:01:41Z call 388 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4612 body_bytes=143025
+2026-12-13T05:01:42Z call 389 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4611 body_bytes=410767
+2026-12-13T05:01:42Z tree bitcoin_core/doc -> 532da5b33088bc3ef936bdaef772d90169678c7b (84 entries)
+2026-12-13T05:01:44Z call 390 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4610 body_bytes=9616
+2026-12-13T05:01:44Z tree bitcoin_core/share -> 7e7312eaa3af1e0e93df5c02b10580953314d592 (5 entries)
+2026-12-13T05:01:45Z call 391 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4609 body_bytes=453885
+2026-12-13T05:01:46Z call 392 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4608 body_bytes=138877
+2026-12-13T05:01:47Z call 393 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4607 body_bytes=186901
+2026-12-13T05:01:49Z call 394 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4606 body_bytes=231013
+2026-12-13T05:01:50Z call 395 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4605 body_bytes=419765
+2026-12-13T05:01:51Z call 396 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4604 body_bytes=233453
+2026-12-13T05:01:53Z call 397 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4603 body_bytes=422949
+2026-12-13T05:01:56Z call 398 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4602 body_bytes=1968853
+2026-12-13T05:01:56Z tree bitcoin_core/src -> bc967588a915bde82d4052a0e2573b0220fdc82c (191 entries)
+2026-12-13T05:01:58Z call 399 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4601 body_bytes=42239
+2026-12-13T05:01:58Z tree bitcoin_core/test -> cf2d18f9193a93ba56b6b5aae18bda55dc85df06 (10 entries)
+2026-12-13T05:01:59Z call 400 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4600 body_bytes=29498
+2026-12-13T05:01:59Z tree boat12/test-vectors -> 9d96785d283e7dc5e5746b2ff78596bc65e708c9 (4 entries)
+2026-12-13T05:02:00Z call 401 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4599 body_bytes=12576
+2026-12-13T05:02:00Z tree boat12handler/envelope -> d503062e383a5145209653e84a7f13a51d505a3f (2 entries)
+2026-12-13T05:02:01Z call 402 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4598 body_bytes=55733
+2026-12-13T05:02:01Z tree chainntnfs/bitcoindnotify -> 9284ae28fdef17b519c1f9dd7ae388bc1c552e77 (4 entries)
+2026-12-13T05:02:02Z call 403 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4597 body_bytes=51658
+2026-12-13T05:02:02Z tree chainntnfs/btcdnotify -> 7cd5c0efb0e085b9c4fc96943693c3ce4fb393d5 (4 entries)
+2026-12-13T05:02:03Z call 404 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4596 body_bytes=49014
+2026-12-13T05:02:03Z tree chainntnfs/neutrinonotify -> 241ad3ca25ca9a4ebdaad104311c5840b7135b65 (4 entries)
+2026-12-13T05:02:05Z call 405 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4595 body_bytes=70979
+2026-12-13T05:02:05Z tree chainntnfs/test -> c7a5ad01ab54bb9442d94173d22b52ede19f8965 (4 entries)
+2026-12-13T05:02:06Z call 406 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4594 body_bytes=2935
+2026-12-13T05:02:06Z tree channeldb/migration -> 2042f159c1e33feff884058346a7cadb277007b3 (4 entries)
+2026-12-13T05:02:07Z call 407 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4593 body_bytes=21609
+2026-12-13T05:02:07Z tree channeldb/migration12 -> 051cb7bee54adfdfc0c3ae7472dc8d165bd34d7c (4 entries)
+2026-12-13T05:02:08Z call 408 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4592 body_bytes=13622
+2026-12-13T05:02:08Z tree channeldb/migration13 -> df826fdc865cbeaaad651b6ad60d9c5d9d2accf6 (3 entries)
+2026-12-13T05:02:09Z call 409 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4591 body_bytes=10317
+2026-12-13T05:02:09Z tree channeldb/migration16 -> 205b768d9c9ac09f1098c5bcf9551b3228b3310a (3 entries)
+2026-12-13T05:02:09Z call 410 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4590 body_bytes=14580
+2026-12-13T05:02:09Z tree channeldb/migration20 -> eb471829f63e0ca0da6a134bd4dc8acfcc483e52 (4 entries)
+2026-12-13T05:02:11Z call 411 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4589 body_bytes=25440
+2026-12-13T05:02:11Z tree channeldb/migration21 -> a6736039a7ba5948c2b656921d864a1da8105de9 (5 entries)
+2026-12-13T05:02:12Z call 412 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4588 body_bytes=10856
+2026-12-13T05:02:12Z tree channeldb/migration23 -> 5c2068c064be47c09a3eceb1940f0377ace9cb21 (2 entries)
+2026-12-13T05:02:12Z call 413 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4587 body_bytes=12825
+2026-12-13T05:02:12Z tree channeldb/migration24 -> 28deaa6eb52b71bb2db75192e5b0e91993958c83 (3 entries)
+2026-12-13T05:02:13Z call 414 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4586 body_bytes=44163
+2026-12-13T05:02:13Z tree channeldb/migration25 -> 564ebcae92fd8a2c0190ee70f6a64fcc8b712c9f (4 entries)
+2026-12-13T05:02:14Z call 415 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4585 body_bytes=19587
+2026-12-13T05:02:14Z tree channeldb/migration26 -> 303cb9e5203362e6bb73051ffcc20eefbae944d9 (4 entries)
+2026-12-13T05:02:15Z call 416 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4584 body_bytes=20510
+2026-12-13T05:02:15Z tree channeldb/migration27 -> 39dec4f5fdb1e3a69848f8aae2a2fef3cbd415d7 (4 entries)
+2026-12-13T05:02:16Z call 417 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4583 body_bytes=6749
+2026-12-13T05:02:16Z tree channeldb/migration29 -> c383f256b03f606a78730c2cd6848eafa701f8bf (4 entries)
+2026-12-13T05:02:18Z call 418 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4582 body_bytes=126009
+2026-12-13T05:02:18Z tree channeldb/migration30 -> 5b0f2bc9d10ff5130b0552fa875806021746cf56 (9 entries)
+2026-12-13T05:02:18Z call 419 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4581 body_bytes=2893
+2026-12-13T05:02:18Z tree channeldb/migration31 -> 03a46700fc6eda0226c41a393ccb08da8cc4c671 (4 entries)
+2026-12-13T05:02:20Z call 420 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4580 body_bytes=56662
+2026-12-13T05:02:20Z tree channeldb/migration32 -> e353403aa5f277bee4e65aff9bf3945f64a0493d (7 entries)
+2026-12-13T05:02:21Z call 421 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4579 body_bytes=3851
+2026-12-13T05:02:21Z tree channeldb/migration33 -> a18c34c2b8a6845493d15378f7b45c24659b090e (3 entries)
+2026-12-13T05:02:21Z call 422 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4578 body_bytes=3058
+2026-12-13T05:02:21Z tree channeldb/migration34 -> 27c3d2d71fb45041915a22449d1a187097c9e7db (2 entries)
+2026-12-13T05:02:23Z call 423 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4577 body_bytes=13586
+2026-12-13T05:02:23Z tree channeldb/migration35 -> 5279b0f8373f811221e89526200a3e5f21747683 (3 entries)
+2026-12-13T05:02:24Z call 424 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4576 body_bytes=253703
+2026-12-13T05:02:24Z tree channeldb/migration_01_to_11 -> 296f295fff710a00d4945771391be3bf6270971e (25 entries)
+2026-12-13T05:02:25Z call 425 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4575 body_bytes=7841
+2026-12-13T05:02:25Z tree channeldb/migtest -> ffa73876aab7fb9cb1f4b4577d8510c44d095a85 (2 entries)
+2026-12-13T05:02:26Z call 426 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4574 body_bytes=1598
+2026-12-13T05:02:26Z tree cmd/ant -> 10ef04aafa6b91c4242b8b5138163d8e94eb7ed2 (1 entries)
+2026-12-13T05:02:27Z call 427 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4573 body_bytes=370
+2026-12-13T05:02:27Z tree cmd/antcli -> 5fdbfbbe5d921338fcbf53cd4cc9cf29ccbe4bf1 (1 entries)
+2026-12-13T05:02:29Z call 428 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4572 body_bytes=568918
+2026-12-13T05:02:29Z tree cmd/commands -> 216164835e05290ee64bda5c7498bfb4e777083a (43 entries)
+2026-12-13T05:02:30Z call 429 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4571 body_bytes=114
+2026-12-13T05:02:30Z tree contractcourt/testdata -> fe89aa3e406547a6b7a7397cc39302f384843793 (1 entries)
+2026-12-13T05:02:31Z call 430 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4570 body_bytes=2744
+2026-12-13T05:02:31Z tree contrib/init -> 3ccfcdc6a6d5d4f4b2097b843052c83e494edf18 (2 entries)
+2026-12-13T05:02:32Z call 431 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4569 body_bytes=3131
+2026-12-13T05:02:32Z tree docker/ant -> f53523ee47675f17536d1907c6618b6b4713d698 (1 entries)
+2026-12-13T05:02:33Z call 432 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4568 body_bytes=2683
+2026-12-13T05:02:33Z tree docker/bitcoind -> 715d3304118626beff419eedddee04ff6e0333db (2 entries)
+2026-12-13T05:02:34Z call 433 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4567 body_bytes=6091
+2026-12-13T05:02:34Z tree docker/btcd -> 73c4a5a81e295ce1dff3f6060ee94392821d810d (3 entries)
+2026-12-13T05:02:35Z call 434 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4566 body_bytes=3108
+2026-12-13T05:02:35Z tree docs/alloy-models -> cabb44e7c1c49d2b42d6276e64b7d2bf5bdb6572 (2 entries)
+2026-12-13T05:02:36Z call 435 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4565 body_bytes=7657
+2026-12-13T05:02:36Z tree docs/bench -> abec702872d4dbcecb2016d16636a0d273adf90b (1 entries)
+2026-12-13T05:02:37Z call 436 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4564 body_bytes=38334
+2026-12-13T05:02:37Z tree docs/grpc -> d73a36038154a18b50ea89f062203e13f1fc58fd (5 entries)
+2026-12-13T05:02:38Z call 437 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4563 body_bytes=385395
+2026-12-13T05:02:38Z tree docs/release-notes -> 385191eadddb670e05de65c5784d56a8e6c0bdbe (52 entries)
+2026-12-13T05:02:39Z call 438 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4562 body_bytes=6094
+2026-12-13T05:02:39Z tree docs/rest -> c30d5d06a8fc5b75ed6c49ab929b1102cb26d40f (1 entries)
+2026-12-13T05:02:40Z call 439 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4561 body_bytes=116
+2026-12-13T05:02:40Z tree docs/testing-guides -> caed6c8059d8b761361da5ccd9eafb10b8354745 (1 entries)
+2026-12-13T05:02:41Z call 440 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4560 body_bytes=333201
+2026-12-13T05:02:42Z call 441 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4559 body_bytes=216269
+2026-12-13T05:02:43Z call 442 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4558 body_bytes=291789
+2026-12-13T05:02:45Z call 443 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4557 body_bytes=212632
+2026-12-13T05:02:45Z tree graph/db -> febdad8e5dcf8501fbbc28469458f78004acd099 (28 entries)
+2026-12-13T05:02:46Z call 444 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4556 body_bytes=22323
+2026-12-13T05:02:46Z tree graph/testdata -> 00facc3eb0caf0a91ee114a495ec9385a748165f (2 entries)
+2026-12-13T05:02:46Z call 445 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4555 body_bytes=11329
+2026-12-13T05:02:46Z tree htlcswitch/hodl -> 66d598855f8c277f667a38a72fe9954f97ea20db (6 entries)
+2026-12-13T05:02:48Z call 446 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4554 body_bytes=133634
+2026-12-13T05:02:48Z tree htlcswitch/hop -> 7f36d5794f448edbbabd8200e90fe10d2336dd52 (10 entries)
+2026-12-13T05:02:49Z call 447 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4553 body_bytes=2754
+2026-12-13T05:02:49Z tree htlcswitch/testdata -> 0b91f75cbf5a5f4eed3306689761b1d1e62ba930 (1 entries)
+2026-12-13T05:02:50Z call 448 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4552 body_bytes=141678
+2026-12-13T05:02:50Z tree internal/musig2v040 -> 4858ac1bc2d017b779007f9bf8ae94c52c7dbdde (7 entries)
+2026-12-13T05:02:51Z call 449 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4551 body_bytes=43797
+2026-12-13T05:02:51Z tree invoices/testdata -> 93ce1184b3eb26d27cd434b866b290d705584405 (1 entries)
+2026-12-13T05:02:52Z call 450 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4550 body_bytes=111878
+2026-12-13T05:02:52Z tree kvdb/etcd -> f6b43aff96d59d4ae81dbff7c196d728e50f6ff8 (21 entries)
+2026-12-13T05:02:53Z call 451 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4549 body_bytes=28845
+2026-12-13T05:02:53Z tree kvdb/postgres -> 17c03d2ec27bdde242f6fd1405bc31d36826257f (8 entries)
+2026-12-13T05:02:54Z call 452 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4548 body_bytes=73811
+2026-12-13T05:02:54Z tree kvdb/sqlbase -> 466ae746bf991380ab9b3ad247be799123219ad3 (13 entries)
+2026-12-13T05:02:55Z call 453 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4547 body_bytes=21605
+2026-12-13T05:02:55Z tree kvdb/sqlite -> d4256bc81565168796dc8f9fc4fb0aa757029130 (4 entries)
+2026-12-13T05:02:56Z call 454 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4546 body_bytes=6430
+2026-12-13T05:02:56Z tree lnrpc/antclipb -> deb0c7b994c5ab45dac333e015fe40398461944e (4 entries)
+2026-12-13T05:02:58Z call 455 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4545 body_bytes=70432
+2026-12-13T05:02:58Z tree lnrpc/autopilotrpc -> b340e3080f63c0da51692b086c5d33b4e9c1d3ff (12 entries)
+2026-12-13T05:02:59Z call 456 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4544 body_bytes=144709
+2026-12-13T05:02:59Z tree lnrpc/chainrpc -> ca48b7186391efb25cea295d3750f4c51d82b19d (19 entries)
+2026-12-13T05:03:01Z call 457 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4543 body_bytes=46264
+2026-12-13T05:03:01Z tree lnrpc/devrpc -> bf18a4e0e698d9691d7a563b0fd255b335bc6d8a (12 entries)
+2026-12-13T05:03:02Z call 458 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4542 body_bytes=311812
+2026-12-13T05:03:02Z tree lnrpc/invoicesrpc -> cb81ec54e9582b99cbe032dbff3d74d727dd630b (27 entries)
+2026-12-13T05:03:03Z call 459 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4541 body_bytes=125016
+2026-12-13T05:03:03Z tree lnrpc/neutrinorpc -> fdb05401e45b92dc3e3d0cc2ce0bdd5ac1be1e32 (12 entries)
+2026-12-13T05:03:05Z call 460 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4540 body_bytes=50926
+2026-12-13T05:03:05Z tree lnrpc/peersrpc -> 24a11db14b39ce875d3bd750b6689e355e6d8b20 (12 entries)
+2026-12-13T05:03:06Z call 461 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4539 body_bytes=201277
+2026-12-13T05:03:07Z call 462 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4538 body_bytes=414148
+2026-12-13T05:03:07Z tree lnrpc/routerrpc -> a615e3b91fb5afca55b50da3a88a5508bc19650c (21 entries)
+2026-12-13T05:03:08Z call 463 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4537 body_bytes=276465
+2026-12-13T05:03:08Z tree lnrpc/signrpc -> 56b0323c60fe9f9424c349e832dae6ce5a446bcd (13 entries)
+2026-12-13T05:03:10Z call 464 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4536 body_bytes=220074
+2026-12-13T05:03:10Z tree lnrpc/switchrpc -> a515f83b16426c86c5f85a5dce659da4f0ccbd6b (14 entries)
+2026-12-13T05:03:11Z call 465 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4535 body_bytes=30060
+2026-12-13T05:03:11Z tree lnrpc/verrpc -> 8add5d858d645f3d4dd0e21b290c5b158faa8576 (10 entries)
+2026-12-13T05:03:12Z call 466 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4534 body_bytes=265325
+2026-12-13T05:03:14Z call 467 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4533 body_bytes=152345
+2026-12-13T05:03:15Z call 468 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4532 body_bytes=151033
+2026-12-13T05:03:16Z call 469 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4531 body_bytes=288278
+2026-12-13T05:03:16Z tree lnrpc/walletrpc -> 66028c3c39fbb707a4cd173f4e7c8265c3bffe86 (22 entries)
+2026-12-13T05:03:18Z call 470 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4530 body_bytes=71275
+2026-12-13T05:03:18Z tree lnrpc/watchonlyrpc -> cd3fce1557ae2de3f39433e8ab4914628a432739 (7 entries)
+2026-12-13T05:03:19Z call 471 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4529 body_bytes=34304
+2026-12-13T05:03:19Z tree lnrpc/watchtowerrpc -> 85885d29e879673b0541fc7959f05d4dc03ed080 (13 entries)
+2026-12-13T05:03:20Z call 472 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4528 body_bytes=144746
+2026-12-13T05:03:20Z tree lnrpc/wtclientrpc -> 4a88e10b1fef3c94305e713c3f361c1ebdc295e4 (10 entries)
+2026-12-13T05:03:21Z call 473 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4527 body_bytes=2854
+2026-12-13T05:03:21Z tree lntest/channels -> d40968fc11511020ecea1fc08685345cff2736a2 (1 entries)
+2026-12-13T05:03:22Z call 474 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4526 body_bytes=61442
+2026-12-13T05:03:22Z tree lntest/miner -> 2e5dbf479a1df93692705dd33d204c4b71f0f66d (4 entries)
+2026-12-13T05:03:23Z call 475 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4525 body_bytes=27856
+2026-12-13T05:03:23Z tree lntest/mock -> 387eff871c9e2957ab8c636bad9476e9c94e628d (6 entries)
+2026-12-13T05:03:25Z call 476 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4524 body_bytes=83420
+2026-12-13T05:03:25Z tree lntest/node -> f01fabfa1f9db317edeb991f0f2e428c9bb06f5b (4 entries)
+2026-12-13T05:03:25Z call 477 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4523 body_bytes=5083
+2026-12-13T05:03:25Z tree lntest/port -> 2434589a1c01a96b2a8fa24757c868633baa6603 (1 entries)
+2026-12-13T05:03:27Z call 478 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4522 body_bytes=81486
+2026-12-13T05:03:27Z tree lntest/rpc -> bf40b0c3fbd8458f6c2728db0a049d03a10e0ae9 (14 entries)
+2026-12-13T05:03:28Z call 479 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4521 body_bytes=12796
+2026-12-13T05:03:28Z tree lntest/unittest -> 79a77a0cd37ec97b8cac7db5a5ea5051ac6ccd8a (1 entries)
+2026-12-13T05:03:29Z call 480 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4520 body_bytes=10929
+2026-12-13T05:03:29Z tree lntest/wait -> 764b3dd8961dbf18f60c6bb45cba93f13d1aeeda (5 entries)
+2026-12-13T05:03:30Z call 481 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4519 body_bytes=304391
+2026-12-13T05:03:30Z tree lnwallet/btcwallet -> a5af6ce11797fd3d0e6e589eeb23477d3b19fab7 (16 entries)
+2026-12-13T05:03:31Z call 482 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4518 body_bytes=72648
+2026-12-13T05:03:31Z tree lnwallet/chainfee -> ee34e3b5888c5cf15b176660ce05b8952eb0825c (10 entries)
+2026-12-13T05:03:32Z call 483 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4517 body_bytes=145845
+2026-12-13T05:03:33Z call 484 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4516 body_bytes=319093
+2026-12-13T05:03:33Z tree lnwallet/chancloser -> 68ad7d90bad9df30c4dc3662722fa21cef727ece (13 entries)
+2026-12-13T05:03:35Z call 485 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4515 body_bytes=141811
+2026-12-13T05:03:35Z tree lnwallet/chanfunding -> 0c5f580e1935c16af47f86528ecff6ccb411a023 (8 entries)
+2026-12-13T05:03:36Z call 486 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4514 body_bytes=16471
+2026-12-13T05:03:36Z tree lnwallet/chanvalidate -> 96b6d8b0aa13f0ea8e30060b6f95ef2e0285d9c8 (2 entries)
+2026-12-13T05:03:38Z call 487 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4513 body_bytes=294765
+2026-12-13T05:03:38Z tree lnwallet/rpcwallet -> 12852d9bda540252b1ca59009581b85ab516ff1d (11 entries)
+2026-12-13T05:03:39Z call 488 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4512 body_bytes=153913
+2026-12-13T05:03:40Z call 489 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4511 body_bytes=4241
+2026-12-13T05:03:40Z tree lnwallet/test -> 567ecac91d7902a6ea2bb9cd9deace758702a08f (6 entries)
+2026-12-13T05:03:41Z call 490 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4510 body_bytes=3657
+2026-12-13T05:03:41Z tree lnwallet/types -> 7b03633199050f328bb1b8febcecca3e1654454a (1 entries)
+2026-12-13T05:03:43Z call 491 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4509 body_bytes=431557
+2026-12-13T05:03:44Z call 492 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4508 body_bytes=226285
+2026-12-13T05:03:45Z call 493 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4507 body_bytes=185713
+2026-12-13T05:03:46Z call 494 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4506 body_bytes=141217
+2026-12-13T05:03:48Z call 495 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4505 body_bytes=290433
+2026-12-13T05:03:49Z call 496 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4504 body_bytes=431561
+2026-12-13T05:03:50Z call 497 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4503 body_bytes=226121
+2026-12-13T05:03:51Z call 498 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4502 body_bytes=187293
+2026-12-13T05:03:53Z call 499 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4501 body_bytes=347321
+2026-12-13T05:03:55Z call 500 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4500 body_bytes=212845
+2026-12-13T05:03:56Z call 501 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4499 body_bytes=229857
+2026-12-13T05:03:57Z call 502 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4498 body_bytes=140961
+2026-12-13T05:03:59Z call 503 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4497 body_bytes=431561
+2026-12-13T05:04:00Z call 504 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4496 body_bytes=226289
+2026-12-13T05:04:02Z call 505 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4495 body_bytes=214053
+2026-12-13T05:04:03Z call 506 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4494 body_bytes=146725
+2026-12-13T05:04:06Z call 507 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4493 body_bytes=1226781
+2026-12-13T05:04:06Z tree logs/fixes_full_record -> dfe8bf34e6c6f8a7f721edf9eeff5095a1da8fcb (187 entries)
+2026-12-13T05:04:08Z call 508 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4492 body_bytes=167309
+2026-12-13T05:04:09Z call 509 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4491 body_bytes=141781
+2026-12-13T05:04:10Z call 510 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4490 body_bytes=451178
+2026-12-13T05:04:10Z tree logs/phase1_phase2_full_record -> 65edac90e141c70a9b0b8e95717c5b698ca6769b (40 entries)
+2026-12-13T05:04:11Z call 511 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4489 body_bytes=60394
+2026-12-13T05:04:11Z tree mobile/docs -> 313f77cb8a0cfcef0654d9e95c29e6ba0c955759 (2 entries)
+2026-12-13T05:04:13Z call 512 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4488 body_bytes=379421
+2026-12-13T05:04:13Z tree payments/db -> d090a3a2f8990c6c174cfa6a4c1ab010386f5bc4 (26 entries)
+2026-12-13T05:04:14Z call 513 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4487 body_bytes=101877
+2026-12-13T05:04:14Z tree routing/blindedpath -> 0412c561d4fa63190bef9a0181f88fd816e4762e (5 entries)
+2026-12-13T05:04:15Z call 514 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4486 body_bytes=84393
+2026-12-13T05:04:15Z tree routing/chainview -> 1af6acc44e2a93485b9b6f01cd72a0515f98fb50 (7 entries)
+2026-12-13T05:04:16Z call 515 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4485 body_bytes=42320
+2026-12-13T05:04:16Z tree routing/localchans -> 11a6ce4975eadfd1f8ba028ddba7b029613661bf (3 entries)
+2026-12-13T05:04:17Z call 516 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4484 body_bytes=41055
+2026-12-13T05:04:17Z tree routing/route -> e4fe033d9273485a0815718afb4e4ebaccbe8455 (3 entries)
+2026-12-13T05:04:18Z call 517 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4483 body_bytes=5855
+2026-12-13T05:04:18Z tree routing/shards -> 2a0f8d9d6555da7b5dd0b253dcd1a8a7431b2534 (2 entries)
+2026-12-13T05:04:19Z call 518 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4482 body_bytes=22323
+2026-12-13T05:04:19Z tree routing/testdata -> 00facc3eb0caf0a91ee114a495ec9385a748165f (2 entries)
+2026-12-13T05:04:21Z call 519 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4481 body_bytes=28891
+2026-12-13T05:04:21Z tree scripts/bw-compatibility-test -> d94eaecf4e7e6560f96f5ec3e54ab926ae5b4f38 (8 entries)
+2026-12-13T05:04:22Z call 520 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4480 body_bytes=32570
+2026-12-13T05:04:22Z tree scripts/keys -> 6f2f222251b8ef0e8770a018e93e18965e0a50ca (12 entries)
+2026-12-13T05:04:23Z call 521 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4479 body_bytes=24253
+2026-12-13T05:04:23Z tree scripts/release-notes -> d8817071509de20163f5447431ebff6a5ba6affc (2 entries)
+2026-12-13T05:04:24Z call 522 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4478 body_bytes=204089
+2026-12-13T05:04:26Z call 523 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4477 body_bytes=130066
+2026-12-13T05:04:26Z tree sqldb/sqlc -> 64496359ec1ae131abe5f074e4c5e60167641f0c (16 entries)
+2026-12-13T05:04:27Z call 524 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4476 body_bytes=137495
+2026-12-13T05:04:27Z tree sqldb/v2 -> 26180019b5f386edad361b99e17d3776f5ec7c9a (24 entries)
+2026-12-13T05:04:28Z call 525 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4475 body_bytes=112
+2026-12-13T05:04:28Z tree tlv/internal -> f661bd79a5398fbbe06754514ffdc66cc6ce7e6d (1 entries)
+2026-12-13T05:04:29Z call 526 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4474 body_bytes=23682
+2026-12-13T05:04:29Z tree tools/linters -> 728cbb74098bee4a1467b13749ab0d2fe1ece088 (7 entries)
+2026-12-13T05:04:31Z call 527 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4473 body_bytes=77604
+2026-12-13T05:04:31Z tree watchtower/blob -> b3226ade42a8c05e8e9f0c2149ddea7d32a797da (7 entries)
+2026-12-13T05:04:32Z call 528 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4472 body_bytes=53807
+2026-12-13T05:04:32Z tree watchtower/lookout -> c9c1cb8f0b80f0ac9bd19cad0d8bef21705b64ab (8 entries)
+2026-12-13T05:04:33Z call 529 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4471 body_bytes=335336
+2026-12-13T05:04:33Z tree watchtower/wtclient -> c641f0513227ee0ffab924cb6a7bdc93d59bd6b3 (21 entries)
+2026-12-13T05:04:35Z call 530 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4470 body_bytes=266097
+2026-12-13T05:04:35Z tree watchtower/wtdb -> 3ba4039a421b08d2f76893decfa625a5df4482e6 (27 entries)
+2026-12-13T05:04:36Z call 531 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4469 body_bytes=21825
+2026-12-13T05:04:36Z tree watchtower/wtmock -> fa07e98c56cbdb3669d8e92f3fe5de1ab4865085 (5 entries)
+2026-12-13T05:04:37Z call 532 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4468 body_bytes=18481
+2026-12-13T05:04:37Z tree watchtower/wtpolicy -> ba2bb5545d45e5526bec52df72ab1ce54f4ea563 (3 entries)
+2026-12-13T05:04:39Z call 533 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4467 body_bytes=65420
+2026-12-13T05:04:39Z tree watchtower/wtserver -> 05676df4728353fdbc189a7ef1d337d44621800a (7 entries)
+2026-12-13T05:04:40Z call 534 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4466 body_bytes=56978
+2026-12-13T05:04:40Z tree watchtower/wtwire -> 1331a0e5bcb87fbaf5377bd4283528508d12493f (18 entries)
+2026-12-13T05:04:41Z call 535 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4465 body_bytes=14520
+2026-12-13T05:04:41Z tree zpay32/test-vectors -> 4e035c9972913c4ce4b2347bdddb8e3e418443b8 (1 entries)
+2026-12-13T05:04:42Z call 536 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4464 body_bytes=117
+2026-12-13T05:04:42Z tree .claude -> 45742941f60d09cdcad7f66bb74236ede0520891 (1 entries)
+2026-12-13T05:04:43Z call 537 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4463 body_bytes=8933
+2026-12-13T05:04:43Z tree .gemini -> d02e7e59c497a5ebb48078d4ba6d531140ee934c (2 entries)
+2026-12-13T05:04:44Z call 538 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4462 body_bytes=5727
+2026-12-13T05:04:44Z tree .github -> 3bd82330809955131b6ff5d57e984e04ebcee4b1 (6 entries)
+2026-12-13T05:04:45Z call 539 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4461 body_bytes=303
+2026-12-13T05:04:45Z tree .vscode -> 9a66c72d3fd11d18fe46bfdd6ee77df3e9bcfd66 (1 entries)
+2026-12-13T05:04:46Z call 540 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4460 body_bytes=245394
+2026-12-13T05:04:46Z tree actor -> 32973fd30b156cf07d661c0dbe045358e9320203 (27 entries)
+2026-12-13T05:04:47Z call 541 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4459 body_bytes=13677
+2026-12-13T05:04:47Z tree aether -> 42b3845c9461cd1674e76c6a728423fe30e282b2 (4 entries)
+2026-12-13T05:04:48Z call 542 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4458 body_bytes=93205
+2026-12-13T05:04:48Z tree aether_docs -> 15ce0b024afb49299adddb0b3d37facb070c0a3e (6 entries)
+2026-12-13T05:04:50Z call 543 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4457 body_bytes=66623
+2026-12-13T05:04:50Z tree aezeed -> b0befd90cae78287ba0469768d1f8d99df357d49 (7 entries)
+2026-12-13T05:04:51Z call 544 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4456 body_bytes=31044
+2026-12-13T05:04:51Z tree aliasmgr -> b28939773c2fffd3792176beb0ce109e1d2e67b6 (2 entries)
+2026-12-13T05:04:52Z call 545 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4455 body_bytes=21166
+2026-12-13T05:04:52Z tree amp -> 2b031d75a74b25ead62ba7ec75a4bc6b63bd95db (5 entries)
+2026-12-13T05:04:53Z call 546 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4454 body_bytes=53255
+2026-12-13T05:04:53Z tree anttest -> f7505892bf0902f6040034b634c1ad8b2c6cd517 (3 entries)
+2026-12-13T05:04:54Z call 547 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4453 body_bytes=197458
+2026-12-13T05:04:54Z tree autopilot -> 582d0b19a27b78473b4699ef36a400030537bedf (24 entries)
+2026-12-13T05:04:55Z call 548 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4452 body_bytes=30992
+2026-12-13T05:04:55Z tree batch -> 5edc3f635d7cb5d319dfa324e946d280dbb44cee (5 entries)
+2026-12-13T05:04:57Z call 549 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4451 body_bytes=80119
+2026-12-13T05:04:57Z tree bitcoin_core -> b2edebd3779fbd90ff029f61a84bcf040b9a2c48 (27 entries)
+2026-12-13T05:04:58Z call 550 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4450 body_bytes=8775
+2026-12-13T05:04:58Z tree blockcache -> 8366218e5cef9993ad4db81c1efe7eb0b4fa4672 (2 entries)
+2026-12-13T05:05:00Z call 551 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4449 body_bytes=428136
+2026-12-13T05:05:00Z tree boat12 -> c915ec5a87210e0c599a7fe9ee3b2945b3ef9109 (30 entries)
+2026-12-13T05:05:01Z call 552 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4448 body_bytes=209197
+2026-12-13T05:05:01Z tree boat12handler -> 3c0cab9ffecd66168319ae933a7af5564ba14f19 (31 entries)
+2026-12-13T05:05:03Z call 553 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4447 body_bytes=114374
+2026-12-13T05:05:03Z tree brontide -> d1ba2e0ee7bfba3ea20906caf9708c5d4cbca537 (9 entries)
+2026-12-13T05:05:04Z call 554 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4446 body_bytes=3066
+2026-12-13T05:05:04Z tree buffer -> aeedbc12d7a9814ed542514643957ae950cbe702 (4 entries)
+2026-12-13T05:05:05Z call 555 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4445 body_bytes=43192
+2026-12-13T05:05:05Z tree build -> 7c1b7de4673092c5dd8b7d30cb26c8c928302f0f (28 entries)
+2026-12-13T05:05:06Z call 556 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4444 body_bytes=25066
+2026-12-13T05:05:06Z tree cert -> 554e41f31332258d1311f5b1517cb7108f60a9ae (5 entries)
+2026-12-13T05:05:08Z call 557 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4443 body_bytes=47107
+2026-12-13T05:05:08Z tree chainio -> e435332bfa4249a58051e9b4d561236e77c5700c (10 entries)
+2026-12-13T05:05:09Z call 558 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4442 body_bytes=332053
+2026-12-13T05:05:09Z tree chainntnfs -> 9686e058bcabd891d0afd27eb5c0ea0feb8f7598 (21 entries)
+2026-12-13T05:05:10Z call 559 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4441 body_bytes=7786
+2026-12-13T05:05:10Z tree chainparams -> 907ea8ffcc450e2857b277603ea3750aa0e901ca (4 entries)
+2026-12-13T05:05:11Z call 560 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4440 body_bytes=50086
+2026-12-13T05:05:11Z tree chainreg -> 64129f9911876e4b54c809ee532ca2152079d88e (5 entries)
+2026-12-13T05:05:13Z call 561 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4439 body_bytes=58332
+2026-12-13T05:05:13Z tree chanacceptor -> 07fcbfdda339950a4162c41bfcb6c3dbba757847 (11 entries)
+2026-12-13T05:05:14Z call 562 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4438 body_bytes=131483
+2026-12-13T05:05:14Z tree chanbackup -> 6b1d2f5eb4bcb63819e5246d15f335de5a61f107 (13 entries)
+2026-12-13T05:05:15Z call 563 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4437 body_bytes=82343
+2026-12-13T05:05:15Z tree chanfitness -> 74fc8eedf4efb755dad8f01c4b913bb530f08d77 (9 entries)
+2026-12-13T05:05:17Z call 564 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4436 body_bytes=628287
+2026-12-13T05:05:17Z tree channeldb -> 8fdf5aac9500d4483933935f6a88287915ab4982 (60 entries)
+2026-12-13T05:05:18Z call 565 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4435 body_bytes=15964
+2026-12-13T05:05:18Z tree channelnotifier -> 5e967576809139a11e93d380f62d3bb599cdc628 (3 entries)
+2026-12-13T05:05:19Z call 566 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4434 body_bytes=293468
+2026-12-13T05:05:19Z tree chanstate -> 46e5e5031fcfa34bb6f57171fd8a2fd56a78b1b5 (33 entries)
+2026-12-13T05:05:20Z call 567 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4433 body_bytes=13392
+2026-12-13T05:05:20Z tree clock -> cc4f6356bed07ee314bc39e365a29b379b829f28 (6 entries)
+2026-12-13T05:05:21Z call 568 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4432 body_bytes=10465
+2026-12-13T05:05:21Z tree cluster -> 3f36eb36f7b0d709e217c106319e7dd4cbd3cbb0 (6 entries)
+2026-12-13T05:05:22Z call 569 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4431 body_bytes=324
+2026-12-13T05:05:22Z tree cmd -> ab75e8123024fee0909e67adff024bfff5811fbb (3 entries)
+2026-12-13T05:05:23Z call 570 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4430 body_bytes=165621
+2026-12-13T05:05:24Z call 571 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4429 body_bytes=152629
+2026-12-13T05:05:26Z call 572 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4428 body_bytes=1050934
+2026-12-13T05:05:26Z tree contractcourt -> 50ba6556565575ce9cd52e31519b4f373e677463 (45 entries)
+2026-12-13T05:05:27Z call 573 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4427 body_bytes=1804
+2026-12-13T05:05:27Z tree contrib -> 6492ce94af105dbb1b1bf98acfb74048c34a234f (2 entries)
+2026-12-13T05:05:28Z call 574 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4426 body_bytes=178805
+2026-12-13T05:05:30Z call 575 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4425 body_bytes=211761
+2026-12-13T05:05:31Z call 576 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4424 body_bytes=149445
+2026-12-13T05:05:32Z call 577 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4423 body_bytes=327635
+2026-12-13T05:05:32Z tree discovery -> 6ef8979b4cff33db47efd9f66a55a584d8f5e3d2 (27 entries)
+2026-12-13T05:05:33Z call 578 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4422 body_bytes=15768
+2026-12-13T05:05:33Z tree docker -> 0d90a8ce23e44da5f47468b60c2d9612f8a06742 (6 entries)
+2026-12-13T05:05:35Z call 579 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4421 body_bytes=526323
+2026-12-13T05:05:35Z tree docs -> 495b591d18b0e77c99bac995979e6225434bf642 (41 entries)
+2026-12-13T05:05:36Z call 580 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4420 body_bytes=46645
+2026-12-13T05:05:36Z tree feature -> 47e7b2b3684691bfaf06366424d77af241294498 (7 entries)
+2026-12-13T05:05:37Z call 581 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4419 body_bytes=151224
+2026-12-13T05:05:37Z tree fn -> 1ea412e225c87eff62a7d733be57b6ad8f66b7fe (35 entries)
+2026-12-13T05:05:38Z call 582 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4418 body_bytes=264273
+2026-12-13T05:05:39Z call 583 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4417 body_bytes=287777
+2026-12-13T05:05:41Z call 584 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4416 body_bytes=77299
+2026-12-13T05:05:41Z tree funding -> b833b2e963db5e28d5a440ee3cb0d2d47a7412c7 (11 entries)
+2026-12-13T05:05:42Z call 585 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4415 body_bytes=164076
+2026-12-13T05:05:42Z tree graph -> 3d323f1437657971fa940702a1cbd4c5c76320b8 (10 entries)
+2026-12-13T05:05:43Z call 586 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4414 body_bytes=37317
+2026-12-13T05:05:43Z tree healthcheck -> e90979ef09894273b8f88656aad30536b98fcb5a (12 entries)
+2026-12-13T05:05:45Z call 587 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4413 body_bytes=223053
+2026-12-13T05:05:46Z call 588 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4412 body_bytes=343549
+2026-12-13T05:05:47Z call 589 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4411 body_bytes=162369
+2026-12-13T05:05:48Z call 590 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4410 body_bytes=245241
+2026-12-13T05:05:50Z call 591 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4409 body_bytes=599866
+2026-12-13T05:05:50Z tree htlcswitch -> f817b28145cbc3991f603eed82c6a9e4eca2b8bc (44 entries)
+2026-12-13T05:05:51Z call 592 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4408 body_bytes=146261
+2026-12-13T05:05:53Z call 593 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4407 body_bytes=429643
+2026-12-13T05:05:53Z tree input -> 5e41a50e169f6fd3dd6e573d27fb1a177fb9a75a (22 entries)
+2026-12-13T05:05:54Z call 594 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4406 body_bytes=119
+2026-12-13T05:05:54Z tree internal -> 0f668e2c9194ecb359ac87d5729a99d47c1479ad (1 entries)
+2026-12-13T05:05:55Z call 595 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4405 body_bytes=179405
+2026-12-13T05:05:56Z call 596 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4404 body_bytes=621189
+2026-12-13T05:05:56Z tree invoices -> 4d55e819d8d65daf52e2139d16e48a95d0fbb8d6 (36 entries)
+2026-12-13T05:05:58Z call 597 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4403 body_bytes=163093
+2026-12-13T05:06:00Z call 598 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4402 body_bytes=1124161
+2026-12-13T05:06:04Z call 599 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4401 body_bytes=7884201
+2026-12-13T05:06:05Z call 600 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4400 body_bytes=836025
+2026-12-13T05:06:07Z call 601 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4399 body_bytes=895293
+2026-12-13T05:06:08Z call 602 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4398 body_bytes=1330073
+2026-12-13T05:06:13Z call 603 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4397 body_bytes=6227433
+2026-12-13T05:06:14Z call 604 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4396 body_bytes=599089
+2026-12-13T05:06:16Z call 605 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4395 body_bytes=884781
+2026-12-13T05:06:17Z call 606 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4394 body_bytes=935637
+2026-12-13T05:06:20Z call 607 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4393 body_bytes=1714564
+2026-12-13T05:06:20Z tree itest -> 1c83f2fed9ec1ffb753124b94b0572b8fb3070ae (106 entries)
+2026-12-13T05:06:21Z call 608 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4392 body_bytes=57718
+2026-12-13T05:06:21Z tree keychain -> e972d7780c6eaf62d0816466fb2e0ddad225d809 (8 entries)
+2026-12-13T05:06:22Z call 609 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4391 body_bytes=156666
+2026-12-13T05:06:22Z tree kvdb -> 7f888f9fe21a5f1303a62ce52bd263a867f4fd88 (32 entries)
+2026-12-13T05:06:23Z call 610 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4390 body_bytes=3610
+2026-12-13T05:06:23Z tree labels -> cab7a2a432ff38041233d1482dfe7a5579b9daad (1 entries)
+2026-12-13T05:06:25Z call 611 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4389 body_bytes=194322
+2026-12-13T05:06:25Z tree lncfg -> 51507f7cd5e18b2082a81ab19e6a221d73448d8b (46 entries)
+2026-12-13T05:06:26Z call 612 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4388 body_bytes=9502
+2026-12-13T05:06:26Z tree lnencrypt -> 0d6e3c01c2541420d647ee6606a91b5d715ae3be (3 entries)
+2026-12-13T05:06:26Z call 613 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4387 body_bytes=8236
+2026-12-13T05:06:26Z tree lnmock -> 7833ec3ffa18a6648f1ae3da7616986c37e78076 (3 entries)
+2026-12-13T05:06:28Z call 614 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4386 body_bytes=5700
+2026-12-13T05:06:28Z tree lnpeer -> 2cab326a0d91c95dda6f0ebe2198b98deec285c4 (3 entries)
+2026-12-13T05:06:29Z call 615 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4385 body_bytes=972189
+2026-12-13T05:06:30Z call 616 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4384 body_bytes=336149
+2026-12-13T05:06:31Z call 617 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4383 body_bytes=250265
+2026-12-13T05:06:32Z call 618 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4382 body_bytes=436025
+2026-12-13T05:06:34Z call 619 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4381 body_bytes=206501
+2026-12-13T05:06:36Z call 620 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4380 body_bytes=290034
+2026-12-13T05:06:36Z tree lnrpc -> 770216a8b5601e526943e58a571054884da205d3 (50 entries)
+2026-12-13T05:06:37Z call 621 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4379 body_bytes=260377
+2026-12-13T05:06:37Z tree lntest -> c7ab33d5b07c23a9cb4fa5a70c1ac3d3a431d45e (23 entries)
+2026-12-13T05:06:38Z call 622 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4378 body_bytes=9052
+2026-12-13T05:06:38Z tree lntypes -> 503bf2f8009690e68c2e21015db7d74be51cb127 (5 entries)
+2026-12-13T05:06:39Z call 623 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4377 body_bytes=25059
+2026-12-13T05:06:39Z tree lnutils -> f374e4ff764460decc5a6be7a6243fc1911efa38 (13 entries)
+2026-12-13T05:06:40Z call 624 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4376 body_bytes=498985
+2026-12-13T05:06:42Z call 625 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4375 body_bytes=610089
+2026-12-13T05:06:44Z call 626 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4374 body_bytes=796373
+2026-12-13T05:06:44Z tree lnwallet -> e8080bbf40c8813016252a27c6de9723e78e4795 (60 entries)
+2026-12-13T05:06:46Z call 627 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4373 body_bytes=959365
+2026-12-13T05:06:46Z tree lnwire -> 16d3907b6e73f2e78608ef7da7a26bf43cfa6c75 (129 entries)
+2026-12-13T05:06:47Z call 628 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4372 body_bytes=218349
+2026-12-13T05:06:48Z call 629 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4371 body_bytes=140609
+2026-12-13T05:06:50Z call 630 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4370 body_bytes=272161
+2026-12-13T05:06:51Z call 631 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4369 body_bytes=295115
+2026-12-13T05:06:51Z tree logs -> 49040176091e1322da1a40206216f9f77e0b1607 (41 entries)
+2026-12-13T05:06:52Z call 632 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4368 body_bytes=83098
+2026-12-13T05:06:52Z tree macaroons -> 5ad19fae78d5b6f13d0c7b806a4abb049fe264bf (15 entries)
+2026-12-13T05:06:53Z call 633 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4367 body_bytes=10936
+2026-12-13T05:06:53Z tree make -> 3dfaca438ff607baa074016d70693cb0c73a6e64 (4 entries)
+2026-12-13T05:06:54Z call 634 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4366 body_bytes=15250
+2026-12-13T05:06:54Z tree mobile -> 9b96eeacd524ec6c1aeefc419192e0e06b1b00e5 (5 entries)
+2026-12-13T05:06:55Z call 635 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4365 body_bytes=3600
+2026-12-13T05:06:55Z tree monitoring -> 620fd8ccc814f73b33415a969016bf3a75d7dd17 (3 entries)
+2026-12-13T05:06:56Z call 636 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4364 body_bytes=14708
+2026-12-13T05:06:56Z tree msgmux -> 750341f60dbd5cf01653433f5198981670cb3931 (3 entries)
+2026-12-13T05:06:57Z call 637 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4363 body_bytes=6468
+2026-12-13T05:06:57Z tree multimutex -> 43d384c1badd361777f9bb6b34125e8ae78302ea (2 entries)
+2026-12-13T05:06:57Z call 638 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4362 body_bytes=7474
+2026-12-13T05:06:57Z tree nat -> 0d99dd3d37a51b773799ceea74634882b02cbd4d (3 entries)
+2026-12-13T05:06:59Z call 639 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4361 body_bytes=137162
+2026-12-13T05:06:59Z tree netann -> f692c6132cb90515452ff25f39cc304e6f3663de (16 entries)
+2026-12-13T05:07:00Z call 640 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4360 body_bytes=37918
+2026-12-13T05:07:00Z tree offers -> af215216bfb33a8a5f7baefd38ea3e6118c0ec06 (8 entries)
+2026-12-13T05:07:01Z call 641 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4359 body_bytes=146959
+2026-12-13T05:07:01Z tree onionmessage -> 8295117550aca1bd7e7914dc2430a77ac5851238 (19 entries)
+2026-12-13T05:07:02Z call 642 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4358 body_bytes=111
+2026-12-13T05:07:02Z tree payments -> b2a738a64fe4705af659ff3098d9bace75268eb6 (1 entries)
+2026-12-13T05:07:03Z call 643 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4357 body_bytes=301125
+2026-12-13T05:07:05Z call 644 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4356 body_bytes=220593
+2026-12-13T05:07:06Z call 645 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4355 body_bytes=129656
+2026-12-13T05:07:06Z tree peer -> 53c5ec677b078fa3b25face5b7fc043b1ac6b041 (24 entries)
+2026-12-13T05:07:07Z call 646 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4354 body_bytes=3591
+2026-12-13T05:07:07Z tree peernotifier -> a1c4d618fb43d1aebe92703242270fd09f06fac7 (2 entries)
+2026-12-13T05:07:08Z call 647 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4353 body_bytes=32794
+2026-12-13T05:07:08Z tree pool -> 647466e07e0af98431e67beac1d61f319463869e (8 entries)
+2026-12-13T05:07:09Z call 648 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4352 body_bytes=57142
+2026-12-13T05:07:09Z tree protofsm -> 9e04cbca9d61ad4074d51c10b91c146ec5df8d74 (6 entries)
+2026-12-13T05:07:10Z call 649 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4351 body_bytes=60169
+2026-12-13T05:07:10Z tree queue -> 735e925e20ac002f46115120b7eb4fdb31ab785a (12 entries)
+2026-12-13T05:07:11Z call 650 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4350 body_bytes=43907
+2026-12-13T05:07:11Z tree record -> 3aca15fa16d1d6de370dbf96fab193c2817c87a6 (9 entries)
+2026-12-13T05:07:13Z call 651 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4349 body_bytes=228071
+2026-12-13T05:07:13Z tree reports -> 46ad22080b9074f62806808a62c928124a5f6bf7 (18 entries)
+2026-12-13T05:07:14Z call 652 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4348 body_bytes=73999
+2026-12-13T05:07:14Z tree reputation -> 597d7b1220317f73c1943a4e0b1ae13970125005 (17 entries)
+2026-12-13T05:07:15Z call 653 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4347 body_bytes=184321
+2026-12-13T05:07:16Z call 654 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4346 body_bytes=146013
+2026-12-13T05:07:18Z call 655 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4345 body_bytes=687689
+2026-12-13T05:07:18Z tree routing -> b3935e601b46fb5bdbd31a1d06a6ac0e2c6d4dc4 (50 entries)
+2026-12-13T05:07:19Z call 656 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4344 body_bytes=68797
+2026-12-13T05:07:19Z tree rpcperms -> 253dd6e7d1e5c6fc4e71c0b53f249b78d7c46667 (5 entries)
+2026-12-13T05:07:21Z call 657 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4343 body_bytes=133301
+2026-12-13T05:07:21Z tree scripts -> 17f57b20fad1c9bad97bac89dd10cda45add644f (33 entries)
+2026-12-13T05:07:22Z call 658 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4342 body_bytes=37833
+2026-12-13T05:07:22Z tree shachain -> ffa1b1554989a5e9962c28f15984d1c168e41908 (7 entries)
+2026-12-13T05:07:23Z call 659 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4341 body_bytes=17123
+2026-12-13T05:07:23Z tree signal -> ccfe6580bd307a7ad2cc04f04ea07e43e426bd1d (4 entries)
+2026-12-13T05:07:24Z call 660 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4340 body_bytes=184440
+2026-12-13T05:07:24Z tree sqldb -> 840f6ed81080f22ee91737e960defe7aa7b908df (27 entries)
+2026-12-13T05:07:25Z call 661 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4339 body_bytes=9638
+2026-12-13T05:07:25Z tree subscribe -> 40944ee056deb10872010f625394ef8636735f0d (3 entries)
+2026-12-13T05:07:26Z call 662 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4338 body_bytes=153765
+2026-12-13T05:07:28Z call 663 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4337 body_bytes=549267
+2026-12-13T05:07:28Z tree sweep -> cc0a6ee06e92e1b766d2f03de3dfb70d9dab2b10 (30 entries)
+2026-12-13T05:07:29Z call 664 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4336 body_bytes=9300
+2026-12-13T05:07:29Z tree ticker -> 69924a115de6bd4c4e030507fc1fdfdb8ea727fc (4 entries)
+2026-12-13T05:07:30Z call 665 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4335 body_bytes=217130
+2026-12-13T05:07:30Z tree tlv -> a79dd4f21da6f72908b82051dced8a71a049665a (20 entries)
+2026-12-13T05:07:31Z call 666 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4334 body_bytes=77546
+2026-12-13T05:07:31Z tree tools -> 79658ddc8ca7c2d06f03b00ed3c6c65ec65969ee (5 entries)
+2026-12-13T05:07:33Z call 667 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4333 body_bytes=101899
+2026-12-13T05:07:33Z tree tor -> da6542592e4a6cb40369c5200261e0e839b25880 (14 entries)
+2026-12-13T05:07:34Z call 668 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4332 body_bytes=86478
+2026-12-13T05:07:34Z tree walletunlocker -> 3b72fce34ac88bd5e4f292249efd4c3f9abc4b4e (3 entries)
+2026-12-13T05:07:35Z call 669 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4331 body_bytes=22096
+2026-12-13T05:07:35Z tree watchtower -> 2744627966e5ebb9677ca95479edfb6cbeb85c10 (15 entries)
+2026-12-13T05:07:37Z call 670 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4330 body_bytes=173978
+2026-12-13T05:07:37Z tree zpay32 -> 11cee4ced26b38380fd1116d30123a77ef9d096e (14 entries)
+2026-12-13T05:07:38Z call 671 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4329 body_bytes=145293
+2026-12-13T05:07:39Z call 672 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4328 body_bytes=380517
+2026-12-13T05:07:41Z call 673 POST /repos/novamailinc/ANT/git/blobs -> 201 remaining=4327 body_bytes=286565
+2026-12-13T05:07:44Z call 674 POST /repos/novamailinc/ANT/git/trees -> 201 remaining=4326 body_bytes=722486
+2026-12-13T05:07:44Z tree . -> c41d200978a69534c82c2c1140b067de5f02e746 (147 entries)
+2026-12-13T05:07:44Z root tree sha: c41d200978a69534c82c2c1140b067de5f02e746
+2026-12-13T05:07:45Z call 675 POST /repos/novamailinc/ANT/git/commits -> 201 remaining=4325 body_bytes=289
+2026-12-13T05:07:45Z commit created: de3ee688afb8d8e3c061be478bf5f7161e537b25
+2026-12-13T05:07:47Z call 676 PATCH /repos/novamailinc/ANT/git/refs/heads/main -> 200 remaining=4324 body_bytes=67
+2026-12-13T05:07:47Z main ref updated to de3ee688afb8d8e3c061be478bf5f7161e537b25
+2026-12-13T05:07:47Z DONE calls=676 files=6054 commit=de3ee688afb8d8e3c061be478bf5f7161e537b25

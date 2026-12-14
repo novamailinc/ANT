@@ -2273,7 +2273,7 @@ func TestInvoiceIsKeysend(t *testing.T) {
 		{
 			name: "payment request",
 			invoice: invpkg.Invoice{
-				PaymentRequest: []byte("lnbc1test"),
+				PaymentRequest: []byte("antbc1test"),
 			},
 		},
 		{

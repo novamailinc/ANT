@@ -213,8 +213,8 @@ for v in valid[:3]:
     print("  hrp: %s" % hrp)
     check("bech32 checksum valid for %s" % v["description"][:40],
           bech32_verify(hrp, data), True)
-    check("invoice hrp starts with ln for %s" % v["description"][:40],
-          hrp[:2], "ln")
+    check("invoice hrp starts with ant for %s" % v["description"][:40],
+          hrp[:3], "ant")
 
 # 4. Invoice URI prefix.
 print("== 4. invoice URI prefix ==")
@@ -222,12 +222,18 @@ with open("cmd/commands/arg_parse.go") as fh:
     arg_parse = fh.read()
 check("aether URI prefix literal present in arg_parse.go",
       'aetherPrefix = "aether:"' in arg_parse, True)
-print("NOTE: the bech32 invoice HRP stays ln plus the network HRP, "
-      "for example lnbc. The aether: string is the URI scheme prefix "
+pinned = ("antbc1pvjluezsp5zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3zyg3"
+          "zyg3zygspp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypq"
+          "dpl2pkx2ctnv5sxxmmwwd5kgetjypeh2ursdae8g6twvus8g6rfwvs8qun0dfj"
+          "kxaq9qrsgqw46f94z3j9pnftfs06anknc557vmr7gnpraexmwlzj2csckjch5x"
+          "3lpvgdwhgk24gsqgfe507wh2eln3z0s0a0pupql5x8lg95afgaspyap7sl")
+check("pinned BOAT 11 ant vector matches first vector",
+      vectors[0]["invoice"], pinned)
+print("NOTE: the bech32 invoice HRP is ant plus the network HRP, "
+      "for example antbc. The aether: string is the URI scheme prefix "
       "stripped by StripPrefix, not the bech32 HRP. The zpay32 vectors "
-      "are the original BOLT 11 vectors decoded by the test, not values "
-      "recomputed under a BOAT tag. That spec claim is corrected in the "
-      "BOAT specification.")
+      "were regenerated under the ant prefix and resigned with the "
+      "vector key. Old ln style invoices are refused by Decode.")
 
 print()
 if FAILURES:

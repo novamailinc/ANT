@@ -1,0 +1,536 @@
+=== STEP 92: bitcoind itest tranche 1 of 8 ===
+Started UTC: 2026-12-13 08:25:49
+Tags: integration bitcoind kvdb_sqlite kvdb_postgres
+Miner backend: bitcoind
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/92_bitcoind_tranche1.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:30566 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche01/50-of-392/bitcoind/send_direct_payment_simple_taproot
+    harness_node.go:395: Starting node (name=Alice) with PID=23982
+    harness_node.go:395: Starting node (name=Bob) with PID=24008
+    harness.go:416: finished test: send_direct_payment_simple_taproot, start height=438, end height=445, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/51-of-392/bitcoind/immediate_payment_after_channel_opened
+    harness_node.go:395: Starting node (name=Alice) with PID=24071
+    harness_node.go:395: Starting node (name=Bob) with PID=24096
+    harness_node.go:395: Starting node (name=Bob) with PID=24124
+    harness.go:416: finished test: immediate_payment_after_channel_opened, start height=445, end height=452, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/52-of-392/bitcoind/payment_failure_reason_canceled
+    harness_node.go:395: Starting node (name=Alice) with PID=24177
+    harness_node.go:395: Starting node (name=Bob) with PID=24202
+    harness_node.go:395: Starting node (name=Carol) with PID=24220
+    harness.go:416: finished test: payment_failure_reason_canceled, start height=452, end height=459, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/53-of-392/bitcoind/invoice_update_subscription
+    harness_node.go:395: Starting node (name=Alice) with PID=24325
+    harness_node.go:395: Starting node (name=Bob) with PID=24364
+    harness.go:416: finished test: invoice_update_subscription, start height=459, end height=466, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/54-of-392/bitcoind/channel_update_subscription
+    harness_node.go:395: Starting node (name=Alice) with PID=24430
+    harness_node.go:395: Starting node (name=Bob) with PID=24471
+    harness.go:416: finished test: channel_update_subscription, start height=466, end height=473, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/55-of-392/bitcoind/streaming_channel_backup_update
+    harness_node.go:395: Starting node (name=Alice) with PID=25437
+    harness_node.go:395: Starting node (name=carol) with PID=25465
+    harness_miner.go:254: Mined 0 blocks while waiting for force closed channel to be resolved
+    harness.go:416: finished test: streaming_channel_backup_update, start height=473, end height=492, mined blocks=19
+=== RUN   TestAetherNetworkDaemon/tranche01/56-of-392/bitcoind/export_channel_backup
+    harness_node.go:395: Starting node (name=carol) with PID=25608
+    harness_node.go:395: Starting node (name=Alice) with PID=25628
+    harness.go:416: finished test: export_channel_backup, start height=492, end height=507, mined blocks=15
+=== RUN   TestAetherNetworkDaemon/tranche01/57-of-392/bitcoind/channel_balance
+    harness_node.go:395: Starting node (name=Alice) with PID=25750
+    harness_node.go:395: Starting node (name=Bob) with PID=25792
+    harness.go:416: finished test: channel_balance, start height=507, end height=514, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/58-of-392/bitcoind/channel_unsettled_balance
+    harness_node.go:395: Starting node (name=Carol) with PID=25857
+    harness_node.go:395: Starting node (name=Alice) with PID=25882
+    harness.go:416: finished test: channel_unsettled_balance, start height=514, end height=521, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/59-of-392/bitcoind/chain_kit
+    harness_node.go:395: Starting node (name=Alice) with PID=25997
+    harness_node.go:395: Starting node (name=Alice) with PID=26012
+    harness_node.go:395: Starting node (name=Alice) with PID=26035
+    harness_node.go:395: Starting node (name=Charlie) with PID=26054
+    harness_node.go:395: Starting node (name=Bob) with PID=26069
+    harness.go:416: finished test: chain_kit, start height=521, end height=530, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche01/60-of-392/bitcoind/neutrino_kit
+    ant_neutrino_test.go:13: skipping test for non neutrino backends
+    harness.go:416: finished test: neutrino_kit, start height=530, end height=530, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche01/61-of-392/bitcoind/neutrino_headers_import
+    ant_neutrino_headers_import_test.go:23: skipping neutrino headers import test for non-neutrino backend
+    harness.go:416: finished test: neutrino_headers_import, start height=530, end height=530, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche01/62-of-392/bitcoind/etcd_failover
+    harness.go:416: finished test: etcd_failover, start height=530, end height=530, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche01/63-of-392/bitcoind/leader_health_check
+    harness.go:416: finished test: leader_health_check, start height=530, end height=530, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche01/64-of-392/bitcoind/hold_invoice_force_close
+    harness_node.go:395: Starting node (name=Alice) with PID=26162
+    harness_node.go:395: Starting node (name=Bob) with PID=26191
+    harness.go:416: finished test: hold_invoice_force_close, start height=530, end height=564, mined blocks=34
+=== RUN   TestAetherNetworkDaemon/tranche01/65-of-392/bitcoind/hold_invoice_sender_persistence
+    harness_node.go:395: Starting node (name=Carol) with PID=26320
+    harness_node.go:395: Starting node (name=Alice) with PID=26343
+    harness_node.go:395: Starting node (name=Bob) with PID=26372
+    harness_node.go:395: Starting node (name=Alice) with PID=26475
+    harness.go:416: finished test: hold_invoice_sender_persistence, start height=564, end height=572, mined blocks=8
+=== RUN   TestAetherNetworkDaemon/tranche01/66-of-392/bitcoind/maximum_channel_size
+    harness_node.go:395: Starting node (name=wumbo) with PID=26542
+    harness_node.go:395: Starting node (name=wumbo2) with PID=26569
+    harness_node.go:395: Starting node (name=wumbo3) with PID=26592
+    harness.go:416: finished test: maximum_channel_size, start height=572, end height=579, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/67-of-392/bitcoind/reject_absurd_commit_feerate
+    harness_node.go:395: Starting node (name=Alice) with PID=26670
+    harness_node.go:395: Starting node (name=Bob) with PID=26696
+    ant_reject_absurd_feerate_test.go:109: feerate case: initiator proposes 100000 sat/kw, fundee bound 25000 sat/kw
+    ant_reject_absurd_feerate_test.go:109: feerate case: initiator proposes 2500 sat/kw, fundee bound 25000 sat/kw
+    ant_reject_absurd_feerate_test.go:190: reserve case: capacity=100000, fee=79342, initiator balance=19998, reserve=19999
+    ant_reject_absurd_feerate_test.go:211: reserve case: initiator proposes 70589 sat/kw, fundee bound 200000 sat/kw
+    harness.go:416: finished test: reject_absurd_commit_feerate, start height=579, end height=582, mined blocks=3
+=== RUN   TestAetherNetworkDaemon/tranche01/68-of-392/bitcoind/wumbo_channels
+    harness_node.go:395: Starting node (name=wumbo) with PID=26766
+    harness_node.go:395: Starting node (name=mini) with PID=26784
+    harness_node.go:395: Starting node (name=wumbo2) with PID=26812
+    harness.go:416: finished test: wumbo_channels, start height=582, end height=589, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/69-of-392/bitcoind/max_htlc_path_payment
+    harness_node.go:395: Starting node (name=Alice) with PID=26869
+    harness_node.go:395: Starting node (name=Bob) with PID=26887
+    harness.go:416: finished test: max_htlc_path_payment, start height=589, end height=596, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/70-of-392/bitcoind/max_htlc_pathfind
+    harness_node.go:395: Starting node (name=Alice) with PID=26965
+    harness_node.go:395: Starting node (name=Bob) with PID=26980
+    harness.go:416: finished test: max_htlc_pathfind, start height=596, end height=603, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/71-of-392/bitcoind/multi-hop_htlc_error_propagation
+    harness_node.go:395: Starting node (name=Alice) with PID=27096
+    harness_node.go:395: Starting node (name=Bob) with PID=27124
+    harness_node.go:395: Starting node (name=Carol) with PID=27163
+    harness.go:416: finished test: multi-hop_htlc_error_propagation, start height=603, end height=617, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche01/72-of-392/bitcoind/multi-hop_payments
+    harness_node.go:395: Starting node (name=Alice) with PID=27294
+    harness_node.go:395: Starting node (name=Bob) with PID=27319
+    harness_node.go:395: Starting node (name=Dave) with PID=27343
+    harness_node.go:395: Starting node (name=Carol) with PID=27361
+    harness.go:416: finished test: multi-hop_payments, start height=617, end height=638, mined blocks=21
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee
+    harness_node.go:395: Starting node (name=Alice) with PID=27593
+    harness_node.go:395: Starting node (name=Bob) with PID=27620
+    harness_node.go:395: Starting node (name=carol) with PID=27661
+    harness_node.go:395: Starting node (name=dave) with PID=27679
+    harness_node.go:395: Starting node (name=eve) with PID=27694
+    harness_node.go:395: Starting node (name=Paula) with PID=27901
+    harness_node.go:395: Starting node (name=Frank) with PID=27932
+    harness_node.go:395: Starting node (name=ImWithoutChannels) with PID=28030
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate,_0_fee
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_empty_route_hint
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_public_target_with_public_hop_hints
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_single_route_hint
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_multiple_route_hints,_diff_lsp_fees
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/single_hop_hint,_destination_without_channels
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_non_lsp
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/no_route_via_graph
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/no_route_via_probe
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_multiple_different_public_LSPs
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate_with_outgoing_channel
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate_with_invalid_outgoing_channel
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate_with_outgoing_channel
+=== RUN   TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate_with_invalid_outgoing_channel
+=== NAME  TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee
+    harness.go:416: finished test: estimate_route_fee, start height=638, end height=651, mined blocks=13
+=== RUN   TestAetherNetworkDaemon/tranche01/74-of-392/bitcoind/anchors_reserved_value
+    harness_node.go:395: Starting node (name=Alice) with PID=28174
+    harness_node.go:395: Starting node (name=Bob) with PID=28192
+    harness_node.go:395: Starting node (name=Bob) with PID=28293
+    harness.go:416: finished test: anchors_reserved_value, start height=651, end height=676, mined blocks=25
+=== RUN   TestAetherNetworkDaemon/tranche01/75-of-392/bitcoind/3rd_party_anchor_spend
+    harness_node.go:395: Starting node (name=Alice) with PID=28403
+    harness_node.go:395: Starting node (name=Bob) with PID=28427
+    ant_onchain_test.go:490: Found commit deadline 1696, anchor deadline 1691
+    ant_onchain_test.go:580: Third party tx=c93dbcc863e2a8999c515c6e1bdb3886609743cfcfd9a0655b7642583fb16c8c
+    harness.go:416: finished test: 3rd_party_anchor_spend, start height=676, end height=702, mined blocks=26
+=== RUN   TestAetherNetworkDaemon/tranche01/76-of-392/bitcoind/open_channel_reorg_test
+    harness_node.go:395: Starting node (name=Alice) with PID=28605
+    harness_node.go:395: Starting node (name=Bob) with PID=28631
+    harness.go:416: finished test: open_channel_reorg_test, start height=702, end height=719, mined blocks=17
+=== RUN   TestAetherNetworkDaemon/tranche01/77-of-392/bitcoind/open_channel_with_shutdown_address
+    harness_node.go:395: Starting node (name=Alice) with PID=28797
+    harness_node.go:395: Starting node (name=Bob) with PID=28831
+    harness_node.go:395: Starting node (name=Alice) with PID=28849
+    harness_node.go:395: Starting node (name=Bob) with PID=28863
+    harness.go:416: finished test: open_channel_with_shutdown_address, start height=719, end height=727, mined blocks=8
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v0_P2WPKH
+    harness_node.go:395: Starting node (name=Alice) with PID=28927
+    harness.go:416: finished test: sign_psbt, start height=727, end height=729, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v0_P2WSH
+    harness_node.go:395: Starting node (name=Alice) with PID=28970
+    harness.go:416: finished test: sign_psbt, start height=729, end height=731, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v1_key_spend_bip86
+    harness_node.go:395: Starting node (name=Alice) with PID=29014
+    harness.go:416: finished test: sign_psbt, start height=731, end height=733, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v1_key_spend_root_hash
+    harness_node.go:395: Starting node (name=Alice) with PID=29071
+    harness.go:416: finished test: sign_psbt, start height=733, end height=735, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v1_script_spend
+    harness_node.go:395: Starting node (name=Alice) with PID=29113
+    harness.go:416: finished test: sign_psbt, start height=735, end height=737, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/fund_and_sign_psbt
+    harness_node.go:395: Starting node (name=Alice) with PID=29154
+    ant_psbt_test.go:1031: testing with address type NESTED_PUBKEY_HASH and change address type CHANGE_ADDRESS_TYPE_UNSPECIFIED
+    ant_psbt_test.go:1031: testing with address type NESTED_PUBKEY_HASH and change address type CHANGE_ADDRESS_TYPE_P2TR
+    ant_psbt_test.go:1031: testing with address type WITNESS_PUBKEY_HASH and change address type CHANGE_ADDRESS_TYPE_UNSPECIFIED
+    ant_psbt_test.go:1031: testing with address type WITNESS_PUBKEY_HASH and change address type CHANGE_ADDRESS_TYPE_P2TR
+    ant_psbt_test.go:1031: testing with address type TAPROOT_PUBKEY and change address type CHANGE_ADDRESS_TYPE_UNSPECIFIED
+    ant_psbt_test.go:1031: testing with address type TAPROOT_PUBKEY and change address type CHANGE_ADDRESS_TYPE_P2TR
+    harness.go:416: finished test: sign_psbt, start height=737, end height=762, mined blocks=25
+=== NAME  TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt
+    harness.go:416: finished test: sign_psbt, start height=727, end height=762, mined blocks=35
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche01/79-of-392/bitcoind/fund_psbt
+    harness_node.go:395: Starting node (name=Alice) with PID=29406
+    harness_node.go:395: Starting node (name=Bob) with PID=29441
+    harness.go:416: finished test: fund_psbt, start height=762, end height=765, mined blocks=3
+=== RUN   TestAetherNetworkDaemon/tranche01/80-of-392/bitcoind/fund_psbt_custom_lock
+    harness_node.go:395: Starting node (name=Alice) with PID=29480
+    ant_psbt_test.go:1955: Using custom lock ID: 03f45a63d2fb5e89b4d51c8b2fd9d7ba704162e6dc7f32e1f543ee57facd9d04 with expiration: 30 seconds
+    ant_psbt_test.go:2012: Verifying leases via ListLeases...
+    ant_psbt_test.go:2048: Waiting 32s for lock to expire...
+    ant_psbt_test.go:2051: Verifying lease expiration...
+    harness.go:416: finished test: fund_psbt_custom_lock, start height=765, end height=766, mined blocks=1
+=== RUN   TestAetherNetworkDaemon/tranche01/81-of-392/bitcoind/fund_psbt_no_expiry_lease
+    harness_node.go:395: Starting node (name=Alice) with PID=29616
+    harness_node.go:395: Starting node (name=Alice) with PID=29646
+    harness.go:416: finished test: fund_psbt_no_expiry_lease, start height=766, end height=768, mined blocks=2
+=== RUN   TestAetherNetworkDaemon/tranche01/82-of-392/bitcoind/resolution_handoff
+    harness_node.go:395: Starting node (name=Alice) with PID=29674
+    harness_node.go:395: Starting node (name=Bob) with PID=29713
+    harness_node.go:395: Starting node (name=Carol) with PID=29916
+    harness_miner.go:254: Mined 0 blocks while waiting for force closed channel to be resolved
+    harness_node.go:395: Starting node (name=Bob) with PID=30036
+    harness_node.go:395: Starting node (name=Alice) with PID=30051
+    harness.go:416: finished test: resolution_handoff, start height=768, end height=787, mined blocks=19
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API
+    harness_node.go:395: Starting node (name=Bob) with PID=30076
+    harness_node.go:395: Starting node (name=Alice) with PID=30094
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/simple_GET
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/simple_POST_and_GET_with_query_param
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/GET_with_base64_encoded_byte_slice_in_path
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/GET_with_map_type_query_param
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/sub_RPC_servers_REST_support
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/CORS_headers
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_subscription
+    harness_node.go:395: Starting node (name=Alice) with PID=30135
+    harness.go:416: finished test: REST_API, start height=788, end height=789, mined blocks=1
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_subscription_with_macaroon_in_protocol
+    harness_node.go:395: Starting node (name=Alice) with PID=30157
+    harness.go:416: finished test: REST_API, start height=789, end height=790, mined blocks=1
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_bi-directional_subscription
+    harness_node.go:395: Starting node (name=Alice) with PID=30187
+    harness_node.go:395: Starting node (name=Bob) with PID=30202
+    ant_rest_api_test.go:506: Finish writing message {"accept":true,"pending_chan_id":"lX084sLEsT1rJ/71QKAg0NcIlxwB7ezmsXKjMAuemEo=","error":"","upfront_shutdown":"","csv_delay":0,"reserve_sat":"0","in_flight_max_msat":"0","max_htlc_count":0,"min_htlc_in":"0","min_accept_depth":0,"zero_conf":false}
+    ant_rest_api_test.go:506: Finish writing message {"accept":true,"pending_chan_id":"vuQrLQPTQpb1QjuNFMEU9zJS3p8N2erLOcVNRpovUMo=","error":"","upfront_shutdown":"","csv_delay":0,"reserve_sat":"0","in_flight_max_msat":"0","max_htlc_count":0,"min_htlc_in":"0","min_accept_depth":0,"zero_conf":false}
+    ant_rest_api_test.go:506: Finish writing message {"accept":true,"pending_chan_id":"qlYOu72TlJKKNW7UXx+jR6fM39EZjwG3cNBZmlztcB4=","error":"","upfront_shutdown":"","csv_delay":0,"reserve_sat":"0","in_flight_max_msat":"0","max_htlc_count":0,"min_htlc_in":"0","min_accept_depth":0,"zero_conf":false}
+    harness.go:416: finished test: REST_API, start height=790, end height=809, mined blocks=19
+=== RUN   TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_ping_and_pong_timeout
+    harness_node.go:395: Starting node (name=Alice) with PID=30342
+    harness.go:416: finished test: REST_API, start height=809, end height=809, mined blocks=0
+=== NAME  TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API
+    harness.go:416: finished test: REST_API, start height=787, end height=809, mined blocks=22
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution
+=== RUN   TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution/SIMPLE_TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=30376
+    harness_node.go:395: Starting node (name=Bob) with PID=30396
+    harness_node.go:395: Starting node (name=Bob) with PID=30460
+    harness_node.go:395: Starting node (name=Bob) with PID=30486
+    harness_node.go:395: Starting node (name=Carol) with PID=30516
+    harness_node.go:395: Starting node (name=Carol) with PID=30541
+    harness.go:416: finished test: revoked_uncooperative_close_retribution, start height=809, end height=815, mined blocks=6
+=== RUN   TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution/TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=30580
+    harness_node.go:395: Starting node (name=Bob) with PID=30595
+    harness_node.go:395: Starting node (name=Bob) with PID=30664
+    harness_node.go:395: Starting node (name=Bob) with PID=30694
+    harness_node.go:395: Starting node (name=Carol) with PID=30721
+    harness_node.go:395: Starting node (name=Carol) with PID=30752
+    harness.go:416: finished test: revoked_uncooperative_close_retribution, start height=815, end height=821, mined blocks=6
+=== NAME  TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution
+    harness.go:416: finished test: revoked_uncooperative_close_retribution, start height=809, end height=821, mined blocks=12
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output
+=== RUN   TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output/SIMPLE_TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=30775
+    harness_node.go:395: Starting node (name=Dave) with PID=30813
+    harness_node.go:395: Starting node (name=Carol) with PID=30854
+    harness_node.go:395: Starting node (name=Carol) with PID=30877
+    harness_node.go:395: Starting node (name=Dave) with PID=30913
+    harness_node.go:395: Starting node (name=Dave) with PID=30928
+    harness.go:416: finished test: revoked_uncooperative_close_retribution_zero_value_remote_output, start height=821, end height=825, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output/TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=30954
+    harness_node.go:395: Starting node (name=Dave) with PID=30974
+    harness_node.go:395: Starting node (name=Carol) with PID=31021
+    harness_node.go:395: Starting node (name=Carol) with PID=31045
+    harness_node.go:395: Starting node (name=Dave) with PID=31068
+    harness_node.go:395: Starting node (name=Dave) with PID=31086
+    harness.go:416: finished test: revoked_uncooperative_close_retribution_zero_value_remote_output, start height=825, end height=829, mined blocks=4
+=== NAME  TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output
+    harness.go:416: finished test: revoked_uncooperative_close_retribution_zero_value_remote_output, start height=821, end height=829, mined blocks=8
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl
+=== RUN   TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl/SIMPLE_TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=31114
+    harness_node.go:395: Starting node (name=Dave) with PID=31135
+    harness_node.go:395: Starting node (name=Carol) with PID=31196
+    harness_node.go:395: Starting node (name=Carol) with PID=31219
+    harness_node.go:395: Starting node (name=Dave) with PID=31250
+    harness_node.go:395: Starting node (name=Dave) with PID=31280
+    harness.go:416: finished test: revoked_uncooperative_close_retribution_remote_hodl, start height=829, end height=833, mined blocks=4
+=== RUN   TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl/TAPROOT
+    harness_node.go:395: Starting node (name=Carol) with PID=31310
+    harness_node.go:395: Starting node (name=Dave) with PID=31330
+    harness_node.go:395: Starting node (name=Carol) with PID=31407
+    harness_node.go:395: Starting node (name=Carol) with PID=31433
+    harness_node.go:395: Starting node (name=Dave) with PID=31461
+    harness_node.go:395: Starting node (name=Dave) with PID=31485
+    harness.go:416: finished test: revoked_uncooperative_close_retribution_remote_hodl, start height=833, end height=837, mined blocks=4
+=== NAME  TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl
+    harness.go:416: finished test: revoked_uncooperative_close_retribution_remote_hodl, start height=829, end height=837, mined blocks=8
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route
+=== RUN   TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route/with_cache
+    harness_node.go:395: Starting node (name=Alice) with PID=31510
+    harness_node.go:395: Starting node (name=Bob) with PID=31538
+    harness_node.go:395: Starting node (name=Carol) with PID=31616
+    harness.go:416: finished test: multi-hop_send_to_route, start height=837, end height=851, mined blocks=14
+=== RUN   TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route/without_cache
+    harness_node.go:395: Starting node (name=Alice) with PID=31715
+    harness_node.go:395: Starting node (name=Bob) with PID=31746
+    harness_node.go:395: Starting node (name=Carol) with PID=31803
+    harness.go:416: finished test: multi-hop_send_to_route, start height=851, end height=865, mined blocks=14
+=== NAME  TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route
+    harness.go:416: finished test: multi-hop_send_to_route, start height=837, end height=865, mined blocks=28
+    harness.go:384: test already cleaned, skipped cleanup
+=== RUN   TestAetherNetworkDaemon/tranche01/88-of-392/bitcoind/send_to_route_error_propagation
+    harness_node.go:395: Starting node (name=Alice) with PID=31921
+    harness_node.go:395: Starting node (name=Bob) with PID=31949
+    harness_node.go:395: Starting node (name=Carol) with PID=32006
+    harness_node.go:395: Starting node (name=Charlie) with PID=32042
+    harness.go:416: finished test: send_to_route_error_propagation, start height=865, end height=880, mined blocks=15
+=== RUN   TestAetherNetworkDaemon/tranche01/89-of-392/bitcoind/private_channels
+    harness_node.go:395: Starting node (name=Alice) with PID=32104
+    harness_node.go:395: Starting node (name=Bob) with PID=32148
+    harness_node.go:395: Starting node (name=Dave) with PID=32206
+    harness_node.go:395: Starting node (name=Carol) with PID=32258
+    harness.go:416: finished test: private_channels, start height=880, end height=902, mined blocks=22
+=== RUN   TestAetherNetworkDaemon/tranche01/90-of-392/bitcoind/invoice_routing_hints
+    harness_node.go:395: Starting node (name=Alice) with PID=32373
+    harness_node.go:395: Starting node (name=Bob) with PID=32406
+    harness_node.go:395: Starting node (name=Carol) with PID=32454
+    harness_node.go:395: Starting node (name=Dave) with PID=32537
+    harness_node.go:395: Starting node (name=Eve) with PID=32588
+    harness.go:416: finished test: invoice_routing_hints, start height=902, end height=919, mined blocks=17
+=== RUN   TestAetherNetworkDaemon/tranche01/91-of-392/bitcoind/scid_alias_routing_hints
+    harness_node.go:395: Starting node (name=Bob) with PID=32635
+    harness_node.go:395: Starting node (name=Carol) with PID=32669
+    harness_node.go:395: Starting node (name=Dave) with PID=32687
+    harness.go:416: finished test: scid_alias_routing_hints, start height=919, end height=929, mined blocks=10
+=== RUN   TestAetherNetworkDaemon/tranche01/92-of-392/bitcoind/multi-hop_payments_over_private_channels
+    harness_node.go:395: Starting node (name=Alice) with PID=32792
+    harness_node.go:395: Starting node (name=Bob) with PID=32824
+    harness_node.go:395: Starting node (name=Carol) with PID=32894
+    harness_node.go:395: Starting node (name=Dave) with PID=32966
+    harness.go:416: finished test: multi-hop_payments_over_private_channels, start height=929, end height=940, mined blocks=11
+=== RUN   TestAetherNetworkDaemon/tranche01/93-of-392/bitcoind/query_routes
+    harness_node.go:395: Starting node (name=Alice) with PID=33041
+    harness_node.go:395: Starting node (name=Bob) with PID=33080
+    harness_node.go:395: Starting node (name=Carol) with PID=33139
+    harness_node.go:395: Starting node (name=Dave) with PID=33168
+    harness.go:416: finished test: query_routes, start height=940, end height=949, mined blocks=9
+=== RUN   TestAetherNetworkDaemon/tranche01/94-of-392/bitcoind/route_fee_cutoff
+    harness_node.go:395: Starting node (name=Alice) with PID=33244
+    harness_node.go:395: Starting node (name=Bob) with PID=33277
+    harness_node.go:395: Starting node (name=Carol) with PID=33354
+    harness_node.go:395: Starting node (name=Dave) with PID=33409
+    harness.go:416: finished test: route_fee_cutoff, start height=949, end height=976, mined blocks=27
+=== RUN   TestAetherNetworkDaemon/tranche01/95-of-392/bitcoind/route_fee_limit_after_queryroutes
+    harness_node.go:395: Starting node (name=Alice) with PID=33568
+    harness_node.go:395: Starting node (name=Bob) with PID=33587
+    harness_node.go:395: Starting node (name=Carol) with PID=33612
+    harness.go:416: finished test: route_fee_limit_after_queryroutes, start height=976, end height=983, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor
+    harness_node.go:395: Starting node (name=alice) with PID=33760
+    harness_node.go:395: Starting node (name=bob) with PID=33783
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions/0
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions/1
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions/2
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/read-only_intercept
+=== NAME  TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor
+    harness_node.go:395: Starting node (name=alice) with PID=33854
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/multiple_read-only_middlewares
+=== NAME  TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor
+    harness_node.go:395: Starting node (name=alice) with PID=33876
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/encumbered_macaroon_intercept
+=== NAME  TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor
+    harness_node.go:395: Starting node (name=alice) with PID=33890
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/read-only_not_allowed_to_manipulate
+=== NAME  TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor
+    harness_node.go:395: Starting node (name=alice) with PID=33927
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/encumbered_macaroon_manipulate
+=== RUN   TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/mandatory_middleware
+=== NAME  TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor
+    harness_node.go:395: Starting node (name=alice) with PID=33945
+    harness.go:837: Manually killing the node alice
+    harness.go:416: finished test: rpc_middleware_interceptor, start height=983, end height=990, mined blocks=7
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication
+    harness_node.go:395: Starting node (name=Alice) with PID=33963
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/no_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/invalid_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/read_only_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/expired_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/invalid_IP_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/correct_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/invalid_IP_range_macaroon
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/correct_macaroon#01
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/custom_URI_permissions
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/unknown_permissions
+=== RUN   TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/default_permissions_from_full_method
+=== NAME  TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication
+    harness.go:416: finished test: macaroon_authentication, start height=990, end height=990, mined blocks=0
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon
+    harness_node.go:395: Starting node (name=Alice) with PID=33988
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/no_permission_list
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/invalid_permission_list
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/invalid_permission_entity
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/default_root_key_ID
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/custom_root_key_ID
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/custom_macaroon_permissions
+=== RUN   TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/allow_external_macaroon_permissions
+=== NAME  TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon
+    harness.go:416: finished test: bake_macaroon, start height=990, end height=990, mined blocks=0
+=========> tranche 1 finished, tested 49 cases, mined blocks: 552
+--- PASS: TestAetherNetworkDaemon (2483.96s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/50-of-392/bitcoind/send_direct_payment_simple_taproot (19.68s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/51-of-392/bitcoind/immediate_payment_after_channel_opened (21.21s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/52-of-392/bitcoind/payment_failure_reason_canceled (33.38s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/53-of-392/bitcoind/invoice_update_subscription (23.81s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/54-of-392/bitcoind/channel_update_subscription (201.12s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/55-of-392/bitcoind/streaming_channel_backup_update (47.99s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/56-of-392/bitcoind/export_channel_backup (38.90s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/57-of-392/bitcoind/channel_balance (24.21s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/58-of-392/bitcoind/channel_unsettled_balance (27.31s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/59-of-392/bitcoind/chain_kit (39.52s)
+    --- SKIP: TestAetherNetworkDaemon/tranche01/60-of-392/bitcoind/neutrino_kit (0.07s)
+    --- SKIP: TestAetherNetworkDaemon/tranche01/61-of-392/bitcoind/neutrino_headers_import (0.02s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/62-of-392/bitcoind/etcd_failover (0.07s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/63-of-392/bitcoind/leader_health_check (0.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/64-of-392/bitcoind/hold_invoice_force_close (43.73s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/65-of-392/bitcoind/hold_invoice_sender_persistence (54.97s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/66-of-392/bitcoind/maximum_channel_size (27.80s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/67-of-392/bitcoind/reject_absurd_commit_feerate (27.10s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/68-of-392/bitcoind/wumbo_channels (23.19s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/69-of-392/bitcoind/max_htlc_path_payment (24.14s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/70-of-392/bitcoind/max_htlc_pathfind (35.18s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/71-of-392/bitcoind/multi-hop_htlc_error_propagation (51.28s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/72-of-392/bitcoind/multi-hop_payments (72.93s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee (132.34s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate,_0_fee (0.08s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate (0.00s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_empty_route_hint (3.16s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_public_target_with_public_hop_hints (2.21s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_single_route_hint (3.23s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_multiple_route_hints,_diff_lsp_fees (2.78s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/single_hop_hint,_destination_without_channels (2.49s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_non_lsp (4.65s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/no_route_via_graph (0.05s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/no_route_via_probe (0.13s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate,_multiple_different_public_LSPs (6.10s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate_with_outgoing_channel (2.36s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/probe_based_estimate_with_invalid_outgoing_channel (0.14s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate_with_outgoing_channel (0.00s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/73-of-392/bitcoind/estimate_route_fee/graph_based_estimate_with_invalid_outgoing_channel (0.00s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/74-of-392/bitcoind/anchors_reserved_value (57.53s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/75-of-392/bitcoind/3rd_party_anchor_spend (46.40s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/76-of-392/bitcoind/open_channel_reorg_test (48.58s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/77-of-392/bitcoind/open_channel_with_shutdown_address (27.01s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt (131.31s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v0_P2WPKH (10.71s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v0_P2WSH (9.74s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v1_key_spend_bip86 (12.38s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v1_key_spend_root_hash (9.77s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/sign_psbt_segwit_v1_script_spend (9.85s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/78-of-392/bitcoind/sign_psbt/fund_and_sign_psbt (78.85s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/79-of-392/bitcoind/fund_psbt (17.70s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/80-of-392/bitcoind/fund_psbt_custom_lock (38.80s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/81-of-392/bitcoind/fund_psbt_no_expiry_lease (11.99s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/82-of-392/bitcoind/resolution_handoff (65.71s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API (68.00s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/simple_GET (0.43s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/simple_POST_and_GET_with_query_param (0.46s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/GET_with_base64_encoded_byte_slice_in_path (0.21s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/GET_with_map_type_query_param (0.21s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/sub_RPC_servers_REST_support (0.65s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/CORS_headers (0.45s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_subscription (4.70s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_subscription_with_macaroon_in_protocol (4.47s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_bi-directional_subscription (38.56s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/83-of-392/bitcoind/REST_API/websocket_ping_and_pong_timeout (6.56s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution (78.02s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution/SIMPLE_TAPROOT (39.41s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/84-of-392/bitcoind/revoked_uncooperative_close_retribution/TAPROOT (38.61s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output (66.04s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output/SIMPLE_TAPROOT (33.11s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/85-of-392/bitcoind/revoked_uncooperative_close_retribution_zero_value_remote_output/TAPROOT (32.92s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl (81.54s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl/SIMPLE_TAPROOT (40.78s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/86-of-392/bitcoind/revoked_uncooperative_close_retribution_remote_hodl/TAPROOT (40.75s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route (104.64s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route/with_cache (56.78s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/87-of-392/bitcoind/multi-hop_send_to_route/without_cache (47.84s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/88-of-392/bitcoind/send_to_route_error_propagation (48.40s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/89-of-392/bitcoind/private_channels (72.88s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/90-of-392/bitcoind/invoice_routing_hints (67.90s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/91-of-392/bitcoind/scid_alias_routing_hints (40.99s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/92-of-392/bitcoind/multi-hop_payments_over_private_channels (57.91s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/93-of-392/bitcoind/query_routes (49.58s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/94-of-392/bitcoind/route_fee_cutoff (86.62s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/95-of-392/bitcoind/route_fee_limit_after_queryroutes (31.91s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor (34.89s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions (0.00s)
+            --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions/0 (0.00s)
+            --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions/1 (0.00s)
+            --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/registration_restrictions/2 (0.00s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/read-only_intercept (1.59s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/multiple_read-only_middlewares (0.21s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/encumbered_macaroon_intercept (1.52s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/read-only_not_allowed_to_manipulate (0.72s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/encumbered_macaroon_manipulate (0.59s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/96-of-392/bitcoind/rpc_middleware_interceptor/mandatory_middleware (2.12s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication (7.25s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/no_macaroon (0.20s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/invalid_macaroon (0.20s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/read_only_macaroon (0.46s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/expired_macaroon (0.41s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/invalid_IP_macaroon (0.41s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/correct_macaroon (0.49s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/invalid_IP_range_macaroon (0.41s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/correct_macaroon#01 (0.43s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/custom_URI_permissions (0.26s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/unknown_permissions (0.03s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/97-of-392/bitcoind/macaroon_authentication/default_permissions_from_full_method (0.20s)
+    --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon (6.81s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/no_permission_list (0.45s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/invalid_permission_list (0.41s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/invalid_permission_entity (0.41s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/default_root_key_ID (0.43s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/custom_root_key_ID (0.46s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/custom_macaroon_permissions (0.63s)
+        --- PASS: TestAetherNetworkDaemon/tranche01/98-of-392/bitcoind/bake_macaroon/allow_external_macaroon_permissions (0.42s)
+PASS
+ok  	github.com/novamailinc/ant/itest	2484.254s
+
+Finished UTC: 2026-12-13 09:08:09
+Exit code: 0
+Duration seconds: 2540

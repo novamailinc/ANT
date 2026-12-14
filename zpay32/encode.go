@@ -53,15 +53,15 @@ func (invoice *Invoice) Encode(signer MessageSigner) (string, error) {
 		return "", err
 	}
 
-	// The human-readable part (hrp) is "ln" + net hrp + optional amount,
+	// The human readable part (hrp) is "ant" + net hrp + optional amount.
 	// except for signet where we add an additional "s" to differentiate it
 	// from the older testnet3 (Core devs decided to use the same hrp for
 	// signet as for testnet3 which is not optimal for LN). See
 	// https://github.com/lightningnetwork/lightning-rfc/pull/844 for more
 	// information.
-	hrp := "ln" + invoice.Net.Bech32HRPSegwit
+	hrp := "ant" + invoice.Net.Bech32HRPSegwit
 	if invoice.Net.Name == chaincfg.SigNetParams.Name {
-		hrp = "lntbs"
+		hrp = "anttbs"
 	}
 	if invoice.MilliSat != nil {
 		// Encode the amount using the fewest possible characters.

@@ -157,8 +157,7 @@ func TestCreateRPCInvoiceBoat12Detail(t *testing.T) {
 func TestCreateRPCInvoiceBoat12(t *testing.T) {
 	t.Parallel()
 
-	const payReq = "lni1qqgsqvgnwgcg35z6ee2h3yczraddm72xrfua9uve2rlrm9" +
-		"deu7xyfzr"
+	const payReq = "lni1qqgsqvgnwgcg35z6ee2h3yczraddm72xrfua9uve2rlrm9deu7xyfzr"
 
 	// The conversion would fail if it decoded the string as BOAT 11.
 	_, err := zpay32.Decode(payReq, &chaincfg.MainNetParams)
@@ -195,11 +194,7 @@ func TestCreateRPCInvoiceBoat12(t *testing.T) {
 func TestCreateRPCInvoiceLegacyDescription(t *testing.T) {
 	t.Parallel()
 
-	const paymentRequest = "lnbc1pvjluezpp5" +
-		"quqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq" +
-		"qqqqqqqqqqqdqhd3jkwctr0y9xjmnkda5kxegdrgpr3ns2ve86upu3xj" +
-		"z36e2cgn4nplrddldup6sexfncx740hnqepaf5s8hl6vj7w5lzhc5y0g" +
-		"ehzmdv0tk487cekp6gxv52s4sg3cp8n0duu"
+	const paymentRequest = "antbc1pvjluezpp5quqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqdqhd3jkwctr0y9xjmnkda5kxegjxh04rmamf7xaxc3nzwgxm5laz00ehwsekzqaqm5wdvrcxz5rx08xk6cpdcsam0hn9dlrume82hj3szh9g5t8pdq8xw3xs5cyc05eugqgatm9k"
 	const memo = "legacy\ninvoice"
 
 	net := &chaincfg.MainNetParams

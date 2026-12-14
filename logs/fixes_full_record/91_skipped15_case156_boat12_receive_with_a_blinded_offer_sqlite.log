@@ -1,0 +1,26 @@
+=== TASK1A skipped case 156 boat12_receive_with_a_blinded_offer backend sqlite ===
+Started UTC: 2026-12-13 06:52:10
+Tags: integration
+Extra flags: -dbbackend=sqlite -nativesql
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case156_boat12_receive_with_a_blinded_offer_sqlite.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29687 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche155/156-of-392/btcd/boat12_receive_with_a_blinded_offer
+    harness_node.go:395: Starting node (name=Alice) with PID=23372
+    harness_node.go:395: Starting node (name=Bob) with PID=23416
+    harness_node.go:395: Starting node (name=Carol) with PID=23458
+    ant_boat12_test.go:580: Signed invreq: 547 bytes
+    harness.go:416: finished test: boat12_receive_with_a_blinded_offer, start height=438, end height=454, mined blocks=16
+=========> tranche 155 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (63.88s)
+    --- PASS: TestAetherNetworkDaemon/tranche155/156-of-392/btcd/boat12_receive_with_a_blinded_offer (55.41s)
+PASS
+ok  	github.com/novamailinc/ant/itest	64.018s
+
+Finished UTC: 2026-12-13 06:53:50
+Exit code: 0
+Duration seconds: 100

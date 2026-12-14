@@ -1,0 +1,27 @@
+=== TASK1A skipped case 154 boat12_receive_and_settle backend sqlite ===
+Started UTC: 2026-12-13 06:44:08
+Tags: integration
+Extra flags: -dbbackend=sqlite -nativesql
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case154_boat12_receive_and_settle_sqlite.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29619 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche153/154-of-392/btcd/boat12_receive_and_settle
+    harness_node.go:395: Starting node (name=Alice) with PID=19937
+    harness_node.go:395: Starting node (name=Bob) with PID=19968
+    ant_boat12_test.go:580: Signed invreq: 247 bytes
+    ant_boat12_test.go:641: Payer sent invoice request with a 1-hop reply path
+    harness_node.go:395: Starting node (name=Carol) with PID=20038
+    harness.go:416: finished test: boat12_receive_and_settle, start height=438, end height=454, mined blocks=16
+=========> tranche 153 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (62.52s)
+    --- PASS: TestAetherNetworkDaemon/tranche153/154-of-392/btcd/boat12_receive_and_settle (55.21s)
+PASS
+ok  	github.com/novamailinc/ant/itest	62.839s
+
+Finished UTC: 2026-12-13 06:45:50
+Exit code: 0
+Duration seconds: 102

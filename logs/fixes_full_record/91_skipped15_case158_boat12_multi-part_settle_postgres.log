@@ -1,0 +1,28 @@
+=== TASK1A skipped case 158 boat12_multi-part_settle backend postgres ===
+Started UTC: 2026-12-13 07:01:54
+Tags: integration
+Extra flags: -dbbackend=postgres -nativesql
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case158_boat12_multi-part_settle_postgres.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29772 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche157/158-of-392/btcd/boat12_multi-part_settle
+    harness_node.go:395: Starting node (name=Alice) with PID=26480
+    harness_node.go:395: Starting node (name=Bob) with PID=26577
+    harness_node.go:395: Starting node (name=Carol) with PID=26673
+    ant_boat12_test.go:580: Signed invreq: 253 bytes
+    ant_boat12_test.go:641: Payer sent invoice request with a 1-hop reply path
+    harness_node.go:395: Starting node (name=Alice) with PID=26913
+    harness.go:416: finished test: boat12_multi-part_settle, start height=438, end height=454, mined blocks=16
+=========> tranche 157 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (99.70s)
+    --- PASS: TestAetherNetworkDaemon/tranche157/158-of-392/btcd/boat12_multi-part_settle (93.09s)
+PASS
+ok  	github.com/novamailinc/ant/itest	99.891s
+
+Finished UTC: 2026-12-13 07:04:01
+Exit code: 0
+Duration seconds: 127

@@ -1,0 +1,23 @@
+=== TASK1A skipped case 223 postgres_network_separation backend sqlite ===
+Started UTC: 2026-12-13 07:43:20
+Tags: integration kvdb_sqlite kvdb_postgres
+Extra flags: -dbbackend=sqlite -nativesql
+Log file: /home/hatch/workspace/ant/logs/fixes_full_record/91_skipped15_case223_postgres_network_separation_sqlite.log
+
+=== RUN   TestAetherNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:118: Using miner backend=btcd
+    harness_setup.go:60: Connecting the miner at 127.0.0.1:29984 with the chain backend...
+=== RUN   TestAetherNetworkDaemon/tranche222/223-of-392/btcd/postgres_network_separation
+    ant_postgres_network_separation_test.go:33: node not running with postgres backend
+    harness.go:416: finished test: postgres_network_separation, start height=438, end height=438, mined blocks=0
+=========> tranche 222 finished, tested 1 cases, mined blocks: 0
+--- PASS: TestAetherNetworkDaemon (4.78s)
+    --- SKIP: TestAetherNetworkDaemon/tranche222/223-of-392/btcd/postgres_network_separation (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/itest	4.913s
+
+Finished UTC: 2026-12-13 07:43:46
+Exit code: 0
+Duration seconds: 26

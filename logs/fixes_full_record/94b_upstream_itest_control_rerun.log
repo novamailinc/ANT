@@ -1,0 +1,43 @@
+=== STEP 94b: upstream LND itest control rerun after reboot ===
+Head: 40c563faa7c08156e11b64cbdd635981b78c52ab
+Started UTC: 2026-12-13 22:39:49
+
+Running upstream case data_loss_protection with bitcoind miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind
+    harness_setup.go:135: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/lntest/harness_setup.go:135
+        	            				/home/hatch/workspace/aether/foundations/lnd/lntest/harness_setup.go:53
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_test.go:124
+        	Error:      	Received unexpected error:
+        	            	unable to generate initial blocks: Post "http://127.0.0.1:36158": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+        	Test:       	TestLightningNetworkDaemon
+--- FAIL: TestLightningNetworkDaemon (630.92s)
+FAIL
+FAIL	github.com/lightningnetwork/lnd/itest	631.066s
+FAIL
+Case data_loss_protection exit code: 1 duration seconds: 700
+
+Running upstream case async_bidirectional_payments with bitcoind miner
+=== RUN   TestLightningNetworkDaemon
+    harness_setup.go:39: Setting up HarnessTest...
+    harness_setup.go:52: Prepare the miner and mine blocks to activate segwit...
+    harness_setup.go:113: Using miner backend=bitcoind
+    harness_setup.go:135: 
+        	Error Trace:	/home/hatch/workspace/aether/foundations/lnd/lntest/harness_setup.go:135
+        	            				/home/hatch/workspace/aether/foundations/lnd/lntest/harness_setup.go:53
+        	            				/home/hatch/workspace/aether/foundations/lnd/itest/lnd_test.go:124
+        	Error:      	Received unexpected error:
+        	            	unable to generate initial blocks: Post "http://127.0.0.1:36161": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+        	Test:       	TestLightningNetworkDaemon
+--- FAIL: TestLightningNetworkDaemon (630.23s)
+FAIL
+FAIL	github.com/lightningnetwork/lnd/itest	630.459s
+FAIL
+Case async_bidirectional_payments exit code: 1 duration seconds: 719
+
+Finished UTC: 2026-12-13 23:03:28
+Duration seconds: 1420
+Tree status after:

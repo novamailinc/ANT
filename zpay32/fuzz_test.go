@@ -17,27 +17,27 @@ func getPrefixAndChainParams(net byte) (string, *chaincfg.Params) {
 	case net == 0x00:
 		return "", &chaincfg.RegressionNetParams
 	case net < 0x20:
-		return "lnbcrt", &chaincfg.RegressionNetParams
+		return "antbcrt", &chaincfg.RegressionNetParams
 
 	case net == 0x20:
 		return "", &chaincfg.TestNet3Params
 	case net < 0x40:
-		return "lntb", &chaincfg.TestNet3Params
+		return "anttb", &chaincfg.TestNet3Params
 
 	case net == 0x40:
 		return "", &chaincfg.SimNetParams
 	case net < 0x60:
-		return "lnsb", &chaincfg.SimNetParams
+		return "antsb", &chaincfg.SimNetParams
 
 	case net == 0x60:
 		return "", &chaincfg.SigNetParams
 	case net < 0x80:
-		return "lntbs", &chaincfg.SigNetParams
+		return "anttbs", &chaincfg.SigNetParams
 
 	case net == 0x80:
 		return "", &chaincfg.MainNetParams
 	default:
-		return "lnbc", &chaincfg.MainNetParams
+		return "antbc", &chaincfg.MainNetParams
 	}
 }
 
