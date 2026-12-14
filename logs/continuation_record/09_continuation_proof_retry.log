@@ -1,0 +1,69 @@
+START UTC 2026-12-14T07:30:03.690323+00:00
+COMMAND python3 /home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py
+[07:30:03] STARTED bitcoind_a pid 17499
+[07:30:03] STARTED bitcoind_b pid 17500
+[07:30:03] STARTED bitcoind_c pid 17501
+[07:30:03] STARTED bitcoind_d pid 17502
+[07:30:06] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_a chain regtest
+[07:30:06] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_b chain regtest
+[07:30:06] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_c chain regtest
+[07:30:06] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_d chain regtest
+[07:30:43] mined 101 blocks last 1c4a3e6e559df898e7e4d486729825a15a0ac212c97d8913b22c54d91dc7ddce
+[07:30:48] STARTED ant_a pid 17794
+[07:30:48] STARTED ant_b pid 17795
+[07:30:48] STARTED ant_c pid 17796
+[07:31:14] A synced height 101 identity 03a930490e311ff4a5b0d6cf9de5def497392a301dad21bc9a0d5c30c55be4a16b peers 0
+[07:31:14] B synced height 101 identity 02e1c67654052af4c3cb21f273c21a7b0e682c01a7da1e63e6753e9bb1e7181484 peers 0
+[07:31:15] C synced height 101 identity 023bb10112d3c2461d468a6d5d75559d344c5d4e6dacb5f0597d7fc47a4c3a2c6f peers 0
+[07:31:15] STARTED ant_d pid 18022
+[07:31:30] D synced height 101 identity 0379cf3949e819a9b77fc0052a9ff6f22ef40142c2a7ce0d79c5c1a29c13a6bc9f peers 0
+[07:31:38] fresh D with unreachable explicit DNS seed peers 0
+[07:31:39] STOPPED ant_d exit 0
+[07:31:39] STARTED ant_d pid 18229
+[07:31:47] D synced height 101 identity 0379cf3949e819a9b77fc0052a9ff6f22ef40142c2a7ce0d79c5c1a29c13a6bc9f peers 1
+[07:31:47] fresh D joined by static peer, peers ['03a930490e311ff4a5b0d6cf9de5def497392a301dad21bc9a0d5c30c55be4a16b']
+[07:31:48] funded A 3 BTC txid 970f2def675224a94dac3cd602267c802d4faefce2b9de4d3dc6077ddbb09bf5
+[07:31:48] funded B 2 BTC txid 43991ebe1bcb94fcd7c74875eb9a496da4a8f4beaafa232339e542a16708c2dc
+[07:31:49] funded D 1 BTC txid 546aa557425a33c31fede17ef51f66524eadda072b85061b12666a2a1172e81c
+[07:31:57] A wallet {'total_balance': '300000000', 'confirmed_balance': '300000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '300000000', 'unconfirmed_balance': '0'}}}
+[07:31:57] B wallet {'total_balance': '200000000', 'confirmed_balance': '200000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '200000000', 'unconfirmed_balance': '0'}}}
+[07:31:57] D wallet {'total_balance': '100000000', 'confirmed_balance': '100000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '100000000', 'unconfirmed_balance': '0'}}}
+[07:31:59] channel A to B 100000000 sats funding 2f9a3833eb29d25014ee6660ec37eab718e1f19d393f7ad9be61c88663a3d4e5
+[07:32:01] channel B to C 100000000 sats funding acbff3bb0d29a0a252c45bc86f8eb8f48c509f39cb2bf96be5ca5f3adf8222af
+[07:32:02] channel D to A 50000000 sats funding e7fb3c3be31702973cd648733235ec3b8cd444d69a1e87c003400fd34d68a4de
+[07:32:17] A active channels 2 at 07:32:17
+[07:32:18] B active channels 2 at 07:32:18
+[07:32:19] C active channels 1 at 07:32:19
+[07:32:19] D active channels 1 at 07:32:19
+[07:32:19] B fee policy updated {'failed_updates': []}
+[07:32:19] C fee policy updated {'failed_updates': []}
+[07:32:23] route attempt 1 ok True seconds 3.127 fee 3 error 
+[07:32:23] ROUTE DISCOVERY seconds 3.891 attempts 1 fee 3 hash a90e5216edce10fb6ddff1d67415b93dec62b2c3f06d41956e2313bee3674447
+[07:32:25] rebalance A to B ok True fee 0 hash 14c56b37329212d8473e073d0762298c821b52c9f5e4f30de9c8165240d56df8
+[07:32:26] rebalance B to C ok True fee 0 hash f2cf9eddfdf0c3dd7f18bc0e362f532c8637fc466f868c29bd21829a4f6397f1
+[07:32:32] balances before load {'a': {'e5d4a36386c861bed97a3f399df1e118b7ea37ec6066ee1450d229eb33389a2f': 97986527, 'dea4684dd30f4003c0871e9ad644d48c3bec35327348d63c970217e33b3cfbe6': 0}, 'a_total': 97986527, 'b': {'af2282df3a5fcae56bf92bcb399f508cf4b88e6fc85bc452a2a0290dbbf3bfad': 97986530, 'e5d4a36386c861bed97a3f399df1e118b7ea37ec6066ee1450d229eb33389a2f': 2010003}, 'b_total': 99996533, 'c': {'af2282df3a5fcae56bf92bcb399f508cf4b88e6fc85bc452a2a0290dbbf3bfad': 2010000}, 'c_total': 2010000, 'd': {'dea4684dd30f4003c0871e9ad644d48c3bec35327348d63c970217e33b3cfbe6': 49996530}, 'd_total': 49996530}
+[07:33:54] load progress 20 of 60 pairs
+[07:35:22] load progress 40 of 60 pairs
+[07:36:44] load progress 60 of 60 pairs
+[07:36:45] balances after load {'a': {'e5d4a36386c861bed97a3f399df1e118b7ea37ec6066ee1450d229eb33389a2f': 97975917, 'dea4684dd30f4003c0871e9ad644d48c3bec35327348d63c970217e33b3cfbe6': 0}, 'a_total': 97975917, 'b': {'af2282df3a5fcae56bf92bcb399f508cf4b88e6fc85bc452a2a0290dbbf3bfad': 97976277, 'e5d4a36386c861bed97a3f399df1e118b7ea37ec6066ee1450d229eb33389a2f': 2010183}, 'b_total': 99986460, 'c': {'af2282df3a5fcae56bf92bcb399f508cf4b88e6fc85bc452a2a0290dbbf3bfad': 2009820}, 'c_total': 2009820, 'd': {'dea4684dd30f4003c0871e9ad644d48c3bec35327348d63c970217e33b3cfbe6': 49996530}, 'd_total': 49996530}
+[07:36:45] load deltas {'a': -10610, 'b': -10073, 'c': -180, 'd': 0} fees_ac 180 fees_ca 180
+[07:36:45] STOPPED bitcoind_a exit 0
+[07:36:45] STOPPED bitcoind_b exit 0
+[07:36:46] STOPPED bitcoind_c exit 0
+[07:36:46] STOPPED bitcoind_d exit 0
+[07:36:46] STOPPED ant_a exit 0
+[07:36:46] STOPPED ant_b exit 0
+[07:36:47] STOPPED ant_c exit 0
+[07:36:47] STOPPED ant_d exit 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 522, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 437, in main
+    assert deltas["a"] == expected_a_delta, deltas
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'a': -10610, 'b': -10073, 'c': -180, 'd': 0}
+
+EXIT CODE 1
+DURATION SECONDS 403.5
+FINISH UTC 2026-12-14T07:36:47.226752+00:00

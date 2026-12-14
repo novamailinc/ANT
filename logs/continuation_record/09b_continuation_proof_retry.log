@@ -1,0 +1,56 @@
+START UTC 2026-12-14T07:37:00.505119+00:00
+COMMAND python3 /home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py
+[07:37:00] STARTED bitcoind_a pid 21803
+[07:37:00] STARTED bitcoind_b pid 21804
+[07:37:00] STARTED bitcoind_c pid 21805
+[07:37:00] STARTED bitcoind_d pid 21806
+[07:37:02] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_a chain regtest
+[07:37:02] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_b chain regtest
+[07:37:02] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_c chain regtest
+[07:37:02] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_d chain regtest
+[07:37:47] mined 101 blocks last 4b15d9146b8b667fa51c4b4af1c2aadf57a7372ef44f085be4e3a44f4863475c
+[07:37:52] STARTED ant_a pid 22118
+[07:37:52] STARTED ant_b pid 22119
+[07:37:52] STARTED ant_c pid 22120
+[07:38:19] A synced height 101 identity 028dbcb04141d2d77b2c1547f90fa769dede488cdbb0614812470d1857c60dca30 peers 0
+[07:38:19] B synced height 101 identity 03e6e593de2e422232b557714f1f8c1a6be5382c47e753274318a02eaae7d85ce7 peers 0
+[07:38:19] C synced height 101 identity 028bd94aa0a43c58663b6585bbfd073c97590749d357d66a5257a1379e1d2a155c peers 0
+[07:38:19] STARTED ant_d pid 22357
+[07:38:35] D synced height 101 identity 0365976e9057e5a46afdcfa59cf4cf2c4d667244a9facc5aada413f693c6e7241d peers 0
+[07:38:43] fresh D with unreachable explicit DNS seed peers 0
+[07:38:43] STOPPED ant_d exit 0
+[07:38:43] STARTED ant_d pid 22508
+[07:38:52] D synced height 101 identity 0365976e9057e5a46afdcfa59cf4cf2c4d667244a9facc5aada413f693c6e7241d peers 1
+[07:38:52] fresh D joined by static peer, peers ['028dbcb04141d2d77b2c1547f90fa769dede488cdbb0614812470d1857c60dca30']
+[07:38:53] funded A 3 BTC txid 63eb9585039d1a562d3ce7c4bf16145b3dbd7c476dd63a62eceafe009efd878b
+[07:38:53] funded B 2 BTC txid 61788cbac0a1d31e8a0c50474f9d07de0915781f02aa2508d68155f158239b72
+[07:38:54] funded D 1 BTC txid bf6410081286996eaf4b89048e8572c3e35a9b3ddc7e561195d4904ae9e0dcca
+[07:39:03] A wallet {'total_balance': '300000000', 'confirmed_balance': '300000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '300000000', 'unconfirmed_balance': '0'}}}
+[07:39:03] B wallet {'total_balance': '200000000', 'confirmed_balance': '200000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '200000000', 'unconfirmed_balance': '0'}}}
+[07:39:03] D wallet {'total_balance': '100000000', 'confirmed_balance': '100000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '100000000', 'unconfirmed_balance': '0'}}}
+[07:39:05] channel A to B 100000000 sats funding 300f9a1732240368d3d4c82d87675cb1c5ba2fcd30d2c0730c081d3eb8a24e0e
+[07:39:07] channel B to C 100000000 sats funding da409417d8520c6a41cb116a38ad9125a17e5cd2d894d4de0f921ab87c61a3d8
+[07:39:09] channel D to A 50000000 sats funding 76484639d767d72bcdf0afc9799d6e880af889a438565244285a461b74e1bc6b
+[07:39:24] A active channels 2 at 07:39:24
+[07:43:26] STOPPED bitcoind_a exit 0
+[07:43:26] STOPPED bitcoind_b exit 0
+[07:43:26] STOPPED bitcoind_c exit 0
+[07:43:26] STOPPED bitcoind_d exit 0
+[07:43:27] STOPPED ant_a exit 0
+[07:43:27] STOPPED ant_b exit 0
+[07:43:27] STOPPED ant_c exit 0
+[07:43:27] STOPPED ant_d exit 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 542, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 339, in main
+    chans = wait_for(
+            ^^^^^^^^^
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 100, in wait_for
+    raise RuntimeError("timeout waiting for %s: %s" % (desc, last))
+RuntimeError: timeout waiting for b active channels: None
+
+EXIT CODE 1
+DURATION SECONDS 387.3
+FINISH UTC 2026-12-14T07:43:27.801152+00:00

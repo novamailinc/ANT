@@ -1,0 +1,7 @@
+START UTC 2026-12-14T07:24:59.834370+00:00
+COMMAND bash -c source ~/workspace/ant_tools/go-env.sh; export TMPDIR=$HOME/workspace/ant_tmpbuild/tmp GOTMPDIR=$HOME/workspace/ant_tmpbuild/gotmp; cd ~/workspace/ant && go build -o ~/workspace/ant_build/ant ./cmd/ant && go build -o ~/workspace/ant_build/antcli ./cmd/antcli && chmod +x ~/workspace/ant_build/ant ~/workspace/ant_build/antcli && ~/workspace/ant_build/ant --version
+ant version 0.21.99-beta commit=
+
+EXIT CODE 0
+DURATION SECONDS 301.4
+FINISH UTC 2026-12-14T07:30:01.194016+00:00

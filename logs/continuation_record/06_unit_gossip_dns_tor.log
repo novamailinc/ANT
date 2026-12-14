@@ -1,0 +1,18 @@
+START UTC 2026-12-14T06:59:21.225016+00:00
+COMMAND bash -c source ~/workspace/ant_tools/go-env.sh; cd ~/workspace/ant && go test -count=1 ./aether/ ./discovery/ ./tor/ && go test -count=1 -run TestValidateConfigTrickleDelay .
+# ./tor
+main module (github.com/novamailinc/ant) does not contain package github.com/novamailinc/ant/tor
+FAIL	./tor [setup failed]
+# github.com/novamailinc/ant/discovery [github.com/novamailinc/ant/discovery.test]
+compile: writing output: write $WORK/b801/_pkg_.a: no space left on device
+# github.com/novamailinc/ant/discovery
+compile: writing output: write $WORK/b769/_pkg_.a: no space left on device
+# github.com/novamailinc/ant/htlcswitch
+compile: writing output: write $WORK/b758/_pkg_.a: no space left on device
+FAIL	github.com/novamailinc/ant/aether [build failed]
+FAIL	github.com/novamailinc/ant/discovery [build failed]
+FAIL
+
+EXIT CODE 1
+DURATION SECONDS 308.6
+FINISH UTC 2026-12-14T07:04:29.817972+00:00

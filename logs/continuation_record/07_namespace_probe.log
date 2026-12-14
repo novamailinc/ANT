@@ -1,0 +1,28 @@
+START UTC 2026-12-14T07:21:04.100413+00:00
+COMMAND bash /home/hatch/workspace/ant_continuation_state/namespace_probe.sh
+hostname htch-runtime
+boot 2026-12-14 06:36:34
+date 2026-12-14T07:21:04Z
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+host0@if3        UP             198.19.0.2/30 fd8b:4f84:7d32:99::2/64 fe80::70dc:7cff:fe34:2ffd/64 
+probe named namespace
+setns: Operation not permitted
+add exit 1
+setting the network namespace "antprobe1" failed: Operation not permitted
+exec exit 255
+del exit 0
+probe veth between user namespaces
+namespace holder pids 15410 15411
+RTNETLINK answers: Operation not permitted
+veth add exit 2
+Cannot find device "vetha"
+move a exit 1
+Cannot find device "vethb"
+move b exit 1
+nsenter: reassociate to namespace 'ns/net' failed: Operation not permitted
+nsenter exit 1
+conclusion one host only and interconnected network namespaces are not permitted in this environment
+
+EXIT CODE 0
+DURATION SECONDS 1.7
+FINISH UTC 2026-12-14T07:21:05.795610+00:00

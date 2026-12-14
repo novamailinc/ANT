@@ -1,0 +1,73 @@
+START UTC 2026-12-14T07:58:22.053425+00:00
+COMMAND python3 /home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py
+[07:58:22] STARTED bitcoind_a pid 35431
+[07:58:22] STARTED bitcoind_b pid 35432
+[07:58:22] STARTED bitcoind_c pid 35433
+[07:58:22] STARTED bitcoind_d pid 35434
+[07:58:24] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_a chain regtest
+[07:58:24] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_b chain regtest
+[07:58:24] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_c chain regtest
+[07:58:24] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_d chain regtest
+[07:59:00] mined 101 blocks last 6ccbac2818c3d777dc52b2ce695d234ac2275d951c599589040555f6a23df128
+[07:59:05] STARTED ant_a pid 35711
+[07:59:05] STARTED ant_b pid 35712
+[07:59:05] STARTED ant_c pid 35713
+[07:59:30] A synced height 101 identity 024dddaffc556ac7268a100dfd3d1d6dfe46a7b03d7add3d6dcc6c0921f3812c3b peers 0
+[07:59:31] B synced height 101 identity 02806a087848ac5ea91b648531612e3b36cd2aef7286e1887c246386743404e9f6 peers 0
+[07:59:31] C synced height 101 identity 02f89a8c8bc8de1653db4f49b4bee76e47ab7c5d8112702c4b05e6032c3e1fc561 peers 0
+[07:59:31] STARTED ant_d pid 35938
+[07:59:46] D synced height 101 identity 02ed7a259aa463c4ea7f0946fb57d59566414dab29b6632700f77a081dfbe6e61f peers 0
+[07:59:54] fresh D with unreachable explicit DNS seed peers 0
+[07:59:54] STOPPED ant_d exit 0
+[07:59:54] STARTED ant_d pid 36101
+[08:00:01] D synced height 101 identity 02ed7a259aa463c4ea7f0946fb57d59566414dab29b6632700f77a081dfbe6e61f peers 1
+[08:00:01] fresh D joined by static peer, peers ['024dddaffc556ac7268a100dfd3d1d6dfe46a7b03d7add3d6dcc6c0921f3812c3b']
+[08:00:02] funded A 3 BTC txid c7be450c13292c28b5113cac73e8f3401dbd461958fd9e8b72575e12313c6416
+[08:00:02] funded B 2 BTC txid 81590d4b9c9c16d5f3894bc3c37563f9c79801cc3facc3dcb576ae934628ef24
+[08:00:03] funded D 1 BTC txid f71f315de753aedeb418346111eb3b85389b3445b71a63e2cf376b952a9df2dc
+[08:00:10] A wallet {'total_balance': '300000000', 'confirmed_balance': '300000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '300000000', 'unconfirmed_balance': '0'}}}
+[08:00:10] B wallet {'total_balance': '200000000', 'confirmed_balance': '200000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '200000000', 'unconfirmed_balance': '0'}}}
+[08:00:11] D wallet {'total_balance': '100000000', 'confirmed_balance': '100000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '100000000', 'unconfirmed_balance': '0'}}}
+[08:00:12] channel A to B 100000000 sats funding d708a1e8ff4b30fe0a38e3f5edae971ea4fb43c98199b6c0946c4ab662407dad
+[08:00:14] channel B to C 100000000 sats funding a0311a283adf90c8099437bfa4f781919c519617928f67e0750dd95095c6260a
+[08:00:15] channel D to A 50000000 sats funding 9b5dbcc20481dd41a233c30a1209fbfe1a2f803261795d86c78ff4fdd8c38070
+[08:00:15] funding tx in miner mempool d708a1e8ff4b30fe0a38e3f5edae971ea4fb43c98199b6c0946c4ab662407dad
+[08:00:17] funding tx in miner mempool a0311a283adf90c8099437bfa4f781919c519617928f67e0750dd95095c6260a
+[08:00:21] funding tx in miner mempool 9b5dbcc20481dd41a233c30a1209fbfe1a2f803261795d86c78ff4fdd8c38070
+[08:00:26] A active channels 2 at 08:00:26
+[08:00:26] B active channels 2 at 08:00:26
+[08:00:27] C active channels 1 at 08:00:27
+[08:00:27] D active channels 1 at 08:00:27
+[08:00:27] B fee policy updated {'failed_updates': []}
+[08:00:27] C fee policy updated {'failed_updates': []}
+[08:00:31] route attempt 1 ok True seconds 3.078 fee 3 error 
+[08:00:31] ROUTE DISCOVERY seconds 3.700 attempts 1 fee 3 hash b7cf682763cd52b58af77f638315df99e9c2ab73694343ed206e6ddf58b04202
+[08:00:32] rebalance A to B ok True fee 0 hash 9d6b2bc45a99f253234ba665c008769bad1adb08a9dbdbf88a911a8bc5316ca3
+[08:00:33] rebalance B to C ok True fee 0 hash 46c576e46e76da50729ae99c4b7bdc15f181566e7ee73ead800ab0f37c358059
+[08:00:39] balances before load {'a': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 97986527, '7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 0}, 'a_total': 97986527, 'a_commit': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 2810, '7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 3140}, 'b': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 2010003, '0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 97986530}, 'b_total': 99996533, 'b_commit': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 2810, '0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 2810}, 'c': {'0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 2010000}, 'c_total': 2010000, 'c_commit': {'0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 2810}, 'd': {'7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 49996530}, 'd_total': 49996530, 'd_commit': {'7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 3140}}
+[08:01:58] load progress 20 of 60 pairs
+[08:03:10] load progress 40 of 60 pairs
+[08:04:31] load progress 60 of 60 pairs
+[08:04:37] balances after load {'a': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 97986347, '7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 0}, 'a_total': 97986347, 'a_commit': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 2810, '7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 3140}, 'b': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 2010183, '0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 97986710}, 'b_total': 99996893, 'b_commit': {'ad7d4062b64a6c94c0b69981c943fba41e97aeedf5e3380afe304bffe8a108d7': 2810, '0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 2810}, 'c': {'0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 2009820}, 'c_total': 2009820, 'c_commit': {'0a26c69550d90d75e0678f921796519c9181f7a4bf379409c890df3a281a31a1': 2810}, 'd': {'7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 49996530}, 'd_total': 49996530, 'd_commit': {'7080c3d8fdf48fc7865d796132802f1afefb09120ac333a241dd8104c2bc5d9a': 3140}}
+[08:04:37] load deltas {'a': -180, 'b': 360, 'c': -180, 'd': 0} commit fee deltas {'a': 0, 'b': 0, 'c': 0, 'd': 0} fees_ac 180 fees_ca 180
+[08:04:39] D to A payment {'ok': True, 'seconds': 1.1180474758148193, 'fee_sat': 0, 'payment_hash': '3a029a02f18cf56de248370727d3d217f6ce33997e3594b43077934186bcd30c', 'invoice': 'antbcrt100u1p43lgc4pp58gpf5qh33n6kmcjgxurj057jzlmvuvue0c6efdpsw7f5rp4u6vxqdqqcqzzsxqyz5vqsp5guje6rzk0a53vthw5dmnnnsteskuqha38wyz69lhylsp6n8eex5s9qxpqysgq73vf7pwyyl5pcdj2mzy9sz4tptxwtnnexzllq9px3y0g8j8mnzw37lmyfej5z9f3zww29rrrphmqg0emk5s6muu3u5zut4502t6cd5cpsm2dpv', 'raw': {'payment_hash': '3a029a02f18cf56de248370727d3d217f6ce33997e3594b43077934186bcd30c', 'value': '10000', 'creation_date': '1797235478', 'fee': '0', 'payment_preimage': 'a4d865d9c11f606031b637c90cdbe3347883eb26a3ff0e59134350b3f53f1a85', 'value_sat': '10000', 'value_msat': '10000000', 'payment_request': 'antbcrt100u1p43lgc4pp58gpf5qh33n6kmcjgxurj057jzlmvuvue0c6efdpsw7f5rp4u6vxqdqqcqzzsxqyz5vqsp5guje6rzk0a53vthw5dmnnnsteskuqha38wyz69lhylsp6n8eex5s9qxpqysgq73vf7pwyyl5pcdj2mzy9sz4tptxwtnnexzllq9px3y0g8j8mnzw37lmyfej5z9f3zww29rrrphmqg0emk5s6muu3u5zut4502t6cd5cpsm2dpv', 'status': 'SUCCEEDED', 'fee_sat': '0', 'fee_msat': '0', 'creation_time_ns': '1797235478118974463', 'htlcs': [{'attempt_id': '1', 'status': 'SUCCEEDED', 'route': {'total_time_lock': 196, 'total_fees': '0', 'total_amt': '10000', 'hops': [{'chan_id': '118747255865345', 'chan_capacity': '10000', 'amt_to_forward': '10000', 'fee': '0', 'expiry': 196, 'amt_to_forward_msat': '10000000', 'fee_msat': '0', 'pub_key': '024dddaffc556ac7268a100dfd3d1d6dfe46a7b03d7add3d6dcc6c0921f3812c3b', 'tlv_payload': True, 'mpp_record': {'payment_addr': '47259d0c567f69162eeea37739ce0bcc2dc05fb13b882d17f727e01d4cf9c9a9', 'total_amt_msat': '10000000'}, 'amp_record': None, 'custom_records': {}, 'metadata': '', 'blinding_point': '', 'encrypted_data': '', 'total_amt_msat': '0'}], 'total_fees_msat': '0', 'total_amt_msat': '10000000', 'first_hop_amount_msat': '10000000', 'custom_channel_data': '', 'source_pub_key': '02ed7a259aa463c4ea7f0946fb57d59566414dab29b6632700f77a081dfbe6e61f'}, 'attempt_time_ns': '1797235478239143731', 'resolve_time_ns': '1797235478935635120', 'failure': None, 'preimage': 'a4d865d9c11f606031b637c90cdbe3347883eb26a3ff0e59134350b3f53f1a85'}], 'payment_index': '1', 'failure_reason': 'FAILURE_REASON_NONE', 'first_hop_custom_records': {'106823': '00'}}}
+[08:04:39] insufficient liquidity result {'ok': False, 'seconds': 0.32616114616394043, 'error': '[antcli] FAILED\n{\n    "payment_hash":  "c5797b17fc448f7d1896ba1ea6efd1666100924c22b62a6a987c78a07eb0600d",\n    "value":  "200000000",\n    "creation_date":  "1797235479",\n    "fee":  "0",\n    "payment_preimage":  "0000000000000000000000000000000000000000000000000000000000000000",\n    "value_sat":  "200000000",\n    "value_msat":  "200000000000",\n    "payment_request":  "antbcrt21p43lgchpp5c4uhk9lugj8h6xykhg02dm73vesspyjvy2mz565c03u2ql4svqxsdqqcqzzsxqyz5vqsp5ryz0f9m9lc99cnlcw5u99zf94hyjfxgzkrhfltvalk6l908vmpgs9qxpqysgqe3r88vjapuysgd5gtk23y0dug7jlkea59f4mmew6ygugszsd6scxllwz2jtjh5cvs4r07c5q9c9k5tu4nax3lft6y7d99xz2y5tze2qq24lc5d",\n    "status":  "FAILED",\n    "fee_sat":  "0",\n    "fee_msat":  "0",\n    "creation_time_ns":  "1797235479357793335",\n    "htlcs":  [],\n    "payment_index":  "63",\n    "failure_reason":  "FAILURE_REASON_INSUFFICIENT_BALANCE",\n    "first_hop_custom_records":  {\n        "106823":  "00"\n    }\n}', 'invoice': 'antbcrt21p43lgchpp5c4uhk9lugj8h6xykhg02dm73vesspyjvy2mz565c03u2ql4svqxsdqqcqzzsxqyz5vqsp5ryz0f9m9lc99cnlcw5u99zf94hyjfxgzkrhfltvalk6l908vmpgs9qxpqysgqe3r88vjapuysgd5gtk23y0dug7jlkea59f4mmew6ygugszsd6scxllwz2jtjh5cvs4r07c5q9c9k5tu4nax3lft6y7d99xz2y5tze2qq24lc5d'}
+[08:04:39] STOPPED ant_c exit 0
+[08:04:44] peer offline result {'ok': False, 'error': '[antcli] FAILED\n{\n    "payment_hash":  "f180eee4032b81ed5386ff0f20c2d835b69d6b00ae107b59f2c0c892e08e7091",\n    "value":  "10000",\n    "creation_date":  "1797235482",\n    "fee":  "0",\n    "payment_preimage":  "0000000000000000000000000000000000000000000000000000000000000000",\n    "value_sat":  "10000",\n    "value_msat":  "10000000",\n    "payment_request":  "antbcrt100u1p43lgchpp57xqwaeqr9wq765uxlu8jpskcxkmf66cq4cg8kk0jcryf9cywwzgsdqqcqzzsxqyz5vqsp5v3adpdax8smsv7hxrmkk5x52yyf7h4px8qsmhhwmfmdlpyx80a0q9qxpqysgqt3lkywxgkjr7uq73kxzmmg2mzp4wy33tjmk0mtxd7s0fhcpjurf4rxu4j5ajc3sghefxmpg2jh9y98z5esl2w6v9vuhmgvqm0l3e4aqq3wtrzk",\n    "status":  "FAILED",\n    "fee_sat":  "0",\n    "fee_msat":  "0",\n    "creation_time_ns":  "1797235482991267519",\n    "htlcs":  [\n        {\n            "attempt_id":  "64",\n            "status":  "FAILED",\n            "route":  {\n                "total_time_lock":  236,\n                "total_fees":  "3",\n                "total_amt":  "10003",\n                "hops":  [\n'}
+[08:04:44] STARTED ant_c pid 39908
+[08:04:56] C synced height 113 identity 02f89a8c8bc8de1653db4f49b4bee76e47ab7c5d8112702c4b05e6032c3e1fc561 peers 1
+[08:04:56] recovery actions: B republished fee policy, A resetmc
+[08:05:10] recovery attempt 1 ok True fee 3
+[08:05:10] ANT CONTINUATION PROOF PASS in 408.1 seconds
+[08:05:10] STOPPED bitcoind_a exit 0
+[08:05:10] STOPPED bitcoind_b exit 0
+[08:05:11] STOPPED bitcoind_c exit 0
+[08:05:11] STOPPED bitcoind_d exit 0
+[08:05:11] STOPPED ant_a exit 0
+[08:05:12] STOPPED ant_b exit 0
+[08:05:12] STOPPED ant_d exit 0
+[08:05:12] STOPPED ant_c exit 0
+
+EXIT CODE 0
+DURATION SECONDS 410.3
+FINISH UTC 2026-12-14T08:05:12.332069+00:00

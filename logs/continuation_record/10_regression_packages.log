@@ -1,0 +1,10 @@
+START UTC 2026-12-14T08:05:17.208094+00:00
+COMMAND bash -c source ~/workspace/ant_tools/go-env.sh; export TMPDIR=$HOME/workspace/ant_tmpbuild/tmp GOTMPDIR=$HOME/workspace/ant_tmpbuild/gotmp; cd ~/workspace/ant && go test -count=1 ./netann/ ./zpay32/ ./chainreg/ ./aether/
+ok  	github.com/novamailinc/ant/netann	10.794s
+ok  	github.com/novamailinc/ant/zpay32	0.277s
+?   	github.com/novamailinc/ant/chainreg	[no test files]
+ok  	github.com/novamailinc/ant/aether	0.199s
+
+EXIT CODE 0
+DURATION SECONDS 89.4
+FINISH UTC 2026-12-14T08:06:46.594610+00:00

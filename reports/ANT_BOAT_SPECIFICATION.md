@@ -8,7 +8,7 @@ ANT is a fork of LND used as a template. The template carried the Lightning basi
 
 3. Wire decision
 
-ANT intentionally breaks compatibility with the public Lightning Network. ANT nodes only talk to ANT nodes. A node that speaks the old Lightning wire is refused. The peer magic is 0x41 0x4e 0x54 0x01, the network identifier is ANT_REGTEST_1, the user agent is ANT/0.21.99 beta, the peer port is 19735, the RPC port is 11009, the REST port is 18080, and the default network is regtest. Mainnet is refused at config load. See aether/identity.go and aether/identity_test.go. Negative handshake proof: aether/negative_handshake_test.go refuses the network identifiers testnet, signet, simnet, mainnet, lightning and the peer magics of Bitcoin mainnet, testnet and signet plus the first four bytes of the old Lightning prologue string, and brontide/negative_handshake_test.go proves an initiator speaking the old Lightning Noise prologue "Lightning" fails against an ANT responder with the exact error chacha20poly1305: message authentication failed, in both directions. Log: logs/fixes_full_record/05_negative_handshake_tests.log.
+ANT intentionally breaks compatibility with the public Lightning Network. ANT nodes only talk to ANT nodes. A node that speaks the old Lightning wire is refused. The peer magic is 0x41 0x4e 0x54 0x01, the network identifier is ANT_REGTEST_1, the user agent is ANT/0.21.99, the peer port is 19735, the RPC port is 11009, the REST port is 18080, and the default network is regtest. Mainnet is refused at config load. See aether/identity.go and aether/identity_test.go. Negative handshake proof: aether/negative_handshake_test.go refuses the network identifiers testnet, signet, simnet, mainnet, lightning and the peer magics of Bitcoin mainnet, testnet and signet plus the first four bytes of the old Lightning prologue string, and brontide/negative_handshake_test.go proves an initiator speaking the old Lightning Noise prologue "Lightning" fails against an ANT responder with the exact error chacha20poly1305: message authentication failed, in both directions. Log: logs/fixes_full_record/05_negative_handshake_tests.log.
 
 4. BOAT 01, base protocol
 
@@ -16,7 +16,7 @@ BOAT 01 is the AETHER base protocol: message types, feature bits handling, and t
 
 5. BOAT 02, channel
 
-BOAT 02 is the AETHER channel protocol: channel open, funding, commitment, and close, as implemented in lnwallet and funding. AETHER changes: the maximum channel size is 100 BTC, not the old 10 BTC wumbo cap, and wumbo is on by default. Large channels use 6 confirmations, set by confscale safety. Code: lnwallet/channel.go, funding/manager.go, aether/limits.go. Tests: aether/limits_test.go, 7 of 7 pass, and lnwallet and funding suites pass. Proof: combined regtest opens a 20 BTC channel, and a 101 BTC open is refused live with the error chan size of 101 BTC exceeds maximum chan size of 100 BTC.
+BOAT 02 is the AETHER channel protocol: channel open, funding, commitment, and close, as implemented in lnwallet and funding. AETHER changes: the maximum channel size is 100 BTC, not the old 10 BTC wumbo cap, and wumbo is on by default. Large channels use 6 confirmations, set by confscale safety. Code: lnwallet/channel.go and funding/manager.go, where the cap constant lives. Tests: aether/limits_test.go, 7 of 7 pass, and lnwallet and funding suites pass. Proof: combined regtest opens a 20 BTC channel, and a 101 BTC open is refused live with the error chan size of 101 BTC exceeds maximum chan size of 100 BTC.
 
 6. BOAT 03, transactions
 
@@ -36,7 +36,7 @@ BOAT 06 is reserved and has no code yet. There is no BOAT 06 protocol in this re
 
 10. BOAT 07, gossip
 
-BOAT 07 is AETHER gossip: node and channel announcements on the AETHER network. AETHER changes: the gossip announcement tag is aether, and announcements carry the AETHER network identifier ANT_REGTEST_1 and the AETHER ports 19735, 11009, and 18080. Code: netann, graph. Tests: go test ./netann/ passes. Proof: the three operator regtest routes a payment over two hops, which needs gossip to find the route.
+BOAT 07 is AETHER gossip: node and channel announcements on the AETHER network. AETHER changes: the gossip announcement tag is aether, and announcements carry the AETHER network identifier ANT_REGTEST_1 and the AETHER ports 19735, 11009, and 18080. Code: netann, graph, discovery. Tests: go test ./netann/ passes. The default gossip trickle epoch is 1000 milliseconds, set in config.go. The old 90000 millisecond epoch was the root cause of the fresh two hop route delay: announcements waited for the next epoch even on an idle local network. Operators can raise the trickledelay setting when a larger network needs stronger timing privacy or lower announcement bandwidth. Proof: the three operator regtest routes a payment over two hops, and the continuation record measures route discovery before and after the epoch change.
 
 11. BOAT 08, transport
 
@@ -48,7 +48,7 @@ BOAT 09 is the AETHER feature bit registry. AETHER change: feature bits are adve
 
 13. BOAT 10, DNS bootstrap
 
-BOAT 10 is AETHER DNS bootstrap. DNS bootstrap was not tested on regtest and needs a separate test. No regtest run in this repo uses a DNS seed, and no DNS bootstrap test exists. The domain aether.directory was removed from the code and from the sample config on Dec 11 2026: the domain is registered and parked at Porkbun, with no evidence the AETHER project owns it and no DNS seed service behind it. The seed hosts in chainreg/chainregistry.go and the Tor DNS host in config.go are now documented placeholders in the .invalid top level domain, for example soa.nodes.aether.invalid, which cannot resolve on the public internet. Decision record and evidence: logs/fixes_full_record/09_dns_domain_check.log. A fresh node still starts on regtest with the placeholders in place; see the fresh node regtest log.
+BOAT 10 is AETHER DNS bootstrap. A fresh regtest node queries no DNS name by default: regtest has no default seed in chainreg/chainregistry.go, and the DNS bootstrapper is created on a local network only when the operator explicitly sets bitcoin.dnsseed. That explicit seed may be a local seed run by an independent operator. The seed must publish an SRV record for the nodes service on tcp under the seed host, whose target first label is the bech32 identity key of a reachable ANT node, plus an address record for that target. The optional second tuple host is the fallback and Tor resolution host. A static peer needs no DNS at all: the addpeer setting takes an identity key, an at sign, a host and a port, and reconnects as a permanent peer. The domain aether.directory was removed because ownership was not established and no seed service stood behind it. Placeholder hosts use the invalid top level domain and cannot resolve on the public internet. No external seed remains in the seed map or the sample config. Code: aether/bootstrap.go, discovery/bootstrapper.go, server.go, chainreg/chainregistry.go. Tests: aether bootstrap tests cover seed parsing and the regtest default, discovery tests cover SRV sampling with a stub resolver, and the continuation regtest proof starts a fresh operator with an unreachable explicit seed, then joins it through a static peer and pays over its channel.
 
 14. BOAT 11, invoice
 
@@ -60,7 +60,7 @@ BOAT 12 is the AETHER offer and invoice request protocol, implemented in the boa
 
 16. What BOAT does not cover
 
-BOAT covers only the numbers listed here, because those are the ones with code behind them in this repo. No BOAT number is invented without code and a test. Numbers not listed are not part of BOAT yet. Not proven, and kept listed as not proven: independent hosts, fees, routing under load, and an independent audit.
+BOAT covers only the numbers listed here, because those are the ones with code behind them in this repo. No BOAT number is invented without code and a test. Numbers not listed are not part of BOAT yet. Not proven, and kept listed as not proven: independent hosts and an independent audit. Fees and routing under load now have a one host regtest proof in the continuation record, which does not prove a real fee market or separate hosts behavior.
 
 17. Honest attribution that stays
 

@@ -1,0 +1,10 @@
+START UTC 2026-12-14T06:45:34.933792+00:00
+COMMAND go test -count=1 -run TestValidateConfigTrickleDelay .
+# github.com/novamailinc/ant [github.com/novamailinc/ant.test]
+./config_test.go:181:25: undefined: defaultConfig
+FAIL	github.com/novamailinc/ant [build failed]
+FAIL
+
+EXIT CODE 1
+DURATION SECONDS 190.0
+FINISH UTC 2026-12-14T06:48:44.961869+00:00

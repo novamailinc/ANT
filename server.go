@@ -12,7 +12,6 @@ import (
 	prand "math/rand"
 	"net"
 	"strconv"
-	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -28,6 +27,7 @@ import (
 	"github.com/btcsuite/btclog/v2"
 	sphinx "github.com/lightningnetwork/lightning-onion"
 	"github.com/novamailinc/ant/actor"
+	"github.com/novamailinc/ant/aether"
 	"github.com/novamailinc/ant/aliasmgr"
 	"github.com/novamailinc/ant/autopilot"
 	"github.com/novamailinc/ant/boat12"
@@ -3042,62 +3042,6 @@ func (s *server) Start(ctx context.Context) error {
 				"connections: %v", err)
 		}
 
-		// setSeedList is a helper function that turns multiple DNS seed
-		// server tuples from the command line or config file into the
-		// data structure we need and does a basic formal sanity check
-		// in the process.
-		setSeedList := func(tuples []string, genesisHash chainhash.Hash) {
-			if len(tuples) == 0 {
-				return
-			}
-
-			result := make([][2]string, len(tuples))
-			for idx, tuple := range tuples {
-				tuple = strings.TrimSpace(tuple)
-				if len(tuple) == 0 {
-					return
-				}
-
-				servers := strings.Split(tuple, ",")
-				if len(servers) > 2 || len(servers) == 0 {
-					srvrLog.Warnf("Ignoring invalid DNS "+
-						"seed tuple: %v", servers)
-					return
-				}
-
-				copy(result[idx][:], servers)
-			}
-
-			chainreg.ChainDNSSeeds[genesisHash] = result
-		}
-
-		// Let users overwrite the DNS seed nodes. We only allow them
-		// for bitcoin mainnet/testnet/signet.
-		if s.cfg.Bitcoin.MainNet {
-			setSeedList(
-				s.cfg.Bitcoin.DNSSeeds,
-				chainreg.BitcoinMainnetGenesis,
-			)
-		}
-		if s.cfg.Bitcoin.TestNet3 {
-			setSeedList(
-				s.cfg.Bitcoin.DNSSeeds,
-				chainreg.BitcoinTestnetGenesis,
-			)
-		}
-		if s.cfg.Bitcoin.TestNet4 {
-			setSeedList(
-				s.cfg.Bitcoin.DNSSeeds,
-				chainreg.BitcoinTestnet4Genesis,
-			)
-		}
-		if s.cfg.Bitcoin.SigNet {
-			setSeedList(
-				s.cfg.Bitcoin.DNSSeeds,
-				chainreg.BitcoinSignetGenesis,
-			)
-		}
-
 		// If network bootstrapping hasn't been disabled, then we'll
 		// configure the set of active bootstrappers, and launch a
 		// dedicated goroutine to maintain a set of persistent
@@ -3528,16 +3472,31 @@ func initNetworkBootstrappers(s *server) ([]discovery.NetworkPeerBootstrapper, e
 	}
 	bootStrappers = append(bootStrappers, graphBootstrapper)
 
-	// If this isn't using simnet or regtest mode, then one of our
-	// additional bootstrapping sources will be the set of running DNS
-	// seeds.
-	if !s.cfg.Bitcoin.IsLocalNetwork() {
-		//nolint:ll
-		dnsSeeds, ok := chainreg.ChainDNSSeeds[*s.cfg.ActiveNetParams.GenesisHash]
+	// Public networks use their configured DNS seeds. A local
+	// network such as regtest uses DNS only when the operator
+	// explicitly configured a seed, for example a local seed run by
+	// an independent operator. By default regtest queries no name.
+	if aether.ShouldUseDNSBootstrap(
+		s.cfg.Bitcoin.IsLocalNetwork(), len(s.cfg.Bitcoin.DNSSeeds),
+	) {
+		var dnsSeeds [][2]string
+		var ok bool
+		if len(s.cfg.Bitcoin.DNSSeeds) > 0 {
+			dnsSeeds, ok = aether.ParseDNSSeedTuples(
+				s.cfg.Bitcoin.DNSSeeds,
+			)
+			if !ok {
+				return nil, fmt.Errorf(
+					"invalid DNS seed tuples: %v",
+					s.cfg.Bitcoin.DNSSeeds,
+				)
+			}
+		} else {
+			//nolint:ll
+			dnsSeeds, ok = chainreg.ChainDNSSeeds[*s.cfg.ActiveNetParams.GenesisHash]
+		}
 
-		// If we have a set of DNS seeds for this chain, then we'll add
-		// it as an additional bootstrapping source.
-		if ok {
+		if ok && len(dnsSeeds) > 0 {
 			srvrLog.Infof("Creating DNS peer bootstrapper with "+
 				"seeds: %v", dnsSeeds)
 

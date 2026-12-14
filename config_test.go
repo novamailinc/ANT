@@ -178,6 +178,8 @@ func TestNormalizeRemoteSignerListenAddrs(t *testing.T) {
 func TestValidateConfigTrickleDelay(t *testing.T) {
 	t.Parallel()
 
+	require.Equal(t, 1000, DefaultConfig().TrickleDelay)
+
 	tests := []struct {
 		name          string
 		trickleDelay  int

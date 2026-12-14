@@ -865,7 +865,8 @@ var (
 	// behind it, so it was removed from this map. The hosts below use
 	// the .invalid top level domain, which cannot resolve on the
 	// public internet, as documented placeholders. No AETHER DNS seed
-	// is operated. DNS bootstrap was not tested on regtest.
+	// is operated. Regtest has no default seed and queries no name unless the
+	// operator explicitly configures a local seed.
 	//
 	// The first item in the array is the primary host we'll use to attempt
 	// the SRV lookup we require. If we're unable to receive a response
@@ -881,9 +882,6 @@ var (
 			{
 				"nodes.aether.invalid",
 				"soa.nodes.aether.invalid",
-			},
-			{
-				"lseed.bitcoinstats.com",
 			},
 		},
 

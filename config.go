@@ -69,15 +69,21 @@ const (
 
 	defaultNoSeedBackup                  = false
 	defaultPaymentsExpirationGracePeriod = time.Duration(0)
-	defaultTrickleDelay                  = 90 * 1000
-	defaultChanStatusSampleInterval      = time.Minute
-	defaultChanEnableTimeout             = 19 * time.Minute
-	defaultChanDisableTimeout            = 20 * time.Minute
-	defaultHeightHintCacheQueryDisable   = false
-	defaultMinBackoff                    = time.Second
-	defaultMaxBackoff                    = time.Hour
-	defaultLetsEncryptDirname            = "letsencrypt"
-	defaultLetsEncryptListen             = ":80"
+	// ANT is a small regtest only network at this stage. A 90 second
+	// gossip epoch made a fresh two hop route wait for the next epoch
+	// even though every peer was local and idle. One second keeps
+	// announcement batching while making route discovery usable.
+	// Operators can raise trickledelay when a larger public network
+	// needs stronger timing privacy or lower announcement bandwidth.
+	defaultTrickleDelay                = 1000
+	defaultChanStatusSampleInterval    = time.Minute
+	defaultChanEnableTimeout           = 19 * time.Minute
+	defaultChanDisableTimeout          = 20 * time.Minute
+	defaultHeightHintCacheQueryDisable = false
+	defaultMinBackoff                  = time.Second
+	defaultMaxBackoff                  = time.Hour
+	defaultLetsEncryptDirname          = "letsencrypt"
+	defaultLetsEncryptListen           = ":80"
 
 	defaultTorSOCKSPort            = 9050
 	defaultTorDNSHost              = "soa.nodes.aether.invalid"

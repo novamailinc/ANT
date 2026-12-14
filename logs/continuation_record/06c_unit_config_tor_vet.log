@@ -1,0 +1,7 @@
+START UTC 2026-12-14T07:18:38.712895+00:00
+COMMAND bash -c source ~/workspace/ant_tools/go-env.sh; export TMPDIR=$HOME/workspace/ant_tmpbuild/tmp GOTMPDIR=$HOME/workspace/ant_tmpbuild/gotmp; cd ~/workspace/ant/tor && go vet ./... && cd .. && go test -count=1 -run TestValidateConfigTrickleDelay .
+ok  	github.com/novamailinc/ant	0.210s
+
+EXIT CODE 0
+DURATION SECONDS 376.4
+FINISH UTC 2026-12-14T07:24:55.101554+00:00

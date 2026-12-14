@@ -1,0 +1,167 @@
+START UTC 2026-12-14T07:04:33.658584+00:00
+COMMAND bash -c source ~/workspace/ant_tools/go-env.sh; export TMPDIR=$HOME/workspace/ant_tmpbuild/tmp GOTMPDIR=$HOME/workspace/ant_tmpbuild/gotmp; cd ~/workspace/ant && go test -count=1 ./aether/ ./discovery/ && cd tor && go test -count=1 ./... && cd .. && go test -count=1 -run TestValidateConfigTrickleDelay .
+ok  	github.com/novamailinc/ant/aether	0.118s
+ok  	github.com/novamailinc/ant/discovery	21.934s
+go: downloading golang.org/x/net v0.41.0
+go: downloading github.com/stretchr/testify v1.10.0
+go: downloading golang.org/x/sys v0.35.0
+go: downloading golang.org/x/crypto v0.40.0
+panic: test timed out after 10m0s
+	running tests:
+		TestReadResponse (10m0s)
+
+goroutine 50 [running]:
+testing.(*M).startAlarm.func1()
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2961 +0x34a
+created by time.goFunc
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x1e0699456488, {0x6d06d5?, 0x1e0699321aa0?}, 0x9ba380)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2268 +0x4f2
+testing.runTests.func1(0x1e0699456488)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2744 +0x37
+testing.tRunner(0x1e0699456488, 0x1e0699321bc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+testing.runTests({0x6d6dbd, 0x1e}, {0x6d6dbd, 0x1e}, 0x1e0699300180, {0xa11938, 0x15, 0x15}, {0xc2c003f2a9111d54, 0x8bb2d8cc96, ...})
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2742 +0x510
+testing.(*M).Run(0x1e0699400fa0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2602 +0x6af
+main.main()
+	_testmain.go:86 +0x9b
+
+goroutine 8 [chan receive]:
+testing.(*T).Parallel(0x1e06994566c8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestCheckOnionServiceFailOnServiceNotCreated(0x1e06994566c8)
+	/home/hatch/workspace/ant/tor/cmd_info_test.go:13 +0x27
+testing.tRunner(0x1e06994566c8, 0x9ba320)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 9 [chan receive]:
+testing.(*T).Parallel(0x1e0699456908)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestCheckOnionServiceSucceed(0x1e0699456908)
+	/home/hatch/workspace/ant/tor/cmd_info_test.go:24 +0x27
+testing.tRunner(0x1e0699456908, 0x9ba328)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 10 [chan receive]:
+testing.(*T).Parallel(0x1e0699456b48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestCheckOnionServiceFailOnServiceIDNotMatch(0x1e0699456b48)
+	/home/hatch/workspace/ant/tor/cmd_info_test.go:46 +0x27
+testing.tRunner(0x1e0699456b48, 0x9ba318)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 11 [chan receive]:
+testing.(*T).Parallel(0x1e0699456d88)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestCheckOnionServiceSucceedOnMultipleServices(0x1e0699456d88)
+	/home/hatch/workspace/ant/tor/cmd_info_test.go:68 +0x27
+testing.tRunner(0x1e0699456d88, 0x9ba330)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 12 [chan receive]:
+testing.(*T).Parallel(0x1e0699456fc8)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestCheckOnionServiceFailOnClosedConnection(0x1e0699456fc8)
+	/home/hatch/workspace/ant/tor/cmd_info_test.go:91 +0x27
+testing.tRunner(0x1e0699456fc8, 0x9ba310)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 13 [chan receive]:
+testing.(*T).Parallel(0x1e0699457208)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestOnionFile(0x1e0699457208)
+	/home/hatch/workspace/ant/tor/cmd_onion_test.go:22 +0x2a
+testing.tRunner(0x1e0699457208, 0x9ba340)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 14 [chan receive]:
+testing.(*T).Parallel(0x1e0699457448)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestOnionFilePrivateKeyRejectsLegacyV2(0x1e0699457448)
+	/home/hatch/workspace/ant/tor/cmd_onion_test.go:75 +0x27
+testing.tRunner(0x1e0699457448, 0x9ba350)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 15 [chan receive]:
+testing.(*T).Parallel(0x1e0699457688)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestOnionFilePrivateKeyRejectsEncryptedLegacyV2(0x1e0699457688)
+	/home/hatch/workspace/ant/tor/cmd_onion_test.go:93 +0x27
+testing.tRunner(0x1e0699457688, 0x9ba348)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 18 [chan receive]:
+testing.(*T).Parallel(0x1e0699457b08)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestPrepareAddOnion(0x1e0699457b08)
+	/home/hatch/workspace/ant/tor/cmd_onion_test.go:180 +0x2a
+testing.tRunner(0x1e0699457b08, 0x9ba368)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 19 [chan receive]:
+testing.(*T).Parallel(0x1e0699457d48)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:1959 +0x230
+github.com/novamailinc/ant/tor.TestParseTorVersion(0x1e0699457d48)
+	/home/hatch/workspace/ant/tor/controller_test.go:25 +0x2a
+testing.tRunner(0x1e0699457d48, 0x9ba360)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 20 [chan receive]:
+github.com/novamailinc/ant/tor.createTestProxy(0x1e069948a008)
+	/home/hatch/workspace/ant/tor/controller_test.go:171 +0x2ae
+github.com/novamailinc/ant/tor.TestReadResponse(0x1e069948a008)
+	/home/hatch/workspace/ant/tor/controller_test.go:186 +0x2a
+testing.tRunner(0x1e069948a008, 0x9ba380)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/testing/testing.go:2260 +0x4d4
+
+goroutine 34 [IO wait]:
+internal/poll.runtime_pollWait(0x73c13e88d000, 0x72)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/runtime/netpoll.go:351 +0x85
+internal/poll.(*pollDesc).wait(0x1e0699512000?, 0x100?, 0x0)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+internal/poll.(*pollDesc).waitRead(...)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_poll_runtime.go:89
+internal/poll.(*FD).Accept(0x1e0699512000)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/internal/poll/fd_unix.go:618 +0x27d
+net.(*netFD).accept(0x1e0699512000)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/fd_unix.go:149 +0x29
+net.(*TCPListener).accept(0x1e0699504040)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/tcpsock_posix.go:159 +0x1b
+net.(*TCPListener).Accept(0x1e0699504040)
+	/home/hatch/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.5.linux-amd64/src/net/tcpsock.go:387 +0x30
+github.com/novamailinc/ant/tor.createTestProxy.func1(0x1e0699524000)
+	/home/hatch/workspace/ant/tor/controller_test.go:159 +0x37
+created by github.com/novamailinc/ant/tor.createTestProxy in goroutine 20
+	/home/hatch/workspace/ant/tor/controller_test.go:158 +0x211
+FAIL	github.com/novamailinc/ant/tor	600.388s
+FAIL
+
+EXIT CODE 1
+DURATION SECONDS 841.7
+FINISH UTC 2026-12-14T07:18:35.341279+00:00

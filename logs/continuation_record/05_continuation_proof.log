@@ -1,0 +1,61 @@
+START UTC 2026-12-14T06:56:42.197690+00:00
+COMMAND python3 /home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py
+[06:56:42] STARTED bitcoind_a pid 7924
+[06:56:42] STARTED bitcoind_b pid 7925
+[06:56:42] STARTED bitcoind_c pid 7926
+[06:56:42] STARTED bitcoind_d pid 7927
+[06:56:44] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_a chain regtest
+[06:56:44] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_b chain regtest
+[06:56:44] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_c chain regtest
+[06:56:44] REGTEST GUARD /home/hatch/workspace/ant_continuation_regtest/bitcoind_d chain regtest
+[06:57:22] mined 101 blocks last 7104fcf28b9dbe9abd0a1ec7d99f9c08b3a44f565ec3c44ac0f009f5a8734e6c
+[06:57:27] STARTED ant_a pid 8209
+[06:57:27] STARTED ant_b pid 8210
+[06:57:27] STARTED ant_c pid 8211
+[06:57:50] A synced height 101 identity 022d7878919a0f3da558bed56a58c2907c7efdc8a68cdb889ff7b2ed7b9e410877 peers 0
+[06:57:52] B synced height 101 identity 02731405d82c2de3a80d34793854529607c7587cc12abeb8a7649165e7dc4b2cfd peers 0
+[06:57:52] C synced height 101 identity 03c4b4eac163d4d19a9057f8e8f4d57b99b5ceae632cb00efadb7619c9101ce8e2 peers 0
+[06:57:52] STARTED ant_d pid 8420
+[06:58:07] D synced height 101 identity 02e5509ef702826bb8f2445341dcb4a2dcfc4d85d871178fb9826498f857120762 peers 0
+[06:58:15] fresh D with unreachable explicit DNS seed peers 0
+[06:58:15] STOPPED ant_d exit 0
+[06:58:15] STARTED ant_d pid 8586
+[06:58:24] D synced height 101 identity 02e5509ef702826bb8f2445341dcb4a2dcfc4d85d871178fb9826498f857120762 peers 1
+[06:58:25] fresh D joined by static peer, peers ['022d7878919a0f3da558bed56a58c2907c7efdc8a68cdb889ff7b2ed7b9e410877']
+[06:58:25] funded A 3 BTC txid 8d3a3452c0da209e9be731f4e69bb76480b535c8f2b77ee8e9636c77bd90f771
+[06:58:25] funded B 2 BTC txid c33a954cd426b29071e19eb1e00d527cb4bc5de8b4dbdd52edb75f7ec3c8c3aa
+[06:58:26] funded D 1 BTC txid f80d4db8fd66857b392e4b18751257d9fa8f6fc01bc6ebd4a9704d1bc45f7918
+[06:58:35] A wallet {'total_balance': '300000000', 'confirmed_balance': '300000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '300000000', 'unconfirmed_balance': '0'}}}
+[06:58:35] B wallet {'total_balance': '200000000', 'confirmed_balance': '200000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '200000000', 'unconfirmed_balance': '0'}}}
+[06:58:36] D wallet {'total_balance': '100000000', 'confirmed_balance': '100000000', 'unconfirmed_balance': '0', 'locked_balance': '0', 'reserved_balance_anchor_chan': '0', 'account_balance': {'default': {'confirmed_balance': '100000000', 'unconfirmed_balance': '0'}}}
+[06:58:37] channel A to B 100000000 sats funding 04e730962e3838618eb089cd380ee6a7318665c07ace41e0eba6d187a74384f3
+[06:58:39] channel B to C 100000000 sats funding 9c4cabe7b4cc0c8219f00572cae0783fb6e89222b0633f70edbd4370cfe247d1
+[06:58:40] channel D to A 50000000 sats funding f35c79243123a9f9df1d68b2f6e93e28cb102ab0bf87e8a219a6f8a35e8fcdc8
+[06:58:54] A active channels 2 at 06:58:54
+[06:58:54] B active channels 2 at 06:58:54
+[06:58:55] C active channels 1 at 06:58:55
+[06:58:55] D active channels 1 at 06:58:55
+[06:58:55] B fee policy updated {'failed_updates': []}
+[06:58:55] C fee policy updated {'failed_updates': []}
+[06:58:59] route attempt 1 ok True seconds 3.277 fee 3 error 
+[06:58:59] ROUTE DISCOVERY seconds 3.793 attempts 1 fee 3 hash 229e2bd7050f5eba308b7c1b42c33202b21a505bb107eb4faa61de60fe9b6cac
+[06:59:04] balances before load {'a': {'f38443a787d1a6ebe041ce7ac0658631a7e60e38cd89b08e6138382e9630e704': 99986527, 'c8cd8f5ea3f8a619a2e887bfb02a10cb283ee9f6b2681ddff9a9233124795cf2': 0}, 'a_total': 99986527, 'b': {'f38443a787d1a6ebe041ce7ac0658631a7e60e38cd89b08e6138382e9630e704': 10003, 'd147e2cf7043bded703f63b02292e8b63f78e0ca7205f019820cccb4e7ab4c9d': 99986530}, 'b_total': 99996533, 'c': {'d147e2cf7043bded703f63b02292e8b63f78e0ca7205f019820cccb4e7ab4c9d': 10000}, 'c_total': 10000, 'd': {'c8cd8f5ea3f8a619a2e887bfb02a10cb283ee9f6b2681ddff9a9233124795cf2': 49996530}, 'd_total': 49996530}
+[06:59:07] STOPPED bitcoind_a exit 0
+[06:59:08] STOPPED bitcoind_b exit 0
+[06:59:08] STOPPED bitcoind_c exit 0
+[06:59:08] STOPPED bitcoind_d exit 0
+[06:59:09] STOPPED ant_a exit 0
+[06:59:09] STOPPED ant_b exit 0
+[06:59:09] STOPPED ant_c exit 0
+[06:59:09] STOPPED ant_d exit 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 505, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hatch/workspace/ant/anttest/run_ant_continuation_proof.py", line 398, in main
+    raise RuntimeError("load payment failed %s" % result)
+RuntimeError: load payment failed {'ok': False, 'seconds': 0.30889201164245605, 'error': '[antcli] FAILED\n{\n    "payment_hash": "ca06d4d4f79f3a6386e73a4de64274c8b69b652e72443903fd197443a2637849",\n    "value": "10000",\n    "creation_date": "1797231547",\n    "fee": "0",\n    "payment_preimage": "0000000000000000000000000000000000000000000000000000000000000000",\n    "value_sat": "10000",\n    "value_msat": "10000000",\n    "payment_request": "antbcrt100u1p43lyampp5egrdf48hnuax8ph88fx7vsn5ezmfkefwwfzrjqlar96y8gnr0pysdqqcqzzsxqyz5vqsp5flhuxmgettalyuym22laavp2qck0qxn2ups9ya4tl8mnah9zx8lq9qxpqysgqh87nuas6eecfhclsnyw4v70yq7n6yzsl2qe7rcvn29y034vpdjsrfdsdsz82e2r88qsf6xxucdfyy8yhrhma4m5hgqscaaymgka3u5qq7s08y2",\n    "status": "FAILED",\n    "fee_sat": "0",\n    "fee_msat": "0",\n    "creation_time_ns": "1797231547235772131",\n    "htlcs": [],\n    "payment_index": "1",\n    "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",\n    "first_hop_custom_records": {\n        "106823": "00"\n    }\n}', 'invoice': 'antbcrt100u1p43lyampp5egrdf48hnuax8ph88fx7vsn5ezmfkefwwfzrjqlar96y8gnr0pysdqqcqzzsxqyz5vqsp5flhuxmgettalyuym22laavp2qck0qxn2ups9ya4tl8mnah9zx8lq9qxpqysgqh87nuas6eecfhclsnyw4v70yq7n6yzsl2qe7rcvn29y034vpdjsrfdsdsz82e2r88qsf6xxucdfyy8yhrhma4m5hgqscaaymgka3u5qq7s08y2'}
+
+EXIT CODE 1
+DURATION SECONDS 147.5
+FINISH UTC 2026-12-14T06:59:09.696597+00:00

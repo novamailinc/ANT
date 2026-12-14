@@ -206,7 +206,10 @@ func LookupSRV(service, proto, name, socksAddr,
 	// Retrieve the RR(s) of the Answer section.
 	var rrs []*net.SRV
 	for _, rr := range resp.Answer {
-		srv := rr.(*dns.SRV)
+		srv, ok := rr.(*dns.SRV)
+		if !ok {
+			continue
+		}
 		rrs = append(rrs, &net.SRV{
 			Target:   srv.Target,
 			Port:     srv.Port,

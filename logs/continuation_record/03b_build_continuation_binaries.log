@@ -1,0 +1,7 @@
+START UTC 2026-12-14T06:49:51.457385+00:00
+COMMAND bash -c source ~/workspace/ant_tools/go-env.sh; cd ~/workspace/ant && go build -o ~/workspace/ant_build/ant . && go build -o ~/workspace/ant_build/antcli ./cmd/antcli && ~/workspace/ant_build/ant --version && ~/workspace/ant_build/antcli --version
+bash: line 1: /home/hatch/workspace/ant_build/ant: Permission denied
+
+EXIT CODE 126
+DURATION SECONDS 191.7
+FINISH UTC 2026-12-14T06:53:03.199476+00:00
