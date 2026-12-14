@@ -81,7 +81,7 @@
 
 9. Operator B kit and script proof
 
-1. The Operator B kit covers Windows, Linux and macOS with architecture checks, Bitcoin Core 31.1 installation and checksum verification, Go 1.27.5 source build at the exact commit with stamp verification, fresh independent directories, loopback private services, regtest start, fresh wallet and identity, evidence collection and clean shutdown.
+1. Zenas confirmed the physical PC runs Windows, so Windows is the primary Operator B path with exact version, architecture, memory, disk, administrator and network checks, PowerShell helper scripts as the main path, and Windows firewall rules for peer ports 19735 and 18444 only. Linux and macOS instructions remain as secondary reference. The Operator B kit covers Windows, Linux and macOS with architecture checks, Bitcoin Core 31.1 installation and checksum verification, Go 1.27.5 source build at the exact commit with stamp verification, fresh independent directories, loopback private services, regtest start, fresh wallet and identity, evidence collection and clean shutdown.
 2. The kit was aligned in Phase 1 to the real ANT ports 19735, 11009 and 18080 and to the measured dial direction where Operator A dials Operator B. An earlier draft carried stale sample config ports and the wrong dial direction. Both defects were caught by inspection and fixed before packaging.
 3. POSIX helper scripts were tested in this environment: 39 checks passed with zero failures in the first suite, covering dry run, real run, existing directory refusal, mainnet refusal, other network refusal, evidence collection, planted secret exclusion and mainnet config refusal. After port and direction alignment the scripts were retested for syntax, dry run, real run, generated config values, existing refusal, mainnet refusal and evidence collection, all with expected exit codes.
 4. PowerShell scripts mirror the POSIX behavior and were syntax reviewed only. PowerShell does not exist on this host, so the Windows scripts are untested here and need one real run on the physical PC before reliance.
@@ -89,7 +89,7 @@
 
 10. Blockers and exact information needed from Zenas
 
-1. Operating system and version of the physical PC.
+1. Exact Windows version, build number and architecture of the physical PC from the kit checks. Windows is confirmed, architecture is not assumed.
 2. CPU architecture from the kit step commands, plus CPU model, RAM size and free disk space.
 3. Network type: home broadband, mobile data, office network or other.
 4. Whether router port forwarding is possible, and whether carrier grade NAT applies.
