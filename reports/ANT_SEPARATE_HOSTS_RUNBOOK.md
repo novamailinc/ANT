@@ -7,14 +7,14 @@
 3. This runbook is the plan for the first true separate hosts trial. Nothing in this runbook may be reported as a separate hosts pass until two operators on two distinct hosts complete it and exchange evidence.
 4. Scope is regtest only. Mainnet is refused at config load, and this runbook never uses mainnet, never uses real funds, and never connects to the public Lightning Network.
 5. No CRYPTOLAB infrastructure is used. No central server, no CRYPTOLAB relay, no CRYPTOLAB seed, and no shared filesystem. The two operators connect directly to each other.
-6. The proven one host values carried into this runbook are the peer port 19735, the RPC port 11009, the REST port 18080, the network identifier ANT_REGTEST_1, the peer magic bytes 0x41 0x4e 0x54 0x01, and the user agent ANT/0.21.99 from aether/identity.go.
+6. The proven one host values carried into this runbook are the peer port 19735, the RPC port 11009 and the REST port 18080. Phase 1 inspection found that the network identifier, peer magic and user agent constants in aether/identity.go are not wired into the peer path. Real peer separation is the Noise prologue value aether. Operators must not treat the unwired constants as protection and must never open RPC or REST ports to the other operator.
 7. The continuation environment had one host only. Interconnected network namespaces were probed and were not permitted: named namespace entry, virtual ethernet creation and namespace entry all returned operation not permitted. That probe is recorded in logs/continuation_record/07_namespace_probe.log and is not a separate hosts proof.
 
 2. Roles and hosts
 
 1. Operator A runs on Host A. Operator B runs on Host B. The hosts must be distinct physical machines or distinct virtual machines with distinct public addresses and distinct disks.
 2. Each operator runs one Bitcoin Core regtest node and one ANT node on the operator own host. Neither operator runs any part of the other operator stack.
-3. Each operator builds or receives the same ANT commit and records the exact commit in evidence. The last verified head in reports/ANT_Four_Task_Report.md is 5689830554b0eabf4ddc7133b647d80ebfc85e85. If a newer head is used, both operators must use that same newer head and record it before starting.
+3. Each operator builds or receives the same ANT commit and records the exact commit in evidence. The verified head for the independent host milestone is 383c689b56e52384df2294b7e944c8cf568f4df7, verified live on GitHub in Phase 1 on 2026 12 14. Both operators must use that exact commit and record it before starting. If a newer head is adopted, both operators must move together and record the change before starting.
 4. Each operator records the Bitcoin Core version, the ANT version output, the operating system, the public address of the host, and the clock offset of the host against a trusted time source. The one host trial host clock was about 1.44 seconds behind and could not be fixed from inside that environment, so clock state must be recorded rather than assumed.
 5. Each operator generates a unique Bitcoin Core RPC password on the operator own host. The password is never shared with the other operator, never reused from the one host script value, and never written into evidence.
 6. The no seed backup setting shown in the config below matches the proven one host script. It is acceptable only because this trial is regtest with worthless coins. It proves nothing about seed custody, and it must never be carried into any real funds setting.
@@ -27,13 +27,15 @@
 4. ANT RPC port 11009 binds to 127.0.0.1 only and is never opened in the firewall.
 5. ANT REST port 18080 binds to 127.0.0.1 only and is never opened in the firewall.
 6. Bitcoin Core ZMQ ports 28332 and 28333 bind to 127.0.0.1 only and are never opened in the firewall.
-7. If a host sits behind address translation, forward TCP 19735 and TCP 18444 to that host and set the external address value in the ANT config to the public address. If neither host can accept inbound connections, stop and record the trial as blocked. Do not substitute a CRYPTOLAB relay.
+7. Phase 1 measured the Operator A host and found no inbound path. Operator A cannot accept connections from Operator B. Every cross machine connection is therefore dialed by Operator A to Operator B, and traffic then flows both ways on those connections. Operator B listens inside a VPN overlay as the primary path, or forwards TCP 19735 and TCP 18444 on a router for a bounded test window as the fallback. Operator B never dials Operator A. If Operator B also cannot accept inbound connections and no overlay is acceptable, stop and record the trial as blocked pending a relay decision by Zenas. Do not substitute a CRYPTOLAB relay without that decision.
 8. Firewall commands for Operator A, with the Operator B public address substituted, are:
 
 ```
 sudo ufw default deny incoming
 sudo ufw allow from HOST_B_PUBLIC_IP to any port 19735 proto tcp
 sudo ufw allow from HOST_B_PUBLIC_IP to any port 18444 proto tcp
+sudo ufw allow OpenSSH
+sudo ufw enable
 sudo ufw status verbose
 ```
 
@@ -43,10 +45,12 @@ sudo ufw status verbose
 sudo ufw default deny incoming
 sudo ufw allow from HOST_A_PUBLIC_IP to any port 19735 proto tcp
 sudo ufw allow from HOST_A_PUBLIC_IP to any port 18444 proto tcp
+sudo ufw allow OpenSSH
+sudo ufw enable
 sudo ufw status verbose
 ```
 
-10. Each operator saves the firewall status output into evidence and confirms that ports 11009, 18080, 18443, 28332 and 28333 show no public allow rule.
+10. Each operator saves the firewall status output into evidence, confirms the firewall status reads active, and confirms that ports 11009, 18080, 18443, 28332 and 28333 show no public allow rule. The SSH allow rule comes before enabling so a remote operator is not locked out. On the Operator B physical PC, use the operating system firewall for the chosen network option and allow only ports 19735 and 18444, restricted to the overlay where the overlay option is chosen.
 
 4. Bitcoin Core config
 
