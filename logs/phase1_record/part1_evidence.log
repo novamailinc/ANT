@@ -1,0 +1,1164 @@
+ANT phase1 part1 raw grep evidence
+generated 2026 12 14 11:12:24 UTC
+task stated HEAD 383c689b56e52384df2294b7e944c8cf568f4df7
+ls: cannot access '.git': No such file or directory
+
+=== grep -nE 'NetworkID|PeerMagic|DefaultPeerPort|DefaultRPCPort|DefaultRESTPort|UserAgent|MainnetAllowed' aether/identity.go ===
+26:// NetworkID is the AETHER network identifier. A peer must present
+28:const NetworkID = "ANT_REGTEST_1"
+30:// PeerMagic is the four byte AETHER peer prefix. It is distinct
+32:var PeerMagic = [4]byte{0x41, 0x4e, 0x54, 0x01}
+34:// DefaultPeerPort is the AETHER peer port. ANT used 9735.
+35:const DefaultPeerPort = 19735
+37:// DefaultRPCPort is the AETHER RPC port. ANT used 10009.
+38:const DefaultRPCPort = 11009
+40:// DefaultRESTPort is the AETHER REST port. ANT used 8080.
+41:const DefaultRESTPort = 18080
+52:// UserAgent is the AETHER user agent string.
+53:const UserAgent = "ANT/0.21.99"
+58:// MainnetAllowed is false. ANT is regtest only.
+59:const MainnetAllowed = false
+65:	return presentedID == NetworkID
+71:	return magic == PeerMagic
+77:	return port == DefaultPeerPort || port == DefaultRPCPort || port == DefaultRESTPort
+
+=== grep -rnE 'aether\.UserAgent|ValidatePeer\(|ValidateMagic\(|PeerMagic|ANT_REGTEST_1' --include='*.go' server.go peer/ brontide/ lnwire/ netann/ discovery/ config.go ===
+
+=== grep -nE 'aetherPrologue' brontide/noise.go ===
+65:	// aetherPrologue is the noise prologue that is used to initialize
+67:	aetherPrologue = []byte("aether")
+441:		initiator, aetherPrologue, localKey, remotePub,
+
+=== grep -nE 'defaultRPCPort|defaultRESTPort|defaultPeerPort|defaultTrickleDelay|defaultNoSeedBackup|defaultTLSCertFilename|defaultTLSKeyFilename|defaultAdminMacFilename|defaultReadMacFilename|defaultInvoiceMacFilename' config.go ===
+57:	defaultTLSCertFilename    = "tls.cert"
+58:	defaultTLSKeyFilename     = "tls.key"
+59:	defaultAdminMacFilename   = "admin.macaroon"
+60:	defaultReadMacFilename    = "readonly.macaroon"
+61:	defaultInvoiceMacFilename = "invoice.macaroon"
+65:	defaultRPCPort            = 11009
+66:	defaultRESTPort           = 18080
+67:	defaultPeerPort           = 19735
+70:	defaultNoSeedBackup                  = false
+78:	defaultTrickleDelay                = 1000
+360:	defaultTLSCertPath    = filepath.Join(DefaultAntDir, defaultTLSCertFilename)
+361:	defaultTLSKeyPath     = filepath.Join(DefaultAntDir, defaultTLSKeyFilename)
+796:		NoSeedBackup:       defaultNoSeedBackup,
+823:		TrickleDelay:                  defaultTrickleDelay,
+1116:		cfg.TLSCertPath = filepath.Join(antDir, defaultTLSCertFilename)
+1117:		cfg.TLSKeyPath = filepath.Join(antDir, defaultTLSKeyFilename)
+1614:			cfg.networkDir, defaultAdminMacFilename,
+1619:			cfg.networkDir, defaultReadMacFilename,
+1624:			cfg.networkDir, defaultInvoiceMacFilename,
+1723:		addr := fmt.Sprintf("localhost:%d", defaultRPCPort)
+1729:		addr := fmt.Sprintf("localhost:%d", defaultRESTPort)
+1739:		addr := fmt.Sprintf(":%d", defaultPeerPort)
+1741:			addr = fmt.Sprintf("localhost:%d", defaultPeerPort)
+1749:		cfg.RawRPCListeners, strconv.Itoa(defaultRPCPort),
+1759:		cfg.RawRESTListeners, strconv.Itoa(defaultRESTPort),
+1820:			cfg.RawListeners, strconv.Itoa(defaultPeerPort),
+1831:			cfg.RawExternalIPs, strconv.Itoa(defaultPeerPort),
+
+=== sed -n '1718,1750p' config.go ===
+	}
+
+	// At least one RPCListener is required. So listen on localhost per
+	// default.
+	if len(cfg.RawRPCListeners) == 0 {
+		addr := fmt.Sprintf("localhost:%d", defaultRPCPort)
+		cfg.RawRPCListeners = append(cfg.RawRPCListeners, addr)
+	}
+
+	// Listen on localhost if no REST listeners were specified.
+	if len(cfg.RawRESTListeners) == 0 {
+		addr := fmt.Sprintf("localhost:%d", defaultRESTPort)
+		cfg.RawRESTListeners = append(cfg.RawRESTListeners, addr)
+	}
+
+	// Listen on the default interface/port if no listeners were specified.
+	// An empty address string means default interface/address, which on
+	// most unix systems is the same as 0.0.0.0. If Tor is active, we
+	// default to only listening on localhost for hidden service
+	// connections.
+	if len(cfg.RawListeners) == 0 {
+		addr := fmt.Sprintf(":%d", defaultPeerPort)
+		if cfg.Tor.Active && !cfg.Tor.SkipProxyForClearNetTargets {
+			addr = fmt.Sprintf("localhost:%d", defaultPeerPort)
+		}
+		cfg.RawListeners = append(cfg.RawListeners, addr)
+	}
+
+	// Add default port to all RPC listener addresses if needed and remove
+	// duplicate addresses.
+	cfg.RPCListeners, err = lncfg.NormalizeAddresses(
+		cfg.RawRPCListeners, strconv.Itoa(defaultRPCPort),
+		cfg.net.ResolveTCPAddr,
+
+=== sed -n '1495,1530p' config.go ===
+	}
+	if numNets > 1 {
+		str := "The mainnet, testnet, testnet4, regtest, simnet and " +
+			"signet params can't be used together -- choose one " +
+			"of the five"
+
+		return nil, mkErr(str)
+	}
+
+	// AETHER guard, deep audit Dec 11 2026: ANT is regtest only.
+	// aether.MainnetAllowed is false, and no mainnet funds may ever
+	// move through ANT. Refuse mainnet here, at config load, so a
+	// wrong flag fails fast with a plain message instead of starting
+	// a daemon that looks alive on the wrong network. Regtest,
+	// testnet, simnet and signet are unaffected.
+	if cfg.Bitcoin.MainNet {
+		return nil, mkErr("ANT is regtest only: mainnet is " +
+			"refused, use --bitcoin.regtest")
+	}
+
+	// AETHER default, Dec 11 2026: when no network flag is given,
+	// ANT starts on regtest. Mainnet is still refused above.
+	// Explicit flags still win: they set ActiveNetParams in the
+	// block above and numNets counts them.
+	if numNets == 0 {
+		cfg.ActiveNetParams = chainreg.BitcoinRegTestNetParams
+		cfg.Bitcoin.RegTest = true
+		numNets = 1
+	}
+
+	err = cfg.Bitcoin.Validate(minTimeLockDelta, funding.MinBtcRemoteDelay)
+	if err != nil {
+		return nil, mkErr("error validating bitcoin params: %v", err)
+	}
+
+	switch cfg.Bitcoin.Node {
+
+=== grep -nE 'MainNet|TestNet3|TestNet4|SimNet|RegTest|SigNet|DNSSeeds|BaseFee|FeeRate|Node ' lncfg/chain.go ===
+16:	Node string `long:"node" description:"The blockchain interface to use." choice:"btcd" choice:"bitcoind" choice:"neutrino" choice:"nochainbackend"`
+18:	MainNet         bool     `long:"mainnet" description:"Use the main network"`
+19:	TestNet3        bool     `long:"testnet" description:"Use the test network"`
+20:	TestNet4        bool     `long:"testnet4" description:"Use the testnet4 test network"`
+21:	SimNet          bool     `long:"simnet" description:"Use the simulation test network"`
+22:	RegTest         bool     `long:"regtest" description:"Use the regression test network"`
+23:	SigNet          bool     `long:"signet" description:"Use the signet test network"`
+24:	SigNetChallenge string   `long:"signetchallenge" description:"Connect to a custom signet network defined by this challenge instead of using the global default signet test network -- Can be specified multiple times"`
+25:	SigNetSeedNode  []string `long:"signetseednode" description:"Specify a seed node for the signet network instead of using the global default signet network seed nodes"`
+32:	BaseFee             lnwire.MilliSatoshi `long:"basefee" description:"The base fee in millisatoshi we will charge for forwarding payments on our channels"`
+33:	FeeRate             lnwire.MilliSatoshi `long:"feerate" description:"The fee rate used when forwarding payments on our channels. The total fee charged is basefee + (amount * feerate / 1000000), where amount is the forwarded amount."`
+35:	DNSSeeds            []string            `long:"dnsseed" description:"The seed DNS server(s) to use for initial peer discovery. Must be specified as a '<primary_dns>[,<soa_primary_dns>]' tuple where the SOA address is needed for DNS resolution through Tor but is optional for clearnet users. Multiple tuples can be specified, will overwrite the default seed servers."`
+59:	return c.SimNet || c.RegTest
+
+=== grep -nE 'Node:.*btcdBackendName|BaseFee:|FeeRate:|TrickleDelay:|NoSeedBackup:|WumboChans:|MaxChanSize:|ActiveNetParams:' config.go ===
+771:			BaseFee:       chainreg.DefaultBitcoinBaseFeeMSat,
+772:			FeeRate:       chainreg.DefaultBitcoinFeeRate,
+775:			Node:          btcdBackendName,
+796:		NoSeedBackup:       defaultNoSeedBackup,
+823:		TrickleDelay:                  defaultTrickleDelay,
+831:		MaxChanSize:                   int64(0),
+902:			WumboChans:               true,
+938:		ActiveNetParams:           chainreg.BitcoinRegTestNetParams,
+
+=== sed -n '100,135p' chainreg/chainregistry.go ===
+}
+
+const (
+	// DefaultBitcoinMinHTLCInMSat is the default smallest value htlc this
+	// node will accept. This value is proposed in the channel open sequence
+	// and cannot be changed during the life of the channel. It is 1 msat by
+	// default to allow maximum flexibility in deciding what size payments
+	// to forward.
+	//
+	// All forwarded payments are subjected to the min htlc constraint of
+	// the routing policy of the outgoing channel. This implicitly controls
+	// the minimum htlc value on the incoming channel too.
+	DefaultBitcoinMinHTLCInMSat = lnwire.MilliSatoshi(1)
+
+	// DefaultBitcoinMinHTLCOutMSat is the default minimum htlc value that
+	// we require for sending out htlcs. Our channel peer may have a lower
+	// min htlc channel parameter, but we - by default - don't forward
+	// anything under the value defined here.
+	DefaultBitcoinMinHTLCOutMSat = lnwire.MilliSatoshi(1000)
+
+	// DefaultBitcoinBaseFeeMSat is the default forwarding base fee.
+	DefaultBitcoinBaseFeeMSat = lnwire.MilliSatoshi(1000)
+
+	// DefaultBitcoinFeeRate is the default forwarding fee rate.
+	DefaultBitcoinFeeRate = lnwire.MilliSatoshi(1)
+
+	// DefaultBitcoinTimeLockDelta is the default forwarding time lock
+	// delta.
+	DefaultBitcoinTimeLockDelta = 80
+
+	// DefaultBitcoinStaticFeePerKW is the fee rate of 50 sat/vbyte
+	// expressed in sat/kw.
+	DefaultBitcoinStaticFeePerKW = chainfee.SatPerKWeight(12500)
+
+	// DefaultBitcoinStaticMinRelayFeeRate is the min relay fee used for
+	// static estimators.
+
+=== grep -nE 'AcceptPositiveInboundFees' config.go ===
+518:	AcceptPositiveInboundFees bool `long:"accept-positive-inbound-fees" description:"If true, ant will also allow setting positive inbound fees. By default, ant only allows to set negative inbound fees (an inbound \"discount\") to remain backwards compatible with senders whose implementations do not yet support inbound fees."`
+
+=== grep -nE 'MaxBtcFundingAmount|MinChanFundingSize' funding/manager.go | head -n 20 ===
+75:	// MinChanFundingSize is the smallest channel that we'll allow to be
+77:	MinChanFundingSize = btcutil.Amount(20000)
+79:	// MaxBtcFundingAmount is a soft-limit of the maximum channel size
+84:	MaxBtcFundingAmount = btcutil.Amount(1<<24) - 1
+86:	// MaxBtcFundingAmountWumbo is a soft-limit on the maximum size of wumbo
+90:	MaxBtcFundingAmountWumbo = btcutil.Amount(10000000000)
+92:	// MaxBtcFundingAmountAETHER is the AETHER maximum channel size, in
+97:	MaxBtcFundingAmountAETHER = MaxBtcFundingAmountWumbo
+
+=== sed -n '1282,1315p' config.go ===
+	// For non-Wumbo channels this limit remains 16777215 satoshis by default
+	// as specified in BOAT-02. For wumbo channels this limit is 10000000000
+	// satoshis (100 BTC) in AETHER, raised from the old 10 BTC limit.
+	// Always enforce --maxchansize explicitly set by user.
+	// If unset (marked by 0 value), then enforce proper default.
+	if cfg.MaxChanSize == 0 {
+		if cfg.ProtocolOptions.Wumbo() {
+			cfg.MaxChanSize = int64(funding.MaxBtcFundingAmountWumbo)
+		} else {
+			cfg.MaxChanSize = int64(funding.MaxBtcFundingAmount)
+		}
+	}
+
+	// Ensure that the user specified values for the min and max channel
+	// size make sense.
+	if cfg.MaxChanSize < cfg.MinChanSize {
+		return nil, mkErr("invalid channel size parameters: "+
+			"max channel size %v, must be no less than min chan "+
+			"size %v", cfg.MaxChanSize, cfg.MinChanSize,
+		)
+	}
+
+	// Don't allow superfluous --maxchansize greater than
+	// BOAT 02 soft-limit for non-wumbo channel
+	if !cfg.ProtocolOptions.Wumbo() &&
+		cfg.MaxChanSize > int64(MaxFundingAmount) {
+
+		return nil, mkErr("invalid channel size parameters: "+
+			"maximum channel size %v is greater than maximum "+
+			"non-wumbo channel size %v", cfg.MaxChanSize,
+			MaxFundingAmount,
+		)
+	}
+
+
+=== sed -n '1588,1602p' funding/manager.go ===
+		f.failFundingFlow(peer, cid, lnwallet.ErrNonZeroPushAmount())
+		return
+	}
+
+	// Ensure that the remote party respects our maximum channel size.
+	if amt > f.cfg.MaxChanSize {
+		f.failFundingFlow(
+			peer, cid,
+			lnwallet.ErrChanTooLarge(amt, f.cfg.MaxChanSize),
+		)
+
+		return
+	}
+
+	// We'll, also ensure that the remote party isn't attempting to propose
+
+=== sed -n '2243,2265p' rpcserver.go ===
+	// channel size. If the funding amount is above the soft-limit, then
+	// we'll reject the request.
+	// If the FundMax flag is set the local amount is determined downstream
+	// in the wallet hence we do not check it here against the maximum
+	// funding amount. Only if the localFundingAmt is specified we can check
+	// if it exceeds the maximum funding amount.
+	if !in.FundMax && !wumboEnabled && localFundingAmt > MaxFundingAmount {
+		return nil, fmt.Errorf("funding amount is too large, the max "+
+			"channel size is: %v", MaxFundingAmount)
+	}
+
+	// Restrict the size of the channel we'll actually open. At a later
+	// level, we'll ensure that the output we create, after accounting for
+	// fees, does not leave a dust output. In case of the FundMax flow
+	// dedicated checks ensure that the lower boundary of the channel size
+	// is at least in the amount of MinChanFundingSize or potentially higher
+	// if a remote balance is specified.
+	if !in.FundMax && localFundingAmt < funding.MinChanFundingSize {
+		return nil, fmt.Errorf("channel is too small, the minimum "+
+			"channel size is: %v SAT", int64(funding.MinChanFundingSize))
+	}
+
+	// Prevent users from submitting a max-htlc value that would exceed the
+
+=== sed -n '1,80p' lnwallet/confscale.go ===
+package lnwallet
+
+import (
+	"github.com/btcsuite/btcd/btcutil/v2"
+	"github.com/novamailinc/ant/lnwire"
+)
+
+const (
+	// minRequiredConfs is the minimum number of confirmations we'll
+	// require for channel operations.
+	minRequiredConfs = 1
+
+	// maxRequiredConfs is the maximum number of confirmations we'll
+	// require for channel operations.
+	maxRequiredConfs = 6
+
+	// maxChannelSize is the maximum expected channel size in satoshis.
+	// AETHER raised this from 16777215 to 10000000000 to match the
+	// AETHER maximum channel size of 100 BTC. It is the cap on how
+	// large a channel may be, not the range confirmation scaling is
+	// measured over. See scaleChannelMax below.
+	maxChannelSize = 10000000000
+
+	// scaleChannelMax is the channel size confirmation scaling is
+	// measured over, in satoshis. It is the old non wumbo maximum of
+	// 16777215 sats (0.16777215 BTC), unchanged from the ANT template.
+	//
+	// BUG FIX, deep audit Dec 11 2026: the Dec 11 limit raise set the
+	// scaling range to the new 100 BTC cap. That silently weakened
+	// settlement safety for every large channel. A 20 BTC channel
+	// scaled to 6 * 20 / 100 = 1 confirmation, and a 50 BTC channel
+	// to 3, where the old rule always required the maximum of 6
+	// confirmations for any channel above 0.16777215 BTC. Larger
+	// amounts must carry at least as much settlement safety as
+	// smaller ones, never less. The fix restores the old rule:
+	// scaling only runs up to scaleChannelMax, and any channel above
+	// it, including every AETHER large channel up to 100 BTC, waits
+	// the maximum 6 confirmations.
+	scaleChannelMax = 16777215
+)
+
+// ScaleNumConfs returns a linearly scaled number of confirmations based on the
+// provided channel amount and push amount (for funding transactions). The push
+// amount represents additional risk when receiving funds.
+func ScaleNumConfs(chanAmt btcutil.Amount, pushAmt lnwire.MilliSatoshi) uint16 {
+	// For channels above the scaling range, always require maximum
+	// confirmations. This covers every AETHER large channel, up to
+	// the 100 BTC cap, and it is the old ANT wumbo rule, kept on
+	// purpose: a large funding transaction must never confirm on
+	// fewer blocks than a small one.
+	if chanAmt > scaleChannelMax {
+		return maxRequiredConfs
+	}
+
+	// Calculate total stake: channel amount + push amount. The push amount
+	// represents value at risk for the receiver.
+	scaleChannelMaxMsat := lnwire.NewMSatFromSatoshis(scaleChannelMax)
+	stake := lnwire.NewMSatFromSatoshis(chanAmt) + pushAmt
+
+	// Scale confirmations linearly based on stake.
+	conf := uint64(maxRequiredConfs) * uint64(stake) /
+		uint64(scaleChannelMaxMsat)
+
+	// Bound the result between minRequiredConfs and maxRequiredConfs.
+	if conf < minRequiredConfs {
+		conf = minRequiredConfs
+	}
+	if conf > maxRequiredConfs {
+		conf = maxRequiredConfs
+	}
+
+	return uint16(conf)
+}
+
+// FundingConfsForAmounts returns the number of confirmations to wait for a
+// funding transaction, taking into account both the channel amount and any
+// pushed amount (which represents additional risk).
+func FundingConfsForAmounts(chanAmt btcutil.Amount,
+	pushAmt lnwire.MilliSatoshi) uint16 {
+
+
+=== grep -nE 'ErrChanTooLarge' -A 4 lnwallet/errors.go ===
+221:// ErrChanTooLarge returns an error indicating that an incoming channel request
+222-// was too large. We'll reject any incoming channels if they're above our
+223-// configured value for the max channel size we'll accept.
+224:func ErrChanTooLarge(chanSize, maxChanSize btcutil.Amount) ReservationError {
+225-	return ReservationError{
+226-		fmt.Errorf("chan size of %v exceeds maximum chan size of %v",
+227-			chanSize, maxChanSize),
+228-	}
+
+=== sed -n '50,80p' zpay32/encode.go ===
+	// We now write the tagged fields to the buffer, which will fill the
+	// rest of the data part before the signature.
+	if err := writeTaggedFields(&bufferBase32, invoice); err != nil {
+		return "", err
+	}
+
+	// The human readable part (hrp) is "ant" + net hrp + optional amount.
+	// except for signet where we add an additional "s" to differentiate it
+	// from the older testnet3 (Core devs decided to use the same hrp for
+	// signet as for testnet3 which is not optimal for LN). See
+	// https://github.com/lightningnetwork/lightning-rfc/pull/844 for more
+	// information.
+	hrp := "ant" + invoice.Net.Bech32HRPSegwit
+	if invoice.Net.Name == chaincfg.SigNetParams.Name {
+		hrp = "anttbs"
+	}
+	if invoice.MilliSat != nil {
+		// Encode the amount using the fewest possible characters.
+		am, err := encodeAmount(*invoice.MilliSat)
+		if err != nil {
+			return "", err
+		}
+		hrp += am
+	}
+
+	// The signature is over the single SHA-256 hash of the hrp + the
+	// tagged fields encoded in base256.
+	taggedFieldsBytes, err := bech32.ConvertBits(bufferBase32.Bytes(), 5, 8, true)
+	if err != nil {
+		return "", err
+	}
+
+=== sed -n '120,165p' zpay32/decode.go ===
+
+	// Decode the invoice using the modified bech32 decoder.
+	hrp, data, err := decodeBech32(invoice)
+	if err != nil {
+		return nil, err
+	}
+
+	// We expect the human readable part to at least have ant + one char
+	// encoding the network.
+	if len(hrp) < 4 {
+		return nil, fmt.Errorf("hrp too short")
+	}
+
+	// First three characters of HRP should be "ant". Old ln style
+	// invoices are refused: ANT invoices are their own format.
+	if hrp[:3] != "ant" {
+		return nil, fmt.Errorf("prefix should be \"ant\"")
+	}
+
+	// The next characters should be a valid prefix for a segwit BIP173
+	// address that match the active network except for signet where we add
+	// an additional "s" to differentiate it from the older testnet3 (Core
+	// devs decided to use the same hrp for signet as for testnet3 which is
+	// not optimal for LN). See
+	// https://github.com/lightningnetwork/lightning-rfc/pull/844 for more
+	// information.
+	expectedPrefix := net.Bech32HRPSegwit
+	if net.Name == chaincfg.SigNetParams.Name {
+		expectedPrefix = "tbs"
+	}
+	if !strings.HasPrefix(hrp[3:], expectedPrefix) {
+		return nil, fmt.Errorf(
+			"invoice not for current active network '%s'", net.Name)
+	}
+	decodedInvoice.Net = net
+
+	// Optionally, if there is anything left of the HRP after ant + the segwit
+	// prefix, we try to decode this as the payment amount.
+	var netPrefixLength = len(expectedPrefix) + 3
+	if len(hrp) > netPrefixLength {
+		amount, err := decodeAmount(hrp[netPrefixLength:])
+		if err != nil {
+			return nil, err
+		}
+		decodedInvoice.MilliSat = &amount
+	}
+
+=== grep -nE 'aetherPrefix|StripPrefix' cmd/commands/arg_parse.go ===
+43:var aetherPrefix = "aether:"
+45:// StripPrefix removes accidentally copied 'aether:' prefix.
+46:func StripPrefix(s string) string {
+47:	return strings.TrimSpace(strings.TrimPrefix(s, aetherPrefix))
+
+=== grep -nE 'AddPeers' config.go server.go ===
+config.go:435:	AddPeers          []string      `long:"addpeer" description:"Specify peers to connect to first"`
+server.go:5663:	for _, peerAddrCfg := range s.cfg.AddPeers {
+
+=== sed -n '5658,5710p' server.go ===
+// connectToConfigPeers requests a persistent connection to every peer given
+// via the addpeer config option. A peer that is already connected is skipped,
+// since the listener is active at this point and the peer may have connected
+// to us before we got to it.
+func (s *server) connectToConfigPeers() error {
+	for _, peerAddrCfg := range s.cfg.AddPeers {
+		parsedPubkey, parsedHost, err := lncfg.ParseLNAddressPubkey(
+			peerAddrCfg,
+		)
+		if err != nil {
+			return fmt.Errorf("unable to parse peer pubkey from "+
+				"config: %w", err)
+		}
+		addr, err := parseAddr(parsedHost, s.cfg.net)
+		if err != nil {
+			return fmt.Errorf("unable to parse peer address "+
+				"provided as a config option: %w", err)
+		}
+
+		peerAddr := &lnwire.NetAddress{
+			IdentityKey: parsedPubkey,
+			Address:     addr,
+			ChainNet:    s.cfg.ActiveNetParams.Net,
+		}
+
+		err = s.ConnectToPeer(peerAddr, true, s.cfg.ConnectionTimeout)
+
+		// Being connected to the peer is the goal of the option, so
+		// an existing connection is not an error.
+		var alreadyConnected *errPeerAlreadyConnected
+		if errors.As(err, &alreadyConnected) {
+			srvrLog.Infof("Peer %v provided as a config option is "+
+				"already connected", peerAddr)
+
+			continue
+		}
+		if err != nil {
+			return fmt.Errorf("unable to connect to peer address "+
+				"provided as a config option: %w", err)
+		}
+	}
+
+	return nil
+}
+
+// ConnectToPeer requests that the server connect to a AETHER NETWORK peer
+// at the specified address. This function will *block* until either a
+// connection is established, or the initial handshake process fails.
+//
+// NOTE: This function is safe for concurrent access.
+func (s *server) ConnectToPeer(addr *lnwire.NetAddress,
+	perm bool, timeout time.Duration) error {
+
+
+=== sed -n '1,60p' aether/bootstrap.go ===
+package aether
+
+import "strings"
+
+// ParseDNSSeedTuples converts operator supplied seed tuples into the
+// primary and secondary host pairs used by the DNS bootstrapper. The
+// second host is optional. An empty or malformed tuple rejects the
+// whole list so a partial seed list is never used silently.
+func ParseDNSSeedTuples(tuples []string) ([][2]string, bool) {
+	if len(tuples) == 0 {
+		return nil, false
+	}
+
+	result := make([][2]string, len(tuples))
+	for idx, tuple := range tuples {
+		tuple = strings.TrimSpace(tuple)
+		if tuple == "" {
+			return nil, false
+		}
+
+		servers := strings.Split(tuple, ",")
+		if len(servers) == 0 || len(servers) > 2 {
+			return nil, false
+		}
+		for _, server := range servers {
+			if strings.TrimSpace(server) == "" {
+				return nil, false
+			}
+		}
+		copy(result[idx][:], servers)
+	}
+
+	return result, true
+}
+
+// ShouldUseDNSBootstrap reports whether DNS peer discovery should run.
+// Public networks keep their configured seed behavior. Local networks
+// such as regtest run DNS discovery only when the operator explicitly
+// configured a seed, so a fresh regtest node queries no external name
+// by default and an independent operator can still run a local seed.
+func ShouldUseDNSBootstrap(isLocalNetwork bool, explicitSeeds int) bool {
+	if !isLocalNetwork {
+		return true
+	}
+
+	return explicitSeeds > 0
+}
+
+=== sed -n '3472,3515p' server.go ===
+	}
+	bootStrappers = append(bootStrappers, graphBootstrapper)
+
+	// Public networks use their configured DNS seeds. A local
+	// network such as regtest uses DNS only when the operator
+	// explicitly configured a seed, for example a local seed run by
+	// an independent operator. By default regtest queries no name.
+	if aether.ShouldUseDNSBootstrap(
+		s.cfg.Bitcoin.IsLocalNetwork(), len(s.cfg.Bitcoin.DNSSeeds),
+	) {
+		var dnsSeeds [][2]string
+		var ok bool
+		if len(s.cfg.Bitcoin.DNSSeeds) > 0 {
+			dnsSeeds, ok = aether.ParseDNSSeedTuples(
+				s.cfg.Bitcoin.DNSSeeds,
+			)
+			if !ok {
+				return nil, fmt.Errorf(
+					"invalid DNS seed tuples: %v",
+					s.cfg.Bitcoin.DNSSeeds,
+				)
+			}
+		} else {
+			//nolint:ll
+			dnsSeeds, ok = chainreg.ChainDNSSeeds[*s.cfg.ActiveNetParams.GenesisHash]
+		}
+
+		if ok && len(dnsSeeds) > 0 {
+			srvrLog.Infof("Creating DNS peer bootstrapper with "+
+				"seeds: %v", dnsSeeds)
+
+			dnsBootStrapper := discovery.NewDNSSeedBootstrapper(
+				dnsSeeds, s.cfg.net, s.cfg.ConnectionTimeout,
+			)
+			bootStrappers = append(bootStrappers, dnsBootStrapper)
+		}
+	}
+
+	return bootStrappers, nil
+}
+
+// createBootstrapIgnorePeers creates a map of peers that the bootstrap process
+// needs to ignore, which is made of three parts,
+//   - the node itself needs to be skipped as it doesn't make sense to connect
+
+=== sed -n '859,912p' chainreg/chainregistry.go ===
+	// ChainDNSSeeds is a map of a chain's hash to the set of DNS seeds
+	// that will be use to bootstrap peers upon first startup.
+	//
+	// AETHER DNS SEED DECISION, recorded 2026-12-11: the domain
+	// aether.directory is registered and parked at Porkbun, with no
+	// evidence the AETHER project owns it and no DNS seed service
+	// behind it, so it was removed from this map. The hosts below use
+	// the .invalid top level domain, which cannot resolve on the
+	// public internet, as documented placeholders. No AETHER DNS seed
+	// is operated. Regtest has no default seed and queries no name unless the
+	// operator explicitly configures a local seed.
+	//
+	// The first item in the array is the primary host we'll use to attempt
+	// the SRV lookup we require. If we're unable to receive a response
+	// over UDP, then we'll fall back to manual TCP resolution. The second
+	// item in the array is a special A record that we'll query in order to
+	// receive the IP address of the current authoritative DNS server for
+	// the network seed.
+	//
+	// TODO(roasbeef): extend and collapse these and chainparams.go into
+	// struct like chaincfg.Params.
+	ChainDNSSeeds = map[chainhash.Hash][][2]string{
+		BitcoinMainnetGenesis: {
+			{
+				"nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
+			},
+		},
+
+		BitcoinTestnetGenesis: {
+			{
+				"test.nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
+			},
+		},
+
+		BitcoinTestnet4Genesis: {
+			{
+				"test4.nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
+			},
+		},
+
+		BitcoinSignetGenesis: {
+			{
+				"signet.nodes.aether.invalid",
+				"soa.nodes.aether.invalid",
+			},
+		},
+	}
+)
+
+// checkOutboundPeersBitcoind checks the number of outbound peers connected to
+// a bitcoind backend. If the number of outbound peers is below 6, a warning is
+
+=== grep -nE 'TrickleDelay' config.go server.go discovery/gossiper.go | head -n 20 ===
+config.go:78:	defaultTrickleDelay                = 1000
+config.go:484:	TrickleDelay                  int           `long:"trickledelay" description:"Time in milliseconds between each release of announcements to the network"`
+config.go:823:		TrickleDelay:                  defaultTrickleDelay,
+config.go:2069:	// Validate TrickleDelay and default to 1ms if non-positive to ensure
+config.go:2071:	if cfg.TrickleDelay <= 0 {
+config.go:2072:		srvrLog.Infof("TrickleDelay is non-positive (%v ms), "+
+config.go:2073:			"setting to 1ms", cfg.TrickleDelay)
+config.go:2075:		cfg.TrickleDelay = 1
+server.go:1393:		TrickleDelay:            time.Millisecond * time.Duration(cfg.TrickleDelay),
+discovery/gossiper.go:281:	// TrickleDelay the period of trickle timer which flushes to the
+discovery/gossiper.go:284:	TrickleDelay time.Duration
+discovery/gossiper.go:1399:		d.cfg.TrickleDelay, d.cfg.SubBatchDelay,
+discovery/gossiper.go:1529:	trickleTimer := time.NewTicker(d.cfg.TrickleDelay)
+
+=== grep -nE '18443|rpcPort = 18443|ZMQPubRawBlock|ZMQPubRawTx|support taproot|getzmqnotifications|pubrawblock|pubrawtx' chainreg/chainregistry.go | head -n 40 ===
+324:						rpcPort = 18443
+354:				ZMQBlockHost:           bitcoindMode.ZMQPubRawBlock,
+355:				ZMQTxHost:              bitcoindMode.ZMQPubRawTx,
+440:				"support taproot")
+450:		// If the getzmqnotifications api is available (was added in
+455:			zmqPubRawBlockURL, err := url.Parse(bitcoindMode.ZMQPubRawBlock)
+459:			zmqPubRawTxURL, err := url.Parse(bitcoindMode.ZMQPubRawTx)
+474:				if zmq[i].Type == "pubrawblock" {
+489:				if zmq[i].Type == "pubrawtx" {
+639:				"support taproot")
+
+=== grep -nE 'zmqpubrawblock|zmqpubrawtx|rpcuser|rpcpass|rpchost' lncfg/bitcoind.go ===
+19:	RPCHost              string        `long:"rpchost" description:"The daemon's rpc listening address. If a port is omitted, then the default port for the selected chain parameters will be used."`
+20:	RPCUser              string        `long:"rpcuser" description:"Username for RPC connections"`
+21:	RPCPass              string        `long:"rpcpass" default-mask:"-" description:"Password for RPC connections"`
+22:	ZMQPubRawBlock       string        `long:"zmqpubrawblock" description:"The address listening for ZMQ connections to deliver raw block notifications"`
+23:	ZMQPubRawTx          string        `long:"zmqpubrawtx" description:"The address listening for ZMQ connections to deliver raw transaction notifications"`
+
+=== sed -n '2240,2275p' config.go ===
+			conf.RPCUser = splitCookie[0]
+			conf.RPCPass = splitCookie[1]
+		}
+
+		if conf.RPCUser != "" && conf.RPCPass != "" {
+			// If all of RPCUser, RPCPass, ZMQBlockHost, and
+			// ZMQTxHost are set, we assume those parameters are
+			// good to use.
+			if conf.ZMQPubRawBlock != "" && conf.ZMQPubRawTx != "" {
+				return nil
+			}
+
+			// If RPCUser and RPCPass are set and RPCPolling is
+			// enabled, we assume the parameters are good to use.
+			if conf.RPCPolling {
+				return nil
+			}
+		}
+
+		// If not all of the parameters are set, we'll assume the user
+		// did this unintentionally.
+		if conf.RPCUser != "" || conf.RPCPass != "" ||
+			conf.ZMQPubRawBlock != "" || conf.ZMQPubRawTx != "" {
+
+			return fmt.Errorf("please set %[1]v.rpcuser and "+
+				"%[1]v.rpcpass (or %[1]v.rpccookie) together "+
+				"with %[1]v.zmqpubrawblock, %[1]v.zmqpubrawtx",
+				daemonName)
+		}
+	}
+
+	// If we're in simnet mode, then the running btcd instance won't read
+	// the RPC credentials from the configuration. So if ant wasn't
+	// specified the parameters, then we won't be able to start.
+	if cConfig.SimNet {
+		return fmt.Errorf("rpcuser and rpcpass must be set to your " +
+
+=== grep -nE 'txindex|fallbackfee|zmqpubraw|18444|18443' anttest/run_ant_three_operator.py anttest/run_ant_overcap.py sample-ant.conf docs/INSTALL.md | head -n 60 ===
+anttest/run_ant_three_operator.py:134:    ("a", 18443, 18444, 28332, 28333, None, 11009, 19735, 18080),
+anttest/run_ant_three_operator.py:135:    ("b", 19443, 19444, 29332, 29333, "127.0.0.1:18444", 11010, 19736, 18081),
+anttest/run_ant_three_operator.py:136:    ("c", 20443, 20444, 30332, 30333, "127.0.0.1:18444", 11011, 19737, 18082),
+anttest/run_ant_three_operator.py:148:            "--bitcoind.zmqpubrawblock=tcp://127.0.0.1:%d" % zmq_b,
+anttest/run_ant_three_operator.py:149:            "--bitcoind.zmqpubrawtx=tcp://127.0.0.1:%d" % zmq_t,
+anttest/run_ant_three_operator.py:229:                "dnsseed=0", "txindex=1", "fallbackfee=0.00001",
+anttest/run_ant_three_operator.py:233:                "zmqpubrawblock=tcp://127.0.0.1:%d" % zmq_b,
+anttest/run_ant_three_operator.py:234:                "zmqpubrawtx=tcp://127.0.0.1:%d" % zmq_t,
+anttest/run_ant_overcap.py:137:                ("a", 18443, 18444, 28332, 28333, None),
+anttest/run_ant_overcap.py:138:                ("b", 19443, 19444, 29332, 29333, "127.0.0.1:18444")]:
+anttest/run_ant_overcap.py:143:                "dnsseed=0", "txindex=1", "fallbackfee=0.00001",
+anttest/run_ant_overcap.py:147:                "zmqpubrawblock=tcp://127.0.0.1:%d" % zmq_b,
+anttest/run_ant_overcap.py:148:                "zmqpubrawtx=tcp://127.0.0.1:%d" % zmq_t,
+anttest/run_ant_overcap.py:175:                ("a", 11009, 19735, 18080, 18443, 28332, 28333),
+anttest/run_ant_overcap.py:185:                      "--bitcoind.zmqpubrawblock=tcp://127.0.0.1:%d" % zmq_b,
+anttest/run_ant_overcap.py:186:                      "--bitcoind.zmqpubrawtx=tcp://127.0.0.1:%d" % zmq_t,
+sample-ant.conf:845:;   bitcoind.zmqpubrawblock=
+sample-ant.conf:847:;   bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332
+sample-ant.conf:850:;   bitcoind.zmqpubrawtx=
+sample-ant.conf:852:;   bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333
+docs/INSTALL.md:307:an out of the box `ant` instance. We don't require `--txindex` when running
+docs/INSTALL.md:308:with `bitcoind` or `btcd` but activating the `txindex` will generally make
+docs/INSTALL.md:344:      --bitcoind.zmqpubrawblock=                              The address listening for ZMQ connections to deliver raw block notifications
+docs/INSTALL.md:345:      --bitcoind.zmqpubrawtx=                                 The address listening for ZMQ connections to deliver raw transaction notifications
+docs/INSTALL.md:377:hours. Note that adding `--txindex` is optional, as it will take longer to sync
+docs/INSTALL.md:439:Note that adding `-txindex` is optional, as it will take longer to sync the
+docs/INSTALL.md:454:- Configure the `bitcoind` instance for ZMQ with `-zmqpubrawblock` and
+docs/INSTALL.md:455:  `-zmqpubrawtx`. These options must each use their own unique address in order
+docs/INSTALL.md:457:  `-zmqpubrawblock=tcp://127.0.0.1:28332` and
+docs/INSTALL.md:458:  `-zmqpubrawtx=tcp://127.0.0.1:28333`).
+docs/INSTALL.md:473:zmqpubrawblock=tcp://127.0.0.1:28332
+docs/INSTALL.md:474:zmqpubrawtx=tcp://127.0.0.1:28333
+docs/INSTALL.md:487:       --bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332 \
+docs/INSTALL.md:488:       --bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333 \
+docs/INSTALL.md:500:  `bitcoind.zmqpubrawblock` and `bitcoind.zmqpubrawtx` options. Otherwise, `ant`
+docs/INSTALL.md:502:- You must ensure the same addresses are used for the `bitcoind.zmqpubrawblock`
+docs/INSTALL.md:503:  and `bitcoind.zmqpubrawtx` options passed to `ant` as for the `zmqpubrawblock`
+docs/INSTALL.md:504:  and `zmqpubrawtx` passed in the `bitcoind` options respectively.
+
+=== grep -nE 'NoSeedBackup|CreateDefaultWallet|LoadAndUnlockManaged|DefaultPublicPassphrase' config.go config_builder.go | head -n 30 ===
+config.go:70:	defaultNoSeedBackup                  = false
+config.go:475:	NoSeedBackup             bool   `long:"noseedbackup" description:"If true, NO SEED WILL BE EXPOSED -- EVER, AND THE WALLET WILL BE ENCRYPTED USING THE DEFAULT PASSPHRASE. THIS FLAG IS ONLY FOR TESTING AND SHOULD NEVER BE USED ON MAINNET."`
+config.go:796:		NoSeedBackup:       defaultNoSeedBackup,
+config.go:1768:	case cfg.NoSeedBackup && cfg.WalletUnlockPasswordFile != "":
+config_builder.go:464:	if d.cfg.NoSeedBackup || autoUnlockFromFile {
+config_builder.go:491:	case d.cfg.NoSeedBackup:
+config_builder.go:494:				d.pwService.LoadAndUnlockManaged(
+config_builder.go:495:					lnwallet.DefaultPublicPassphrase,
+config_builder.go:509:				d.pwService.CreateDefaultWallet(
+config_builder.go:510:					ctx, lnwallet.DefaultPublicPassphrase,
+config_builder.go:542:			d.pwService.LoadAndUnlockManaged(pwBytes, pwBytes, 0)
+config_builder.go:656:		if !d.cfg.NoSeedBackup {
+
+=== grep -nE 'Name:.*(create|unlock)' cmd/commands/cmd_walletunlocker.go ===
+46:	Name:     "create",
+478:	Name:     "unlock",
+852:	Name:      "createwatchonly",
+
+=== sed -n '1598,1670p' config.go ===
+	if cfg.Autopilot.MaxChannelSize > int64(MaxFundingAmount) {
+		cfg.Autopilot.MaxChannelSize = int64(MaxFundingAmount)
+	}
+
+	// We'll now construct the network directory which will be where we
+	// store all the data specific to this chain/network.
+	cfg.networkDir = filepath.Join(
+		cfg.DataDir, defaultChainSubDirname, BitcoinChainName,
+		lncfg.NormalizeNetwork(cfg.ActiveNetParams.Name),
+	)
+
+	// If a custom macaroon directory wasn't specified and the data
+	// directory has changed from the default path, then we'll also update
+	// the path for the macaroons to be generated.
+	if cfg.AdminMacPath == "" {
+		cfg.AdminMacPath = filepath.Join(
+			cfg.networkDir, defaultAdminMacFilename,
+		)
+	}
+	if cfg.ReadMacPath == "" {
+		cfg.ReadMacPath = filepath.Join(
+			cfg.networkDir, defaultReadMacFilename,
+		)
+	}
+	if cfg.InvoiceMacPath == "" {
+		cfg.InvoiceMacPath = filepath.Join(
+			cfg.networkDir, defaultInvoiceMacFilename,
+		)
+	}
+
+	towerDir := filepath.Join(
+		cfg.Watchtower.TowerDir, BitcoinChainName,
+		lncfg.NormalizeNetwork(cfg.ActiveNetParams.Name),
+	)
+
+	// Create the ant directory and all other sub-directories if they don't
+	// already exist. This makes sure that directory trees are also created
+	// for files that point to outside the antdir.
+	dirs := []string{
+		antDir, cfg.DataDir, cfg.networkDir,
+		cfg.LetsEncryptDir, towerDir, cfg.graphDatabaseDir(),
+		filepath.Dir(cfg.TLSCertPath), filepath.Dir(cfg.TLSKeyPath),
+		filepath.Dir(cfg.AdminMacPath), filepath.Dir(cfg.ReadMacPath),
+		filepath.Dir(cfg.InvoiceMacPath),
+		filepath.Dir(cfg.Tor.PrivateKeyPath),
+		filepath.Dir(cfg.Tor.WatchtowerKeyPath),
+	}
+	for _, dir := range dirs {
+		if err := makeDirectory(dir); err != nil {
+			return nil, err
+		}
+	}
+
+	// Similarly, if a custom back up file path wasn't specified, then
+	// we'll update the file location to match our set network directory.
+	if cfg.BackupFilePath == "" {
+		cfg.BackupFilePath = filepath.Join(
+			cfg.networkDir, chanbackup.DefaultBackupFileName,
+		)
+	}
+
+	// Append the network type to the log directory so it is "namespaced"
+	// per network in the same fashion as the data directory.
+	cfg.LogDir = filepath.Join(
+		cfg.LogDir, BitcoinChainName,
+		lncfg.NormalizeNetwork(cfg.ActiveNetParams.Name),
+	)
+
+	if err := cfg.LogConfig.Validate(); err != nil {
+		return nil, mkErr("error validating logging config: %w", err)
+	}
+
+	// If a sub-log manager was not already created, then we'll create one
+
+=== grep -nE 'DefaultBackupFileName|DefaultTempBackupFileName|DefaultChanBackupArchiveDirName|archiveDirPermissions' chanbackup/backupfile.go ===
+15:	// DefaultBackupFileName is the default name of the auto updated static
+17:	DefaultBackupFileName = "channel.backup"
+19:	// DefaultTempBackupFileName is the default name of the temporary SCB
+22:	DefaultTempBackupFileName = "temp-dont-use.backup"
+24:	// DefaultChanBackupArchiveDirName is the default name of the directory
+26:	DefaultChanBackupArchiveDirName = "chan-backup-archives"
+70:		backupFileDir, DefaultTempBackupFileName,
+73:		backupFileDir, DefaultChanBackupArchiveDirName,
+216:	const archiveDirPermissions = 0o700
+217:	err = os.MkdirAll(b.archiveDir, archiveDirPermissions)
+
+=== grep -nE 'ChannelDBName|MacaroonDBName|WalletDBName|DecayedLogDbName|BoltBackend |Backend:.*BoltBackend' lncfg/db.go | head -n 20 ===
+30:	ChannelDBName     = "channel.db"
+31:	MacaroonDBName    = "macaroons.db"
+32:	DecayedLogDbName  = "sphinxreplay.db"
+35:	WalletDBName      = "wallet.db"
+38:	SqliteChannelDBName  = "channel.sqlite"
+40:	SqliteWalletDBName   = "wallet.sqlite"
+45:	BoltBackend                = "boat"
+115:		Backend:             BoltBackend,
+199:	if db.NoGraphCache && db.Backend != BoltBackend {
+273:	// creates wallet.db via kvdb.GetBoltBackend when absent), this probe
+328:		boatWalletPath := filepath.Join(walletDBPath, WalletDBName)
+536:			logger, "postgres", walletDBPath, WalletDBName,
+539:			logger, "postgres", chanDBPath, ChannelDBName,
+577:			SqliteChannelDBName, NSChannelDB,
+597:			SqliteChannelDBName, NSDecayedLogDB,
+607:			SqliteChannelDBName, NSTowerClientDB,
+650:			logger, "sqlite", walletDBPath, WalletDBName,
+653:			logger, "sqlite", chanDBPath, ChannelDBName,
+676:		DBFileName:        ChannelDBName,
+689:		DBFileName:        MacaroonDBName,
+
+=== sed -n '2082,2092p' config.go ===
+// graphDatabaseDir returns the default directory where the local boat graph db
+// files are stored.
+func (c *Config) graphDatabaseDir() string {
+	return filepath.Join(
+		c.DataDir, defaultGraphSubDirname,
+		lncfg.NormalizeNetwork(c.ActiveNetParams.Name),
+	)
+}
+
+// ImplementationConfig returns the configuration of what actual implementations
+// should be used when creating the main ant instance.
+
+=== grep -nE 'adminMacaroonFilePermissions|saveMacaroon' ant.go | head -n 20 ===
+54:	// adminMacaroonFilePermissions is the file permission that is used for
+66:	adminMacaroonFilePermissions = 0640
+1088:// saveMacaroon bakes a macaroon with the specified macaroon permissions and
+1090:func saveMacaroon(ctx context.Context, svc *macaroons.Service, filename string,
+1119:		err := saveMacaroon(
+1129:		err := saveMacaroon(
+1139:		err := saveMacaroon(
+1141:			adminMacaroonFilePermissions,
+
+=== sed -n '1111,1150p' ant.go ===
+func genDefaultMacaroons(ctx context.Context, svc *macaroons.Service,
+	admFile, roFile, invoiceFile string) error {
+
+	// First, we'll generate a macaroon that only allows the caller to
+	// access invoice related calls. This is useful for merchants and other
+	// services to allow an isolated instance that can only query and
+	// modify invoices.
+	if !lnrpc.FileExists(invoiceFile) {
+		err := saveMacaroon(
+			ctx, svc, invoiceFile, invoicePermissions, 0644,
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	// Generate the read-only macaroon and write it to a file.
+	if !lnrpc.FileExists(roFile) {
+		err := saveMacaroon(
+			ctx, svc, roFile, readPermissions, 0644,
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	// Generate the admin macaroon and write it to a file.
+	if !lnrpc.FileExists(admFile) {
+		err := saveMacaroon(
+			ctx, svc, admFile, adminPermissions(),
+			adminMacaroonFilePermissions,
+		)
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+
+=== grep -nE 'WriteFile.*0644|WriteFile.*0600' cert/selfsigned.go ===
+297:		err := os.WriteFile(certFile, certBytes, 0644)
+304:		err := os.WriteFile(keyFile, keyBytes, 0600)
+
+=== grep -nE 'defaultRPCPort|defaultRPCHostPort|Value:.*mainnet|Name:.*network|macPath = filepath.Join|tlsCertPath = filepath.Join' cmd/commands/main.go ===
+37:	defaultRPCPort          = "11009"
+38:	defaultRPCHostPort      = "localhost:" + defaultRPCPort
+227:		genericDialer := lncfg.ClientAddressDialer(defaultRPCPort)
+311:		macPath = filepath.Join(
+325:		tlsCertPath = filepath.Join(antDir, defaultTLSCertFilename)
+356:			Value:  defaultRPCHostPort,
+388:			Name: "network, n",
+392:			Value:  "mainnet",
+
+=== grep -rnE 'Name:.*(getinfo|version|connect|newaddress|walletbalance|openchannel|addinvoice|payinvoice|listchannels|listinvoices|stop)' cmd/commands/commands.go cmd/commands/cmd_version.go cmd/commands/cmd_open_channel.go cmd/commands/cmd_invoice.go cmd/commands/cmd_payments.go ===
+cmd/commands/commands.go:302:	Name:      "newaddress",
+cmd/commands/commands.go:915:	Name:      "connect",
+cmd/commands/commands.go:977:	Name:     "disconnect",
+cmd/commands/commands.go:1667:	Name:     "walletbalance",
+cmd/commands/commands.go:1757:	Name:   "getinfo",
+cmd/commands/commands.go:1832:	Name:     "listchannels",
+cmd/commands/commands.go:2366:	Name:  "stop",
+cmd/commands/cmd_version.go:13:	Name:  "version",
+cmd/commands/cmd_open_channel.go:81:	Name:     "openchannel",
+cmd/commands/cmd_open_channel.go:123:			Name:  "connect",
+cmd/commands/cmd_open_channel.go:773:	Name:     "batchopenchannel",
+cmd/commands/cmd_invoice.go:15:	Name:     "addinvoice",
+cmd/commands/cmd_invoice.go:322:	Name:     "listinvoices",
+cmd/commands/cmd_payments.go:913:	Name:     "payinvoice",
+
+=== grep -nE 'node_key|local_amt|sat_per_vbyte' cmd/commands/cmd_open_channel.go | head -n 20 ===
+90:	the node_key must be provided, rather than the peer_id. This is
+108:	either the --conf_target or --sat_per_vbyte arguments. This is
+118:			Name: "node_key",
+127:			Name: "local_amt",
+136:				"time as local_amt",
+147:				"outpoints in local_amt",
+183:			Usage:  "Deprecated, use sat_per_vbyte instead.",
+187:			Name: "sat_per_vbyte",
+320:	// Check that only the field sat_per_vbyte or the deprecated field
+323:		ctx, "sat_per_vbyte", "sat_per_byte",
+348:	case ctx.IsSet("node_key"):
+349:		nodePubHex, err := hex.DecodeString(ctx.String("node_key"))
+368:	// As soon as we can confirm that the node's node_key was set, rather
+393:	case ctx.IsSet("local_amt"):
+394:		req.LocalFundingAmount = int64(ctx.Int("local_amt"))
+404:		return fmt.Errorf("either local_amt or fundmax must be " +
+408:	// The fundmax flag is NOT allowed to be combined with local_amt above.
+782:	antcli batchopenchannel --sat_per_vbyte=5 '[{
+809:	either the --conf_target or --sat_per_vbyte arguments. This is optional.
+820:			Name: "sat_per_vbyte",
+
+=== grep -nE '"amt"|fee_limit|pay_req|"timeout"|"force"|"json"' cmd/commands/cmd_invoice.go cmd/commands/cmd_payments.go | head -n 40 ===
+cmd/commands/cmd_invoice.go:39:			Name:  "amt",
+cmd/commands/cmd_invoice.go:145:	amt = ctx.Int64("amt")
+cmd/commands/cmd_invoice.go:147:	if !ctx.IsSet("amt") && !ctx.IsSet("amt_msat") && args.Present() {
+cmd/commands/cmd_invoice.go:408:	ArgsUsage:   "pay_req",
+cmd/commands/cmd_invoice.go:411:			Name:  "pay_req",
+cmd/commands/cmd_invoice.go:426:	case ctx.IsSet("pay_req"):
+cmd/commands/cmd_invoice.go:427:		payreq = ctx.String("pay_req")
+cmd/commands/cmd_invoice.go:431:		return fmt.Errorf("pay_req argument missing")
+cmd/commands/cmd_payments.go:74:		Name: "json",
+cmd/commands/cmd_payments.go:162:			Name:  "pay_req",
+cmd/commands/cmd_payments.go:166:			Name: "fee_limit",
+cmd/commands/cmd_payments.go:171:			Name: "fee_limit_percent",
+cmd/commands/cmd_payments.go:177:			Name: "timeout",
+cmd/commands/cmd_payments.go:218:	to be passed using the --pay_req argument.
+cmd/commands/cmd_payments.go:231:		"--pay_req=R [--pay_addr=H]",
+cmd/commands/cmd_payments.go:276:	case ctx.IsSet("fee_limit") && ctx.IsSet("fee_limit_percent"):
+cmd/commands/cmd_payments.go:277:		return 0, fmt.Errorf("either fee_limit or fee_limit_percent " +
+cmd/commands/cmd_payments.go:280:	case ctx.IsSet("fee_limit"):
+cmd/commands/cmd_payments.go:281:		return ctx.Int64("fee_limit"), nil
+cmd/commands/cmd_payments.go:283:	case ctx.IsSet("fee_limit_percent"):
+cmd/commands/cmd_payments.go:287:			(amt*ctx.Int64("fee_limit_percent") + 99) / 100
+cmd/commands/cmd_payments.go:353:	if ctx.IsSet("pay_req") {
+cmd/commands/cmd_payments.go:355:			PaymentRequest:    StripPrefix(ctx.String("pay_req")),
+cmd/commands/cmd_payments.go:356:			Amt:               ctx.Int64("amt"),
+cmd/commands/cmd_payments.go:404:	if ctx.IsSet("amt") {
+cmd/commands/cmd_payments.go:405:		amount = ctx.Int64("amt")
+cmd/commands/cmd_payments.go:543:	pmtTimeout := ctx.Duration("timeout")
+cmd/commands/cmd_payments.go:622:		if !ctx.Bool("force") {
+cmd/commands/cmd_payments.go:917:	This command is a shortcut for 'sendpayment --pay_req='.
+cmd/commands/cmd_payments.go:919:	ArgsUsage: "pay_req",
+cmd/commands/cmd_payments.go:922:			Name: "amt",
+cmd/commands/cmd_payments.go:938:	case ctx.IsSet("pay_req"):
+cmd/commands/cmd_payments.go:939:		payReq = ctx.String("pay_req")
+cmd/commands/cmd_payments.go:943:		return fmt.Errorf("pay_req argument missing")
+cmd/commands/cmd_payments.go:948:		Amt:               ctx.Int64("amt"),
+cmd/commands/cmd_payments.go:1133:			Name:  "amt",
+cmd/commands/cmd_payments.go:1137:			Name: "fee_limit",
+cmd/commands/cmd_payments.go:1142:			Name: "fee_limit_percent",
+cmd/commands/cmd_payments.go:1224:	case ctx.IsSet("amt"):
+cmd/commands/cmd_payments.go:1225:		amt = ctx.Int64("amt")
+
+=== grep -nE 'listen=:9735|rpclisten=localhost:10009|restlisten=localhost:8080|maxchansize|wumbo|basefee|feerate|trickledelay|addpeer|backupfilepath' sample-ant.conf | head -n 50 ===
+166:;   listen=:9735
+182:;   rpclisten=localhost:10009
+185:;   rpclisten=localhost:10009
+193:;   restlisten=localhost:8080
+247:; addpeer=02aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@127.0.0.1:19735
+319:;   backupfilepath=~/.ant/data/chain/bitcoin/${network}/channel.backup
+321:;   backupfilepath=~/.ant/data/chain/bitcoin/mainnet/channel.backup
+381:; For wumbo channels this limit is 1,000,000,000 satoshis (10 BTC).
+385:;   maxchansize=<see explanations above>
+387:;   maxchansize=10000000
+566:; trickledelay=1000
+701:; wumbo size (16777215 sats). The minimum value of 3 is applied to all channels
+712:; wumbo size (16777215). The minimum value of 144 is applied to all channels
+733:; bitcoin.basefee=1000
+736:; charged is basefee + (amount * feerate / 1000000), where amount is the
+738:; bitcoin.feerate=1
+893:; neutrino.addpeer=
+979:; autopilot.maxchansize=16777215
+1444:; protocol.wumbo-channels=false
+2211:; sweeper.maxfeerate=1000
+2222:; at sweeper.maxfeerate. Check the budget config options for more details.
+
+=== grep -nE 'AppMajor|AppMinor|AppPatch|AppPreRelease =' build/version.go ===
+43:	// AppMajor defines the major version of this binary.
+44:	AppMajor uint = 0
+46:	// AppMinor defines the minor version of this binary.
+47:	AppMinor uint = 21
+49:	// AppPatch defines the application patch for this binary.
+50:	AppPatch uint = 99
+54:	AppPreRelease = "beta"
+88:	version := fmt.Sprintf("%d.%d.%d", AppMajor, AppMinor, AppPatch)
+
+=== sed -n '5365,5395p' funding/manager.go ===
+			}
+
+			// Query the sweeper storage to make sure we don't use
+			// an unconfirmed utxo still in use by the sweeper
+			// subsystem.
+			return !f.cfg.IsSweeperOutpoint(u.OutPoint)
+		},
+		ZeroConf:         zeroConf,
+		OptionScidAlias:  scid,
+		ScidAliasFeature: scidFeatureVal,
+		Memo:             msg.Memo,
+		TapscriptRoot:    tapscriptRoot,
+	}
+
+	reservation, err := f.cfg.Wallet.InitChannelReservation(req)
+	if err != nil {
+		msg.Err <- err
+		return
+	}
+
+	if zeroConf {
+		// Store the alias for zero-conf channels in the underlying
+		// partial channel state.
+		aliasScid, err := f.cfg.AliasManager.RequestAlias()
+		if err != nil {
+			msg.Err <- err
+			return
+		}
+
+		reservation.AddAlias(aliasScid)
+	}
+
+=== grep -nE 'OVER_CAP_SATS|funded ANT A|sendtoaddress.*150|generatetoaddress.*105|mine.*105|105 blocks' anttest/run_ant_overcap.py ===
+37:OVER_CAP_SATS = 10100000000
+165:        # the first block is spendable, 50 BTC. Mine 105 blocks so
+168:                        "generatetoaddress", 105, addr, timeout=600)
+169:        note("mined 105 blocks, last %s" % mined[-1])
+208:                       "sendtoaddress", newaddr["address"], 150)
+209:        note("funded ANT A 150 BTC, txid %s" % txid)
+236:               "--local_amt=%d" % OVER_CAP_SATS, "--sat_per_vbyte=2"]
+267:            "attempted_sats": OVER_CAP_SATS,
+
+=== grep -nE 'MsgHashTag' netann/msg_hash.go; grep -nE 'signatureTagPrefix' boat12/signature.go; grep -nE 'pathIDKeyTag' boat12handler/path_id.go; grep -nE 'boat12-offers' lncfg/protocol.go ===
+7:// MsgHashTag will prefix the message name and the field name in order to
+9:const MsgHashTag = "aether"
+16:	tag := []byte(MsgHashTag)
+12:	// signatureTagPrefix is the literal prefix for all BOAT 12 signature
+14:	signatureTagPrefix = "aether"
+30:const InvoiceSignatureTag = signatureTagPrefix + tagMsgInvoice +
+51:	tag := signatureTagPrefix + messageName + fieldName
+74:	tag := signatureTagPrefix + messageName + fieldName
+15:	// pathIDKeyTag tags the hash of the node secret that path ids are
+17:	pathIDKeyTag = "boat12/path-id"
+78:		key: *chainhash.TaggedHash([]byte(pathIDKeyTag), shared[:]),
+131:	Boat12Offers bool `long:"boat12-offers" description:"receive BOAT 12 payments to offers of this node. Needs db.use-native-sql, onion messages and route blinding"`

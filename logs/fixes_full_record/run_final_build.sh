@@ -7,7 +7,7 @@ export TMPDIR="$HOME/workspace/ant_tmpbuild/tmp"
 mkdir -p "$TMPDIR"
 R="$HOME/workspace/ant/logs/fixes_full_record"
 LOG="$R/99_final_stamped_build_verify.log"
-COMMIT="b1e06165312ee958e245ce65be48b090e11cd695"
+COMMIT="5689830554b0eabf4ddc7133b647d80ebfc85e85"
 start=$(date -u +%s)
 { echo "=== STEP 99: final stamped build and push verification ==="; echo "Started UTC: $(date -u '+%Y-%m-%d %H:%M:%S')"; echo "Commit: $COMMIT"; } > "$LOG"
 python3 - >> "$LOG" 2>&1 <<'PY'

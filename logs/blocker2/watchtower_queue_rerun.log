@@ -1,0 +1,20 @@
+=== RUN   TestDiskOverflowQueue
+=== PAUSE TestDiskOverflowQueue
+=== CONT  TestDiskOverflowQueue
+=== RUN   TestDiskOverflowQueue/overflow_to_disk
+=== PAUSE TestDiskOverflowQueue/overflow_to_disk
+=== RUN   TestDiskOverflowQueue/startup_with_smaller_buffer_size
+=== PAUSE TestDiskOverflowQueue/startup_with_smaller_buffer_size
+=== RUN   TestDiskOverflowQueue/start_stop_queue
+=== PAUSE TestDiskOverflowQueue/start_stop_queue
+=== CONT  TestDiskOverflowQueue/overflow_to_disk
+=== CONT  TestDiskOverflowQueue/start_stop_queue
+=== CONT  TestDiskOverflowQueue/startup_with_smaller_buffer_size
+=== NAME  TestDiskOverflowQueue/start_stop_queue
+    queue_test.go:252: Restarted queue 90 times
+--- PASS: TestDiskOverflowQueue (0.00s)
+    --- PASS: TestDiskOverflowQueue/overflow_to_disk (0.81s)
+    --- PASS: TestDiskOverflowQueue/startup_with_smaller_buffer_size (2.11s)
+    --- PASS: TestDiskOverflowQueue/start_stop_queue (26.63s)
+PASS
+ok  	github.com/novamailinc/ant/watchtower/wtclient	26.677s

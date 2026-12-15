@@ -11,7 +11,9 @@ import (
 
 // TestNegativeHandshakeOldLightningPrologueRefused is the live Noise
 // level negative handshake test. The old Lightning wire used the
-// Noise prologue string "Lightning". ANT uses the prologue "aether".
+// Noise prologue string "Lightning". ANT uses the identity prologue
+// from the netid package, which binds the wire service name, the
+// network identifier, the peer magic and the user agent.
 // An initiator speaking the old Lightning prologue must fail the
 // handshake against an ANT responder, and the reverse direction must
 // fail too. The exact error is recorded by the test run log.

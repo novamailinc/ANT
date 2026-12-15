@@ -1,22 +1,22 @@
 === STEP 99: final stamped build and push verification ===
-Started UTC: 2026-12-14 00:23:23
-Commit: b1e06165312ee958e245ce65be48b090e11cd695
-remote main head b1e06165312ee958e245ce65be48b090e11cd695
+Started UTC: 2026-12-14 00:41:39
+Commit: 5689830554b0eabf4ddc7133b647d80ebfc85e85
+remote main head 5689830554b0eabf4ddc7133b647d80ebfc85e85
+commit 5689830554b0eabf4ddc7133b647d80ebfc85e85 ANT four task pass: skipped cases, bitcoind suite, upstream control, clock check, ant invoice prefix
 commit b1e06165312ee958e245ce65be48b090e11cd695 ANT four task pass: skipped cases, bitcoind suite, upstream control, clock check, ant invoice prefix
 commit de3ee688afb8d8e3c061be478bf5f7161e537b25 ANT fix every failed test: full itest 392 cases pass in 8 tranches, fundmax wumbo opt out, watchtower loopback listen, harness waits widened, final verification logs
-commit 9fc910b182d7fdea265552fa8f6a2e5edf1ac0a6 ANT fixes rerun: full Phase 1 and Phase 2 logs, master report, itest max channel size fix, live negative handshake
 readback zpay32/encode.go bytes 10645 ant prefix present True
 readback reports/ANT_BOAT_SPECIFICATION.md bytes 12554 ant prefix present True
 readback lntest/miner/bitcoind_miner.go bytes 23211 ant prefix present True
 verify exit code: 0
 ant build exit code: 0
 antcli build exit code: 0
--rwxrwx--- 1 root nogroup 117360234 Dec 14 00:33 /home/hatch/workspace/ant_build/ant
--rwxrwx--- 1 root nogroup  98777984 Dec 14 00:35 /home/hatch/workspace/ant_build/antcli
+-rwxrwx--- 1 root nogroup 117360234 Dec 14 00:42 /home/hatch/workspace/ant_build/ant
+-rwxrwx--- 1 root nogroup  98777984 Dec 14 00:42 /home/hatch/workspace/ant_build/antcli
 ant version:
-ant version 0.21.99-beta commit=b1e06165312ee958e245ce65be48b090e11cd695
+ant version 0.21.99-beta commit=5689830554b0eabf4ddc7133b647d80ebfc85e85
 antcli version:
-antcli version 0.21.99-beta commit=b1e06165312ee958e245ce65be48b090e11cd695
+antcli version 0.21.99-beta commit=5689830554b0eabf4ddc7133b647d80ebfc85e85
 
-Finished UTC: 2026-12-14 00:35:55
-Duration seconds: 752
+Finished UTC: 2026-12-14 00:42:40
+Duration seconds: 61

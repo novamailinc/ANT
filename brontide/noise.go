@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/btcsuite/btcd/btcec/v2"
+	"github.com/novamailinc/ant/aether/netid"
 	"github.com/novamailinc/ant/keychain"
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/crypto/hkdf"
@@ -62,9 +63,13 @@ var (
 	// message because the prior message has not been fully flushed.
 	ErrMessageNotFlushed = errors.New("prior message not flushed")
 
-	// aetherPrologue is the noise prologue that is used to initialize
-	// the brontide noise handshake.
-	aetherPrologue = []byte("aether")
+	// aetherPrologue is the Noise prologue that initializes every
+	// brontide handshake. It binds the wire service name, the network
+	// identifier, the peer magic and the user agent from the netid
+	// package into the handshake digest, so a peer that differs in
+	// any one of those fields is refused during act one. See
+	// netid.PrologueFor for the exact byte layout.
+	aetherPrologue = netid.NoisePrologue()
 
 	// ephemeralGen is the default ephemeral key generator, used to derive a
 	// unique ephemeral key for each brontide handshake.
@@ -428,12 +433,13 @@ type Machine struct {
 	pooledBodyBuf *[]byte
 }
 
-// NewBrontideMachine creates a new instance of the brontide state-machine. If
-// the responder (listener) is creating the object, then the remotePub should
-// be nil. The handshake state within brontide is initialized using the ascii
-// string "aether" as the prologue. The last parameter is a set of variadic
-// arguments for adding additional options to the brontide Machine
-// initialization.
+// NewBrontideMachine creates a new instance of the brontide state machine.
+// If the responder is creating the object, then the remotePub should be
+// nil. The handshake state is initialized with the AETHER prologue from
+// the netid package, which binds the wire service name, the network
+// identifier, the peer magic and the user agent. The last parameter is a
+// set of variadic arguments for adding additional options to the brontide
+// Machine initialization.
 func NewBrontideMachine(initiator bool, localKey keychain.SingleKeyECDH,
 	remotePub *btcec.PublicKey, options ...func(*Machine)) *Machine {
 

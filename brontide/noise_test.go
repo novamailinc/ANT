@@ -303,12 +303,16 @@ func TestWriteMessageChunking(t *testing.T) {
 }
 
 // TestAetherHandshakeVectors ensures that the AETHER handshake
-// (BOAT 8 shape, AETHER prologue) produces the exact byte stream
-// below for the fixed keys and ephemerals. This is the deliberate
-// AETHER break of the BOAT 8 test vectors: the prologue is "aether",
-// not "lightning", so an ANT node only handshakes with another ANT
-// node. The live proof that two ANT nodes handshake is the combined
-// regtest, where A connects to B and opens a channel.
+// produces the exact byte stream below for the fixed keys and
+// ephemerals. The prologue binds the wire service name, the network
+// identifier, the peer magic and the user agent, as defined by
+// netid.PrologueFor, so an ANT node only handshakes with a peer that
+// carries the exact ANT identity. The vectors were regenerated when
+// the identity fields were bound into the prologue and again for
+// the version 1.0.0 user agent. Only the
+// authentication tags changed. The session keys and the transport
+// vectors below are unchanged, because the prologue enters the
+// handshake digest and not the chaining key.
 func TestAetherHandshakeVectors(t *testing.T) {
 	t.Parallel()
 
@@ -374,8 +378,8 @@ func TestAetherHandshakeVectors(t *testing.T) {
 	actOne, err := initiator.GenActOne()
 	require.NoError(t, err, "unable to generate act one")
 	expectedActOne, err := hex.DecodeString("00036360e856310ce5d294e" +
-		"8be33fc807077dc56ac80d95d9cd4ddbd21325eff73f75e556979b6878e231" +
-		"c4882d33eb699fa")
+		"8be33fc807077dc56ac80d95d9cd4ddbd21325eff73f71c7693860de" +
+		"f7f2e71a68539a458235e")
 	require.NoError(t, err, "unable to parse expected act one")
 	if !bytes.Equal(expectedActOne, actOne[:]) {
 		t.Fatalf("act one mismatch: expected %x, got %x",
@@ -394,9 +398,9 @@ func TestAetherHandshakeVectors(t *testing.T) {
 	// test vectors.
 	actTwo, err := responder.GenActTwo()
 	require.NoError(t, err, "unable to generate act two")
-	expectedActTwo, err := hex.DecodeString("0002466d7fcae563e5cb09a0" +
-		"d1870bb580344804617879a14949cf22285f1bae3f27967cf1f0292f261" +
-		"25d4d9c868d3d81a6")
+	expectedActTwo, err := hex.DecodeString("0002466d7fcae563e5cb09a" +
+		"0d1870bb580344804617879a14949cf22285f1bae3f27efb8acad186" +
+		"b584d179ab1cb580cc28c")
 	require.NoError(t, err, "unable to parse expected act two")
 	if !bytes.Equal(expectedActTwo, actTwo[:]) {
 		t.Fatalf("act two mismatch: expected %x, got %x",
@@ -414,8 +418,8 @@ func TestAetherHandshakeVectors(t *testing.T) {
 	actThree, err := initiator.GenActThree()
 	require.NoError(t, err, "unable to generate act three")
 	expectedActThree, err := hex.DecodeString("00b9e3a702e93e3a9948c2e" +
-		"d6e5fd7590a6e1c3a0344cfc9d5b57357049aa223553682321ea50dcdb272" +
-		"82669cf2bfa0fb9df60bfb094bf65d467286d4b885691be0")
+		"d6e5fd7590a6e1c3a0344cfc9d5b57357049aa2235536fc18e388e8c" +
+		"6ecc290fea270b062f5a718f3f7dc3edb76ad9635add5b84217e8")
 	require.NoError(t, err, "unable to parse expected act three")
 	if !bytes.Equal(expectedActThree, actThree[:]) {
 		t.Fatalf("act three mismatch: expected %x, got %x",

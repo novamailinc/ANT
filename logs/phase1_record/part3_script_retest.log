@@ -1,0 +1,134 @@
+RETEST AFTER PORT AND DIRECTION ALIGNMENT 2026-12-14T11:14:15Z
+syntax ok
+Operator B preparation plan
+Network: regtest only
+Base directory: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/evidence
+Will write: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/bitcoin.conf
+Will write: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant/ant.conf
+Private services in generated config: loopback only
+Bitcoin Core RPC 127.0.0.1:18443, ZMQ 127.0.0.1:28332 and 127.0.0.1:28333
+ANT gRPC 127.0.0.1:11009, ANT REST 127.0.0.1:18080
+Peer ports for the other operator, chosen network option only:
+Bitcoin Core peer 18444, ANT peer 19735
+Dry run only. Nothing was created.
+dry exit 0
+Operator B preparation plan
+Network: regtest only
+Base directory: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/evidence
+Will write: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/bitcoin.conf
+Will write: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant/ant.conf
+Private services in generated config: loopback only
+Bitcoin Core RPC 127.0.0.1:18443, ZMQ 127.0.0.1:28332 and 127.0.0.1:28333
+ANT gRPC 127.0.0.1:11009, ANT REST 127.0.0.1:18080
+Peer ports for the other operator, chosen network option only:
+Bitcoin Core peer 18444, ANT peer 19735
+Created fresh directories and config files under /home/hatch/workspace/ant/logs/phase1_record/script_retest_base
+
+Placeholders still needing real values from Nova:
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/bitcoin.conf:8:# Replace every REPLACE_ME placeholder before starting. Never add a
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/bitcoin.conf:36:# bind=REPLACE_ME_OVERLAY_ADDRESS:18444
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant/ant.conf:8:; Replace every REPLACE_ME placeholder before starting. The prepare
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant/ant.conf:28:; externalip=REPLACE_ME_REACHABLE_HOST:19735
+
+Next steps:
+1. Read both config files and confirm regtest and loopback bindings.
+2. Replace every REPLACE_ME placeholder with the value Nova gives you.
+3. Start Bitcoin Core, then start ANT, then Operator A dials your PC.
+4. Create your fresh wallet on this PC. Seed words go on paper only.
+5. Run collect_evidence.sh and send the output to Nova.
+Never send seed words, private keys, macaroons, TLS private keys,
+or your wallet password to anyone.
+real exit 0
+; bitcoin.regtest is true, bitcoin.mainnet is false, and no other
+listen=0.0.0.0:19735
+rpclisten=127.0.0.1:11009
+restlisten=127.0.0.1:18080
+bitcoin.regtest=true
+bitcoin.mainnet=false
+; Backend is your own local Bitcoin Core 31.1 on regtest.
+bitcoind.rpccookie=/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/regtest/.cookie
+; Loopback RPC endpoint of your Bitcoin Core regtest instance.
+; Loopback ZMQ endpoints of your Bitcoin Core regtest instance.
+REFUSED: base path already exists: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base
+Nothing was changed. Pick a new empty base path, or report
+this refusal to Nova. Do not delete an existing wallet.
+existing refusal exit 3
+REFUSED: mainnet is never allowed in Phase 1. Regtest only.
+mainnet refusal exit 2
+Operator B evidence, Phase 1 ANT independent host validation
+Collected at UTC: 2026-12-14 11:14:15
+Operating system: Linux
+Kernel release: 7.0.0-56-generic
+Architecture: x86_64
+Base directory: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base
+Network: regtest only
+
+Directory check, names only, no file contents:
+Present: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin
+Present: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant
+Present: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bin
+Present: /home/hatch/workspace/ant/logs/phase1_record/script_retest_base/evidence
+
+Bitcoin Core config summary, secret lines removed:
+server=1
+regtest=1
+txindex=1
+disablewallet=1
+[regtest]
+port=18444
+listen=1
+dnsseed=0
+fixedseeds=0
+discover=0
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+rpcport=18443
+rest=0
+zmqpubrawblock=tcp://127.0.0.1:28332
+zmqpubrawtx=tcp://127.0.0.1:28333
+fallbackfee=0.0001
+debug=0
+
+ANT config summary, secret lines removed:
+[Application Options]
+alias=operator_b
+listen=0.0.0.0:19735
+rpclisten=127.0.0.1:11009
+restlisten=127.0.0.1:18080
+noseedbackup=false
+debuglevel=info
+[Bitcoin]
+bitcoin.regtest=true
+bitcoin.mainnet=false
+bitcoin.testnet=false
+bitcoin.simnet=false
+bitcoin.signet=false
+bitcoin.node=bitcoind
+[Bitcoind]
+bitcoind.dir=/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin
+bitcoind.rpccookie=/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/regtest/.cookie
+bitcoind.rpchost=127.0.0.1:18443
+bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332
+bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333
+
+Leftover placeholders needing real values:
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/bitcoin.conf:8:# Replace every REPLACE_ME placeholder before starting. Never add a
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/bitcoin/bitcoin.conf:36:# bind=REPLACE_ME_OVERLAY_ADDRESS:18444
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant/ant.conf:8:; Replace every REPLACE_ME placeholder before starting. The prepare
+/home/hatch/workspace/ant/logs/phase1_record/script_retest_base/ant/ant.conf:28:; externalip=REPLACE_ME_REACHABLE_HOST:19735
+
+Evidence complete. This output contains public values only.
+Read it yourself before sending. It must never contain seed
+words, private keys, macaroons, TLS private keys, cookie
+contents, or your wallet password.
+collect exit 0
+REFUSED: mainnet is never allowed in Phase 1. Regtest only.
+collect mainnet refusal exit 2

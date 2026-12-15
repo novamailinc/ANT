@@ -1,0 +1,188 @@
+=== Phase 1 part 3 POSIX script tests ===
+2026-12-14 11:11:52 UTC
+Kit: /home/hatch/workspace/ant/logs/phase1_record/operator_b_kit_draft
+Host: Linux x86_64
+pwsh: NOT present on this host. PowerShell scripts are untested here, syntax reviewed only.
+
+--- Test 1: shell syntax check ---
+PASS: prepare syntax (exit 0)
+PASS: collect syntax (exit 0)
+
+--- Test 2: dry run in fresh temp directory ---
+PASS: dry run exit (exit 0)
+Operator B preparation plan
+Network: regtest only
+Base directory: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry/bitcoin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry/ant
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry/bin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry/evidence
+Will write: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry/bitcoin/bitcoin.conf
+Will write: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b_dry/ant/ant.conf
+Private services in generated config: loopback only
+Bitcoin Core RPC 127.0.0.1:18443, ZMQ 127.0.0.1:28332 and 127.0.0.1:28333
+ANT gRPC 127.0.0.1:10009, ANT REST 127.0.0.1:8080
+Peer ports for the other operator, chosen network option only:
+Bitcoin Core peer 18444, ANT peer 9735
+Dry run only. Nothing was created.
+PASS: dry run created nothing
+
+--- Test 3: real run in fresh temp directory ---
+PASS: real run exit (exit 0)
+Operator B preparation plan
+Network: regtest only
+Base directory: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bin
+Will create: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/evidence
+Will write: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf
+Will write: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant/ant.conf
+Private services in generated config: loopback only
+Bitcoin Core RPC 127.0.0.1:18443, ZMQ 127.0.0.1:28332 and 127.0.0.1:28333
+ANT gRPC 127.0.0.1:10009, ANT REST 127.0.0.1:8080
+Peer ports for the other operator, chosen network option only:
+Bitcoin Core peer 18444, ANT peer 9735
+Created fresh directories and config files under /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b
+
+Placeholders still needing real values from Nova:
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf:8:# Replace every REPLACE_ME placeholder before starting. Never add a
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf:36:# bind=REPLACE_ME_OVERLAY_ADDRESS:18444
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf:40:# addnode=REPLACE_ME_OPERATOR_A_HOST:18444
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant/ant.conf:8:; Replace every REPLACE_ME placeholder before starting. The prepare
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant/ant.conf:28:; externalip=REPLACE_ME_REACHABLE_HOST:9735
+
+Next steps:
+1. Read both config files and confirm regtest and loopback bindings.
+2. Replace every REPLACE_ME placeholder with the value Nova gives you.
+3. Start Bitcoin Core, connect to Operator A, then start ANT.
+4. Create your fresh wallet on this PC. Seed words go on paper only.
+5. Run collect_evidence.sh and send the output to Nova.
+Never send seed words, private keys, macaroons, TLS private keys,
+or your wallet password to anyone.
+PASS: directory bitcoin created
+PASS: directory ant created
+PASS: directory bin created
+PASS: directory evidence created
+PASS: bitcoin.conf written
+PASS: ant.conf written
+PASS: bitcoin.conf regtest=1
+PASS: bitcoin RPC loopback
+PASS: ZMQ block loopback
+PASS: ZMQ tx loopback
+PASS: ant regtest true
+PASS: ant mainnet false
+PASS: ant gRPC loopback
+PASS: ant REST loopback
+PASS: base path substituted
+PASS: no REPLACE_ME_BASE left
+PASS: no mainnet setting in generated config
+
+--- Test 4: existing directory refusal ---
+PASS: existing base refused (exit 3)
+REFUSED: base path already exists: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b
+Nothing was changed. Pick a new empty base path, or report
+this refusal to Nova. Do not delete an existing wallet.
+PASS: existing base dry run refused (exit 3)
+
+--- Test 5: mainnet argument refusal ---
+PASS: prepare mainnet refused (exit 2)
+REFUSED: mainnet is never allowed in Phase 1. Regtest only.
+PASS: mainnet attempt created nothing
+PASS: prepare testnet refused (exit 2)
+PASS: collect mainnet refused (exit 2)
+REFUSED: mainnet is never allowed in Phase 1. Regtest only.
+PASS: unknown argument refused (exit 2)
+
+--- Test 6: evidence collection on prepared base ---
+PASS: collect exit (exit 0)
+Operator B evidence, Phase 1 ANT independent host validation
+Collected at UTC: 2026-12-14 11:11:52
+Operating system: Linux
+Kernel release: 7.0.0-56-generic
+Architecture: x86_64
+Base directory: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b
+Network: regtest only
+
+Directory check, names only, no file contents:
+Present: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin
+Present: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant
+Present: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bin
+Present: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/evidence
+
+Bitcoin Core config summary, secret lines removed:
+server=1
+regtest=1
+txindex=1
+disablewallet=1
+[regtest]
+port=18444
+listen=1
+dnsseed=0
+fixedseeds=0
+discover=0
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+rpcport=18443
+rest=0
+zmqpubrawblock=tcp://127.0.0.1:28332
+zmqpubrawtx=tcp://127.0.0.1:28333
+fallbackfee=0.0001
+debug=0
+
+ANT config summary, secret lines removed:
+[Application Options]
+alias=operator_b
+listen=0.0.0.0:9735
+rpclisten=127.0.0.1:10009
+restlisten=127.0.0.1:8080
+noseedbackup=false
+debuglevel=info
+[Bitcoin]
+bitcoin.regtest=true
+bitcoin.mainnet=false
+bitcoin.testnet=false
+bitcoin.simnet=false
+bitcoin.signet=false
+bitcoin.node=bitcoind
+[Bitcoind]
+bitcoind.dir=/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin
+bitcoind.rpccookie=/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/regtest/.cookie
+bitcoind.rpchost=127.0.0.1:18443
+bitcoind.zmqpubrawblock=tcp://127.0.0.1:28332
+bitcoind.zmqpubrawtx=tcp://127.0.0.1:28333
+
+Leftover placeholders needing real values:
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf:8:# Replace every REPLACE_ME placeholder before starting. Never add a
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf:36:# bind=REPLACE_ME_OVERLAY_ADDRESS:18444
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/bitcoin/bitcoin.conf:40:# addnode=REPLACE_ME_OPERATOR_A_HOST:18444
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant/ant.conf:8:; Replace every REPLACE_ME placeholder before starting. The prepare
+/home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/op_b/ant/ant.conf:28:; externalip=REPLACE_ME_REACHABLE_HOST:9735
+
+Evidence complete. This output contains public values only.
+Read it yourself before sending. It must never contain seed
+words, private keys, macaroons, TLS private keys, cookie
+contents, or your wallet password.
+PASS: evidence states regtest only
+PASS: evidence flags leftover placeholders
+
+--- Test 7: evidence contains no secrets, planted secret test ---
+PASS: collect with planted secrets exit (exit 0)
+PASS: no planted secret value in evidence output
+PASS: no rpcpassword line in evidence output
+
+--- Test 8: collect refuses mainnet config ---
+PASS: collect mainnet config refused (exit 3)
+REFUSED: a mainnet setting was found in the config files.
+Stop the nodes, do not continue, and report this to Nova.
+
+--- Test 9: collect refuses missing base config ---
+PASS: collect missing config refused (exit 4)
+REFUSED: config file not found: /home/hatch/workspace/ant/logs/phase1_record/part3_test_tmp/does_not_exist/bitcoin/bitcoin.conf
+Run prepare_operator_b.sh first, then collect evidence.
+
+--- Test 10: scripts contain no delete commands ---
+PASS: no delete commands in POSIX scripts
+PASS: no delete commands in PowerShell scripts
+
+=== Summary: 39 passed, 0 failed ===

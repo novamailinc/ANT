@@ -1,0 +1,125 @@
+=== RUN   TestNegativeHandshakeRefusesForeignNetworkIDs
+=== PAUSE TestNegativeHandshakeRefusesForeignNetworkIDs
+=== RUN   TestNegativeHandshakeRefusesOldLightningMagic
+=== PAUSE TestNegativeHandshakeRefusesOldLightningMagic
+=== RUN   TestNoisePrologueExactBytes
+=== PAUSE TestNoisePrologueExactBytes
+=== RUN   TestNoisePrologueBindsEveryIdentityField
+=== PAUSE TestNoisePrologueBindsEveryIdentityField
+=== CONT  TestNegativeHandshakeRefusesForeignNetworkIDs
+--- PASS: TestNegativeHandshakeRefusesForeignNetworkIDs (0.00s)
+=== CONT  TestNegativeHandshakeRefusesOldLightningMagic
+=== CONT  TestNoisePrologueBindsEveryIdentityField
+--- PASS: TestNegativeHandshakeRefusesOldLightningMagic (0.00s)
+--- PASS: TestNoisePrologueBindsEveryIdentityField (0.00s)
+=== CONT  TestNoisePrologueExactBytes
+--- PASS: TestNoisePrologueExactBytes (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/aether	0.105s
+=== RUN   TestNoisePrologueExactBytes
+=== PAUSE TestNoisePrologueExactBytes
+=== RUN   TestNoisePrologueBindsEveryIdentityField
+=== PAUSE TestNoisePrologueBindsEveryIdentityField
+=== CONT  TestNoisePrologueExactBytes
+--- PASS: TestNoisePrologueExactBytes (0.00s)
+=== CONT  TestNoisePrologueBindsEveryIdentityField
+--- PASS: TestNoisePrologueBindsEveryIdentityField (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/aether/netid	0.069s
+=== RUN   TestNegativeHandshakeOldLightningPrologueRefused
+=== PAUSE TestNegativeHandshakeOldLightningPrologueRefused
+=== RUN   TestNetworkSeparationWrongIdentityRefused
+=== PAUSE TestNetworkSeparationWrongIdentityRefused
+=== RUN   TestNetworkSeparationPrologueIsWired
+=== PAUSE TestNetworkSeparationPrologueIsWired
+=== RUN   TestNetworkSeparationCorrectIdentityHandshakes
+=== PAUSE TestNetworkSeparationCorrectIdentityHandshakes
+=== RUN   TestNetworkSeparationListenerRefusesWrongPrologue
+=== PAUSE TestNetworkSeparationListenerRefusesWrongPrologue
+=== RUN   TestAetherHandshakeVectors
+=== PAUSE TestAetherHandshakeVectors
+=== CONT  TestNegativeHandshakeOldLightningPrologueRefused
+=== CONT  TestNetworkSeparationCorrectIdentityHandshakes
+=== CONT  TestAetherHandshakeVectors
+=== CONT  TestNetworkSeparationListenerRefusesWrongPrologue
+=== NAME  TestAetherHandshakeVectors
+    noise_test.go:381: act one mismatch: expected 00036360e856310ce5d294e8be33fc807077dc56ac80d95d9cd4ddbd21325eff73f75e556979b6878e231c4882d33eb699fa, got 00036360e856310ce5d294e8be33fc807077dc56ac80d95d9cd4ddbd21325eff73f7814b7731f8dfa9553fe8d54dead55ef8
+--- FAIL: TestAetherHandshakeVectors (0.02s)
+=== CONT  TestNetworkSeparationPrologueIsWired
+--- PASS: TestNetworkSeparationPrologueIsWired (0.00s)
+=== CONT  TestNetworkSeparationWrongIdentityRefused
+--- PASS: TestNetworkSeparationCorrectIdentityHandshakes (0.02s)
+=== NAME  TestNegativeHandshakeOldLightningPrologueRefused
+    negative_handshake_test.go:49: old Lightning initiator refused by ANT responder, error: chacha20poly1305: message authentication failed
+    negative_handshake_test.go:67: ANT initiator refused by old Lightning responder, error: chacha20poly1305: message authentication failed
+--- PASS: TestNegativeHandshakeOldLightningPrologueRefused (0.08s)
+=== RUN   TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+=== NAME  TestNetworkSeparationListenerRefusesWrongPrologue
+    network_separation_test.go:207: listener refused wrong identity, error: unable to accept connection from 127.0.0.1:47422: chacha20poly1305: message authentication failed
+=== RUN   TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+=== RUN   TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+=== RUN   TestNetworkSeparationWrongIdentityRefused/service_name_only
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/service_name_only
+=== RUN   TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+=== RUN   TestNetworkSeparationWrongIdentityRefused/empty_prologue
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/empty_prologue
+=== RUN   TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+=== RUN   TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+=== RUN   TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+=== CONT  TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+    network_separation_test.go:99: wrong peer magic initiator refused, error: chacha20poly1305: message authentication failed
+    network_separation_test.go:120: ANT initiator refused by wrong peer magic responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+    network_separation_test.go:99: foreign network identifier initiator refused, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+    network_separation_test.go:99: old foreign prologue initiator refused, error: chacha20poly1305: message authentication failed
+    network_separation_test.go:120: ANT initiator refused by old foreign prologue responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+    network_separation_test.go:99: foreign peer magic initiator refused, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+    network_separation_test.go:99: foreign user agent initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+    network_separation_test.go:120: ANT initiator refused by foreign network identifier responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+=== NAME  TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+    network_separation_test.go:120: ANT initiator refused by foreign user agent responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/service_name_only
+    network_separation_test.go:99: service name only initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+    network_separation_test.go:99: wrong user agent initiator refused, error: chacha20poly1305: message authentication failed
+--- PASS: TestNetworkSeparationListenerRefusesWrongPrologue (0.04s)
+=== CONT  TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+    network_separation_test.go:120: ANT initiator refused by wrong user agent responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/empty_prologue
+    network_separation_test.go:99: empty prologue initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+    network_separation_test.go:120: ANT initiator refused by foreign peer magic responder, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+    network_separation_test.go:99: wrong network identifier initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/empty_prologue
+    network_separation_test.go:120: ANT initiator refused by empty prologue responder, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+    network_separation_test.go:120: ANT initiator refused by wrong network identifier responder, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/service_name_only
+    network_separation_test.go:120: ANT initiator refused by service name only responder, error: chacha20poly1305: message authentication failed
+--- PASS: TestNetworkSeparationWrongIdentityRefused (0.01s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier (0.01s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/foreign_user_agent (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/wrong_user_agent (0.06s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic (0.07s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/empty_prologue (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier (0.06s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/service_name_only (0.07s)
+FAIL
+FAIL	github.com/novamailinc/ant/brontide	0.176s
+FAIL

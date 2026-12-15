@@ -1093,6 +1093,18 @@ func LoadConfig(interceptor signal.Interceptor) (*Config, error) {
 func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	flagParser *flags.Parser) (*Config, error) {
 
+	// AETHER network guard. ANT is regtest only in a default build.
+	// Mainnet, testnet, testnet4, simnet and signet are refused here,
+	// before any directory is created and before any listener or
+	// chain backend is started, so a wrong flag fails with a plain
+	// message instead of starting a daemon on the wrong network. No
+	// network flag still defaults to regtest further below. The
+	// future mainnet path needs both gates described in the aether
+	// package, and neither gate is enabled in a default build.
+	if err := validateNetworkSelection(cfg.Bitcoin); err != nil {
+		return nil, fmt.Errorf("ValidateConfig: %w", err)
+	}
+
 	// Special show command to list supported subsystems and exit.
 	if cfg.DebugLevel == "show" {
 		subLogMgr := build.NewSubLoggerManager()
@@ -1495,25 +1507,15 @@ func ValidateConfig(cfg Config, interceptor signal.Interceptor, fileParser,
 	}
 	if numNets > 1 {
 		str := "The mainnet, testnet, testnet4, regtest, simnet and " +
-			"signet params can't be used together -- choose one " +
-			"of the five"
+			"signet params can't be used together, choose one " +
+			"network"
 
 		return nil, mkErr(str)
 	}
 
-	// AETHER guard, deep audit Dec 11 2026: ANT is regtest only.
-	// aether.MainnetAllowed is false, and no mainnet funds may ever
-	// move through ANT. Refuse mainnet here, at config load, so a
-	// wrong flag fails fast with a plain message instead of starting
-	// a daemon that looks alive on the wrong network. Regtest,
-	// testnet, simnet and signet are unaffected.
-	if cfg.Bitcoin.MainNet {
-		return nil, mkErr("ANT is regtest only: mainnet is " +
-			"refused, use --bitcoin.regtest")
-	}
-
 	// AETHER default, Dec 11 2026: when no network flag is given,
-	// ANT starts on regtest. Mainnet is still refused above.
+	// ANT starts on regtest. Every other network was refused by the
+	// network guard at the top of this function.
 	// Explicit flags still win: they set ActiveNetParams in the
 	// block above and numNets counts them.
 	if numNets == 0 {

@@ -17,6 +17,7 @@ import (
 	"github.com/btcsuite/btcd/btcutil/v2"
 	"github.com/btcsuite/btcd/chaincfg/v2"
 	"github.com/novamailinc/ant"
+	"github.com/novamailinc/ant/aether"
 	"github.com/novamailinc/ant/build"
 	"github.com/novamailinc/ant/lncfg"
 	"github.com/novamailinc/ant/lnrpc"
@@ -285,10 +286,11 @@ func contextWithMetadata(ctx context.Context,
 // command.
 func extractPathArgs(ctx *cli.Context) (string, string, error) {
 	network := strings.ToLower(ctx.GlobalString("network"))
-	switch network {
-	case "mainnet", "testnet", "testnet4", "regtest", "simnet", "signet":
-	default:
-		return "", "", fmt.Errorf("unknown network: %v", network)
+	if err := aether.ValidateNetworkName(network); err != nil {
+		return "", "", err
+	}
+	if network == "" {
+		network = "regtest"
 	}
 
 	// We'll now fetch the antdir so we can make a decision  on how to
@@ -386,10 +388,10 @@ func Main() {
 		},
 		cli.StringFlag{
 			Name: "network, n",
-			Usage: "The network ant is running on; valid values " +
-				"are: mainnet, testnet, testnet4, regtest, " +
-				"signet and simnet.",
-			Value:  "mainnet",
+			Usage: "The network ant is running on. ANT is " +
+				"regtest only, so the only valid value " +
+				"is regtest.",
+			Value:  "regtest",
 			EnvVar: envVarNetwork,
 		},
 		cli.BoolFlag{
@@ -552,8 +554,17 @@ func readPassword(text string) ([]byte, error) {
 }
 
 // networkParams parses the global network flag into a chaincfg.Params.
+// The network guard runs first, so a refused network never reaches the
+// parameter switch below. The switch stays complete so a future
+// authorized build has one obvious place to review.
 func networkParams(ctx *cli.Context) (*chaincfg.Params, error) {
 	network := strings.ToLower(ctx.GlobalString("network"))
+	if err := aether.ValidateNetworkName(network); err != nil {
+		return nil, err
+	}
+	if network == "" {
+		network = "regtest"
+	}
 	switch network {
 	case "mainnet":
 		return &chaincfg.MainNetParams, nil

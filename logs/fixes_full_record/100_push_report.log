@@ -1,0 +1,21 @@
+remote head b1e06165312ee958e245ce65be48b090e11cd695
+remote files 6135 local files 3021 truncated False
+changed or new 7
+CHANGED logs/fixes_full_record/00_master.log
+CHANGED logs/fixes_full_record/100_push_report.log
+CHANGED logs/fixes_full_record/98_push.log
+CHANGED logs/fixes_full_record/99_final_stamped_build_verify.log
+CHANGED logs/fixes_full_record/launch99.sh
+CHANGED logs/fixes_full_record/run_final_build.sh
+CHANGED reports/ANT_Four_Task_Report.md
+deleted 0
+uploaded logs/fixes_full_record/00_master.log 50b602fbdeb1752751efa80957ecf7b5649d4729
+uploaded logs/fixes_full_record/100_push_report.log e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+uploaded logs/fixes_full_record/98_push.log 22bf2f1ac5c3ca0ab22b0aa4db694221303de31f
+uploaded logs/fixes_full_record/99_final_stamped_build_verify.log 94c9def5f46a512eba31ea39da870a858f04ac12
+uploaded logs/fixes_full_record/launch99.sh 02f5e7b0986ef60cee5c0c2b5b95f9f3a9824390
+uploaded logs/fixes_full_record/run_final_build.sh 8092b8f2f680333f1a80e7187288374ff52d0257
+uploaded reports/ANT_Four_Task_Report.md 84b543f44ba397c78a214d92a30a74b6f324b9cd
+new tree 4524926b1b5b4bddf21a1d8b59ea26f193cdb7e3
+new commit 5689830554b0eabf4ddc7133b647d80ebfc85e85
+ref updated 5689830554b0eabf4ddc7133b647d80ebfc85e85

@@ -2,7 +2,7 @@ ANT Four Task Report
 Date: Dec 14 2026
 Repo: https://github.com/novamailinc/ANT
 Start head: de3ee688afb8d8e3c061be478bf5f7161e537b25
-Final head: b1e06165312ee958e245ce65be48b090e11cd695
+Final head: 5689830554b0eabf4ddc7133b647d80ebfc85e85
 Regtest only. Mainnet refused. No test weakened, skipped by us, or deleted.
 
 Task 1. Skipped cases and bitcoind suite
@@ -25,7 +25,7 @@ Task 3. Clock and head match
 
 1. Trusted timeapi median offset was plus 1.437 seconds, meaning the host clock is about 1.44 seconds behind. GitHub Date samples were stale through the proxy cache and only bound the offset. NTP over UDP is blocked with operation not permitted. clock_settime also fails with operation not permitted even though CAP_SYS_TIME is present, so the clock cannot be fixed from inside this environment. Offset after the attempt is unchanged. Log: logs/fixes_full_record/95_clock_check.log.
 2. Tree diff against de3ee688afb8d8e3c061be478bf5f7161e537b25 is recorded in logs/fixes_full_record/97_tree_diff.log. Changed source files are the task fixes only. Binary image and database files differ in hash from the remote tree and were excluded from the push so they are not corrupted or churned.
-3. Push landed as commit b1e06165312ee958e245ce65be48b090e11cd695. Verification and stamped binary build are in logs/fixes_full_record/99_final_stamped_build_verify.log. The ant and antcli version output in that log shows the final commit.
+3. Push landed as commit b1e06165312ee958e245ce65be48b090e11cd695, then report push 5689830554b0eabf4ddc7133b647d80ebfc85e85. Verification and stamped binary build are in logs/fixes_full_record/99_final_stamped_build_verify.log. The ant and antcli version output in that log shows the final commit.
 
 Task 4. Invoice prefix decision
 

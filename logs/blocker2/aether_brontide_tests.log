@@ -1,0 +1,246 @@
+=== RUN   TestParseDNSSeedTuples
+--- PASS: TestParseDNSSeedTuples (0.00s)
+=== RUN   TestShouldUseDNSBootstrap
+--- PASS: TestShouldUseDNSBootstrap (0.00s)
+=== RUN   TestMainnetParametersAreBitcoinParameters
+--- PASS: TestMainnetParametersAreBitcoinParameters (0.00s)
+=== RUN   TestRegtestParametersPinTheDefaultNetwork
+--- PASS: TestRegtestParametersPinTheDefaultNetwork (0.00s)
+=== RUN   TestNetworkIDIsSet
+--- PASS: TestNetworkIDIsSet (0.00s)
+=== RUN   TestValidatePeerAcceptsOnlyAETHER
+--- PASS: TestValidatePeerAcceptsOnlyAETHER (0.00s)
+=== RUN   TestValidateMagic
+--- PASS: TestValidateMagic (0.00s)
+=== RUN   TestPortsAreDistinctFromLND
+--- PASS: TestPortsAreDistinctFromLND (0.00s)
+=== RUN   TestNamesAndFiles
+--- PASS: TestNamesAndFiles (0.00s)
+=== RUN   TestAETHERChannelMaximumIs100BTC
+--- PASS: TestAETHERChannelMaximumIs100BTC (0.00s)
+=== RUN   TestAETHERWumboMaximumIs100BTC
+--- PASS: TestAETHERWumboMaximumIs100BTC (0.00s)
+=== RUN   TestAETHERNonWumboMaximumUnchanged
+--- PASS: TestAETHERNonWumboMaximumUnchanged (0.00s)
+=== RUN   TestAETHERLargeChannelAboveOldWumboCap
+--- PASS: TestAETHERLargeChannelAboveOldWumboCap (0.00s)
+=== RUN   TestAETHERLargePaymentWithinLargeChannel
+--- PASS: TestAETHERLargePaymentWithinLargeChannel (0.00s)
+=== RUN   TestAETHERChannelAboveNewCapIsRefused
+--- PASS: TestAETHERChannelAboveNewCapIsRefused (0.00s)
+=== RUN   TestAETHERConfirmationScalingCoversLargeChannels
+--- PASS: TestAETHERConfirmationScalingCoversLargeChannels (0.00s)
+=== RUN   TestAETHERConfirmationScalingSmallChannels
+--- PASS: TestAETHERConfirmationScalingSmallChannels (0.00s)
+=== RUN   TestNegativeHandshakeRefusesForeignNetworkIDs
+=== PAUSE TestNegativeHandshakeRefusesForeignNetworkIDs
+=== RUN   TestNegativeHandshakeRefusesOldLightningMagic
+=== PAUSE TestNegativeHandshakeRefusesOldLightningMagic
+=== RUN   TestValidateNetworkNameRefusesEveryNonRegtestNetwork
+--- PASS: TestValidateNetworkNameRefusesEveryNonRegtestNetwork (0.00s)
+=== RUN   TestMainnetNeedsBothFutureGates
+--- PASS: TestMainnetNeedsBothFutureGates (0.00s)
+=== RUN   TestDefaultBuildRefusesMainnetWithAcknowledgement
+--- PASS: TestDefaultBuildRefusesMainnetWithAcknowledgement (0.00s)
+=== RUN   TestNoisePrologueExactBytes
+=== PAUSE TestNoisePrologueExactBytes
+=== RUN   TestNoisePrologueBindsEveryIdentityField
+=== PAUSE TestNoisePrologueBindsEveryIdentityField
+=== CONT  TestNegativeHandshakeRefusesForeignNetworkIDs
+--- PASS: TestNegativeHandshakeRefusesForeignNetworkIDs (0.00s)
+=== CONT  TestNoisePrologueExactBytes
+--- PASS: TestNoisePrologueExactBytes (0.00s)
+=== CONT  TestNoisePrologueBindsEveryIdentityField
+=== CONT  TestNegativeHandshakeRefusesOldLightningMagic
+--- PASS: TestNoisePrologueBindsEveryIdentityField (0.00s)
+--- PASS: TestNegativeHandshakeRefusesOldLightningMagic (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/aether	0.117s
+=== RUN   TestNoisePrologueExactBytes
+=== PAUSE TestNoisePrologueExactBytes
+=== RUN   TestNoisePrologueBindsEveryIdentityField
+=== PAUSE TestNoisePrologueBindsEveryIdentityField
+=== CONT  TestNoisePrologueExactBytes
+--- PASS: TestNoisePrologueExactBytes (0.00s)
+=== CONT  TestNoisePrologueBindsEveryIdentityField
+--- PASS: TestNoisePrologueBindsEveryIdentityField (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/aether/netid	0.011s
+=== RUN   TestNegativeHandshakeOldLightningPrologueRefused
+=== PAUSE TestNegativeHandshakeOldLightningPrologueRefused
+=== RUN   TestNetworkSeparationWrongIdentityRefused
+=== PAUSE TestNetworkSeparationWrongIdentityRefused
+=== RUN   TestNetworkSeparationPrologueIsWired
+=== PAUSE TestNetworkSeparationPrologueIsWired
+=== RUN   TestNetworkSeparationCorrectIdentityHandshakes
+=== PAUSE TestNetworkSeparationCorrectIdentityHandshakes
+=== RUN   TestNetworkSeparationListenerRefusesWrongPrologue
+=== PAUSE TestNetworkSeparationListenerRefusesWrongPrologue
+=== RUN   TestConnectionCorrectness
+--- PASS: TestConnectionCorrectness (0.20s)
+=== RUN   TestConcurrentHandshakes
+--- PASS: TestConcurrentHandshakes (0.01s)
+=== RUN   TestMaxPayloadLength
+=== PAUSE TestMaxPayloadLength
+=== RUN   TestWriteMessageChunking
+--- PASS: TestWriteMessageChunking (0.01s)
+=== RUN   TestAetherHandshakeVectors
+=== PAUSE TestAetherHandshakeVectors
+=== RUN   TestFlush
+=== RUN   TestFlush/partial_header_write
+=== RUN   TestFlush/full_payload_then_full_mac
+=== RUN   TestFlush/payload-only,_straddle,_mac-only
+=== RUN   TestFlush/flush_serial
+--- PASS: TestFlush (0.00s)
+    --- PASS: TestFlush/partial_header_write (0.00s)
+    --- PASS: TestFlush/full_payload_then_full_mac (0.00s)
+    --- PASS: TestFlush/payload-only,_straddle,_mac-only (0.00s)
+    --- PASS: TestFlush/flush_serial (0.00s)
+=== RUN   TestFlushCoalescedWrite
+=== PAUSE TestFlushCoalescedWrite
+=== RUN   TestFlushPartialWriteRecovery
+=== PAUSE TestFlushPartialWriteRecovery
+=== RUN   TestFlushFullWriteWithError
+=== PAUSE TestFlushFullWriteWithError
+=== RUN   TestFlushWrappedConnection
+=== PAUSE TestFlushWrappedConnection
+=== CONT  TestNegativeHandshakeOldLightningPrologueRefused
+=== CONT  TestAetherHandshakeVectors
+=== CONT  TestFlushFullWriteWithError
+=== CONT  TestNetworkSeparationCorrectIdentityHandshakes
+--- PASS: TestNetworkSeparationCorrectIdentityHandshakes (0.00s)
+=== CONT  TestFlushWrappedConnection
+--- PASS: TestFlushFullWriteWithError (0.01s)
+=== CONT  TestNetworkSeparationPrologueIsWired
+--- PASS: TestNetworkSeparationPrologueIsWired (0.00s)
+=== CONT  TestMaxPayloadLength
+--- PASS: TestFlushWrappedConnection (0.01s)
+=== CONT  TestNetworkSeparationWrongIdentityRefused
+=== RUN   TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+=== RUN   TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+=== RUN   TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+=== RUN   TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+=== RUN   TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+=== RUN   TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+=== RUN   TestNetworkSeparationWrongIdentityRefused/service_name_only
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/service_name_only
+=== RUN   TestNetworkSeparationWrongIdentityRefused/empty_prologue
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/empty_prologue
+=== RUN   TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+=== PAUSE TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+=== NAME  TestNegativeHandshakeOldLightningPrologueRefused
+    negative_handshake_test.go:51: old Lightning initiator refused by ANT responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationListenerRefusesWrongPrologue
+--- PASS: TestMaxPayloadLength (0.01s)
+=== CONT  TestFlushPartialWriteRecovery
+=== NAME  TestNetworkSeparationListenerRefusesWrongPrologue
+    network_separation_test.go:207: listener refused wrong identity, error: unable to accept connection from 127.0.0.1:40252: chacha20poly1305: message authentication failed
+=== NAME  TestNegativeHandshakeOldLightningPrologueRefused
+    negative_handshake_test.go:69: ANT initiator refused by old Lightning responder, error: chacha20poly1305: message authentication failed
+--- PASS: TestNegativeHandshakeOldLightningPrologueRefused (0.08s)
+=== CONT  TestFlushCoalescedWrite
+=== RUN   TestFlushCoalescedWrite/small_message
+=== RUN   TestFlushCoalescedWrite/medium_message
+=== RUN   TestFlushCoalescedWrite/large_message
+=== RUN   TestFlushCoalescedWrite/max_message
+--- PASS: TestFlushCoalescedWrite (0.00s)
+    --- PASS: TestFlushCoalescedWrite/small_message (0.00s)
+    --- PASS: TestFlushCoalescedWrite/medium_message (0.00s)
+    --- PASS: TestFlushCoalescedWrite/large_message (0.00s)
+    --- PASS: TestFlushCoalescedWrite/max_message (0.00s)
+=== CONT  TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+    network_separation_test.go:99: old foreign prologue initiator refused, error: chacha20poly1305: message authentication failed
+--- PASS: TestAetherHandshakeVectors (0.08s)
+--- PASS: TestFlushPartialWriteRecovery (0.00s)
+=== NAME  TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue
+    network_separation_test.go:120: ANT initiator refused by old foreign prologue responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+=== CONT  TestNetworkSeparationWrongIdentityRefused/empty_prologue
+=== CONT  TestNetworkSeparationWrongIdentityRefused/foreign_user_agent
+    network_separation_test.go:99: foreign user agent initiator refused, error: chacha20poly1305: message authentication failed
+    network_separation_test.go:120: ANT initiator refused by foreign user agent responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/service_name_only
+=== NAME  TestNetworkSeparationWrongIdentityRefused/empty_prologue
+    network_separation_test.go:99: empty prologue initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/service_name_only
+    network_separation_test.go:99: service name only initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/empty_prologue
+    network_separation_test.go:120: ANT initiator refused by empty prologue responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+    network_separation_test.go:99: foreign peer magic initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+    network_separation_test.go:99: wrong peer magic initiator refused, error: chacha20poly1305: message authentication failed
+--- PASS: TestNetworkSeparationListenerRefusesWrongPrologue (0.01s)
+=== CONT  TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic
+    network_separation_test.go:120: ANT initiator refused by wrong peer magic responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+    network_separation_test.go:99: wrong user agent initiator refused, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/service_name_only
+    network_separation_test.go:120: ANT initiator refused by service name only responder, error: chacha20poly1305: message authentication failed
+=== CONT  TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+=== NAME  TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic
+    network_separation_test.go:120: ANT initiator refused by foreign peer magic responder, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_user_agent
+    network_separation_test.go:120: ANT initiator refused by wrong user agent responder, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier
+    network_separation_test.go:99: foreign network identifier initiator refused, error: chacha20poly1305: message authentication failed
+    network_separation_test.go:120: ANT initiator refused by foreign network identifier responder, error: chacha20poly1305: message authentication failed
+=== NAME  TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier
+    network_separation_test.go:99: wrong network identifier initiator refused, error: chacha20poly1305: message authentication failed
+    network_separation_test.go:120: ANT initiator refused by wrong network identifier responder, error: chacha20poly1305: message authentication failed
+--- PASS: TestNetworkSeparationWrongIdentityRefused (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/old_foreign_prologue (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/foreign_user_agent (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/empty_prologue (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/wrong_peer_magic (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/service_name_only (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/foreign_peer_magic (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/wrong_user_agent (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/foreign_network_identifier (0.00s)
+    --- PASS: TestNetworkSeparationWrongIdentityRefused/wrong_network_identifier (0.00s)
+=== RUN   FuzzRandomActOne
+--- PASS: FuzzRandomActOne (0.00s)
+=== RUN   FuzzRandomActThree
+--- PASS: FuzzRandomActThree (0.00s)
+=== RUN   FuzzRandomActTwo
+--- PASS: FuzzRandomActTwo (0.00s)
+=== RUN   FuzzRandomInitDecrypt
+--- PASS: FuzzRandomInitDecrypt (0.00s)
+=== RUN   FuzzRandomInitEncDec
+--- PASS: FuzzRandomInitEncDec (0.00s)
+=== RUN   FuzzRandomInitEncrypt
+--- PASS: FuzzRandomInitEncrypt (0.00s)
+=== RUN   FuzzRandomRespDecrypt
+--- PASS: FuzzRandomRespDecrypt (0.00s)
+=== RUN   FuzzRandomRespEncDec
+--- PASS: FuzzRandomRespEncDec (0.00s)
+=== RUN   FuzzRandomRespEncrypt
+--- PASS: FuzzRandomRespEncrypt (0.00s)
+=== RUN   FuzzStaticActOne
+--- PASS: FuzzStaticActOne (0.00s)
+=== RUN   FuzzStaticActThree
+--- PASS: FuzzStaticActThree (0.00s)
+=== RUN   FuzzStaticActTwo
+--- PASS: FuzzStaticActTwo (0.00s)
+=== RUN   FuzzStaticInitDecrypt
+--- PASS: FuzzStaticInitDecrypt (0.00s)
+=== RUN   FuzzStaticInitEncDec
+--- PASS: FuzzStaticInitEncDec (0.00s)
+=== RUN   FuzzStaticInitEncrypt
+--- PASS: FuzzStaticInitEncrypt (0.00s)
+=== RUN   FuzzStaticRespDecrypt
+--- PASS: FuzzStaticRespDecrypt (0.00s)
+=== RUN   FuzzStaticRespEncDec
+--- PASS: FuzzStaticRespEncDec (0.00s)
+=== RUN   FuzzStaticRespEncrypt
+--- PASS: FuzzStaticRespEncrypt (0.00s)
+PASS
+ok  	github.com/novamailinc/ant/brontide	0.430s

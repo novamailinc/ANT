@@ -1,0 +1,225 @@
+Phase 1 ANT part 2 evidence
+
+== os ==
+$ cat /etc/os-release; uname -a; hostname; uptime; date -u
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+IMAGE_ID="hatch-image"
+IMAGE_VERSION="0.1.46"
+Linux htch-runtime 7.0.0-56-generic #1 SMP PREEMPT_DYNAMIC Mon Dec  7 13:13:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+htch-runtime
+ 11:12:59 up  1:00,  0 user,  load average: 5.52, 5.37, 4.25
+Mon Dec 14 11:12:59 UTC 2026
+
+
+== cpu memory disk ==
+$ nproc; lscpu | head -n 15; free -h; df -h ~/workspace
+4
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC 9D25 126-Core Processor
+CPU family:                              26
+Model:                                   17
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                2995.50
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       6.5Gi       263Mi        89Mi       1.4Gi       1.3Gi
+Swap:          1.0Gi       386Mi       637Mi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G   45G  104G  30% /home/hatch
+
+
+== versions ==
+$ timeout 5 ~/workspace/ant_build/ant -V 2>&1; timeout 5 ~/workspace/ant_build/antcli --help 2>&1 | head -n 8; ~/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind --version 2>&1 | head -n 2; grep -E '^go ' ~/workspace/ant/go.mod; which go || echo 'go not on PATH'; strings ~/workspace/ant_build/ant | grep -m1 -E '^go1\.'; sha256sum ~/workspace/ant_build/ant ~/workspace/ant_build/antcli ~/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind
+ant version 0.21.99-beta commit=383c689b56e52384df2294b7e944c8cf568f4df7
+NAME:
+   antcli - control plane for your AETHER NETWORK Daemon
+
+USAGE:
+   antcli [global options] command [command options] [arguments...]
+
+VERSION:
+   0.21.99-beta commit=383c689b56e52384df2294b7e944c8cf568f4df7
+Bitcoin Core daemon version v31.1.0 bitcoind
+Copyright (C) 2009-2026 The Bitcoin Core developers
+go 1.27.5
+go not on PATH
+go1.27.5
+dfac32eb4d8022bdaf628f9cdf3f7523b05479635d52e617e37182859d0d6ba2  /home/hatch/workspace/ant_build/ant
+7d323f1488cc43544ac5a7c6724798be547645c378afebe9cc1e32818f54c297  /home/hatch/workspace/ant_build/antcli
+986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08  /home/hatch/workspace/aether/bitcoin_core_binary/bitcoin-31.1/bin/bitcoind
+
+
+== network interfaces ==
+$ ip -brief addr; ip route
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+host0@if3        UP             198.19.0.2/30 fd8b:4f84:7d32:99::2/64 fe80::70dc:7cff:fe34:2ffd/64 
+default via 198.19.0.1 dev host0 
+198.19.0.0/30 dev host0 proto kernel scope link src 198.19.0.2 
+
+
+== listening sockets ==
+$ ss -tln; ss -uln
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+
+
+== proxy environment redacted ==
+$ env | grep -i proxy | sed 's/=.*@/=REDACTED@/g'
+no_proxy=localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]
+JARVIS_INFERENCE_PROXY_SOCK=/run/hatch/proxy/inference.sock
+JARVIS_TELEMETRY_PROXY_SOCK=/run/hatch/telemetry/telemetry.sock
+NODE_USE_ENV_PROXY=1
+https_proxy=REDACTED@hatch-egress-proxy:3128
+JARVIS_STEFI_PROXY_SOCK=/run/hatch/proxy/stefi.sock
+NO_PROXY=localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]
+JARVIS_AUTHD_INGRESS_ALLOWED_USERS=hatch-proxy-noise-ingress
+HTTPS_PROXY=REDACTED@hatch-egress-proxy:3128
+HTTP_PROXY=REDACTED@hatch-egress-proxy:3128
+http_proxy=REDACTED@hatch-egress-proxy:3128
+ALL_PROXY=REDACTED@hatch-egress-proxy:3128
+all_proxy=REDACTED@hatch-egress-proxy:3128
+
+
+== public ip via egress proxy ==
+$ timeout 8 curl -s https://api.ipify.org; echo
+104.29.194.57
+
+
+== tailscale ==
+$ /opt/hatch/bin/tailscale status 2>&1 | head -n 5
+The Tailscale approval link expired. Disconnect and connect again to start over.
+login server: controlplane.tailscale.com
+
+
+== forwarder loopback test ==
+$ python3 /tmp/test_forwarder.py 2>&1
+proxy saw CONNECT 127.0.0.1:29901 HTTP/1.1
+client recv b'echo:hello ant'
+listening on 127.0.0.1:29903 target 127.0.0.1:29901
+
+
+
+== dry start ant log ==
+$ cat ~/workspace/ant_operator_a_phase2/logs/ant_dry_start.log
+2026-12-14 11:11:30.385 [INF] ANT: Version Info rev="" version=0.21.99-beta commit=383c689b56e52384df2294b7e944c8cf568f4df7 debuglevel=production logging=info
+2026-12-14 11:11:30.385 [INF] ANT: Network Info rev="" active_chain=Bitcoin network=regtest
+2026-12-14 11:11:30.385 [INF] RPCS: Generating TLS certificates...
+2026-12-14 11:11:30.386 [INF] RPCS: Done generating TLS certificates
+2026-12-14 11:11:30.402 [INF] RPCS: RPC server listening on 127.0.0.1:11009
+2026-12-14 11:11:30.403 [INF] RPCS: gRPC proxy started at 127.0.0.1:18080
+2026-12-14 11:11:30.403 [INF] ANT: Opening the main database, this might take a few minutes...
+2026-12-14 11:11:30.403 [INF] ANT: Opening bbolt database, sync_freelist=false, auto_compact=false
+2026-12-14 11:11:30.719 [INF] ANT: Creating local graph and channel state DB instances
+2026-12-14 11:11:30.969 [INF] CHDB: Checking for schema update: latest_version=35, db_version=35
+2026-12-14 11:11:30.969 [INF] CHDB: Applying 2 optional migrations
+2026-12-14 11:11:30.969 [INF] CHDB: Checking for optional update: name=prune_revocation_log
+2026-12-14 11:11:30.969 [INF] CHDB: Checking for optional update: name=gc_decayed_log
+2026-12-14 11:11:30.969 [INF] CHDB: Performing database optional migration: gc_decayed_log
+2026-12-14 11:11:30.969 [INF] CHDB: Migrating decayed log...
+2026-12-14 11:11:31.305 [INF] CHDB: Decayed log migrated successfully
+2026-12-14 11:11:31.466 [INF] CHDB: Successfully applied optional migration: gc_decayed_log
+2026-12-14 11:11:31.779 [INF] ANT: Database(s) now open (time_to_open=1.375921063s)!
+2026-12-14 11:11:31.903 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:31.903 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:31.909 [INF] BTWL: Started listening for bitcoind block notifications via ZMQ on 127.0.0.1:28332
+2026-12-14 11:11:31.909 [INF] BTWL: Started listening for bitcoind transaction notifications via ZMQ on 127.0.0.1:28333
+2026-12-14 11:11:31.909 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:31.909 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:31.909 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:31.909 [INF] CHRE: Initializing bitcoind backed fee estimator in CONSERVATIVE mode
+2026-12-14 11:11:31.909 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:31.909 [INF] RPCC: Established connection to RPC server 127.0.0.1:18443
+2026-12-14 11:11:47.666 [INF] CHRE: AetherWallet opened
+2026-12-14 11:11:48.060 [INF] HSWC: Cleaning circuits from disk for closed channels
+2026-12-14 11:11:48.060 [INF] HSWC: Finished cleaning: no closed channels found, no actions taken.
+2026-12-14 11:11:48.060 [INF] HSWC: Restoring in-memory circuit state from disk
+2026-12-14 11:11:48.157 [INF] HSWC: Payment circuits loaded: num_pending=0, num_open=0
+2026-12-14 11:11:48.806 [INF] CRTR: Loaded 0 mission control entries
+2026-12-14 11:11:48.962 [INF] ACSM: Access Manager initialized
+2026-12-14 11:11:48.991 [INF] SWPR: Migrating UTXO nursery finalized TXIDs
+2026-12-14 11:11:49.145 [INF] ANT: Channel backup proxy channel notifier starting
+2026-12-14 11:11:49.150 [INF] CHIO: Registered queue=1 with 4 blockbeat consumers
+2026-12-14 11:11:49.150 [INF] ATPL: Instantiating autopilot with active=false, max_channels=5, allocation=0.600000, min_chan_size=20000, max_chan_size=16777215, private=false, min_confs=1, conf_target=3
+2026-12-14 11:11:49.150 [INF] RRPC: Making macaroons for Router RPC Server at: /home/hatch/workspace/ant_operator_a_phase2/ant/data/chain/bitcoin/regtest/router.macaroon
+2026-12-14 11:11:49.308 [INF] ANT: We're not running within systemd or the service type is not 'notify'
+2026-12-14 11:11:49.310 [INF] ANT: Waiting for chain backend to finish sync rev="" start_height=0
+2026-12-14 11:11:56.509 [INF] ANT: Received shutdown request.
+2026-12-14 11:11:56.509 [INF] ANT: Shutting down...
+2026-12-14 11:11:56.509 [INF] ANT: Gracefully shutting down with exit code 0 (stop requested).
+2026-12-14 11:11:56.510 [INF] RPCS: Stopping RPC Server
+2026-12-14 11:11:56.510 [INF] RPCS: Stopping RouterRPC Sub-RPC Server
+2026-12-14 11:11:56.510 [INF] RPCS: Stopping VersionRPC Sub-RPC Server
+2026-12-14 11:11:56.510 [INF] RPCS: Stopping WatchtowerClientRPC Sub-RPC Server
+2026-12-14 11:11:56.510 [INF] BTWL: Chain sync loop exiting due to wallet shutdown
+2026-12-14 11:11:56.510 [INF] ANT: Shutdown complete
+
+
+== processes after stop ==
+$ ps aux | grep -E 'ant_build/ant|bitcoind' | grep -v grep; echo 'none above means stopped'
+none above means stopped
+
+
+== operator a directory ==
+$ ls -la ~/workspace/ant_operator_a_phase2/; du -sh ~/workspace/ant_operator_a_phase2/*
+total 24
+drwxrwx--- 1 root root     154 Dec 14 11:12 .
+drwxrwx--- 1 root nogroup 3068 Dec 14 11:11 ..
+-rw-rw---- 1 root root    5036 Dec 14 11:12 START_STOP_PROCEDURE.md
+drwxrwx--- 1 root root      82 Dec 14 11:11 ant
+-rw-rw---- 1 root root    1328 Dec 14 11:11 ant.conf
+drwxrwx--- 1 root root      14 Dec 14 11:12 bitcoin
+-rw-rw---- 1 root root     786 Dec 14 11:11 bitcoin.conf
+-rw-rw---- 1 root root    4196 Dec 14 11:12 connect_forwarder.py
+drwxrwx--- 1 root root      34 Dec 14 11:11 logs
+8.0K	/home/hatch/workspace/ant_operator_a_phase2/START_STOP_PROCEDURE.md
+436K	/home/hatch/workspace/ant_operator_a_phase2/ant
+4.0K	/home/hatch/workspace/ant_operator_a_phase2/ant.conf
+17M	/home/hatch/workspace/ant_operator_a_phase2/bitcoin
+4.0K	/home/hatch/workspace/ant_operator_a_phase2/bitcoin.conf
+8.0K	/home/hatch/workspace/ant_operator_a_phase2/connect_forwarder.py
+8.0K	/home/hatch/workspace/ant_operator_a_phase2/logs
+
+
+== port bind test after dry start stop ==
+19735 free
+11009 free
+18080 free
+18444 free
+18443 free
+28332 free
+28333 free
+28444 free
+29735 free
+
+== loopback and egress tests ==
+loopback bind 19735 ok
+loopback recv b'ping'
+loopback closed
+all interfaces bind 19735 ok
+all interfaces closed
+tcp example.com 443 local ('198.19.0.2', 58278) peer ('198.19.0.1', 3128)
+tcp 1.1.1.1 53 local ('198.19.0.2', 58280) peer ('198.19.0.1', 3128)
+tcp example.com 19735 local ('198.19.0.2', 58294) peer ('198.19.0.1', 3128)
+
+== dry start identity recorded during run ==
+identity_pubkey 03a0f915e0abaf86f6b5e86a6672b958cf5f95b94958fb7368b322ef4895a2a657 alias operator_a block_height 0 synced_to_chain false num_peers 0

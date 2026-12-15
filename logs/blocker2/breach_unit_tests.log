@@ -1,0 +1,50 @@
+=== RUN   TestBreachedOutputSerialization
+--- PASS: TestBreachedOutputSerialization (0.00s)
+=== RUN   TestRetributionSerialization
+--- PASS: TestRetributionSerialization (0.00s)
+=== RUN   TestMockRetributionStore
+=== RUN   TestMockRetributionStore/mockRetributionStore.Initialization
+=== RUN   TestMockRetributionStore/mockRetributionStore.Add/Remove
+=== RUN   TestMockRetributionStore/mockRetributionStore.Persistence
+=== RUN   TestMockRetributionStore/mockRetributionStore.Overwrite
+=== RUN   TestMockRetributionStore/mockRetributionStore.RemoveEmpty
+--- PASS: TestMockRetributionStore (0.00s)
+    --- PASS: TestMockRetributionStore/mockRetributionStore.Initialization (0.00s)
+    --- PASS: TestMockRetributionStore/mockRetributionStore.Add/Remove (0.00s)
+    --- PASS: TestMockRetributionStore/mockRetributionStore.Persistence (0.00s)
+    --- PASS: TestMockRetributionStore/mockRetributionStore.Overwrite (0.00s)
+    --- PASS: TestMockRetributionStore/mockRetributionStore.RemoveEmpty (0.00s)
+=== RUN   TestChannelDBRetributionStore
+=== RUN   TestChannelDBRetributionStore/channeldbDBRetributionStore.Initialization
+=== RUN   TestChannelDBRetributionStore/channeldbDBRetributionStore.Add/Remove
+=== RUN   TestChannelDBRetributionStore/channeldbDBRetributionStore.Persistence
+=== RUN   TestChannelDBRetributionStore/channeldbDBRetributionStore.Overwrite
+=== RUN   TestChannelDBRetributionStore/channeldbDBRetributionStore.RemoveEmpty
+--- PASS: TestChannelDBRetributionStore (1.11s)
+    --- PASS: TestChannelDBRetributionStore/channeldbDBRetributionStore.Initialization (0.12s)
+    --- PASS: TestChannelDBRetributionStore/channeldbDBRetributionStore.Add/Remove (0.25s)
+    --- PASS: TestChannelDBRetributionStore/channeldbDBRetributionStore.Persistence (0.41s)
+    --- PASS: TestChannelDBRetributionStore/channeldbDBRetributionStore.Overwrite (0.24s)
+    --- PASS: TestChannelDBRetributionStore/channeldbDBRetributionStore.RemoveEmpty (0.09s)
+=== RUN   TestBreachHandoffSuccess
+--- PASS: TestBreachHandoffSuccess (0.83s)
+=== RUN   TestBreachHandoffFail
+--- PASS: TestBreachHandoffFail (0.59s)
+=== RUN   TestBreachCreateJusticeTx
+--- PASS: TestBreachCreateJusticeTx (1.07s)
+=== RUN   TestBreachSpends
+=== RUN   TestBreachSpends/all_spends
+=== RUN   TestBreachSpends/commit_spends,_second_level_sweep
+=== RUN   TestBreachSpends/sweep_htlc
+--- PASS: TestBreachSpends (3.96s)
+    --- PASS: TestBreachSpends/all_spends (1.36s)
+    --- PASS: TestBreachSpends/commit_spends,_second_level_sweep (1.22s)
+    --- PASS: TestBreachSpends/sweep_htlc (1.38s)
+=== RUN   TestBreachDelayedJusticeConfirmation
+--- PASS: TestBreachDelayedJusticeConfirmation (3.40s)
+=== RUN   TestBreachCloseWithDeepReorg
+=== PAUSE TestBreachCloseWithDeepReorg
+=== CONT  TestBreachCloseWithDeepReorg
+--- PASS: TestBreachCloseWithDeepReorg (0.92s)
+PASS
+ok  	github.com/novamailinc/ant/contractcourt	11.924s
