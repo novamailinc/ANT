@@ -3,7 +3,7 @@ const { app, BrowserWindow, ipcMain, dialog, clipboard } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { AntClient, CoreClient } = require('./antclient');
-const { defaultSettings, detectBinaries, writeConfigs, NodeProc, tailFile } = require('./nodeproc');
+const { defaultSettings, detectBinaries, writeConfigs, NodeProc, tailFile, allocateFreePorts } = require('./nodeproc');
 const { parseBootstrapPeers, formatBootstrapPeers, PeerConnector, recommendChannel, oneTapOpenChannel } = require('./bootstrap');
 
 let win = null;
@@ -19,7 +19,15 @@ function pushLog(kind, line) {
   if (logRing.length > 800) logRing.splice(0, logRing.length - 800);
   if (win && !win.isDestroyed()) win.webContents.send('node:log', entry);
 }
-const procs = new NodeProc(pushLog);
+let startupError = '';
+const procs = new NodeProc((kind, line) => {
+  if (/Unable to bind|address already in use|failed to listen|Process exited with code [1-9]/i.test(line)) {
+    startupError = kind === 'core'
+      ? 'Bitcoin Core could not start on its local port. ANT will move to a free port automatically.'
+      : 'ANT could not start on its local port. ANT will move to a free port automatically.';
+  }
+  pushLog(kind, line);
+});
 
 function loadSettings() {
   const override = process.env.ANT_DESKTOP_SETTINGS;
@@ -99,7 +107,7 @@ async function status() {
   const out = {
     settings: publicSettings(),
     core: null, coreError: '', antState: '', antError: '', info: null,
-    walletBalance: null, channelBalance: null, peerStatus: peerStatus()
+    walletBalance: null, channelBalance: null, peerStatus: peerStatus(), startupError
   };
   try { out.core = await core().chainInfo(); } catch (e) { out.coreError = e.message; }
   try { const st = await ant().state(); out.antState = st.state || ''; } catch (e) { out.antError = e.message; }
@@ -139,22 +147,60 @@ async function autoStart() {
     }
     const coreConf = path.join(settings.coreDir, 'bitcoin.conf');
     const antConf = path.join(settings.antDir, 'ant.conf');
-    if (!fs.existsSync(coreConf) || !fs.existsSync(antConf)) writeConfigs(settings);
+    // Reuse our already running node when it answers with our cookie and
+    // macaroon paths. If ports are occupied by other node software, move
+    // this app node to free ports and rewrite matching configs.
     let coreUp = false;
     try { await core().chainInfo(); coreUp = true; } catch { coreUp = false; }
-    if (!coreUp) {
-      procs.start('core', settings.coreBin, ['-conf=' + coreConf]);
-      pushLog('app', 'Bitcoin Core starting.');
-      for (let i = 0; i < 60 && !coreUp; i++) {
-        await sleep(1500);
-        try { await core().chainInfo(); coreUp = true; } catch { /* still starting */ }
+    let antUp = false;
+    try { await ant().state(); antUp = true; } catch { antUp = false; }
+    if (!coreUp || !antUp) {
+      const changes = await allocateFreePorts(settings);
+      const moved = Object.keys(changes);
+      if (moved.length) {
+        saveSettings();
+        writeConfigs(settings);
+        startupError = '';
+        pushLog('app', 'Another node is using the usual ports. ANT moved to free ports automatically: ' +
+          moved.map((k) => k + ' ' + changes[k].from + ' to ' + changes[k].to).join(', ') + '.');
+      } else if (!fs.existsSync(coreConf) || !fs.existsSync(antConf)) {
+        writeConfigs(settings);
       }
     }
-    let antUp = false;
+    for (let attempt = 0; attempt < 2 && !coreUp; attempt++) {
+      procs.start('core', settings.coreBin, ['-conf=' + coreConf]);
+      pushLog('app', 'Bitcoin Core starting.');
+      for (let i = 0; i < 40 && !coreUp; i++) {
+        await sleep(1500);
+        try { await core().chainInfo(); coreUp = true; } catch { /* still starting */ }
+        if (!procs.running('core')) break;
+      }
+      if (!coreUp && attempt === 0) {
+        const changes = await allocateFreePorts(settings);
+        if (!Object.keys(changes).length) break;
+        saveSettings(); writeConfigs(settings); startupError = '';
+        pushLog('app', 'Bitcoin Core port was busy. ANT moved to free ports and is retrying automatically.');
+      }
+    }
+    if (!coreUp) {
+      startupError = 'Bitcoin Core did not start. Open Advanced logs, then reopen ANT. Your wallet files are untouched.';
+      pushLog('app', startupError);
+      return;
+    }
+    startupError = '';
     try { await ant().state(); antUp = true; } catch { antUp = false; }
     if (!antUp) {
       procs.start('ant', settings.antBin, ['--configfile=' + antConf]);
       pushLog('app', 'ANT starting.');
+      for (let i = 0; i < 40; i++) {
+        await sleep(1500);
+        try { await ant().state(); antUp = true; break; } catch { /* still starting */ }
+        if (!procs.running('ant')) break;
+      }
+      if (!antUp) {
+        startupError = 'ANT did not start. Open Advanced logs, then reopen ANT. Your wallet files are untouched.';
+        pushLog('app', startupError);
+      }
     }
   } catch (e) {
     pushLog('app', 'Automatic start needs attention. ' + e.message);

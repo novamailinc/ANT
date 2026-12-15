@@ -46,10 +46,10 @@
     "dist:win": "electron-builder --win nsis portable",
     "pack": "electron-builder --dir",
     "start": "electron .",
-    "test": "node test/money.test.js && node test/bootstrap.test.js",
+    "test": "node test/money.test.js && node test/bootstrap.test.js && node test/ports.test.js",
     "test:live": "node test/client.test.js",
     "test:e2e": "node test/e2e.js",
     "test:onetap": "node test/onetape2e.js setup"
   },
-  "version": "1.1.0"
+  "version": "1.1.1"
 }

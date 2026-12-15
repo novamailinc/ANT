@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { spawn, execFile } = require('child_process');
+const net = require('net');
 
 const isWin = process.platform === 'win32';
 const exe = (name) => (isWin ? name + '.exe' : name);
@@ -28,6 +29,41 @@ function defaultSettings(userDataDir) {
     setupDone: false,
     userDataDir: userDataDir || ''
   };
+}
+
+
+function isPortFree(port, host) {
+  return new Promise((resolve) => {
+    const srv = net.createServer();
+    srv.once('error', () => resolve(false));
+    srv.listen(port, host || '127.0.0.1', () => srv.close(() => resolve(true)));
+  });
+}
+async function findFreePort(preferred, used) {
+  let port = Number(preferred) || 0;
+  for (let i = 0; i < 200; i++) {
+    const candidate = port + i;
+    if (candidate > 65535) break;
+    if (used && used.has(candidate)) continue;
+    if (await isPortFree(candidate)) { if (used) used.add(candidate); return candidate; }
+  }
+  throw new Error('No free local port found near ' + preferred + '. Close other node software and reopen ANT.');
+}
+// If another node already occupies a configured port, move this app node
+// to free ports instead of crash looping on bind errors. Caller checks
+// first whether the running node is ours and reusable.
+async function allocateFreePorts(settings) {
+  const keys = ['peerPort','rpcPort','restPort','corePeerPort','coreRpcPort','zmqBlockPort','zmqTxPort'];
+  const used = new Set();
+  const changes = {};
+  for (const key of keys) {
+    const current = Number(settings[key]);
+    if (current && !used.has(current) && await isPortFree(current)) { used.add(current); continue; }
+    const free = await findFreePort(current || 20000, used);
+    changes[key] = { from: current, to: free };
+    settings[key] = free;
+  }
+  return changes;
 }
 
 function candidatePaths(name) {
@@ -197,4 +233,4 @@ function tailFile(file, lines) {
   } catch { return ''; }
 }
 
-module.exports = { defaultSettings, detectBinaries, binaryVersion, writeConfigs, NodeProc, tailFile, isWin };
+module.exports = { defaultSettings, detectBinaries, binaryVersion, writeConfigs, NodeProc, tailFile, isWin, isPortFree, findFreePort, allocateFreePorts };

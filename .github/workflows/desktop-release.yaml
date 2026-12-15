@@ -6,7 +6,7 @@ on:
       tag:
         description: Release tag to attach desktop assets to
         required: true
-        default: v1.1.0
+        default: v1.1.1
 
 permissions:
   contents: write
@@ -37,6 +37,8 @@ jobs:
         run: |
           cd desktop/dist
           gh release upload "${{ inputs.tag }}" ANT-Desktop-* SHA256SUMS-desktop-linux.txt --clobber
+          gh release edit "${{ inputs.tag }}" --draft=false
+          gh release edit "${{ inputs.tag }}" --draft=false
           gh release view "${{ inputs.tag }}" --json assets --jq '.assets[] | "\(.name) \(.size)"'
 
   windows:
@@ -68,4 +70,6 @@ jobs:
         run: |
           Set-Location desktop/dist
           gh release upload "${{ inputs.tag }}" (Get-ChildItem ANT-Desktop-*.exe).Name SHA256SUMS-desktop-windows.txt --clobber
+          gh release edit "${{ inputs.tag }}" --draft=false
+          gh release edit "${{ inputs.tag }}" --draft=false
           gh release view "${{ inputs.tag }}" --json assets --jq '.assets[] | "\(.name) \(.size)"'

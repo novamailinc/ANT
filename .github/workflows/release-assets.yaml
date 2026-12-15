@@ -69,4 +69,6 @@ jobs:
             ant_windows_amd64.exe antcli_windows_amd64.exe \
             SHA256SUMS.txt \
             --clobber
+          gh release edit "${{ inputs.tag }}" --draft=false
+          gh release edit "${{ inputs.tag }}" --draft=false
           gh release view "${{ inputs.tag }}" --json assets --jq '.assets[] | "\(.name) \(.size)"'

@@ -14,6 +14,7 @@ let channelsData = null;
 let peersData = null;
 let seedWords = null;
 let receiveAddress = '';
+let receiveError = '';
 let createdInvoice = '';
 let busy = false;
 let recData = null;
@@ -62,6 +63,7 @@ function balances() {
 }
 function syncLabel() {
   if (!status) return ['Starting', ''];
+  if (status.startupError) return [status.startupError, 'bad'];
   const info = status.info;
   if (info && info.synced_to_chain && info.synced_to_graph) return ['Synced · block ' + info.block_height, 'ok'];
   if (status.antState === 'NON_EXISTING') return ['Create your wallet', ''];
@@ -172,7 +174,11 @@ function sendHtml() {
 function receiveHtml() {
   return '<div class="wrap"><h1>Receive</h1><p class="sub">Share your Bitcoin address, or create a payment request for an exact amount.</p>' +
     '<div class="card"><p class="sectionTitle">Bitcoin address</p><div id="recvError"></div>' +
-    '<p class="mono" id="recvAddress">' + esc(receiveAddress || 'Loading address') + '</p>' +
+    (receiveAddress
+      ? '<p class="mono" id="recvAddress">' + esc(receiveAddress) + '</p>'
+      : receiveError
+        ? '<div class="error">' + esc(receiveError) + '</div><p class="muted">Your wallet may still be starting, locked, or not created yet. Use Home to create or unlock it, then return here.</p>'
+        : '<p class="mono" id="recvAddress">Loading address</p>') +
     '<div class="actions"><button class="btn small" id="copyAddress">Copy address</button>' +
     '<button class="btn ghost" id="newAddress">New address</button></div></div>' +
     '<div class="card"><p class="sectionTitle">Payment request</p>' +
@@ -347,8 +353,8 @@ function bind() {
     toast('Node identity copied.');
   });
   on('#newAddress', async () => {
-    try { receiveAddress = (await call(api.newAddress)).address; render(); }
-    catch (e) { errBox('#recvError', e); }
+    try { receiveAddress = (await call(api.newAddress)).address; receiveError = ''; render(); }
+    catch (e) { receiveError = e.message; render(); }
   });
   on('#createInvoice', async () => {
     try {
@@ -554,13 +560,14 @@ async function loadScreenData() {
   }
   if (screen === 'channels' && !recData) {
     call(api.channelRecommendation).then((d) => { recData = d; if (screen === 'channels') render(); })
-      .catch((e) => { oneTapError = e.message; });
+      .catch((e) => { oneTapError = e.message; recData = { needed: false, headline: 'Channel check needs attention', detail: e.message }; if (screen === 'channels') render(); });
   }
   if (screen === 'advanced' && !peersData) {
     call(api.peers).then((d) => { peersData = d; if (screen === 'advanced') render(); }).catch(() => {});
   }
-  if (screen === 'receive' && !receiveAddress) {
-    call(api.newAddress).then((d) => { receiveAddress = d.address; if (screen === 'receive') render(); }).catch(() => {});
+  if (screen === 'receive' && !receiveAddress && !receiveError) {
+    call(api.newAddress).then((d) => { receiveAddress = d.address; receiveError = ''; if (screen === 'receive') render(); })
+      .catch((e) => { receiveError = e.message; if (screen === 'receive') render(); });
   }
   if (screen === 'advanced') {
     call(api.watchtower).then((d) => {
@@ -623,7 +630,8 @@ async function refresh() {
     render();
     return;
   }
-  if (!busy && (screen === 'home' || screen === 'activity' || !active)) render();
+  if (active && receiveError && !receiveAddress) receiveError = '';
+  if (!busy && (screen === 'home' || screen === 'activity' || screen === 'receive' || screen === 'channels' || !active)) render();
 }
 window.__antShow = (name) => { show(name); };
 render();
