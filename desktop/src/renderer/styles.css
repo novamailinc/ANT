@@ -72,3 +72,13 @@ details{margin-top:18px} summary{cursor:pointer;color:var(--muted)}
 .sectionTitle{font-size:18px;font-weight:700;margin:0 0 6px}
 .muted{color:var(--muted)} .smallText{font-size:13px}
 .flexBetween{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fiatLine{font-size:22px;color:var(--muted);margin-top:2px}
+.currencyRow{display:flex;align-items:center;gap:12px;margin-top:14px;max-width:260px}
+.currencyRow select{padding:9px 12px}
+.inlineLabel{margin:0}
+.qrBox{display:flex;justify-content:center;margin:14px 0}
+.qrImg{width:240px;height:240px;background:#fff;border-radius:16px;padding:10px}
+.addrRow{padding:16px 4px;border-bottom:1px solid var(--line)}
+.addrRow:last-child{border-bottom:0}
+.addrTools{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.labelInput{flex:1;min-width:200px;padding:10px 12px}

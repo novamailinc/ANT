@@ -5,6 +5,9 @@ const path = require('path');
 const { AntClient, CoreClient } = require('./antclient');
 const { defaultSettings, detectBinaries, writeConfigs, NodeProc, tailFile, allocateFreePorts } = require('./nodeproc');
 const { parseBootstrapPeers, formatBootstrapPeers, PeerConnector, recommendChannel, oneTapOpenChannel } = require('./bootstrap');
+const QRCode = require('qrcode');
+const { getPrice } = require('./price');
+const { loadAddresses, addAddress, setLabel, receivedByAddress } = require('./addresses');
 
 let win = null;
 let settings = null;
@@ -107,7 +110,7 @@ async function status() {
   const out = {
     settings: publicSettings(),
     core: null, coreError: '', antState: '', antError: '', info: null,
-    walletBalance: null, channelBalance: null, peerStatus: peerStatus(), startupError
+    walletBalance: null, channelBalance: null, peerStatus: peerStatus(), startupError, price: await getPrice(), currency: settings.currency || 'USD'
   };
   try { out.core = await core().chainInfo(); } catch (e) { out.coreError = e.message; }
   try { const st = await ant().state(); out.antState = st.state || ''; } catch (e) { out.antError = e.message; }
@@ -224,7 +227,7 @@ function registerIpc() {
   ipcMain.handle('app:saveSettings', wrap(async (arg) => {
     const allowed = ['alias', 'antBin', 'antcliBin', 'coreBin', 'coreCliBin', 'antDir', 'coreDir',
       'peerPort', 'rpcPort', 'restPort', 'corePeerPort', 'coreRpcPort', 'zmqBlockPort', 'zmqTxPort',
-      'listenHost', 'externalHost'];
+      'listenHost', 'externalHost', 'currency'];
     for (const k of allowed) if (k in arg) settings[k] = arg[k];
     if ('bootstrapPeers' in arg) {
       settings.bootstrapPeers = parseBootstrapPeers(arg.bootstrapPeers)
@@ -284,7 +287,43 @@ function registerIpc() {
   ipcMain.handle('ant:payments', wrap(() => ant().payments()));
   ipcMain.handle('ant:transactions', wrap(() => ant().transactions()));
   ipcMain.handle('ant:sendCoins', wrap((a) => ant().sendCoins(a.address, a.amountSats, a.feeRate)));
-  ipcMain.handle('ant:newAddress', wrap(() => ant().newAddress()));
+  ipcMain.handle('ant:newAddress', wrap(async () => {
+    const r = await ant().newAddress();
+    if (r && r.address) addAddress(settingsFile, r.address);
+    return r;
+  }));
+  ipcMain.handle('app:price', wrap((a) => getPrice(!!a.force)));
+  ipcMain.handle('app:qr', wrap(async (a) => {
+    const text = String(a.text || '');
+    if (!text) throw new Error('Nothing to put in a QR code yet.');
+    return { dataUrl: await QRCode.toDataURL(text, { errorCorrectionLevel: 'M', margin: 2, width: 320 }) };
+  }));
+  ipcMain.handle('app:saveQr', wrap(async (a) => {
+    const text = String(a.text || '');
+    if (!text) throw new Error('Nothing to put in a QR code yet.');
+    const png = await QRCode.toBuffer(text, { errorCorrectionLevel: 'M', margin: 2, width: 640, type: 'png' });
+    const r = await dialog.showSaveDialog(win, {
+      title: 'Save QR image',
+      defaultPath: a.name || 'ant-qr.png',
+      filters: [{ name: 'PNG image', extensions: ['png'] }]
+    });
+    if (r.canceled) return { saved: false };
+    fs.writeFileSync(r.filePath, png);
+    return { saved: true, path: r.filePath };
+  }));
+  ipcMain.handle('ant:addresses', wrap(async () => {
+    const list = loadAddresses(settingsFile);
+    let received = {};
+    try {
+      const txs = await ant().transactions();
+      received = receivedByAddress(txs.transactions || []);
+    } catch { /* address list still shows without totals */ }
+    return list.map((a) => ({
+      address: a.address, label: a.label || '', createdAt: a.createdAt || 0,
+      receivedSats: String(received[a.address] || 0n)
+    }));
+  }));
+  ipcMain.handle('ant:addressLabel', wrap((a) => setLabel(settingsFile, a.address, a.label)));
   ipcMain.handle('ant:watchtower', wrap(async () => ({
     towers: await ant().watchtowerTowers().catch((e) => ({ error: e.message })),
     stats: await ant().watchtowerStats().catch((e) => ({ error: e.message })),

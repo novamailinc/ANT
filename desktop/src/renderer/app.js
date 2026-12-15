@@ -18,6 +18,9 @@ let receiveError = '';
 let createdInvoice = '';
 let busy = false;
 let recData = null;
+let addressesData = null;
+let qrCache = {};
+let openQrAddress = '';
 let oneTapError = '';
 let oneTapBusy = false;
 
@@ -25,6 +28,7 @@ const NAV = [
   ['home', '⌂', 'Home'],
   ['activity', '≡', 'Activity'],
   ['channels', '⇄', 'Channels'],
+  ['addresses', '✉', 'Addresses'],
   ['advanced', '⚙', 'Advanced'],
   ['settings', '☰', 'Settings']
 ];
@@ -60,6 +64,40 @@ function balances() {
   const pending = BigInt(w.unconfirmed_balance || 0);
   const chan = BigInt((c.local_balance && c.local_balance.sat) || c.balance || 0);
   return { onchain, pending, chan, total: onchain + chan };
+}
+function fiat(sats) {
+  const price = status && status.price;
+  const currency = (status && status.currency) || 'USD';
+  if (!price || price.unavailable) return null;
+  const rate = currency === 'NGN' ? price.ngn : price.usd;
+  if (!(rate > 0)) return null;
+  const v = (Number(BigInt(sats || 0)) / 100000000) * rate;
+  const sym = currency === 'NGN' ? '₦' : '$';
+  return sym + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + currency;
+}
+function fiatLine(sats) {
+  const f = fiat(sats);
+  if (f) return '<div class="fiatLine">≈ ' + f + '</div>';
+  return '<div class="fiatLine muted">Bitcoin price unavailable right now</div>';
+}
+function priceLine() {
+  const price = status && status.price;
+  const currency = (status && status.currency) || 'USD';
+  if (!price || price.unavailable) return '';
+  const rate = currency === 'NGN' ? price.ngn : price.usd;
+  if (!(rate > 0)) return '';
+  const sym = currency === 'NGN' ? '₦' : '$';
+  return '<div class="muted smallText">1 BTC ≈ ' + sym +
+    rate.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' ' + currency +
+    ' · ' + esc(price.source || '') + '</div>';
+}
+async function qrImg(text, cls) {
+  if (!text) return '';
+  if (!qrCache[text]) {
+    try { qrCache[text] = (await call(api.qr, { text })).dataUrl; }
+    catch { return '<div class="error">QR code could not be created.</div>'; }
+  }
+  return '<img class="qrImg ' + (cls || '') + '" alt="QR code" src="' + qrCache[text] + '">';
 }
 function syncLabel() {
   if (!status) return ['Starting', ''];
@@ -151,6 +189,10 @@ function homeHtml() {
   return '<div class="wrap">' +
     '<div class="card balanceCard"><div class="balanceLabel">Total balance</div>' +
     '<div class="balanceBig">' + M.satsToBtc(b.total) + ' <small>BTC</small></div>' +
+    fiatLine(b.total) + priceLine() +
+    '<div class="currencyRow"><label class="inlineLabel">Currency</label>' +
+    '<select id="currencySelect"><option value="USD"' + (((status && status.currency) || 'USD') === 'USD' ? ' selected' : '') + '>USD</option>' +
+    '<option value="NGN"' + (((status && status.currency) || 'USD') === 'NGN' ? ' selected' : '') + '>NGN</option></select></div>' +
     '<div class="balanceSplit"><div>Bitcoin wallet<b>' + btc(b.onchain) + '</b></div>' +
     '<div>Channels<b>' + btc(b.chan) + '</b></div>' +
     (b.pending !== 0n ? '<div>Pending<b>' + btc(b.pending) + '</b></div>' : '') +
@@ -175,18 +217,40 @@ function receiveHtml() {
   return '<div class="wrap"><h1>Receive</h1><p class="sub">Share your Bitcoin address, or create a payment request for an exact amount.</p>' +
     '<div class="card"><p class="sectionTitle">Bitcoin address</p><div id="recvError"></div>' +
     (receiveAddress
-      ? '<p class="mono" id="recvAddress">' + esc(receiveAddress) + '</p>'
+      ? '<div class="qrBox" id="recvQr"></div><p class="mono" id="recvAddress">' + esc(receiveAddress) + '</p>'
       : receiveError
         ? '<div class="error">' + esc(receiveError) + '</div><p class="muted">Your wallet may still be starting, locked, or not created yet. Use Home to create or unlock it, then return here.</p>'
         : '<p class="mono" id="recvAddress">Loading address</p>') +
     '<div class="actions"><button class="btn small" id="copyAddress">Copy address</button>' +
-    '<button class="btn ghost" id="newAddress">New address</button></div></div>' +
+    '<button class="btn ghost" id="saveAddressQr">Save QR image</button>' +
+    '<button class="btn ghost" id="newAddress">New address</button>' +
+    '<button class="btn ghost" id="goAddresses">All addresses</button></div></div>' +
     '<div class="card"><p class="sectionTitle">Payment request</p>' +
     '<label>Amount in BTC</label><input id="invAmount" inputmode="decimal" placeholder="0.001">' +
     '<label>Note, optional</label><input id="invMemo" placeholder="What is this for">' +
     '<div class="actions"><button class="btn" id="createInvoice">Create payment request</button></div>' +
-    (createdInvoice ? '<p class="mono">' + esc(createdInvoice) + '</p><div class="actions"><button class="btn small" id="copyInvoice">Copy payment request</button></div>' : '') +
+    (createdInvoice ? '<div class="qrBox" id="invQr"></div><p class="mono">' + esc(createdInvoice) + '</p><div class="actions"><button class="btn small" id="copyInvoice">Copy payment request</button><button class="btn ghost" id="saveInvoiceQr">Save QR image</button></div>' : '') +
     '</div></div>';
+}
+function addressesHtml() {
+  const list = addressesData || [];
+  const rows = list.length ? list.map((a, i) =>
+    '<div class="addrRow"><div class="rowMain">' +
+    '<div class="rowTitle">' + esc(a.label || ('Address ' + (i + 1))) + '</div>' +
+    '<div class="rowSub mono">' + esc(a.address) + '</div>' +
+    '<div class="rowSub">Received ' + btc(a.receivedSats || 0) +
+    (fiat(a.receivedSats || 0) ? ' · ≈ ' + fiat(a.receivedSats || 0) : '') + '</div>' +
+    '<div class="addrTools"><input class="labelInput" data-label-for="' + esc(a.address) + '" placeholder="Label, for example Shop" value="' + esc(a.label || '') + '">' +
+    '<button class="btn ghost" data-save-label="' + esc(a.address) + '">Save label</button>' +
+    '<button class="btn ghost" data-copy-addr="' + esc(a.address) + '">Copy</button>' +
+    '<button class="btn ghost" data-qr-addr="' + esc(a.address) + '">' + (openQrAddress === a.address ? 'Hide QR' : 'QR') + '</button></div>' +
+    (openQrAddress === a.address ? '<div class="qrBox" id="addrQr"></div>' : '') +
+    '</div></div>').join('')
+    : '<div class="empty">No addresses yet. Create your first address below.</div>';
+  return '<div class="wrap"><h1>Addresses</h1>' +
+    '<p class="sub">Many Bitcoin addresses, one wallet, one seed. Use a fresh address for each payment so people cannot link your payments together.</p>' +
+    '<div class="card"><div id="addrError"></div>' + rows +
+    '<div class="actions"><button class="btn" id="createAddress">Create new address</button></div></div></div>';
 }
 function channelsHtml() {
   const chans = (channelsData && channelsData.channels && channelsData.channels.channels) || [];
@@ -280,6 +344,9 @@ function settingsHtml() {
   const field = (id, label, value) => '<label>' + label + '</label><input id="' + id + '" value="' + esc(value || '') + '">';
   return '<div class="wrap"><h1>Settings</h1><p class="sub">ANT runs itself. These settings only matter if your software lives in a custom place.</p>' +
     '<div class="card"><div id="settingsError"></div>' +
+    '<label>Currency for balance value</label><select id="setCurrency">' +
+    '<option value="USD"' + ((s.currency || 'USD') === 'USD' ? ' selected' : '') + '>USD</option>' +
+    '<option value="NGN"' + ((s.currency || 'USD') === 'NGN' ? ' selected' : '') + '>NGN</option></select>' +
     field('setAlias', 'Node name', s.alias) +
     field('setAntBin', 'ANT program', s.antBin) +
     field('setCoreBin', 'Bitcoin Core program', s.coreBin) +
@@ -348,6 +415,56 @@ function bind() {
   on('#goSettings', () => show('settings'));
   on('#copyAddress', async () => { await call(api.copy, { text: receiveAddress }); toast('Address copied.'); });
   on('#copyInvoice', async () => { await call(api.copy, { text: createdInvoice }); toast('Payment request copied.'); });
+  on('#goAddresses', () => show('addresses'));
+  const currencySelect = $('#currencySelect');
+  if (currencySelect) currencySelect.onchange = async () => {
+    await call(api.saveSettings, { currency: currencySelect.value });
+    status.currency = currencySelect.value;
+    render();
+  };
+  on('#saveAddressQr', async () => {
+    try {
+      const r = await call(api.saveQr, { text: receiveAddress, name: 'ant-bitcoin-address-qr.png' });
+      toast(r.saved ? 'QR image saved.' : 'Save cancelled.');
+    } catch (e) { toast(e.message); }
+  });
+  on('#saveInvoiceQr', async () => {
+    try {
+      const r = await call(api.saveQr, { text: createdInvoice, name: 'ant-payment-request-qr.png' });
+      toast(r.saved ? 'QR image saved.' : 'Save cancelled.');
+    } catch (e) { toast(e.message); }
+  });
+  on('#createAddress', async () => {
+    try {
+      const r = await call(api.newAddress);
+      receiveAddress = r.address;
+      addressesData = null;
+      await refresh();
+      render();
+      toast('New address created.');
+    } catch (e) { errBox('#addrError', e); }
+  });
+  document.querySelectorAll('[data-copy-addr]').forEach((b) => {
+    b.onclick = async () => { await call(api.copy, { text: b.dataset.copyAddr }); toast('Address copied.'); };
+  });
+  document.querySelectorAll('[data-qr-addr]').forEach((b) => {
+    b.onclick = () => {
+      openQrAddress = openQrAddress === b.dataset.qrAddr ? '' : b.dataset.qrAddr;
+      render();
+    };
+  });
+  document.querySelectorAll('[data-save-label]').forEach((b) => {
+    b.onclick = async () => {
+      try {
+        const input = document.querySelector('[data-label-for="' + b.dataset.saveLabel + '"]');
+        await call(api.addressLabel, { address: b.dataset.saveLabel, label: input ? input.value : '' });
+        addressesData = null;
+        await refresh();
+        render();
+        toast('Label saved.');
+      } catch (e) { errBox('#addrError', e); }
+    };
+  });
   on('#copyIdentity', async () => {
     await call(api.copy, { text: (status.info || {}).identity_pubkey || '' });
     toast('Node identity copied.');
@@ -513,7 +630,8 @@ function bind() {
         restPort: Number($('#setRestPort').value),
         corePeerPort: Number($('#setCorePeerPort').value),
         coreRpcPort: Number($('#setCoreRpcPort').value),
-        bootstrapPeers: $('#setBootstrapPeers').value
+        bootstrapPeers: $('#setBootstrapPeers').value,
+        currency: $('#setCurrency').value
       });
       toast('Settings saved. They apply the next time you open ANT.');
       await refresh();
@@ -569,6 +687,19 @@ async function loadScreenData() {
     call(api.newAddress).then((d) => { receiveAddress = d.address; receiveError = ''; if (screen === 'receive') render(); })
       .catch((e) => { receiveError = e.message; if (screen === 'receive') render(); });
   }
+  if (screen === 'addresses' && !addressesData) {
+    call(api.addresses).then((d) => { addressesData = d; if (screen === 'addresses') render(); })
+      .catch((e) => { addressesData = []; if (screen === 'addresses') render(); toast(e.message); });
+  }
+  if (screen === 'receive' && receiveAddress) {
+    qrImg(receiveAddress).then((html) => { const el = $('#recvQr'); if (el) el.innerHTML = html; });
+  }
+  if (screen === 'receive' && createdInvoice) {
+    qrImg(createdInvoice).then((html) => { const el = $('#invQr'); if (el) el.innerHTML = html; });
+  }
+  if (screen === 'addresses' && openQrAddress) {
+    qrImg(openQrAddress).then((html) => { const el = $('#addrQr'); if (el) el.innerHTML = html; });
+  }
   if (screen === 'advanced') {
     call(api.watchtower).then((d) => {
       const el = $('#towerBox');
@@ -603,6 +734,7 @@ function render() {
     html = '<div class="wrap"><h1>Activity</h1><p class="sub">Payments and Bitcoin transactions.</p>' +
       '<div class="card">' + (activity ? activityRows(activity, 100) : '<div class="empty">Loading activity</div>') + '</div></div>';
   } else if (screen === 'channels') html = channelsHtml();
+  else if (screen === 'addresses') html = addressesHtml();
   else if (screen === 'advanced') html = advancedHtml();
   else if (screen === 'settings') html = settingsHtml();
   else html = homeHtml();
@@ -631,7 +763,7 @@ async function refresh() {
     return;
   }
   if (active && receiveError && !receiveAddress) receiveError = '';
-  if (!busy && (screen === 'home' || screen === 'activity' || screen === 'receive' || screen === 'channels' || !active)) render();
+  if (!busy && (screen === 'home' || screen === 'activity' || screen === 'receive' || screen === 'channels' || screen === 'addresses' || !active)) render();
 }
 window.__antShow = (name) => { show(name); };
 render();

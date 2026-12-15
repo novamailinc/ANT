@@ -30,6 +30,11 @@ contextBridge.exposeInMainWorld('antDesktop', {
   watchtower: call('ant:watchtower'),
   addTower: call('ant:addTower'),
   exportBackup: call('ant:exportBackup'),
+  price: call('app:price'),
+  qr: call('app:qr'),
+  saveQr: call('app:saveQr'),
+  addresses: call('ant:addresses'),
+  addressLabel: call('ant:addressLabel'),
   logs: call('app:logs'),
   copy: call('app:copy'),
   onLog: (fn) => ipcRenderer.on('node:log', (_e, entry) => fn(entry))

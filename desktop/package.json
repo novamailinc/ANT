@@ -36,7 +36,9 @@
   "description": "ANT Desktop. Bitcoin wallet on the AETHER network. Open the app and your node runs itself.",
   "devDependencies": {
     "electron": "^33.2.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^24.13.3",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
   },
   "license": "MIT",
   "main": "src/main.js",
@@ -46,10 +48,13 @@
     "dist:win": "electron-builder --win nsis portable",
     "pack": "electron-builder --dir",
     "start": "electron .",
-    "test": "node test/money.test.js && node test/bootstrap.test.js && node test/ports.test.js",
+    "test": "node test/money.test.js && node test/bootstrap.test.js && node test/ports.test.js && node test/qrprice.test.js",
     "test:live": "node test/client.test.js",
     "test:e2e": "node test/e2e.js",
     "test:onetap": "node test/onetape2e.js setup"
   },
-  "version": "1.1.1"
+  "version": "1.1.2",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
 }
