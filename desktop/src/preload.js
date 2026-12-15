@@ -1,0 +1,36 @@
+'use strict';
+const { contextBridge, ipcRenderer } = require('electron');
+const call = (channel) => (arg) => ipcRenderer.invoke(channel, arg || {});
+contextBridge.exposeInMainWorld('antDesktop', {
+  status: call('app:status'),
+  settings: call('app:settings'),
+  saveSettings: call('app:saveSettings'),
+  detect: call('app:detect'),
+  pickFile: call('app:pickFile'),
+  pickDir: call('app:pickDir'),
+  genSeed: call('wallet:genSeed'),
+  initWallet: call('wallet:init'),
+  unlockWallet: call('wallet:unlock'),
+  peers: call('ant:peers'),
+  connectPeer: call('ant:connectPeer'),
+  disconnectPeer: call('ant:disconnectPeer'),
+  channels: call('ant:channels'),
+  openChannel: call('ant:openChannel'),
+  channelRecommendation: call('ant:channelRecommendation'),
+  oneTapChannel: call('ant:oneTapChannel'),
+  closeChannel: call('ant:closeChannel'),
+  invoices: call('ant:invoices'),
+  addInvoice: call('ant:addInvoice'),
+  decodeInvoice: call('ant:decodeInvoice'),
+  payInvoice: call('ant:payInvoice'),
+  payments: call('ant:payments'),
+  transactions: call('ant:transactions'),
+  sendCoins: call('ant:sendCoins'),
+  newAddress: call('ant:newAddress'),
+  watchtower: call('ant:watchtower'),
+  addTower: call('ant:addTower'),
+  exportBackup: call('ant:exportBackup'),
+  logs: call('app:logs'),
+  copy: call('app:copy'),
+  onLog: (fn) => ipcRenderer.on('node:log', (_e, entry) => fn(entry))
+});

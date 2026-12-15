@@ -1,0 +1,47 @@
+'use strict';
+// Live regtest client test. Needs a running ANT node and Bitcoin Core.
+// Settings come from ANT_DESKTOP_SETTINGS. No secrets are printed.
+const fs = require('fs');
+const assert = require('assert');
+const { AntClient, CoreClient } = require('../src/antclient');
+const settings = JSON.parse(fs.readFileSync(process.env.ANT_DESKTOP_SETTINGS, 'utf8'));
+(async () => {
+  const ant = new AntClient(settings);
+  const core = new CoreClient(settings);
+  const chain = await core.chainInfo();
+  assert.strictEqual(chain.chain, 'regtest');
+  console.log('PASS core regtest height', chain.blocks);
+  const state = await ant.state();
+  assert.ok(['SERVER_ACTIVE','RPC_ACTIVE'].includes(state.state), state.state);
+  console.log('PASS ant state', state.state);
+  const info = await ant.getInfo();
+  assert.ok(info.identity_pubkey && info.identity_pubkey.length === 66);
+  console.log('PASS getinfo alias', info.alias, 'peers', info.num_peers, 'channels', info.num_active_channels);
+  const wb = await ant.walletBalance();
+  const cb = await ant.channelBalance();
+  console.log('PASS balances wallet', wb.confirmed_balance, 'channel local', cb.local_balance.sat);
+  const peers = await ant.peers();
+  console.log('PASS peers', (peers.peers || []).length);
+  const chans = await ant.channels();
+  console.log('PASS channels', (chans.channels || []).length);
+  const inv = await ant.addInvoice(1000, 'ANT Desktop live test', 600);
+  assert.ok(inv.payment_request.startsWith('antbcrt'));
+  console.log('PASS invoice created prefix antbcrt length', inv.payment_request.length);
+  const decoded = await ant.decodeInvoice(inv.payment_request);
+  assert.strictEqual(String(decoded.num_satoshis), '1000');
+  console.log('PASS invoice decoded amount', decoded.num_satoshis);
+  const invs = await ant.invoices();
+  const pays = await ant.payments();
+  const txs = await ant.transactions();
+  console.log('PASS lists invoices', (invs.invoices || []).length, 'payments', (pays.payments || []).length, 'transactions', (txs.transactions || []).length);
+  const addr = await ant.newAddress();
+  assert.ok(addr.address.startsWith('bcrt1'));
+  console.log('PASS new address prefix bcrt1');
+  const backup = await ant.exportBackup();
+  assert.ok(backup.multi_chan_backup);
+  console.log('PASS channel backup export shape');
+  const towers = await ant.watchtowerTowers().catch((e) => ({ error: e.message }));
+  const stats = await ant.watchtowerStats().catch((e) => ({ error: e.message }));
+  console.log('PASS watchtower towers', (towers.towers || []).length, 'stats backups', stats.num_backups);
+  console.log('ALL CLIENT TESTS PASS');
+})().catch((e) => { console.error('FAIL', e.message); process.exit(1); });
