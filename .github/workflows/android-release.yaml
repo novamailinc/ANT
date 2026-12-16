@@ -130,18 +130,18 @@ jobs:
           set -euo pipefail
           VERSION="${{ inputs.tag }}"
           VERSION="${VERSION#v}"
-          flutter build apk --release --target-platform android-arm64 --build-name="$VERSION" --build-number=3
+          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-name="$VERSION" --build-number=3
           ls -lh build/app/outputs/flutter-apk/
 
       - name: APK size report
         run: |
           set -euo pipefail
-          APK=android_app/build/app/outputs/flutter-apk/app-release.apk
+          APK=android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           bash android_app/tooling/apk_size_report.sh "$APK" 0 | tee size-report.txt
           cat size-report.txt >> "$GITHUB_STEP_SUMMARY"
           python3 - <<'PY'
           import zipfile
-          apk = "android_app/build/app/outputs/flutter-apk/app-release.apk"
+          apk = "android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
           names = zipfile.ZipFile(apk).namelist()
           libs = [name for name in names if name.startswith("lib/")]
           print("native libs in APK:", libs)
@@ -153,7 +153,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp android_app/build/app/outputs/flutter-apk/app-release.apk "dist/ANT-Android-${{ inputs.tag }}-arm64.apk"
+          cp android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/ANT-Android-${{ inputs.tag }}-arm64.apk"
           cp android_app/build/screenshots/*.png dist/
           cp size-report.txt dist/
           ls -lh dist
