@@ -130,7 +130,7 @@ void main() {
       // leave the field empty, which then fails password length
       // even though the app is correct.
       Future<void> typeInto(Finder finder, String value, String label) async {
-        for (var attempt = 0; attempt < 4; attempt++) {
+        for (var attempt = 0; attempt < 1; attempt++) {
           await tester.ensureVisible(finder);
           await tester.pump(const Duration(milliseconds: 500));
           await tester.tap(finder);
@@ -375,7 +375,14 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       await tapText('Diagnostics');
-      await waitFor(find.text('Copy diagnostics'), 'Diagnostics screen');
+      await waitFor(find.text('Exact node start reason, safe to copy'),
+          'Diagnostics screen');
+      await tester.scrollUntilVisible(
+        find.text('Copy diagnostics'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await waitFor(find.text('Copy diagnostics'), 'Copy diagnostics');
       await shot('emulator_diagnostics');
       // ignore: avoid_print
       print('PROOF diagnostics screen confirmed');
