@@ -227,7 +227,7 @@ jobs:
           script: |
             set -euo pipefail
             adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
-            python3 android_app/tooling/emulator_smoke.py emulator_screenshots > emulator.log 2>&1 || (cat emulator.log; exit 1); cat emulator.log
+            if python3 android_app/tooling/emulator_smoke.py emulator_screenshots > emulator.log 2>&1; then cat emulator.log; else cat emulator.log; exit 1; fi
 
       - name: Upload emulator proof
         if: always()
@@ -265,7 +265,13 @@ jobs:
       - name: Package release assets and checksums
         run: |
           set -euo pipefail
-          cp emulator_proof/emulator_screenshots/emulator_*.png dist/
+          for shot in emulator_proof/emulator_screenshots/emulator_*.png; do
+            case "$shot" in *failure*) echo "skipping $shot" ;; *) cp "$shot" dist/ ;; esac
+          done
+          test -f dist/emulator_home.png
+          test -f dist/emulator_receive.png
+          test -f dist/emulator_channels.png
+          test -f dist/emulator_advanced.png
           cp emulator_proof/emulator.log dist/emulator_smoke.log
           cd dist
           sha256sum "ANT-Android-${{ inputs.tag }}-arm64.apk" *.png > SHA256SUMS.txt
@@ -283,6 +289,7 @@ jobs:
           NOTES="android_app/RELEASE_NOTES_${TAG}.md"
           TITLE="ANT Android ${TAG#v} embedded node"
           if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release delete-asset "$TAG" emulator_failure.png --yes || true
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES" --draft=false
           else

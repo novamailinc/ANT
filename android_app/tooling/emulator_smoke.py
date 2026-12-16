@@ -79,6 +79,13 @@ def wait_for(label, timeout=180):
     while time.time() < deadline:
         nodes = dump()
         last = texts(nodes)
+        if any("isn't responding" in text for text in last):
+            dismiss = find(nodes, "Wait") or find(nodes, "Close app")
+            if dismiss is not None:
+                tap(dismiss)
+                time.sleep(3)
+                launch()
+                continue
         node = find(nodes, label)
         if node is not None:
             return nodes, node
@@ -151,7 +158,6 @@ def shot(name):
 
 
 def launch():
-    adb("shell", "settings", "put", "secure", "accessibility_enabled", "1")
     adb(
         "shell",
         "am",
