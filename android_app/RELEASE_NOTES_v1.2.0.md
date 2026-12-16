@@ -26,4 +26,4 @@ This APK is signed with the debug signing key for now, so Android may warn you w
 
 There is no independent audit yet. No real funds moved to make or prove this release.
 
-Download the APK file below, check it against the SHA256SUMS file, and install it on your phone. Screenshots of Home, Receive and Channels in dark and light are attached below as well.
+Most phones can use the smaller arm64 APK file below, which saves data. If you are not sure, use the larger universal APK file instead. Check your download against the SHA256SUMS file, then install it on your phone. Screenshots of Home, Receive and Channels in dark and light are attached below as well.

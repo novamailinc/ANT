@@ -57,16 +57,20 @@ jobs:
           VERSION="${{ inputs.tag }}"
           VERSION="${VERSION#v}"
           flutter build apk --release --build-name="$VERSION" --build-number=2
-          ls -lh build/app/outputs/flutter-apk/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/app-release.apk"
+          flutter build apk --release --split-per-abi --build-name="$VERSION" --build-number=2
+          cp "$RUNNER_TEMP/app-release.apk" build/app/outputs/flutter-apk/app-release.apk
+          ls -lh build/app/outputs/flutter-apk/
 
       - name: Package APK screenshots and checksums
         run: |
           set -euo pipefail
           mkdir -p dist
           cp android_app/build/app/outputs/flutter-apk/app-release.apk "dist/ANT-Android-${{ inputs.tag }}.apk"
+          cp android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/ANT-Android-${{ inputs.tag }}-arm64.apk"
           cp android_app/build/screenshots/*.png dist/
           cd dist
-          sha256sum "ANT-Android-${{ inputs.tag }}.apk" *.png > SHA256SUMS.txt
+          sha256sum "ANT-Android-${{ inputs.tag }}.apk" "ANT-Android-${{ inputs.tag }}-arm64.apk" *.png > SHA256SUMS.txt
           cat SHA256SUMS.txt
           ls -lh
 
