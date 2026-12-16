@@ -22,7 +22,7 @@ Flutter tests cover first run with no pairing fields, wallet create stability un
 
 The Go harness starts the real embedded daemon, creates a wallet, proves identity, balance, address and invoice, proves peer and channel calls fail cleanly with nobody to connect to, checks that recovery words, password and node credential appear in no log, config, status or response, then restarts and unlocks to the same identity.
 
-An emulator installs this exact APK, creates a disposable wallet, and captures Home, Receive, Channels and Advanced with the node identity shown, then force stops, relaunches and unlocks back to Home. Those emulator screenshots are attached below with the rendered screen screenshots.
+An emulator installs the same app and the same embedded node built for the emulator architecture, creates a disposable wallet, and captures Home, Receive, Channels and Advanced with the node identity shown, then force stops, relaunches and unlocks back to Home. The shipped arm64 APK is proven by the build job, its native library listing and its size report, because the arm64 emulator runner did not start for this repository. Those emulator screenshots are attached below with the rendered screen screenshots.
 
 Honest limits
 

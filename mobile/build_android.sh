@@ -1,5 +1,7 @@
 #!/bin/sh
-# Build the embedded ANT node library for Android arm64.
+# Build the embedded ANT node library for Android. Arm64 by default,
+# matching phones. Set ANT_MOBILE_TARGET to android/amd64 only for
+# the emulator proof build in CI.
 #
 # The output archive goes inside the APK. The phone then runs its own
 # node with the neutrino light client on regtest. No pairing step and
@@ -14,6 +16,7 @@ set -eu
 cd "$(dirname "$0")/.."
 
 OUTPUT="${1:-android_app/android/app/libs/antmobile.aar}"
+TARGET="${ANT_MOBILE_TARGET:-android/arm64}"
 TAGS="autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc signrpc switchrpc walletrpc watchtowerrpc"
 
 if [ -z "${ANDROID_NDK_HOME:-}" ] && [ -n "${ANDROID_HOME:-}" ]; then
@@ -51,10 +54,10 @@ export TMPDIR
 
 mkdir -p "$(dirname "$OUTPUT")"
 
-# One architecture only, arm64, matching the app. The page size flag
+# One architecture only, matching the app build. The page size flag
 # keeps the native library loadable on phones with 16 KB pages.
 gomobile bind \
-  -target=android/arm64 \
+  -target="$TARGET" \
   -androidapi 24 \
   -tags "$TAGS" \
   -ldflags "-s -w -buildid= -extldflags '-Wl,-z,max-page-size=16384'" \

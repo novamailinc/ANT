@@ -165,30 +165,68 @@ jobs:
           path: dist/
 
   emulator:
-    name: Emulator smoke on arm64
+    name: Emulator smoke
     needs: build
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download build outputs
-        uses: actions/download-artifact@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
-          name: ant-android-build
-          path: dist
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Setup Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # The shipped APK is arm64 for phones. GitHub mac runners did
+      # not start for this repository, so the emulator proof builds
+      # the same app and the same embedded node for the x86_64
+      # emulator architecture and drives that build end to end. The
+      # arm64 APK itself is proven by the build job, its native
+      # library listing and the size report.
+      - name: Build emulator variant with embedded node
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
+          ANT_MOBILE_TARGET: android/amd64
+        run: |
+          set -euo pipefail
+          sh mobile/build_android.sh android_app/android/app/libs/antmobile.aar
+          cd android_app
+          flutter pub get
+          VERSION="${{ inputs.tag }}"
+          VERSION="${VERSION#v}"
+          flutter build apk --release --split-per-abi --target-platform android-x64 --build-name="$VERSION" --build-number=3
+          ls -lh build/app/outputs/flutter-apk/
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
 
       - name: Emulator install launch create unlock
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
-          arch: arm64-v8a
+          arch: x86_64
           target: google_apis
           profile: pixel_6
           script: |
             set -euo pipefail
-            adb install -r "dist/ANT-Android-${{ inputs.tag }}-arm64.apk"
+            adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
             python3 android_app/tooling/emulator_smoke.py emulator_screenshots 2>&1 | tee emulator.log
 
       - name: Upload emulator proof
