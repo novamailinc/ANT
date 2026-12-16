@@ -124,6 +124,34 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
 
+
+      // Type into a field and prove the text landed. On a real
+      // emulator keyboard the first enterText can race focus and
+      // leave the field empty, which then fails password length
+      // even though the app is correct.
+      Future<void> typeInto(Finder finder, String value, String label) async {
+        for (var attempt = 0; attempt < 4; attempt++) {
+          await tester.ensureVisible(finder);
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.tap(finder);
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.enterText(finder, value);
+          await tester.pump(const Duration(milliseconds: 500));
+          final editable = tester.widget<EditableText>(
+            find.descendant(
+              of: finder,
+              matching: find.byType(EditableText),
+            ),
+          );
+          if (editable.controller.text == value) {
+            // ignore: avoid_print
+            print('PROOF typed: $label');
+            return;
+          }
+        }
+        throw StateError('could not type into $label');
+      }
+
       await tester.pumpWidget(AntApp(controller: controller));
       unawaited(controller.start());
 
@@ -141,8 +169,8 @@ void main() {
       await waitFor(find.text('Show recovery words'), 'password step');
       final passwordFields = find.byType(TextField);
       expect(passwordFields.evaluate().length, greaterThanOrEqualTo(2));
-      await tester.enterText(passwordFields.at(0), _password);
-      await tester.enterText(passwordFields.at(1), _password);
+      await typeInto(passwordFields.at(0), _password, 'wallet password');
+      await typeInto(passwordFields.at(1), _password, 'password again');
       await tester.pump(const Duration(seconds: 1));
 
       // The form must stay put while the person waits. Background
@@ -191,9 +219,10 @@ void main() {
       expect(confirmIndexes.length, 3, reason: 'confirm labels');
       final confirmFields = find.byType(TextField);
       for (var position = 0; position < confirmIndexes.length; position++) {
-        await tester.enterText(
+        await typeInto(
           confirmFields.at(position),
           words[confirmIndexes[position]]!,
+          'confirm word',
         );
       }
       words.clear();
@@ -286,7 +315,7 @@ void main() {
       // Wrong password must fail with the exact plain reason, and
       // Diagnostics must open from the unlock screen.
       final unlockField = find.byType(TextField).first;
-      await tester.enterText(unlockField, 'wrong$_password');
+      await typeInto(unlockField, 'wrong$_password', 'wrong password');
       await tapText('Unlock');
       await waitFor(
         find.textContaining('wrong wallet password'),
@@ -312,7 +341,7 @@ void main() {
       await waitFor(find.text('Welcome back'), 'back on unlock');
 
       // Correct password returns to Home with the same identity.
-      await tester.enterText(find.byType(TextField).first, _password);
+      await typeInto(find.byType(TextField).first, _password, 'unlock password');
       await pumpFor(const Duration(seconds: 3));
       expect(find.text('Unlock'), findsWidgets);
       await tapText('Unlock');

@@ -21,6 +21,8 @@ mkdir -p emulator_screenshots
 capture_failure() {
   status=$?
   if [ "$status" -ne 0 ]; then
+    cd "$GITHUB_WORKSPACE" || true
+    mkdir -p emulator_screenshots
     echo "emulator proof failed with status $status, capturing evidence"
     adb exec-out screencap -p > emulator_screenshots/emulator_failure.png || true
     adb logcat -d > emulator_screenshots/emulator_logcat.txt || true
