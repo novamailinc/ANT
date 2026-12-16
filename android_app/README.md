@@ -36,7 +36,7 @@ Flutter SDK 3.24 or newer, Java 17.
 sh ../mobile/build_android.sh
 flutter pub get
 flutter test
-flutter build apk --release --split-per-abi --target-platform android-arm64
+flutter build apk --release --target-platform android-arm64
 ```
 
 The APK lands at `build/app/outputs/flutter-apk/app-release.apk`.

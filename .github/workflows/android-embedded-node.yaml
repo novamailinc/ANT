@@ -26,9 +26,28 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Start regtest chain peer for the harness
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/bitcoin.tar.gz" https://bitcoincore.org/bin/bitcoin-core-31.1/bitcoin-31.1-x86_64-linux-gnu.tar.gz
+          echo "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e  $RUNNER_TEMP/bitcoin.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/bitcoin.tar.gz" -C "$RUNNER_TEMP"
+          BTC="$RUNNER_TEMP/bitcoin-31.1/bin"
+          mkdir -p "$RUNNER_TEMP/btc"
+          "$BTC/bitcoind" -regtest -datadir="$RUNNER_TEMP/btc" -daemon -server=1 -txindex=1 -blockfilterindex=1 -peerblockfilters=1 -fallbackfee=0.0002 -rpcport=18443 -port=18444 -listen=1 -bind=127.0.0.1
+          for i in $(seq 1 30); do
+            "$BTC/bitcoin-cli" -regtest -datadir="$RUNNER_TEMP/btc" -rpcport=18443 getblockcount && break
+            sleep 2
+          done
+          "$BTC/bitcoin-cli" -regtest -datadir="$RUNNER_TEMP/btc" -rpcport=18443 createwallet miner
+          ADDR=$("$BTC/bitcoin-cli" -regtest -datadir="$RUNNER_TEMP/btc" -rpcport=18443 getnewaddress)
+          "$BTC/bitcoin-cli" -regtest -datadir="$RUNNER_TEMP/btc" -rpcport=18443 generatetoaddress 110 "$ADDR" > /dev/null
+          "$BTC/bitcoin-cli" -regtest -datadir="$RUNNER_TEMP/btc" -rpcport=18443 getblockcount
+
       - name: Run embedded node harness
         env:
           ANT_EMBEDDED_HARNESS: '1'
+          ANT_EMBEDDED_NEUTRINO_PEER: '127.0.0.1:18444'
         run: |
           set -euo pipefail
           go test ./mobile/ -run 'TestEmbeddedNodeHarness|TestBuildConfig|TestRouteAllowlist|TestValidation|TestSafeError' -v -count=1 -timeout 900s 2>&1 | tee harness.log
@@ -106,18 +125,18 @@ jobs:
           set -euo pipefail
           VERSION="v1.3.0"
           VERSION="${VERSION#v}"
-          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-name="$VERSION" --build-number=3
+          flutter build apk --release --target-platform android-arm64 --build-name="$VERSION" --build-number=3
           ls -lh build/app/outputs/flutter-apk/
 
       - name: APK size report
         run: |
           set -euo pipefail
-          APK=android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          APK=android_app/build/app/outputs/flutter-apk/app-release.apk
           bash android_app/tooling/apk_size_report.sh "$APK" 0 | tee size-report.txt
           cat size-report.txt >> "$GITHUB_STEP_SUMMARY"
           python3 - <<'PY'
           import zipfile
-          apk = "android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+          apk = "android_app/build/app/outputs/flutter-apk/app-release.apk"
           names = zipfile.ZipFile(apk).namelist()
           libs = [name for name in names if name.startswith("lib/")]
           print("native libs in APK:", libs)
@@ -129,7 +148,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/ANT-Android-v1.3.0-arm64.apk"
+          cp android_app/build/app/outputs/flutter-apk/app-release.apk "dist/ANT-Android-v1.3.0-arm64.apk"
           cp android_app/build/screenshots/*.png dist/
           cp size-report.txt dist/
           ls -lh dist
