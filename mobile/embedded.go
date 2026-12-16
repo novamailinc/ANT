@@ -618,7 +618,26 @@ func buildConfig(dataDir string, rpcPort int, restPort int, neutrinoPeer string)
 	b.WriteString("nobootstrap=true\n")
 	fmt.Fprintf(&b, "rpclisten=127.0.0.1:%d\n", rpcPort)
 	fmt.Fprintf(&b, "restlisten=127.0.0.1:%d\n", restPort)
+	// The certificate must never enumerate network interfaces.
+	// Android denies the netlink route socket that interface
+	// enumeration needs, so autofill made first start fail on the
+	// phone and emulator with a TLS certificate error before the
+	// wallet could even be created. RPC and REST listen on
+	// loopback only, so a loopback certificate is the whole need.
+	b.WriteString("tlsdisableautofill=true\n")
+	b.WriteString("tlsextraip=127.0.0.1\n")
+	b.WriteString("tlsextradomain=localhost\n")
 	b.WriteString("noseedbackup=false\n")
+	// Loopback only certificate. Android denies the netlink route
+	// lookup that interface address autofill needs, which killed
+	// the daemon during start on a real phone with permission
+	// denied while generating the TLS certificate. The node only
+	// ever listens on loopback, so the certificate needs no
+	// interface addresses at all.
+	b.WriteString("tlsdisableautofill=true\n")
+	b.WriteString("tlsextraip=127.0.0.1\n")
+	b.WriteString("tlsextradomain=localhost\n")
+	b.WriteString("tlsautorefresh=false\n")
 	b.WriteString("debuglevel=info\n")
 	b.WriteString("maxbackoff=2s\n")
 	b.WriteString("\n[Bitcoin]\n")
