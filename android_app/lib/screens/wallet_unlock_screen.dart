@@ -11,6 +11,7 @@ import '../core/app_controller.dart';
 import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
+import 'diagnostics_screen.dart';
 
 class WalletUnlockScreen extends StatefulWidget {
   const WalletUnlockScreen({super.key, required this.controller});
@@ -41,6 +42,10 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
       _error = null;
     });
     try {
+      // Restart the node first when it is not running, so unlock
+      // either works or shows the exact start reason. The generic
+      // node is not running message must never reach this screen.
+      await controller.ensureNodeForUnlock();
       await controller.node.unlockWallet(password);
       if (controller.settings.biometricUnlock) {
         await controller.secureStore.storeSecret('wallet_password', password);
@@ -212,6 +217,19 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
                   onPressed: controller.resolveGate,
                 ),
               ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(pagePad, 14, pagePad, 0),
+              child: PillButton(
+                label: 'Diagnostics',
+                primary: false,
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        DiagnosticsScreen(controller: controller),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),

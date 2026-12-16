@@ -14,6 +14,7 @@ import '../core/money.dart';
 import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
+import 'diagnostics_screen.dart';
 
 class AdvancedScreen extends StatefulWidget {
   const AdvancedScreen({super.key, required this.controller});
@@ -283,6 +284,19 @@ class _AdvancedScreenState extends State<AdvancedScreen> {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(pagePad, 18, pagePad, 0),
+                  child: PillButton(
+                    label: 'Diagnostics',
+                    primary: false,
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            DiagnosticsScreen(controller: controller),
+                      ),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(pagePad, 14, pagePad, 0),
                   child: PillButton(
                     label: 'Refresh node state',
                     primary: false,

@@ -306,6 +306,32 @@ def main():
     fields = edit_fields(nodes)
     if not fields:
         raise RuntimeError("unlock password field not found")
+    # Wrong password must fail with the exact plain reason, and
+    # diagnostics must open from the unlock screen.
+    type_into(fields[0], "wrong" + PASSWORD)
+    tap_text("Unlock")
+    nodes, _ = wait_for("Something needs attention", timeout=120)
+    if not any("wrong wallet password" in text for text in texts(nodes)):
+        raise RuntimeError(
+            "wrong password reason not exact, saw " + repr(texts(nodes)[:30])
+        )
+    print("wrong password exact reason confirmed", flush=True)
+    tap_text_scrolling("Diagnostics")
+    wait_for("Copy diagnostics", timeout=120)
+    shot("emulator_diagnostics.png")
+    print("diagnostics screen confirmed", flush=True)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(3)
+    wait_for("Welcome back", timeout=120)
+    nodes = dump()
+    fields = edit_fields(nodes)
+    tap(fields[0])
+    adb("shell", "input", "keycombination", "113", "29")
+    adb("shell", "input", "keyevent", "67")
+    adb("shell", "input", "keyevent", "111")
+    time.sleep(1)
+    nodes = dump()
+    fields = edit_fields(nodes)
     type_into(fields[0], PASSWORD)
     time.sleep(15)
     wait_for("Unlock", timeout=30)

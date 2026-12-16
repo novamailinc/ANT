@@ -1,8 +1,10 @@
 package store.novamail.ant
 
 import android.content.Context
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.StatFs
 import antmobile.Antmobile
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
@@ -40,9 +42,20 @@ class EmbeddedNodeChannel(private val context: Context) {
                 try {
                     val value = dispatch(call)
                     mainHandler.post { result.success(value) }
-                } catch (error: Exception) {
-                    val message = error.message?.takeIf { it.isNotBlank() }
-                        ?: "The node on this phone could not do that. Try again."
+                } catch (error: Throwable) {
+                    // Throwable, not only Exception. A native library
+                    // that cannot load on this phone architecture
+                    // raises an Error, and the exact reason must
+                    // reach the screen instead of a hung call.
+                    val message = when (error) {
+                        is UnsatisfiedLinkError ->
+                            "The node library could not load on this phone. " +
+                                "Architecture " +
+                                Build.SUPPORTED_ABIS.joinToString(", ") +
+                                ". Detail: " + (error.message ?: "link error")
+                        else -> error.message?.takeIf { it.isNotBlank() }
+                            ?: "The node on this phone could not do that. Try again."
+                    }
                     mainHandler.post {
                         result.error("node_error", message, null)
                     }
@@ -54,9 +67,45 @@ class EmbeddedNodeChannel(private val context: Context) {
     private fun dispatch(call: MethodCall): Map<String, Any?> {
         return when (call.method) {
             "startNode" -> {
-                val dataDir = File(context.filesDir, "antnode").absolutePath
-                val status = parse(Antmobile.start(dataDir, BuildConfig.ANT_NEUTRINO_PEER))
-                mapOf("state" to (status["walletState"] ?: "UNKNOWN"))
+                val dir = File(context.filesDir, "antnode")
+                if (!dir.exists() && !dir.mkdirs()) {
+                    throw IllegalStateException(
+                        "Node data folder could not be created in private " +
+                            "app storage. Check free storage on this phone."
+                    )
+                }
+                val freeBytes = StatFs(context.filesDir.absolutePath).availableBytes
+                if (freeBytes < 50L * 1024 * 1024) {
+                    throw IllegalStateException(
+                        "Not enough free storage for the node on this phone. " +
+                            "Free space is " + (freeBytes / (1024 * 1024)) +
+                            " MB, the node needs at least 50 MB free."
+                    )
+                }
+                val status = parse(
+                    Antmobile.start(dir.absolutePath, BuildConfig.ANT_NEUTRINO_PEER)
+                )
+                mapOf(
+                    "state" to (status["walletState"] ?: "UNKNOWN"),
+                    "lastStartError" to (status["lastStartError"] ?: ""),
+                    "startAttempts" to (status["startAttempts"] ?: 0)
+                )
+            }
+            "diagnostics" -> {
+                val diag = parse(Antmobile.diagnostics()).toMutableMap()
+                diag["androidVersion"] = Build.VERSION.RELEASE ?: ""
+                diag["androidSdk"] = Build.VERSION.SDK_INT
+                diag["deviceModel"] = Build.MODEL ?: ""
+                diag["abis"] = Build.SUPPORTED_ABIS.toList()
+                diag["freeBytes"] =
+                    StatFs(context.filesDir.absolutePath).availableBytes
+                diag["appVersion"] = try {
+                    context.packageManager
+                        .getPackageInfo(context.packageName, 0).versionName ?: ""
+                } catch (error: Exception) {
+                    ""
+                }
+                diag
             }
             "walletState" -> parse(Antmobile.walletState())
             "genSeed" -> {

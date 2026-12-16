@@ -60,8 +60,11 @@ const (
 	maxResponseBytes = 4 << 20
 
 	startTimeout = 120 * time.Second
-	stopTimeout  = 60 * time.Second
-	callTimeout  = 180 * time.Second
+	// A slow phone may need longer than startTimeout for the first
+	// start. The daemon is kept running past the timeout and the app
+	// polls the wallet state instead of killing a healthy start.
+	stopTimeout = 60 * time.Second
+	callTimeout = 180 * time.Second
 )
 
 // nodeState is the one running node. Android runs one wallet, so this
@@ -76,7 +79,19 @@ type nodeState struct {
 var (
 	mu      sync.Mutex
 	current *nodeState
+
+	// Diagnostics for the last start attempt. Kept after a failed
+	// start so the app can show the exact reason and safe log lines
+	// even when no node is running. Never holds a secret.
+	lastDataDir    string
+	lastStartError string
+	startAttempts  int
 )
+
+// errSlowStart means the daemon is alive but the wallet state route
+// has not answered yet. It is not a failure. The node stays running
+// and the caller polls the wallet state.
+var errSlowStart = errors.New("node is still starting")
 
 // Version returns the embedded node API version as JSON text.
 func Version() string {
@@ -108,37 +123,74 @@ func Start(dataDir string, neutrinoPeer string) (string, error) {
 	defer mu.Unlock()
 
 	if current != nil {
-		return statusJSONLocked()
+		select {
+		case err := <-current.done:
+			// The daemon exited while the app thought it was
+			// running. Record the exact reason, release the
+			// signal interceptor, then fall through and start
+			// fresh in this same call. This is the automatic
+			// recovery path for a node that died on the phone.
+			if err != nil {
+				lastStartError = scrubErrorText(
+					"node exited: " + err.Error() + logTailSuffix(current.dataDir),
+				)
+			} else {
+				lastStartError = "node exited without an error" +
+					logTailSuffix(current.dataDir)
+			}
+			current.interceptor.RequestShutdown()
+			current = nil
+			waitInterceptorRelease(10 * time.Second)
+		default:
+			return statusJSONLocked()
+		}
+	}
+
+	startAttempts++
+	lastDataDir = dataDir
+	fail := func(err error) (string, error) {
+		lastStartError = scrubErrorText(err.Error())
+		return "", err
 	}
 
 	if err := validateDataDir(dataDir); err != nil {
-		return "", err
+		return fail(err)
 	}
 	if err := validateNeutrinoPeer(neutrinoPeer); err != nil {
-		return "", err
+		return fail(err)
 	}
 	if err := os.MkdirAll(dataDir, 0o700); err != nil {
-		return "", fmt.Errorf("create node data directory: %w", err)
+		return fail(fmt.Errorf(
+			"create node data directory failed, check free storage on this phone: %w", err))
 	}
 
 	rpcPort, err := freeLoopbackPort()
 	if err != nil {
-		return "", err
+		return fail(err)
 	}
 	restPort, err := freeLoopbackPort()
 	if err != nil {
-		return "", err
+		return fail(err)
 	}
 
 	configPath := filepath.Join(dataDir, "ant.conf")
 	configText := buildConfig(dataDir, rpcPort, restPort, neutrinoPeer)
 	if err := os.WriteFile(configPath, []byte(configText), 0o600); err != nil {
-		return "", fmt.Errorf("write node configuration: %w", err)
+		return fail(fmt.Errorf(
+			"write node configuration failed, check free storage on this phone: %w", err))
 	}
 
 	interceptor, err := signal.Intercept()
 	if err != nil {
-		return "", fmt.Errorf("start node signal handling: %w", err)
+		// A previous daemon in this process may still be releasing
+		// the interceptor. Wait for it and try once more before
+		// reporting the exact reason.
+		waitInterceptorRelease(15 * time.Second)
+		interceptor, err = signal.Intercept()
+		if err != nil {
+			return fail(fmt.Errorf(
+				"previous node in this app session has not finished stopping, close ANT fully and open it again: %w", err))
+		}
 	}
 
 	// LoadConfig reads the process arguments. Point it at the
@@ -150,7 +202,8 @@ func Start(dataDir string, neutrinoPeer string) (string, error) {
 	os.Args = savedArgs
 	if err != nil {
 		interceptor.RequestShutdown()
-		return "", fmt.Errorf("load node configuration: %w", err)
+		waitInterceptorRelease(10 * time.Second)
+		return fail(fmt.Errorf("load node configuration: %w", err))
 	}
 
 	state := &nodeState{
@@ -168,15 +221,26 @@ func Start(dataDir string, neutrinoPeer string) (string, error) {
 	current = state
 
 	if err := waitForWalletStateLocked(state); err != nil {
+		if errors.Is(err, errSlowStart) {
+			// Slow phone, healthy daemon. Keep it running and
+			// let the app poll. Killing it here was the 1.3.0
+			// defect: the unlock screen then reported only
+			// that the node was not running, with no reason.
+			lastStartError = "node is still starting on this phone, " +
+				"first start can take a few minutes"
+			return statusJSONLocked()
+		}
 		interceptor.RequestShutdown()
 		select {
 		case <-state.done:
 		case <-time.After(stopTimeout):
 		}
 		current = nil
-		return "", err
+		waitInterceptorRelease(10 * time.Second)
+		return fail(err)
 	}
 
+	lastStartError = ""
 	return statusJSONLocked()
 }
 
@@ -216,21 +280,29 @@ func Status() (string, error) {
 
 func statusJSONLocked() (string, error) {
 	status := map[string]any{
-		"running":      current != nil,
-		"network":      networkName,
-		"backend":      backendName,
-		"restLoopback": "",
-		"walletState":  "",
+		"running":        current != nil,
+		"network":        networkName,
+		"backend":        backendName,
+		"restLoopback":   "",
+		"walletState":    "",
+		"lastStartError": lastStartError,
+		"startAttempts":  startAttempts,
 	}
 	if current != nil {
 		status["restLoopback"] = current.restAddr
-		if body, err := callLocked("GET", "/v1/state", ""); err == nil {
+		if body, err := callLockedTimeout(
+			"GET", "/v1/state", "", 5*time.Second,
+		); err == nil {
 			var parsed map[string]any
 			if json.Unmarshal([]byte(body), &parsed) == nil {
 				if value, ok := parsed["state"].(string); ok {
 					status["walletState"] = value
 				}
 			}
+		}
+		if status["walletState"] == "" {
+			// Running but the state route has not answered yet.
+			status["walletState"] = "WAITING_TO_START"
 		}
 	}
 	encoded, err := json.Marshal(status)
@@ -254,8 +326,19 @@ func Call(method string, path string, bodyJSON string) (string, error) {
 }
 
 func callLocked(method string, path string, bodyJSON string) (string, error) {
+	return callLockedTimeout(method, path, bodyJSON, callTimeout)
+}
+
+func callLockedTimeout(
+	method string, path string, bodyJSON string, timeout time.Duration,
+) (string, error) {
 	if current == nil {
-		return "", errors.New("node is not running")
+		if lastStartError != "" {
+			return "", fmt.Errorf(
+				"node is not running. Last start failed: %s", lastStartError)
+		}
+		return "", errors.New(
+			"node is not running. It has not started in this app session yet")
 	}
 	method = strings.ToUpper(strings.TrimSpace(method))
 	if len(bodyJSON) > maxBodyBytes {
@@ -266,7 +349,7 @@ func callLocked(method string, path string, bodyJSON string) (string, error) {
 		return "", err
 	}
 
-	client, err := loopbackClient(current.dataDir)
+	client, err := loopbackClient(current.dataDir, timeout)
 	if err != nil {
 		return "", err
 	}
@@ -418,7 +501,7 @@ func isDecimal(value string) bool {
 
 // loopbackClient trusts only the certificate the daemon generated in
 // private storage. There is no option to skip verification.
-func loopbackClient(dataDir string) (*http.Client, error) {
+func loopbackClient(dataDir string, timeout time.Duration) (*http.Client, error) {
 	certPath := filepath.Join(dataDir, "tls.cert")
 	certPEM, err := os.ReadFile(certPath)
 	if err != nil {
@@ -436,7 +519,7 @@ func loopbackClient(dataDir string) (*http.Client, error) {
 		},
 		DisableKeepAlives: true,
 	}
-	return &http.Client{Transport: transport, Timeout: callTimeout}, nil
+	return &http.Client{Transport: transport, Timeout: timeout}, nil
 }
 
 // readAdminMacaroonHex reads the macaroon the daemon generated inside
@@ -462,12 +545,16 @@ func waitForWalletStateLocked(state *nodeState) error {
 			// same outcome, then report the startup failure.
 			state.done <- err
 			if err != nil {
-				return fmt.Errorf("node exited during start: %w", err)
+				return fmt.Errorf("node exited during start: %w%s",
+					err, logTailSuffix(state.dataDir))
 			}
-			return errors.New("node exited during start")
+			return errors.New("node exited during start" +
+				logTailSuffix(state.dataDir))
 		default:
 		}
-		if body, err := callLocked("GET", "/v1/state", ""); err == nil {
+		if body, err := callLockedTimeout(
+			"GET", "/v1/state", "", 5*time.Second,
+		); err == nil {
 			var parsed map[string]any
 			if json.Unmarshal([]byte(body), &parsed) == nil {
 				if value, ok := parsed["state"].(string); ok &&
@@ -478,7 +565,7 @@ func waitForWalletStateLocked(state *nodeState) error {
 		}
 		time.Sleep(250 * time.Millisecond)
 	}
-	return errors.New("node did not become ready in time")
+	return errSlowStart
 }
 
 func freeLoopbackPort() (int, error) {
@@ -594,7 +681,15 @@ func UnlockWallet(password string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return Call("POST", "/v1/unlockwallet", string(body))
+	result, err := Call("POST", "/v1/unlockwallet", string(body))
+	if err != nil && strings.Contains(
+		strings.ToLower(err.Error()), "invalid passphrase",
+	) {
+		return "", errors.New(
+			"wrong wallet password. The node is running, " +
+				"check the password and try again")
+	}
+	return result, err
 }
 
 // GetInfo returns identity, alias, chain height and peer counts.
@@ -875,17 +970,49 @@ func Activity() (string, error) {
 	return string(encoded), nil
 }
 
-var longHexPattern = regexp.MustCompile(`[0-9a-fA-F]{40,}`)
+var (
+	longHexPattern    = regexp.MustCompile(`[0-9a-fA-F]{40,}`)
+	longBase64Pattern = regexp.MustCompile(`[A-Za-z0-9+/=_-]{48,}`)
+)
 
-// NodeLogs returns the newest scrubbed daemon log lines for the
-// Advanced screen. Lines that mention credentials are dropped and
-// long hex values are redacted, so identity keys, transaction ids
-// and any credential shaped text stay out of the interface.
-func NodeLogs(maxLines int64) (string, error) {
-	mu.Lock()
-	defer mu.Unlock()
-	if current == nil {
-		return `{"lines":[]}`, nil
+// scrubLogLine returns the line with credential shaped values
+// redacted, or an empty string when the line mentions credentials
+// at all. Safe for the Advanced screen, diagnostics copy and error
+// messages. Identity keys and transaction ids are redacted too.
+func scrubLogLine(line string) string {
+	lower := strings.ToLower(line)
+	for _, banned := range []string{
+		"macaroon", "mnemonic", "password", "seed", "private key",
+		"tls.key", "wallet_password",
+	} {
+		if strings.Contains(lower, banned) {
+			return ""
+		}
+	}
+	line = longHexPattern.ReplaceAllString(line, "[redacted]")
+	line = longBase64Pattern.ReplaceAllString(line, "[redacted]")
+	return strings.TrimSpace(line)
+}
+
+// scrubErrorText makes an error safe to show and to copy into a
+// diagnostics report. Long credential shaped values are redacted
+// and the text is bounded.
+func scrubErrorText(text string) string {
+	text = longHexPattern.ReplaceAllString(text, "[redacted]")
+	text = longBase64Pattern.ReplaceAllString(text, "[redacted]")
+	if len(text) > 800 {
+		text = text[:800]
+	}
+	return strings.TrimSpace(text)
+}
+
+// scrubbedLogLines reads the newest scrubbed daemon log lines from
+// a data directory. Works after a failed start too, because the
+// caller may pass the last data directory when no node is running.
+func scrubbedLogLines(dataDir string, maxLines int64) []string {
+	lines := []string{}
+	if dataDir == "" {
+		return lines
 	}
 	if maxLines < 1 {
 		maxLines = 120
@@ -893,32 +1020,129 @@ func NodeLogs(maxLines int64) (string, error) {
 	if maxLines > 500 {
 		maxLines = 500
 	}
-	path := filepath.Join(
-		current.dataDir, "logs", "bitcoin", networkName, "ant.log",
-	)
+	path := filepath.Join(dataDir, "logs", "bitcoin", networkName, "ant.log")
 	raw, err := os.ReadFile(path)
 	if err != nil {
-		return `{"lines":[]}`, nil
+		return lines
 	}
-	all := strings.Split(string(raw), "\n")
-	lines := []string{}
-	for _, line := range all {
-		lower := strings.ToLower(line)
-		if strings.Contains(lower, "macaroon") ||
-			strings.Contains(lower, "mnemonic") ||
-			strings.Contains(lower, "password") ||
-			strings.Contains(lower, "seed") {
-			continue
-		}
-		line = strings.TrimSpace(longHexPattern.ReplaceAllString(line, "[redacted]"))
-		if line != "" {
-			lines = append(lines, line)
+	for _, line := range strings.Split(string(raw), "\n") {
+		if scrubbed := scrubLogLine(line); scrubbed != "" {
+			lines = append(lines, scrubbed)
 		}
 	}
 	if int64(len(lines)) > maxLines {
 		lines = lines[int64(len(lines))-maxLines:]
 	}
-	encoded, err := json.Marshal(map[string]any{"lines": lines})
+	return lines
+}
+
+// logTailSuffix carries the last scrubbed log lines into a startup
+// error, so the exact daemon reason reaches the screen instead of a
+// generic message.
+func logTailSuffix(dataDir string) string {
+	lines := scrubbedLogLines(dataDir, 4)
+	if len(lines) == 0 {
+		return ""
+	}
+	return ". Last node log: " + scrubErrorText(strings.Join(lines, " | "))
+}
+
+// waitInterceptorRelease waits until a previous daemon in this
+// process has released the signal interceptor, so a retry start in
+// the same app session can succeed.
+func waitInterceptorRelease(timeout time.Duration) {
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		if !signal.Listening() {
+			return
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+}
+
+// NodeLogs returns the newest scrubbed daemon log lines for the
+// Advanced screen and diagnostics. It also works after a failed
+// start, reading the last data directory, so the reason stays
+// visible when the node is not running.
+func NodeLogs(maxLines int64) (string, error) {
+	mu.Lock()
+	defer mu.Unlock()
+	dataDir := lastDataDir
+	if current != nil {
+		dataDir = current.dataDir
+	}
+	encoded, err := json.Marshal(map[string]any{
+		"lines": scrubbedLogLines(dataDir, maxLines),
+	})
+	if err != nil {
+		return "", err
+	}
+	return string(encoded), nil
+}
+
+// Diagnostics returns safe startup diagnostics as JSON text: running
+// state, wallet state, the exact last start error, attempt count,
+// which node files exist, data size and scrubbed log lines. It
+// contains no seed words, no password and no credential value, so
+// the person can copy it and send it for support.
+func Diagnostics() (string, error) {
+	mu.Lock()
+	defer mu.Unlock()
+
+	dataDir := lastDataDir
+	walletState := ""
+	if current != nil {
+		dataDir = current.dataDir
+		if body, err := callLockedTimeout(
+			"GET", "/v1/state", "", 5*time.Second,
+		); err == nil {
+			var parsed map[string]any
+			if json.Unmarshal([]byte(body), &parsed) == nil {
+				if value, ok := parsed["state"].(string); ok {
+					walletState = value
+				}
+			}
+		}
+		if walletState == "" {
+			walletState = "WAITING_TO_START"
+		}
+	}
+
+	exists := func(parts ...string) bool {
+		if dataDir == "" {
+			return false
+		}
+		_, err := os.Stat(filepath.Join(append([]string{dataDir}, parts...)...))
+		return err == nil
+	}
+
+	var dataBytes int64
+	if dataDir != "" {
+		_ = filepath.Walk(dataDir, func(
+			_ string, info os.FileInfo, err error,
+		) error {
+			if err == nil && !info.IsDir() {
+				dataBytes += info.Size()
+			}
+			return nil
+		})
+	}
+
+	diag := map[string]any{
+		"running":        current != nil,
+		"network":        networkName,
+		"backend":        backendName,
+		"walletState":    walletState,
+		"lastStartError": lastStartError,
+		"startAttempts":  startAttempts,
+		"dataDirPresent": exists(),
+		"walletDbPresent": exists(
+			"data", "chain", "bitcoin", networkName, "wallet.db"),
+		"tlsCertPresent": exists("tls.cert"),
+		"dataBytes":      dataBytes,
+		"logLines":       scrubbedLogLines(dataDir, 80),
+	}
+	encoded, err := json.Marshal(diag)
 	if err != nil {
 		return "", err
 	}

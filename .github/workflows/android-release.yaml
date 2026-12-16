@@ -11,7 +11,7 @@ on:
       tag:
         description: Release tag to publish the Android APK under
         required: true
-        default: v1.3.0
+        default: v1.3.1
 
 permissions:
   contents: read
@@ -55,7 +55,7 @@ jobs:
           ANT_EMBEDDED_NEUTRINO_PEER: '127.0.0.1:18444'
         run: |
           set -euo pipefail
-          go test ./mobile/ -run 'TestEmbeddedNodeHarness|TestBuildConfig|TestRouteAllowlist|TestValidation|TestSafeError' -v -count=1 -timeout 900s 2>&1 | tee harness.log
+          go test ./mobile/ -run 'TestEmbeddedNodeHarness|TestBuildConfig|TestRouteAllowlist|TestValidation|TestSafeError|TestScrubLogLine|TestDiagnosticsAfterFailedStart' -v -count=1 -timeout 900s 2>&1 | tee harness.log
           {
             echo "Embedded harness passed."
             grep -E "identity generated|invoice prefix|state after restart" harness.log || true
@@ -130,7 +130,7 @@ jobs:
           set -euo pipefail
           VERSION="${{ inputs.tag }}"
           VERSION="${VERSION#v}"
-          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-name="$VERSION" --build-number=3
+          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-name="$VERSION" --build-number=4
           ls -lh build/app/outputs/flutter-apk/
 
       - name: APK size report
@@ -208,7 +208,7 @@ jobs:
           flutter pub get
           VERSION="${{ inputs.tag }}"
           VERSION="${VERSION#v}"
-          flutter build apk --release --split-per-abi --target-platform android-x64 --build-name="$VERSION" --build-number=3
+          flutter build apk --release --split-per-abi --target-platform android-x64 --build-name="$VERSION" --build-number=4
           ls -lh build/app/outputs/flutter-apk/
 
       - name: Enable KVM
@@ -227,6 +227,7 @@ jobs:
           script: |
             set -euo pipefail
             adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
+            adb shell pm clear store.novamail.ant
             if python3 android_app/tooling/emulator_smoke.py emulator_screenshots > emulator.log 2>&1; then cat emulator.log; else cat emulator.log; exit 1; fi
 
       - name: Upload emulator proof
@@ -272,6 +273,7 @@ jobs:
           test -f dist/emulator_receive.png
           test -f dist/emulator_channels.png
           test -f dist/emulator_advanced.png
+          test -f dist/emulator_diagnostics.png
           cp emulator_proof/emulator.log dist/emulator_smoke.log
           cd dist
           sha256sum "ANT-Android-${{ inputs.tag }}-arm64.apk" *.png > SHA256SUMS.txt

@@ -286,6 +286,17 @@ func TestEmbeddedNodeHarness(t *testing.T) {
 		t.Fatalf("wallet state after restart: %v", err)
 	}
 	t.Logf("state after restart: %s", state)
+	if _, err := UnlockWallet("wrong harness password"); err == nil ||
+		!strings.Contains(err.Error(), "wrong wallet password") {
+		t.Fatalf("wrong password must fail with exact reason, got %v", err)
+	}
+	diag, err := Diagnostics()
+	if err != nil {
+		t.Fatalf("diagnostics: %v", err)
+	}
+	if strings.Contains(diag, password) || strings.Contains(diag, macaroonHex) {
+		t.Fatal("diagnostics leaked a secret")
+	}
 	if _, err := UnlockWallet(password); err != nil {
 		t.Fatalf("unlock wallet: %v", err)
 	}
@@ -358,5 +369,69 @@ func assertNoSecretsOnDisk(
 	})
 	if err != nil {
 		t.Fatalf("scan data directory: %v", err)
+	}
+}
+
+func TestScrubLogLineRedactsAndDropsSecrets(t *testing.T) {
+	identity := "02" + strings.Repeat("ab", 32)
+	line := scrubLogLine("peer connected " + identity + " ok")
+	if strings.Contains(line, identity) || !strings.Contains(line, "[redacted]") {
+		t.Fatalf("identity must be redacted, got %q", line)
+	}
+	for _, banned := range []string{
+		"admin macaroon baked",
+		"cipher seed mnemonic shown",
+		"wallet password accepted",
+	} {
+		if got := scrubLogLine(banned); got != "" {
+			t.Fatalf("secret line must be dropped, got %q", got)
+		}
+	}
+}
+
+func TestDiagnosticsAfterFailedStartShowsExactReason(t *testing.T) {
+	mu.Lock()
+	savedCurrent, savedDir, savedErr := current, lastDataDir, lastStartError
+	current = nil
+	dir := t.TempDir()
+	logDir := filepath.Join(dir, "logs", "bitcoin", "regtest")
+	if err := os.MkdirAll(logDir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	logText := "starting ANT\n" +
+		"unable to open database file\n" +
+		"admin macaroon value must never show\n"
+	if err := os.WriteFile(
+		filepath.Join(logDir, "ant.log"), []byte(logText), 0o600,
+	); err != nil {
+		t.Fatal(err)
+	}
+	lastDataDir = dir
+	lastStartError = "node exited during start: unable to open database file"
+	mu.Unlock()
+	defer func() {
+		mu.Lock()
+		current, lastDataDir, lastStartError = savedCurrent, savedDir, savedErr
+		mu.Unlock()
+	}()
+
+	diag, err := Diagnostics()
+	if err != nil {
+		t.Fatalf("diagnostics: %v", err)
+	}
+	if !strings.Contains(diag, "unable to open database file") {
+		t.Fatalf("diagnostics must carry exact reason: %s", diag)
+	}
+	if strings.Contains(diag, "macaroon value") {
+		t.Fatalf("diagnostics must drop secret lines: %s", diag)
+	}
+	if _, err := WalletState(); err == nil ||
+		!strings.Contains(err.Error(), "Last start failed:") ||
+		!strings.Contains(err.Error(), "unable to open database file") {
+		t.Fatalf("call must carry exact last start reason, got %v", err)
+	}
+	logs, err := NodeLogs(10)
+	if err != nil || !strings.Contains(logs, "unable to open database") {
+		t.Fatalf("logs after failed start must be readable: %s %v", logs, err)
 	}
 }

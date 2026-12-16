@@ -46,6 +46,8 @@
 ///   isChannelEvent}]}
 /// watchtower {} -> {registered}
 /// channelBackup {} -> {available}
+/// diagnostics {} -> safe startup diagnostics map, secrets already
+///   scrubbed by the native side. Works after a failed start.
 /// nodeLogs {maxLines} -> {lines: [..]}  Advanced screen only.
 ///   Lines must already be scrubbed by the native side. Dart never
 ///   logs them anywhere else.
@@ -409,6 +411,13 @@ class EmbeddedNode {
     }
   }
 
+  /// Safe startup diagnostics. Exact last start error, attempt
+  /// count, device facts and scrubbed log lines. Works even when
+  /// the node failed to start, which is when it matters most.
+  Future<Map<String, dynamic>> diagnostics() async {
+    return _call('diagnostics');
+  }
+
   /// Recent node log lines for the Advanced screen only. The native
   /// side scrubs secrets before returning them.
   Future<List<String>> nodeLogs({int maxLines = 120}) async {
@@ -417,4 +426,27 @@ class EmbeddedNode {
         .map((line) => '$line')
         .toList();
   }
+}
+
+
+/// Last line of defence before diagnostics text is shown or copied.
+/// The native side already scrubs. This removes credential shaped
+/// values again on the Dart side, so a future native change cannot
+/// leak a secret into a copied report.
+String scrubDiagnosticsText(String text) {
+  var result = text.replaceAll(
+    RegExp(r'[0-9a-fA-F]{40,}'),
+    '[redacted]',
+  );
+  result = result.replaceAll(
+    RegExp(r'[A-Za-z0-9+/=_-]{48,}'),
+    '[redacted]',
+  );
+  final lines = result.split('\n').where((line) {
+    final lower = line.toLowerCase();
+    return !lower.contains('macaroon') &&
+        !lower.contains('mnemonic') &&
+        !lower.contains('wallet_password');
+  });
+  return lines.join('\n');
 }
