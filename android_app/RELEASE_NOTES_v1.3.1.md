@@ -8,7 +8,7 @@ When the embedded node failed or was slow to start, the app killed a healthy slo
 
 What is fixed
 
-A slow first start is kept running and the app polls the wallet state for up to three minutes with a plain starting message. A failed start retries automatically with short waits, and a daemon that died while the app thought it was running is restarted in the same call. Unlock restarts the node first when needed, so it either works or shows the exact start reason. Wrong password says so plainly.
+The emulator proof found the deeper first start failure. Certificate generation enumerated network interfaces, Android denies the netlink access that needs, and the node exited before wallet creation with a TLS certificate error. The embedded node now generates a loopback only certificate with interface autofill off, which is all its loopback RPC and REST listeners need, so first start no longer touches interface enumeration at all. A slow first start is kept running and the app polls the wallet state for up to three minutes with a plain starting message. A failed start retries automatically with short waits, and a daemon that died while the app thought it was running is restarted in the same call. Unlock restarts the node first when needed, so it either works or shows the exact start reason. Wrong password says so plainly.
 
 Every start failure now carries the exact reason, including the last scrubbed node log lines when the daemon exits during start. Free storage and data folder problems are named before start. A native library that cannot load on the phone architecture reports that exact fact instead of hanging.
 

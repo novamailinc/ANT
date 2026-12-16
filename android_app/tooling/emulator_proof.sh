@@ -42,7 +42,10 @@ test -n "$pid"
 adb exec-out screencap -p > emulator_screenshots/emulator_install_launch.png
 ls -lh emulator_screenshots/emulator_install_launch.png
 adb shell am force-stop store.novamail.ant
-adb shell pm clear store.novamail.ant
+# Uninstall, not only clear. The split release variant carries a
+# higher version code than the profile driver build, and Android
+# would refuse the driver install as a downgrade.
+adb uninstall store.novamail.ant
 
 echo "integration driver proof, profile build, fresh data"
 cd android_app

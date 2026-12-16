@@ -82,12 +82,19 @@ void main() {
         Duration timeout = const Duration(minutes: 5),
       }) async {
         final deadline = DateTime.now().add(timeout);
+        var polls = 0;
         while (DateTime.now().isBefore(deadline)) {
           await tester.pump(const Duration(milliseconds: 500));
           if (condition()) {
             // ignore: avoid_print
             print('PROOF ready: $label');
             return;
+          }
+          // A refresh that raced node start must not wedge the
+          // proof. Ask the node again every few seconds.
+          polls++;
+          if (polls % 10 == 0 && !controller.nodeLoading) {
+            unawaited(controller.refreshNode());
           }
         }
         throw StateError(
