@@ -151,14 +151,13 @@ def shot(name):
 
 
 def launch():
+    adb("shell", "settings", "put", "secure", "accessibility_enabled", "1")
     adb(
         "shell",
-        "monkey",
-        "-p",
-        PACKAGE,
-        "-c",
-        "android.intent.category.LAUNCHER",
-        "1",
+        "am",
+        "start",
+        "-n",
+        PACKAGE + "/.MainActivity",
     )
     time.sleep(5)
 
@@ -319,4 +318,21 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        # Capture failure evidence before the emulator goes away.
+        # The words screen is never captured. A failure before wallet
+        # creation cannot show words, and later failures still only
+        # capture the current screen for diagnosis in CI artifacts.
+        try:
+            print("app pid:", adb("shell", "pidof", PACKAGE, check=False))
+            print("visible texts:", texts(dump())[:40])
+            shot("emulator_failure.png")
+            logcat = adb("logcat", "-d", check=False)
+            with open(os.path.join(OUT, "emulator_logcat.txt"), "w") as handle:
+                handle.write(logcat)
+            print("\n".join(logcat.splitlines()[-80:]))
+        except Exception as diag:
+            print("diagnostics failed:", diag)
+        raise

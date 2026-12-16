@@ -227,7 +227,7 @@ jobs:
           script: |
             set -euo pipefail
             adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
-            python3 android_app/tooling/emulator_smoke.py emulator_screenshots 2>&1 | tee emulator.log
+            python3 android_app/tooling/emulator_smoke.py emulator_screenshots > emulator.log 2>&1 || (cat emulator.log; exit 1); cat emulator.log
 
       - name: Upload emulator proof
         if: always()
