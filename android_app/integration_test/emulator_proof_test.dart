@@ -170,14 +170,31 @@ void main() {
         throw StateError('could not type into $label');
       }
 
-
-      // The app uses its own chevron back control, not a platform
-      // back button, so pageBack cannot find anything to tap.
+      // The app uses its own back controls, not a platform back
+      // button, so pageBack cannot find anything to tap. Receive
+      // closes with an x mark. Advanced and Diagnostics use a
+      // chevron. Accept either, with a short bounded wait.
       Future<void> goBack() async {
-        final chevron = find.byIcon(CupertinoIcons.chevron_left);
-        await waitFor(chevron, 'back chevron');
-        await tester.tap(chevron.first);
-        await tester.pump(const Duration(seconds: 1));
+        final deadline = DateTime.now().add(const Duration(seconds: 30));
+        while (DateTime.now().isBefore(deadline)) {
+          for (final icon in [
+            CupertinoIcons.chevron_left,
+            CupertinoIcons.xmark,
+          ]) {
+            final finder = find.byIcon(icon);
+            if (finder.evaluate().isNotEmpty) {
+              await tester.tap(finder.first);
+              await tester.pump(const Duration(seconds: 1));
+              // ignore: avoid_print
+              print('PROOF went back');
+              return;
+            }
+          }
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        throw StateError(
+          'no back control found; visible=${visibleTexts().take(40).toList()}',
+        );
       }
 
       await tester.pumpWidget(AntApp(controller: controller));
