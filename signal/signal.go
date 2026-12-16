@@ -204,6 +204,14 @@ func (c *Interceptor) mainInterruptHandler() {
 	}
 }
 
+// Listening reports whether an interrupt handler is currently
+// active in this process. Embedded callers use it to wait for a
+// previous daemon to release the interceptor before starting again
+// in the same process.
+func Listening() bool {
+	return atomic.LoadInt32(&started) == 1
+}
+
 // Listening returns true if the main interrupt handler has been started, and
 // has not been killed.
 func (c *Interceptor) Listening() bool {
