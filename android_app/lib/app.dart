@@ -31,6 +31,7 @@ class AntApp extends StatefulWidget {
 
 class _AntAppState extends State<AntApp> {
   int _tab = 0;
+  bool _wasReady = false;
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
   ThemeMode get _themeMode {
@@ -49,6 +50,15 @@ class _AntAppState extends State<AntApp> {
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (context, _) {
+        // Unlock always lands on Home, never on the tab that was
+        // open before the wallet locked.
+        final ready = widget.controller.gate == WalletGate.ready;
+        if (ready && !_wasReady && _tab != 0) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) setState(() => _tab = 0);
+          });
+        }
+        _wasReady = ready;
         return MaterialApp(
           title: 'ANT',
           debugShowCheckedModeBanner: false,
