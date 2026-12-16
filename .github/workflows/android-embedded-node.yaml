@@ -210,6 +210,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Visibility comes from the Flutter integration test driver
+      # inside the app process. The old uiautomator smoke timed out
+      # with an empty accessibility text tree while the app was
+      # visibly running, so it proved nothing and is gone.
       - name: Emulator install launch create unlock
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -218,11 +222,7 @@ jobs:
           target: default
           profile: Nexus 6
           script: |
-            set -euo pipefail
-            adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
-            adb shell pm clear store.novamail.ant
-            if python3 android_app/tooling/emulator_smoke.py emulator_screenshots > emulator.log 2>&1; then cat emulator.log; else cat emulator.log; exit 1; fi
-
+            bash -o pipefail -c 'bash android_app/tooling/emulator_proof.sh 2>&1 | tee emulator.log'
       - name: Upload emulator proof
         if: always()
         uses: actions/upload-artifact@v4

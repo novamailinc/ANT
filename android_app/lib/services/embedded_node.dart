@@ -21,6 +21,9 @@
 ///   Starts the embedded node if it is not running. Safe to call
 ///   again. State is one of NON_EXISTING, LOCKED, WAITING_TO_START,
 ///   UNLOCKED, RPC_ACTIVE, SERVER_ACTIVE.
+/// stopNode {} -> {state}
+///   Stops the embedded node gracefully. Starting again in the same
+///   app session must recover, which the emulator proof exercises.
 /// walletState {} -> {state}
 /// genSeed {} -> {words: [24 words]}
 /// initWallet {password, words} -> {}
@@ -212,6 +215,13 @@ class EmbeddedNode {
     final data = await _call('startNode');
     final state = '${_pick(data, ['state']) ?? ''}';
     return state.isEmpty ? walletState() : state;
+  }
+
+  /// Stops the embedded node gracefully and waits for it to finish
+  /// writing its databases. The next start in the same app session
+  /// recovers through the normal gate path.
+  Future<void> stopNode() async {
+    await _call('stopNode');
   }
 
   Future<String> walletState() async {
@@ -427,7 +437,6 @@ class EmbeddedNode {
         .toList();
   }
 }
-
 
 /// Last line of defence before diagnostics text is shown or copied.
 /// The native side already scrubs. This removes credential shaped

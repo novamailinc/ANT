@@ -44,6 +44,16 @@ void main() {
     expect(calls, ['startNode']);
   });
 
+  test('stopNode calls the native stop action', () async {
+    final calls = <String>[];
+    _mockNode((call) async {
+      calls.add(call.method);
+      return {'state': 'STOPPED'};
+    });
+    await EmbeddedNode().stopNode();
+    expect(calls, ['stopNode']);
+  });
+
   test('getInfo parses camel case and snake case fields', () async {
     _mockNode((call) async => {
           'identity_pubkey': '02abc',

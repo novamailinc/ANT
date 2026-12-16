@@ -107,6 +107,10 @@ class EmbeddedNodeChannel(private val context: Context) {
                 }
                 diag
             }
+            "stopNode" -> {
+                Antmobile.stop()
+                mapOf("state" to "STOPPED")
+            }
             "walletState" -> parse(Antmobile.walletState())
             "genSeed" -> {
                 val seed = parse(Antmobile.genSeed())

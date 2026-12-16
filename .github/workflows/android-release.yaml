@@ -217,6 +217,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Visibility comes from the Flutter integration test driver
+      # inside the app process. The old uiautomator smoke timed out
+      # with an empty accessibility text tree while the app was
+      # visibly running, so it proved nothing and is gone.
       - name: Emulator install launch create unlock
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -225,11 +229,7 @@ jobs:
           target: default
           profile: Nexus 6
           script: |
-            set -euo pipefail
-            adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
-            adb shell pm clear store.novamail.ant
-            if python3 android_app/tooling/emulator_smoke.py emulator_screenshots > emulator.log 2>&1; then cat emulator.log; else cat emulator.log; exit 1; fi
-
+            bash -o pipefail -c 'bash android_app/tooling/emulator_proof.sh 2>&1 | tee emulator.log'
       - name: Upload emulator proof
         if: always()
         uses: actions/upload-artifact@v4
@@ -274,7 +274,14 @@ jobs:
           test -f dist/emulator_channels.png
           test -f dist/emulator_advanced.png
           test -f dist/emulator_diagnostics.png
-          cp emulator_proof/emulator.log dist/emulator_smoke.log
+          test -f dist/emulator_first_run.png
+          test -f dist/emulator_unlock.png
+          test -f dist/emulator_home_after_unlock.png
+          test -f dist/emulator_install_launch.png
+          test ! -f dist/emulator_failure.png
+          cp emulator_proof/emulator.log dist/emulator_proof.log
+          grep -q "emulator integration proof passed" dist/emulator_proof.log
+          grep -q "PROOF node identity shown in Advanced" dist/emulator_proof.log
           cd dist
           sha256sum "ANT-Android-${{ inputs.tag }}-arm64.apk" *.png > SHA256SUMS.txt
           cat SHA256SUMS.txt
@@ -292,6 +299,7 @@ jobs:
           TITLE="ANT Android ${TAG#v} embedded node"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release delete-asset "$TAG" emulator_failure.png --yes || true
+            gh release delete-asset "$TAG" emulator_smoke.log --yes || true
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES" --draft=false
           else
@@ -299,3 +307,26 @@ jobs:
           fi
           gh release edit "$TAG" --draft=false
           gh release view "$TAG" --json tagName,isDraft,url,assets --jq '{tag: .tagName, draft: .isDraft, url: .url, assets: [.assets[] | {name, size}]}'
+
+      # The 1.3.0 release wrongly carried a failure screenshot and
+      # its checksum file listed that image. Remove the image and
+      # rebuild the checksum file from the actual remaining assets
+      # so the older release is clean too. Asset upload only works
+      # inside Actions with the workflow token.
+      - name: Clean older Android release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.3.0 >/dev/null 2>&1; then
+            gh release delete-asset v1.3.0 emulator_failure.png --yes || true
+            mkdir -p old_release
+            gh release download v1.3.0 --dir old_release --pattern '*.apk' --pattern '*.png' --clobber
+            test ! -f old_release/emulator_failure.png
+            cd old_release
+            sha256sum ANT-Android-v1.3.0-arm64.apk *.png > SHA256SUMS.txt
+            cat SHA256SUMS.txt
+            cd ..
+            gh release upload v1.3.0 old_release/SHA256SUMS.txt --clobber
+            gh release view v1.3.0 --json tagName,isDraft,url,assets --jq '{tag: .tagName, draft: .isDraft, url: .url, assets: [.assets[] | {name, size}]}'
+          fi
