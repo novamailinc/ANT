@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "configVersion": 2,
+  "issuedAt": "2026-12-16T00:00:00.000Z",
+  "expiresAt": "2026-12-23T00:00:00.000Z",
+  "killSwitch": false,
+  "rollout": {
+    "percent": 100,
+    "cohort": "ant rollout one",
+    "minAppVersion": "1.0.0",
+    "maxAppVersion": null
+  },
+  "layout": {
+    "sections": [
+      {
+        "id": "balance",
+        "order": 10,
+        "visible": true
+      },
+      {
+        "id": "actions",
+        "order": 20,
+        "visible": true
+      },
+      {
+        "id": "banner",
+        "order": 30,
+        "visible": true
+      },
+      {
+        "id": "features",
+        "order": 40,
+        "visible": true
+      },
+      {
+        "id": "education",
+        "order": 50,
+        "visible": true
+      },
+      {
+        "id": "channels",
+        "order": 60,
+        "visible": true
+      },
+      {
+        "id": "activityPreview",
+        "order": 70,
+        "visible": true
+      }
+    ]
+  },
+  "copy": {
+    "homeTitle": "ANT",
+    "homeSubtitle": "Bitcoin on the AETHER network",
+    "banner": {
+      "visible": false,
+      "title": "",
+      "body": "",
+      "tone": "neutral"
+    }
+  },
+  "features": [
+    {
+      "id": "send",
+      "kind": "card",
+      "screen": "home",
+      "title": "Send",
+      "body": "Pay anyone on AETHER",
+      "icon": "send",
+      "order": 10,
+      "visible": true,
+      "enabled": true,
+      "action": "openSend",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "receive",
+      "kind": "card",
+      "screen": "home",
+      "title": "Receive",
+      "body": "Show your code and get paid",
+      "icon": "receive",
+      "order": 20,
+      "visible": true,
+      "enabled": true,
+      "action": "openReceive",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "channels",
+      "kind": "card",
+      "screen": "home",
+      "title": "Channels",
+      "body": "Your roads to other people",
+      "icon": "channels",
+      "order": 30,
+      "visible": true,
+      "enabled": true,
+      "action": "openChannels",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "activity",
+      "kind": "card",
+      "screen": "home",
+      "title": "Activity",
+      "body": "What you sent and received",
+      "icon": "activity",
+      "order": 40,
+      "visible": true,
+      "enabled": true,
+      "action": "openActivity",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "addresses",
+      "kind": "card",
+      "screen": "home",
+      "title": "Addresses",
+      "body": "Your receiving addresses",
+      "icon": "addresses",
+      "order": 50,
+      "visible": true,
+      "enabled": true,
+      "action": "openAddresses",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "advanced",
+      "kind": "card",
+      "screen": "home",
+      "title": "Advanced",
+      "body": "Peers, backup and logs",
+      "icon": "advanced",
+      "order": 60,
+      "visible": true,
+      "enabled": true,
+      "action": "openAdvanced",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "learnChannels",
+      "kind": "education",
+      "screen": "home",
+      "title": "How channels work",
+      "body": "A channel is one road between two people. Payments travel along roads to reach their person.",
+      "icon": "book",
+      "order": 70,
+      "visible": true,
+      "enabled": true,
+      "action": "openHelp",
+      "minAppVersion": "1.0.0"
+    },
+    {
+      "id": "learnBackup",
+      "kind": "education",
+      "screen": "home",
+      "title": "Keep your backup safe",
+      "body": "Your backup words live only with you. ANT never asks for them on a server.",
+      "icon": "shield",
+      "order": 80,
+      "visible": true,
+      "enabled": true,
+      "action": "openHelp",
+      "minAppVersion": "1.0.0"
+    }
+  ]
+}

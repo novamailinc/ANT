@@ -1,0 +1,9 @@
+{
+  "worker": "antfeaturehost",
+  "url": "https://antfeaturehost.kilomene1960.workers.dev",
+  "configUrl": "https://antfeaturehost.kilomene1960.workers.dev/v1/config",
+  "d1DatabaseName": "antfeaturehost",
+  "d1DatabaseId": "d697d188-ca62-4e2c-b6b4-6571bf969495",
+  "keyId": "ant feature host key one",
+  "publicKey": "mTVdNoor82oK26-YEr5BqPPaOrE4U22tIMYeVy2ode4"
+}

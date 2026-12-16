@@ -1,0 +1,4 @@
+.admin_token.local
+.dev.vars
+node_modules/
+.wrangler/

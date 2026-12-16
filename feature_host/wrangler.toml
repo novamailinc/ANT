@@ -1,0 +1,16 @@
+name = "antfeaturehost"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[[d1_databases]]
+binding = "FEATURE_DB"
+database_name = "antfeaturehost"
+database_id = "d697d188-ca62-4e2c-b6b4-6571bf969495"
+
+[vars]
+PUBLIC_KEY_B64URL = "mTVdNoor82oK26-YEr5BqPPaOrE4U22tIMYeVy2ode4"
+KEY_ID = "ant feature host key one"

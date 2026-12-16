@@ -1,0 +1,1 @@
+{"name":"antfeaturehost","private":true,"scripts":{"test":"node --test test/config.test.mjs","verify":"node scripts/verify_live.mjs"},"type":"module","version":"1.0.0"}

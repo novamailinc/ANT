@@ -1,0 +1,6 @@
+{
+  "keyId": "ant feature host key one",
+  "algorithm": "Ed25519",
+  "publicKey": "mTVdNoor82oK26-YEr5BqPPaOrE4U22tIMYeVy2ode4",
+  "note": "Pin this public key in the ANT app. The private key lives only as a Cloudflare Worker secret."
+}
