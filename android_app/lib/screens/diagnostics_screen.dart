@@ -71,6 +71,34 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(pagePad, 18, pagePad, 0),
+              child: PillButton(
+                label: 'Copy diagnostics',
+                busy: _loading,
+                onPressed: _text == null
+                    ? null
+                    : () async {
+                        await Clipboard.setData(
+                          ClipboardData(text: _text!),
+                        );
+                        if (!context.mounted) return;
+                        showAntMessage(context, 'Diagnostics copied');
+                      },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(pagePad, 14, pagePad, 0),
+              child: PillButton(
+                label: 'Try starting the node again',
+                primary: false,
+                busy: widget.controller.nodeStarting,
+                onPressed: () async {
+                  await widget.controller.resolveGate();
+                  await _load();
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(pagePad, 18, pagePad, 0),
               child: AntCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,34 +129,6 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
                       ),
                   ],
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(pagePad, 18, pagePad, 0),
-              child: PillButton(
-                label: 'Copy diagnostics',
-                busy: _loading,
-                onPressed: _text == null
-                    ? null
-                    : () async {
-                        await Clipboard.setData(
-                          ClipboardData(text: _text!),
-                        );
-                        if (!context.mounted) return;
-                        showAntMessage(context, 'Diagnostics copied');
-                      },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(pagePad, 14, pagePad, 0),
-              child: PillButton(
-                label: 'Try starting the node again',
-                primary: false,
-                busy: widget.controller.nodeStarting,
-                onPressed: () async {
-                  await widget.controller.resolveGate();
-                  await _load();
-                },
               ),
             ),
           ],

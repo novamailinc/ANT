@@ -377,15 +377,6 @@ void main() {
       await tapText('Diagnostics');
       await waitFor(find.text('Exact node start reason, safe to copy'),
           'Diagnostics screen');
-      for (var drag = 0;
-          drag < 6 && find.text('Copy diagnostics').evaluate().isEmpty;
-          drag++) {
-        await tester.drag(
-          find.byType(ListView).first,
-          const Offset(0, -600),
-        );
-        await tester.pump(const Duration(milliseconds: 800));
-      }
       await waitFor(find.text('Copy diagnostics'), 'Copy diagnostics');
       await shot('emulator_diagnostics');
       // ignore: avoid_print
