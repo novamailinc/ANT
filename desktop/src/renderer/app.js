@@ -23,6 +23,21 @@ let qrCache = {};
 let openQrAddress = '';
 let oneTapError = '';
 let oneTapBusy = false;
+/* Wallet create and unlock stability. The status poll must never wipe
+   the tick box, the password fields, focus, or an error message while
+   the person is setting up. Poll renders are skipped on gate screens
+   unless the gate itself changes, and every render preserves form
+   state as a second line of defence. Passwords live only in the DOM
+   fields and in the transient capture object during a render. */
+let createErrorMsg = '';
+let unlockErrorMsg = '';
+let seedConfirmChecked = false;
+let generatingSeed = false;
+let creatingWallet = false;
+let unlockingWallet = false;
+let formDirty = false;
+let lastGateKey = null;
+let walletOpened = false;
 
 const NAV = [
   ['home', '⌂', 'Home'],
@@ -367,27 +382,33 @@ function settingsHtml() {
 function createHtml() {
   return '<div class="centerCol"><div class="card"><h1>Create your wallet</h1>' +
     '<p class="sub">Your recovery words are the only way back into this wallet. Write them on paper and keep them offline. Never share them with anyone.</p>' +
-    '<div id="createError"></div><div id="seedBox">' +
+    '<div id="createError">' + (createErrorMsg ? '<div class="error">' + esc(createErrorMsg) + '</div>' : '') + '</div><div id="seedBox">' +
     (seedWords ? '<div class="seedGrid">' + seedWords.map((w, i) =>
       '<div class="seedWord"><span>' + (i + 1) + '</span>' + esc(w) + '</div>').join('') + '</div>'
-      : '<div class="actions"><button class="btn" id="genSeed">Show my recovery words</button></div>') +
+      : '<div class="actions"><button class="btn" id="genSeed"' + (generatingSeed ? ' disabled' : '') + '>' +
+        (generatingSeed ? 'Preparing your recovery words' : 'Show my recovery words') + '</button></div>') +
     '</div>' +
-    (seedWords ? '<label class="check"><input type="checkbox" id="seedConfirm"><span>I wrote my recovery words on paper and stored them safely offline.</span></label>' +
+    (seedWords ? '<label class="check"><input type="checkbox" id="seedConfirm"' + (seedConfirmChecked ? ' checked' : '') + '><span>I wrote my recovery words on paper and stored them safely offline.</span></label>' +
       '<label>Wallet password</label><input type="password" id="createPassword" autocomplete="new-password">' +
       '<label>Repeat password</label><input type="password" id="createPassword2" autocomplete="new-password">' +
-      '<div class="actions"><button class="btn" id="createWallet">Create wallet</button></div>' : '') +
+      '<div class="actions"><button class="btn" id="createWallet"' + (creatingWallet ? ' disabled' : '') + '>' +
+      (creatingWallet ? 'Creating wallet' : 'Create wallet') + '</button></div>' : '') +
     '</div></div>';
 }
 function unlockHtml() {
   return '<div class="centerCol"><div class="card"><h1>Welcome back</h1>' +
-    '<p class="sub">Enter your wallet password to open ANT.</p><div id="unlockError"></div>' +
+    '<p class="sub">Enter your wallet password to open ANT.</p><div id="unlockError">' +
+    (unlockErrorMsg ? '<div class="error">' + esc(unlockErrorMsg) + '</div>' : '') + '</div>' +
     '<label>Wallet password</label><input type="password" id="unlockPassword" autocomplete="current-password">' +
-    '<div class="actions"><button class="btn" id="unlockWallet">Unlock</button></div></div></div>';
+    '<div class="actions"><button class="btn" id="unlockWallet"' + (unlockingWallet ? ' disabled' : '') + '>' +
+    (unlockingWallet ? 'Unlocking' : 'Unlock') + '</button></div></div></div>';
 }
 function startingHtml() {
   const err = status && (status.antError || status.coreError);
   return '<div class="centerCol"><div class="card"><h1>ANT</h1>' +
-    '<p class="sub">Starting your node. Bitcoin and ANT run together automatically.</p>' +
+    '<p class="sub">' + (walletOpened
+      ? 'Wallet open. Syncing with the network, your balance appears here in a moment.'
+      : 'Starting your node. Bitcoin and ANT run together automatically.') + '</p>' +
     (err ? '<div class="notice">' + esc(err) + '</div>' +
       '<p class="muted smallText">If this does not clear, check the program locations in Settings.</p>' +
       '<div class="actions"><button class="btn secondary" id="goSettings">Open Settings</button></div>'
@@ -399,6 +420,63 @@ function errBox(id, e) {
   const el = $(id);
   if (el) el.innerHTML = '<div class="error">' + esc(e.message || e) + '</div>';
 }
+function formFieldKey(el) {
+  if (el.id) return 'id:' + el.id;
+  if (el.dataset && el.dataset.labelFor) return 'label:' + el.dataset.labelFor;
+  return null;
+}
+function captureFormState() {
+  const state = { fields: {}, focusKey: null, selStart: null, selEnd: null };
+  const root = $('#content');
+  if (!root) return state;
+  root.querySelectorAll('input, textarea, select').forEach((el) => {
+    const key = formFieldKey(el);
+    if (!key) return;
+    state.fields[key] = { value: el.value, checked: !!el.checked };
+    if (document.activeElement === el) {
+      state.focusKey = key;
+      try { state.selStart = el.selectionStart; state.selEnd = el.selectionEnd; } catch { /* select or checkbox */ }
+    }
+  });
+  return state;
+}
+function restoreFormState(state) {
+  if (!state) return;
+  const root = $('#content');
+  if (!root) return;
+  root.querySelectorAll('input, textarea, select').forEach((el) => {
+    const key = formFieldKey(el);
+    const saved = key && state.fields[key];
+    if (!saved) return;
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked = saved.checked;
+    else if (el.value !== saved.value) el.value = saved.value;
+  });
+  if (state.focusKey) {
+    const target = Array.from(root.querySelectorAll('input, textarea, select'))
+      .find((el) => formFieldKey(el) === state.focusKey);
+    if (target) {
+      target.focus();
+      if (state.selStart !== null && state.selStart !== undefined) {
+        try { target.setSelectionRange(state.selStart, state.selEnd); } catch { /* not a text field */ }
+      }
+    }
+  }
+}
+function gateKey() {
+  if (!status) return 'starting';
+  const active = status.antState === 'SERVER_ACTIVE' || status.antState === 'RPC_ACTIVE';
+  if (active) return 'active';
+  if (walletOpened && status.antState !== 'LOCKED' && status.antState !== 'NON_EXISTING') return 'opened';
+  if (status.antState === 'NON_EXISTING') return 'create';
+  if (status.antState) return 'unlock';
+  return (status.antError || status.coreError) ? 'starting-error' : 'starting';
+}
+function userInteracting() {
+  if (formDirty) return true;
+  const el = document.activeElement;
+  return !!(el && el.isConnected !== false && $('#content') && $('#content').contains(el) &&
+    /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName || ''));
+}
 function parsePeerInput(text) {
   const t = String(text || '').trim();
   const at = t.lastIndexOf('@');
@@ -407,6 +485,13 @@ function parsePeerInput(text) {
 }
 
 function bind() {
+  const content = $('#content');
+  if (content) {
+    content.querySelectorAll('input, textarea, select').forEach((el) => {
+      el.addEventListener('input', () => { formDirty = true; });
+      el.addEventListener('change', () => { formDirty = true; });
+    });
+  }
   const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
   on('#goSend', () => show('send'));
   on('#goReceive', () => show('receive'));
@@ -420,6 +505,7 @@ function bind() {
   if (currencySelect) currencySelect.onchange = async () => {
     await call(api.saveSettings, { currency: currencySelect.value });
     status.currency = currencySelect.value;
+    formDirty = false;
     render();
   };
   on('#saveAddressQr', async () => {
@@ -459,6 +545,7 @@ function bind() {
         const input = document.querySelector('[data-label-for="' + b.dataset.saveLabel + '"]');
         await call(api.addressLabel, { address: b.dataset.saveLabel, label: input ? input.value : '' });
         addressesData = null;
+        formDirty = false;
         await refresh();
         render();
         toast('Label saved.');
@@ -479,6 +566,7 @@ function bind() {
       if (sats <= 0) throw new Error('Enter an amount above zero BTC.');
       const inv = await call(api.addInvoice, { valueSats: sats, memo: $('#invMemo').value, expirySeconds: 3600 });
       createdInvoice = inv.payment_request;
+      formDirty = false;
       render();
       toast('Payment request created for ' + btc(sats) + '.');
     } catch (e) { errBox('#recvError', e); }
@@ -638,32 +726,74 @@ function bind() {
     } catch (e) { errBox('#settingsError', e); }
   });
   on('#genSeed', async () => {
+    if (seedWords || generatingSeed) return;
+    generatingSeed = true;
+    createErrorMsg = '';
+    render();
     try {
       const seed = await call(api.genSeed);
       seedWords = seed.cipher_seed_mnemonic;
-      render();
-    } catch (e) { errBox('#createError', e); }
+      seedConfirmChecked = false;
+    } catch (e) { createErrorMsg = e.message; }
+    finally { generatingSeed = false; render(); }
   });
-  on('#createWallet', async () => {
+  const seedConfirm = $('#seedConfirm');
+  if (seedConfirm) seedConfirm.onchange = () => { seedConfirmChecked = seedConfirm.checked; formDirty = true; };
+  const doCreate = async () => {
+    if (creatingWallet) return;
     try {
-      if (!$('#seedConfirm').checked) throw new Error('Confirm you wrote your recovery words on paper first.');
+      seedConfirmChecked = !!($('#seedConfirm') && $('#seedConfirm').checked);
+      if (!seedConfirmChecked) throw new Error('Confirm you wrote your recovery words on paper first.');
       const pw = $('#createPassword').value;
       if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
       if (pw !== $('#createPassword2').value) throw new Error('Passwords do not match.');
+      creatingWallet = true;
+      createErrorMsg = '';
+      render();
       await call(api.initWallet, { password: pw, seedWords });
       seedWords = null;
+      seedConfirmChecked = false;
+      formDirty = false;
+      const p1 = $('#createPassword'); if (p1) p1.value = '';
+      const p2 = $('#createPassword2'); if (p2) p2.value = '';
+      creatingWallet = false;
+      walletOpened = true;
       toast('Wallet created. Welcome to ANT.');
       await refresh();
       show('home');
-    } catch (e) { errBox('#createError', e); }
-  });
-  on('#unlockWallet', async () => {
+    } catch (e) {
+      creatingWallet = false;
+      createErrorMsg = e.message;
+      render();
+    } finally { creatingWallet = false; }
+  };
+  on('#createWallet', doCreate);
+  const doUnlock = async () => {
+    if (unlockingWallet) return;
     try {
-      await call(api.unlockWallet, { password: $('#unlockPassword').value });
+      const pw = $('#unlockPassword').value;
+      if (!pw) throw new Error('Enter your wallet password first.');
+      unlockingWallet = true;
+      unlockErrorMsg = '';
+      render();
+      await call(api.unlockWallet, { password: pw });
+      formDirty = false;
+      const up = $('#unlockPassword'); if (up) up.value = '';
+      unlockingWallet = false;
+      walletOpened = true;
       toast('Wallet unlocked.');
       await refresh();
       show('home');
-    } catch (e) { errBox('#unlockError', e); }
+    } catch (e) {
+      unlockingWallet = false;
+      unlockErrorMsg = e.message;
+      render();
+    } finally { unlockingWallet = false; }
+  };
+  on('#unlockWallet', doUnlock);
+  [['#createPassword2', doCreate], ['#unlockPassword', doUnlock]].forEach(([id, fn]) => {
+    const el = $(id);
+    if (el) el.onkeydown = (ev) => { if (ev.key === 'Enter') fn(); };
   });
 }
 
@@ -724,7 +854,8 @@ function render() {
   if (screen === 'create') html = createHtml();
   else if (screen === 'unlock') html = unlockHtml();
   else if (!active && screen !== 'settings') {
-    if (status && status.antState === 'NON_EXISTING') html = createHtml();
+    if (walletOpened && status && status.antState !== 'LOCKED' && status.antState !== 'NON_EXISTING') html = startingHtml();
+    else if (status && status.antState === 'NON_EXISTING') html = createHtml();
     else if (status && status.antState) html = unlockHtml();
     else html = startingHtml();
   } else if (screen === 'home') html = homeHtml();
@@ -738,12 +869,16 @@ function render() {
   else if (screen === 'advanced') html = advancedHtml();
   else if (screen === 'settings') html = settingsHtml();
   else html = homeHtml();
+  const preserved = captureFormState();
   $('#content').innerHTML = html;
   bind();
+  restoreFormState(preserved);
+  lastGateKey = gateKey();
   loadScreenData();
 }
 function show(name) {
   screen = name;
+  formDirty = false;
   render();
 }
 async function refresh() {
@@ -753,17 +888,29 @@ async function refresh() {
     status = status || {};
     status.antError = e.message;
   }
+  if (status && (status.antState === 'LOCKED' || status.antState === 'NON_EXISTING')) walletOpened = false;
   renderNav();
   const active = status && (status.antState === 'SERVER_ACTIVE' || status.antState === 'RPC_ACTIVE');
-  if (screen === 'channels' && active && !oneTapBusy &&
+  const gate = gateKey();
+  /* Gate screens (create, unlock, starting) re-render only when the
+     gate itself changes. A status poll with the same gate must never
+     rebuild the form, so the tick box, passwords and focus survive. */
+  if (gate !== 'active') {
+    if (gate !== lastGateKey) render();
+    return;
+  }
+  if (active && receiveError && !receiveAddress) receiveError = '';
+  /* While the person is typing anywhere, a poll updates the sidebar
+     only. The form on screen is left exactly as it is. */
+  if (userInteracting() || creatingWallet || unlockingWallet || generatingSeed) return;
+  if (screen === 'channels' && !oneTapBusy &&
       (!recData || recData.reason === 'pending' || !channelsData)) {
     channelsData = null;
     recData = null;
     render();
     return;
   }
-  if (active && receiveError && !receiveAddress) receiveError = '';
-  if (!busy && (screen === 'home' || screen === 'activity' || screen === 'receive' || screen === 'channels' || screen === 'addresses' || !active)) render();
+  if (!busy && (screen === 'home' || screen === 'activity' || screen === 'receive' || screen === 'channels' || screen === 'addresses')) render();
 }
 window.__antShow = (name) => { show(name); };
 render();
