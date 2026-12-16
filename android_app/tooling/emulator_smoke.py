@@ -80,7 +80,7 @@ def wait_for(label, timeout=180):
         nodes = dump()
         last = texts(nodes)
         if any("isn't responding" in text for text in last):
-            dismiss = find(nodes, "Wait") or find(nodes, "Close app")
+            dismiss = find(nodes, "Close app") or find(nodes, "Wait")
             if dismiss is not None:
                 tap(dismiss)
                 time.sleep(3)

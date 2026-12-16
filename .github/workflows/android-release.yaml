@@ -222,8 +222,8 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
-          profile: pixel_6
+          target: default
+          profile: Nexus 6
           script: |
             set -euo pipefail
             adb install -r android_app/build/app/outputs/flutter-apk/app-x86_64-release.apk
