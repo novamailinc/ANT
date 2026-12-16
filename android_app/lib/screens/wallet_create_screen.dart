@@ -1,10 +1,10 @@
 /// Wallet creation and restore.
 ///
-/// Recovery words come from the ANT node and are shown once on a
-/// secure screen that blocks screenshots. Words are never logged,
-/// never sent anywhere except back to the user own node at creation,
-/// and a copy is kept only in Keystore encrypted storage when the
-/// user asks for seed backup on this phone.
+/// First run. Create or restore, nothing else. The embedded node
+/// starts by itself and the recovery words come from it, shown once
+/// on a secure screen that blocks screenshots. Words are never
+/// logged and never leave this phone. A copy is kept only in
+/// Keystore encrypted storage for seed backup on this phone.
 library;
 
 import 'dart:math';
@@ -13,10 +13,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_controller.dart';
-import '../services/node_client.dart';
+import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
-import 'node_connection_screen.dart';
 
 enum _Step { welcome, password, words, confirm, restore }
 
@@ -53,16 +52,7 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
     super.dispose();
   }
 
-  Future<void> _startCreate() async {
-    final controller = widget.controller;
-    if (!controller.hasNode) {
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => NodeConnectionScreen(controller: controller),
-        ),
-      );
-      if (!mounted || !controller.hasNode) return;
-    }
+  void _startCreate() {
     setState(() {
       _restoring = false;
       _step = _Step.password;
@@ -70,16 +60,7 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
     });
   }
 
-  Future<void> _startRestore() async {
-    final controller = widget.controller;
-    if (!controller.hasNode) {
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => NodeConnectionScreen(controller: controller),
-        ),
-      );
-      if (!mounted || !controller.hasNode) return;
-    }
+  void _startRestore() {
     setState(() {
       _restoring = true;
       _step = _Step.restore;
@@ -100,13 +81,23 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
   }
 
   Future<void> _fetchWords() async {
+    if (_busy) return;
+    if (_words.isNotEmpty) {
+      // Words already shown once. Never regenerate under the person,
+      // or the paper copy stops matching the wallet.
+      setState(() {
+        _step = _Step.words;
+        _error = null;
+      });
+      return;
+    }
     if (!_passwordOk()) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      final words = await widget.controller.node!.genSeed();
+      final words = await widget.controller.node.genSeed();
       await widget.controller.secureStore.setSecureScreen(true);
       if (!mounted) return;
       setState(() {
@@ -122,14 +113,18 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
   }
 
   void _toConfirm() {
-    final random = Random.secure();
-    final indexes = <int>{};
-    while (indexes.length < 3) {
-      indexes.add(random.nextInt(24));
+    if (_confirmIndexes.isEmpty) {
+      final random = Random.secure();
+      final indexes = <int>{};
+      while (indexes.length < 3) {
+        indexes.add(random.nextInt(24));
+      }
+      _confirmIndexes = indexes.toList()..sort();
     }
-    _confirmIndexes = indexes.toList()..sort();
+    // Keep typed confirm words when going back to see the words
+    // again. Recreating controllers here wiped the form.
     for (final index in _confirmIndexes) {
-      _confirmFields[index] = TextEditingController();
+      _confirmFields.putIfAbsent(index, TextEditingController.new);
     }
     setState(() {
       _step = _Step.confirm;
@@ -138,6 +133,7 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
   }
 
   Future<void> _finishCreate() async {
+    if (_busy) return;
     for (final index in _confirmIndexes) {
       final typed = _confirmFields[index]!.text.trim().toLowerCase();
       if (typed != _words[index]) {
@@ -152,6 +148,7 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
   }
 
   Future<void> _finishRestore() async {
+    if (_busy) return;
     if (!_passwordOk()) return;
     final words = _restoreWords.text
         .trim()
@@ -172,13 +169,14 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
   }
 
   Future<void> _initWallet(List<String> words) async {
+    if (_busy) return;
     final controller = widget.controller;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await controller.node!.initWallet(_password.text, words);
+      await controller.node.initWallet(_password.text, words);
       await controller.secureStore.storeSeed(words);
       controller.settings.seedBackupVerified = !_restoring;
       await controller.saveSettings();
@@ -245,7 +243,7 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
           Text('ANT', style: Theme.of(context).textTheme.headlineLarge),
           const SizedBox(height: 8),
           Text(
-            'Bitcoin on AETHER. Your wallet, your node, your keys.',
+            'Bitcoin on AETHER. Your wallet and your node, on this phone.',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 28),
@@ -253,19 +251,10 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
             child: Column(
               children: [
-                ListRow(
+                const ListRow(
                   icon: CupertinoIcons.antenna_radiowaves_left_right,
-                  title: 'Connect your node',
-                  subtitle: widget.controller.hasNode
-                      ? widget.controller.settings.nodeUrl
-                      : 'Your ANT node on desktop or server',
-                  showChevron: true,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          NodeConnectionScreen(controller: widget.controller),
-                    ),
-                  ),
+                  title: 'Node runs on this phone',
+                  subtitle: 'Starts by itself. Nothing to set up.',
                 ),
                 ListRow(
                   icon: CupertinoIcons.shield,
@@ -297,14 +286,16 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Wallet password', style: Theme.of(context).textTheme.labelLarge),
+              Text('Wallet password',
+                  style: Theme.of(context).textTheme.labelLarge),
               TextField(
                 controller: _password,
                 obscureText: true,
                 autocorrect: false,
                 enableSuggestions: false,
                 style: TextStyle(color: colors.text, fontSize: 18),
-                decoration: const InputDecoration(hintText: 'At least 8 characters'),
+                decoration:
+                    const InputDecoration(hintText: 'At least 8 characters'),
               ),
             ],
           ),
@@ -314,7 +305,8 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Password again', style: Theme.of(context).textTheme.labelLarge),
+              Text('Password again',
+                  style: Theme.of(context).textTheme.labelLarge),
               TextField(
                 controller: _passwordAgain,
                 obscureText: true,
@@ -458,7 +450,8 @@ class _WalletCreateScreenState extends State<WalletCreateScreen> {
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
-                    decoration: const InputDecoration(hintText: 'Type the word'),
+                    decoration:
+                        const InputDecoration(hintText: 'Type the word'),
                   ),
                 ],
               ),

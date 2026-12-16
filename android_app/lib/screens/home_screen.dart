@@ -22,7 +22,6 @@ class HomeScreen extends StatelessWidget {
     required this.onReceive,
     required this.onOpenTab,
     required this.onOpenScreen,
-    required this.onNodeSetup,
   });
 
   final AppController controller;
@@ -30,7 +29,6 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback onReceive;
   final ValueChanged<int> onOpenTab;
   final ValueChanged<String> onOpenScreen;
-  final VoidCallback onNodeSetup;
 
   @override
   Widget build(BuildContext context) {
@@ -138,25 +136,21 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  controller.hasNode
-                      ? 'Node not answering'
-                      : 'Connect your node',
+                  'Node starting',
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  controller.hasNode
-                      ? controller.nodeError ??
-                          'Your balance appears here once the node answers.'
-                      : 'ANT on this phone works with your own ANT node. '
-                          'Connect it to see your balance and move Bitcoin.',
+                  controller.nodeError ??
+                      'Your balance appears here once the node on this '
+                          'phone answers.',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
                 PillButton(
-                  label:
-                      controller.hasNode ? 'Node connection' : 'Connect node',
-                  onPressed: onNodeSetup,
+                  label: 'Try again',
+                  busy: controller.nodeLoading,
+                  onPressed: controller.refreshNode,
                 ),
               ],
             )
@@ -269,7 +263,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               info == null
-                  ? 'Peers and sync appear once the node answers'
+                  ? 'Peers and sync appear once the node on this phone answers'
                   : '${info.numPeers} ${info.numPeers == 1 ? 'peer' : 'peers'} connected'
                       '  ·  ${info.syncedToChain ? 'Synced' : 'Syncing'}',
               style: TextStyle(color: colors.quiet, fontSize: 15.5),

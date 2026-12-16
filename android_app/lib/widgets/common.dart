@@ -71,7 +71,8 @@ class PillButton extends StatelessWidget {
                 ? SizedBox(
                     width: 22,
                     height: 22,
-                    child: CircularProgressIndicator(strokeWidth: 2.4, color: ink),
+                    child:
+                        CircularProgressIndicator(strokeWidth: 2.4, color: ink),
                   )
                 : Row(
                     mainAxisSize: MainAxisSize.min,
@@ -102,7 +103,8 @@ class PillButton extends StatelessWidget {
 }
 
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, required this.title, this.subtitle, this.trailing});
+  const ScreenHeader(
+      {super.key, required this.title, this.subtitle, this.trailing});
 
   final String title;
   final String? subtitle;
@@ -122,7 +124,8 @@ class ScreenHeader extends StatelessWidget {
                 Text(title, style: Theme.of(context).textTheme.headlineLarge),
                 if (subtitle != null) ...[
                   const SizedBox(height: 6),
-                  Text(subtitle!, style: Theme.of(context).textTheme.bodyMedium),
+                  Text(subtitle!,
+                      style: Theme.of(context).textTheme.bodyMedium),
                 ],
               ],
             ),
@@ -211,7 +214,8 @@ class ListRow extends StatelessWidget {
       ),
     );
     if (onTap == null) return row;
-    return InkWell(onTap: onTap, borderRadius: BorderRadius.circular(16), child: row);
+    return InkWell(
+        onTap: onTap, borderRadius: BorderRadius.circular(16), child: row);
   }
 }
 
@@ -289,9 +293,13 @@ class EmptyState extends StatelessWidget {
         children: [
           Icon(icon, color: colors.quiet, size: 40),
           const SizedBox(height: 14),
-          Text(title, style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
+          Text(title,
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center),
           const SizedBox(height: 8),
-          Text(body, style: Theme.of(context).textTheme.bodyMedium, textAlign: TextAlign.center),
+          Text(body,
+              style: Theme.of(context).textTheme.bodyMedium,
+              textAlign: TextAlign.center),
           if (actionLabel != null && onAction != null) ...[
             const SizedBox(height: 18),
             PillButton(label: actionLabel!, onPressed: onAction),
@@ -367,7 +375,8 @@ class FloatingTabBar extends StatelessWidget {
                     curve: Curves.easeOutCubic,
                     padding: const EdgeInsets.symmetric(vertical: 9),
                     decoration: BoxDecoration(
-                      color: i == index ? colors.tabSelected : Colors.transparent,
+                      color:
+                          i == index ? colors.tabSelected : Colors.transparent,
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Column(

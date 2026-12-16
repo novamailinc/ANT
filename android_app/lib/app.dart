@@ -12,7 +12,6 @@ import 'screens/advanced_screen.dart';
 import 'screens/channels_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/more_screen.dart';
-import 'screens/node_connection_screen.dart';
 import 'screens/receive_screen.dart';
 import 'screens/send_screen.dart';
 import 'screens/settings_screen.dart';
@@ -85,9 +84,15 @@ class _AntAppState extends State<AntApp> {
           ),
         );
       case WalletGate.setup:
-        return WalletCreateScreen(controller: controller);
+        return WalletCreateScreen(
+          key: const ValueKey('wallet-create'),
+          controller: controller,
+        );
       case WalletGate.locked:
-        return WalletUnlockScreen(controller: controller);
+        return WalletUnlockScreen(
+          key: const ValueKey('wallet-unlock'),
+          controller: controller,
+        );
       case WalletGate.ready:
         return _shell();
     }
@@ -102,7 +107,6 @@ class _AntAppState extends State<AntApp> {
         onReceive: () => _push(ReceiveScreen(controller: controller)),
         onOpenTab: (index) => setState(() => _tab = index),
         onOpenScreen: _openNamedScreen,
-        onNodeSetup: () => _push(NodeConnectionScreen(controller: controller)),
       ),
       ActivityScreen(controller: controller),
       ChannelsScreen(controller: controller),

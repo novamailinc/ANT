@@ -10,3 +10,6 @@ android/app/build/
 key.properties
 *.jks
 *.keystore
+
+# Embedded node library built by mobile/build_android.sh
+android/app/libs/*.aar

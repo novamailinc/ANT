@@ -1,23 +1,72 @@
 name: Android release
 
+# Builds the arm64 APK with the ANT node embedded, proves it with
+# Flutter tests, the Go embedded harness and a real emulator run,
+# and only then publishes the release. The embedded library is
+# rebuilt from source here. It is never committed.
+
 on:
   workflow_dispatch:
     inputs:
       tag:
         description: Release tag to publish the Android APK under
         required: true
-        default: v1.2.0
+        default: v1.3.0
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  android:
-    name: Build and publish ANT Android APK
+  harness:
+    name: Embedded node harness
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Run embedded node harness
+        env:
+          ANT_EMBEDDED_HARNESS: '1'
+        run: |
+          set -euo pipefail
+          go test ./mobile/ -run 'TestEmbeddedNodeHarness|TestBuildConfig|TestRouteAllowlist|TestValidation|TestSafeError' -v -count=1 -timeout 900s 2>&1 | tee harness.log
+          {
+            echo "Embedded harness passed."
+            grep -E "identity generated|invoice prefix|state after restart" harness.log || true
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload harness log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ant-android-harness
+          path: harness.log
+          if-no-files-found: ignore
+
+  build:
+    name: Build embedded arm64 APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Guard embedded sources present
+        run: |
+          set -euo pipefail
+          test -f mobile/embedded.go
+          test -f android_app/lib/services/embedded_node.dart
+          test ! -f android_app/lib/services/node_client.dart
+          test ! -f android_app/lib/screens/node_connection_screen.dart
+          grep -q antmobile android_app/android/app/build.gradle
+          echo "Embedded sources present, pairing sources gone."
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -25,60 +74,148 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
       - name: Setup Flutter stable
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - name: Flutter version
-        run: flutter --version
+      - name: Build embedded arm64 node library
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
+        run: |
+          set -euo pipefail
+          sh mobile/build_android.sh android_app/android/app/libs/antmobile.aar
+          ls -lh android_app/android/app/libs/antmobile.aar
+          echo "Embedded AAR bytes: $(stat -c%s android_app/android/app/libs/antmobile.aar)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Install packages
-        working-directory: android_app
-        run: flutter pub get
-
-      - name: Analyze
-        working-directory: android_app
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
-
-      - name: Test and render screenshots
+      - name: Analyze and test
         working-directory: android_app
         run: |
           set -euo pipefail
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter test
           ls -lh build/screenshots
-          test "$(ls build/screenshots/*.png | wc -l)" -eq 6
+          test "$(ls build/screenshots/*.png | wc -l)" -eq 8
 
-      - name: Build release APK
+      - name: Build arm64 release APK
         working-directory: android_app
         run: |
           set -euo pipefail
           VERSION="${{ inputs.tag }}"
           VERSION="${VERSION#v}"
-          flutter build apk --release --build-name="$VERSION" --build-number=2
-          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/app-release.apk"
-          flutter build apk --release --split-per-abi --build-name="$VERSION" --build-number=2
-          cp "$RUNNER_TEMP/app-release.apk" build/app/outputs/flutter-apk/app-release.apk
+          flutter build apk --release --split-per-abi --target-platform android-arm64 --build-name="$VERSION" --build-number=3
           ls -lh build/app/outputs/flutter-apk/
 
-      - name: Package APK screenshots and checksums
+      - name: APK size report
+        run: |
+          set -euo pipefail
+          APK=android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          bash android_app/tooling/apk_size_report.sh "$APK" 0 | tee size-report.txt
+          cat size-report.txt >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import zipfile
+          apk = "android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"
+          names = zipfile.ZipFile(apk).namelist()
+          libs = [name for name in names if name.startswith("lib/")]
+          print("native libs in APK:", libs)
+          assert any("arm64-v8a" in name for name in libs), "arm64 native lib missing"
+          assert not any("armeabi" in name or "x86" in name for name in libs), "unexpected abi in arm64 APK"
+          PY
+
+      - name: Package build outputs
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp android_app/build/app/outputs/flutter-apk/app-release.apk "dist/ANT-Android-${{ inputs.tag }}.apk"
           cp android_app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/ANT-Android-${{ inputs.tag }}-arm64.apk"
           cp android_app/build/screenshots/*.png dist/
-          cd dist
-          sha256sum "ANT-Android-${{ inputs.tag }}.apk" "ANT-Android-${{ inputs.tag }}-arm64.apk" *.png > SHA256SUMS.txt
-          cat SHA256SUMS.txt
-          ls -lh
+          cp size-report.txt dist/
+          ls -lh dist
 
-      - name: Upload workflow artifacts
+      - name: Upload build outputs
         uses: actions/upload-artifact@v4
         with:
-          name: ant-android-${{ inputs.tag }}
+          name: ant-android-build
           path: dist/
+
+  emulator:
+    name: Emulator smoke on arm64
+    needs: build
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: ant-android-build
+          path: dist
+
+      - name: Emulator install launch create unlock
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: arm64-v8a
+          target: google_apis
+          profile: pixel_6
+          script: |
+            set -euo pipefail
+            adb install -r "dist/ANT-Android-${{ inputs.tag }}-arm64.apk"
+            python3 android_app/tooling/emulator_smoke.py emulator_screenshots 2>&1 | tee emulator.log
+
+      - name: Upload emulator proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ant-android-emulator
+          path: |
+            emulator_screenshots/
+            emulator.log
+          if-no-files-found: ignore
+
+  publish:
+    name: Publish release
+    needs: [harness, build, emulator]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build outputs
+        uses: actions/download-artifact@v4
+        with:
+          name: ant-android-build
+          path: dist
+
+      - name: Download emulator proof
+        uses: actions/download-artifact@v4
+        with:
+          name: ant-android-emulator
+          path: emulator_proof
+
+      - name: Package release assets and checksums
+        run: |
+          set -euo pipefail
+          cp emulator_proof/emulator_screenshots/emulator_*.png dist/
+          cp emulator_proof/emulator.log dist/emulator_smoke.log
+          cd dist
+          sha256sum "ANT-Android-${{ inputs.tag }}-arm64.apk" *.png > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -lh
+          APK="ANT-Android-${{ inputs.tag }}-arm64.apk"
+          echo "APK bytes: $(stat -c%s "$APK")" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create or update release and publish it
         env:
@@ -87,13 +224,12 @@ jobs:
           set -euo pipefail
           TAG="${{ inputs.tag }}"
           NOTES="android_app/RELEASE_NOTES_${TAG}.md"
-          TITLE="ANT Android ${TAG#v}"
+          TITLE="ANT Android ${TAG#v} embedded node"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
             gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES" --draft=false
           else
             gh release create "$TAG" dist/* --title "$TITLE" --notes-file "$NOTES" --target "$GITHUB_SHA"
           fi
-          gh release edit "$TAG" --draft=false
           gh release edit "$TAG" --draft=false
           gh release view "$TAG" --json tagName,isDraft,url,assets --jq '{tag: .tagName, draft: .isDraft, url: .url, assets: [.assets[] | {name, size}]}'

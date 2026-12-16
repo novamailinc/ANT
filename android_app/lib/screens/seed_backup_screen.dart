@@ -117,7 +117,8 @@ class _SeedBackupScreenState extends State<SeedBackupScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(pagePad, 18, pagePad, 0),
               child: AntCard(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
                 child: ListRow(
                   icon: CupertinoIcons.shield,
                   title: widget.controller.settings.seedBackupVerified

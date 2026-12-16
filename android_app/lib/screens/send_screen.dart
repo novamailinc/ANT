@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 import '../core/app_controller.dart';
 import '../core/money.dart';
 import '../core/qr_payload.dart';
-import '../services/node_client.dart';
+import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
 import 'scan_screen.dart';
@@ -64,7 +64,6 @@ class _SendScreenState extends State<SendScreen> {
     final payload = _payload;
     if (payload.kind != QrKind.antInvoice) return;
     final node = widget.controller.node;
-    if (node == null) return;
     try {
       final decoded = await node.decodeInvoice(payload.invoice!);
       if (!mounted) return;
@@ -88,11 +87,6 @@ class _SendScreenState extends State<SendScreen> {
       setState(() => _error = 'Enter an amount in BTC.');
       return;
     }
-    if (controller.node == null) {
-      setState(() => _error = 'Connect your node first. '
-          'Open Settings, then Node connection.');
-      return;
-    }
     setState(() {
       _busy = true;
       _error = null;
@@ -100,7 +94,7 @@ class _SendScreenState extends State<SendScreen> {
 
     int? feeSats;
     if (payload.address != null) {
-      feeSats = await controller.node!.estimateFeeSats(
+      feeSats = await controller.node.estimateFeeSats(
         payload.address!,
         amountSats,
       );
@@ -137,9 +131,9 @@ class _SendScreenState extends State<SendScreen> {
     });
     try {
       if (payload.kind == QrKind.antInvoice) {
-        await controller.node!.payInvoice(payload.invoice!);
+        await controller.node.payInvoice(payload.invoice!);
       } else {
-        await controller.node!.sendCoins(payload.address!, amountSats);
+        await controller.node.sendCoins(payload.address!, amountSats);
       }
       HapticFeedback.mediumImpact();
       await controller.refreshNode();
@@ -151,7 +145,8 @@ class _SendScreenState extends State<SendScreen> {
       setState(() => _error = error.message);
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = 'The payment did not go through. No money moved.');
+      setState(
+          () => _error = 'The payment did not go through. No money moved.');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -207,7 +202,8 @@ class _SendScreenState extends State<SendScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('To', style: Theme.of(context).textTheme.labelLarge),
+                          Text('To',
+                              style: Theme.of(context).textTheme.labelLarge),
                           const SizedBox(height: 6),
                           TextField(
                             controller: _destination,
@@ -263,7 +259,8 @@ class _SendScreenState extends State<SendScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Amount', style: Theme.of(context).textTheme.labelLarge),
+                    Text('Amount',
+                        style: Theme.of(context).textTheme.labelLarge),
                     const SizedBox(height: 6),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -281,7 +278,8 @@ class _SendScreenState extends State<SendScreen> {
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.6,
                             ),
-                            decoration: const InputDecoration(hintText: '0.0000'),
+                            decoration:
+                                const InputDecoration(hintText: '0.0000'),
                             onChanged: (_) => setState(() => _error = null),
                           ),
                         ),
@@ -314,7 +312,8 @@ class _SendScreenState extends State<SendScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(pagePad, 16, pagePad, 0),
               child: AntCard(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
                 child: Column(
                   children: [
                     ListRow(
@@ -403,14 +402,18 @@ class _ReviewSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 22),
-            Text('Review payment', style: Theme.of(context).textTheme.headlineMedium),
+            Text('Review payment',
+                style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: 20),
-            _line(context, 'To', label == null ? destination : '$destination  ·  $label'),
+            _line(context, 'To',
+                label == null ? destination : '$destination  ·  $label'),
             _line(context, 'Amount', formatBtc(amountSats, withUnit: true)),
             if (price != null && price.usd != null)
-              _line(context, 'Value', formatFiat(amountSats, price.usd!, 'USD')),
+              _line(
+                  context, 'Value', formatFiat(amountSats, price.usd!, 'USD')),
             if (price != null && price.ngn != null)
-              _line(context, 'Value in naira', formatFiat(amountSats, price.ngn!, 'NGN')),
+              _line(context, 'Value in naira',
+                  formatFiat(amountSats, price.ngn!, 'NGN')),
             _line(
               context,
               'Network fee',

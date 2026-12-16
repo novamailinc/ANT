@@ -31,7 +31,8 @@ class MoreScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(pagePad, 18, pagePad, 0),
               child: AntCard(
-                padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
                 child: Column(
                   children: [
                     ListRow(
@@ -44,7 +45,8 @@ class MoreScreen extends StatelessWidget {
                       showChevron: true,
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => AdvancedScreen(controller: controller),
+                          builder: (_) =>
+                              AdvancedScreen(controller: controller),
                         ),
                       ),
                     ),
@@ -55,7 +57,8 @@ class MoreScreen extends StatelessWidget {
                       showChevron: true,
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute(
-                          builder: (_) => SettingsScreen(controller: controller),
+                          builder: (_) =>
+                              SettingsScreen(controller: controller),
                         ),
                       ),
                     ),

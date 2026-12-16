@@ -12,8 +12,6 @@ import 'feature_host.dart';
 class AppSettings {
   AppSettings({
     this.themeMode = 'system',
-    this.nodeUrl = '',
-    this.trustNodeCertificate = false,
     this.featureHostUrl = defaultFeatureHostUrl,
     this.biometricUnlock = false,
     this.seedBackupVerified = false,
@@ -21,14 +19,10 @@ class AppSettings {
   });
 
   String themeMode;
-  String nodeUrl;
-  bool trustNodeCertificate;
   String featureHostUrl;
   bool biometricUnlock;
   bool seedBackupVerified;
   String installId;
-
-  bool get hasNode => nodeUrl.trim().isNotEmpty;
 }
 
 class SettingsStore {
@@ -45,11 +39,12 @@ class SettingsStore {
       ).join();
       await prefs.setString('${_prefix}install_id', installId);
     }
+    // Older builds paired with a remote node. The node now runs
+    // inside the app, so the saved pairing values are deleted.
+    await prefs.remove('${_prefix}node_url');
+    await prefs.remove('${_prefix}trust_node_certificate');
     return AppSettings(
       themeMode: prefs.getString('${_prefix}theme_mode') ?? 'system',
-      nodeUrl: prefs.getString('${_prefix}node_url') ?? '',
-      trustNodeCertificate:
-          prefs.getBool('${_prefix}trust_node_certificate') ?? false,
       // Fresh installs and installs that never set an address use the
       // live feature host. A saved empty value means the same thing.
       featureHostUrl: _featureHostUrl(prefs),
@@ -68,11 +63,6 @@ class SettingsStore {
   Future<void> save(AppSettings settings) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('${_prefix}theme_mode', settings.themeMode);
-    await prefs.setString('${_prefix}node_url', settings.nodeUrl);
-    await prefs.setBool(
-      '${_prefix}trust_node_certificate',
-      settings.trustNodeCertificate,
-    );
     await prefs.setString(
         '${_prefix}feature_host_url', settings.featureHostUrl);
     await prefs.setBool('${_prefix}biometric_unlock', settings.biometricUnlock);

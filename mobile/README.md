@@ -1,3 +1,102 @@
+# Embedded node for Android
+
+The ANT node runs inside the Android app. The Go library in this
+folder is bound with gomobile into `antmobile.aar`, the archive is
+packaged inside the APK, and Kotlin calls it on a background thread
+and forwards JSON text to Flutter through the platform channel named
+in the app contract. There is no pairing step, no node address to
+type, and no credential to paste, anywhere in the app.
+
+Build the library for arm64 only:
+
+```shell
+sh mobile/build_android.sh
+```
+
+The archive lands at `android_app/android/app/libs/antmobile.aar`.
+Gradle then depends on that archive file and the app packages the
+arm64 native library inside the APK.
+
+How it works:
+
+* `Start(dataDir, neutrinoPeer)` writes the node configuration into
+  private app storage, starts the daemon in process, and waits until
+  the loopback REST service answers. The configuration is regenerated
+  on every start and is never shown in the interface.
+* The chain backend is neutrino, the light client. The network is
+  regtest. Every other network is named as off in the configuration,
+  and the daemon network guard refuses mainnet, testnet, testnet4,
+  simnet and signet before any listener starts.
+* `neutrinoPeer` is an optional regtest chain peer in host and port
+  form, supplied by the test harness that launches the app. It is
+  node configuration only and never appears in the wallet interface.
+  With no peer the node still starts and creates the wallet, the
+  identity, balances, addresses and invoices. Chain sync, channel
+  funding and payments need a reachable peer.
+* RPC and REST listen on loopback only, on ports picked free at
+  start. The peer listener is off and network bootstrap is off.
+  Outbound peer connection still works through `ConnectPeer`.
+* The daemon generates its own admin macaroon inside private storage
+  after wallet creation. This package reads that file only to attach
+  it to loopback requests inside the same process. The value never
+  crosses into Kotlin or Dart, and is never shown or logged.
+* `Call(method, path, bodyJSON)` is allowlisted to the wallet routes
+  the app uses. It cannot bake a macaroon, stop the daemon, or reach
+  any other local service. Typed wrappers cover wallet state, seed
+  generation, wallet creation, unlock, identity, balances, address,
+  invoice create and decode, payment, coin send, fee estimate, peer
+  connect and list, channel open, close and list, activity,
+  watchtower, channel backup state, and scrubbed node logs.
+* Recovery words return from `GenSeed` to the caller for the one
+  secure backup screen only. This package never logs request bodies
+  or responses, because wallet creation carries the password and the
+  words. Error text never echoes a request body.
+* `Stop()` shuts the daemon down gracefully. The supported Android
+  lifecycle is one node start per app process. After a stop, recycle
+  the process before the next start.
+
+Kotlin side sketch. Run every call off the main thread, parse the
+JSON text into a map, and hand that map to Flutter:
+
+```kotlin
+import antmobile.Antmobile
+
+val dataDir = File(filesDir, "antnode").absolutePath
+val status = Antmobile.start(dataDir, neutrinoPeerFromHarness)
+val info = Antmobile.getInfo()
+val words = Antmobile.genSeed()
+```
+
+Harness proof on a development machine:
+
+```shell
+ANT_EMBEDDED_HARNESS=1 go test -tags "autopilotrpc chainrpc invoicesrpc neutrinorpc peersrpc signrpc switchrpc walletrpc watchtowerrpc" -run TestEmbeddedNodeHarness -v ./mobile/
+```
+
+The harness starts the real daemon on regtest with neutrino, creates
+a wallet, checks identity, balance, address and invoice, proves peer
+connect, channel open and payment fail cleanly with nobody there,
+restarts, unlocks, and scans every log and config file for the
+recovery words, the wallet password and the internal macaroon value.
+
+Limits, stated plainly:
+
+* Regtest only. Mainnet stays refused until the mainnet gate in the
+  aether package is satisfied by the operator.
+* No public bootstrap peers exist yet, so a fresh phone with no
+  harness peer has nobody to sync from or open a channel with.
+* The library is large because it carries the whole node. Measure
+  the archive and the APK on every build and report the sizes.
+* Background execution on Android is the app layer job. The node
+  runs while the app process lives. A foreground service decision
+  belongs with the app integration.
+
+The older generated binding flow below is kept for reference. The
+embedded library above is the supported Android path and needs no
+generated stubs.
+
+---
+
 # Building mobile libraries
 
 ## Prerequisites

@@ -54,9 +54,9 @@ class PriceService {
         'https://api.coingecko.com/api/v3/simple/price'
         '?ids=bitcoin&vs_currencies=usd,ngn&include_24hr_change=true',
       );
-      final response = await _client
-          .get(uri, headers: {'Accept': 'application/json'})
-          .timeout(const Duration(seconds: 12));
+      final response = await _client.get(uri, headers: {
+        'Accept': 'application/json'
+      }).timeout(const Duration(seconds: 12));
       if (response.statusCode != 200) return null;
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       final bitcoin = data['bitcoin'] as Map<String, dynamic>?;
@@ -79,9 +79,9 @@ class PriceService {
   Future<BtcPrice?> _fromCoinbase() async {
     try {
       final uri = Uri.parse('https://api.coinbase.com/v2/prices/BTC-USD/spot');
-      final response = await _client
-          .get(uri, headers: {'Accept': 'application/json'})
-          .timeout(const Duration(seconds: 12));
+      final response = await _client.get(uri, headers: {
+        'Accept': 'application/json'
+      }).timeout(const Duration(seconds: 12));
       if (response.statusCode != 200) return null;
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       final amount =

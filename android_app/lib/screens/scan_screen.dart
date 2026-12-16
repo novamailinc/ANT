@@ -127,7 +127,8 @@ class _ScanScreenState extends State<ScanScreen> {
                               'Allow camera access for ANT in Android '
                               'settings, or paste the address instead.',
                               textAlign: TextAlign.center,
-                              style: TextStyle(color: colors.quiet, fontSize: 15),
+                              style:
+                                  TextStyle(color: colors.quiet, fontSize: 15),
                             ),
                           ],
                         ),

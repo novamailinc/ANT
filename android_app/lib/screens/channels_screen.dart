@@ -1,9 +1,10 @@
 /// Channels. Instant ANT payments, real Bitcoin.
 ///
 /// One tap channel opening: pick the amount, confirm amount and fee,
-/// done. Peers connect automatically when known public ANT peers
-/// exist. Until then the screen says so plainly and lets the user
-/// connect a peer by identity and host. No fake peers, ever.
+/// done. The embedded node connects to known public ANT peers by
+/// itself when they exist. Until then the screen says so plainly and
+/// lets the user connect a peer by identity and host. No fake peers,
+/// ever.
 library;
 
 import 'package:flutter/cupertino.dart';
@@ -11,7 +12,7 @@ import 'package:flutter/material.dart';
 
 import '../core/app_controller.dart';
 import '../core/money.dart';
-import '../services/node_client.dart';
+import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
 
@@ -33,10 +34,21 @@ class ChannelsScreen extends StatefulWidget {
 class _ChannelsScreenState extends State<ChannelsScreen> {
   bool _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    // Auto peer: connect to known public peers without being asked.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.controller.peers.isEmpty) {
+        _connectBootstrap();
+      }
+    });
+  }
+
   Future<void> _connectBootstrap() async {
     final controller = widget.controller;
     final node = controller.node;
-    if (node == null || bootstrapPeers.isEmpty) return;
+    if (bootstrapPeers.isEmpty) return;
     setState(() => _busy = true);
     for (final peer in bootstrapPeers) {
       try {
@@ -115,10 +127,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     );
     if (result != true || !mounted) return;
     final node = widget.controller.node;
-    if (node == null) {
-      showAntMessage(context, 'Connect your node first');
-      return;
-    }
     setState(() => _busy = true);
     try {
       await node.connectPeer(
@@ -138,10 +146,6 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
 
   Future<void> _openChannelFlow() async {
     final controller = widget.controller;
-    if (controller.node == null) {
-      showAntMessage(context, 'Connect your node first');
-      return;
-    }
     if (controller.peers.isEmpty) {
       showAntMessage(context, 'Connect a peer first, then open the channel');
       return;
@@ -291,7 +295,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     }
     setState(() => _busy = true);
     try {
-      await controller.node!.openChannel(selectedPeer.pubkey, amountSats);
+      await controller.node.openChannel(selectedPeer.pubkey, amountSats);
       await controller.refreshNode();
       if (!mounted) return;
       showAntMessage(
@@ -348,7 +352,7 @@ class _ChannelsScreenState extends State<ChannelsScreen> {
     if (confirmed != true || !mounted) return;
     setState(() => _busy = true);
     try {
-      await widget.controller.node!.closeChannel(channel);
+      await widget.controller.node.closeChannel(channel);
       await widget.controller.refreshNode();
       if (!mounted) return;
       showAntMessage(context, 'Channel closing');

@@ -1,4 +1,5 @@
-/// Screenshot proof. Renders Home, Receive and Channels in dark and
+/// Screenshot proof. Renders Home, Receive, Channels and Advanced
+/// in dark and
 /// light at phone size and writes real PNG files to
 /// build/screenshots. CI uploads those PNG files as artifacts and
 /// attaches them to the release, so the shipped look is proven from
@@ -10,10 +11,11 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:ant_android/core/app_controller.dart';
+import 'package:ant_android/screens/advanced_screen.dart';
 import 'package:ant_android/screens/channels_screen.dart';
 import 'package:ant_android/screens/home_screen.dart';
 import 'package:ant_android/screens/receive_screen.dart';
-import 'package:ant_android/services/node_client.dart';
+import 'package:ant_android/services/embedded_node.dart';
 import 'package:ant_android/services/price_service.dart';
 import 'package:ant_android/theme/ant_theme.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +81,6 @@ Future<void> _loadFonts() async {
 AppController _seededController() {
   final controller = AppController();
   controller.gate = WalletGate.ready;
-  controller.settings.nodeUrl = 'https://node.example.invalid:8080';
   controller.walletSats = 250000;
   controller.channelSats = 1000000;
   controller.price = BtcPrice(
@@ -98,7 +99,11 @@ AppController _seededController() {
     numPeers: 1,
     numActiveChannels: 1,
     chains: ['bitcoin mainnet'],
+    batteryPercent: 82,
+    dataBytes: 48 * 1024 * 1024,
   );
+  controller.watchtowerOn = true;
+  controller.backupReady = true;
   controller.peers = const [
     PeerInfo(
       pubkey:
@@ -130,7 +135,27 @@ AppController _seededController() {
 }
 
 void main() {
-  setUpAll(_loadFonts);
+  setUpAll(() async {
+    await _loadFonts();
+    // Advanced reads node logs over the platform channel. Sample
+    // lines only, no node and no secrets.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('store.novamail.ant/node'),
+      (call) async {
+        if (call.method == 'nodeLogs') {
+          return {
+            'lines': [
+              'node started on this phone',
+              'peer connected',
+              'wallet synced to chain',
+            ],
+          };
+        }
+        return null;
+      },
+    );
+  });
 
   final screens = <String, Widget Function(AppController)>{
     'home': (controller) => Scaffold(
@@ -141,7 +166,6 @@ void main() {
               onReceive: () {},
               onOpenTab: (_) {},
               onOpenScreen: (_) {},
-              onNodeSetup: () {},
             ),
           ),
         ),
@@ -152,6 +176,7 @@ void main() {
     'channels': (controller) => Scaffold(
           body: SafeArea(child: ChannelsScreen(controller: controller)),
         ),
+    'advanced': (controller) => AdvancedScreen(controller: controller),
   };
 
   for (final brightness in [Brightness.dark, Brightness.light]) {

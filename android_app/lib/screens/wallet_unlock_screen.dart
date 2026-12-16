@@ -1,4 +1,5 @@
-/// Wallet unlock. Password goes to the user own node only.
+/// Wallet unlock. Password goes to the embedded node on this
+/// phone only.
 /// Fingerprint unlock, when on, releases the password copy held in
 /// Keystore encrypted storage after the biometric check passes.
 library;
@@ -7,10 +8,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_controller.dart';
-import '../services/node_client.dart';
+import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
-import 'node_connection_screen.dart';
 
 class WalletUnlockScreen extends StatefulWidget {
   const WalletUnlockScreen({super.key, required this.controller});
@@ -34,17 +34,14 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
   }
 
   Future<void> _unlockWith(String password) async {
+    if (_busy) return;
     final controller = widget.controller;
-    if (controller.node == null) {
-      setState(() => _error = 'Connect your node first.');
-      return;
-    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await controller.node!.unlockWallet(password);
+      await controller.node.unlockWallet(password);
       if (controller.settings.biometricUnlock) {
         await controller.secureStore.storeSecret('wallet_password', password);
       }
@@ -68,6 +65,7 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
   }
 
   Future<void> _fingerprint() async {
+    if (_busy) return;
     final controller = widget.controller;
     final ok = await controller.secureStore.authenticate(
       'Unlock ANT',
@@ -135,7 +133,8 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Password', style: Theme.of(context).textTheme.labelLarge),
+                    Text('Password',
+                        style: Theme.of(context).textTheme.labelLarge),
                     Row(
                       children: [
                         Expanded(
@@ -175,7 +174,8 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
               ),
             Padding(
               padding: const EdgeInsets.fromLTRB(pagePad, 22, pagePad, 0),
-              child: PillButton(label: 'Unlock', busy: _busy, onPressed: _unlock),
+              child:
+                  PillButton(label: 'Unlock', busy: _busy, onPressed: _unlock),
             ),
             if (controller.settings.biometricUnlock)
               Padding(
@@ -202,33 +202,16 @@ class _WalletUnlockScreenState extends State<WalletUnlockScreen> {
                   ),
                 ),
               ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(pagePad, 30, pagePad, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: PillButton(
-                      label: 'Node connection',
-                      primary: false,
-                      onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              NodeConnectionScreen(controller: controller),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: PillButton(
-                      label: 'Continue offline',
-                      primary: false,
-                      onPressed: controller.enterOffline,
-                    ),
-                  ),
-                ],
+            if (controller.gateMessage != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(pagePad, 30, pagePad, 0),
+                child: PillButton(
+                  label: 'Try starting the node again',
+                  primary: false,
+                  busy: controller.nodeStarting,
+                  onPressed: controller.resolveGate,
+                ),
               ),
-            ),
           ],
         ),
       ),

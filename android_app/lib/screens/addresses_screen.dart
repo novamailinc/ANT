@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../core/app_controller.dart';
 import '../core/money.dart';
-import '../services/node_client.dart';
+import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
 import 'receive_screen.dart';
@@ -29,10 +29,6 @@ class _AddressesScreenState extends State<AddressesScreen> {
   Future<void> _newAddress() async {
     final controller = widget.controller;
     final node = controller.node;
-    if (node == null) {
-      showAntMessage(context, 'Connect your node first');
-      return;
-    }
     setState(() => _busy = true);
     try {
       final address = await node.newAddress();
@@ -175,10 +171,8 @@ class _AddressesScreenState extends State<AddressesScreen> {
                 child: EmptyState(
                   icon: CupertinoIcons.creditcard,
                   title: 'No addresses here yet',
-                  body: controller.hasNode
-                      ? 'Create a fresh address and label it, for example '
-                          'Main, Shop sales or Savings.'
-                      : 'Connect your node, then create and label addresses.',
+                  body: 'Create a fresh address and label it, for example '
+                      'Main, Shop sales or Savings.',
                   actionLabel: 'New address',
                   onAction: _newAddress,
                 ),

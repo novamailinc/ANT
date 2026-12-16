@@ -57,12 +57,14 @@ class AntColors {
 }
 
 extension AntThemeX on BuildContext {
-  AntColors get ant =>
-      Theme.of(this).brightness == Brightness.dark ? AntColors.dark : AntColors.light;
+  AntColors get ant => Theme.of(this).brightness == Brightness.dark
+      ? AntColors.dark
+      : AntColors.light;
 }
 
 ThemeData buildAntTheme(Brightness brightness) {
-  final colors = brightness == Brightness.dark ? AntColors.dark : AntColors.light;
+  final colors =
+      brightness == Brightness.dark ? AntColors.dark : AntColors.light;
   final scheme = ColorScheme(
     brightness: brightness,
     primary: colors.primaryFill,

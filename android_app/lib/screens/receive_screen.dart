@@ -17,7 +17,7 @@ import 'package:share_plus/share_plus.dart';
 import '../core/app_controller.dart';
 import '../core/money.dart';
 import '../core/qr_payload.dart';
-import '../services/node_client.dart';
+import '../services/embedded_node.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
 
@@ -61,13 +61,6 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
       return;
     }
     final node = widget.controller.node;
-    if (node == null) {
-      setState(() {
-        _loading = false;
-        _error = 'Connect your node first. Open Settings, then Node connection.';
-      });
-      return;
-    }
     try {
       final address = await node.newAddress();
       if (!mounted) return;
@@ -192,11 +185,13 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                           children: [
                             Text(
                               'ANT channel request',
-                              style: Theme.of(sheetContext).textTheme.titleMedium,
+                              style:
+                                  Theme.of(sheetContext).textTheme.titleMedium,
                             ),
                             Text(
                               'Instant payment into your channels',
-                              style: TextStyle(color: colors.quiet, fontSize: 14),
+                              style:
+                                  TextStyle(color: colors.quiet, fontSize: 14),
                             ),
                           ],
                         ),
@@ -233,10 +228,6 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
     if (result == null || !mounted) return;
     if (result.invoice) {
       final node = widget.controller.node;
-      if (node == null) {
-        showAntMessage(context, 'Connect your node first');
-        return;
-      }
       try {
         final invoice = await node.addInvoice(result.sats, 'ANT payment');
         if (!mounted) return;
@@ -283,7 +274,8 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                         color: colors.secondaryFill,
                         shape: BoxShape.circle,
                       ),
-                      child: Icon(CupertinoIcons.xmark, color: colors.text, size: 20),
+                      child: Icon(CupertinoIcons.xmark,
+                          color: colors.text, size: 20),
                     ),
                   ),
                 ),
@@ -317,8 +309,10 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                                           eyeShape: QrEyeShape.square,
                                           color: Colors.black,
                                         ),
-                                        dataModuleStyle: const QrDataModuleStyle(
-                                          dataModuleShape: QrDataModuleShape.square,
+                                        dataModuleStyle:
+                                            const QrDataModuleStyle(
+                                          dataModuleShape:
+                                              QrDataModuleShape.square,
                                           color: Colors.black,
                                         ),
                                       ),
@@ -328,7 +322,8 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
                                           color: Colors.black,
-                                          borderRadius: BorderRadius.circular(16),
+                                          borderRadius:
+                                              BorderRadius.circular(16),
                                           border: Border.all(
                                             color: Colors.white,
                                             width: 4,
@@ -366,7 +361,8 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                                     : _amountSats != null
                                         ? 'Exact amount ${formatBtc(_amountSats!, withUnit: true)}'
                                         : 'Fresh address, one payment',
-                                style: TextStyle(color: colors.quiet, fontSize: 15.5),
+                                style: TextStyle(
+                                    color: colors.quiet, fontSize: 15.5),
                               ),
                             ],
                           ),
@@ -382,7 +378,8 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                         label: 'Copy',
                         primary: false,
                         onPressed: () async {
-                          await Clipboard.setData(ClipboardData(text: _payload));
+                          await Clipboard.setData(
+                              ClipboardData(text: _payload));
                           if (!context.mounted) return;
                           showAntMessage(context, 'Copied');
                         },
@@ -390,7 +387,8 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
                     ),
                     const SizedBox(width: 14),
                     Expanded(
-                      child: PillButton(label: 'Save image', onPressed: _saveImage),
+                      child: PillButton(
+                          label: 'Save image', onPressed: _saveImage),
                     ),
                   ],
                 ),
@@ -407,7 +405,8 @@ class _ReceiveScreenState extends State<ReceiveScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(pagePad, 16, pagePad, 0),
                 child: AntCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 8),
                   child: ListRow(
                     icon: CupertinoIcons.qrcode,
                     title: 'Payment request',

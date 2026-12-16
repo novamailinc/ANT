@@ -8,7 +8,8 @@ library;
 import 'package:flutter/services.dart';
 
 class SecureStore {
-  static const MethodChannel _channel = MethodChannel('store.novamail.ant/secure');
+  static const MethodChannel _channel =
+      MethodChannel('store.novamail.ant/secure');
 
   Future<bool> hasSeed() async {
     return await _channel.invokeMethod<bool>('hasSeed') ?? false;

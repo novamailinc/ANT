@@ -1,16 +1,15 @@
-/// Settings. Appearance, currency and safety, plus the feature host
-/// address and check. Remote config can never change these screens
-/// beyond approved copy. Money and seed rows stay native.
+/// Settings. Appearance, currency and safety, plus the feature
+/// check. There is no node setup here. The node runs inside the app.
+/// Remote config can never change these screens beyond approved
+/// copy. Money and seed rows stay native.
 library;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../core/app_controller.dart';
-import '../services/feature_host.dart';
 import '../theme/ant_theme.dart';
 import '../widgets/common.dart';
-import 'node_connection_screen.dart';
 import 'seed_backup_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -23,21 +22,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late final TextEditingController _featureUrl;
   bool _checking = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _featureUrl =
-        TextEditingController(text: widget.controller.settings.featureHostUrl);
-  }
-
-  @override
-  void dispose() {
-    _featureUrl.dispose();
-    super.dispose();
-  }
 
   Future<void> _appearance() async {
     final controller = widget.controller;
@@ -114,8 +99,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _checkFeatures() async {
     final controller = widget.controller;
-    controller.settings.featureHostUrl = _featureUrl.text.trim();
-    await controller.saveSettings();
     setState(() => _checking = true);
     final updated = await controller.refreshFeatures();
     if (!mounted) return;
@@ -211,20 +194,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ),
                           ),
                         ),
-                        ListRow(
-                          icon: CupertinoIcons.antenna_radiowaves_left_right,
-                          title: 'Node connection',
-                          subtitle: controller.hasNode
-                              ? controller.settings.nodeUrl
-                              : 'Remote node, encrypted',
-                          showChevron: true,
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  NodeConnectionScreen(controller: controller),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
@@ -241,26 +210,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          'New features can appear without an app update. '
-                          'Signed config, offline cache, instant kill switch.',
+                          'New layout and features can appear without an '
+                          'app update. Signed config, offline cache, '
+                          'instant kill switch. Layout only. It can never '
+                          'touch money, seed or the node.',
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
                         const SizedBox(height: 16),
-                        Text(
-                          'Cloudflare config address',
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                        const SizedBox(height: 6),
-                        TextField(
-                          controller: _featureUrl,
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          keyboardType: TextInputType.url,
-                          style: TextStyle(color: colors.text, fontSize: 15.5),
-                          decoration: const InputDecoration(
-                            hintText: defaultFeatureHostUrl,
-                          ),
-                        ),
                         const SizedBox(height: 16),
                         Align(
                           alignment: Alignment.centerLeft,

@@ -1,13 +1,16 @@
 /// Central app state. One controller owns settings, price, feature
-/// config, node data and the wallet gate. Screens read from here and
-/// call actions here. Money actions always go through the node client
-/// after an explicit user confirmation on a native screen.
+/// config, embedded node data and the wallet gate. Screens read from
+/// here and call actions here. The node runs inside the app and
+/// starts by itself. There is no pairing step and nothing to type.
+/// Money actions go through the embedded node after an explicit user
+/// confirmation on a native screen. The feature host only supplies
+/// signed layout config. It can never touch money, seed or node.
 library;
 
 import 'package:flutter/foundation.dart';
 
+import '../services/embedded_node.dart';
 import '../services/feature_host.dart';
-import '../services/node_client.dart';
 import '../services/price_service.dart';
 import '../services/secure_store.dart';
 import '../services/stores.dart';
@@ -21,17 +24,23 @@ class AppController extends ChangeNotifier {
     PriceService? priceService,
     FeatureHostClient? featureHost,
     SecureStore? secureStore,
+    EmbeddedNode? node,
   })  : _settingsStore = settingsStore ?? SettingsStore(),
         _labelStore = labelStore ?? LabelStore(),
         _priceService = priceService ?? PriceService(),
         _featureHost = featureHost ?? FeatureHostClient(),
-        secureStore = secureStore ?? SecureStore();
+        secureStore = secureStore ?? SecureStore(),
+        node = node ?? EmbeddedNode();
 
   final SettingsStore _settingsStore;
   final LabelStore _labelStore;
   final PriceService _priceService;
   final FeatureHostClient _featureHost;
   final SecureStore secureStore;
+
+  /// The embedded node on this phone. Always present. It starts on
+  /// its own in [start] and answers through the platform channel.
+  final EmbeddedNode node;
 
   AppSettings settings = AppSettings();
   FeatureConfig features = FeatureConfig.fallback;
@@ -40,7 +49,7 @@ class AppController extends ChangeNotifier {
 
   WalletGate gate = WalletGate.loading;
   String? gateMessage;
-  bool offlineMode = false;
+  bool nodeStarting = false;
 
   NodeInfo? nodeInfo;
   int? walletSats;
@@ -54,28 +63,19 @@ class AppController extends ChangeNotifier {
   bool backupReady = false;
 
   List<AddressLabel> labels = [];
-  String? _macaroonHex;
 
-  bool get hasNode => settings.hasNode;
   bool get nodeConnected => nodeInfo != null && nodeError == null;
   int? get totalSats {
     if (walletSats == null && channelSats == null) return null;
     return (walletSats ?? 0) + (channelSats ?? 0);
   }
 
-  NodeClient? get node {
-    if (!hasNode) return null;
-    return NodeClient(
-      baseUrl: settings.nodeUrl.replaceAll(RegExp(r'/$'), ''),
-      macaroonHex: _macaroonHex,
-      trustCertificate: settings.trustNodeCertificate,
-    );
-  }
-
   Future<void> start() async {
     settings = await _settingsStore.load();
     labels = await _labelStore.load();
-    _macaroonHex = await secureStore.readSecret('node_macaroon');
+    // Older builds stored a remote node credential. The embedded
+    // node needs none, so any leftover copy is deleted at start.
+    await secureStore.deleteSecret('node_macaroon');
     features = await _featureHost.loadCached(settings.installId);
     notifyListeners();
     refreshPrice();
@@ -83,15 +83,14 @@ class AppController extends ChangeNotifier {
     await resolveGate();
   }
 
+  /// Starts the embedded node and lands on create, unlock or Home.
+  /// A node that cannot start yet keeps the wallet locked with a
+  /// plain message and a retry, never a setup form.
   Future<void> resolveGate() async {
-    if (!hasNode) {
-      gate = WalletGate.setup;
-      gateMessage = null;
-      notifyListeners();
-      return;
-    }
+    nodeStarting = true;
+    notifyListeners();
     try {
-      final state = await node!.walletState();
+      final state = await node.startNode();
       switch (state) {
         case 'NON_EXISTING':
           gate = WalletGate.setup;
@@ -106,13 +105,12 @@ class AppController extends ChangeNotifier {
     } on NodeException catch (error) {
       gate = WalletGate.locked;
       gateMessage = error.message;
+    } catch (_) {
+      gate = WalletGate.locked;
+      gateMessage = 'The node on this phone is still starting. '
+          'Try again in a moment.';
     }
-    notifyListeners();
-  }
-
-  void enterOffline() {
-    offlineMode = true;
-    gate = WalletGate.ready;
+    nodeStarting = false;
     notifyListeners();
   }
 
@@ -120,20 +118,6 @@ class AppController extends ChangeNotifier {
     await _settingsStore.save(settings);
     notifyListeners();
   }
-
-  Future<void> saveMacaroon(String hex) async {
-    final clean = hex.trim().toLowerCase();
-    if (clean.isEmpty) {
-      _macaroonHex = null;
-      await secureStore.deleteSecret('node_macaroon');
-    } else {
-      _macaroonHex = clean;
-      await secureStore.storeSecret('node_macaroon', clean);
-    }
-    notifyListeners();
-  }
-
-  bool get hasMacaroon => _macaroonHex != null && _macaroonHex!.isNotEmpty;
 
   Future<void> refreshPrice() async {
     priceLoading = true;
@@ -156,25 +140,22 @@ class AppController extends ChangeNotifier {
   }
 
   Future<void> refreshNode() async {
-    final client = node;
-    if (client == null) return;
     nodeLoading = true;
     notifyListeners();
     try {
-      nodeInfo = await client.getInfo();
-      walletSats = await client.walletBalanceSats();
-      channelSats = await client.channelBalanceSats();
-      channels = await client.channels();
-      peers = await client.peers();
-      activityItems = await client.activity();
-      watchtowerOn = await client.watchtowerRegistered();
-      backupReady = await client.channelBackupAvailable();
+      nodeInfo = await node.getInfo();
+      walletSats = await node.walletBalanceSats();
+      channelSats = await node.channelBalanceSats();
+      channels = await node.channels();
+      peers = await node.peers();
+      activityItems = await node.activity();
+      watchtowerOn = await node.watchtowerRegistered();
+      backupReady = await node.channelBackupAvailable();
       nodeError = null;
-      offlineMode = false;
     } on NodeException catch (error) {
       nodeError = error.message;
     } catch (_) {
-      nodeError = 'Could not reach your node. Try again.';
+      nodeError = 'The node on this phone did not answer. Try again.';
     }
     nodeLoading = false;
     notifyListeners();
