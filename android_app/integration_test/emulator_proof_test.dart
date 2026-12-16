@@ -24,6 +24,7 @@ import 'dart:async';
 
 import 'package:ant_android/app.dart';
 import 'package:ant_android/core/app_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -169,6 +170,16 @@ void main() {
         throw StateError('could not type into $label');
       }
 
+
+      // The app uses its own chevron back control, not a platform
+      // back button, so pageBack cannot find anything to tap.
+      Future<void> goBack() async {
+        final chevron = find.byIcon(CupertinoIcons.chevron_left);
+        await waitFor(chevron, 'back chevron');
+        await tester.tap(chevron.first);
+        await tester.pump(const Duration(seconds: 1));
+      }
+
       await tester.pumpWidget(AntApp(controller: controller));
       unawaited(controller.start());
 
@@ -283,8 +294,7 @@ void main() {
       await shot('emulator_receive');
       // ignore: avoid_print
       print('PROOF receive address from the embedded node confirmed');
-      await tester.pageBack();
-      await tester.pump(const Duration(seconds: 1));
+      await goBack();
 
       // Channels with the honest empty bootstrap state.
       await tapText('Channels', last: true);
@@ -313,8 +323,7 @@ void main() {
       await shot('emulator_advanced');
       // ignore: avoid_print
       print('PROOF node identity shown in Advanced: $shortIdentity');
-      await tester.pageBack();
-      await tester.pump(const Duration(seconds: 1));
+      await goBack();
 
       // Stop the node and start it again in the same app session.
       // This is the recovery path that failed on a real phone: the
@@ -353,8 +362,7 @@ void main() {
       await shot('emulator_diagnostics');
       // ignore: avoid_print
       print('PROOF diagnostics screen confirmed');
-      await tester.pageBack();
-      await tester.pump(const Duration(seconds: 1));
+      await goBack();
       await waitFor(find.text('Welcome back'), 'back on unlock');
 
       // Correct password returns to Home with the same identity.
